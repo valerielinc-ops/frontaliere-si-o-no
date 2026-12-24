@@ -1,7 +1,7 @@
 {
   "key": "rohrer-gartenbau-und-hauswartungen",
   "label": "Rohrer Gartenbau und Hauswartungen GmbH",
-  "generatedAt": "2026-12-23T22:31:55.764Z",
+  "generatedAt": "2026-12-24T10:38:13.279Z",
   "total": 1,
   "discovered": 2,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 2687,
-  "avgDurationMs": 2687,
+  "unchangedCount": 0,
+  "durationMs": 2831,
+  "avgDurationMs": 2831,
   "durationHistory": [
-    2687
+    2831
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "rohrer-gartenbau-und-hauswartungen-120bf78775de",
       "slug": "addetto-a-alla-pulizia-delle-scale-40-rohrer-gartenbau-und-hauswartungen-gmbh-obwalden",
@@ -41,7 +39,7 @@
       "url": "https://rohrer-gartenbau.ch/unternehmen/jobs/#mitarbeiter-in-treppenhausreinigung-40",
       "source": "Rohrer Gartenbau und Hauswartungen GmbH Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:31:52.665Z",
+      "crawledAt": "2026-12-24T10:38:10.037Z",
       "category": "Pulizie",
       "contract": "part-time",
       "employmentType": "PART_TIME",
@@ -54,12 +52,12 @@
       "postingDateSource": "reported",
       "applyUrl": "https://rohrer-gartenbau.ch/unternehmen/jobs/#mitarbeiter-in-treppenhausreinigung-40",
       "firstSeenAt": "2026-10-15T21:27:50.918Z",
-      "salaryMin": 27800,
-      "salaryMax": 42400,
+      "salaryMin": 30400,
+      "salaryMax": 49000,
       "salarySource": "estimated",
       "streetAddress": "Obwalden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:31:52.665Z",
+      "validThrough": "2027-01-23T10:38:10.037Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -70,5 +68,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

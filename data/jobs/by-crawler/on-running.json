@@ -1,7 +1,7 @@
 {
   "crawlerKey": "on-running",
-  "assembledAt": "2026-12-23T22:39:32.145Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:27:58.399Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "on-running-dc83e58b998c",
@@ -34,7 +34,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/7384378?gh_jid=7384378",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:39:29.461Z",
+      "crawledAt": "2026-12-24T10:27:53.933Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -93,21 +93,21 @@
         "senior-lead-apparel-materials-development-performance-on-running-ch"
       ],
       "firstSeenAt": "2026-07-27T22:10:40.048Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:39:29.461Z",
+      "validThrough": "2027-01-23T10:27:53.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -141,7 +141,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:39:29.447Z",
+      "crawledAt": "2026-12-24T10:27:53.918Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -181,21 +181,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T11:36:27.141Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:39:29.447Z",
+      "validThrough": "2027-01-23T10:27:53.918Z",
       "validThroughSource": "last-observed-window"
     }
   ]

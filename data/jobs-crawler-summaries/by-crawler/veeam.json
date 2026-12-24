@@ -1,7 +1,7 @@
 {
   "key": "veeam",
   "label": "Veeam Software",
-  "generatedAt": "2026-12-23T23:22:45.422Z",
+  "generatedAt": "2026-12-24T11:07:54.564Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 2972,
-  "avgDurationMs": 2972,
+  "unchangedCount": 0,
+  "durationMs": 4153,
+  "avgDurationMs": 4153,
   "durationHistory": [
-    2972
+    4153
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "veeam-6af2e294fe2f",
       "slug": "responsabile-senior-clienti-clienti-commerciali-veeam-software-baar",
@@ -38,7 +36,7 @@
       "url": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5079149101",
       "source": "Veeam Software Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:22:42.751Z",
+      "crawledAt": "2026-12-24T11:07:50.709Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "streetAddress": "Lindenstrasse 16",
@@ -62,13 +60,12 @@
         "canton": "ZG",
         "location": "Baar"
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-19T01:33:41.349Z",
-      "salaryMin": 110500,
-      "salaryMax": 169500,
+      "salaryMin": 112000,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:22:42.751Z",
+      "validThrough": "2027-03-17T11:07:50.709Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -79,5 +76,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

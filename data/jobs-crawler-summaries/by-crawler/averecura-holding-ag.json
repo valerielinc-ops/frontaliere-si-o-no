@@ -1,7 +1,7 @@
 {
   "key": "averecura-holding-ag",
   "label": "averecura holding ag",
-  "generatedAt": "2026-12-23T23:24:33.194Z",
+  "generatedAt": "2026-12-24T11:09:48.123Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -35,18 +35,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3843,
-  "avgDurationMs": 3843,
+  "unchangedCount": 0,
+  "durationMs": 4406,
+  "avgDurationMs": 4406,
   "durationHistory": [
-    3843
+    4406
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "averecura-holding-ag-5d0ad46bd7f5",
       "slug": "professionista-delle-cure-formatore-trice-professionale-contribuisci-a-plasmare-le-cure-di-domani-80-100-averecura",
@@ -59,7 +57,7 @@
       "url": "https://app.reflinejobs.io/3034/0108/index.html",
       "source": "averecura holding ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:30.481Z",
+      "crawledAt": "2026-12-24T11:09:44.854Z",
       "addressLocality": "Hombrechtikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -78,11 +76,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://app.reflinejobs.io/3034/0108/index.html",
       "firstSeenAt": "2026-11-13T09:27:53.017Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:30.481Z",
+      "validThrough": "2027-01-23T11:09:44.854Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -93,5 +91,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

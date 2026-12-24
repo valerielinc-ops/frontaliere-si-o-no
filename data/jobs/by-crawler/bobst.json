@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bobst",
-  "assembledAt": "2026-12-23T22:31:38.184Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:37:53.130Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "bobst-f254d67b8a12",
@@ -34,7 +34,7 @@
       "url": "https://jobs.bobst.com/Vacancies/7706/Description/2",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:31:34.643Z",
+      "crawledAt": "2026-12-24T10:37:49.861Z",
       "addressLocality": "Switzerland (Grenchen)",
       "addressCountry": "CH",
       "country": "CH",
@@ -104,16 +104,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T18:34:56.627Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -121,7 +121,7 @@
       "addressRegion": "SO",
       "streetAddress": "Switzerland (Grenchen)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:31:34.643Z",
+      "validThrough": "2027-01-23T10:37:49.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -156,7 +156,7 @@
       "url": "https://jobs.bobst.com/Vacancies/8868/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:31:34.158Z",
+      "crawledAt": "2026-12-24T10:37:49.385Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -189,16 +189,16 @@
         ]
       },
       "firstSeenAt": "2026-06-30T21:55:49.875Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
@@ -206,7 +206,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:31:34.158Z",
+      "validThrough": "2027-01-23T10:37:49.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -240,7 +240,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9073/Description/2",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:31:33.719Z",
+      "crawledAt": "2026-12-24T10:37:48.919Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -260,11 +260,17 @@
       "department": "Research & Development (R&D)",
       "previousSlugs": [
         "iot-technology-director-bobst-ch",
-        "iot-technology-director-bobst-switzerland-mex"
+        "iot-technology-director-bobst-switzerland-mex",
+        "direttore-della-tecnologia-iot-bobst-switzerland-mex",
+        "iot-technologiedirektor-bobst-switzerland-mex"
       ],
       "previousSlugsByLocale": {
         "it": [
           "iot-technology-director-bobst-ch",
+          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
+          "iot-technologiedirektor-bobst-switzerland-mex"
+        ],
+        "en": [
           "direttore-della-tecnologia-iot-bobst-switzerland-mex",
           "iot-technologiedirektor-bobst-switzerland-mex"
         ],
@@ -278,15 +284,11 @@
           "iot-technology-director-bobst-switzerland-mex",
           "direttore-della-tecnologia-iot-bobst-switzerland-mex",
           "iot-technologiedirektor-bobst-switzerland-mex"
-        ],
-        "en": [
-          "direttore-della-tecnologia-iot-bobst-switzerland-mex",
-          "iot-technologiedirektor-bobst-switzerland-mex"
         ]
       },
       "firstSeenAt": "2026-07-03T21:32:40.522Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -294,7 +296,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -302,7 +304,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:31:33.719Z",
+      "validThrough": "2027-01-23T10:37:48.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -337,7 +339,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9221/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:31:33.264Z",
+      "crawledAt": "2026-12-24T10:37:48.215Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -357,7 +359,10 @@
       "department": "Apprenticeship",
       "previousSlugs": [
         "apprenti-automaticien-ne-bobst-ch",
-        "apprenti-automaticien-ne-bobst-switzerland-mex"
+        "apprenti-automaticien-ne-bobst-switzerland-mex",
+        "apprendista-automatista-bobst-switzerland-mex",
+        "apprentice-automation-technician-bobst-switzerland-mex",
+        "lehrling-automatiker-in-bobst-switzerland-mex"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -403,7 +408,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:31:33.264Z",
+      "validThrough": "2027-01-23T10:37:48.215Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -438,7 +443,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9222/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:31:32.814Z",
+      "crawledAt": "2026-12-24T10:37:47.487Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -458,7 +463,10 @@
       "department": "Apprenticeship",
       "previousSlugs": [
         "apprenti-polymecanicien-ne-bobst-ch",
-        "apprenti-polymecanicien-ne-bobst-switzerland-mex"
+        "apprenti-polymecanicien-ne-bobst-switzerland-mex",
+        "apprendista-polimeccanico-a-bobst-switzerland-mex",
+        "apprentice-polymechanic-bobst-switzerland-mex",
+        "lehrling-polymechaniker-in-bobst-switzerland-mex"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -504,7 +512,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:31:32.814Z",
+      "validThrough": "2027-01-23T10:37:47.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -539,7 +547,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9223/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:31:32.339Z",
+      "crawledAt": "2026-12-24T10:37:46.777Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -560,7 +568,10 @@
       "previousSlugs": [
         "apprenti-dessinateur-trice-constructeur-trice-industriel-le-bobst-ch",
         "apprenti-draughtsman-produttore-industriale-bobst-switzerland-mex",
-        "apprenti-draughtsman-industrial-manufacturer-le-bobst-switzerland-mex"
+        "apprenti-draughtsman-industrial-manufacturer-le-bobst-switzerland-mex",
+        "apprendista-disegnatore-costruttore-industriale-bobst-switzerland-mex",
+        "apprentice-industrial-design-and-construction-draftsperson-bobst-switzerland-mex",
+        "lehrling-konstrukteur-in-industrie-bobst-switzerland-mex"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -607,7 +618,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:31:32.339Z",
+      "validThrough": "2027-01-23T10:37:46.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -642,7 +653,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9225/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:31:31.876Z",
+      "crawledAt": "2026-12-24T10:37:46.040Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -661,7 +672,10 @@
       "requirementsByLocale": {},
       "department": "Apprenticeship",
       "previousSlugs": [
-        "apprenti-praticien-ne-en-mecanique-afp-bobst-ch"
+        "apprenti-praticien-ne-en-mecanique-afp-bobst-ch",
+        "apprendista-praticante-meccanico-afc-bobst-switzerland-mex",
+        "apprentice-mechanical-practitioner-cfc-bobst-switzerland-mex",
+        "lehrling-mechanikpraktiker-in-eba-bobst-switzerland-mex"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -706,7 +720,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:31:31.876Z",
+      "validThrough": "2027-01-23T10:37:46.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -740,7 +754,7 @@
       "url": "https://jobs.bobst.com/Vacancies/9228/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:31:31.411Z",
+      "crawledAt": "2026-12-24T10:37:45.298Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -759,7 +773,10 @@
       "requirementsByLocale": {},
       "department": "Apprenticeship",
       "previousSlugs": [
-        "apprenti-mecanicien-de-production-cfc-bobst-ch"
+        "apprenti-mecanicien-de-production-cfc-bobst-ch",
+        "apprendista-meccanico-di-produzione-afc-bobst-switzerland-mex",
+        "production-mechanician-apprentice-cfc-bobst-switzerland-mex",
+        "lehrling-produktionsmechaniker-efz-bobst-switzerland-mex"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -804,7 +821,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:31:31.411Z",
+      "validThrough": "2027-01-23T10:37:45.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -839,7 +856,7 @@
       "url": "https://jobs.bobst.com/Vacancies/8728/Description/3",
       "source": "Bobst Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:31:30.908Z",
+      "crawledAt": "2026-12-24T10:37:44.578Z",
       "addressLocality": "Switzerland (Mex)",
       "addressCountry": "CH",
       "country": "CH",
@@ -875,16 +892,16 @@
         "dessinateur-revit-batiment-et-techniques-bobst-ch"
       ],
       "firstSeenAt": "2026-09-26T14:13:52.273Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
@@ -892,7 +909,7 @@
       "addressRegion": "VD",
       "streetAddress": "Switzerland (Mex)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:31:30.908Z",
+      "validThrough": "2027-02-24T10:37:44.578Z",
       "validThroughSource": "last-observed-window"
     }
   ]

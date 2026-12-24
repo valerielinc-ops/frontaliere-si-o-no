@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ofible",
-  "assembledAt": "2026-12-23T21:13:28.197Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:23:13.815Z",
+  "runId": "179810404756815343",
   "jobs": [
     {
       "id": "ofible-d51a2ac1b66f8451",
@@ -38,11 +38,11 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/08/Informatico-sistemista-microsoft.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:13:18.771Z",
+      "crawledAt": "2026-12-24T09:22:56.820Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:13:18.771Z",
+      "validThrough": "2027-03-20T09:22:56.820Z",
       "previousSlugsByLocale": {
         "en": [
           "sistemista-microsoft-ofible-locarno"
@@ -51,8 +51,8 @@
       "firstSeenAt": "2026-12-20T09:09:24.051Z",
       "category": "tech",
       "experienceLevel": "mid",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -60,8 +60,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 61500,
+          "maxValue": 106500,
           "unitText": "YEAR"
         }
       },
@@ -107,11 +107,11 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/12/meccatronico-IF-ccif2026-siti-e-linkedin-2.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:13:08.768Z",
+      "crawledAt": "2026-12-24T09:22:46.782Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:13:08.768Z",
+      "validThrough": "2027-03-20T09:22:46.782Z",
       "previousSlugsByLocale": {
         "en": [
           "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofible-locarno"
@@ -125,8 +125,9 @@
       },
       "firstSeenAt": "2026-12-20T09:09:14.031Z",
       "category": "engineering",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "experienceLevel": "junior",
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -134,8 +135,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
@@ -181,11 +182,11 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/12/ing.-meccanico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:12:58.769Z",
+      "crawledAt": "2026-12-24T09:22:36.801Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:12:58.769Z",
+      "validThrough": "2027-03-20T09:22:36.801Z",
       "previousSlugs": [
         "ingegnere-meccanico-ofible-locarno"
       ],
@@ -202,8 +203,8 @@
       },
       "firstSeenAt": "2026-12-20T09:09:04.073Z",
       "category": "engineering",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -211,8 +212,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
@@ -258,11 +259,11 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/12/ing.-elettrotecnico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:12:48.914Z",
+      "crawledAt": "2026-12-24T09:22:27.028Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:12:48.914Z",
+      "validThrough": "2027-03-20T09:22:27.028Z",
       "previousSlugs": [
         "ingegnere-elettrotecnico-ofible-locarno"
       ],
@@ -280,8 +281,8 @@
       "firstSeenAt": "2026-12-20T09:08:54.247Z",
       "category": "engineering",
       "experienceLevel": "mid",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -289,8 +290,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },

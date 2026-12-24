@@ -1,7 +1,7 @@
 {
   "crawlerKey": "tether",
-  "assembledAt": "2026-12-23T23:01:47.199Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:50:18.903Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "tether-3dddd8db6d3e",
@@ -34,7 +34,7 @@
       "url": "https://tether.recruitee.com/o/research-engineer-intern-videomultimodal-llm-remote",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.605Z",
+      "crawledAt": "2026-12-24T10:50:13.183Z",
       "addressLocality": "Chiasso",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -91,7 +91,7 @@
       },
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.605Z",
+      "validThrough": "2027-01-23T10:50:13.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://tether.recruitee.com/o/ai-research-engineer-agentic-post-training-100-remote-worldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.590Z",
+      "crawledAt": "2026-12-24T10:50:13.155Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -163,22 +163,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:46:16.144Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.590Z",
+      "validThrough": "2027-01-23T10:50:13.155Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +212,7 @@
       "url": "https://tether.recruitee.com/o/ai-research-engineer-agentic-reinforcement-learning-100-remote-worldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.584Z",
+      "crawledAt": "2026-12-24T10:50:13.146Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -248,22 +248,22 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:24:26.426Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:01:42.584Z",
+      "validThrough": "2027-02-01T10:50:13.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -297,7 +297,7 @@
       "url": "https://tether.recruitee.com/o/ai-research-engineer-multi-modal-vision-100-remote-worldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.579Z",
+      "crawledAt": "2026-12-24T10:50:13.138Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -335,22 +335,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:46:16.134Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.579Z",
+      "validThrough": "2027-01-23T10:50:13.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -384,7 +384,7 @@
       "url": "https://tether.recruitee.com/o/ai-research-engineer-model-compression-quantization-100-remote-worldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.572Z",
+      "crawledAt": "2026-12-24T10:50:13.127Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -422,22 +422,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T23:45:52.194Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.572Z",
+      "validThrough": "2027-01-23T10:50:13.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -471,7 +471,7 @@
       "url": "https://tether.recruitee.com/o/ai-research-engineer-pre-training-llm-multi-modal-100-remote-worldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.549Z",
+      "crawledAt": "2026-12-24T10:50:13.091Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -509,22 +509,22 @@
         ]
       },
       "firstSeenAt": "2026-08-10T21:43:32.878Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.549Z",
+      "validThrough": "2027-01-23T10:50:13.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -558,7 +558,7 @@
       "url": "https://tether.recruitee.com/o/technical-content-creator-worldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.539Z",
+      "crawledAt": "2026-12-24T10:50:13.076Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -608,22 +608,22 @@
         ]
       },
       "firstSeenAt": "2026-09-08T23:18:49.397Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.539Z",
+      "validThrough": "2027-01-23T10:50:13.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -657,7 +657,7 @@
       "url": "https://tether.recruitee.com/o/ai-research-engineer-kernel-inference-optimization-100-remoteworldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.534Z",
+      "crawledAt": "2026-12-24T10:50:13.068Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -700,22 +700,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:52.416Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:01:42.534Z",
+      "validThrough": "2027-03-03T10:50:13.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -749,7 +749,7 @@
       "url": "https://tether.recruitee.com/o/head-of-ai-expansion-3",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.525Z",
+      "crawledAt": "2026-12-24T10:50:13.054Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -795,7 +795,7 @@
       },
       "firstSeenAt": "2026-10-01T21:15:18.739Z",
       "salaryMin": 79500,
-      "salaryMax": 135000,
+      "salaryMax": 137000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -803,13 +803,13 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 79500,
-          "maxValue": 135000,
+          "maxValue": 137000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.525Z",
+      "validThrough": "2027-01-23T10:50:13.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -843,7 +843,7 @@
       "url": "https://tether.recruitee.com/o/senior-technical-product-manager-keet-100-remote-11",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.521Z",
+      "crawledAt": "2026-12-24T10:50:13.041Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -881,22 +881,22 @@
         ]
       },
       "firstSeenAt": "2026-10-05T21:26:22.085Z",
-      "salaryMin": 79500,
-      "salaryMax": 120500,
+      "salaryMin": 97500,
+      "salaryMax": 143000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79500,
-          "maxValue": 120500,
+          "minValue": 97500,
+          "maxValue": 143000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.521Z",
+      "validThrough": "2027-01-23T10:50:13.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -930,7 +930,7 @@
       "url": "https://tether.recruitee.com/o/product-manager-on-ramp-swap-100-remote-2",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.516Z",
+      "crawledAt": "2026-12-24T10:50:13.035Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -966,22 +966,22 @@
         ]
       },
       "firstSeenAt": "2026-10-06T21:11:07.600Z",
-      "salaryMin": 68000,
-      "salaryMax": 103000,
+      "salaryMin": 49500,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 103000,
+          "minValue": 49500,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.516Z",
+      "validThrough": "2027-01-23T10:50:13.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1015,7 +1015,7 @@
       "url": "https://tether.recruitee.com/o/product-engineering-lead-qvac-100-remote-sw",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.495Z",
+      "crawledAt": "2026-12-24T10:50:13.001Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1051,22 +1051,22 @@
         ]
       },
       "firstSeenAt": "2026-10-10T09:15:51.300Z",
-      "salaryMin": 79500,
-      "salaryMax": 120500,
+      "salaryMin": 97500,
+      "salaryMax": 143000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79500,
-          "maxValue": 120500,
+          "minValue": 97500,
+          "maxValue": 143000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.495Z",
+      "validThrough": "2027-01-23T10:50:13.001Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1100,7 +1100,7 @@
       "url": "https://tether.recruitee.com/o/ai-research-engineer-model-compression-quantization-zurich",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.493Z",
+      "crawledAt": "2026-12-24T10:50:12.998Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1136,22 +1136,22 @@
         ]
       },
       "firstSeenAt": "2026-07-21T11:15:12.063Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.493Z",
+      "validThrough": "2027-01-23T10:50:12.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1185,7 +1185,7 @@
       "url": "https://tether.recruitee.com/o/frontend-desktop-engineer-100-remote-worldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.490Z",
+      "crawledAt": "2026-12-24T10:50:12.994Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1221,22 +1221,22 @@
         ]
       },
       "firstSeenAt": "2026-10-12T21:12:00.398Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Berne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.490Z",
+      "validThrough": "2027-01-23T10:50:12.994Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1270,7 +1270,7 @@
       "url": "https://tether.recruitee.com/o/frontend-desktop-engineer-internal",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.475Z",
+      "crawledAt": "2026-12-24T10:50:12.968Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1306,22 +1306,22 @@
         ]
       },
       "firstSeenAt": "2026-10-12T21:11:59.260Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Berne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.475Z",
+      "validThrough": "2027-01-23T10:50:12.968Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1355,7 +1355,7 @@
       "url": "https://tether.recruitee.com/o/ai-filmmaker-100-remote-worldwide-1",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.456Z",
+      "crawledAt": "2026-12-24T10:50:12.938Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1388,22 +1388,22 @@
         ]
       },
       "firstSeenAt": "2026-10-13T09:13:36.533Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Berne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.456Z",
+      "validThrough": "2027-01-23T10:50:12.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1437,7 +1437,7 @@
       "url": "https://tether.recruitee.com/o/mobile-engineer-react-native-100-remote-4",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.405Z",
+      "crawledAt": "2026-12-24T10:50:12.859Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1473,22 +1473,22 @@
         ]
       },
       "firstSeenAt": "2026-10-14T21:12:53.388Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.405Z",
+      "validThrough": "2027-01-23T10:50:12.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1522,7 +1522,7 @@
       "url": "https://tether.recruitee.com/o/developer-productivity-engineer-100-remote-7",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.400Z",
+      "crawledAt": "2026-12-24T10:50:12.854Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1558,22 +1558,22 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:14:52.021Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.400Z",
+      "validThrough": "2027-01-23T10:50:12.854Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1607,7 +1607,7 @@
       "url": "https://tether.recruitee.com/o/head-of-underwriting-digital-asset-financing-1",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.382Z",
+      "crawledAt": "2026-12-24T10:50:12.832Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1643,22 +1643,22 @@
         ]
       },
       "firstSeenAt": "2026-10-22T09:16:12.769Z",
-      "salaryMin": 142000,
-      "salaryMax": 249500,
+      "salaryMin": 115500,
+      "salaryMax": 245000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 142000,
-          "maxValue": 249500,
+          "minValue": 115500,
+          "maxValue": 245000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.382Z",
+      "validThrough": "2027-01-23T10:50:12.832Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1692,7 +1692,7 @@
       "url": "https://tether.recruitee.com/o/ai-inference-engineer-qvac-100-remote-worldwide-1",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.374Z",
+      "crawledAt": "2026-12-24T10:50:12.821Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1728,22 +1728,22 @@
         ]
       },
       "firstSeenAt": "2026-05-17T11:13:44.560Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:42.374Z",
+      "validThrough": "2027-01-23T10:50:12.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1777,7 +1777,7 @@
       "url": "https://tether.recruitee.com/o/senior-devops-engineer-remote-worldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.369Z",
+      "crawledAt": "2026-12-24T10:50:12.811Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1813,22 +1813,22 @@
         ]
       },
       "firstSeenAt": "2026-11-24T09:18:53.639Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 128000,
+      "salaryMax": 187500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 128000,
+          "maxValue": 187500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Berne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:01:42.369Z",
+      "validThrough": "2027-02-22T10:50:12.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1862,7 +1862,7 @@
       "url": "https://tether.recruitee.com/o/expansion-performance-and-insights-analyst-5",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.354Z",
+      "crawledAt": "2026-12-24T10:50:12.779Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1898,22 +1898,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:52.175Z",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 61500,
+          "maxValue": 106500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:01:42.354Z",
+      "validThrough": "2027-03-03T10:50:12.779Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1947,7 +1947,7 @@
       "url": "https://tether.recruitee.com/o/technical-product-manager-p2p-core-100-remote-sw",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.346Z",
+      "crawledAt": "2026-12-24T10:50:12.768Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1983,22 +1983,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:52.130Z",
-      "salaryMin": 79500,
-      "salaryMax": 120500,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79500,
-          "maxValue": 120500,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:01:42.346Z",
+      "validThrough": "2027-03-03T10:50:12.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2032,7 +2032,7 @@
       "url": "https://tether.recruitee.com/o/applied-protocol-cryptographer-100-remote-swi",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.337Z",
+      "crawledAt": "2026-12-24T10:50:12.754Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -2068,22 +2068,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:26:16.056Z",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 61500,
+          "maxValue": 106500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:01:42.337Z",
+      "validThrough": "2027-03-18T10:50:12.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2117,7 +2117,7 @@
       "url": "https://tether.recruitee.com/o/head-of-systems-integrators-technical-alliances-4",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.335Z",
+      "crawledAt": "2026-12-24T10:50:12.750Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -2153,22 +2153,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:26:16.033Z",
-      "salaryMin": 79500,
-      "salaryMax": 120500,
+      "salaryMin": 97500,
+      "salaryMax": 143000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79500,
-          "maxValue": 120500,
+          "minValue": 97500,
+          "maxValue": 143000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:01:42.335Z",
+      "validThrough": "2027-03-18T10:50:12.750Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2202,7 +2202,7 @@
       "url": "https://tether.recruitee.com/o/ai-researcher-worldwide",
       "source": "tether-careers-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.330Z",
+      "crawledAt": "2026-12-24T10:50:12.744Z",
       "addressLocality": "Chiasso",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -2238,22 +2238,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:26:15.988Z",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 61500,
+          "maxValue": 106500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:01:42.330Z",
+      "validThrough": "2027-03-18T10:50:12.744Z",
       "validThroughSource": "last-observed-window"
     }
   ]

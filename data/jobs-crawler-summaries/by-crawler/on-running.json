@@ -1,7 +1,7 @@
 {
   "key": "on-running",
   "label": "On Running",
-  "generatedAt": "2026-12-23T22:39:32.378Z",
+  "generatedAt": "2026-12-24T10:27:58.651Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,13 +14,13 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 2690,
-  "avgDurationMs": 2690,
+  "unchangedCount": 0,
+  "durationMs": 4466,
+  "avgDurationMs": 4466,
   "durationHistory": [
-    2690
+    4466
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -36,7 +36,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/7384378?gh_jid=7384378",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:39:29.461Z",
+      "crawledAt": "2026-12-24T10:27:53.933Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -60,11 +60,11 @@
         "location": "Zürich"
       },
       "firstSeenAt": "2026-07-27T22:10:40.048Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:39:29.461Z",
+      "validThrough": "2027-01-23T10:27:53.933Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -73,10 +73,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "on-running-146e8951f38c",
       "slug": "fit-model-flexible-opportunita-part-time-on-running-zurich",
@@ -89,7 +86,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:39:29.447Z",
+      "crawledAt": "2026-12-24T10:27:53.918Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -113,11 +110,11 @@
         "location": "Zürich"
       },
       "firstSeenAt": "2026-07-04T11:36:27.141Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:39:29.447Z",
+      "validThrough": "2027-01-23T10:27:53.918Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -128,5 +125,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rohrer-gartenbau-und-hauswartungen",
-  "assembledAt": "2026-12-23T13:18:39.047Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:38:13.056Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "rohrer-gartenbau-und-hauswartungen-120bf78775de",
@@ -37,7 +37,7 @@
       "url": "https://rohrer-gartenbau.ch/unternehmen/jobs/#mitarbeiter-in-treppenhausreinigung-40",
       "source": "Rohrer Gartenbau und Hauswartungen GmbH Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:29.576Z",
+      "crawledAt": "2026-12-24T10:38:10.037Z",
       "category": "Pulizie",
       "contract": "part-time",
       "employmentType": "PART_TIME",
@@ -68,22 +68,22 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:27:50.918Z",
-      "salaryMin": 27800,
-      "salaryMax": 42400,
+      "salaryMin": 30400,
+      "salaryMax": 49000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 27800,
-          "maxValue": 42400,
+          "minValue": 30400,
+          "maxValue": 49000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Obwalden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:18:29.576Z",
+      "validThrough": "2027-01-23T10:38:10.037Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "abraxas",
-  "assembledAt": "2026-12-23T22:42:29.629Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:31:00.336Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "abraxas-5b37fc8eb754",
@@ -34,7 +34,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/tech-lead-senior-software-engineer-80-100-3554",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:19.578Z",
+      "crawledAt": "2026-12-24T10:30:55.111Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -59,17 +59,17 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "previousSlugs": [
+        "tech-lead-senior-software-engineer-80-100-abraxas-zurich-flughafen"
+      ],
       "previousSlugsByLocale": {
         "fr": [
           "tech-lead-senior-software-engineer-80-100-abraxas-zurich-flughafen"
         ]
       },
-      "previousSlugs": [
-        "tech-lead-senior-software-engineer-80-100-abraxas-zurich-flughafen"
-      ],
       "firstSeenAt": "2026-12-23T13:12:07.805Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -77,12 +77,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:42:19.578Z",
+      "validThrough": "2027-03-24T10:30:55.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/teamleiterin-quality-assurance-steuerloesungen-80-100-5961",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:19.242Z",
+      "crawledAt": "2026-12-24T10:30:54.773Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -157,7 +157,7 @@
       },
       "firstSeenAt": "2026-12-19T01:09:34.244Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -165,12 +165,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:42:19.242Z",
+      "validThrough": "2027-03-19T10:30:54.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,7 +204,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/solution-architektin-80-100-7665",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:18.905Z",
+      "crawledAt": "2026-12-24T10:30:54.433Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -242,21 +242,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T21:19:50.903Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T22:42:18.905Z",
+      "validThrough": "2027-01-28T10:30:54.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -290,7 +290,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-solution-architektin-80-100-mit-schwerpunkt-pre-sales-5436",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:18.563Z",
+      "crawledAt": "2026-12-24T10:30:54.095Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -350,21 +350,21 @@
         ]
       },
       "firstSeenAt": "2026-08-27T01:00:11.845Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:42:18.563Z",
+      "validThrough": "2027-01-23T10:30:54.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -398,7 +398,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-architektin-im-steuerbereich-80-100-7657",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:18.225Z",
+      "crawledAt": "2026-12-24T10:30:53.755Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -455,21 +455,21 @@
         ]
       },
       "firstSeenAt": "2026-08-25T20:16:00.058Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:42:18.225Z",
+      "validThrough": "2027-01-23T10:30:53.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -503,7 +503,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/servicenow-ki-solutions-engineer-80-100-4299",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:17.889Z",
+      "crawledAt": "2026-12-24T10:30:53.417Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -566,21 +566,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:21:13.385Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:42:17.889Z",
+      "validThrough": "2027-02-03T10:30:53.417Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -614,7 +614,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-software-engineer-80-100-3466",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:17.542Z",
+      "crawledAt": "2026-12-24T10:30:53.077Z",
       "needsRetranslation": true,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -652,7 +652,7 @@
       },
       "firstSeenAt": "2026-12-22T21:09:03.994Z",
       "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMax": 159000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -660,12 +660,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 92000,
-          "maxValue": 156500,
+          "maxValue": 159000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:42:17.542Z",
+      "validThrough": "2027-03-23T10:30:53.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -699,7 +699,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-servicenow-ki-engineer-80-100-3295",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:17.204Z",
+      "crawledAt": "2026-12-24T10:30:52.738Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -755,7 +755,7 @@
       },
       "firstSeenAt": "2026-11-05T09:21:12.420Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -763,12 +763,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:42:17.204Z",
+      "validThrough": "2027-02-03T10:30:52.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -802,7 +802,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-projektleitung-im-bereich-steuerloesungen-80-100-5979",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:16.863Z",
+      "crawledAt": "2026-12-24T10:30:52.397Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -862,7 +862,7 @@
       },
       "firstSeenAt": "2026-09-02T13:54:34.142Z",
       "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMax": 159000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -870,12 +870,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 92000,
-          "maxValue": 156500,
+          "maxValue": 159000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:42:16.863Z",
+      "validThrough": "2027-01-23T10:30:52.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -909,7 +909,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/security-engineer-im-oeffentlichen-sektor-80-100-5620",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:16.524Z",
+      "crawledAt": "2026-12-24T10:30:52.057Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -948,21 +948,21 @@
         ]
       },
       "firstSeenAt": "2026-12-22T21:09:02.952Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:42:16.524Z",
+      "validThrough": "2027-03-23T10:30:52.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -996,7 +996,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/release-train-engineer-rte-nach-safe-80-100-4351",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:16.187Z",
+      "crawledAt": "2026-12-24T10:30:51.709Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1029,21 +1029,21 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:09:31.511Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:42:16.187Z",
+      "validThrough": "2027-03-19T10:30:51.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1077,7 +1077,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/leiterin-solution-architektur-fokus-pre-sales-80-100-8982",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:15.843Z",
+      "crawledAt": "2026-12-24T10:30:51.365Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1117,7 +1117,7 @@
       },
       "firstSeenAt": "2026-12-02T14:57:56.677Z",
       "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMax": 159000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1125,12 +1125,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 92000,
-          "maxValue": 156500,
+          "maxValue": 159000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:42:15.843Z",
+      "validThrough": "2027-03-03T10:30:51.365Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1164,7 +1164,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/it-operation-engineer-kmu-kunden-80-100-5463",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:15.499Z",
+      "crawledAt": "2026-12-24T10:30:51.024Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1198,21 +1198,21 @@
         ]
       },
       "firstSeenAt": "2026-10-15T09:26:45.124Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:42:15.499Z",
+      "validThrough": "2027-01-23T10:30:51.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1246,7 +1246,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/ict-system-engineer-windows-backend-80-100-4828",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:15.160Z",
+      "crawledAt": "2026-12-24T10:30:50.685Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1272,21 +1272,21 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "firstSeenAt": "2026-12-22T21:09:01.575Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:42:15.160Z",
+      "validThrough": "2027-03-23T10:30:50.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1320,7 +1320,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/ict-system-engineer-mit-wafidp-erfahrung-80-100-7111",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:14.823Z",
+      "crawledAt": "2026-12-24T10:30:50.344Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1354,21 +1354,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:57:55.765Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:42:14.823Z",
+      "validThrough": "2027-03-03T10:30:50.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1402,7 +1402,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/data-plattform-engineer-80-100-9445",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:14.483Z",
+      "crawledAt": "2026-12-24T10:30:50.002Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1442,21 +1442,21 @@
         ]
       },
       "firstSeenAt": "2026-12-22T21:09:00.857Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:42:14.483Z",
+      "validThrough": "2027-03-23T10:30:50.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1490,7 +1490,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/business-analystin-80-100-1448",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:14.144Z",
+      "crawledAt": "2026-12-24T10:30:49.657Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1546,21 +1546,21 @@
         ]
       },
       "firstSeenAt": "2026-08-19T21:33:54.498Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:42:14.144Z",
+      "validThrough": "2027-01-23T10:30:49.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1594,7 +1594,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/business-analyst-80-100-6904",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:13.794Z",
+      "crawledAt": "2026-12-24T10:30:49.313Z",
       "needsRetranslation": true,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1619,7 +1619,9 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
-      "firstSeenAt": "2026-12-23T13:12:01.613Z",
+      "previousSlugs": [
+        "business-analyst-80-100-abraxas-st-gallen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "business-analyst-80-100-abraxas-st-gallen"
@@ -1628,24 +1630,22 @@
           "business-analyst-80-100-abraxas-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "business-analyst-80-100-abraxas-st-gallen"
-      ],
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "firstSeenAt": "2026-12-23T13:12:01.613Z",
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:42:13.794Z",
+      "validThrough": "2027-03-24T10:30:49.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1679,7 +1679,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/business-analyst-80-100-9161",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:13.454Z",
+      "crawledAt": "2026-12-24T10:30:48.973Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1716,21 +1716,21 @@
         ]
       },
       "firstSeenAt": "2026-12-22T10:53:47.499Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:42:13.454Z",
+      "validThrough": "2027-03-23T10:30:48.973Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1764,7 +1764,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/berater-abacus-hrlohnzeiterfassung-80-100-5137",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:13.116Z",
+      "crawledAt": "2026-12-24T10:30:48.631Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1804,21 +1804,21 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:19:54.997Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:42:13.116Z",
+      "validThrough": "2027-02-22T10:30:48.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1852,7 +1852,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikationsmanagerin-80-100-mit-steuererfahrung-7341",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:12.778Z",
+      "crawledAt": "2026-12-24T10:30:48.292Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1896,21 +1896,21 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:19:47.648Z",
-      "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 156500,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:42:12.778Z",
+      "validThrough": "2027-02-26T10:30:48.292Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1944,7 +1944,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikations-managerin-mit-buchhaltungserfahrung-80-100-4176",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:12.440Z",
+      "crawledAt": "2026-12-24T10:30:47.952Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1984,21 +1984,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T21:29:29.350Z",
-      "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 156500,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:42:12.440Z",
+      "validThrough": "2027-03-22T10:30:47.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2032,7 +2032,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/account-managerin-gemeinden-80-100-4025",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:12.096Z",
+      "crawledAt": "2026-12-24T10:30:47.606Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2065,21 +2065,21 @@
         ]
       },
       "firstSeenAt": "2026-10-28T20:17:55.911Z",
-      "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 156500,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T22:42:12.096Z",
+      "validThrough": "2027-01-27T10:30:47.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2113,7 +2113,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-bereichscontrollerin-80-100-9325",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:11.742Z",
+      "crawledAt": "2026-12-24T10:30:47.256Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -2154,7 +2154,7 @@
       },
       "firstSeenAt": "2026-12-19T01:09:28.022Z",
       "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMax": 159000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2162,12 +2162,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 92000,
-          "maxValue": 156500,
+          "maxValue": 159000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:42:11.742Z",
+      "validThrough": "2027-03-19T10:30:47.256Z",
       "validThroughSource": "last-observed-window"
     }
   ]

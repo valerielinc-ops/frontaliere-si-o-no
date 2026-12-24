@@ -1,7 +1,7 @@
 {
   "crawlerKey": "1a-hunkeler",
-  "assembledAt": "2026-12-23T13:12:13.415Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:30:50.791Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "1a-hunkeler-7dfb52e69867",
@@ -34,7 +34,7 @@
       "url": "https://www.1a-hunkeler.ch/menschen/offene-stellen/detail/fenster-monteur",
       "source": "1a-hunkeler Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:03.041Z",
+      "crawledAt": "2026-12-24T10:30:48.262Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -69,21 +69,21 @@
         ]
       },
       "firstSeenAt": "2026-09-21T16:03:10.340Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
+          "minValue": 75000,
+          "maxValue": 109500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:12:03.041Z",
+      "validThrough": "2027-01-23T10:30:48.262Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "valora",
-  "assembledAt": "2026-12-23T23:01:56.500Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:50:31.710Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "valora-8f50a504dbf4",
@@ -34,7 +34,7 @@
       "url": "https://career.valora.com/en/job/12939/agenturpartnerin-agenturpartner-kanton-graubunden",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.130Z",
+      "crawledAt": "2026-12-24T10:50:20.059Z",
       "addressLocality": "Graubünden",
       "addressRegion": "Graubünden",
       "streetAddress": "Graubünden",
@@ -70,21 +70,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.455Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.130Z",
+      "validThrough": "2027-01-23T10:50:20.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://career.valora.com/en/job/20001/agenturpartnerin-agenturpartner-prattigau",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.129Z",
+      "crawledAt": "2026-12-24T10:50:20.058Z",
       "addressLocality": "Graubünden",
       "addressRegion": "Graubünden",
       "streetAddress": "Graubünden",
@@ -154,21 +154,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.454Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.129Z",
+      "validThrough": "2027-01-23T10:50:20.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://career.valora.com/en/job/21161/mitarbeiter-instandhaltung-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.128Z",
+      "crawledAt": "2026-12-24T10:50:20.057Z",
       "addressLocality": "Emmenbrücke",
       "addressRegion": "Luzern",
       "streetAddress": "Neuenkirchstrasse 91",
@@ -238,21 +238,21 @@
         ]
       },
       "firstSeenAt": "2026-07-22T22:06:00.739Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
+          "minValue": 75000,
+          "maxValue": 109500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:01:46.128Z",
+      "validThrough": "2027-01-23T10:50:20.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "url": "https://career.valora.com/en/job/12937/agenturpartnerin-agenturpartner-kanton-bern",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.126Z",
+      "crawledAt": "2026-12-24T10:50:20.052Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bahnhof",
@@ -323,7 +323,7 @@
       },
       "firstSeenAt": "2026-07-04T12:43:13.469Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -331,12 +331,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.126Z",
+      "validThrough": "2027-01-23T10:50:20.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -370,7 +370,7 @@
       "url": "https://career.valora.com/en/job/12938/agenturpartnerin-agenturpartner-kanton-solothurn",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.125Z",
+      "crawledAt": "2026-12-24T10:50:20.051Z",
       "addressLocality": "Solothurn",
       "addressRegion": "Solothurn",
       "streetAddress": "Bahnhof",
@@ -409,7 +409,7 @@
       },
       "firstSeenAt": "2026-07-04T12:43:13.468Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -417,12 +417,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.125Z",
+      "validThrough": "2027-01-23T10:50:20.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -456,7 +456,7 @@
       "url": "https://career.valora.com/en/job/21864/lead-expansion-lease-switzerland",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.124Z",
+      "crawledAt": "2026-12-24T10:50:20.050Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstr. 40",
@@ -489,105 +489,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.447Z",
-      "salaryMin": 65500,
-      "salaryMax": 88500,
+      "salaryMin": 75000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 65500,
-          "maxValue": 88500,
+          "minValue": 75000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:01:46.124Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "valora-838498389dab",
-      "slug": "venditore-venditore-k-chiosco-8-6-ore-valora-group-bern",
-      "slugByLocale": {
-        "it": "venditore-venditore-k-chiosco-8-6-ore-valora-group-bern",
-        "en": "seller-seller-k-kiosk-8-6-hours-valora-group-bern",
-        "de": "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern",
-        "fr": "vendeur-vendeur-k-kiosque-8-6-heures-valora-group-bern"
-      },
-      "company": "Valora Group",
-      "companyKey": "valora",
-      "companyDomain": "valora.com",
-      "title": "Verkäuferin / Verkäufer k kiosk 8,6 Std.",
-      "titleByLocale": {
-        "it": "Venditore / Venditore k chiosco 8.6 ore.",
-        "en": "Seller / Seller k kiosk 8.6 hours.",
-        "de": "Verkäuferin / Verkäufer k kiosk 8,6 Std.",
-        "fr": "Vendeur / Vendeur k kiosque 8,6 heures."
-      },
-      "description": "Ist verkaufen Deine Leidenschaft? Dann haben wir die perfekte Gelegenheit für Dich. Für unseren k kiosk in Bern suchen wir ab sofort Verstärkung für 8,6 Std./Woche im Stundenlohn . Dafür bist Du verantwortlich\n• Freundliche und professionelle Beratung und Verkauf im Bereich Food und Non-Food\n• Warenbewirtschaftung und Umsetzung der Verkaufsförderungsmassnahmen\n• Kassiertätigkeit und Abwicklung von Bestellungen\n• Attraktive Warenpräsentation und Sicherstellung eines sauberen und ordentlichen Arbeitsplatzes\n• Einhaltung und Umsetzung der gesetzlichen Standards im Verkauf Das zeichnet Dich aus\n• Zuverlässig, flexibel, motiviert und belastbar\n• Berufserfahrung im Detailhandel oder ähnlichem Bereich (Hotellerie oder Gastronomie)\n• Begeisterungsfähig und serviceorientiert\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Teamplayer mit schneller Auffassungsgabe Das bieten wir Dir\n• Teil des führenden Foodvenience-Anbieters und Glücksbringer für unsere Kundschaft zu sein\n• Weiterentwicklungsmöglichkeiten und spannende Online-Trainings auf unserer Valora Academy\n• Ein dynamisches Umfeld\n• Flexible Schichtmodelle\n• Attraktiver Abendzuschlag (20:00–23:00 Uhr) ergänzend zu Nacht-, Sonn- und Feiertagszuschlägen\n• Einen Mitarbeiterrabatt mit dem Du in unseren Stores nach Herzenslust Shoppen kannst",
-      "descriptionByLocale": {
-        "it": "Vende la tua passione? Allora abbiamo l'opportunita' perfetta per te. Per il nostro chiosco k a Berna stiamo ora cercando rinforzi per 8,6 ore / settimana nel salario orario. Sei responsabile di questo\n• Consulenza e vendita amichevoli e professionali nel campo dei prodotti alimentari e non alimentari\n• Gestione e attuazione delle misure di promozione\n• Contanti e insediamento degli ordini\n• Presentazione attraente delle merci e garantire un posto di lavoro pulito e ordinato\n• Compliance e implementazione di norme legali nelle vendite Questo ti distingue\n• Affidabile, flessibile, motivato e resistente\n• Esperienza professionale nel commercio al dettaglio o nel settore simile (hotel o catering)\n• Enthusiastic e service-oriented\n• Molto buona conoscenza del tedesco in parola e scrittura\n• Giocatore di squadra con comprensione rapida Questo è ciò che vi offriamo\n• Facendo parte del fornitore di cibo leader e il fascino fortunato per i nostri clienti\n• Ulteriori opportunità di sviluppo e formazione online emozionante presso la nostra Valora Academy\n• Un ambiente dinamico\n• Modelli a strati flessibili\n• Supplemento serale attraente (20:00 – 23:00) oltre a notte, domenica e spese di vacanza pubbliche\n• Uno sconto sui dipendenti con cui puoi acquistare nei nostri negozi al contenuto del tuo cuore",
-        "en": "Is selling your passion? Then we have the perfect opportunity for you. For our k kiosk in Bern we are now looking for reinforcements for 8.6 hours / week in the hourly wage. You are responsible for this\n• Friendly and professional advice and sales in the field of food and non-food\n• Goods management and implementation of promotion measures\n• Cash and settlement of orders\n• Attractive presentation of goods and ensuring a clean and orderly workplace\n• Compliance and implementation of legal standards in sales This distinguishes you\n• Reliable, flexible, motivated and resilient\n• Professional experience in the retail trade or similar sector (hotel or catering)\n• Enthusiastic and service-oriented\n• Very good knowledge of German in word and writing\n• Team player with fast comprehension This is what we offer you\n• Being part of the leading foodvenience provider and lucky charm for our customers\n• Further development opportunities and exciting online training at our Valora Academy\n• A dynamic environment\n• Flexible layer models\n• Attractive evening surcharge (20:00 – 23:00) in addition to night, Sunday and public holiday surcharges\n• An employee discount with which you can shop in our stores to your heart's content",
-        "de": "Ist verkaufen Deine Leidenschaft? Dann haben wir die perfekte Gelegenheit für Dich. Für unseren k kiosk in Bern suchen wir ab sofort Verstärkung für 8,6 Std./Woche im Stundenlohn . Dafür bist Du verantwortlich\n• Freundliche und professionelle Beratung und Verkauf im Bereich Food und Non-Food\n• Warenbewirtschaftung und Umsetzung der Verkaufsförderungsmassnahmen\n• Kassiertätigkeit und Abwicklung von Bestellungen\n• Attraktive Warenpräsentation und Sicherstellung eines sauberen und ordentlichen Arbeitsplatzes\n• Einhaltung und Umsetzung der gesetzlichen Standards im Verkauf Das zeichnet Dich aus\n• Zuverlässig, flexibel, motiviert und belastbar\n• Berufserfahrung im Detailhandel oder ähnlichem Bereich (Hotellerie oder Gastronomie)\n• Begeisterungsfähig und serviceorientiert\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Teamplayer mit schneller Auffassungsgabe Das bieten wir Dir\n• Teil des führenden Foodvenience-Anbieters und Glücksbringer für unsere Kundschaft zu sein\n• Weiterentwicklungsmöglichkeiten und spannende Online-Trainings auf unserer Valora Academy\n• Ein dynamisches Umfeld\n• Flexible Schichtmodelle\n• Attraktiver Abendzuschlag (20:00–23:00 Uhr) ergänzend zu Nacht-, Sonn- und Feiertagszuschlägen\n• Einen Mitarbeiterrabatt mit dem Du in unseren Stores nach Herzenslust Shoppen kannst",
-        "fr": "Vous vendez votre passion ? Alors nous avons la possibilité parfaite pour vous. Pour notre kiosque k à Berne, nous cherchons maintenant des renforts pour 8,6 heures / semaine dans le salaire horaire. Vous en êtes responsable.\n• Conseils et ventes amical et professionnel dans le domaine de l'alimentation et non alimentaire\n• Gestion des biens et mise en œuvre des mesures de promotion\n• Encaisse et règlement des commandes\n• Une présentation attrayante des biens et un lieu de travail propre et ordonné\n• Respect et application des normes juridiques en matière de vente Cela vous distingue\n• Fiabilité, flexibilité, motivation et résilience\n• Expérience professionnelle dans le commerce de détail ou le secteur similaire (hôtel ou restauration)\n• Enthousiastique et axé sur le service\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Joueur d'équipe avec une compréhension rapide C'est ce que nous vous offrons\n• Faire partie du premier fournisseur de foodvenience et le charme chanceux pour nos clients\n• Possibilités de développement et formation en ligne à notre Valora Academy\n• Un environnement dynamique\n• Modèles de couches flexibles\n• Suppléments de soirée attrayants (20:00 – 23:00) en plus des suppléments de nuit, de dimanche et de jours fériés\n• Une réduction pour les employés avec laquelle vous pouvez magasiner dans nos magasins au contenu de votre cœur"
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://career.valora.com/en/job/21148/verkauferin-verkaufer-k-kiosk-8-6-std",
-      "source": "Valora Group Dedicated Parser (Custom)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.123Z",
-      "addressLocality": "Bern",
-      "addressRegion": "Bern",
-      "streetAddress": "Murtenstrasse 1",
-      "postalCode": "3004",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Vendita",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "junior",
-      "sector": "Retail / Foodvenience",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-10",
-      "postedDate": "2026-09-10",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2538.umantis.com/Vacancies/21148/Application/CheckLogin/1?lang=ger&DesignID=10004",
-      "jobReqId": "21148",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern"
-        ],
-        "en": [
-          "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern"
-        ],
-        "fr": [
-          "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern"
-        ]
-      },
-      "firstSeenAt": "2026-10-29T14:33:01.446Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:01:46.123Z",
+      "validThrough": "2027-01-23T10:50:20.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -621,7 +537,7 @@
       "url": "https://career.valora.com/en/job/17836/agenturpartnerin-agenturpartner-region-berner-oberland",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.123Z",
+      "crawledAt": "2026-12-24T10:50:20.049Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bern",
@@ -658,7 +574,7 @@
       },
       "firstSeenAt": "2026-10-29T14:33:01.445Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -666,12 +582,96 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.123Z",
+      "validThrough": "2027-01-23T10:50:20.049Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "valora-838498389dab",
+      "slug": "venditore-venditore-k-chiosco-8-6-ore-valora-group-bern",
+      "slugByLocale": {
+        "it": "venditore-venditore-k-chiosco-8-6-ore-valora-group-bern",
+        "en": "seller-seller-k-kiosk-8-6-hours-valora-group-bern",
+        "de": "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern",
+        "fr": "vendeur-vendeur-k-kiosque-8-6-heures-valora-group-bern"
+      },
+      "company": "Valora Group",
+      "companyKey": "valora",
+      "companyDomain": "valora.com",
+      "title": "Verkäuferin / Verkäufer k kiosk 8,6 Std.",
+      "titleByLocale": {
+        "it": "Venditore / Venditore k chiosco 8.6 ore.",
+        "en": "Seller / Seller k kiosk 8.6 hours.",
+        "de": "Verkäuferin / Verkäufer k kiosk 8,6 Std.",
+        "fr": "Vendeur / Vendeur k kiosque 8,6 heures."
+      },
+      "description": "Ist verkaufen Deine Leidenschaft? Dann haben wir die perfekte Gelegenheit für Dich. Für unseren k kiosk in Bern suchen wir ab sofort Verstärkung für 8,6 Std./Woche im Stundenlohn . Dafür bist Du verantwortlich\n• Freundliche und professionelle Beratung und Verkauf im Bereich Food und Non-Food\n• Warenbewirtschaftung und Umsetzung der Verkaufsförderungsmassnahmen\n• Kassiertätigkeit und Abwicklung von Bestellungen\n• Attraktive Warenpräsentation und Sicherstellung eines sauberen und ordentlichen Arbeitsplatzes\n• Einhaltung und Umsetzung der gesetzlichen Standards im Verkauf Das zeichnet Dich aus\n• Zuverlässig, flexibel, motiviert und belastbar\n• Berufserfahrung im Detailhandel oder ähnlichem Bereich (Hotellerie oder Gastronomie)\n• Begeisterungsfähig und serviceorientiert\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Teamplayer mit schneller Auffassungsgabe Das bieten wir Dir\n• Teil des führenden Foodvenience-Anbieters und Glücksbringer für unsere Kundschaft zu sein\n• Weiterentwicklungsmöglichkeiten und spannende Online-Trainings auf unserer Valora Academy\n• Ein dynamisches Umfeld\n• Flexible Schichtmodelle\n• Attraktiver Abendzuschlag (20:00–23:00 Uhr) ergänzend zu Nacht-, Sonn- und Feiertagszuschlägen\n• Einen Mitarbeiterrabatt mit dem Du in unseren Stores nach Herzenslust Shoppen kannst",
+      "descriptionByLocale": {
+        "it": "Vende la tua passione? Allora abbiamo l'opportunita' perfetta per te. Per il nostro chiosco k a Berna stiamo ora cercando rinforzi per 8,6 ore / settimana nel salario orario. Sei responsabile di questo\n• Consulenza e vendita amichevoli e professionali nel campo dei prodotti alimentari e non alimentari\n• Gestione e attuazione delle misure di promozione\n• Contanti e insediamento degli ordini\n• Presentazione attraente delle merci e garantire un posto di lavoro pulito e ordinato\n• Compliance e implementazione di norme legali nelle vendite Questo ti distingue\n• Affidabile, flessibile, motivato e resistente\n• Esperienza professionale nel commercio al dettaglio o nel settore simile (hotel o catering)\n• Enthusiastic e service-oriented\n• Molto buona conoscenza del tedesco in parola e scrittura\n• Giocatore di squadra con comprensione rapida Questo è ciò che vi offriamo\n• Facendo parte del fornitore di cibo leader e il fascino fortunato per i nostri clienti\n• Ulteriori opportunità di sviluppo e formazione online emozionante presso la nostra Valora Academy\n• Un ambiente dinamico\n• Modelli a strati flessibili\n• Supplemento serale attraente (20:00 – 23:00) oltre a notte, domenica e spese di vacanza pubbliche\n• Uno sconto sui dipendenti con cui puoi acquistare nei nostri negozi al contenuto del tuo cuore",
+        "en": "Is selling your passion? Then we have the perfect opportunity for you. For our k kiosk in Bern we are now looking for reinforcements for 8.6 hours / week in the hourly wage. You are responsible for this\n• Friendly and professional advice and sales in the field of food and non-food\n• Goods management and implementation of promotion measures\n• Cash and settlement of orders\n• Attractive presentation of goods and ensuring a clean and orderly workplace\n• Compliance and implementation of legal standards in sales This distinguishes you\n• Reliable, flexible, motivated and resilient\n• Professional experience in the retail trade or similar sector (hotel or catering)\n• Enthusiastic and service-oriented\n• Very good knowledge of German in word and writing\n• Team player with fast comprehension This is what we offer you\n• Being part of the leading foodvenience provider and lucky charm for our customers\n• Further development opportunities and exciting online training at our Valora Academy\n• A dynamic environment\n• Flexible layer models\n• Attractive evening surcharge (20:00 – 23:00) in addition to night, Sunday and public holiday surcharges\n• An employee discount with which you can shop in our stores to your heart's content",
+        "de": "Ist verkaufen Deine Leidenschaft? Dann haben wir die perfekte Gelegenheit für Dich. Für unseren k kiosk in Bern suchen wir ab sofort Verstärkung für 8,6 Std./Woche im Stundenlohn . Dafür bist Du verantwortlich\n• Freundliche und professionelle Beratung und Verkauf im Bereich Food und Non-Food\n• Warenbewirtschaftung und Umsetzung der Verkaufsförderungsmassnahmen\n• Kassiertätigkeit und Abwicklung von Bestellungen\n• Attraktive Warenpräsentation und Sicherstellung eines sauberen und ordentlichen Arbeitsplatzes\n• Einhaltung und Umsetzung der gesetzlichen Standards im Verkauf Das zeichnet Dich aus\n• Zuverlässig, flexibel, motiviert und belastbar\n• Berufserfahrung im Detailhandel oder ähnlichem Bereich (Hotellerie oder Gastronomie)\n• Begeisterungsfähig und serviceorientiert\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Teamplayer mit schneller Auffassungsgabe Das bieten wir Dir\n• Teil des führenden Foodvenience-Anbieters und Glücksbringer für unsere Kundschaft zu sein\n• Weiterentwicklungsmöglichkeiten und spannende Online-Trainings auf unserer Valora Academy\n• Ein dynamisches Umfeld\n• Flexible Schichtmodelle\n• Attraktiver Abendzuschlag (20:00–23:00 Uhr) ergänzend zu Nacht-, Sonn- und Feiertagszuschlägen\n• Einen Mitarbeiterrabatt mit dem Du in unseren Stores nach Herzenslust Shoppen kannst",
+        "fr": "Vous vendez votre passion ? Alors nous avons la possibilité parfaite pour vous. Pour notre kiosque k à Berne, nous cherchons maintenant des renforts pour 8,6 heures / semaine dans le salaire horaire. Vous en êtes responsable.\n• Conseils et ventes amical et professionnel dans le domaine de l'alimentation et non alimentaire\n• Gestion des biens et mise en œuvre des mesures de promotion\n• Encaisse et règlement des commandes\n• Une présentation attrayante des biens et un lieu de travail propre et ordonné\n• Respect et application des normes juridiques en matière de vente Cela vous distingue\n• Fiabilité, flexibilité, motivation et résilience\n• Expérience professionnelle dans le commerce de détail ou le secteur similaire (hôtel ou restauration)\n• Enthousiastique et axé sur le service\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Joueur d'équipe avec une compréhension rapide C'est ce que nous vous offrons\n• Faire partie du premier fournisseur de foodvenience et le charme chanceux pour nos clients\n• Possibilités de développement et formation en ligne à notre Valora Academy\n• Un environnement dynamique\n• Modèles de couches flexibles\n• Suppléments de soirée attrayants (20:00 – 23:00) en plus des suppléments de nuit, de dimanche et de jours fériés\n• Une réduction pour les employés avec laquelle vous pouvez magasiner dans nos magasins au contenu de votre cœur"
+      },
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://career.valora.com/en/job/21148/verkauferin-verkaufer-k-kiosk-8-6-std",
+      "source": "Valora Group Dedicated Parser (Custom)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:50:20.049Z",
+      "addressLocality": "Bern",
+      "addressRegion": "Bern",
+      "streetAddress": "Murtenstrasse 1",
+      "postalCode": "3004",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Vendita",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "junior",
+      "sector": "Retail / Foodvenience",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-10",
+      "postedDate": "2026-09-10",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2538.umantis.com/Vacancies/21148/Application/CheckLogin/1?lang=ger&DesignID=10004",
+      "jobReqId": "21148",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern"
+        ],
+        "en": [
+          "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern"
+        ],
+        "fr": [
+          "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern"
+        ]
+      },
+      "firstSeenAt": "2026-10-29T14:33:01.446Z",
+      "salaryMin": 77500,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77500,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-23T10:50:20.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -705,7 +705,7 @@
       "url": "https://career.valora.com/en/job/18331/agenturpartnerin-agenturpartner-region-oberwallis",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.122Z",
+      "crawledAt": "2026-12-24T10:50:20.048Z",
       "addressLocality": "Wallis",
       "addressRegion": "Wallis",
       "streetAddress": "Wallis",
@@ -741,21 +741,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.445Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.122Z",
+      "validThrough": "2027-01-23T10:50:20.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -789,7 +789,7 @@
       "url": "https://career.valora.com/en/job/20004/agenturpartnerin-agenturpartner-imboden",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.121Z",
+      "crawledAt": "2026-12-24T10:50:20.047Z",
       "addressLocality": "Graubünden",
       "addressRegion": "Graubünden",
       "streetAddress": "Graubünden",
@@ -825,21 +825,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.444Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.121Z",
+      "validThrough": "2027-01-23T10:50:20.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -873,7 +873,7 @@
       "url": "https://career.valora.com/en/job/20005/agenturpartnerin-agenturpartner-sarganserland",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.121Z",
+      "crawledAt": "2026-12-24T10:50:20.046Z",
       "addressLocality": "St.Gallen",
       "addressRegion": "St.Gallen",
       "streetAddress": "St.Gallen",
@@ -909,21 +909,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.444Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.121Z",
+      "validThrough": "2027-01-23T10:50:20.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -957,7 +957,7 @@
       "url": "https://career.valora.com/en/job/20569/agenturpartnerin-agenturpartner-kanton-st-gallen",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.120Z",
+      "crawledAt": "2026-12-24T10:50:20.045Z",
       "addressLocality": "St.Gallen",
       "addressRegion": "St.Gallen",
       "streetAddress": "St.Gallen",
@@ -993,21 +993,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.443Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.120Z",
+      "validThrough": "2027-01-23T10:50:20.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1041,7 +1041,7 @@
       "url": "https://career.valora.com/en/job/21083/agenturpartnerin-agenturpartner-kanton-basel-stadt-baselland",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.119Z",
+      "crawledAt": "2026-12-24T10:50:20.044Z",
       "addressLocality": "Basel",
       "addressRegion": "Basel-Stadt",
       "streetAddress": "Bahnhof",
@@ -1079,21 +1079,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T12:43:13.466Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:01:46.119Z",
+      "validThrough": "2027-01-23T10:50:20.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1127,7 +1127,7 @@
       "url": "https://career.valora.com/en/job/21039/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.118Z",
+      "crawledAt": "2026-12-24T10:50:20.043Z",
       "addressLocality": "Uetendorf",
       "addressRegion": "Bern",
       "streetAddress": "Dorfstrasse 21",
@@ -1176,7 +1176,7 @@
       },
       "firstSeenAt": "2026-10-29T14:33:01.439Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1184,12 +1184,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:01:46.118Z",
+      "validThrough": "2027-01-23T10:50:20.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1223,7 +1223,7 @@
       "url": "https://career.valora.com/en/job/21040/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.117Z",
+      "crawledAt": "2026-12-24T10:50:20.042Z",
       "addressLocality": "Uetendorf",
       "addressRegion": "Bern",
       "streetAddress": "Dorfstrasse 21",
@@ -1245,7 +1245,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf"
+        "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf",
+        "venditore-seller-k-kiosk-10-ore-valora-group-uetendorf-67dd1a",
+        "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf-tj2cci"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1258,19 +1260,19 @@
           "venditore-seller-k-kiosk-10-ore-valora-group-uetendorf-67dd1a",
           "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf-tj2cci"
         ],
-        "fr": [
-          "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf",
+        "de": [
           "venditore-seller-k-kiosk-10-ore-valora-group-uetendorf-67dd1a",
           "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf-tj2cci"
         ],
-        "de": [
+        "fr": [
+          "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf",
           "venditore-seller-k-kiosk-10-ore-valora-group-uetendorf-67dd1a",
           "verkauferin-verkaufer-k-kiosk-10-std-valora-uetendorf-tj2cci"
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.439Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1278,12 +1280,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T23:01:46.117Z",
+      "validThrough": "2027-01-24T10:50:20.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1317,7 +1319,7 @@
       "url": "https://career.valora.com/en/job/21220/verkauferin-verkaufer-press-books-21-5-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.116Z",
+      "crawledAt": "2026-12-24T10:50:20.041Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bahnhofplatz 10",
@@ -1354,7 +1356,7 @@
       },
       "firstSeenAt": "2026-10-29T14:33:01.391Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1362,12 +1364,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T23:01:46.116Z",
+      "validThrough": "2027-01-24T10:50:20.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1401,7 +1403,7 @@
       "url": "https://career.valora.com/en/job/21622/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.115Z",
+      "crawledAt": "2026-12-24T10:50:20.040Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bubenbergplatz 11",
@@ -1438,7 +1440,7 @@
       },
       "firstSeenAt": "2026-10-29T14:33:01.390Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1446,12 +1448,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T23:01:46.115Z",
+      "validThrough": "2027-01-24T10:50:20.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1485,7 +1487,7 @@
       "url": "https://career.valora.com/en/job/21701/verkauferin-verkaufer-backwerk-24-6-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.114Z",
+      "crawledAt": "2026-12-24T10:50:20.038Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Sihlquai C5",
@@ -1534,21 +1536,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.389Z",
-      "salaryMin": 76000,
-      "salaryMax": 102500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 102500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T23:01:46.114Z",
+      "validThrough": "2027-01-24T10:50:20.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1582,7 +1584,7 @@
       "url": "https://career.valora.com/en/job/21847/verkauferin-verkaufer-press-books-22-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.111Z",
+      "crawledAt": "2026-12-24T10:50:20.037Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Bahnhofplatz 10",
@@ -1619,7 +1621,7 @@
       },
       "firstSeenAt": "2026-10-29T14:33:01.388Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1627,93 +1629,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T23:01:46.111Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "valora-52f1f28db60b",
-      "slug": "consumer-finanza-specialista-w-m-d-valora-group-zurich",
-      "slugByLocale": {
-        "it": "consumer-finanza-specialista-w-m-d-valora-group-zurich",
-        "en": "consumer-finance-specialist-w-m-d-valora-zurich",
-        "de": "consumer-finance-specialist-w-m-d-valora-zurich",
-        "fr": "consumer-finance-specialiste-w-m-d-valora-group-zurich"
-      },
-      "company": "Valora Group",
-      "companyKey": "valora",
-      "companyDomain": "valora.com",
-      "title": "Consumer Finance Specialist (w/m/d)",
-      "titleByLocale": {
-        "it": "Consumer Finanza Specialista (w/m/d)",
-        "en": "Consumer Finance Specialist (m/f/d)",
-        "de": "Consumer Finance Specialist (w/m/d)",
-        "fr": "Consumer Finance Spécialiste (w/m/d)"
-      },
-      "description": "bob Finance ist die Fintech-Einheit der Valora Schweiz AG. Wir bieten digitale, einfache und sichere Privatkreditlösungen – schnell, flexibel und papierlos. Unser Team kombiniert Finanzexpertise mit technologischem Know-how und lebt eine offene, unkomplizierte Kultur – mitten im Zentrum von Zürich Aufgaben, die Dir gefallen werden\n• Prüfung, Bearbeitung und Bewilligung von Kreditanträgen im Privatkundengeschäft\n• Durchführung von Bonitätsprüfungen und Vertragsmutationen\n• Telefonischer und schriftlicher Kontakt mit Neu- und Bestandskunden\n• Pflege und Weiterentwicklung bestehender Kundenbeziehungen\n• Sie übernehmen vielseitige administrative Aufgaben und bringen Ihre Ideen ein, um unsere Prozesse zu optimieren Voraussetzungen, die Du mitbringst\n• Kaufmännische oder gleichwertige Ausbildung\n• Erfahrung in einer strukturierten und regelgebundenen Branche – vorzugsweise im Finanzbereich, in der Konsumkreditbranche oder in der Bonitätsprüfung\n• Deutsch auf muttersprachlichem Niveau, Französisch- und/oder Italienischkenntnisse sind von Vorteil.\n• Freude am telefonischen Kundenkontakt und an schriftlicher Kommunikation\n• Hohe Kundenorientierung, Teamgeist, Zuverlässigkeit und Flexibilität\n• Exakte, selbstständige und verantwortungsbewusste Arbeitsweise\n• Sehr gute MS-Office-Kenntnisse Vorteile, die wir Dir bieten\n• Attraktive Vergütung und moderne Anstellungsbedingungen\n• Abwechslungsreiche Tätigkeit in einem dynamischen Umfeld\n• Offene Kommunikation, kurze Entscheidungswege und viel Raum für Eigeninitiative\n• Möglichkeit zu 40 % Homeoffice\n• Arbeitsplatz im Herzen von Zürich mit optimaler Anbindung an den ÖV, Restaurants und Cafés direkt vor der Tür",
-      "descriptionByLocale": {
-        "it": "bob Finance è l'unità Fintech di Valora Schweiz AG. Offriamo soluzioni di prestito personali digitali, semplici e sicure – veloci, flessibili e senza carta. Il nostro team combina competenze finanziarie con il know-how tecnologico e vive una cultura aperta e semplice – al centro dei compiti di Zurigo\n• Esame, elaborazione e approvazione delle domande di credito nel retail banking\n• Condurre controlli di credito e mutazioni contrattuali\n• Telefono e contatto scritto con clienti nuovi ed esistenti\n• Mantenere e sviluppare ulteriormente le relazioni con i clienti esistenti\n• Assumete una vasta gamma di compiti amministrativi e contribuite alle vostre idee per ottimizzare i nostri processi\n• Formazione commerciale o equivalente\n• Esperienza in un settore strutturato e regolamentato – preferibilmente nel settore finanziario, nel settore del credito al consumo o nel controllo del credito\n• Tedesco a livello nativo, la conoscenza del francese e/o italiano sono vantaggiose.\n• Delight in contatto telefonico con i clienti e comunicazione scritta\n• Alto orientamento al cliente, spirito di squadra, affidabilità e flessibilità\n• Metodi di lavoro precisi, indipendenti e responsabili\n• Molto buona conoscenza MS-Office Vantaggi che vi offriamo\n• Retribuzione attraente e condizioni di lavoro moderne\n• Variazione dell'attività in un ambiente dinamico\n• Comunicazione aperta, brevi percorsi decisionali e ampio spazio per iniziativa\n• Possibilità di 40% ufficio domestico\n• Posto di lavoro nel cuore di Zurigo con ottimi collegamenti con i mezzi pubblici, ristoranti e caffetterie proprio sulla soglia",
-        "en": "bob Finance is the Fintech unit of Valora Schweiz AG. We offer digital, simple and secure personal loan solutions – fast, flexible and paperless. Our team combines financial expertise with technological know-how and lives an open, uncomplicated culture – in the center of Zurich tasks you will enjoy\n• Examination, processing and approval of credit applications in retail banking\n• Conducting credit checks and contract mutations\n• Telephone and written contact with new and existing customers\n• Maintaining and further developing existing customer relationships\n• You take on a wide range of administrative tasks and contribute your ideas to optimize our processes\n• Commercial or equivalent training\n• Experience in a structured and regulated industry – preferably in the financial sector, in the consumer credit industry or in the credit check\n• German at native level, knowledge of French and/or Italian are advantageous.\n• Delight in telephone customer contact and written communication\n• High customer orientation, team spirit, reliability and flexibility\n• Precise, independent and responsible working methods\n• Very good MS-Office knowledge Benefits that we offer you\n• Attractive remuneration and modern employment conditions\n• Varied activity in a dynamic environment\n• Open communication, short decision-making paths and plenty of room for initiative\n• Possibility of 40% home office\n• Workplace in the heart of Zurich with optimal connections to public transport, restaurants and cafés right on the doorstep",
-        "de": "bob Finance ist die Fintech-Einheit der Valora Schweiz AG. Wir bieten digitale, einfache und sichere Privatkreditlösungen – schnell, flexibel und papierlos. Unser Team kombiniert Finanzexpertise mit technologischem Know-how und lebt eine offene, unkomplizierte Kultur – mitten im Zentrum von Zürich Aufgaben, die Dir gefallen werden\n• Prüfung, Bearbeitung und Bewilligung von Kreditanträgen im Privatkundengeschäft\n• Durchführung von Bonitätsprüfungen und Vertragsmutationen\n• Telefonischer und schriftlicher Kontakt mit Neu- und Bestandskunden\n• Pflege und Weiterentwicklung bestehender Kundenbeziehungen\n• Sie übernehmen vielseitige administrative Aufgaben und bringen Ihre Ideen ein, um unsere Prozesse zu optimieren Voraussetzungen, die Du mitbringst\n• Kaufmännische oder gleichwertige Ausbildung\n• Erfahrung in einer strukturierten und regelgebundenen Branche – vorzugsweise im Finanzbereich, in der Konsumkreditbranche oder in der Bonitätsprüfung\n• Deutsch auf muttersprachlichem Niveau, Französisch- und/oder Italienischkenntnisse sind von Vorteil.\n• Freude am telefonischen Kundenkontakt und an schriftlicher Kommunikation\n• Hohe Kundenorientierung, Teamgeist, Zuverlässigkeit und Flexibilität\n• Exakte, selbstständige und verantwortungsbewusste Arbeitsweise\n• Sehr gute MS-Office-Kenntnisse Vorteile, die wir Dir bieten\n• Attraktive Vergütung und moderne Anstellungsbedingungen\n• Abwechslungsreiche Tätigkeit in einem dynamischen Umfeld\n• Offene Kommunikation, kurze Entscheidungswege und viel Raum für Eigeninitiative\n• Möglichkeit zu 40 % Homeoffice\n• Arbeitsplatz im Herzen von Zürich mit optimaler Anbindung an den ÖV, Restaurants und Cafés direkt vor der Tür",
-        "fr": "bob Finance est l'unité Fintech de Valora Schweiz AG. Nous offrons des solutions de prêts personnels numériques, simples et sécurisées – rapides, flexibles et sans papier. Notre équipe allie expertise financière et savoir-faire technologique et vit une culture ouverte et simple – dans le centre des tâches de Zurich vous apprécierez\n• Examen, traitement et approbation des demandes de crédit dans le secteur bancaire de détail\n• Contrôles de crédit et mutations contractuelles\n• Contact téléphonique et écrit avec des clients nouveaux et existants\n• Maintenir et développer les relations client existantes\n• Vous assumez un large éventail de tâches administratives et apportez vos idées pour optimiser nos processus\n• Formation commerciale ou équivalente\n• Expérience dans une industrie structurée et réglementée – de préférence dans le secteur financier, dans l'industrie du crédit à la consommation ou dans le contrôle du crédit\n• Au niveau natif, la connaissance du français et/ou de l'italien est avantageuse.\n• Plaisir dans le téléphone contact client et communication écrite\n• Orientation client élevée, esprit d'équipe, fiabilité et flexibilité\n• Méthodes de travail précises, indépendantes et responsables\n• Très bonne connaissance MS-Office Avantages que nous vous offrons\n• Rémunération attrayante et conditions d'emploi modernes\n• Activité variée dans un environnement dynamique\n• Communication ouverte, courtes voies de décision et beaucoup de place pour l'initiative\n• Possibilité de bureau à domicile de 40%\n• Lieu de travail au cœur de Zurich avec des connexions optimales aux transports en commun, restaurants et cafés juste à côté"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://career.valora.com/en/job/22004/consumer-finance-specialist-w-m-d",
-      "source": "Valora Group Dedicated Parser (Custom)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.110Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "Zürich",
-      "streetAddress": "Hardturmstrasse 161",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Finanza",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Retail / Foodvenience",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-04",
-      "postedDate": "2026-11-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2538.umantis.com/Vacancies/22004/Application/CheckLogin/1?lang=ger&DesignID=10004",
-      "jobReqId": "22004",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "consumer-finance-specialist-w-m-d-valora-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "consumer-finance-specialist-w-m-d-valora-zurich"
-        ],
-        "fr": [
-          "consumer-finance-specialist-w-m-d-valora-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-11-05T09:18:22.532Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:01:46.110Z",
+      "validThrough": "2027-01-24T10:50:20.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1747,7 +1668,7 @@
       "url": "https://career.valora.com/en/job/22005/specialist-collections-payments-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.110Z",
+      "crawledAt": "2026-12-24T10:50:20.036Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Hardturmstrasse 161",
@@ -1780,21 +1701,102 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:18:22.530Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:01:46.110Z",
+      "validThrough": "2027-02-02T10:50:20.036Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "valora-52f1f28db60b",
+      "slug": "consumer-finanza-specialista-w-m-d-valora-group-zurich",
+      "slugByLocale": {
+        "it": "consumer-finanza-specialista-w-m-d-valora-group-zurich",
+        "en": "consumer-finance-specialist-w-m-d-valora-zurich",
+        "de": "consumer-finance-specialist-w-m-d-valora-zurich",
+        "fr": "consumer-finance-specialiste-w-m-d-valora-group-zurich"
+      },
+      "company": "Valora Group",
+      "companyKey": "valora",
+      "companyDomain": "valora.com",
+      "title": "Consumer Finance Specialist (w/m/d)",
+      "titleByLocale": {
+        "it": "Consumer Finanza Specialista (w/m/d)",
+        "en": "Consumer Finance Specialist (m/f/d)",
+        "de": "Consumer Finance Specialist (w/m/d)",
+        "fr": "Consumer Finance Spécialiste (w/m/d)"
+      },
+      "description": "bob Finance ist die Fintech-Einheit der Valora Schweiz AG. Wir bieten digitale, einfache und sichere Privatkreditlösungen – schnell, flexibel und papierlos. Unser Team kombiniert Finanzexpertise mit technologischem Know-how und lebt eine offene, unkomplizierte Kultur – mitten im Zentrum von Zürich Aufgaben, die Dir gefallen werden\n• Prüfung, Bearbeitung und Bewilligung von Kreditanträgen im Privatkundengeschäft\n• Durchführung von Bonitätsprüfungen und Vertragsmutationen\n• Telefonischer und schriftlicher Kontakt mit Neu- und Bestandskunden\n• Pflege und Weiterentwicklung bestehender Kundenbeziehungen\n• Sie übernehmen vielseitige administrative Aufgaben und bringen Ihre Ideen ein, um unsere Prozesse zu optimieren Voraussetzungen, die Du mitbringst\n• Kaufmännische oder gleichwertige Ausbildung\n• Erfahrung in einer strukturierten und regelgebundenen Branche – vorzugsweise im Finanzbereich, in der Konsumkreditbranche oder in der Bonitätsprüfung\n• Deutsch auf muttersprachlichem Niveau, Französisch- und/oder Italienischkenntnisse sind von Vorteil.\n• Freude am telefonischen Kundenkontakt und an schriftlicher Kommunikation\n• Hohe Kundenorientierung, Teamgeist, Zuverlässigkeit und Flexibilität\n• Exakte, selbstständige und verantwortungsbewusste Arbeitsweise\n• Sehr gute MS-Office-Kenntnisse Vorteile, die wir Dir bieten\n• Attraktive Vergütung und moderne Anstellungsbedingungen\n• Abwechslungsreiche Tätigkeit in einem dynamischen Umfeld\n• Offene Kommunikation, kurze Entscheidungswege und viel Raum für Eigeninitiative\n• Möglichkeit zu 40 % Homeoffice\n• Arbeitsplatz im Herzen von Zürich mit optimaler Anbindung an den ÖV, Restaurants und Cafés direkt vor der Tür",
+      "descriptionByLocale": {
+        "it": "bob Finance è l'unità Fintech di Valora Schweiz AG. Offriamo soluzioni di prestito personali digitali, semplici e sicure – veloci, flessibili e senza carta. Il nostro team combina competenze finanziarie con il know-how tecnologico e vive una cultura aperta e semplice – al centro dei compiti di Zurigo\n• Esame, elaborazione e approvazione delle domande di credito nel retail banking\n• Condurre controlli di credito e mutazioni contrattuali\n• Telefono e contatto scritto con clienti nuovi ed esistenti\n• Mantenere e sviluppare ulteriormente le relazioni con i clienti esistenti\n• Assumete una vasta gamma di compiti amministrativi e contribuite alle vostre idee per ottimizzare i nostri processi\n• Formazione commerciale o equivalente\n• Esperienza in un settore strutturato e regolamentato – preferibilmente nel settore finanziario, nel settore del credito al consumo o nel controllo del credito\n• Tedesco a livello nativo, la conoscenza del francese e/o italiano sono vantaggiose.\n• Delight in contatto telefonico con i clienti e comunicazione scritta\n• Alto orientamento al cliente, spirito di squadra, affidabilità e flessibilità\n• Metodi di lavoro precisi, indipendenti e responsabili\n• Molto buona conoscenza MS-Office Vantaggi che vi offriamo\n• Retribuzione attraente e condizioni di lavoro moderne\n• Variazione dell'attività in un ambiente dinamico\n• Comunicazione aperta, brevi percorsi decisionali e ampio spazio per iniziativa\n• Possibilità di 40% ufficio domestico\n• Posto di lavoro nel cuore di Zurigo con ottimi collegamenti con i mezzi pubblici, ristoranti e caffetterie proprio sulla soglia",
+        "en": "bob Finance is the Fintech unit of Valora Schweiz AG. We offer digital, simple and secure personal loan solutions – fast, flexible and paperless. Our team combines financial expertise with technological know-how and lives an open, uncomplicated culture – in the center of Zurich tasks you will enjoy\n• Examination, processing and approval of credit applications in retail banking\n• Conducting credit checks and contract mutations\n• Telephone and written contact with new and existing customers\n• Maintaining and further developing existing customer relationships\n• You take on a wide range of administrative tasks and contribute your ideas to optimize our processes\n• Commercial or equivalent training\n• Experience in a structured and regulated industry – preferably in the financial sector, in the consumer credit industry or in the credit check\n• German at native level, knowledge of French and/or Italian are advantageous.\n• Delight in telephone customer contact and written communication\n• High customer orientation, team spirit, reliability and flexibility\n• Precise, independent and responsible working methods\n• Very good MS-Office knowledge Benefits that we offer you\n• Attractive remuneration and modern employment conditions\n• Varied activity in a dynamic environment\n• Open communication, short decision-making paths and plenty of room for initiative\n• Possibility of 40% home office\n• Workplace in the heart of Zurich with optimal connections to public transport, restaurants and cafés right on the doorstep",
+        "de": "bob Finance ist die Fintech-Einheit der Valora Schweiz AG. Wir bieten digitale, einfache und sichere Privatkreditlösungen – schnell, flexibel und papierlos. Unser Team kombiniert Finanzexpertise mit technologischem Know-how und lebt eine offene, unkomplizierte Kultur – mitten im Zentrum von Zürich Aufgaben, die Dir gefallen werden\n• Prüfung, Bearbeitung und Bewilligung von Kreditanträgen im Privatkundengeschäft\n• Durchführung von Bonitätsprüfungen und Vertragsmutationen\n• Telefonischer und schriftlicher Kontakt mit Neu- und Bestandskunden\n• Pflege und Weiterentwicklung bestehender Kundenbeziehungen\n• Sie übernehmen vielseitige administrative Aufgaben und bringen Ihre Ideen ein, um unsere Prozesse zu optimieren Voraussetzungen, die Du mitbringst\n• Kaufmännische oder gleichwertige Ausbildung\n• Erfahrung in einer strukturierten und regelgebundenen Branche – vorzugsweise im Finanzbereich, in der Konsumkreditbranche oder in der Bonitätsprüfung\n• Deutsch auf muttersprachlichem Niveau, Französisch- und/oder Italienischkenntnisse sind von Vorteil.\n• Freude am telefonischen Kundenkontakt und an schriftlicher Kommunikation\n• Hohe Kundenorientierung, Teamgeist, Zuverlässigkeit und Flexibilität\n• Exakte, selbstständige und verantwortungsbewusste Arbeitsweise\n• Sehr gute MS-Office-Kenntnisse Vorteile, die wir Dir bieten\n• Attraktive Vergütung und moderne Anstellungsbedingungen\n• Abwechslungsreiche Tätigkeit in einem dynamischen Umfeld\n• Offene Kommunikation, kurze Entscheidungswege und viel Raum für Eigeninitiative\n• Möglichkeit zu 40 % Homeoffice\n• Arbeitsplatz im Herzen von Zürich mit optimaler Anbindung an den ÖV, Restaurants und Cafés direkt vor der Tür",
+        "fr": "bob Finance est l'unité Fintech de Valora Schweiz AG. Nous offrons des solutions de prêts personnels numériques, simples et sécurisées – rapides, flexibles et sans papier. Notre équipe allie expertise financière et savoir-faire technologique et vit une culture ouverte et simple – dans le centre des tâches de Zurich vous apprécierez\n• Examen, traitement et approbation des demandes de crédit dans le secteur bancaire de détail\n• Contrôles de crédit et mutations contractuelles\n• Contact téléphonique et écrit avec des clients nouveaux et existants\n• Maintenir et développer les relations client existantes\n• Vous assumez un large éventail de tâches administratives et apportez vos idées pour optimiser nos processus\n• Formation commerciale ou équivalente\n• Expérience dans une industrie structurée et réglementée – de préférence dans le secteur financier, dans l'industrie du crédit à la consommation ou dans le contrôle du crédit\n• Au niveau natif, la connaissance du français et/ou de l'italien est avantageuse.\n• Plaisir dans le téléphone contact client et communication écrite\n• Orientation client élevée, esprit d'équipe, fiabilité et flexibilité\n• Méthodes de travail précises, indépendantes et responsables\n• Très bonne connaissance MS-Office Avantages que nous vous offrons\n• Rémunération attrayante et conditions d'emploi modernes\n• Activité variée dans un environnement dynamique\n• Communication ouverte, courtes voies de décision et beaucoup de place pour l'initiative\n• Possibilité de bureau à domicile de 40%\n• Lieu de travail au cœur de Zurich avec des connexions optimales aux transports en commun, restaurants et cafés juste à côté"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://career.valora.com/en/job/22004/consumer-finance-specialist-w-m-d",
+      "source": "Valora Group Dedicated Parser (Custom)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:50:20.036Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "Zürich",
+      "streetAddress": "Hardturmstrasse 161",
+      "postalCode": "8001",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Finanza",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Retail / Foodvenience",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-04",
+      "postedDate": "2026-11-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2538.umantis.com/Vacancies/22004/Application/CheckLogin/1?lang=ger&DesignID=10004",
+      "jobReqId": "22004",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consumer-finance-specialist-w-m-d-valora-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consumer-finance-specialist-w-m-d-valora-zurich"
+        ],
+        "fr": [
+          "consumer-finance-specialist-w-m-d-valora-zurich"
+        ]
+      },
+      "firstSeenAt": "2026-11-05T09:18:22.532Z",
+      "salaryMin": 106000,
+      "salaryMax": 225000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 106000,
+          "maxValue": 225000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-02T10:50:20.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1828,7 +1830,7 @@
       "url": "https://career.valora.com/en/job/22064/compliance-officer-legal-counsel-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.108Z",
+      "crawledAt": "2026-12-24T10:50:20.035Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstrasse 40",
@@ -1865,21 +1867,21 @@
       "localeMismatchSuppressedLen": 4160,
       "retranslationAttempts": 7,
       "firstSeenAt": "2026-11-05T09:18:22.526Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:01:46.108Z",
+      "validThrough": "2027-02-02T10:50:20.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1913,7 +1915,7 @@
       "url": "https://career.valora.com/en/job/22203/it-manager-finance-hr-applications-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.107Z",
+      "crawledAt": "2026-12-24T10:50:20.034Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstrasse 40",
@@ -1943,21 +1945,21 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:20:44.327Z",
-      "salaryMin": 99500,
-      "salaryMax": 169500,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 169500,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T23:01:46.107Z",
+      "validThrough": "2027-02-07T10:50:20.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1991,7 +1993,7 @@
       "url": "https://career.valora.com/en/job/21711/verkauferin-verkaufer-k-kiosk-20-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.106Z",
+      "crawledAt": "2026-12-24T10:50:20.033Z",
       "addressLocality": "Kandersteg",
       "addressRegion": "Bern",
       "streetAddress": "Bahnhofstrasse 7",
@@ -2030,7 +2032,7 @@
       },
       "firstSeenAt": "2026-08-18T21:37:25.993Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2038,12 +2040,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T23:01:46.106Z",
+      "validThrough": "2027-02-15T10:50:20.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2077,7 +2079,7 @@
       "url": "https://career.valora.com/en/job/21377/hr-specialist-m-w-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.105Z",
+      "crawledAt": "2026-12-24T10:50:20.032Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstrasse 40",
@@ -2107,21 +2109,21 @@
         "hr-specialist-m-w-d-valora-muttenz"
       ],
       "firstSeenAt": "2026-12-03T09:19:57.755Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T23:01:46.105Z",
+      "validThrough": "2027-03-01T10:50:20.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2155,7 +2157,7 @@
       "url": "https://career.valora.com/en/job/22288/verkauferin-verkaufer-k-kiosk-8-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.104Z",
+      "crawledAt": "2026-12-24T10:50:20.031Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Seftigenstrasse 368",
@@ -2190,7 +2192,7 @@
       },
       "firstSeenAt": "2026-09-16T23:44:47.487Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2198,118 +2200,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:46.104Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "valora-28354b539dae",
-      "slug": "magazziniere-magazziniera-100-valora-group-basel",
-      "slugByLocale": {
-        "it": "magazziniere-magazziniera-100-valora-group-basel",
-        "en": "warehouse-worker-100-valora-group-basel",
-        "de": "lageristin-lagerist-100-valora-basel",
-        "fr": "magasinier-magasiniste-100-valora-group-basel"
-      },
-      "company": "Valora Group",
-      "companyKey": "valora",
-      "companyDomain": "valora.com",
-      "title": "Lageristin / Lagerist 100%",
-      "titleByLocale": {
-        "it": "Magazziniere / Magazziniera 100%",
-        "en": "Warehouse Worker 100%",
-        "de": "Lageristin / Lagerist 100%",
-        "fr": "Magasinier / Magasiniste 100%"
-      },
-      "description": "Die Stelle ist ab sofort mit einem Pensum von 100 % im Bahnhof SBB in Basel zu besetzen. Dafür bist Du verantwortlich\n• Verantwortlich für die Lagerbewirtschaftung und Warenverteilung zu den Verkaufsstellen im Bahnhoff SBB\n• Mitarbeit beim fachgerechten Ein- und Umlagern\n• Kontrolle der Warenein- und -ausgänge\n• Förderung der Ordnung und Sauberkeit im Hauptlager Das zeichnet Dich aus\n• Abgeschlossene Grundausbildung oder eine vergleichbare Qualifikation\n• Erfahrung in einer ähnlichen Funktion von Vorteil\n• Bereitschaft auch an Sonn- und Feiertagen zu arbeiten\n• Bereitwilligkeit, Frühschichten zwischen 4:30 und 5:00 Uhr zu beginnen\n• Zuverlässigkeit, Pünktlichkeit, Belastbarkeit und hohe Dienstleistungsorientierung sowie Spass an der Arbeit im Team Das bieten wir Dir\n• Selbständige und abwechslungsreiche Tätigkeit\n• Entwicklungsmöglichkeiten\n• Dynamisches Umfeld\n• Aufgestelltes und motiviertes Team\n• Flexible Schichtmodelle",
-      "descriptionByLocale": {
-        "it": "La posizione sarà ora coperta con un carico di lavoro a tempo pieno presso la stazione SBB di Basilea.\n\nSei responsabile di questo\n\n- Responsabile della gestione del magazzino e della distribuzione delle merci ai punti vendita presso la stazione SBB\n- Partecipazione a un adeguato stoccaggio e rilocazione\n- Controllo delle merci in entrata e in uscita\n- Promuovere l'ordine e la pulizia nel magazzino principale\n\nQuesto è ciò che ti distingue\n\n- Formazione di base completata o qualifica comparabile\n- Costituisce titolo preferenziale l'esperienza in un ruolo simile\n- Disponibilità a lavorare anche la domenica e nei giorni festivi\n- Disponibilità ad iniziare i turni anticipati tra le 4:30 e le 5:00\n- Affidabilità, puntualità, resilienza e un'elevata attenzione al servizio, oltre al piacere di lavorare in squadra\n\nCiò che ti offriamo\n\n- Lavoratori autonomi e lavoro vario\n- Opportunità di sviluppo\n- Ambiente dinamico\n- Team consolidato e motivato\n- Modelli di turni flessibili",
-        "en": "The position is now to be filled with a full-time workload at SBB station in Basel.\n\nYou are responsible for this\n\n- Responsible for warehouse management and distribution of goods to the sales points at the SBB station\n- Participation in professional storage and relocation\n- Control of incoming and outgoing goods\n- Promote order and cleanliness in the main warehouse\n\nThis is what sets you apart\n\n- Completed basic training or a comparable qualification\n- Experience in a similar role is an advantage\n- Willingness to work on Sundays and public holidays\n- Willingness to start early shifts between 4:30 a.m. and 5:00 a.m\n- Reliability, punctuality, resilience and a high level of service orientation as well as fun working in a team\n\nThis is what we offer you\n\n- Independent and varied work\n- Development opportunities\n- Dynamic environment\n- Well-organized and motivated team\n- Flexible shift models",
-        "de": "Die Stelle ist ab sofort mit einem Pensum von 100 % im Bahnhof SBB in Basel zu besetzen. Dafür bist Du verantwortlich\n• Verantwortlich für die Lagerbewirtschaftung und Warenverteilung zu den Verkaufsstellen im Bahnhoff SBB\n• Mitarbeit beim fachgerechten Ein- und Umlagern\n• Kontrolle der Warenein- und -ausgänge\n• Förderung der Ordnung und Sauberkeit im Hauptlager Das zeichnet Dich aus\n• Abgeschlossene Grundausbildung oder eine vergleichbare Qualifikation\n• Erfahrung in einer ähnlichen Funktion von Vorteil\n• Bereitschaft auch an Sonn- und Feiertagen zu arbeiten\n• Bereitwilligkeit, Frühschichten zwischen 4:30 und 5:00 Uhr zu beginnen\n• Zuverlässigkeit, Pünktlichkeit, Belastbarkeit und hohe Dienstleistungsorientierung sowie Spass an der Arbeit im Team Das bieten wir Dir\n• Selbständige und abwechslungsreiche Tätigkeit\n• Entwicklungsmöglichkeiten\n• Dynamisches Umfeld\n• Aufgestelltes und motiviertes Team\n• Flexible Schichtmodelle",
-        "fr": "Le poste doit désormais être pourvu avec une charge de travail à temps plein à la gare SBB de Bâle.\n\nVous en êtes responsable\n\n- Responsable de la gestion de l'entrepôt et de la distribution des marchandises vers les points de vente à la station des SBB\n- Participation au stockage professionnel et au déménagement\n- Contrôle des marchandises entrantes et sortantes\n- Favoriser l'ordre et la propreté dans l'entrepôt principal\n\nC'est ce qui vous distingue\n\n- Formation de base complétée ou qualification comparable\n- Une expérience dans un rôle similaire est un avantage\n- Volonté de travailler les dimanches et jours fériés\n- Volonté de commencer tôt entre 4h30 et 5h00\n- Fiabilité, ponctualité, résilience, une grande attention portée au service ainsi qu'un plaisir de travailler en équipe\n\nCe que nous vous proposons\n\n- Travailleurs indépendants et travail varié\n- Opportunités de développement\n- Environnement dynamique\n- Équipe établie et motivée\n- Modèles de quarts de travail flexibles"
-      },
-      "location": "Basel",
-      "canton": "BS",
-      "url": "https://career.valora.com/en/job/22239/lageristin-lagerist-100",
-      "source": "Valora Group Dedicated Parser (Custom)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.103Z",
-      "addressLocality": "Basel",
-      "addressRegion": "Basel-Stadt",
-      "streetAddress": "Güterstr. 115",
-      "postalCode": "4001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Vendita",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "junior",
-      "sector": "Retail / Foodvenience",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-08",
-      "postedDate": "2026-12-08",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2538.umantis.com/Vacancies/22239/Application/CheckLogin/1?lang=ger&DesignID=10004",
-      "jobReqId": "22239",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione di base completata o una qualifica comparabile",
-          "Esperienza in una funzione simile è un vantaggio",
-          "Disponibilità a lavorare anche la domenica e i giorni festivi",
-          "Disponibilità a iniziare turni mattutini tra le 4:30 e le 5:00",
-          "Affidabilità, puntualità, resistenza allo stress, forte orientamento al servizio e piacere di lavorare in team"
-        ],
-        "en": [
-          "Completed basic training or an equivalent qualification",
-          "Experience in a similar role is an advantage",
-          "Willingness to work on Sundays and public holidays as well",
-          "Readiness to start early shifts between 4:30 and 5:00 a.m.",
-          "Reliability, punctuality, resilience, a high service orientation and enjoyment of working in a team"
-        ],
-        "fr": [
-          "Formation de base achevée ou une qualification comparable",
-          "L'expérience dans une fonction similaire est un atout",
-          "Disponibilité pour travailler également le dimanche et les jours fériés",
-          "Volonté de commencer des tours matinaux entre 4h30 et 5h00",
-          "Fiabilité, ponctualité, résistance à la charge, forte orientation vers le service et plaisir de travailler en équipe"
-        ]
-      },
-      "previousSlugs": [
-        "lageristin-lagerist-100-valora-basel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lageristin-lagerist-100-valora-basel"
-        ],
-        "en": [
-          "lageristin-lagerist-100-valora-basel"
-        ],
-        "fr": [
-          "lageristin-lagerist-100-valora-basel"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T12:38:21.212Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T23:01:46.103Z",
+      "validThrough": "2027-03-03T10:50:20.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2343,7 +2239,7 @@
       "url": "https://career.valora.com/en/job/22301/verkauferin-verkaufer-k-kiosk-8-6-std-woche",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.102Z",
+      "crawledAt": "2026-12-24T10:50:20.030Z",
       "addressLocality": "Oberhofen",
       "addressRegion": "Bern",
       "streetAddress": "Staatsstrasse 4",
@@ -2410,7 +2306,7 @@
       },
       "firstSeenAt": "2026-12-15T12:38:21.211Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2418,12 +2314,118 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T23:01:46.102Z",
+      "validThrough": "2027-03-08T10:50:20.030Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "valora-28354b539dae",
+      "slug": "magazziniere-magazziniera-100-valora-group-basel",
+      "slugByLocale": {
+        "it": "magazziniere-magazziniera-100-valora-group-basel",
+        "en": "warehouse-worker-100-valora-group-basel",
+        "de": "lageristin-lagerist-100-valora-basel",
+        "fr": "magasinier-magasiniste-100-valora-group-basel"
+      },
+      "company": "Valora Group",
+      "companyKey": "valora",
+      "companyDomain": "valora.com",
+      "title": "Lageristin / Lagerist 100%",
+      "titleByLocale": {
+        "it": "Magazziniere / Magazziniera 100%",
+        "en": "Warehouse Worker 100%",
+        "de": "Lageristin / Lagerist 100%",
+        "fr": "Magasinier / Magasiniste 100%"
+      },
+      "description": "Die Stelle ist ab sofort mit einem Pensum von 100 % im Bahnhof SBB in Basel zu besetzen. Dafür bist Du verantwortlich\n• Verantwortlich für die Lagerbewirtschaftung und Warenverteilung zu den Verkaufsstellen im Bahnhoff SBB\n• Mitarbeit beim fachgerechten Ein- und Umlagern\n• Kontrolle der Warenein- und -ausgänge\n• Förderung der Ordnung und Sauberkeit im Hauptlager Das zeichnet Dich aus\n• Abgeschlossene Grundausbildung oder eine vergleichbare Qualifikation\n• Erfahrung in einer ähnlichen Funktion von Vorteil\n• Bereitschaft auch an Sonn- und Feiertagen zu arbeiten\n• Bereitwilligkeit, Frühschichten zwischen 4:30 und 5:00 Uhr zu beginnen\n• Zuverlässigkeit, Pünktlichkeit, Belastbarkeit und hohe Dienstleistungsorientierung sowie Spass an der Arbeit im Team Das bieten wir Dir\n• Selbständige und abwechslungsreiche Tätigkeit\n• Entwicklungsmöglichkeiten\n• Dynamisches Umfeld\n• Aufgestelltes und motiviertes Team\n• Flexible Schichtmodelle",
+      "descriptionByLocale": {
+        "it": "La posizione sarà ora coperta con un carico di lavoro a tempo pieno presso la stazione SBB di Basilea.\n\nSei responsabile di questo\n\n- Responsabile della gestione del magazzino e della distribuzione delle merci ai punti vendita presso la stazione SBB\n- Partecipazione a un adeguato stoccaggio e rilocazione\n- Controllo delle merci in entrata e in uscita\n- Promuovere l'ordine e la pulizia nel magazzino principale\n\nQuesto è ciò che ti distingue\n\n- Formazione di base completata o qualifica comparabile\n- Costituisce titolo preferenziale l'esperienza in un ruolo simile\n- Disponibilità a lavorare anche la domenica e nei giorni festivi\n- Disponibilità ad iniziare i turni anticipati tra le 4:30 e le 5:00\n- Affidabilità, puntualità, resilienza e un'elevata attenzione al servizio, oltre al piacere di lavorare in squadra\n\nCiò che ti offriamo\n\n- Lavoratori autonomi e lavoro vario\n- Opportunità di sviluppo\n- Ambiente dinamico\n- Team consolidato e motivato\n- Modelli di turni flessibili",
+        "en": "The position is now to be filled with a full-time workload at SBB station in Basel.\n\nYou are responsible for this\n\n- Responsible for warehouse management and distribution of goods to the sales points at the SBB station\n- Participation in professional storage and relocation\n- Control of incoming and outgoing goods\n- Promote order and cleanliness in the main warehouse\n\nThis is what sets you apart\n\n- Completed basic training or a comparable qualification\n- Experience in a similar role is an advantage\n- Willingness to work on Sundays and public holidays\n- Willingness to start early shifts between 4:30 a.m. and 5:00 a.m\n- Reliability, punctuality, resilience and a high level of service orientation as well as fun working in a team\n\nThis is what we offer you\n\n- Independent and varied work\n- Development opportunities\n- Dynamic environment\n- Well-organized and motivated team\n- Flexible shift models",
+        "de": "Die Stelle ist ab sofort mit einem Pensum von 100 % im Bahnhof SBB in Basel zu besetzen. Dafür bist Du verantwortlich\n• Verantwortlich für die Lagerbewirtschaftung und Warenverteilung zu den Verkaufsstellen im Bahnhoff SBB\n• Mitarbeit beim fachgerechten Ein- und Umlagern\n• Kontrolle der Warenein- und -ausgänge\n• Förderung der Ordnung und Sauberkeit im Hauptlager Das zeichnet Dich aus\n• Abgeschlossene Grundausbildung oder eine vergleichbare Qualifikation\n• Erfahrung in einer ähnlichen Funktion von Vorteil\n• Bereitschaft auch an Sonn- und Feiertagen zu arbeiten\n• Bereitwilligkeit, Frühschichten zwischen 4:30 und 5:00 Uhr zu beginnen\n• Zuverlässigkeit, Pünktlichkeit, Belastbarkeit und hohe Dienstleistungsorientierung sowie Spass an der Arbeit im Team Das bieten wir Dir\n• Selbständige und abwechslungsreiche Tätigkeit\n• Entwicklungsmöglichkeiten\n• Dynamisches Umfeld\n• Aufgestelltes und motiviertes Team\n• Flexible Schichtmodelle",
+        "fr": "Le poste doit désormais être pourvu avec une charge de travail à temps plein à la gare SBB de Bâle.\n\nVous en êtes responsable\n\n- Responsable de la gestion de l'entrepôt et de la distribution des marchandises vers les points de vente à la station des SBB\n- Participation au stockage professionnel et au déménagement\n- Contrôle des marchandises entrantes et sortantes\n- Favoriser l'ordre et la propreté dans l'entrepôt principal\n\nC'est ce qui vous distingue\n\n- Formation de base complétée ou qualification comparable\n- Une expérience dans un rôle similaire est un avantage\n- Volonté de travailler les dimanches et jours fériés\n- Volonté de commencer tôt entre 4h30 et 5h00\n- Fiabilité, ponctualité, résilience, une grande attention portée au service ainsi qu'un plaisir de travailler en équipe\n\nCe que nous vous proposons\n\n- Travailleurs indépendants et travail varié\n- Opportunités de développement\n- Environnement dynamique\n- Équipe établie et motivée\n- Modèles de quarts de travail flexibles"
+      },
+      "location": "Basel",
+      "canton": "BS",
+      "url": "https://career.valora.com/en/job/22239/lageristin-lagerist-100",
+      "source": "Valora Group Dedicated Parser (Custom)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:50:20.030Z",
+      "addressLocality": "Basel",
+      "addressRegion": "Basel-Stadt",
+      "streetAddress": "Güterstr. 115",
+      "postalCode": "4001",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Vendita",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "junior",
+      "sector": "Retail / Foodvenience",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-08",
+      "postedDate": "2026-12-08",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2538.umantis.com/Vacancies/22239/Application/CheckLogin/1?lang=ger&DesignID=10004",
+      "jobReqId": "22239",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Formazione di base completata o una qualifica comparabile",
+          "Esperienza in una funzione simile è un vantaggio",
+          "Disponibilità a lavorare anche la domenica e i giorni festivi",
+          "Disponibilità a iniziare turni mattutini tra le 4:30 e le 5:00",
+          "Affidabilità, puntualità, resistenza allo stress, forte orientamento al servizio e piacere di lavorare in team"
+        ],
+        "en": [
+          "Completed basic training or an equivalent qualification",
+          "Experience in a similar role is an advantage",
+          "Willingness to work on Sundays and public holidays as well",
+          "Readiness to start early shifts between 4:30 and 5:00 a.m.",
+          "Reliability, punctuality, resilience, a high service orientation and enjoyment of working in a team"
+        ],
+        "fr": [
+          "Formation de base achevée ou une qualification comparable",
+          "L'expérience dans une fonction similaire est un atout",
+          "Disponibilité pour travailler également le dimanche et les jours fériés",
+          "Volonté de commencer des tours matinaux entre 4h30 et 5h00",
+          "Fiabilité, ponctualité, résistance à la charge, forte orientation vers le service et plaisir de travailler en équipe"
+        ]
+      },
+      "previousSlugs": [
+        "lageristin-lagerist-100-valora-basel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "lageristin-lagerist-100-valora-basel"
+        ],
+        "en": [
+          "lageristin-lagerist-100-valora-basel"
+        ],
+        "fr": [
+          "lageristin-lagerist-100-valora-basel"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T12:38:21.212Z",
+      "salaryMin": 74500,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 74500,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-08T10:50:20.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2457,7 +2459,7 @@
       "url": "https://career.valora.com/en/job/22305/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.089Z",
+      "crawledAt": "2026-12-24T10:50:20.019Z",
       "addressLocality": "Langendorf",
       "addressRegion": "Solothurn",
       "streetAddress": "Schulhausstrasse 2",
@@ -2494,7 +2496,7 @@
       },
       "firstSeenAt": "2026-12-15T12:38:21.174Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2502,12 +2504,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T23:01:46.089Z",
+      "validThrough": "2027-03-08T10:50:20.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2541,7 +2543,7 @@
       "url": "https://career.valora.com/en/job/22319/payroll-specialist-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.077Z",
+      "crawledAt": "2026-12-24T10:50:20.001Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstr. 40",
@@ -2603,21 +2605,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:38:21.117Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T23:01:46.077Z",
+      "validThrough": "2027-03-13T10:50:20.001Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2651,7 +2653,7 @@
       "url": "https://career.valora.com/en/job/22174/aussendienstmitarbeiter-inventuren-region-zurich-m-w-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.075Z",
+      "crawledAt": "2026-12-24T10:50:20.000Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Bahnhof",
@@ -2712,21 +2714,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:38:21.115Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:01:46.075Z",
+      "validThrough": "2027-03-14T10:50:20.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2760,7 +2762,7 @@
       "url": "https://career.valora.com/en/job/20907/sap-employee-central-payroll-consultant-w-m-d",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.073Z",
+      "crawledAt": "2026-12-24T10:50:19.998Z",
       "addressLocality": "Muttenz",
       "addressRegion": "Baselland",
       "streetAddress": "Hofackerstrasse 40",
@@ -2793,21 +2795,21 @@
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3070,
       "retranslationAttempts": 7,
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:01:46.073Z",
+      "validThrough": "2027-03-15T10:50:19.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2841,7 +2843,7 @@
       "url": "https://career.valora.com/en/job/22306/verkauferin-verkaufer-k-kiosk-20-5-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.072Z",
+      "crawledAt": "2026-12-24T10:50:19.996Z",
       "addressLocality": "Solothurn",
       "addressRegion": "Solothurn",
       "streetAddress": "Bielstrasse 109",
@@ -2878,7 +2880,7 @@
       },
       "firstSeenAt": "2026-12-03T21:19:11.213Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2886,12 +2888,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:46.072Z",
+      "validThrough": "2027-03-03T10:50:19.996Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2925,7 +2927,7 @@
       "url": "https://career.valora.com/en/job/20433/verkauferin-verkaufer-k-kiosk-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.071Z",
+      "crawledAt": "2026-12-24T10:50:19.995Z",
       "addressLocality": "Hinterkappelen",
       "addressRegion": "Bern",
       "streetAddress": "Kappelenring 2",
@@ -2962,7 +2964,7 @@
       },
       "firstSeenAt": "2026-12-18T01:26:13.644Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2970,12 +2972,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:46.071Z",
+      "validThrough": "2027-03-17T10:50:19.995Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3009,7 +3011,7 @@
       "url": "https://career.valora.com/en/job/21146/product-manager-product-development-transformation",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.042Z",
+      "crawledAt": "2026-12-24T10:50:19.955Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Hardturmstrasse 161",
@@ -3046,21 +3048,21 @@
       "localeMismatchSuppressedLen": 4972,
       "retranslationAttempts": 5,
       "firstSeenAt": "2026-12-18T01:26:13.185Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:46.042Z",
+      "validThrough": "2027-03-17T10:50:19.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3094,7 +3096,7 @@
       "url": "https://career.valora.com/en/job/22304/verkauferin-verkaufer-avec-10-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.039Z",
+      "crawledAt": "2026-12-24T10:50:19.952Z",
       "addressLocality": "Bern",
       "addressRegion": "Bern",
       "streetAddress": "Kleiner Muristalden 36",
@@ -3131,7 +3133,7 @@
       },
       "firstSeenAt": "2026-12-03T21:19:11.218Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -3139,12 +3141,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:46.039Z",
+      "validThrough": "2027-03-03T10:50:19.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3178,7 +3180,7 @@
       "url": "https://career.valora.com/en/job/22341/verkauferin-verkaufer-backwerk-24-6-std",
       "source": "Valora Group Dedicated Parser (Custom)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.038Z",
+      "crawledAt": "2026-12-24T10:50:19.951Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Zürich HB Sihlquai Passage, Sihlquai C5",
@@ -3221,134 +3223,22 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:33:01.389Z",
-      "salaryMin": 76000,
-      "salaryMax": 102500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 102500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:01:46.038Z",
+      "validThrough": "2027-03-21T10:50:19.951Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "valora-392f21491cea",
-      "slug": "addetto-a-contabilita-clienti-80-100-w-m-d-valora-group-muttenz",
-      "slugByLocale": {
-        "it": "addetto-a-contabilita-clienti-80-100-w-m-d-valora-group-muttenz",
-        "en": "accounts-receivable-clerk-80-100-w-m-d-valora-group-muttenz",
-        "de": "sachbearbeiter-debitoren-80-100-w-m-d-valora-muttenz",
-        "fr": "employe-e-comptabilite-clients-80-100-w-m-d-valora-group-muttenz"
-      },
-      "company": "Valora Group",
-      "companyKey": "valora",
-      "companyDomain": "valora.com",
-      "title": "Sachbearbeiter Debitoren 80 - 100% (w/m/d)",
-      "titleByLocale": {
-        "it": "Addetto/a contabilità clienti 80 - 100% (w/m/d)",
-        "en": "Accounts Receivable Clerk 80 - 100% (w/m/d)",
-        "de": "Sachbearbeiter Debitoren 80 - 100% (w/m/d)",
-        "fr": "Employé(e) comptabilité clients 80 - 100% (w/m/d)"
-      },
-      "description": "Aufgaben, die Dir gefallen werden\n• Selbstständige Führung und Bewirtschaftung der Debitorenbuchhaltung\n• Erfassung, Prüfung und Verbuchung von Debitorenrechnungen und Gutschriften\n• Überwachung, Zuordnung und Verbuchung der Zahlungseingänge\n• Laufende Überwachung, Abstimmung und Bereinigung offener Debitorenposten\n• Selbstständige Durchführung des Mahnwesens sowie Überwachung und Bearbeitung überfälliger Forderungen\n• Bearbeitung und Überwachung von Inkasso- und Betreibungsverfahren\n• Regelmässige Abstimmung der Debitorenkonten sowie Analyse und Klärung von Buchungsdifferenzen\n• Durchführung und revisionssichere Dokumentation der SOX-relevanten Kontrollen im Bereich der Debitorenbuchhaltung\n• Sicherstellung der vollständigen, korrekten und aktuellen Pflege der Debitorenstammdaten\n• Kompetente Bearbeitung von Kundenanfragen sowie selbstständige Abklärung und Bereinigung von Rechnungs- und Zahlungsdifferenzen\n• Unterstützung bei internen und externen Revisionen einschliesslich der Bereitstellung relevanter Unterlagen und Auskünfte\n• Aktive Mitwirkung bei der Optimierung, Standardisierung und Weiterentwicklung der Prozesse im Debitorenmanagement Voraussetzungen, die Du mitbringst\n• Erfolgreich abgeschlossene kaufmännische Ausbildung, ergänzt durch eine fachspezifische Weiterbildung im Rechnungswesen (z. B. Sachbearbeiter(in) Rechnungswesen)\n• Mehrjährige, fundierte Berufserfahrung in der Debitorenbuchhaltung, idealerweise in einem Shared Service Center oder einem grösseren, prozessorientierten Unternehmen\n• Ausgeprägtes Zahlenverständnis sowie fundierte Kenntnisse der buchhalterischen Zusammenhänge und Prozesse\n• Selbstständige, strukturierte und präzise Arbeitsweise, verbunden mit einem hohen Qualitäts- und Verantwortungsbewusstsein\n• Belastbare, zuverlässige sowie lösungs- und dienstleistungsorientierte Persönlichkeit mit ausgeprägter Hands-on-Mentalität\n• Ausgeprägte Kommunikations- und Teamfähigkeit sowie Freude an der konstruktiven Zusammenarbeit mit internen und externen Ansprechpersonen\n• Sehr gute Anwenderkenntnisse in SAP und den MS-Office-Anwendungen, insbesondere Excel und Outlook\n• Stilsichere Deutschkenntnisse in Wort und Schrift; Französischkenntnisse sind von Vorteil\n• Rasche Auffassungsgabe, ausgeprägtes analytisches Denkvermögen sowie Interesse an der kontinuierlichen Optimierung und Weiterentwicklung bestehender Prozesse Vorteile, die wir Dir bieten\n• Ein dynamisches, internationales Arbeitsumfeld mit viel Raum für Ideen und kreative Mitgestaltung\n• Vielfältige Entwicklungs- und Weiterbildungsmöglichkeiten, unter anderem durch unsere interne Valora Academy und Live-Schulungen\n• Eine unkomplizierte Unternehmenskultur mit direktem Austausch und gelebter Du-Kultur, die Innovation und Agilität fördert.\n• Spannende Projekte und abwechslungsreiche Aufgaben mit grossem Gestaltungsspielraum und hoher Eigenverantwortung\n• Geniesse attraktive Mitarbeiterrabatte bei Valora-Formaten und ausgewählten Partnern aus den Bereichen Freizeit, Sport, Gesundheit und Mobilität\n• Attraktive Anstellungsbedingungen mit eigener Pensionskasse und drei flexibel wählbaren Sparplänen\n• Flexible Arbeitszeiten mit Gleitzeit und der Möglichkeit im Homeoffice zu arbeiten",
-      "descriptionByLocale": {
-        "it": "Compiti che ti piaceranno\n\n- Gestione e amministrazione indipendenti dei crediti clienti\n- Registrazione, controllo e registrazione delle fatture e delle note di credito dei clienti\n- Monitoraggio, allocazione e contabilizzazione dei pagamenti in entrata\n- Monitoraggio continuo, riconciliazione e compensazione delle partite attive dei conti attivi\n- Implementazione indipendente del processo di sollecito nonché monitoraggio ed elaborazione dei crediti scaduti\n- Elaborazione e monitoraggio delle procedure di recupero crediti ed esecuzione forzata\n- Riconciliazione regolare dei conti dei clienti nonché analisi e chiarimento delle differenze di prenotazione\n- Implementazione e documentazione a prova di audit dei controlli rilevanti per SOX nell'area della contabilità dei clienti\n- Garantire la manutenzione completa, corretta e aggiornata dei dati anagrafici del cliente\n- Elaborazione competente delle richieste dei clienti nonché chiarimento e liquidazione indipendenti delle differenze di fatturazione e pagamento\n- Supporto con audit interni ed esterni, inclusa la fornitura di documenti e informazioni pertinenti\n- Partecipazione attiva all'ottimizzazione, alla standardizzazione e all'ulteriore sviluppo dei processi nella gestione dei crediti\n\nRequisiti che porti con te\n\n- Formazione commerciale completata con successo, integrata da corsi di perfezionamento specifici per materia in materia contabile (ad es. impiegato contabile)\n- Solida esperienza professionale pluriennale nella contabilità dei clienti, preferibilmente in un centro servizi condiviso o in un'azienda più grande e orientata ai processi\n- Forte comprensione dei numeri e conoscenza approfondita delle relazioni e dei processi contabili\n- Modo di lavorare indipendente, strutturato e preciso, unito ad un elevato senso di qualità e responsabilità\n- Personalità resiliente, affidabile, orientata alla soluzione e al servizio con una forte mentalità pratica\n- Forti capacità di comunicazione e lavoro di squadra, nonché piacere di collaborare costruttivamente con contatti interni ed esterni\n- Ottima conoscenza degli applicativi SAP e MS Office, in particolare Excel e Outlook\n- Ottima conoscenza del tedesco parlato e scritto; La conoscenza del francese costituisce titolo preferenziale\n- Rapida comprensione, forti capacità di pensiero analitico e interesse per la continua ottimizzazione e l'ulteriore sviluppo dei processi esistenti\n\nI vantaggi che ti offriamo\n\n- Un ambiente di lavoro dinamico e internazionale con ampio spazio per idee e partecipazione creativa\n- Diverse opportunità di sviluppo e formazione, anche attraverso la nostra Valora Academy interna e sessioni di formazione dal vivo\n- Una cultura aziendale lineare con scambio diretto e una cultura del 'tu' vissuto che favorisce innovazione e agilità.\n- Progetti entusiasmanti e compiti vari con grande margine di progettazione e alta responsabilità personale\n- Goditi sconti interessanti per i dipendenti nei formati Valora e partner selezionati nei settori del tempo libero, dello sport, della salute e della mobilità\n- Condizioni di lavoro attraenti con un proprio fondo pensione e tre piani di risparmio flessibili selezionabili\n- Orari di lavoro flessibili con orari flessibili e la possibilità di lavorare da casa",
-        "en": "Tasks you will enjoy\n\n- Independent management and administration of accounts receivable\n- Recording, checking and posting customer invoices and credit notes\n- Monitoring, allocation and booking of incoming payments\n- Ongoing monitoring, reconciliation and clearing of open accounts receivable items\n- Independent implementation of the dunning process as well as monitoring and processing of overdue receivables\n- Processing and monitoring of debt collection and debt enforcement procedures\n- Regular reconciliation of customer accounts as well as analysis and clarification of booking differences\n- Implementation and audit-proof documentation of SOX-relevant controls in the area of ​​accounts receivable accounting\n- Ensuring complete, correct and up-to-date maintenance of customer master data\n- Competent processing of customer inquiries as well as independent clarification and settlement of invoice and payment differences\n- Support with internal and external audits, including the provision of relevant documents and information\n- Active participation in the optimization, standardization and further development of processes in accounts receivable management\n\nRequirements that you bring with you\n\n- Successfully completed commercial training, supplemented by subject-specific further training in accounting (e.g. accounting clerk)\n- Several years of solid professional experience in accounts receivable accounting, ideally in a shared service center or a larger, process-oriented company\n- Strong understanding of numbers and in-depth knowledge of accounting relationships and processes\n- Independent, structured and precise way of working, combined with a high sense of quality and responsibility\n- Reliable, solution- and service-oriented personality with a strong hands-on mentality\n- Strong communication and teamwork skills as well as enjoyment of constructive collaboration with internal and external contacts\n- Very good user knowledge of SAP and MS Office applications, especially Excel and Outlook\n- Confident German skills, both spoken and written; French skills are an advantage\n- Quick comprehension, strong analytical thinking, and interest in the continuous optimization and further development of existing processes\n\nBenefits we offer you\n\n- A dynamic, international work environment with plenty of room for ideas and creative participation\n- Diverse development and further training opportunities, including through our internal Valora Academy and live training courses\n- An uncomplicated corporate culture with direct exchange and a practiced “you” culture that promotes innovation and agility.\n- Exciting projects and varied tasks with a lot of creative freedom and a high level of personal responsibility\n- Enjoy attractive employee discounts with Valora formats and selected partners in the areas of leisure, sport, health and mobility\n- Attractive employment conditions with your own pension fund and three flexible savings plans\n- Flexible working hours with flexitime and the option to work from home",
-        "de": "Aufgaben, die Dir gefallen werden\n• Selbstständige Führung und Bewirtschaftung der Debitorenbuchhaltung\n• Erfassung, Prüfung und Verbuchung von Debitorenrechnungen und Gutschriften\n• Überwachung, Zuordnung und Verbuchung der Zahlungseingänge\n• Laufende Überwachung, Abstimmung und Bereinigung offener Debitorenposten\n• Selbstständige Durchführung des Mahnwesens sowie Überwachung und Bearbeitung überfälliger Forderungen\n• Bearbeitung und Überwachung von Inkasso- und Betreibungsverfahren\n• Regelmässige Abstimmung der Debitorenkonten sowie Analyse und Klärung von Buchungsdifferenzen\n• Durchführung und revisionssichere Dokumentation der SOX-relevanten Kontrollen im Bereich der Debitorenbuchhaltung\n• Sicherstellung der vollständigen, korrekten und aktuellen Pflege der Debitorenstammdaten\n• Kompetente Bearbeitung von Kundenanfragen sowie selbstständige Abklärung und Bereinigung von Rechnungs- und Zahlungsdifferenzen\n• Unterstützung bei internen und externen Revisionen einschliesslich der Bereitstellung relevanter Unterlagen und Auskünfte\n• Aktive Mitwirkung bei der Optimierung, Standardisierung und Weiterentwicklung der Prozesse im Debitorenmanagement Voraussetzungen, die Du mitbringst\n• Erfolgreich abgeschlossene kaufmännische Ausbildung, ergänzt durch eine fachspezifische Weiterbildung im Rechnungswesen (z. B. Sachbearbeiter(in) Rechnungswesen)\n• Mehrjährige, fundierte Berufserfahrung in der Debitorenbuchhaltung, idealerweise in einem Shared Service Center oder einem grösseren, prozessorientierten Unternehmen\n• Ausgeprägtes Zahlenverständnis sowie fundierte Kenntnisse der buchhalterischen Zusammenhänge und Prozesse\n• Selbstständige, strukturierte und präzise Arbeitsweise, verbunden mit einem hohen Qualitäts- und Verantwortungsbewusstsein\n• Belastbare, zuverlässige sowie lösungs- und dienstleistungsorientierte Persönlichkeit mit ausgeprägter Hands-on-Mentalität\n• Ausgeprägte Kommunikations- und Teamfähigkeit sowie Freude an der konstruktiven Zusammenarbeit mit internen und externen Ansprechpersonen\n• Sehr gute Anwenderkenntnisse in SAP und den MS-Office-Anwendungen, insbesondere Excel und Outlook\n• Stilsichere Deutschkenntnisse in Wort und Schrift; Französischkenntnisse sind von Vorteil\n• Rasche Auffassungsgabe, ausgeprägtes analytisches Denkvermögen sowie Interesse an der kontinuierlichen Optimierung und Weiterentwicklung bestehender Prozesse Vorteile, die wir Dir bieten\n• Ein dynamisches, internationales Arbeitsumfeld mit viel Raum für Ideen und kreative Mitgestaltung\n• Vielfältige Entwicklungs- und Weiterbildungsmöglichkeiten, unter anderem durch unsere interne Valora Academy und Live-Schulungen\n• Eine unkomplizierte Unternehmenskultur mit direktem Austausch und gelebter Du-Kultur, die Innovation und Agilität fördert.\n• Spannende Projekte und abwechslungsreiche Aufgaben mit grossem Gestaltungsspielraum und hoher Eigenverantwortung\n• Geniesse attraktive Mitarbeiterrabatte bei Valora-Formaten und ausgewählten Partnern aus den Bereichen Freizeit, Sport, Gesundheit und Mobilität\n• Attraktive Anstellungsbedingungen mit eigener Pensionskasse und drei flexibel wählbaren Sparplänen\n• Flexible Arbeitszeiten mit Gleitzeit und der Möglichkeit im Homeoffice zu arbeiten",
-        "fr": "Des tâches que vous apprécierez\n\n- Gestion et administration indépendantes des créances clients\n- Enregistrer, vérifier et comptabiliser les factures et notes de crédit des clients\n- Suivi, allocation et comptabilisation des encaissements\n- Surveillance continue, rapprochement et compensation des comptes clients ouverts\n- Mise en œuvre indépendante du processus de relance ainsi que suivi et traitement des créances en souffrance\n- Traitement et suivi des procédures de recouvrement et de poursuite de créances\n- Réconciliation régulière des comptes clients ainsi qu'analyse et clarification des écarts de réservation\n- Mise en œuvre et documentation à l'épreuve des audits des contrôles pertinents SOX dans le domaine de la comptabilité des comptes clients\n- Assurer une maintenance complète, correcte et à jour des données de base des clients\n- Gestion compétente des demandes clients ainsi qu'une clarification et une résolution indépendantes des écarts de factures et de paiement\n- Soutien aux audits internes et externes, y compris la fourniture de documents et d'informations pertinents\n- Participation active à l'optimisation, à la normalisation et au développement des processus de gestion des comptes clients\n\nPrérequis que vous apportez\n\n- Formation commerciale terminée avec succès, complétée par une formation spécialisée complémentaire en comptabilité (par exemple, commis comptable)\n- Plusieurs années d'expérience professionnelle solide en comptabilité des clients, idéalement dans un centre de services partagés ou dans une entreprise plus grande orientée processus\n- Solide compréhension numérique ainsi qu'une solide connaissance des relations et processus comptables\n- Style de travail indépendant, structuré et précis, combiné à un haut sens de la qualité et de la responsabilité\n- Une personnalité fiable, axée sur les solutions et le service, avec une forte mentalité de travail pratique\n- Solides compétences en communication et en travail d'équipe ainsi qu'une appréciation de collaborer constructivement avec des contacts internes et externes\n- Très bonne connaissance des applications SAP et MS Office, en particulier Excel et Outlook\n- Compétences confiantes en allemand, tant à l'oral qu'à l'écrit ; Les compétences en français constituent un atout\n- Compréhension rapide, pensée analytique forte et intérêt pour l'optimisation continue et le développement continu des processus existants\n\nAvantages que nous vous offrons\n\n- Un environnement de travail dynamique et international avec beaucoup de place pour les idées et la participation créative\n- Diverses opportunités de développement et de formation continue, notamment via notre Valora Academy interne et des formations en direct\n- Une culture d'entreprise simple avec des échanges directs et une culture du « vous » pratiquée qui favorise l'innovation et l'agilité.\n- Des projets passionnants et des tâches variées avec une grande liberté de création et un haut niveau de responsabilité personnelle\n- Bénéficiez de remises collaborateurs attractives avec les formats Valora et des partenaires sélectionnés dans les domaines des loisirs, du sport, de la santé et de la mobilité\n- Des conditions de travail attractives avec votre propre caisse de pension et trois plans d'épargne flexibles\n- Horaires de travail flexibles avec horaires flexibles et possibilité de travailler à domicile"
-      },
-      "location": "Muttenz",
-      "canton": "BL",
-      "url": "https://career.valora.com/en/job/22336/sachbearbeiter-debitoren-80-100-w-m-d",
-      "source": "Valora Group Dedicated Parser (Custom)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:28.824Z",
-      "addressLocality": "Muttenz",
-      "addressRegion": "Baselland",
-      "streetAddress": "Hofackerstrasse 40",
-      "postalCode": "4132",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Finanza",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Retail / Foodvenience",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-14",
-      "postedDate": "2026-12-14",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2538.umantis.com/Vacancies/22336/Application/CheckLogin/1?lang=ger&DesignID=10004",
-      "jobReqId": "22336",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Ottima conoscenza di SAP e delle applicazioni MS Office, in particolare Excel e Outlook",
-          "Eccellenti conoscenze di tedesco parlato e scritto; conoscenze di francese sono un vantaggio",
-          "Buona capacità numerica e solide conoscenze dei collegamenti contabili e dei processi",
-          "Lavoro autonomo, strutturato e preciso, con elevato senso della qualità e di responsabilità",
-          "Personalità affidabile, orientata alle soluzioni e al servizio, con spiccata mentalità hands-on",
-          "Spiccate capacità comunicative e di team, pensiero analitico e rapida capacità di comprensione"
-        ],
-        "en": [
-          "Successfully completed commercial training plus specialist further education in accounting (e.g. accounting specialist)",
-          "Very good user knowledge of SAP and MS Office, in particular Excel and Outlook",
-          "Excellent German, spoken and written; knowledge of French is a plus",
-          "Strong numerical understanding and solid knowledge of accounting relationships and processes",
-          "Independent, structured and precise way of working with a high sense of quality and responsibility",
-          "Reliable, solution- and service-oriented personality with a pronounced hands-on mentality",
-          "Excellent communication and teamwork skills, analytical thinking and quick comprehension"
-        ],
-        "fr": [
-          "Très bonnes connaissances pratiques de SAP et des applications MS Office, en particulier Excel et Outlook",
-          "Excellentes connaissances en allemand, oral et écrit ; les connaissances en français sont un atout",
-          "Bonne compréhension des chiffres et solides connaissances des liens comptables et des processus",
-          "Méthode de travail autonome, structurée et précise, avec un élevé sens de la qualité et de la responsabilité",
-          "Personnalité fiable, orientée solutions et service, avec une forte mentalité hands-on",
-          "Excellentes capacités de communication et d'équipe, esprit d'analyse et compréhension rapide"
-        ]
-      },
-      "previousSlugs": [
-        "sachbearbeiter-debitoren-80-100-w-m-d-valora-muttenz"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-debitoren-80-100-w-m-d-valora-muttenz"
-        ],
-        "en": [
-          "sachbearbeiter-debitoren-80-100-w-m-d-valora-muttenz"
-        ],
-        "fr": [
-          "sachbearbeiter-debitoren-80-100-w-m-d-valora-muttenz"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T12:38:21.109Z",
-      "salaryMin": 107000,
-      "salaryMax": 187500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 187500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:44:28.824Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:42:05.042Z"
     }
   ]
 }

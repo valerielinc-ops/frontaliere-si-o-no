@@ -8,6 +8,7 @@ import {
   HREFLANG_FINALIZATION_MARKER_FILE,
   validateLocaleSourceHreflangContract,
 } from '../scripts/ci/locale-source-hreflang-contract.mjs';
+import { BARRIER_JOB_ELAPSED_MS, DEFAULT_DOWNLOAD_BUDGET_MS } from '../scripts/ci/exchange-hreflang-manifests.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const deploy = YAML.parse(readFileSync(resolve(ROOT, '.github/workflows/deploy.yml'), 'utf8')) as any;
@@ -97,6 +98,7 @@ describe('deferred same-run hreflang exchange', () => {
     expect(classify.run).toContain("state='already-finalized'");
     expect(exchange.if).toContain("steps.locale-source-hreflang-state.outputs.state == 'pending'");
     expect(exchange.env.HREFlANG_RUN_ID).toBe('${{ inputs.source_run_id }}');
+    expect(exchange['timeout-minutes'] * 60_000).toBeGreaterThan(BARRIER_JOB_ELAPSED_MS + DEFAULT_DOWNLOAD_BUDGET_MS);
     expect(rewrite.if).toBe(exchange.if);
     expect(validate).toBeDefined();
     expect(validate.id).toBe('validate-finalized-locale');

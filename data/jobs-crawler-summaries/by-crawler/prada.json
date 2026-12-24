@@ -1,22 +1,20 @@
 {
   "key": "prada",
   "label": "Prada Group",
-  "generatedAt": "2026-12-23T22:40:42.284Z",
+  "generatedAt": "2026-12-24T10:29:11.981Z",
   "total": 1,
   "parsed": 1,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3422,
-  "avgDurationMs": 3422,
+  "unchangedCount": 0,
+  "durationMs": 4320,
+  "avgDurationMs": 4320,
   "durationHistory": [
-    3422
+    4320
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "prada-06499e9a80c6",
       "slug": "prada-client-advisor-geneva-prada-group-geneve",
@@ -42,14 +40,14 @@
       "url": "https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/",
       "source": "Prada Group Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:40:39.019Z",
+      "crawledAt": "2026-12-24T10:29:07.781Z",
       "firstSeenAt": "2026-10-28T20:17:18.740Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 67000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "applyUrl": "https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T22:40:39.019Z",
+      "validThrough": "2027-01-27T10:29:07.781Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -60,5 +58,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

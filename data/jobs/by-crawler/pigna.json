@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pigna",
-  "assembledAt": "2026-12-23T13:44:13.971Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:08:12.216Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "pigna-2d9a1db1f809",
@@ -35,7 +35,7 @@
       "url": "https://app.reflinejobs.io/1531/0342/pub/590/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:50.775Z",
+      "crawledAt": "2026-12-24T11:08:00.461Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -54,24 +54,24 @@
       "applyUrl": "https://app.reflinejobs.io/1531/0342/pub/590/index.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T23:25:40.382Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "night-service-person-40-60-stiftung-pigna-kloten"
-        ],
-        "fr": [
-          "personnel-de-nuit-40-60-stiftung-pigna-kloten"
-        ],
-        "it": [
-          "fachperson-im-nachtdienst-40-60-pigna-kloten"
-        ]
-      },
       "previousSlugs": [
         "night-service-person-40-60-stiftung-pigna-kloten",
         "personnel-de-nuit-40-60-stiftung-pigna-kloten",
         "fachperson-im-nachtdienst-40-60-pigna-kloten"
       ],
-      "salaryMin": 54900,
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-im-nachtdienst-40-60-pigna-kloten"
+        ],
+        "en": [
+          "night-service-person-40-60-stiftung-pigna-kloten"
+        ],
+        "fr": [
+          "personnel-de-nuit-40-60-stiftung-pigna-kloten"
+        ]
+      },
+      "firstSeenAt": "2026-12-22T23:25:40.382Z",
+      "salaryMin": 54300,
       "salaryMax": 76800,
       "salarySource": "estimated",
       "baseSalary": {
@@ -79,14 +79,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54900,
+          "minValue": 54300,
           "maxValue": 76800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T13:42:50.775Z",
+      "validThrough": "2027-03-23T11:08:00.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://app.reflinejobs.io/1531/0336/pub/580/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:50.351Z",
+      "crawledAt": "2026-12-24T11:08:00.033Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -155,7 +155,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:34:08.329Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -163,14 +163,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T13:42:50.351Z",
+      "validThrough": "2027-03-17T11:08:00.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://app.reflinejobs.io/1531/0333/pub/577/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:49.917Z",
+      "crawledAt": "2026-12-24T11:07:59.601Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -239,22 +239,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:34:07.890Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T13:42:49.917Z",
+      "validThrough": "2027-03-16T11:07:59.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://app.reflinejobs.io/1531/0327/pub/568/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:49.480Z",
+      "crawledAt": "2026-12-24T11:07:59.163Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -323,7 +323,7 @@
         ]
       },
       "firstSeenAt": "2026-11-19T10:00:41.707Z",
-      "salaryMin": 54900,
+      "salaryMin": 54300,
       "salaryMax": 76800,
       "salarySource": "estimated",
       "baseSalary": {
@@ -331,14 +331,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54900,
+          "minValue": 54300,
           "maxValue": 76800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T13:42:49.480Z",
+      "validThrough": "2027-02-17T11:07:59.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -373,7 +373,7 @@
       "url": "https://app.reflinejobs.io/1531/0306/pub/524/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:49.044Z",
+      "crawledAt": "2026-12-24T11:07:58.707Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -407,7 +407,7 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:37:43.829Z",
-      "salaryMin": 82400,
+      "salaryMin": 81500,
       "salaryMax": 115200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -415,14 +415,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82400,
+          "minValue": 81500,
           "maxValue": 115200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:42:49.044Z",
+      "validThrough": "2027-01-23T11:07:58.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -457,7 +457,7 @@
       "url": "https://app.reflinejobs.io/1531/0297/pub/575/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:48.571Z",
+      "crawledAt": "2026-12-24T11:07:58.228Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -493,7 +493,7 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:22:35.517Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -501,14 +501,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T13:42:48.571Z",
+      "validThrough": "2027-03-03T11:07:58.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -543,7 +543,7 @@
       "url": "https://app.reflinejobs.io/1531/0201/pub/553/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:48.110Z",
+      "crawledAt": "2026-12-24T11:07:57.769Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -579,7 +579,7 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:35:19.690Z",
-      "salaryMin": 82400,
+      "salaryMin": 81500,
       "salaryMax": 115200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -587,14 +587,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82400,
+          "minValue": 81500,
           "maxValue": 115200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T13:42:48.110Z",
+      "validThrough": "2027-02-02T11:07:57.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -629,7 +629,7 @@
       "url": "https://app.reflinejobs.io/1531/0156/pub/583/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:47.636Z",
+      "crawledAt": "2026-12-24T11:07:57.293Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -661,7 +661,7 @@
         ]
       },
       "firstSeenAt": "2026-08-26T10:07:57.517Z",
-      "salaryMin": 82400,
+      "salaryMin": 81500,
       "salaryMax": 115200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -669,14 +669,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82400,
+          "minValue": 81500,
           "maxValue": 115200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T13:42:47.636Z",
+      "validThrough": "2027-03-18T11:07:57.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -711,7 +711,7 @@
       "url": "https://app.reflinejobs.io/1531/0138/pub/586/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:47.026Z",
+      "crawledAt": "2026-12-24T11:07:56.688Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -742,7 +742,7 @@
         ]
       },
       "firstSeenAt": "2026-09-18T23:21:23.933Z",
-      "salaryMin": 82400,
+      "salaryMin": 81500,
       "salaryMax": 115200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -750,14 +750,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82400,
+          "minValue": 81500,
           "maxValue": 115200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T13:42:47.026Z",
+      "validThrough": "2027-03-18T11:07:56.688Z",
       "validThroughSource": "last-observed-window"
     }
   ]

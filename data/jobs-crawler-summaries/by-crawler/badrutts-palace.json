@@ -1,7 +1,7 @@
 {
   "key": "badrutts-palace",
   "label": "Badrutt's Palace Hotel",
-  "generatedAt": "2026-12-23T23:24:16.975Z",
+  "generatedAt": "2026-12-24T11:09:35.393Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 2989,
-  "avgDurationMs": 2989,
+  "unchangedCount": 0,
+  "durationMs": 4296,
+  "avgDurationMs": 4296,
   "durationHistory": [
-    2989
+    4296
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "badrutts-palace-2c4d5b5f4a63",
       "slug": "direttore-of-brand-marketing-m-f-d-badrutt-s-palace-hotel-st-moritz",
@@ -38,7 +36,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8107575-director-of-brand-marketing-m-f-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:24:14.096Z",
+      "crawledAt": "2026-12-24T11:09:31.066Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -55,8 +53,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.badruttscareers.com/en-GB/jobs/8107575-director-of-brand-marketing-m-f-d",
       "firstSeenAt": "2026-07-22T12:22:28.662Z",
-      "salaryMin": 96000,
-      "salaryMax": 147500,
+      "salaryMin": 97500,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "addressRegion": "GR",
       "companyRegisteredAddress": {
@@ -72,7 +70,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:24:14.096Z",
+      "validThrough": "2027-01-23T11:09:31.066Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -94,7 +92,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8158231-assistant-head-of-technical-services-m-w-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:24:14.085Z",
+      "crawledAt": "2026-12-24T11:09:31.047Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -111,8 +109,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.badruttscareers.com/en-GB/jobs/8158231-assistant-head-of-technical-services-m-w-d",
       "firstSeenAt": "2026-08-01T11:18:35.714Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 87000,
+      "salaryMax": 140000,
       "salarySource": "estimated",
       "addressRegion": "GR",
       "companyRegisteredAddress": {
@@ -128,7 +126,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:24:14.085Z",
+      "validThrough": "2027-01-23T11:09:31.047Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -139,5 +137,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

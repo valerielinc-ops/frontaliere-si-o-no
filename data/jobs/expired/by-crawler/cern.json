@@ -130,24 +130,27 @@
     },
     "slugByLocale": {
       "it": "designer-di-supporto-elettrico-en-el-ddo-2026-274-grae-cern-geneva",
-      "en": "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland",
+      "en": "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland-113b19bb",
       "de": "elektrischer-support-designer-en-el-ddo-2026-274-grae-cern-geneva",
       "fr": "conception-de-support-electrique-en-el-ddo-2026-274-grae-cern-geneva"
     },
     "sector": "Ricerca / Scienza",
     "expiredAt": "2026-12-23T13:11:09.591Z",
-    "previousSlugs": [
-      "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland-113b19bb",
         "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland"
       ],
       "de": [
+        "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland-113b19bb",
         "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland"
       ],
       "fr": [
+        "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland-113b19bb",
         "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland"
+      ],
+      "en": [
+        "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland-113b19bb"
       ]
     },
     "postalCode": "1211",
@@ -183,6 +186,23 @@
         "path": "/fr/trouver-emploi-geneve/designer-di-supporto-elettrico-en-el-ddo-2026-274-grae-cern-geneva",
         "canton": "GE"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland-113b19bb": "GE"
+      },
+      "en": {
+        "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland-113b19bb": "GE"
+      },
+      "de": {
+        "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland-113b19bb": "GE"
+      },
+      "fr": {
+        "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland-113b19bb": "GE"
+      }
+    },
+    "previousSlugs": [
+      "electrical-support-designer-en-el-ddo-2026-274-grae-cern-geneva-geneva-switzerland"
     ]
   },
   {
@@ -11179,7 +11199,8 @@
     "sector": "Ricerca / Scienza",
     "expiredAt": "2026-10-03T09:22:03.760Z",
     "previousSlugs": [
-      "computer-security-architect-it-di-cso-2026-190-grae-cern-geneva-geneva-switzerland"
+      "computer-security-architect-it-di-cso-2026-190-grae-cern-geneva-geneva-switzerland",
+      "computer-security-architect-it-di-cso-2026-190-grae-cern-geneva"
     ],
     "previousSlugsByLocale": {
       "it": [

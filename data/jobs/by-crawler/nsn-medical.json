@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nsn-medical",
-  "assembledAt": "2026-12-23T22:40:36.310Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:29:05.067Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "nsn-medical-75557ee37143",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/750/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:31.775Z",
+      "crawledAt": "2026-12-24T10:29:00.199Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -70,7 +70,7 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:23:41.107Z",
-      "salaryMin": 73200,
+      "salaryMin": 72400,
       "salaryMax": 102400,
       "salarySource": "estimated",
       "baseSalary": {
@@ -78,14 +78,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73200,
+          "minValue": 72400,
           "maxValue": 102400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:40:31.775Z",
+      "validThrough": "2027-01-23T10:29:00.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/788/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:31.302Z",
+      "crawledAt": "2026-12-24T10:28:59.910Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -141,7 +141,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich"
+        "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich",
+        "medico-specialista-in-anestesiologia-30-50-nsn-medical-group-zurich",
+        "specialist-physician-in-anesthesiology-30-50-nsn-medical-group-zurich",
+        "medecin-specialiste-en-anesthesiologie-30-50-nsn-medical-group-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -156,20 +159,20 @@
           "specialist-physician-in-anesthesiology-30-50-nsn-medical-group-zurich",
           "medecin-specialiste-en-anesthesiologie-30-50-nsn-medical-group-zurich"
         ],
-        "fr": [
-          "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich",
+        "de": [
           "medico-specialista-in-anestesiologia-30-50-nsn-medical-group-zurich",
           "specialist-physician-in-anesthesiology-30-50-nsn-medical-group-zurich",
           "medecin-specialiste-en-anesthesiologie-30-50-nsn-medical-group-zurich"
         ],
-        "de": [
+        "fr": [
+          "facharztin-oder-facharzt-anasthesiologie-30-50-nsn-medical-zurich",
           "medico-specialista-in-anestesiologia-30-50-nsn-medical-group-zurich",
           "specialist-physician-in-anesthesiology-30-50-nsn-medical-group-zurich",
           "medecin-specialiste-en-anesthesiologie-30-50-nsn-medical-group-zurich"
         ]
       },
       "firstSeenAt": "2026-09-29T21:23:40.463Z",
-      "salaryMin": 45800,
+      "salaryMin": 45300,
       "salaryMax": 64000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -177,14 +180,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 45800,
+          "minValue": 45300,
           "maxValue": 64000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:40:31.302Z",
+      "validThrough": "2027-01-23T10:28:59.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +222,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/787/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:31.037Z",
+      "crawledAt": "2026-12-24T10:28:59.622Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -260,7 +263,7 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:29:43.771Z",
-      "salaryMin": 73200,
+      "salaryMin": 72400,
       "salaryMax": 102400,
       "salarySource": "estimated",
       "baseSalary": {
@@ -268,14 +271,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73200,
+          "minValue": 72400,
           "maxValue": 102400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:40:31.037Z",
+      "validThrough": "2027-01-23T10:28:59.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +312,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/822/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:30.534Z",
+      "crawledAt": "2026-12-24T10:28:59.355Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -344,7 +347,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T21:02:07.348Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -352,14 +355,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:40:30.534Z",
+      "validThrough": "2027-01-23T10:28:59.355Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -394,7 +397,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/828/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:30.055Z",
+      "crawledAt": "2026-12-24T10:28:59.066Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -481,7 +484,7 @@
         "medizinische-r-praxisassistent-in-oder-fachangestellte-gesundheit-100-zurich-oerlikon-nsn"
       ],
       "firstSeenAt": "2026-05-19T21:02:06.529Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -489,14 +492,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:40:30.055Z",
+      "validThrough": "2027-01-23T10:28:59.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -530,7 +533,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/836/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:29.562Z",
+      "crawledAt": "2026-12-24T10:28:58.767Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -580,7 +583,7 @@
         ]
       },
       "firstSeenAt": "2026-07-20T11:58:28.705Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -588,14 +591,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:40:29.562Z",
+      "validThrough": "2027-01-23T10:28:58.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -630,7 +633,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/843/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:29.052Z",
+      "crawledAt": "2026-12-24T10:28:58.470Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -672,7 +675,7 @@
         ]
       },
       "firstSeenAt": "2026-10-30T21:24:50.876Z",
-      "salaryMin": 82400,
+      "salaryMin": 81500,
       "salaryMax": 115200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -680,14 +683,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82400,
+          "minValue": 81500,
           "maxValue": 115200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:40:29.052Z",
+      "validThrough": "2027-01-28T10:28:58.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -721,7 +724,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/844/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:28.540Z",
+      "crawledAt": "2026-12-24T10:28:57.945Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -756,7 +759,7 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:29:38.315Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -764,14 +767,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:40:28.540Z",
+      "validThrough": "2027-02-18T10:28:57.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -805,7 +808,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/845/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:28.028Z",
+      "crawledAt": "2026-12-24T10:28:57.648Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -842,7 +845,7 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:18:36.373Z",
-      "salaryMin": 36600,
+      "salaryMin": 36200,
       "salaryMax": 51200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -850,14 +853,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 36600,
+          "minValue": 36200,
           "maxValue": 51200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:40:28.028Z",
+      "validThrough": "2027-02-23T10:28:57.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -892,7 +895,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/848/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:27.537Z",
+      "crawledAt": "2026-12-24T10:28:57.357Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -927,7 +930,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:03:22.370Z",
-      "salaryMin": 58400,
+      "salaryMin": 58800,
       "salaryMax": 73200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -935,14 +938,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58400,
+          "minValue": 58800,
           "maxValue": 73200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:40:27.537Z",
+      "validThrough": "2027-03-16T10:28:57.357Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,7 +979,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/849/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:27.060Z",
+      "crawledAt": "2026-12-24T10:28:57.079Z",
       "addressLocality": "Onkologie",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1011,7 +1014,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:03:21.893Z",
-      "salaryMin": 54900,
+      "salaryMin": 54300,
       "salaryMax": 76800,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1019,14 +1022,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54900,
+          "minValue": 54300,
           "maxValue": 76800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Onkologie",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:40:27.060Z",
+      "validThrough": "2027-03-18T10:28:57.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1061,7 +1064,7 @@
       "url": "https://recruitingapp-2884.umantis.com/Vacancies/827/Description/1",
       "source": "NSN Medical Group Dedicated Parser (Umantis listing tenant 2884)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:26.469Z",
+      "crawledAt": "2026-12-24T10:28:56.742Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1096,22 +1099,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T21:02:06.939Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:40:26.469Z",
+      "validThrough": "2027-03-22T10:28:56.742Z",
       "validThroughSource": "last-observed-window"
     }
   ]

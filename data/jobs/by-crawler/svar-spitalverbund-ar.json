@@ -1,7 +1,7 @@
 {
   "crawlerKey": "svar-spitalverbund-ar",
-  "assembledAt": "2026-12-23T22:45:40.040Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:41:22.353Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "svar-spitalverbund-ar-63f750cb75db",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/svar/job/details/4119656",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:29.972Z",
+      "crawledAt": "2026-12-24T10:41:12.445Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:29.972Z",
+      "validThrough": "2027-01-23T10:41:12.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://live.solique.ch/svar/job/details/4115992",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:29.477Z",
+      "crawledAt": "2026-12-24T10:41:12.066Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -157,22 +157,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T00:01:52.419Z",
-      "salaryMin": 81000,
-      "salaryMax": 113000,
+      "salaryMin": 80000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
+          "minValue": 80000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:45:29.477Z",
+      "validThrough": "2027-03-19T10:41:12.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +207,7 @@
       "url": "https://live.solique.ch/svar/job/details/4117406",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:29.098Z",
+      "crawledAt": "2026-12-24T10:41:11.643Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -244,22 +244,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T10:24:01.716Z",
-      "salaryMin": 81000,
-      "salaryMax": 113000,
+      "salaryMin": 80000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
+          "minValue": 80000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:45:29.098Z",
+      "validThrough": "2027-03-21T10:41:11.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -294,7 +294,7 @@
       "url": "https://live.solique.ch/svar/job/details/4071363",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:28.669Z",
+      "crawledAt": "2026-12-24T10:41:11.172Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -326,22 +326,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T10:24:01.240Z",
-      "salaryMin": 81000,
-      "salaryMax": 113000,
+      "salaryMin": 80000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
+          "minValue": 80000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:45:28.669Z",
+      "validThrough": "2027-03-21T10:41:11.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -376,7 +376,7 @@
       "url": "https://live.solique.ch/svar/job/details/4071326",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:28.166Z",
+      "crawledAt": "2026-12-24T10:41:10.726Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -411,22 +411,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T10:24:00.818Z",
-      "salaryMin": 81000,
-      "salaryMax": 113000,
+      "salaryMin": 80000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
+          "minValue": 80000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:45:28.166Z",
+      "validThrough": "2027-03-21T10:41:10.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +461,7 @@
       "url": "https://live.solique.ch/svar/job/details/4097295",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:27.789Z",
+      "crawledAt": "2026-12-24T10:41:10.291Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -497,22 +497,22 @@
           "professionnel-responsable-des-soins-intensifs-bsc-en-soins-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
         ]
       },
-      "salaryMin": 81000,
-      "salaryMax": 113000,
+      "salaryMin": 80000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
+          "minValue": 80000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:45:27.789Z",
+      "validThrough": "2027-03-24T10:41:10.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -547,7 +547,7 @@
       "url": "https://live.solique.ch/svar/job/details/4121087",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:27.371Z",
+      "crawledAt": "2026-12-24T10:41:09.885Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -587,31 +587,31 @@
         ]
       },
       "firstSeenAt": "2026-12-22T21:36:35.492Z",
-      "salaryMin": 81000,
-      "salaryMax": 113000,
+      "salaryMin": 80000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
+          "minValue": 80000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:45:27.371Z",
+      "validThrough": "2027-03-23T10:41:09.885Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "svar-spitalverbund-ar-0db4a3624a4e",
       "slug": "infermiere-a-diplomato-a-sss-in-formazione-specializzazione-in-psichiatria-m-f-d-spitalverbund-appenzell-ausserrhoden",
       "slugByLocale": {
-        "de": "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar",
         "it": "infermiere-a-diplomato-a-sss-in-formazione-specializzazione-in-psichiatria-m-f-d-spitalverbund-appenzell-ausserrhoden",
         "en": "trainee-higher-education-nurse-specialisation-in-psychiatry-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "de": "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar",
         "fr": "infirmiere-infirmier-es-en-formation-specialisation-en-psychiatrie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
@@ -619,16 +619,16 @@
       "companyDomain": "svar.ch",
       "title": "Pflegefachfrau/mann HF in Ausbildung - Vertiefung Psychiatrie (m/w/d)",
       "titleByLocale": {
-        "de": "Pflegefachfrau/mann HF in Ausbildung - Vertiefung Psychiatrie (m/w/d)",
         "it": "Infermiere/a diplomato/a SSS in formazione – Specializzazione in psichiatria (m/f/d)",
         "en": "Trainee Higher Education Nurse – Specialisation in Psychiatry (m/f/d)",
+        "de": "Pflegefachfrau/mann HF in Ausbildung - Vertiefung Psychiatrie (m/w/d)",
         "fr": "Infirmière/infirmier ES en formation - Spécialisation en psychiatrie (h/f/d)"
       },
       "description": "Deine Aufgaben\n• Du nimmst die Verantwortung für den eigenen Lernprozess wahr und reflektierst ihn.\n• Du reflektierst eigene Haltungen und setzt dich mit ethischen Fragestellungen auseinander.\n• Du kommunizierst transparent, zeitnah und vollständig.\n• Du planst Pflegeinterventionen und orientierst dich an den Pflege – und Behandlungskonzepten des Spitalverbundes.\n• Du evaluierst Wirkung und Auswirkung deiner Pflegeinterventionen und dokumentierst diese vollständig.\n• Du führst angeordnete präventive, therapeutische und diagnostische Massnahmen durch.\n• Du gestaltest die Kommunikation und Beziehung angepasst an die Bedürfnisse der Patienten/Patientinnen und Angehörigen.\n• Du gibst zeitgerechte und präzise Informationen weiter an das intra – und interprofessionelle Team über den Gesundheitszustand und –entwicklungen der Patienten/ Patientinnen.\n\nDeshalb wollen wir Dich\n• Du verfügst über eine mindestens dreijährige Grundbildung mit eidgenössischem Fähigkeitszeugnis (EFZ), einen Fachmittelschulabschluss oder die Matura.\n• Für die zweijährige Ausbildung bringst du ein eidgenössisches Fähigkeitszeugnis (EFZ) als Fachperson Gesundheit mit.\n• Du zeichnest dich durch ausgeprägte Kommunikations- und Beziehungsfähigkeiten aus.\n• Vernetztes Denken sowie ein hohes Verantwortungsbewusstsein gehören zu deinen Stärken.\n• Zudem verfügst du über physische und psychische Stabilität und bewahrst auch in anspruchsvollen Situationen einen professionellen Umgang.\n\nZusätzlich profitierst du von\n\nEintritt: 15. September 2027",
       "descriptionByLocale": {
-        "de": "Deine Aufgaben\n• Du nimmst die Verantwortung für den eigenen Lernprozess wahr und reflektierst ihn.\n• Du reflektierst eigene Haltungen und setzt dich mit ethischen Fragestellungen auseinander.\n• Du kommunizierst transparent, zeitnah und vollständig.\n• Du planst Pflegeinterventionen und orientierst dich an den Pflege – und Behandlungskonzepten des Spitalverbundes.\n• Du evaluierst Wirkung und Auswirkung deiner Pflegeinterventionen und dokumentierst diese vollständig.\n• Du führst angeordnete präventive, therapeutische und diagnostische Massnahmen durch.\n• Du gestaltest die Kommunikation und Beziehung angepasst an die Bedürfnisse der Patienten/Patientinnen und Angehörigen.\n• Du gibst zeitgerechte und präzise Informationen weiter an das intra – und interprofessionelle Team über den Gesundheitszustand und –entwicklungen der Patienten/ Patientinnen.\n\nDeshalb wollen wir Dich\n• Du verfügst über eine mindestens dreijährige Grundbildung mit eidgenössischem Fähigkeitszeugnis (EFZ), einen Fachmittelschulabschluss oder die Matura.\n• Für die zweijährige Ausbildung bringst du ein eidgenössisches Fähigkeitszeugnis (EFZ) als Fachperson Gesundheit mit.\n• Du zeichnest dich durch ausgeprägte Kommunikations- und Beziehungsfähigkeiten aus.\n• Vernetztes Denken sowie ein hohes Verantwortungsbewusstsein gehören zu deinen Stärken.\n• Zudem verfügst du über physische und psychische Stabilität und bewahrst auch in anspruchsvollen Situationen einen professionellen Umgang.\n\nZusätzlich profitierst du von\n\nEintritt: 15. September 2027",
         "it": "I tuoi compiti\n• Si assume la responsabilità del proprio processo di apprendimento e rifletterlo.\n• Voi riflettete sui vostri atteggiamenti e sulle questioni etiche.\n• Comunica in modo trasparente, tempestivo e completo.\n• Pianifichi interventi di cura e ti orienti ai concetti di cura e trattamento dell'associazione ospedaliera.\n• Valutate l'impatto e l'impatto dei vostri interventi di cura e li documentate completamente.\n• Si eseguono misure preventive, terapeutiche e diagnostiche ordinate.\n• Progetta la comunicazione e la relazione adattati alle esigenze dei pazienti e dei parenti.\n• Fornisci informazioni tempestive e precise al team intra- e interprofessionale sullo stato e lo sviluppo della salute dei pazienti.\n\nPer questo ti vogliamo\n• Hai almeno tre anni di istruzione di base con un certificato federale svizzero di competenza (EFZ), una scuola secondaria o la Matura.\n• Per la formazione di due anni, si porterà un certificato di salute federale di competenza (EFZ).\n• Sei caratterizzato da forti capacità di comunicazione e di relazione.\n• Il pensiero in rete e un alto senso di responsabilità sono tra i vostri punti di forza.\n• Inoltre, avete stabilità fisica e psicologica e mantenere un approccio professionale anche in situazioni difficili.\n\nInoltre, si beneficia di\n\nIngresso: 15. settembre 2027",
         "en": "Your tasks\n• You take responsibility for your own learning process and reflect on it.\n• You reflect on your own attitudes and engage with ethical questions.\n• You communicate transparently, promptly, and completely.\n• You plan nursing interventions and orient yourself to the care and treatment concepts of the hospital network.\n• You evaluate the impact and impact of your care interventions and document them fully.\n• You carry out prescribed preventive, therapeutic, and diagnostic measures.\n• You shape communication and relationships tailored to the needs of patients.\n• You provide timely and precise information to the intra- and interprofessional team about the health status and development of patients.\n\nThat's why we want you\n• You have at least three years of basic education with a federal certificate of competence (EFZ), a vocational secondary school diploma, or the Matura.\n• For the two-year training, you bring a federal certificate of competence (EFZ) as a health professional.\n• You are characterized by strong communication and relationship skills.\n• Connected thinking and a strong sense of responsibility are among your strengths.\n• In addition, you possess physical and mental stability and maintain professional conduct even in demanding situations.\n\nAdditionally, you benefit from\n\nAdmission: September 15, 2027",
+        "de": "Deine Aufgaben\n• Du nimmst die Verantwortung für den eigenen Lernprozess wahr und reflektierst ihn.\n• Du reflektierst eigene Haltungen und setzt dich mit ethischen Fragestellungen auseinander.\n• Du kommunizierst transparent, zeitnah und vollständig.\n• Du planst Pflegeinterventionen und orientierst dich an den Pflege – und Behandlungskonzepten des Spitalverbundes.\n• Du evaluierst Wirkung und Auswirkung deiner Pflegeinterventionen und dokumentierst diese vollständig.\n• Du führst angeordnete präventive, therapeutische und diagnostische Massnahmen durch.\n• Du gestaltest die Kommunikation und Beziehung angepasst an die Bedürfnisse der Patienten/Patientinnen und Angehörigen.\n• Du gibst zeitgerechte und präzise Informationen weiter an das intra – und interprofessionelle Team über den Gesundheitszustand und –entwicklungen der Patienten/ Patientinnen.\n\nDeshalb wollen wir Dich\n• Du verfügst über eine mindestens dreijährige Grundbildung mit eidgenössischem Fähigkeitszeugnis (EFZ), einen Fachmittelschulabschluss oder die Matura.\n• Für die zweijährige Ausbildung bringst du ein eidgenössisches Fähigkeitszeugnis (EFZ) als Fachperson Gesundheit mit.\n• Du zeichnest dich durch ausgeprägte Kommunikations- und Beziehungsfähigkeiten aus.\n• Vernetztes Denken sowie ein hohes Verantwortungsbewusstsein gehören zu deinen Stärken.\n• Zudem verfügst du über physische und psychische Stabilität und bewahrst auch in anspruchsvollen Situationen einen professionellen Umgang.\n\nZusätzlich profitierst du von\n\nEintritt: 15. September 2027",
         "fr": "Vos tâches\n• Tu prends la responsabilité de ton propre processus d'apprentissage et tu y réfléchis.\n• Vous réfléchissez à vos propres attitudes et vous engagez sur des questions éthiques.\n• Vous communiquez de manière transparente, rapide et complète.\n• Vous planifiez les interventions infirmières et vous orientez vers les concepts de soins et de traitement du réseau hospitalier.\n• Vous évaluez l'impact et l'impact de vos interventions de soins et les documentez complètement.\n• Vous effectuez des mesures préventives, thérapeutiques et diagnostiques prescrites.\n• Vous façonnez la communication et les relations adaptées aux besoins des patients.\n• Vous fournissez des informations précises et en temps utile à l'équipe intraprofessionnelle et interprofessionnelle sur l'état de santé et l'évolution des patients.\n\nC'est pour ça qu'on te veut\n• Vous avez au moins trois ans d'éducation de base avec un certificat fédéral de compétence (EFZ), un diplôme d'études secondaires professionnelles ou la Matura.\n• Pour la formation de deux ans, vous apportez un certificat fédéral de compétence (EFZ) en tant que professionnel de santé.\n• Vous vous caractérisez par de solides compétences en communication et en relation.\n• La pensée connectée et un fort sens des responsabilités comptent parmi vos points forts.\n• De plus, vous possédez une stabilité physique et mentale et maintenez une conduite professionnelle même dans des situations exigeantes.\n\nDe plus, vous bénéficiez de\n\nAdmission : 15 septembre 2027"
       },
       "needsRetranslation": false,
@@ -637,7 +637,7 @@
       "url": "https://live.solique.ch/svar/job/details/4121781",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:26.994Z",
+      "crawledAt": "2026-12-24T10:41:09.467Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -657,6 +657,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "externalId": "4121781",
+      "previousSlugs": [
+        "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar",
@@ -666,36 +670,32 @@
           "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
           "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
         ],
+        "de": [
+          "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
         "fr": [
           "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
           "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
-        ],
-        "de": [
-          "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
         ]
       },
-      "previousSlugs": [
-        "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
-      ],
-      "salaryMin": 72000,
-      "salaryMax": 101000,
+      "firstSeenAt": "2026-10-27T09:21:52.115Z",
+      "salaryMin": 69000,
+      "salaryMax": 98000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 101000,
+          "minValue": 69000,
+          "maxValue": 98000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:45:26.994Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-27T09:21:52.115Z"
+      "validThrough": "2027-01-25T10:41:09.467Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "svar-spitalverbund-ar-7e3d01351bde",
@@ -711,16 +711,16 @@
       "companyDomain": "svar.ch",
       "title": "MPA / Arztsekretärin (m/w/d)",
       "titleByLocale": {
-        "de": "MPA / Arztsekretärin (m/w/d)",
         "it": "MPA / Segretario medico (m/f/d)",
         "en": "MPA / Medical Secretary (m/f/d)",
+        "de": "MPA / Arztsekretärin (m/w/d)",
         "fr": "MPA / Secrétaire médical (h/f/d)"
       },
       "description": "Deine Aufgaben\n• Fachlich kompetente und organisatorische Unterstützung von ärztlichen und psychologischen Mitarbeitenden\n• Schreiben/Redigieren von medizinischen Berichten und Korrespondenz, Leistungserfassung\n• Zusammenarbeit mit administrativen internen und externen Stellen, sowie Zuweisenden\n• Organisation und Ausführung der laufenden Sekretariatsaufgaben (Telefon/Post, Koordination/Triage, Protokollführung, etc.)\n• Bestellwesen, inkl. Medikamentenbestellungen in ärztlicher Zusammenarbeit\n• Controlling von Patientenbewegungen und Berichtwesen, inkl. Falladministration\n• Ferienvertretungen\n\nDein Profil\n• Grundausbildung im medizinischen Bereich, als MPA idealerweise mit abgeschlossener Weiterbildung als Medizinische Sekretärin\n• Mehrjährige Berufserfahrung im medizinischen Bereich erwünscht\n• Sehr gutes, stilsicheres Deutsch in Wort und Schrift\n• Fundierte IT-Anwenderkenntnisse (KIS, MS-Office)\n• Flexible, belastbare und teamfähige Persönlichkeit mit Verantwortungsbewusstsein, hoher Sozialkompetenz, kommunikativen Fähigkeiten, freundlichem Auftreten\n• Genaue, speditive und selbständige Arbeitsweise\n\nZusätzlich profitierst Du von\n\nEintritt: 03. Dezember 2026",
       "descriptionByLocale": {
-        "de": "Deine Aufgaben\n• Fachlich kompetente und organisatorische Unterstützung von ärztlichen und psychologischen Mitarbeitenden\n• Schreiben/Redigieren von medizinischen Berichten und Korrespondenz, Leistungserfassung\n• Zusammenarbeit mit administrativen internen und externen Stellen, sowie Zuweisenden\n• Organisation und Ausführung der laufenden Sekretariatsaufgaben (Telefon/Post, Koordination/Triage, Protokollführung, etc.)\n• Bestellwesen, inkl. Medikamentenbestellungen in ärztlicher Zusammenarbeit\n• Controlling von Patientenbewegungen und Berichtwesen, inkl. Falladministration\n• Ferienvertretungen\n\nDein Profil\n• Grundausbildung im medizinischen Bereich, als MPA idealerweise mit abgeschlossener Weiterbildung als Medizinische Sekretärin\n• Mehrjährige Berufserfahrung im medizinischen Bereich erwünscht\n• Sehr gutes, stilsicheres Deutsch in Wort und Schrift\n• Fundierte IT-Anwenderkenntnisse (KIS, MS-Office)\n• Flexible, belastbare und teamfähige Persönlichkeit mit Verantwortungsbewusstsein, hoher Sozialkompetenz, kommunikativen Fähigkeiten, freundlichem Auftreten\n• Genaue, speditive und selbständige Arbeitsweise\n\nZusätzlich profitierst Du von\n\nEintritt: 03. Dezember 2026",
         "it": "I tuoi compiti\n• Supporto professionale e organizzativo del personale medico e psicologico\n• Scrittura/edizione di relazioni mediche e corrispondenza, monitoraggio delle prestazioni\n• Cooperazione con gli organi amministrativi interni ed esterni, nonché incarichi\n• Organizzazione ed esecuzione di compiti di segreteria in corso (telefono/post, coordinamento/triage, gestione dei protocolli, ecc.)\n• Ordinazione, compresi gli ordini di droga nella cooperazione medica\n• Controllo dei movimenti e delle segnalazioni dei pazienti, compresa l'amministrazione dei casi\n• Rappresentanti di vacanza\n\nIl tuo profilo\n• Formazione di base nel campo medico, come MPA idealmente con completato ulteriore istruzione come segretario medico\n• Diversi anni di esperienza professionale nel settore medico desiderato\n• Molto buono, elegante tedesco in parola e scrittura\n• Conoscenza dell'utente IT (KIS, MS-Office)\n• Personalità flessibile, resiliente e di squadra capace con un senso di responsabilità, alta competenza sociale, competenze comunicative, atteggiamento amichevole\n• Metodo di lavoro preciso, previsionale e indipendente\n\nInoltre, si beneficia di\n\nIngresso: 03. Dicembre 2026",
         "en": "Your tasks\n• Professionally competent and organizational support of medical and psychological staff\n• Writing/editing of medical reports and correspondence, performance monitoring\n• Cooperation with administrative internal and external bodies, as well as assignments\n• Organization and execution of ongoing secretarial tasks (telephone/post, coordination/triage, protocol management, etc.)\n• Ordering, including drug orders in medical cooperation\n• Controlling patient movements and reporting, including case administration\n• Holiday representatives\n\nYour profile\n• Basic training in the medical field, as an MPA ideally with completed further education as medical secretary\n• Several years of professional experience in the medical sector desired\n• Very good, stylish German in word and writing\n• Sound IT user knowledge (KIS, MS-Office)\n• Flexible, resilient and team capable personality with a sense of responsibility, high social competence, communicative skills, friendly attitude\n• Accurate, forward-looking and independent working method\n\nIn addition, you benefit from\n\nEntrance: 03. December 2026",
+        "de": "Deine Aufgaben\n• Fachlich kompetente und organisatorische Unterstützung von ärztlichen und psychologischen Mitarbeitenden\n• Schreiben/Redigieren von medizinischen Berichten und Korrespondenz, Leistungserfassung\n• Zusammenarbeit mit administrativen internen und externen Stellen, sowie Zuweisenden\n• Organisation und Ausführung der laufenden Sekretariatsaufgaben (Telefon/Post, Koordination/Triage, Protokollführung, etc.)\n• Bestellwesen, inkl. Medikamentenbestellungen in ärztlicher Zusammenarbeit\n• Controlling von Patientenbewegungen und Berichtwesen, inkl. Falladministration\n• Ferienvertretungen\n\nDein Profil\n• Grundausbildung im medizinischen Bereich, als MPA idealerweise mit abgeschlossener Weiterbildung als Medizinische Sekretärin\n• Mehrjährige Berufserfahrung im medizinischen Bereich erwünscht\n• Sehr gutes, stilsicheres Deutsch in Wort und Schrift\n• Fundierte IT-Anwenderkenntnisse (KIS, MS-Office)\n• Flexible, belastbare und teamfähige Persönlichkeit mit Verantwortungsbewusstsein, hoher Sozialkompetenz, kommunikativen Fähigkeiten, freundlichem Auftreten\n• Genaue, speditive und selbständige Arbeitsweise\n\nZusätzlich profitierst Du von\n\nEintritt: 03. Dezember 2026",
         "fr": "Vos tâches\n• Appui professionnel et organisationnel du personnel médical et psychologique\n• Rédaction/édition de rapports médicaux et de correspondance, suivi des performances\n• Coopération avec les organes administratifs internes et externes, ainsi que les missions\n• Organisation et exécution des tâches de secrétariat en cours (téléphone/poste, coordination/triage, gestion des protocoles, etc.)\n• Commande, y compris les commandes de drogue dans la coopération médicale\n• Contrôle des mouvements des patients et des rapports, y compris l'administration de cas\n• Représentants de vacances\n\nVotre profil\n• Formation de base dans le domaine médical, en tant que MPA idéalement avec une formation complémentaire terminée comme secrétaire médical\n• Plusieurs années d'expérience professionnelle dans le secteur médical souhaité\n• Très bon, allemand élégant en paroles et en écriture\n• Connaissances des utilisateurs informatiques (KIS, MS-Office)\n• Personnalité flexible, résiliente et capable d'équipe avec un sens des responsabilités, une haute compétence sociale, des compétences communicatives, une attitude amicale\n• Méthode de travail précise, prospective et indépendante\n\nEn outre, vous bénéficiez\n\nEntrée : 03. Décembre 2026"
       },
       "location": "Herisau",
@@ -728,7 +728,7 @@
       "url": "https://live.solique.ch/svar/job/details/4121817",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:26.472Z",
+      "crawledAt": "2026-12-24T10:41:08.934Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -748,40 +748,48 @@
       "requirements": [],
       "requirementsByLocale": {},
       "externalId": "4121817",
-      "salaryMin": 81000,
-      "salaryMax": 113000,
+      "previousSlugs": [
+        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau",
+        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
+        ],
+        "en": [
+          "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "fr": [
+          "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ]
+      },
+      "firstSeenAt": "2026-12-23T14:26:32.397Z",
+      "salaryMin": 80000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
+          "minValue": 80000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:45:26.472Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:26:32.397Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
-        ]
-      },
-      "previousSlugs": [
-        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau"
-      ]
+      "validThrough": "2027-03-24T10:41:08.934Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "svar-spitalverbund-ar-0a7139636c37",
       "slug": "operatore-operatrice-socio-sanitario-a-per-l-unita-di-terapia-intensiva-spitalverbund-appenzell-ausserrhoden-svar",
       "slugByLocale": {
-        "de": "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau",
         "it": "operatore-operatrice-socio-sanitario-a-per-l-unita-di-terapia-intensiva-spitalverbund-appenzell-ausserrhoden-svar",
         "en": "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau",
+        "de": "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau",
         "fr": "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
@@ -789,16 +797,16 @@
       "companyDomain": "svar.ch",
       "title": "Fachfrau/Fachmann Gesundheit für die Intensivstation",
       "titleByLocale": {
-        "de": "Fachfrau/Fachmann Gesundheit für die Intensivstation",
         "it": "Operatore/Operatrice socio-sanitario/a per l'unità di terapia intensiva",
         "en": "Specialist Health for the intensive care unit",
+        "de": "Fachfrau/Fachmann Gesundheit für die Intensivstation",
         "fr": "Santé spécialisée pour l'unité de soins intensifs"
       },
       "description": "Deine Aufgaben\n• Schwerpunktmässige Übernahme von organisatorischen, logistischen und administrativen Aufgaben im Aussendienst der Intensivstation\n• Sicherstellung eines reibungslosen Stationsablaufs in enger Zusammenarbeit mit dem diplomierten Pflegepersonal\n• Bewirtschaftung und Bereitstellung von Pflege- und Verbrauchsmaterialien sowie medizinischen Geräten\n• Durchführung von Materialbestellungen, Lagerbewirtschaftung und Dokumentenverwaltung\n• Unterstützung bei der Überwachung, Pflege und Betreuung von Patientinnen und Patienten nach Bedarf und im Rahmen der eigenen Kompetenzen\n• Mitverantwortung für die Einhaltung der Hygiene- und Qualitätsstandards\n\nDein Profil\n• Abgeschlossene Ausbildung als Fachfrau/Fachmann Gesundheit EFZ\n• Mindestens zwei Jahre Berufserfahrung, idealerweise im Akutbereich\n• Freude an organisatorischen, logistischen und administrativen Tätigkeiten\n• Bereitschaft, überwiegend im Aussendienst und unterstützend in der direkten Patientenpflege tätig zu sein\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Sicherer Umgang mit gängigen PC-Anwendungen und internen Bestellsystemen\n• Bereitschaft zur Arbeit im Früh-, Spät- und Nachtdienst\n• Kommunikative, offene und teamorientierte Persönlichkeit\n\nZusätzlich profitierst Du von\n\nEintritt: 25. November 2026",
       "descriptionByLocale": {
-        "de": "Deine Aufgaben\n• Schwerpunktmässige Übernahme von organisatorischen, logistischen und administrativen Aufgaben im Aussendienst der Intensivstation\n• Sicherstellung eines reibungslosen Stationsablaufs in enger Zusammenarbeit mit dem diplomierten Pflegepersonal\n• Bewirtschaftung und Bereitstellung von Pflege- und Verbrauchsmaterialien sowie medizinischen Geräten\n• Durchführung von Materialbestellungen, Lagerbewirtschaftung und Dokumentenverwaltung\n• Unterstützung bei der Überwachung, Pflege und Betreuung von Patientinnen und Patienten nach Bedarf und im Rahmen der eigenen Kompetenzen\n• Mitverantwortung für die Einhaltung der Hygiene- und Qualitätsstandards\n\nDein Profil\n• Abgeschlossene Ausbildung als Fachfrau/Fachmann Gesundheit EFZ\n• Mindestens zwei Jahre Berufserfahrung, idealerweise im Akutbereich\n• Freude an organisatorischen, logistischen und administrativen Tätigkeiten\n• Bereitschaft, überwiegend im Aussendienst und unterstützend in der direkten Patientenpflege tätig zu sein\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Sicherer Umgang mit gängigen PC-Anwendungen und internen Bestellsystemen\n• Bereitschaft zur Arbeit im Früh-, Spät- und Nachtdienst\n• Kommunikative, offene und teamorientierte Persönlichkeit\n\nZusätzlich profitierst Du von\n\nEintritt: 25. November 2026",
         "it": "I tuoi compiti\n• Concentrati sull'assunzione di compiti organizzativi, logistici e amministrativi nel servizio sul campo dell'unità di assistenza intensiva\n• Assicurare un funzionamento regolare della stazione in stretta collaborazione con infermieri qualificati\n• Gestione e fornitura di cure, materiali di consumo e attrezzature mediche\n• Attuazione degli ordini materiali, gestione del magazzino e gestione dei documenti\n• Sostegno al monitoraggio, alla cura e alla cura dei pazienti come necessario e nel quadro delle proprie competenze\n• Co-responsabilità per il rispetto degli standard di igiene e qualità\n\nIl tuo profilo\n• Formazione completa come specialista Health EFZ\n• Almeno due anni di esperienza professionale, idealmente nel campo acuto\n• Attività organizzative, logistiche e amministrative\n• Volontà di lavorare principalmente nel campo e supporto nella cura diretta del paziente\n• Metodo di lavoro indipendente, strutturato e affidabile\n• Molto buona conoscenza del tedesco in parola e scrittura\n• Gestione sicura delle applicazioni PC comuni e dei sistemi di ordinazione interni\n• Prontezza al lavoro presto, tardi e notte\n• Personalità comunicativa, aperta e orientata al team\n\nInoltre, si beneficia di\n\nIngresso: 25. Novembre 2026",
         "en": "Your tasks\n• Focus on taking over organizational, logistical and administrative tasks in the field service of the intensive care unit\n• Ensure smooth operation of the station in close cooperation with qualified nurses\n• Management and provision of care, consumables and medical equipment\n• Implementation of material orders, warehouse management and document management\n• Support in the monitoring, care and care of patients as needed and within the framework of their own competences\n• Co-responsibility for compliance with hygiene and quality standards\n\nYour profile\n• Completed training as a specialist Health EFZ\n• At least two years of professional experience, ideally in the acute field\n• Enjoy organizational, logistical and administrative activities\n• Willingness to work mainly in the field and support in direct patient care\n• Independent, structured and reliable working method\n• Very good knowledge of German in word and writing\n• Safe handling of common PC applications and internal ordering systems\n• Readiness to work early, late and night\n• Communicative, open and team-oriented personality\n\nIn addition, you benefit from\n\nEntrance: 25. November 2026",
+        "de": "Deine Aufgaben\n• Schwerpunktmässige Übernahme von organisatorischen, logistischen und administrativen Aufgaben im Aussendienst der Intensivstation\n• Sicherstellung eines reibungslosen Stationsablaufs in enger Zusammenarbeit mit dem diplomierten Pflegepersonal\n• Bewirtschaftung und Bereitstellung von Pflege- und Verbrauchsmaterialien sowie medizinischen Geräten\n• Durchführung von Materialbestellungen, Lagerbewirtschaftung und Dokumentenverwaltung\n• Unterstützung bei der Überwachung, Pflege und Betreuung von Patientinnen und Patienten nach Bedarf und im Rahmen der eigenen Kompetenzen\n• Mitverantwortung für die Einhaltung der Hygiene- und Qualitätsstandards\n\nDein Profil\n• Abgeschlossene Ausbildung als Fachfrau/Fachmann Gesundheit EFZ\n• Mindestens zwei Jahre Berufserfahrung, idealerweise im Akutbereich\n• Freude an organisatorischen, logistischen und administrativen Tätigkeiten\n• Bereitschaft, überwiegend im Aussendienst und unterstützend in der direkten Patientenpflege tätig zu sein\n• Selbstständige, strukturierte und zuverlässige Arbeitsweise\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Sicherer Umgang mit gängigen PC-Anwendungen und internen Bestellsystemen\n• Bereitschaft zur Arbeit im Früh-, Spät- und Nachtdienst\n• Kommunikative, offene und teamorientierte Persönlichkeit\n\nZusätzlich profitierst Du von\n\nEintritt: 25. November 2026",
         "fr": "Vos tâches\n• Mettre l'accent sur la prise en charge des tâches organisationnelles, logistiques et administratives dans le service sur le terrain de l'unité de soins intensifs\n• Assurer le bon fonctionnement de la station en étroite collaboration avec des infirmières qualifiées\n• Gestion et fourniture de soins, de consommables et de matériel médical\n• Mise en œuvre des commandes de matériel, gestion des entrepôts et gestion des documents\n• Soutien au suivi, aux soins et aux soins des patients selon les besoins et dans le cadre de leurs propres compétences\n• Coresponsabilité pour le respect des normes d'hygiène et de qualité\n\nVotre profil\n• Formation complétée en tant que spécialiste de la santé EFZ\n• Au moins deux ans d'expérience professionnelle, idéalement dans le domaine aigu\n• Profitez des activités organisationnelles, logistiques et administratives\n• Volonté de travailler principalement sur le terrain et soutien dans les soins directs aux patients\n• Méthode de travail indépendante, structurée et fiable\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Gestion sûre des applications PC communes et des systèmes de commande interne\n• Préparation au travail tôt, tard et nuit\n• Personnalité communicative, ouverte et axée sur l'équipe\n\nEn outre, vous bénéficiez\n\nEntrée : 25. novembre 2026"
       },
       "needsRetranslation": false,
@@ -807,7 +815,7 @@
       "url": "https://live.solique.ch/svar/job/details/4121959",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:25.937Z",
+      "crawledAt": "2026-12-24T10:41:08.534Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -827,6 +835,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "externalId": "4121959",
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau",
@@ -842,287 +854,24 @@
           "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau"
         ]
       },
-      "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-per-la-intensivstation-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "fachfrau-fachmann-gesundheit-fur-die-intensivstation-svar-spitalverbund-ar-herisau"
-      ],
-      "salaryMin": 69500,
-      "salaryMax": 118500,
+      "firstSeenAt": "2026-12-23T14:26:31.957Z",
+      "salaryMin": 83000,
+      "salaryMax": 143500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 118500,
+          "minValue": 83000,
+          "maxValue": 143500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:45:25.937Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:26:31.957Z"
-    },
-    {
-      "id": "svar-spitalverbund-ar-3be2c9e6ccc2",
-      "slug": "stv-chefarzt-chefarztin-per-stationare-psychiatrie-e-psychotherapie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "slugByLocale": {
-        "it": "stv-chefarzt-chefarztin-per-stationare-psychiatrie-e-psychotherapie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "deputy-chief-physician-for-inpatient-psychiatry-and-psychotherapy-m-f-d-spitalverbund-appenzell-ausserrhoden-svar",
-        "de": "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar",
-        "fr": "medecin-chef-adjoint-medecin-cheffe-adjointe-en-psychiatrie-et-psychotherapie-en-milieu-hospitalier-h-f-d-spitalverbund"
-      },
-      "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
-      "companyKey": "svar-spitalverbund-ar",
-      "companyDomain": "svar.ch",
-      "title": "Stv. Chefarzt / Chefärztin für stationäre Psychiatrie und Psychotherapie (m/w/d)",
-      "titleByLocale": {
-        "it": "Vice primario/a di psichiatria e psicoterapia stazionaria (m/f/d)",
-        "en": "Deputy Chief Physician for Inpatient Psychiatry and Psychotherapy (m/f/d)",
-        "de": "Stv. Chefarzt / Chefärztin für stationäre Psychiatrie und Psychotherapie (m/w/d)",
-        "fr": "Médecin-chef adjoint / médecin-cheffe adjointe en psychiatrie et psychothérapie en milieu hospitalier (h/f/d)"
-      },
-      "description": "Deine Aufgaben\n• Du leitest einen klinischen Bereich mit mehreren Behandlungseinheiten und verantwortest dessen Organisation, Prozesse und kontinuierliche Weiterentwicklung\n• Du stellst eine qualitativ hochwertige psychiatrisch-psychotherapeutische Diagnostik, Behandlung und Betreuung unserer Patientinnen und Patienten sicher\n• Du führst, förderst und supervidierst die dir unterstellten ärztlichen und psychologischen Mitarbeitenden und begleitest deren fachliche Weiterentwicklung\n• Du förderst die interdisziplinäre Zusammenarbeit und pflegst den Austausch mit internen und externen Fachpersonen und Institutionen\n• Du stellst die Einhaltung medizinischer, rechtlicher und ethischer Standards sowie eine professionelle Patientendokumentation sicher\n• Du vertrittst den Chefarzt und übernimmst übergeordnete Führungsaufgaben innerhalb der Gesamtklinik\n• Du gestaltest die strategische und konzeptionelle Weiterentwicklung unserer Behandlungsangebote aktiv mit und engagierst dich in Projekten, Prozessoptimierungen und im Qualitätsmanagement\n\nDein Profil\n• Du verfügst über einen in der Schweiz anerkannten Facharzttitel für Psychiatrie und Psychotherapie\n• Du verfügst über den Schwerpunkttitel Alterspsychiatrie und Alterspsychotherapie\n• Du bringst Berufs- und Führungserfahrung in der Psychiatrie mit und bist mit dem stationären Umfeld vertraut\n• Du verfügst über gute Deutschkenntnisse in Wort und Schrift\n• Du bist eine offene, kommunikative Persönlichkeit und legst grossen Wert auf eine konstruktive interdisziplinäre Zusammenarbeit\n\nZusätzlich profitierst Du von\n\nEintritt: 01. Februar 2026",
-      "descriptionByLocale": {
-        "it": "I tuoi compiti\n• Si guida un'area clinica con diverse unità di trattamento e sono responsabili per la sua organizzazione, processi e sviluppo continuo\n• Fornisci una diagnosi psichiatrica-psicoterapeutica di alta qualità, trattamento e cura dei nostri pazienti\n• Guida, promuove e supervisiona i dipendenti medici e psicologici sotto la tua supervisione e accompagna il loro sviluppo professionale\n• Promuovere la cooperazione interdisciplinare e favorire lo scambio con specialisti e istituzioni interni ed esterni\n• Garantisci il rispetto degli standard medici, legali ed etici nonché della documentazione professionale dei pazienti\n• Lei rappresenta il medico principale e assume compiti di gestione senior all'interno della clinica generale\n• Sei attivamente coinvolto nello sviluppo strategico e concettuale delle nostre offerte di trattamento e sei coinvolto in progetti, ottimizzazioni di processo e gestione della qualità.\n\nIl tuo profilo\n• Hai un titolo specialistico svizzero riconosciuto per la psichiatria e la psicoterapia\n• Hai il tema principale della psichiatria e della psicoterapia di età\n• Porti esperienza professionale e manageriale in psichiatria e familiarità con l'ambiente stazionario\n• Hai una buona conoscenza del tedesco in parola e scrittura\n• Sei una personalità aperta e comunicativa e attribuisci grande importanza ad una cooperazione interdisciplinare costruttiva\n\nInoltre, si beneficia di\n\nIngresso: 1 febbraio 2026",
-        "en": "Your tasks\n• You lead a clinical area with several treatment units and are responsible for its organization, processes and continuous development\n• You provide a high-quality psychiatric-psychotherapeutic diagnosis, treatment and care of our patients\n• You lead, promote and supervise the medical and psychological employees under your supervision and accompany their professional development\n• You promote interdisciplinary cooperation and foster exchange with internal and external specialists and institutions\n• You ensure compliance with medical, legal and ethical standards as well as professional patient documentation\n• You represent the chief physician and take on senior management tasks within the overall clinic\n• You are actively involved in the strategic and conceptual development of our treatment offerings and are involved in projects, process optimizations and quality management.\n\nYour profile\n• You have a Swiss recognised specialist title for psychiatry and psychotherapy\n• You have the main topic of age psychiatry and age psychotherapy\n• You bring professional and managerial experience in psychiatry and are familiar with the stationary environment\n• You have good knowledge of German in word and writing\n• You are an open, communicative personality and attach great importance to a constructive interdisciplinary cooperation\n\nIn addition, you benefit from\n\nEntrance: February 1, 2026",
-        "de": "Deine Aufgaben\n• Du leitest einen klinischen Bereich mit mehreren Behandlungseinheiten und verantwortest dessen Organisation, Prozesse und kontinuierliche Weiterentwicklung\n• Du stellst eine qualitativ hochwertige psychiatrisch-psychotherapeutische Diagnostik, Behandlung und Betreuung unserer Patientinnen und Patienten sicher\n• Du führst, förderst und supervidierst die dir unterstellten ärztlichen und psychologischen Mitarbeitenden und begleitest deren fachliche Weiterentwicklung\n• Du förderst die interdisziplinäre Zusammenarbeit und pflegst den Austausch mit internen und externen Fachpersonen und Institutionen\n• Du stellst die Einhaltung medizinischer, rechtlicher und ethischer Standards sowie eine professionelle Patientendokumentation sicher\n• Du vertrittst den Chefarzt und übernimmst übergeordnete Führungsaufgaben innerhalb der Gesamtklinik\n• Du gestaltest die strategische und konzeptionelle Weiterentwicklung unserer Behandlungsangebote aktiv mit und engagierst dich in Projekten, Prozessoptimierungen und im Qualitätsmanagement\n\nDein Profil\n• Du verfügst über einen in der Schweiz anerkannten Facharzttitel für Psychiatrie und Psychotherapie\n• Du verfügst über den Schwerpunkttitel Alterspsychiatrie und Alterspsychotherapie\n• Du bringst Berufs- und Führungserfahrung in der Psychiatrie mit und bist mit dem stationären Umfeld vertraut\n• Du verfügst über gute Deutschkenntnisse in Wort und Schrift\n• Du bist eine offene, kommunikative Persönlichkeit und legst grossen Wert auf eine konstruktive interdisziplinäre Zusammenarbeit\n\nZusätzlich profitierst Du von\n\nEintritt: 01. Februar 2026",
-        "fr": "Vos tâches\n• Vous dirigez une zone clinique avec plusieurs unités de traitement et êtes responsable de son organisation, processus et développement continu\n• Vous fournissez un diagnostic, un traitement et des soins psychiatriques-psychothérapeutes de haute qualité à nos patients\n• Vous dirigez, promeutz et supervisez les employés médicaux et psychologiques sous votre supervision et accompagnez leur développement professionnel\n• Vous encouragez la coopération interdisciplinaire et les échanges avec des spécialistes et des institutions internes et externes\n• Vous assurez le respect des normes médicales, juridiques et éthiques ainsi que la documentation professionnelle du patient\n• Vous représentez le médecin en chef et assumez des tâches de haute direction au sein de la clinique générale.\n• Vous participez activement au développement stratégique et conceptuel de nos offres de traitement et participez à des projets, des optimisations de processus et la gestion de la qualité.\n\nVotre profil\n• Vous avez un titre de spécialiste suisse reconnu en psychiatrie et psychothérapie\n• Vous avez le thème principal de la psychiatrie de l'âge et de la psychothérapie de l'âge\n• Vous apportez une expérience professionnelle et de gestion en psychiatrie et sont familiers avec l'environnement stationnaire\n• Vous avez une bonne connaissance de l'allemand en paroles et en écriture\n• Vous êtes une personnalité ouverte et communicative et attachez une grande importance à une coopération interdisciplinaire constructive\n\nEn outre, vous bénéficiez\n\nEntrée : 1er février 2026"
-      },
-      "needsRetranslation": false,
-      "location": "Herisau",
-      "canton": "AR",
-      "url": "https://live.solique.ch/svar/job/details/4118346",
-      "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:36:39.344Z",
-      "addressLocality": "Herisau",
-      "addressRegion": "AR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9100",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/svar/job/details/4118346",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4118346",
-      "previousSlugs": [
-        "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar"
-        ],
-        "en": [
-          "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar"
-        ],
-        "fr": [
-          "stv-chefarzt-chefarztin-fur-stationare-psychiatrie-und-psychotherapie-m-w-d-svar"
-        ]
-      },
-      "salaryMin": 109000,
-      "salaryMax": 152500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 152500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Herisau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:36:39.344Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:26:36.668Z"
-    },
-    {
-      "id": "svar-spitalverbund-ar-0af210fc940b",
-      "slug": "specialista-in-comunicazione-aziendale-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "slugByLocale": {
-        "it": "specialista-in-comunicazione-aziendale-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "corporate-communications-specialist-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "de": "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau",
-        "fr": "specialiste-en-communication-d-entreprise-spitalverbund-appenzell-ausserrhoden-svar-herisau"
-      },
-      "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
-      "companyKey": "svar-spitalverbund-ar",
-      "companyDomain": "svar.ch",
-      "title": "Fachspezialist/in Unternehmenskommunikation",
-      "titleByLocale": {
-        "it": "Specialista in comunicazione aziendale",
-        "en": "Corporate Communications Specialist",
-        "de": "Fachspezialist/in Unternehmenskommunikation",
-        "fr": "Spécialiste en communication d’entreprise"
-      },
-      "description": "Deine Aufgaben\n• Du konzipierst, gestaltest und produzierst eigenständig Kommunikationsmittel wie Illustrationen, Inserate, Broschüren, Flyer und Videos für unsere Online- und Offline-Kanäle\n• Du betreust und bewirtschaftest unsere Social-Media-Kanäle auf LinkedIn, Facebook, Instagram und YouTube\n• Du verfasst und redigierst zielgruppengerechte Texte für die interne und externe Kommunikation\n• Du gestaltest Vorlagen, Patienteninformationen und Merkblätter im Canva\n• Du betreust gemeinsam mit ICT und HRM unser Intranet und wirkst bei dessen Weiterentwicklung mit\n• Du arbeitest in Kommunikationsprojekten mit und übernimmst selbstständig die Leitung ausgewählter Projekte\n• Du verantwortest die monatliche Kommunikation der Personalmutationen auf unseren verschiedenen Kommunikationskanälen\n• Du konzipierst, organisierst und begleitest öffentliche Vorträge und Veranstaltungen für die Bevölkerung, Medien, Zuweisende und Behörden\n\nDein Profil\n• Du verfügst über einen Bachelorabschluss in Unternehmenskommunikation, Marketing, Multimedia Production oder Journalismus, einen eidgenössischen Fachausweis im Marketing oder eine vergleichbare Qualifikation und/oder mindestens fünf Jahre Berufserfahrung in einem vergleichbaren Tätigkeitsgebiet\n• Du bringst Erfahrung in der Gestaltung und Produktion digitaler und analoger Kommunikationsmittel mit. Im Idealfall mit den Programmen Canva und Sony Vegas\n• Du bist versiert im Umgang mit Social Media und hast ein Gespür für zielgruppengerechte Kommunikation\n• Du verfügst über ausgezeichnete Deutschkenntnisse und ein ausgeprägtes Sprachgefühl\n• Du arbeitest kreativ, selbstständig, strukturiert und zuverlässig\n• Du bringst Organisationstalent, Eigeninitiative und Freude an der Zusammenarbeit mit unterschiedlichen Anspruchsgruppen mit\n• Du bist flexibel und bereit, bei Veranstaltungen gelegentlich auch ausserhalb der regulären Bürozeiten zu arbeiten\n\nZusätzlich profitierst Du von\n\nEintritt: 01. April 2027",
-      "descriptionByLocale": {
-        "it": "I tuoi compiti\n• Progettare, progettare e produrre in modo indipendente strumenti di comunicazione come illustrazioni, pubblicità, brochure, volantini e video per i nostri canali online e offline\n• Gestisci e gestisci i nostri canali di social media su LinkedIn, Facebook, Instagram e YouTube\n• Scrivere e modificare testi orientati al gruppo di destinazione per la comunicazione interna ed esterna\n• Disegni modelli, informazioni e depliant dei pazienti in Canva\n• Insieme a ICT e HRM, gestisci la nostra intranet e contribuisci al suo ulteriore sviluppo\n• Lavorate in progetti di comunicazione e prendete in modo indipendente la gestione di progetti selezionati\n• Sei responsabile della comunicazione mensile delle mutazioni personali sui nostri vari canali di comunicazione\n• Progettare, organizzare e accompagnare conferenze ed eventi pubblici per la popolazione, i media, gli arbitri e le autorità\n\nIl tuo profilo\n• Hai una laurea in comunicazione aziendale, marketing, produzione multimediale o giornalismo, un certificato professionale federale nel marketing o una qualifica paragonabile e/o almeno cinque anni di esperienza professionale in un campo di attività comparabile\n• Porterai esperienza nella progettazione e produzione di mezzi di comunicazione digitali e analogici. Idealmente con i programmi Canva e Sony Vegas\n• Sei ben diversificato nell'utilizzo dei social media e hai un senso di comunicazione orientata al gruppo target\n• Hai una conoscenza eccellente del tedesco e un forte senso della lingua\n• Lavori in modo creativo, indipendente, strutturato e affidabile\n• Porti talento organizzativo, iniziativa e piacere nel lavorare con diversi stakeholder\n• Sei flessibile e disposto a lavorare a eventi occasionalmente al di fuori delle ore di ufficio regolari\n\nInoltre, si beneficia di\n\nIngresso: 01 aprile 2027",
-        "en": "Your tasks\n• You design, design and independently produce communication tools such as illustrations, advertisements, brochures, flyers and videos for our online and offline channels\n• You manage and manage our social media channels on LinkedIn, Facebook, Instagram and YouTube\n• You write and edit target group-oriented texts for internal and external communication\n• You design templates, patient information and leaflets in Canva\n• Together with ICT and HRM, you manage our intranet and contribute to its further development\n• You work in communication projects and independently take over the management of selected projects\n• You are responsible for the monthly communication of the personal mutations on our various communication channels\n• You design, organize and accompany public lectures and events for the population, media, referees and authorities\n\nYour profile\n• You have a bachelor’s degree in corporate communication, marketing, multimedia production or journalism, a federal professional certificate in marketing or a comparable qualification and/or at least five years of professional experience in a comparable field of activity\n• You will bring experience in the design and production of digital and analogue means of communication. Ideally with the programs Canva and Sony Vegas\n• You are well-versed in using social media and have a sense of target group-oriented communication\n• You have excellent knowledge of German and a strong sense of language\n• You work creatively, independently, structured and reliable\n• You bring organizational talent, initiative and pleasure in working with different stakeholders\n• You are flexible and willing to work at events occasionally outside of regular office hours\n\nIn addition, you benefit from\n\nAdmission: 01 April 2027",
-        "de": "Deine Aufgaben\n• Du konzipierst, gestaltest und produzierst eigenständig Kommunikationsmittel wie Illustrationen, Inserate, Broschüren, Flyer und Videos für unsere Online- und Offline-Kanäle\n• Du betreust und bewirtschaftest unsere Social-Media-Kanäle auf LinkedIn, Facebook, Instagram und YouTube\n• Du verfasst und redigierst zielgruppengerechte Texte für die interne und externe Kommunikation\n• Du gestaltest Vorlagen, Patienteninformationen und Merkblätter im Canva\n• Du betreust gemeinsam mit ICT und HRM unser Intranet und wirkst bei dessen Weiterentwicklung mit\n• Du arbeitest in Kommunikationsprojekten mit und übernimmst selbstständig die Leitung ausgewählter Projekte\n• Du verantwortest die monatliche Kommunikation der Personalmutationen auf unseren verschiedenen Kommunikationskanälen\n• Du konzipierst, organisierst und begleitest öffentliche Vorträge und Veranstaltungen für die Bevölkerung, Medien, Zuweisende und Behörden\n\nDein Profil\n• Du verfügst über einen Bachelorabschluss in Unternehmenskommunikation, Marketing, Multimedia Production oder Journalismus, einen eidgenössischen Fachausweis im Marketing oder eine vergleichbare Qualifikation und/oder mindestens fünf Jahre Berufserfahrung in einem vergleichbaren Tätigkeitsgebiet\n• Du bringst Erfahrung in der Gestaltung und Produktion digitaler und analoger Kommunikationsmittel mit. Im Idealfall mit den Programmen Canva und Sony Vegas\n• Du bist versiert im Umgang mit Social Media und hast ein Gespür für zielgruppengerechte Kommunikation\n• Du verfügst über ausgezeichnete Deutschkenntnisse und ein ausgeprägtes Sprachgefühl\n• Du arbeitest kreativ, selbstständig, strukturiert und zuverlässig\n• Du bringst Organisationstalent, Eigeninitiative und Freude an der Zusammenarbeit mit unterschiedlichen Anspruchsgruppen mit\n• Du bist flexibel und bereit, bei Veranstaltungen gelegentlich auch ausserhalb der regulären Bürozeiten zu arbeiten\n\nZusätzlich profitierst Du von\n\nEintritt: 01. April 2027",
-        "fr": "Vos tâches\n• Vous concevez, concevez et produisez indépendamment des outils de communication tels que des illustrations, des publicités, des brochures, des dépliants et des vidéos pour nos canaux en ligne et hors ligne\n• Vous gérez et gérez nos réseaux sociaux sur LinkedIn, Facebook, Instagram et YouTube\n• Vous écrivez et modifiez des textes orientés groupe cible pour la communication interne et externe\n• Vous concevez des modèles, des informations patient et des dépliants en Canva\n• Avec les TIC et HRM, vous gérez notre intranet et contribuez à son développement\n• Vous travaillez dans des projets de communication et prenez en charge de manière indépendante la gestion de projets sélectionnés\n• Vous êtes responsable de la communication mensuelle des mutations personnelles sur nos différents canaux de communication\n• Vous concevez, organisez et accompagnez des conférences et des événements publics pour la population, les médias, les arbitres et les autorités\n\nVotre profil\n• Vous avez un baccalauréat en communication d'entreprise, marketing, production multimédia ou journalisme, un certificat professionnel fédéral en marketing ou une qualification comparable et/ou au moins cinq ans d'expérience professionnelle dans un domaine d'activité comparable\n• Vous apporterez une expérience dans la conception et la production de moyens de communication numériques et analogiques. Idéalement avec les programmes Canva et Sony Vegas\n• Vous êtes bien tourné dans l'utilisation des médias sociaux et avez un sens de la communication axée sur les groupes cibles\n• Vous avez une excellente connaissance de l'allemand et un fort sens de la langue\n• Vous travaillez de manière créative, indépendante, structurée et fiable\n• Vous apportez le talent organisationnel, l'initiative et le plaisir de travailler avec différents intervenants\n• Vous êtes flexible et prêt à travailler à des événements parfois en dehors des heures de bureau normales\n\nEn outre, vous bénéficiez\n\nEntrée : 01 avril 2027"
-      },
-      "needsRetranslation": false,
-      "location": "Herisau",
-      "canton": "AR",
-      "url": "https://live.solique.ch/svar/job/details/4118580",
-      "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:36:38.891Z",
-      "addressLocality": "Herisau",
-      "addressRegion": "AR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9100",
-      "category": "Marketing",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/svar/job/details/4118580",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4118580",
-      "previousSlugs": [
-        "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau"
-        ],
-        "en": [
-          "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau"
-        ],
-        "fr": [
-          "fachspezialist-in-unternehmenskommunikation-svar-spitalverbund-ar-herisau"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T00:01:53.775Z",
-      "salaryMin": 68000,
-      "salaryMax": 120000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 120000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Herisau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:36:38.891Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:26:36.668Z"
-    },
-    {
-      "id": "svar-spitalverbund-ar-455cd870b23c",
-      "slug": "ergoterapista-diplomato-a-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "slugByLocale": {
-        "it": "ergoterapista-diplomato-a-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "dipl-ergotherapeut-in-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "de": "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau",
-        "fr": "ergotherapeute-diplome-e-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
-      },
-      "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
-      "companyKey": "svar-spitalverbund-ar",
-      "companyDomain": "svar.ch",
-      "title": "Dipl. Ergotherapeut/in (m/w/d)",
-      "titleByLocale": {
-        "it": "Ergoterapista diplomato/a (m/f/d)",
-        "en": "Qualified Occupational Therapist (m/f/d)",
-        "de": "Dipl. Ergotherapeut/in (m/w/d)",
-        "fr": "Ergothérapeute diplômé/e (h/f/d)"
-      },
-      "description": "Ihre Aufgaben\n• Ergotherapeutische Behandlung (Erfassung, Planung, Behandlung und Evaluation) von stationären, tagesklinischen und ambulanten PatientInnen im Einzel- und Gruppensetting\n• Aktive Teilnahme an interdisziplinären Rapporten, Intervisionen, Teamsitzungen und Supervisionen\n• Zusammenarbeit mit dem interprofessionellen Team\n• Verlaufsdokumentation und Leistungserfassung\n\nIhr Profil\n• Anerkanntes Diplom Ergotherapie (BSc, FH, HF)\n• Voraussetzung für die Berufsausübungsbewilligung erwünscht\n• Zusätzliche Spezialisierung im Fachbereich erwünscht\n• Psychiatrische Vorerfahrungen im stationären Bereich werden vorausgesetzt\n• Interesse an teamorientierter und interdisziplinärer Zusammenarbeit\n• Eigenverantwortliche Arbeitsweise\n• Hohes Mass an Flexibilität und Belastbarkeit\n• Organisationsfähigkeit, Engagement, Flexibilität, und Teamfähigkeit\n\nZusätzlich profitieren Sie von\n\nEintritt: 01. September 2026",
-      "descriptionByLocale": {
-        "it": "I loro compiti\n• Trattamento del lavoro (detezione, pianificazione, trattamento e valutazione) di pazienti affetti da ambulatorio, diurni e ambulatoriali nell'impostazione individuale e di gruppo\n• Partecipazione attiva a rapporti interdisciplinari, intervisioni, riunioni di squadra e supervisione\n• Collaborazione con il team interprofessionale\n• Documentazione di storia e misurazione delle prestazioni\n\nIl tuo profilo\n• Terapia professionale riconosciuta (BSc, FH, HF)\n• Richiesta per un permesso professionale\n• La specializzazione aggiuntiva è desiderata\n• Psichiatrica esperienza precedente nella zona stazionaria è richiesto\n• Interessi di cooperazione interdisciplinare e orientata al team\n• Metodi di lavoro autoresponsabili\n• Alto grado di flessibilità e resilienza\n• Capacità organizzativa, impegno, flessibilità e lavoro di squadra\n\nInoltre, si beneficia di\n\nIngresso: 01. settembre 2026",
-        "en": "Their tasks\n• Occupational treatment (detection, planning, treatment and evaluation) of inpatient, day-care and outpatient patients in individual and group setting\n• Active participation in interdisciplinary reports, intervisions, team meetings and supervision\n• Collaboration with the interprofessional team\n• History documentation and performance measurement\n\nYour profile\n• Recognised diploma occupational therapy (BSc, FH, HF)\n• Requirement for a professional permit\n• Additional specialization is desired\n• Psychiatric previous experience in the stationary area is required\n• Interest in team-oriented and interdisciplinary cooperation\n• Self-responsible working methods\n• High degree of flexibility and resilience\n• Organizational ability, commitment, flexibility, and teamwork\n\nIn addition, you benefit from\n\nAdmission: 01. September 2026",
-        "de": "Ihre Aufgaben\n• Ergotherapeutische Behandlung (Erfassung, Planung, Behandlung und Evaluation) von stationären, tagesklinischen und ambulanten PatientInnen im Einzel- und Gruppensetting\n• Aktive Teilnahme an interdisziplinären Rapporten, Intervisionen, Teamsitzungen und Supervisionen\n• Zusammenarbeit mit dem interprofessionellen Team\n• Verlaufsdokumentation und Leistungserfassung\n\nIhr Profil\n• Anerkanntes Diplom Ergotherapie (BSc, FH, HF)\n• Voraussetzung für die Berufsausübungsbewilligung erwünscht\n• Zusätzliche Spezialisierung im Fachbereich erwünscht\n• Psychiatrische Vorerfahrungen im stationären Bereich werden vorausgesetzt\n• Interesse an teamorientierter und interdisziplinärer Zusammenarbeit\n• Eigenverantwortliche Arbeitsweise\n• Hohes Mass an Flexibilität und Belastbarkeit\n• Organisationsfähigkeit, Engagement, Flexibilität, und Teamfähigkeit\n\nZusätzlich profitieren Sie von\n\nEintritt: 01. September 2026",
-        "fr": "Leurs tâches\n• Traitement professionnel (détection, planification, traitement et évaluation) des patients hospitalisés, de jour et externes en milieu individuel et en groupe\n• Participation active aux rapports interdisciplinaires, aux intervisions, aux réunions d'équipe et à la supervision\n• Collaboration avec l'équipe interprofessionnelle\n• Documentation historique et mesure du rendement\n\nVotre profil\n• Diplôme reconnu d'ergothérapie (BSc, FH, HF)\n• Exigence d'un permis professionnel\n• Une spécialisation supplémentaire est souhaitée\n• Expérience psychiatrique antérieure dans la zone stationnaire est nécessaire\n• Intérêt pour la coopération en équipe et interdisciplinaire\n• Méthodes de travail autoresponsables\n• Haute flexibilité et résilience\n• Capacité organisationnelle, engagement, souplesse et travail d'équipe\n\nEn outre, vous bénéficiez\n\nEntrée : 1er septembre 2026"
-      },
-      "location": "Herisau",
-      "canton": "AR",
-      "url": "https://live.solique.ch/svar/job/details/4071689",
-      "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:36:38.377Z",
-      "addressLocality": "Herisau",
-      "addressRegion": "AR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9100",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/svar/job/details/4071689",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4071689",
-      "previousSlugs": [
-        "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
-        ],
-        "en": [
-          "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
-        ],
-        "fr": [
-          "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T00:01:53.382Z",
-      "salaryMin": 81000,
-      "salaryMax": 113000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 113000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Herisau",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:36:38.377Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:26:36.668Z"
+      "validThrough": "2027-03-24T10:41:08.534Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

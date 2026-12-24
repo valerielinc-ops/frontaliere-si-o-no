@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vitrea-gesundheit",
-  "assembledAt": "2026-12-23T23:02:01.435Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:50:38.307Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "vitrea-gesundheit-7812afc9dd3b",
@@ -34,7 +34,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/ozyxmfg0mvla1sddshtcdk6oopkj7o1",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:51.615Z",
+      "crawledAt": "2026-12-24T10:50:26.332Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -90,22 +90,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:35:54.652Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:01:51.615Z",
+      "validThrough": "2027-03-16T10:50:26.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -140,7 +140,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/vcc3xx20h0vngnuhujzx9f19w0ziugt",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:50.798Z",
+      "crawledAt": "2026-12-24T10:50:25.511Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -200,22 +200,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:35:53.845Z",
-      "salaryMin": 99500,
-      "salaryMax": 138600,
+      "salaryMin": 72900,
+      "salaryMax": 103100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 138600,
+          "minValue": 72900,
+          "maxValue": 103100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Dussnang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:01:50.798Z",
+      "validThrough": "2027-03-16T10:50:25.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -250,7 +250,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/s0pcauomkl4rwuxttk4ej48fhqqdx2r",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:50.049Z",
+      "crawledAt": "2026-12-24T10:50:24.807Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -295,22 +295,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:35:52.994Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 109000,
+      "salaryMax": 155000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 109000,
+          "maxValue": 155000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Dussnang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:01:50.049Z",
+      "validThrough": "2027-03-16T10:50:24.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -345,7 +345,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/hv8ypak26ofafvjzzans360lost6bim",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:49.379Z",
+      "crawledAt": "2026-12-24T10:50:23.921Z",
       "addressLocality": "Tschugg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -381,7 +381,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:36:51.914Z",
-      "salaryMin": 51000,
+      "salaryMin": 50400,
       "salaryMax": 71400,
       "salarySource": "estimated",
       "baseSalary": {
@@ -389,14 +389,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
+          "minValue": 50400,
           "maxValue": 71400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:01:49.379Z",
+      "validThrough": "2027-03-19T10:50:23.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -430,7 +430,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/yhysya7ff10oomkh2u5e11r6sdstwg5",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:48.672Z",
+      "crawledAt": "2026-12-24T10:50:23.101Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -458,22 +458,22 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:19:07.287Z",
-      "salaryMin": 24800,
-      "salaryMax": 31200,
+      "salaryMin": 25400,
+      "salaryMax": 31600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 24800,
-          "maxValue": 31200,
+          "minValue": 25400,
+          "maxValue": 31600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:01:48.672Z",
+      "validThrough": "2027-02-16T10:50:23.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -507,7 +507,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/cnptgo4qurv07y4muj1sfkda4p3qra8",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:47.924Z",
+      "crawledAt": "2026-12-24T10:50:22.293Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -541,22 +541,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:36:50.176Z",
-      "salaryMin": 40800,
-      "salaryMax": 57000,
+      "salaryMin": 40500,
+      "salaryMax": 57300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 40800,
-          "maxValue": 57000,
+          "minValue": 40500,
+          "maxValue": 57300,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Dussnang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:01:47.924Z",
+      "validThrough": "2027-03-19T10:50:22.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -590,7 +590,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/lcajedfrydbkwbzwp6q8n54uan1okro",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:47.188Z",
+      "crawledAt": "2026-12-24T10:50:21.440Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -624,31 +624,31 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:36:49.250Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:01:47.188Z",
+      "validThrough": "2027-03-19T10:50:21.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "vitrea-gesundheit-35941e8af878",
       "slug": "fisioterapista-a-centro-terapeutico-ambulatorio-40-60-vitrea-gesundheit-zihlschlacht-sitterdorf",
       "slugByLocale": {
-        "de": "physiotherapeutin-a-ambulantes-therapiezentrum-40-60-vitrea-gesundheit-zihlschlacht",
         "it": "fisioterapista-a-centro-terapeutico-ambulatorio-40-60-vitrea-gesundheit-zihlschlacht-sitterdorf",
         "en": "physiotherapist-a-ambulatory-therapy-centre-40-60-vitrea-gesundheit-zihlschlacht-sitterdorf",
+        "de": "physiotherapeutin-a-ambulantes-therapiezentrum-40-60-vitrea-gesundheit-zihlschlacht",
         "fr": "centre-de-therapie-ambulatoire-40-60-vitrea-gesundheit-zihlschlacht-sitterdorf"
       },
       "company": "Vitrea Gesundheit",
@@ -656,24 +656,25 @@
       "companyDomain": "vitrea-gesundheit.ch",
       "title": "PhysiotherapeutIn (a) ambulantes Therapiezentrum 40-60%",
       "titleByLocale": {
-        "de": "PhysiotherapeutIn (a) ambulantes Therapiezentrum 40-60%",
         "it": "Fisioterapista (a) centro terapeutico ambulatorio 40-60 %",
         "en": "Physiotherapist (a) ambulatory therapy centre 40-60 %",
+        "de": "PhysiotherapeutIn (a) ambulantes Therapiezentrum 40-60%",
         "fr": "Centre de thérapie ambulatoire 40-60 %"
       },
       "description": "PhysiotherapeutIn (a) ambulantes Therapiezentrum 40-60%\nArbeitsort: Ambulantes Therapiezentrum, Teil der Rehaklinik Zihlschlacht\nWo dein Job Reha macht.\n\nNeuro- und Frührehabilitation mit dem grössten Parkinsonzentrum und dem grössten Angebot an Robotiktherapie der Schweiz. Immer neugierig auf neue innovative Therapien. Das Umfeld in der Rehaklinik Zihlschlacht tut auch den rund 600 Mitarbeitenden gut.\nHier erleichtern dir familiäre Kultur und Freiraum den Fortschritt. Entwickle modernste Therapien genauso flexibel weiter wie deinen Aufgabenbereich und deine Laufbahn.\n\nDarauf darfst du dich freuen:\n• Ambulante Behandlung von vorwiegend neurologischen PatientInnen in enger interdisziplinärer Zusammenarbeit\n• Vielseitige Einsatzmöglichkeiten in der Praxis, im Domizil-Setting, in der Wassertherapie und in der robotergestützten Therapie\n• Lebendige interdisziplinäre Zusammenarbeit in einem engagierten patientInnenorientierten Team (Physiotherapie, Ergotherapie, Logopädie, Neuropsychologie, Psychotherapie)\n• Spielraum zur Entfaltung eigener therapeutischer Schwerpunkte sowie Mitgestaltung des ambulanten physiotherapeutischen Angebots\n\nDarüber freuen wir uns:\n• Abgeschlossene Ausbildung in Physiotherapie (ausländische Diplome mit SRK-Anerkennung)\n• Gute körperliche Verfassung, psychische Belastbarkeit sowie Souveränität in stressigen Situationen\n• Die Fähigkeit sich in die Bedürfnisse und Gefühle der PatientInnen hineinzuversetzen\n• Freude daran, PatientInnen zu motivieren und sie dabei zu unterstützen, ihre Therapieziele zu erreichen\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n\nDas bieten wir:\n\nUnterstützung bei Weiterbildung\n\nZusätzlichen Urlaub kaufen\n\nGünstige Konditionen\n\nKostenlos Parkieren\n\nDarum Rehaklinik Zihlschlacht:\n\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\n\n• Arbeitszeit: Teilzeit",
       "descriptionByLocale": {
-        "de": "PhysiotherapeutIn (a) ambulantes Therapiezentrum 40-60%\nArbeitsort: Ambulantes Therapiezentrum, Teil der Rehaklinik Zihlschlacht\nWo dein Job Reha macht.\n\nNeuro- und Frührehabilitation mit dem grössten Parkinsonzentrum und dem grössten Angebot an Robotiktherapie der Schweiz. Immer neugierig auf neue innovative Therapien. Das Umfeld in der Rehaklinik Zihlschlacht tut auch den rund 600 Mitarbeitenden gut.\nHier erleichtern dir familiäre Kultur und Freiraum den Fortschritt. Entwickle modernste Therapien genauso flexibel weiter wie deinen Aufgabenbereich und deine Laufbahn.\n\nDarauf darfst du dich freuen:\n• Ambulante Behandlung von vorwiegend neurologischen PatientInnen in enger interdisziplinärer Zusammenarbeit\n• Vielseitige Einsatzmöglichkeiten in der Praxis, im Domizil-Setting, in der Wassertherapie und in der robotergestützten Therapie\n• Lebendige interdisziplinäre Zusammenarbeit in einem engagierten patientInnenorientierten Team (Physiotherapie, Ergotherapie, Logopädie, Neuropsychologie, Psychotherapie)\n• Spielraum zur Entfaltung eigener therapeutischer Schwerpunkte sowie Mitgestaltung des ambulanten physiotherapeutischen Angebots\n\nDarüber freuen wir uns:\n• Abgeschlossene Ausbildung in Physiotherapie (ausländische Diplome mit SRK-Anerkennung)\n• Gute körperliche Verfassung, psychische Belastbarkeit sowie Souveränität in stressigen Situationen\n• Die Fähigkeit sich in die Bedürfnisse und Gefühle der PatientInnen hineinzuversetzen\n• Freude daran, PatientInnen zu motivieren und sie dabei zu unterstützen, ihre Therapieziele zu erreichen\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n\nDas bieten wir:\n\nUnterstützung bei Weiterbildung\n\nZusätzlichen Urlaub kaufen\n\nGünstige Konditionen\n\nKostenlos Parkieren\n\nDarum Rehaklinik Zihlschlacht:\n\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\n\n• Arbeitszeit: Teilzeit",
         "it": "Fisioterapista (a) centro terapeutico ambulatorio 40-60 %\nUbicazione: Centro terapeutico ambulant, parte della clinica di riabilitazione Zihlschlacht\nDove il tuo lavoro si riabilita.\n\nNeuro- e riabilitazione precoce con il più grande centro di Parkinson e la più grande gamma di terapia robotica in Svizzera. Sempre curioso di nuove terapie innovative. L'ambiente nella clinica di riabilitazione Zihlschlacht beneficia anche dei circa 600 dipendenti.\nQui, la cultura della famiglia e la libertà rendono il progresso più facile per voi. Sviluppare terapie all'avanguardia come flessibile come il tuo lavoro e la tua carriera.\n\nSi può guardare avanti a questo:\n• Trattamento ambulatorio di pazienti prevalentemente neurologici in stretta cooperazione interdisciplinare\n• Varie possibilità di applicazione in pratica, in domiciliazione, in terapia dell'acqua e in terapia assistita da robot\n• La cooperazione interdisciplinare in un team impegnato (fisioterapia, terapia occupazionale, terapia vocale, neuropsicologia, psicoterapia)\n• Leeway per sviluppare la propria attenzione terapeutica e contribuire a modellare l'offerta fisioterapeuta ambulante\n\nSiamo lieti di questo:\n• Formazione completa in fisioterapia (diploma stranieri con riconoscimento SRC)\n• Buone condizioni fisiche, resilienza psicologica e sovranità in situazioni stressanti\n• La capacità di mettersi nei bisogni e nei sentimenti dei pazienti\n• Godetevi i pazienti motivanti e aiutarli a raggiungere i loro obiettivi terapeutici\n• Buona conoscenza del tedesco nelle parole e nella scrittura (almeno livello B2)\n\nQuesto è ciò che offriamo:\n\nSupporto per la formazione\n\nComprare vacanze aggiuntive\n\nCondizioni favorevoli\n\nParcheggio gratuito\n\nPerciò clinica di riabilitazione Zihlschlacht:\n\nSiamo uno dei principali specialisti della riabilitazione in Svizzera e facciamo parte della VITREA Svizzera. Per voi, questo significa un sacco di varietà e cooperazione interdisciplinare ad un alto livello professionale, allo stesso tempo a livello degli occhi. Quindi, se vuoi fare la differenza e progredire professionalmente, hai esattamente ragione con noi. Tutti possono essere coinvolti con noi.\n\n• Orario di lavoro: part-time",
         "en": "Physiotherapist (a) ambulatory therapy centre 40-60 %\nLocation: Ambulant therapy centre, part of the rehabilitation clinic Zihlschlacht\nWhere your job does rehab.\n\nNeuro- and early rehabilitation with the largest Parkinson’s center and the largest range of robotic therapy in Switzerland. Always curious about new innovative therapies. The environment in the rehabilitation clinic Zihlschlacht also benefits the approximately 600 employees.\nHere, family culture and freedom make progress easier for you. Develop state-of-the-art therapies as flexibly as your job and career.\n\nYou can look forward to this:\n• Outpatient treatment of predominantly neurological patients in close interdisciplinary cooperation\n• Various application possibilities in practice, in domicile setting, in water therapy and in robot-assisted therapy\n• Living interdisciplinary cooperation in a committed patient-oriented team (physiotherapy, occupational therapy, speech therapy, neuropsychology, psychotherapy)\n• Leeway for developing one’s own therapeutic focus as well as helping to shape the outpatient physiotherapeutic offer\n\nWe are pleased about this:\n• Completed training in physiotherapy (foreign diplomas with SRC recognition)\n• Good physical condition, psychological resilience and sovereignty in stressful situations\n• The ability to put oneself into the needs and feelings of patients\n• Enjoy motivating patients and helping them achieve their therapeutic goals\n• Good knowledge of German in words and writing (at least level B2)\n\nThis is what we offer:\n\nTraining support\n\nBuying additional holidays\n\nFavorable conditions\n\nFree Parking\n\nTherefore rehabilitation clinic Zihlschlacht:\n\nWe are one of the leading rehabilitation specialists in Switzerland and are part of VITREA Switzerland. For you, this means a lot of variety and interdisciplinary cooperation at a high professional level, at the same time at eye level. So if you want to make a difference and progress professionally, you are exactly right with us. Everyone can get involved with us.\n\n• Working time: part-time",
+        "de": "PhysiotherapeutIn (a) ambulantes Therapiezentrum 40-60%\nArbeitsort: Ambulantes Therapiezentrum, Teil der Rehaklinik Zihlschlacht\nWo dein Job Reha macht.\n\nNeuro- und Frührehabilitation mit dem grössten Parkinsonzentrum und dem grössten Angebot an Robotiktherapie der Schweiz. Immer neugierig auf neue innovative Therapien. Das Umfeld in der Rehaklinik Zihlschlacht tut auch den rund 600 Mitarbeitenden gut.\nHier erleichtern dir familiäre Kultur und Freiraum den Fortschritt. Entwickle modernste Therapien genauso flexibel weiter wie deinen Aufgabenbereich und deine Laufbahn.\n\nDarauf darfst du dich freuen:\n• Ambulante Behandlung von vorwiegend neurologischen PatientInnen in enger interdisziplinärer Zusammenarbeit\n• Vielseitige Einsatzmöglichkeiten in der Praxis, im Domizil-Setting, in der Wassertherapie und in der robotergestützten Therapie\n• Lebendige interdisziplinäre Zusammenarbeit in einem engagierten patientInnenorientierten Team (Physiotherapie, Ergotherapie, Logopädie, Neuropsychologie, Psychotherapie)\n• Spielraum zur Entfaltung eigener therapeutischer Schwerpunkte sowie Mitgestaltung des ambulanten physiotherapeutischen Angebots\n\nDarüber freuen wir uns:\n• Abgeschlossene Ausbildung in Physiotherapie (ausländische Diplome mit SRK-Anerkennung)\n• Gute körperliche Verfassung, psychische Belastbarkeit sowie Souveränität in stressigen Situationen\n• Die Fähigkeit sich in die Bedürfnisse und Gefühle der PatientInnen hineinzuversetzen\n• Freude daran, PatientInnen zu motivieren und sie dabei zu unterstützen, ihre Therapieziele zu erreichen\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n\nDas bieten wir:\n\nUnterstützung bei Weiterbildung\n\nZusätzlichen Urlaub kaufen\n\nGünstige Konditionen\n\nKostenlos Parkieren\n\nDarum Rehaklinik Zihlschlacht:\n\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\n\n• Arbeitszeit: Teilzeit",
         "fr": "Centre de thérapie ambulatoire 40-60 %\nLieu: Centre de thérapie ambulante, faisant partie de la clinique de réadaptation Zihlschlacht\nOù votre travail fait de la désintox.\n\nNeuro- et la réhabilitation précoce avec le plus grand centre de Parkinson et la plus grande gamme de robotique en Suisse. Toujours curieux des nouvelles thérapies innovantes. L'environnement de la clinique de réadaptation Zihlschlacht profite également aux quelque 600 employés.\nIci, la culture familiale et la liberté vous facilitent les progrès. Développer des thérapies de pointe aussi souples que votre emploi et votre carrière.\n\nVous pouvez attendre avec impatience:\n• Traitement ambulatoire de patients principalement neurologiques en étroite coopération interdisciplinaire\n• Différentes possibilités d'application dans la pratique, dans le cadre du domicile, dans l'aquathérapie et dans la thérapie assistée par robot\n• Vivre une coopération interdisciplinaire dans une équipe engagée axée sur le patient (physiothérapie, ergothérapie, orthophonie, neuropsychologie, psychothérapie)\n• Leeway pour développer son propre objectif thérapeutique et aider à façonner l'offre physiothérapeutique externe\n\nNous sommes heureux de ce qui suit :\n• Formation complète en physiothérapie (diplômes étrangers reconnus par le SRC)\n• Bonne condition physique, résilience psychologique et souveraineté dans les situations stressantes\n• La capacité de se mettre dans les besoins et les sentiments des patients\n• Profitez de la motivation des patients et les aidant à atteindre leurs objectifs thérapeutiques\n• Bonne connaissance de l'allemand en mots et en écriture (au moins niveau B2)\n\nVoici ce que nous offrons :\n\nAppui à la formation\n\nAchat de vacances supplémentaires\n\nConditions favorables\n\nParking gratuit\n\nC'est pourquoi la clinique de réadaptation Zihlschlacht:\n\nNous sommes l'un des principaux spécialistes de la réadaptation en Suisse et faisons partie de VITREA Suisse. Pour vous, cela signifie beaucoup de variété et de coopération interdisciplinaire au niveau professionnel élevé, en même temps au niveau des yeux. Donc, si vous voulez faire une différence et progresser professionnellement, vous avez exactement raison avec nous. Tout le monde peut s'impliquer avec nous.\n\n• Temps de travail: temps partiel"
       },
+      "needsRetranslation": false,
       "location": "Zihlschlacht-Sitterdorf",
       "canton": "TG",
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/8n9ti52qmt6djetf8sbeph32exu8pj1",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:46.458Z",
+      "crawledAt": "2026-12-24T10:50:20.615Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -724,25 +725,24 @@
           "apn-soins-mentaux-80-100-a-spitex-zurich-zurich"
         ]
       },
-      "salaryMin": 48900,
-      "salaryMax": 68400,
+      "firstSeenAt": "2026-12-23T14:41:15.500Z",
+      "salaryMin": 48600,
+      "salaryMax": 68700,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48900,
-          "maxValue": 68400,
+          "minValue": 48600,
+          "maxValue": 68700,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T23:01:46.458Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:41:15.500Z",
-      "needsRetranslation": false
+      "validThrough": "2027-03-24T10:50:20.615Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "vitrea-gesundheit-8ae2fe3d6cb1",
@@ -776,7 +776,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/fokfaiyr2bd4qhnj4uebt8f564rqqr4",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:45.685Z",
+      "crawledAt": "2026-12-24T10:50:19.756Z",
       "addressLocality": "Tschugg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -825,7 +825,7 @@
       },
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:01:45.685Z",
+      "validThrough": "2027-03-23T10:50:19.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -859,7 +859,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/7fucdjp7605ic6xi6wk5yn527vbbrr9",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:44.908Z",
+      "crawledAt": "2026-12-24T10:50:18.985Z",
       "addressLocality": "Fischingen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -896,22 +896,22 @@
         "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-vitrea-gesundheit-fischingen"
       ],
       "firstSeenAt": "2026-12-23T14:41:13.563Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Fischingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T23:01:44.908Z",
+      "validThrough": "2027-03-24T10:50:18.985Z",
       "validThroughSource": "last-observed-window"
     }
   ]
