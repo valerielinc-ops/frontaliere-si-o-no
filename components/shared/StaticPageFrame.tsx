@@ -42,7 +42,7 @@ const FRAME_GUTTERS = 'max-sm:!px-0 max-sm:!-mx-1.5';
 
 function StaticPart({ part, name, className, onClickCapture }: {
   part: StaticPagePart;
-  name: 'heading' | 'view' | 'pending-body';
+  name: 'heading' | 'view' | 'pending-body' | 'related-offers' | 'offer-links';
   className: string;
   onClickCapture?: (event: MouseEvent<HTMLElement>) => void;
 }) {
@@ -56,9 +56,27 @@ function StaticPart({ part, name, className, onClickCapture }: {
       data-static-page={name}
       // In place of a skeleton, and marked like one: the consent message waits
       // for the view that may bring the access form (services/adsConsentReprompt.ts).
-      data-page-loading={name === 'heading' ? undefined : ''}
+      data-page-loading={name === 'view' || name === 'pending-body' ? '' : undefined}
       onClickCapture={onClickCapture}
     />
+  );
+}
+
+/**
+ * Related offers and section links of the served offer. On a phone the board
+ * draws the detail without the listing it computes related offers from, so both
+ * were gone once the app took over. Goes after the offer, never above the
+ * access form; the list steps aside when the board has its own.
+ */
+export function StaticOfferLinks({ hasRelatedOffers }: { hasRelatedOffers: boolean }) {
+  const frame = useStaticPageFrame();
+  return (
+    <>
+      {!hasRelatedOffers && frame?.relatedOffers
+        ? <StaticPart part={frame.relatedOffers} name="related-offers" className="" />
+        : null}
+      {frame?.offerLinks ? <StaticPart part={frame.offerLinks} name="offer-links" className="" /> : null}
+    </>
   );
 }
 
