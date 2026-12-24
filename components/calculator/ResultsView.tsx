@@ -359,7 +359,10 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  }
 
  // Tag 4: Work Type
- const workLabel = `${t(inputs.frontierWorkerType === 'NEW' ? 'input.newFrontShort' : 'input.oldFrontShort')} · ${t(inputs.distanceZone === 'WITHIN_20KM' ? 'input.within20km' : 'input.over20km')}`;
+ // Oltre 20 km non si è «nuovo frontaliere»: il riquadro dice solo la zona.
+ const workLabel = inputs.frontierWorkerType === 'NEW' && inputs.distanceZone === 'OVER_20KM'
+ ? t('input.over20km')
+ : `${t(inputs.frontierWorkerType === 'NEW' ? 'input.newFrontShort' : 'input.oldFrontShort')} · ${t(inputs.distanceZone === 'WITHIN_20KM' ? 'input.within20km' : 'input.over20km')}`;
  tags.push({ label: workLabel, icon: TrainFront, color: 'text-success', bg: 'bg-success-subtle' });
 
  // Tag 5: Income

@@ -328,7 +328,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  'landing-salary-60000-over20km': {
  title: 'Stipendio netto 60.000 CHF | Residenza oltre 20 km dal confine',
  description: 'Calcolo tasse frontalieri oltre 20 km: simulazione netto per 60.000 CHF/anno. Imposta alla fonte Ticino, IRPEF Italia e confronto regimi vecchio vs nuovo.',
- keywords: 'calcolo tasse frontalieri oltre 20 km, stipendio netto 60000 chf oltre 20km, nuovo frontaliere oltre 20 km, tasse frontaliere distanza confine',
+ keywords: 'calcolo tasse frontalieri oltre 20 km, stipendio netto 60000 chf oltre 20km, frontaliere oltre 20 km, tasse frontaliere distanza confine',
  ogTitle: 'Netto 60.000 CHF (oltre 20 km dal confine)',
  ogDescription: 'Calcolo tasse frontalieri oltre 20 km: simulazione netto per 60.000 CHF/anno con confronto vecchio vs nuovo regime.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-60000-chf-residenza-oltre-20km/',
@@ -355,7 +355,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  'landing-salary-100000-over20km': {
  title: 'Stipendio netto 100.000 CHF | Residenza oltre 20 km dal confine',
  description: 'Calcolo tasse frontalieri oltre 20 km: simulazione netto per 100.000 CHF/anno. Imposta alla fonte Ticino, IRPEF Italia e confronto regimi. Quanto pago di tasse?',
- keywords: 'calcolo tasse frontalieri oltre 20 km, stipendio netto 100000 chf oltre 20km, nuovo frontaliere oltre 20 km, tasse frontaliere alto reddito',
+ keywords: 'calcolo tasse frontalieri oltre 20 km, stipendio netto 100000 chf oltre 20km, frontaliere oltre 20 km, tasse frontaliere alto reddito',
  ogTitle: 'Netto 100.000 CHF (oltre 20 km dal confine)',
  ogDescription: 'Calcolo tasse frontalieri oltre 20 km: simulazione netto per 100.000 CHF/anno. Confronto regimi.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-100000-chf-residenza-oltre-20km/',
@@ -382,7 +382,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  'landing-new-frontier-over20km': {
  title: 'Calcolo Tasse Frontalieri Oltre 20 km | Simulazione Netto 2026',
  description: 'Calcolo tasse frontalieri oltre 20 km: simulazione netto con imposta alla fonte Ticino e IRPEF Italia. Casi pratici e confronto entro/oltre 20 km.',
- keywords: 'calcolo tasse frontalieri oltre 20 km, nuovi frontalieri oltre 20 km, simulazione tasse oltre 20 km, frontalieri oltre 20 km tasse 2026, calcolo netto oltre 20 km, confronto entro oltre 20 km, nuovo frontaliere oltre 20 km',
+ keywords: 'calcolo tasse frontalieri oltre 20 km, tasse oltre 20 km dal confine, simulazione tasse oltre 20 km, frontalieri oltre 20 km tasse 2026, calcolo netto oltre 20 km, confronto entro oltre 20 km, frontaliere oltre 20 km',
  ogTitle: 'Calcolo tasse frontalieri oltre 20 km | Simulazione 2026',
  ogDescription: 'Calcolo tasse frontalieri oltre 20 km: simulazione netto, casi pratici e confronto entro/oltre 20 km.',
  canonicalPath: '/calcola-stipendio/nuovi-frontalieri-oltre-20-km/',
@@ -390,14 +390,14 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  {
  '@context': 'https://schema.org',
  '@type': 'WebPage',
- name: 'Nuovi frontalieri oltre 20 km',
+ name: 'Frontalieri oltre 20 km',
  url: `${BASE_URL}/calcola-stipendio/nuovi-frontalieri-oltre-20-km/`,
- description: 'Hub pratico per nuovi frontalieri oltre 20 km con scenari di reddito, confronto fiscale e accesso diretto al simulatore.',
+ description: 'Hub pratico per frontalieri oltre 20 km con scenari di reddito, confronto fiscale e accesso diretto al simulatore.',
  },
  {
  '@context': 'https://schema.org',
  '@type': 'ItemList',
- name: 'Casi pratici nuovi frontalieri oltre 20 km',
+ name: 'Casi pratici frontalieri oltre 20 km',
  numberOfItems: 4,
  itemListElement: [
  { '@type': 'ListItem', position: 1, name: 'Caso 60.000 CHF oltre 20 km', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-60000-chf-residenza-oltre-20km/` },

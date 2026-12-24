@@ -355,6 +355,7 @@ const frCalculator: Record<string, string> = {
  'calc.regime.oldFrontier': 'Ancien frontalier',
  'calc.regime.oldFrontierOver20km': 'Ancien frontalier, commune hors liste',
  'calc.regime.newFrontier': 'Nouveau frontalier',
+ 'calc.regime.outsideAgreement': 'Hors accord : commune hors liste',
  'calc.notes.standardRates': 'Impôt à la source : barème tessinois {year}',
  'calc.notes.taxTable': 'Tableau fiscal',
  'calc.notes.exclusiveTax': 'Imposition exclusive en Suisse (Accord 1974)',

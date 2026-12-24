@@ -4424,7 +4424,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/calcola-stipendio/nuovi-frontalieri-oltre-20-km')) {
  editorialBlocks.push(
- `<h2 class="s-o3IET6">Nuovi frontalieri oltre 20 km: regole fiscali</h2>`,
+ `<h2 class="s-o3IET6">Oltre 20 km dal confine: regole fiscali</h2>`,
  `Questa pagina confronta scenari di residenza fuori dai comuni della fascia fiscale dei 20 km. La distanza non rende automaticamente il lavoratore un nuovo frontaliere dell’accordo: occorre verificare il trattamento del reddito estero applicabile. Il calcolo deve distinguere imposta svizzera, credito italiano e requisiti della franchigia, senza utilizzare una presunta ripartizione 80/20 fra Stati. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Fonte ESTV</a>.`,
  `<h2 class="s-o3IET6">Confronto netto: entro 20 km vs oltre 20 km</h2>`,
  `Per aiutare il confronto, l'hub raccoglie casi pratici su tre fasce di reddito e mette a fianco uno scenario identico entro 20 km. In questo modo puoi capire subito se la differenza reale riguarda il netto mensile, il saldo fiscale in Italia o la semplicita operativa della dichiarazione dei redditi.`,
