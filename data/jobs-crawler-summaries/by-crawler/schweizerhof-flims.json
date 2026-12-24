@@ -1,7 +1,7 @@
 {
   "key": "schweizerhof-flims",
   "label": "Schweizerhof",
-  "generatedAt": "2026-12-23T23:22:09.261Z",
+  "generatedAt": "2026-12-24T10:36:09.920Z",
   "total": 1,
   "discovered": 28,
   "parsed": 1,
@@ -147,18 +147,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 40640,
-  "avgDurationMs": 40640,
+  "unchangedCount": 0,
+  "durationMs": 40885,
+  "avgDurationMs": 40885,
   "durationHistory": [
-    40640
+    40885
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "schweizerhof-flims-f2f02441a96d",
       "slug": "housekeeping-collaboratore-trice-m-w-d-schweizerhof-flims",
@@ -171,7 +169,7 @@
       "url": "https://romantikhotels.hcm4all.de/list/18877",
       "source": "Schweizerhof Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:22:00.244Z",
+      "crawledAt": "2026-12-24T10:36:00.563Z",
       "addressLocality": "Flims",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -190,11 +188,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://romantikhotels.hcm4all.de/list/18877",
       "firstSeenAt": "2026-09-29T21:15:02.870Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:22:00.244Z",
+      "validThrough": "2027-01-23T10:36:00.563Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -205,5 +203,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }
