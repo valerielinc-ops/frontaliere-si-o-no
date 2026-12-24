@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vicollective-ag",
-  "assembledAt": "2026-12-23T10:12:02.219Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:14:18.539Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "vicollective-ag-73e930e39d14",
@@ -34,7 +34,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2930101",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T10:10:55.083Z",
+      "crawledAt": "2026-12-24T10:14:16.173Z",
       "addressLocality": "Eglisau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -54,7 +54,9 @@
       "applyUrl": "https://vicollective.jobs.personio.com/job/2930101",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T22:17:07.325Z",
+      "previousSlugs": [
+        "aushilfe-getrankeabfullung-m-w-d-eglisau-zurich-vicollective-ag-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "aushilfe-getrankeabfullung-m-w-d-eglisau-zurich-vicollective-ag-ch"
@@ -66,24 +68,22 @@
           "aushilfe-getrankeabfullung-m-w-d-eglisau-zurich-vicollective-ag-ch"
         ]
       },
-      "previousSlugs": [
-        "aushilfe-getrankeabfullung-m-w-d-eglisau-zurich-vicollective-ag-ch"
-      ],
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "firstSeenAt": "2026-12-22T22:17:07.325Z",
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:10:55.083Z",
+      "validThrough": "2027-03-22T10:14:16.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2923875",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T10:10:55.081Z",
+      "crawledAt": "2026-12-24T10:14:16.172Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -152,21 +152,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:17:21.252Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T10:10:55.081Z",
+      "validThrough": "2027-03-07T10:14:16.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2900296",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T10:10:55.078Z",
+      "crawledAt": "2026-12-24T10:14:16.170Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -235,21 +235,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:17:21.247Z",
-      "salaryMin": 97500,
-      "salaryMax": 122500,
+      "salaryMin": 92000,
+      "salaryMax": 114000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 122500,
+          "minValue": 92000,
+          "maxValue": 114000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T10:10:55.078Z",
+      "validThrough": "2027-03-02T10:14:16.170Z",
       "validThroughSource": "last-observed-window"
     }
   ]

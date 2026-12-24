@@ -1,7 +1,7 @@
 {
   "key": "palliativklinik",
   "label": "Palliativklinik im Park",
-  "generatedAt": "2026-12-23T21:56:12.756Z",
+  "generatedAt": "2026-12-24T10:10:29.787Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 5,
   "removedCount": 0,
-  "unchangedCount": 5,
-  "durationMs": 4913,
-  "avgDurationMs": 4913,
+  "unchangedCount": 0,
+  "durationMs": 4661,
+  "avgDurationMs": 4661,
   "durationHistory": [
-    4913
+    4661
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "palliativklinik-377ce6673bae",
       "slug": "studenti-medici-underassistant-100-palliativklinik-im-park-arlesheim",
@@ -38,7 +36,7 @@
       "url": "https://palliativklinik.ch/wordpress/wp-content/uploads/2025/12/PKiP_Medizinstudenten_Dez25.pdf",
       "source": "Palliativklinik im Park Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:09.643Z",
+      "crawledAt": "2026-12-24T10:10:26.891Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -56,8 +54,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://palliativklinik.ch/offene-stellen/",
       "firstSeenAt": "2026-05-21T12:54:26.185Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -72,7 +70,7 @@
       },
       "streetAddress": "Stollenrain 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:56:09.643Z",
+      "validThrough": "2027-01-23T10:10:26.891Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -95,7 +93,7 @@
       "url": "https://palliativklinik.ch/wordpress/wp-content/uploads/2025/11/PKiP_Pflege_FAGE-fach_Nov25.pdf",
       "source": "Palliativklinik im Park Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:09.196Z",
+      "crawledAt": "2026-12-24T10:10:26.447Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -113,8 +111,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://palliativklinik.ch/offene-stellen/",
       "firstSeenAt": "2026-05-21T12:54:25.155Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -129,7 +127,7 @@
       },
       "streetAddress": "Stollenrain 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:56:09.196Z",
+      "validThrough": "2027-01-23T10:10:26.447Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -152,7 +150,7 @@
       "url": "https://palliativklinik.ch/wordpress/wp-content/uploads/2025/11/PKiP_Pflegefach_Nov25-1.pdf",
       "source": "Palliativklinik im Park Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:08.746Z",
+      "crawledAt": "2026-12-24T10:10:25.999Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -170,8 +168,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://palliativklinik.ch/offene-stellen/",
       "firstSeenAt": "2026-05-21T12:54:24.123Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -186,7 +184,7 @@
       },
       "streetAddress": "Stollenrain 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:56:08.746Z",
+      "validThrough": "2027-01-23T10:10:25.999Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -209,7 +207,7 @@
       "url": "https://palliativklinik.ch/wordpress/wp-content/uploads/2026/04/PKiP_Spitalarzt_April-26.pdf",
       "source": "Palliativklinik im Park Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:08.283Z",
+      "crawledAt": "2026-12-24T10:10:25.546Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -227,8 +225,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://palliativklinik.ch/offene-stellen/",
       "firstSeenAt": "2026-05-21T12:54:23.076Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -243,7 +241,7 @@
       },
       "streetAddress": "Stollenrain 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:56:08.283Z",
+      "validThrough": "2027-01-23T10:10:25.546Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -265,7 +263,7 @@
       "url": "https://palliativklinik.ch/wordpress/wp-content/uploads/2025/12/PKiP_AerztIn_Dez25.pdf",
       "source": "Palliativklinik im Park Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:07.817Z",
+      "crawledAt": "2026-12-24T10:10:25.081Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -283,8 +281,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://palliativklinik.ch/offene-stellen/",
       "firstSeenAt": "2026-05-21T12:54:22.033Z",
-      "salaryMin": 70400,
-      "salaryMax": 98400,
+      "salaryMin": 70000,
+      "salaryMax": 99200,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -299,7 +297,7 @@
       },
       "streetAddress": "Stollenrain 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:56:07.817Z",
+      "validThrough": "2027-01-23T10:10:25.081Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -310,5 +308,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }
