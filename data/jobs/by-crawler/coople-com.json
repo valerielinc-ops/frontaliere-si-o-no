@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "coople-com-04cc749b48b9",
-      "slug": "equipier-e-omni-commercant-mise-en-rayon-avry-coople-com-ch",
+      "slug": "equipier-e-omnicommercant-mise-en-rayon-coople-ag-avry",
       "slugByLocale": {
         "de": "equipier-e-omni-commercant-mise-en-rayon-avry-coople-com-ch",
-        "it": "equipier-e-omni-commercant-mise-en-rayon-avry-coople-com-ch",
-        "en": "equipier-e-omni-commercant-mise-en-rayon-avry-coople-com-ch",
-        "fr": "equipier-e-omni-commercant-mise-en-rayon-avry-coople-com-ch"
+        "it": "equipier-e-omnicommercant-mise-en-rayon-coople-ag-avry",
+        "en": "staffer-s-omni-commercial-batch-coople-ag-avry",
+        "fr": "collaborateur-s-lot-omni-commercial-coople-ag-avry"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -72,16 +72,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:19:16.489Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.489Z"
+      "firstSeenAt": "2026-12-24T09:19:16.489Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "equipier-e-omni-commercant-mise-en-rayon-avry-coople-com-ch"
+        ],
+        "en": [
+          "equipier-e-omni-commercant-mise-en-rayon-avry-coople-com-ch"
+        ],
+        "fr": [
+          "equipier-e-omni-commercant-mise-en-rayon-avry-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-66194e44edbb",
-      "slug": "modeberater-in-aushilfe-landquart-coople-com-ch",
+      "slug": "consulente-di-moda-temporaneo-coople-ag-landquart",
       "slugByLocale": {
         "de": "modeberater-in-aushilfe-landquart-coople-com-ch",
-        "it": "modeberater-in-aushilfe-landquart-coople-com-ch",
-        "en": "modeberater-in-aushilfe-landquart-coople-com-ch",
-        "fr": "modeberater-in-aushilfe-landquart-coople-com-ch"
+        "it": "consulente-di-moda-temporaneo-coople-ag-landquart",
+        "en": "fashion-consultant-temporary-coople-ag-landquart",
+        "fr": "consultant-mode-temporaire-coople-ag-landquart"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -143,16 +154,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:19:16.489Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.489Z"
+      "firstSeenAt": "2026-12-24T09:19:16.489Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "modeberater-in-aushilfe-landquart-coople-com-ch"
+        ],
+        "en": [
+          "modeberater-in-aushilfe-landquart-coople-com-ch"
+        ],
+        "fr": [
+          "modeberater-in-aushilfe-landquart-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-01660bd3c76c",
-      "slug": "collaboratore-trice-commercio-al-dettaglio-backerei-leimbach-coople-ag-zurich",
+      "slug": "impiegati-al-dettaglio-della-panetteria-leimbach-coople-ag-zurich",
       "slugByLocale": {
         "de": "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch",
-        "it": "collaboratore-trice-commercio-al-dettaglio-backerei-leimbach-coople-ag-zurich",
-        "en": "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch",
-        "fr": "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
+        "it": "impiegati-al-dettaglio-della-panetteria-leimbach-coople-ag-zurich",
+        "en": "retail-employee-bakery-leimbach-coople-ag-zurich",
+        "fr": "employe-de-la-vente-au-detail-a-la-boulangerie-leimbach-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -200,10 +222,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch",
+          "collaboratore-trice-commercio-al-dettaglio-backerei-leimbach-coople-ag-zurich"
+        ],
+        "en": [
+          "collaboratore-trice-commercio-al-dettaglio-backerei-leimbach-coople-ag-zurich",
           "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-commercio-al-dettaglio-backerei-leimbach-coople-ag-zurich",
+          "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
+        ],
+        "de": [
+          "collaboratore-trice-commercio-al-dettaglio-backerei-leimbach-coople-ag-zurich"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-commercio-al-dettaglio-backerei-leimbach-coople-ag-zurich",
         "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
       ],
       "salaryMin": 84000,
@@ -298,12 +333,12 @@
     },
     {
       "id": "coople-com-529075108476",
-      "slug": "weihnachtsaushilfe-i-collaboratore-trice-warenservice-haushalt-in-i-40-60-p40-coople-ag-luzern",
+      "slug": "sostituto-di-natale-i-servizio-beni-per-dipendenti-domestico-in-i-40-60-p40-coople-ag-luzern",
       "slugByLocale": {
         "de": "weihnachtsaushilfe-i-mitarbeiter-in-warenservice-haushalt-in-i-40-60-p40-luzern-coople-com",
-        "it": "weihnachtsaushilfe-i-collaboratore-trice-warenservice-haushalt-in-i-40-60-p40-coople-ag-luzern",
-        "en": "weihnachtsaushilfe-i-mitarbeiter-in-warenservice-haushalt-in-i-40-60-p40-luzern-coople-com",
-        "fr": "weihnachtsaushilfe-i-mitarbeiter-in-warenservice-haushalt-in-i-40-60-p40-luzern-coople-com"
+        "it": "sostituto-di-natale-i-servizio-beni-per-dipendenti-domestico-in-i-40-60-p40-coople-ag-luzern",
+        "en": "christmas-substitute-i-employee-goods-service-household-in-i-40-60-p40-coople-ag-luzern",
+        "fr": "substitut-de-noel-i-employe-biens-service-menage-dans-i-40-60-p40-coople-ag-luzern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -351,10 +386,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "weihnachtsaushilfe-i-mitarbeiter-in-warenservice-haushalt-in-i-40-60-p40-luzern-coople-com",
+          "weihnachtsaushilfe-i-collaboratore-trice-warenservice-haushalt-in-i-40-60-p40-coople-ag-luzern"
+        ],
+        "en": [
+          "weihnachtsaushilfe-i-collaboratore-trice-warenservice-haushalt-in-i-40-60-p40-coople-ag-luzern",
           "weihnachtsaushilfe-i-mitarbeiter-in-warenservice-haushalt-in-i-40-60-p40-luzern-coople-com"
+        ],
+        "fr": [
+          "weihnachtsaushilfe-i-collaboratore-trice-warenservice-haushalt-in-i-40-60-p40-coople-ag-luzern",
+          "weihnachtsaushilfe-i-mitarbeiter-in-warenservice-haushalt-in-i-40-60-p40-luzern-coople-com"
+        ],
+        "de": [
+          "weihnachtsaushilfe-i-collaboratore-trice-warenservice-haushalt-in-i-40-60-p40-coople-ag-luzern"
         ]
       },
       "previousSlugs": [
+        "weihnachtsaushilfe-i-collaboratore-trice-warenservice-haushalt-in-i-40-60-p40-coople-ag-luzern",
         "weihnachtsaushilfe-i-mitarbeiter-in-warenservice-haushalt-in-i-40-60-p40-luzern-coople-com"
       ],
       "salaryMin": 47700,
@@ -377,12 +425,12 @@
     },
     {
       "id": "coople-com-5a6b2de4d443",
-      "slug": "verkaufsmitarbeitende-r-etagenservice-amriswil-coople-com-ch",
+      "slug": "personale-di-vendita-r-floor-service-coople-ag-amriswil",
       "slugByLocale": {
         "de": "verkaufsmitarbeitende-r-etagenservice-amriswil-coople-com-ch",
-        "it": "verkaufsmitarbeitende-r-etagenservice-amriswil-coople-com-ch",
-        "en": "verkaufsmitarbeitende-r-etagenservice-amriswil-coople-com-ch",
-        "fr": "verkaufsmitarbeitende-r-etagenservice-amriswil-coople-com-ch"
+        "it": "personale-di-vendita-r-floor-service-coople-ag-amriswil",
+        "en": "sales-staff-r-floor-service-coople-ag-amriswil",
+        "fr": "personnel-commercial-r-service-d-etage-coople-ag-amriswil"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -444,7 +492,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:19:16.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.487Z"
+      "firstSeenAt": "2026-12-24T09:19:16.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeitende-r-etagenservice-amriswil-coople-com-ch"
+        ],
+        "en": [
+          "verkaufsmitarbeitende-r-etagenservice-amriswil-coople-com-ch"
+        ],
+        "fr": [
+          "verkaufsmitarbeitende-r-etagenservice-amriswil-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-5a8ab2e53ece",
@@ -528,12 +587,12 @@
     },
     {
       "id": "coople-com-0c8bad8bdabd",
-      "slug": "service-aarau-coople-com-ch",
+      "slug": "servizio-coople-ag-aarau",
       "slugByLocale": {
         "de": "service-aarau-coople-com-ch",
-        "it": "service-aarau-coople-com-ch",
+        "it": "servizio-coople-ag-aarau",
         "en": "service-aarau-coople-com-ch",
-        "fr": "service-aarau-coople-com-ch"
+        "fr": "services-coople-ag-aarau"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -596,16 +655,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:19:16.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.487Z"
+      "firstSeenAt": "2026-12-24T09:19:16.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-aarau-coople-com-ch"
+        ],
+        "fr": [
+          "service-aarau-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-c95dc8419a72",
-      "slug": "weihnachtsaushilfe-i-kassierer-in-einpackhilfe-i-60-80-p60-st-gallen-coople-com-ch",
+      "slug": "aiuto-natalizio-aiuto-per-cassie-imballaggio-60-80-p60-coople-ag-st-gallen",
       "slugByLocale": {
         "de": "weihnachtsaushilfe-i-kassierer-in-einpackhilfe-i-60-80-p60-st-gallen-coople-com-ch",
-        "it": "weihnachtsaushilfe-i-kassierer-in-einpackhilfe-i-60-80-p60-st-gallen-coople-com-ch",
-        "en": "weihnachtsaushilfe-i-kassierer-in-einpackhilfe-i-60-80-p60-st-gallen-coople-com-ch",
-        "fr": "weihnachtsaushilfe-i-kassierer-in-einpackhilfe-i-60-80-p60-st-gallen-coople-com-ch"
+        "it": "aiuto-natalizio-aiuto-per-cassie-imballaggio-60-80-p60-coople-ag-st-gallen",
+        "en": "christmas-help-cashier-packing-help-60-80-p60-coople-ag-st-gallen",
+        "fr": "aide-de-noel-aide-a-la-caisse-emballage-60-80-p60-coople-ag-st-gallen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -667,14 +734,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T09:19:16.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.487Z"
+      "firstSeenAt": "2026-12-24T09:19:16.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "weihnachtsaushilfe-i-kassierer-in-einpackhilfe-i-60-80-p60-st-gallen-coople-com-ch"
+        ],
+        "en": [
+          "weihnachtsaushilfe-i-kassierer-in-einpackhilfe-i-60-80-p60-st-gallen-coople-com-ch"
+        ],
+        "fr": [
+          "weihnachtsaushilfe-i-kassierer-in-einpackhilfe-i-60-80-p60-st-gallen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-7ff084d65364",
-      "slug": "barista-m-w-d-ralphs-coffee-zurich-zurich-coople-com-ch",
+      "slug": "barista-m-f-d-ralphs-caffe-zurigo-coople-ag-zurich",
       "slugByLocale": {
         "de": "barista-m-w-d-ralphs-coffee-zurich-zurich-coople-com-ch",
-        "it": "barista-m-w-d-ralphs-coffee-zurich-zurich-coople-com-ch",
+        "it": "barista-m-f-d-ralphs-caffe-zurigo-coople-ag-zurich",
         "en": "barista-m-w-d-ralphs-coffee-zurich-zurich-coople-com-ch",
         "fr": "barista-m-w-d-ralphs-coffee-zurich-zurich-coople-com-ch"
       },
@@ -738,16 +816,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:19:16.486Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.486Z"
+      "firstSeenAt": "2026-12-24T09:19:16.486Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "barista-m-w-d-ralphs-coffee-zurich-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-f63b66c1d209",
-      "slug": "caissiere-c1-rdc-sierre-coople-com-ch",
+      "slug": "cassiera-c1-rdc-coople-ag-sierre",
       "slugByLocale": {
         "de": "caissiere-c1-rdc-sierre-coople-com-ch",
-        "it": "caissiere-c1-rdc-sierre-coople-com-ch",
-        "en": "caissiere-c1-rdc-sierre-coople-com-ch",
-        "fr": "caissiere-c1-rdc-sierre-coople-com-ch"
+        "it": "cassiera-c1-rdc-coople-ag-sierre",
+        "en": "cashier-c1-rdc-coople-ag-sierre",
+        "fr": "cassiere-c1-rdc-coople-ag-sierre"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -809,16 +892,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:19:16.486Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.486Z"
+      "firstSeenAt": "2026-12-24T09:19:16.486Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "caissiere-c1-rdc-sierre-coople-com-ch"
+        ],
+        "en": [
+          "caissiere-c1-rdc-sierre-coople-com-ch"
+        ],
+        "fr": [
+          "caissiere-c1-rdc-sierre-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-6d3f0429131b",
-      "slug": "weihnachtsaushilfe-collaboratore-trice-stewarding-i-80-100-p80-coople-ag-zurich",
+      "slug": "sostituto-natalizio-dipendente-stewarding-i-80-100-p80-coople-ag-zurich",
       "slugByLocale": {
         "de": "weihnachtsaushilfe-mitarbeiter-in-stewarding-i-80-100-p80-zurich-coople-com-ch",
-        "it": "weihnachtsaushilfe-collaboratore-trice-stewarding-i-80-100-p80-coople-ag-zurich",
-        "en": "weihnachtsaushilfe-mitarbeiter-in-stewarding-i-80-100-p80-zurich-coople-com-ch",
-        "fr": "weihnachtsaushilfe-mitarbeiter-in-stewarding-i-80-100-p80-zurich-coople-com-ch"
+        "it": "sostituto-natalizio-dipendente-stewarding-i-80-100-p80-coople-ag-zurich",
+        "en": "christmas-substitute-employee-stewarding-i-80-100-p80-coople-ag-zurich",
+        "fr": "substitut-de-noel-employe-gestion-de-la-direction-i-80-100-p80-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -866,10 +960,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "weihnachtsaushilfe-mitarbeiter-in-stewarding-i-80-100-p80-zurich-coople-com-ch",
+          "weihnachtsaushilfe-collaboratore-trice-stewarding-i-80-100-p80-coople-ag-zurich"
+        ],
+        "en": [
+          "weihnachtsaushilfe-collaboratore-trice-stewarding-i-80-100-p80-coople-ag-zurich",
           "weihnachtsaushilfe-mitarbeiter-in-stewarding-i-80-100-p80-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "weihnachtsaushilfe-collaboratore-trice-stewarding-i-80-100-p80-coople-ag-zurich",
+          "weihnachtsaushilfe-mitarbeiter-in-stewarding-i-80-100-p80-zurich-coople-com-ch"
+        ],
+        "de": [
+          "weihnachtsaushilfe-collaboratore-trice-stewarding-i-80-100-p80-coople-ag-zurich"
         ]
       },
       "previousSlugs": [
+        "weihnachtsaushilfe-collaboratore-trice-stewarding-i-80-100-p80-coople-ag-zurich",
         "weihnachtsaushilfe-mitarbeiter-in-stewarding-i-80-100-p80-zurich-coople-com-ch"
       ],
       "salaryMin": 73500,
@@ -892,12 +999,12 @@
     },
     {
       "id": "coople-com-0ba9bd34abe4",
-      "slug": "restaurationsfachfrau-mann-coople-ag-meilen-4c1e8c757b",
+      "slug": "specialista-in-ristorazione-coople-ag-meilen",
       "slugByLocale": {
         "de": "restaurationsfachfrau-mann-meilen-coople-com-ch",
-        "it": "restaurationsfachfrau-mann-coople-ag-meilen-4c1e8c757b",
-        "en": "restaurationsfachfrau-mann-meilen-coople-com-ch",
-        "fr": "restaurationsfachfrau-mann-meilen-coople-com-ch"
+        "it": "specialista-in-ristorazione-coople-ag-meilen",
+        "en": "restaurant-specialist-coople-ag-meilen",
+        "fr": "specialiste-de-la-restauration-coople-ag-meilen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -946,19 +1053,26 @@
       "previousSlugsByLocale": {
         "it": [
           "restaurationsfachfrau-mann-meilen-coople-com-ch",
-          "restaurationsfachfrau-mann-coople-ag-meilen"
+          "restaurationsfachfrau-mann-coople-ag-meilen",
+          "restaurationsfachfrau-mann-coople-ag-meilen-4c1e8c757b"
         ],
         "en": [
-          "restaurationsfachfrau-mann-coople-ag-meilen"
+          "restaurationsfachfrau-mann-coople-ag-meilen-4c1e8c757b",
+          "restaurationsfachfrau-mann-coople-ag-meilen",
+          "restaurationsfachfrau-mann-meilen-coople-com-ch"
         ],
         "de": [
+          "restaurationsfachfrau-mann-coople-ag-meilen-4c1e8c757b",
           "restaurationsfachfrau-mann-coople-ag-meilen"
         ],
         "fr": [
-          "restaurationsfachfrau-mann-coople-ag-meilen"
+          "restaurationsfachfrau-mann-coople-ag-meilen-4c1e8c757b",
+          "restaurationsfachfrau-mann-coople-ag-meilen",
+          "restaurationsfachfrau-mann-meilen-coople-com-ch"
         ]
       },
       "previousSlugs": [
+        "restaurationsfachfrau-mann-coople-ag-meilen-4c1e8c757b",
         "restaurationsfachfrau-mann-meilen-coople-com-ch",
         "restaurationsfachfrau-mann-coople-ag-meilen"
       ],
@@ -982,12 +1096,12 @@
     },
     {
       "id": "coople-com-9340dc764ea3",
-      "slug": "restaurationsfachfrau-mann-coople-ag-meilen-f6dc81bef5",
+      "slug": "specialista-in-ristorazione-coople-ag-meilen-411f3d",
       "slugByLocale": {
         "de": "restaurationsfachfrau-mann-meilen-coople-com-ch",
-        "it": "restaurationsfachfrau-mann-coople-ag-meilen-f6dc81bef5",
-        "en": "restaurationsfachfrau-mann-meilen-coople-com-ch-2",
-        "fr": "restaurationsfachfrau-mann-meilen-coople-com-ch-2"
+        "it": "specialista-in-ristorazione-coople-ag-meilen-411f3d",
+        "en": "restaurant-specialist-coople-ag-meilen-411f3d",
+        "fr": "specialiste-de-la-restauration-coople-ag-meilen-411f3d"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1036,20 +1150,27 @@
       "previousSlugsByLocale": {
         "it": [
           "restaurationsfachfrau-mann-meilen-coople-com-ch-2",
-          "restaurationsfachfrau-mann-coople-ag-meilen"
+          "restaurationsfachfrau-mann-coople-ag-meilen",
+          "restaurationsfachfrau-mann-coople-ag-meilen-f6dc81bef5"
         ],
         "de": [
+          "restaurationsfachfrau-mann-coople-ag-meilen-f6dc81bef5",
           "restaurationsfachfrau-mann-coople-ag-meilen",
           "restaurationsfachfrau-mann-meilen-coople-com-ch-2"
         ],
         "en": [
-          "restaurationsfachfrau-mann-coople-ag-meilen"
+          "restaurationsfachfrau-mann-coople-ag-meilen-f6dc81bef5",
+          "restaurationsfachfrau-mann-coople-ag-meilen",
+          "restaurationsfachfrau-mann-meilen-coople-com-ch-2"
         ],
         "fr": [
-          "restaurationsfachfrau-mann-coople-ag-meilen"
+          "restaurationsfachfrau-mann-coople-ag-meilen-f6dc81bef5",
+          "restaurationsfachfrau-mann-coople-ag-meilen",
+          "restaurationsfachfrau-mann-meilen-coople-com-ch-2"
         ]
       },
       "previousSlugs": [
+        "restaurationsfachfrau-mann-coople-ag-meilen-f6dc81bef5",
         "restaurationsfachfrau-mann-meilen-coople-com-ch-2",
         "restaurationsfachfrau-mann-coople-ag-meilen"
       ],
@@ -1073,12 +1194,12 @@
     },
     {
       "id": "coople-com-d3942b9bf4bd",
-      "slug": "weihnachtsaushilfe-i-collaboratore-trice-kasse-packlitisch-reisen-pap-i-60-80-p60-coople-ag-st-gallen",
+      "slug": "dipendenti-sostitutivi-di-natale-i-cassa-e-viaggi-in-pacchetto-papa-i-60-80-p60-coople-ag-st-gallen",
       "slugByLocale": {
         "de": "weihnachtsaushilfe-i-mitarbeiter-in-kasse-packlitisch-reisen-pap-i-60-80-p60-st-gallen",
-        "it": "weihnachtsaushilfe-i-collaboratore-trice-kasse-packlitisch-reisen-pap-i-60-80-p60-coople-ag-st-gallen",
-        "en": "weihnachtsaushilfe-i-mitarbeiter-in-kasse-packlitisch-reisen-pap-i-60-80-p60-st-gallen",
-        "fr": "weihnachtsaushilfe-i-mitarbeiter-in-kasse-packlitisch-reisen-pap-i-60-80-p60-st-gallen"
+        "it": "dipendenti-sostitutivi-di-natale-i-cassa-e-viaggi-in-pacchetto-papa-i-60-80-p60-coople-ag-st-gallen",
+        "en": "christmas-substitute-i-employees-cash-register-package-travel-dad-i-60-80-p60-coople-ag-st-gallen",
+        "fr": "employes-de-remplacement-de-noel-i-caisse-enregistreuse-et-voyages-forfaits-papa-i-60-80-p60-coople-ag-st-gallen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1126,10 +1247,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "weihnachtsaushilfe-i-mitarbeiter-in-kasse-packlitisch-reisen-pap-i-60-80-p60-st-gallen",
+          "weihnachtsaushilfe-i-collaboratore-trice-kasse-packlitisch-reisen-pap-i-60-80-p60-coople-ag-st-gallen"
+        ],
+        "en": [
+          "weihnachtsaushilfe-i-collaboratore-trice-kasse-packlitisch-reisen-pap-i-60-80-p60-coople-ag-st-gallen",
           "weihnachtsaushilfe-i-mitarbeiter-in-kasse-packlitisch-reisen-pap-i-60-80-p60-st-gallen"
+        ],
+        "fr": [
+          "weihnachtsaushilfe-i-collaboratore-trice-kasse-packlitisch-reisen-pap-i-60-80-p60-coople-ag-st-gallen",
+          "weihnachtsaushilfe-i-mitarbeiter-in-kasse-packlitisch-reisen-pap-i-60-80-p60-st-gallen"
+        ],
+        "de": [
+          "weihnachtsaushilfe-i-collaboratore-trice-kasse-packlitisch-reisen-pap-i-60-80-p60-coople-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "weihnachtsaushilfe-i-collaboratore-trice-kasse-packlitisch-reisen-pap-i-60-80-p60-coople-ag-st-gallen",
         "weihnachtsaushilfe-i-mitarbeiter-in-kasse-packlitisch-reisen-pap-i-60-80-p60-st-gallen"
       ],
       "salaryMin": 55200,
@@ -1152,12 +1286,12 @@
     },
     {
       "id": "coople-com-7557a3bb0fd1",
-      "slug": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch",
+      "slug": "consulente-di-vendita-curriculum-coople-ag-bern",
       "slugByLocale": {
         "de": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch",
-        "it": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch",
-        "en": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch",
-        "fr": "verkaufsberater-in-i-pensum-i-bern-coople-com-ch"
+        "it": "consulente-di-vendita-curriculum-coople-ag-bern",
+        "en": "sales-consultant-curriculum-coople-ag-bern",
+        "fr": "consultant-en-vente-curriculum-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1219,16 +1353,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T09:19:16.484Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.484Z"
+      "firstSeenAt": "2026-12-24T09:19:16.484Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-i-pensum-i-bern-coople-com-ch"
+        ],
+        "en": [
+          "verkaufsberater-in-i-pensum-i-bern-coople-com-ch"
+        ],
+        "fr": [
+          "verkaufsberater-in-i-pensum-i-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-c0076f39e457",
-      "slug": "gesucht-wird-kellner-per-la-wintersaison-coople-ag-fiesch",
+      "slug": "cameriere-ricercato-per-la-stagione-invernale-coople-ag-fiesch",
       "slugByLocale": {
         "de": "gesucht-wird-kellner-fur-die-wintersaison-fiesch-coople-com-ch",
-        "it": "gesucht-wird-kellner-per-la-wintersaison-coople-ag-fiesch",
-        "en": "gesucht-wird-kellner-fur-die-wintersaison-fiesch-coople-com-ch",
-        "fr": "gesucht-wird-kellner-fur-die-wintersaison-fiesch-coople-com-ch"
+        "it": "cameriere-ricercato-per-la-stagione-invernale-coople-ag-fiesch",
+        "en": "waiter-is-wanted-for-the-winter-season-coople-ag-fiesch",
+        "fr": "le-serveur-est-recherche-pour-la-saison-hivernale-coople-ag-fiesch"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1276,10 +1421,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gesucht-wird-kellner-fur-die-wintersaison-fiesch-coople-com-ch",
+          "gesucht-wird-kellner-per-la-wintersaison-coople-ag-fiesch"
+        ],
+        "en": [
+          "gesucht-wird-kellner-per-la-wintersaison-coople-ag-fiesch",
           "gesucht-wird-kellner-fur-die-wintersaison-fiesch-coople-com-ch"
+        ],
+        "fr": [
+          "gesucht-wird-kellner-per-la-wintersaison-coople-ag-fiesch",
+          "gesucht-wird-kellner-fur-die-wintersaison-fiesch-coople-com-ch"
+        ],
+        "de": [
+          "gesucht-wird-kellner-per-la-wintersaison-coople-ag-fiesch"
         ]
       },
       "previousSlugs": [
+        "gesucht-wird-kellner-per-la-wintersaison-coople-ag-fiesch",
         "gesucht-wird-kellner-fur-die-wintersaison-fiesch-coople-com-ch"
       ],
       "salaryMin": 67500,
@@ -1302,12 +1460,12 @@
     },
     {
       "id": "coople-com-e88041c73881",
-      "slug": "weihnachtsaushilfe-collaboratore-trice-kundenservice-geschenkeservice-80-100-p80-coople-ag-wallisellen",
+      "slug": "sostituto-di-natale-impiegato-servizio-clienti-servizio-regali-80-100-p80-coople-ag-wallisellen",
       "slugByLocale": {
         "de": "weihnachtsaushilfe-mitarbeiter-in-kundenservice-geschenkeservice-80-100-p80-wallisellen",
-        "it": "weihnachtsaushilfe-collaboratore-trice-kundenservice-geschenkeservice-80-100-p80-coople-ag-wallisellen",
-        "en": "weihnachtsaushilfe-mitarbeiter-in-kundenservice-geschenkeservice-80-100-p80-wallisellen",
-        "fr": "weihnachtsaushilfe-mitarbeiter-in-kundenservice-geschenkeservice-80-100-p80-wallisellen"
+        "it": "sostituto-di-natale-impiegato-servizio-clienti-servizio-regali-80-100-p80-coople-ag-wallisellen",
+        "en": "christmas-substitute-customer-service-gift-service-employee-80-100-p80-coople-ag-wallisellen",
+        "fr": "substitut-de-noel-employe-du-service-client-service-cadeaux-80-100-p80-coople-ag-wallisellen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1355,10 +1513,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "weihnachtsaushilfe-mitarbeiter-in-kundenservice-geschenkeservice-80-100-p80-wallisellen",
+          "weihnachtsaushilfe-collaboratore-trice-kundenservice-geschenkeservice-80-100-p80-coople-ag-wallisellen"
+        ],
+        "en": [
+          "weihnachtsaushilfe-collaboratore-trice-kundenservice-geschenkeservice-80-100-p80-coople-ag-wallisellen",
           "weihnachtsaushilfe-mitarbeiter-in-kundenservice-geschenkeservice-80-100-p80-wallisellen"
+        ],
+        "fr": [
+          "weihnachtsaushilfe-collaboratore-trice-kundenservice-geschenkeservice-80-100-p80-coople-ag-wallisellen",
+          "weihnachtsaushilfe-mitarbeiter-in-kundenservice-geschenkeservice-80-100-p80-wallisellen"
+        ],
+        "de": [
+          "weihnachtsaushilfe-collaboratore-trice-kundenservice-geschenkeservice-80-100-p80-coople-ag-wallisellen"
         ]
       },
       "previousSlugs": [
+        "weihnachtsaushilfe-collaboratore-trice-kundenservice-geschenkeservice-80-100-p80-coople-ag-wallisellen",
         "weihnachtsaushilfe-mitarbeiter-in-kundenservice-geschenkeservice-80-100-p80-wallisellen"
       ],
       "salaryMin": 84000,
@@ -1452,12 +1623,12 @@
     },
     {
       "id": "coople-com-60b1641ddbd8",
-      "slug": "aushilfe-betreuung-wohnen-tagesdienst-winterthur-coople-com-ch",
+      "slug": "assistenza-alloggio-servizio-giornaliero-coople-ag-winterthur",
       "slugByLocale": {
         "de": "aushilfe-betreuung-wohnen-tagesdienst-winterthur-coople-com-ch",
-        "it": "aushilfe-betreuung-wohnen-tagesdienst-winterthur-coople-com-ch",
-        "en": "aushilfe-betreuung-wohnen-tagesdienst-winterthur-coople-com-ch",
-        "fr": "aushilfe-betreuung-wohnen-tagesdienst-winterthur-coople-com-ch"
+        "it": "assistenza-alloggio-servizio-giornaliero-coople-ag-winterthur",
+        "en": "assistance-housing-day-service-coople-ag-winterthur",
+        "fr": "aide-logement-service-de-jour-coople-ag-winterthur"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1519,16 +1690,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:19:16.482Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.482Z"
+      "firstSeenAt": "2026-12-24T09:19:16.482Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-betreuung-wohnen-tagesdienst-winterthur-coople-com-ch"
+        ],
+        "en": [
+          "aushilfe-betreuung-wohnen-tagesdienst-winterthur-coople-com-ch"
+        ],
+        "fr": [
+          "aushilfe-betreuung-wohnen-tagesdienst-winterthur-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-ebf445e3e94b",
-      "slug": "weihnachtsaushilfe-warenservice-verkaufsberater-in-80-100-1071007-p80-wallisellen-coople",
+      "slug": "sostituto-di-natale-consulente-di-servizio-vendite-di-merchandising-80-100-1071007-p80-coople-ag-wallisellen",
       "slugByLocale": {
         "de": "weihnachtsaushilfe-warenservice-verkaufsberater-in-80-100-1071007-p80-wallisellen-coople",
-        "it": "weihnachtsaushilfe-warenservice-verkaufsberater-in-80-100-1071007-p80-wallisellen-coople",
-        "en": "weihnachtsaushilfe-warenservice-verkaufsberater-in-80-100-1071007-p80-wallisellen-coople",
-        "fr": "weihnachtsaushilfe-warenservice-verkaufsberater-in-80-100-1071007-p80-wallisellen-coople"
+        "it": "sostituto-di-natale-consulente-di-servizio-vendite-di-merchandising-80-100-1071007-p80-coople-ag-wallisellen",
+        "en": "christmas-substitute-merchandise-service-sales-consultant-80-100-1071007-p80-coople-ag-wallisellen",
+        "fr": "substitut-de-noel-service-de-produits-derives-consultant-en-ventes-80-100-1071007-p80-coople-ag-wallisellen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1590,16 +1772,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T09:19:16.481Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.481Z"
+      "firstSeenAt": "2026-12-24T09:19:16.481Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "weihnachtsaushilfe-warenservice-verkaufsberater-in-80-100-1071007-p80-wallisellen-coople"
+        ],
+        "en": [
+          "weihnachtsaushilfe-warenservice-verkaufsberater-in-80-100-1071007-p80-wallisellen-coople"
+        ],
+        "fr": [
+          "weihnachtsaushilfe-warenservice-verkaufsberater-in-80-100-1071007-p80-wallisellen-coople"
+        ]
+      }
     },
     {
       "id": "coople-com-a6c7ebf987c6",
-      "slug": "weihnachtsaushilfe-verkaufsberater-in-warenservice-in-traiteur-60-80-p60-wallisellen",
+      "slug": "sostituto-di-natale-consulente-di-vendita-servizio-di-merchandising-in-catering-60-80-p60-coople-ag-wallisellen",
       "slugByLocale": {
         "de": "weihnachtsaushilfe-verkaufsberater-in-warenservice-in-traiteur-60-80-p60-wallisellen",
-        "it": "weihnachtsaushilfe-verkaufsberater-in-warenservice-in-traiteur-60-80-p60-wallisellen",
-        "en": "weihnachtsaushilfe-verkaufsberater-in-warenservice-in-traiteur-60-80-p60-wallisellen",
-        "fr": "weihnachtsaushilfe-verkaufsberater-in-warenservice-in-traiteur-60-80-p60-wallisellen"
+        "it": "sostituto-di-natale-consulente-di-vendita-servizio-di-merchandising-in-catering-60-80-p60-coople-ag-wallisellen",
+        "en": "christmas-substitute-sales-consultant-merchandise-service-in-caterer-60-80-p60-coople-ag-wallisellen",
+        "fr": "substitut-de-noel-consultant-en-vente-service-de-marchandises-en-traiteur-60-80-p60-coople-ag-wallisellen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1661,16 +1854,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T09:19:16.481Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.481Z"
+      "firstSeenAt": "2026-12-24T09:19:16.481Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "weihnachtsaushilfe-verkaufsberater-in-warenservice-in-traiteur-60-80-p60-wallisellen"
+        ],
+        "en": [
+          "weihnachtsaushilfe-verkaufsberater-in-warenservice-in-traiteur-60-80-p60-wallisellen"
+        ],
+        "fr": [
+          "weihnachtsaushilfe-verkaufsberater-in-warenservice-in-traiteur-60-80-p60-wallisellen"
+        ]
+      }
     },
     {
       "id": "coople-com-f3e5cf7d7ae4",
-      "slug": "pflegehelfer-in-srk-effretikon-coople-com-ch",
+      "slug": "assistente-infermieristico-srk-coople-ag-effretikon",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-effretikon-coople-com-ch",
-        "it": "pflegehelfer-in-srk-effretikon-coople-com-ch",
-        "en": "pflegehelfer-in-srk-effretikon-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-effretikon-coople-com-ch"
+        "it": "assistente-infermieristico-srk-coople-ag-effretikon",
+        "en": "nursing-assistant-srk-coople-ag-effretikon",
+        "fr": "assistant-infirmier-srk-coople-ag-effretikon"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1732,16 +1936,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:19:16.480Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.480Z"
+      "firstSeenAt": "2026-12-24T09:19:16.480Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-effretikon-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-effretikon-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-effretikon-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-637ade59b1ea",
-      "slug": "waiter-waitress-fruhstuck-zurich-coople-com-ch",
+      "slug": "colazione-cameriere-cameriere-coople-ag-zurich",
       "slugByLocale": {
         "de": "waiter-waitress-fruhstuck-zurich-coople-com-ch",
-        "it": "waiter-waitress-fruhstuck-zurich-coople-com-ch",
-        "en": "waiter-waitress-fruhstuck-zurich-coople-com-ch",
-        "fr": "waiter-waitress-fruhstuck-zurich-coople-com-ch"
+        "it": "colazione-cameriere-cameriere-coople-ag-zurich",
+        "en": "waiter-waitress-breakfast-coople-ag-zurich",
+        "fr": "garcon-petit-dejeuner-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1803,16 +2018,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:19:16.480Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.480Z"
+      "firstSeenAt": "2026-12-24T09:19:16.480Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "waiter-waitress-fruhstuck-zurich-coople-com-ch"
+        ],
+        "en": [
+          "waiter-waitress-fruhstuck-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "waiter-waitress-fruhstuck-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-19b7eb22d048",
-      "slug": "aushilfe-kuche-fruhstuck-engelberg-coople-com-ch",
+      "slug": "aiuto-cucina-colazione-coople-ag-engelberg",
       "slugByLocale": {
         "de": "aushilfe-kuche-fruhstuck-engelberg-coople-com-ch",
-        "it": "aushilfe-kuche-fruhstuck-engelberg-coople-com-ch",
-        "en": "aushilfe-kuche-fruhstuck-engelberg-coople-com-ch",
-        "fr": "aushilfe-kuche-fruhstuck-engelberg-coople-com-ch"
+        "it": "aiuto-cucina-colazione-coople-ag-engelberg",
+        "en": "help-kitchen-breakfast-coople-ag-engelberg",
+        "fr": "aide-cuisine-petit-dejeuner-coople-ag-engelberg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1874,7 +2100,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T09:19:16.479Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.479Z"
+      "firstSeenAt": "2026-12-24T09:19:16.479Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-kuche-fruhstuck-engelberg-coople-com-ch"
+        ],
+        "en": [
+          "aushilfe-kuche-fruhstuck-engelberg-coople-com-ch"
+        ],
+        "fr": [
+          "aushilfe-kuche-fruhstuck-engelberg-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-c284f749d5fb",
@@ -1882,8 +2119,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-decanting-luterbach-coople-com-ch",
         "it": "collaboratore-trice-decanting-coople-ag-luterbach",
-        "en": "mitarbeiter-in-decanting-luterbach-coople-com-ch",
-        "fr": "mitarbeiter-in-decanting-luterbach-coople-com-ch"
+        "en": "associate-decanting-coople-ag-luterbach",
+        "fr": "collaborateur-trice-decanting-coople-ag-luterbach"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1932,6 +2169,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-decanting-luterbach-coople-com-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-decanting-luterbach-coople-com-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-decanting-luterbach-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -1957,10 +2200,10 @@
     },
     {
       "id": "coople-com-1a89088f0b0b",
-      "slug": "backer-in-winterthur-migros-winterthur-coople-com-ch",
+      "slug": "baker-winterthur-migros-coople-ag-winterthur",
       "slugByLocale": {
         "de": "backer-in-winterthur-migros-winterthur-coople-com-ch",
-        "it": "backer-in-winterthur-migros-winterthur-coople-com-ch",
+        "it": "baker-winterthur-migros-coople-ag-winterthur",
         "en": "backer-in-winterthur-migros-winterthur-coople-com-ch",
         "fr": "backer-in-winterthur-migros-winterthur-coople-com-ch"
       },
@@ -2024,16 +2267,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T09:19:16.472Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.472Z"
+      "firstSeenAt": "2026-12-24T09:19:16.472Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "backer-in-winterthur-migros-winterthur-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-4aa0b756b830",
-      "slug": "verkaufsmitarbeiter-coople-ag-luzern",
+      "slug": "personale-commerciale-coople-ag-luzern",
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-luzern-coople-com-ch",
-        "it": "verkaufsmitarbeiter-coople-ag-luzern",
-        "en": "verkaufsmitarbeiter-coople-ag-luzern",
-        "fr": "verkaufsmitarbeiter-coople-ag-luzern"
+        "it": "personale-commerciale-coople-ag-luzern",
+        "en": "sales-staff-coople-ag-luzern",
+        "fr": "personnel-de-vente-coople-ag-luzern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2081,16 +2329,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsmitarbeiter-luzern-coople-com-ch"
+          "verkaufsmitarbeiter-luzern-coople-com-ch",
+          "verkaufsmitarbeiter-coople-ag-luzern"
         ],
         "en": [
-          "verkaufsmitarbeiter-luzern-coople-com-ch"
+          "verkaufsmitarbeiter-luzern-coople-com-ch",
+          "verkaufsmitarbeiter-coople-ag-luzern"
         ],
         "fr": [
-          "verkaufsmitarbeiter-luzern-coople-com-ch"
+          "verkaufsmitarbeiter-luzern-coople-com-ch",
+          "verkaufsmitarbeiter-coople-ag-luzern"
+        ],
+        "de": [
+          "verkaufsmitarbeiter-coople-ag-luzern"
         ]
       },
       "previousSlugs": [
+        "verkaufsmitarbeiter-coople-ag-luzern",
         "verkaufsmitarbeiter-luzern-coople-com-ch"
       ],
       "salaryMin": 79500,

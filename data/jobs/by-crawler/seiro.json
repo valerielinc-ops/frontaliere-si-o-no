@@ -610,12 +610,12 @@
     },
     {
       "id": "seiro-9868f9324795",
-      "slug": "facharzt-innere-medizin-notfallmedizin-mit-oberarztfunktion-bern-seiro-bern-bern-seiro-ch",
+      "slug": "specialista-in-medicina-interna-medicina-d-emergenza-con-medico-senior-funzione-berna-seiro-seiro-gmbh-bern-bern",
       "slugByLocale": {
         "de": "facharzt-innere-medizin-notfallmedizin-mit-oberarztfunktion-bern-seiro-bern-bern-seiro-ch",
-        "it": "facharzt-innere-medizin-notfallmedizin-mit-oberarztfunktion-bern-seiro-bern-bern-seiro-ch",
-        "en": "facharzt-innere-medizin-notfallmedizin-mit-oberarztfunktion-bern-seiro-bern-bern-seiro-ch",
-        "fr": "facharzt-innere-medizin-notfallmedizin-mit-oberarztfunktion-bern-seiro-bern-bern-seiro-ch"
+        "it": "specialista-in-medicina-interna-medicina-d-emergenza-con-medico-senior-funzione-berna-seiro-seiro-gmbh-bern-bern",
+        "en": "specialist-internal-medicine-emergency-medicine-with-senior-medical-function-bern-seiro-seiro-gmbh-bern-bern",
+        "fr": "specialiste-en-medecine-interne-en-medecine-d-urgence-avec-fonction-medicale-principale-bern-seiro-seiro-gmbh-bern-bern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -677,7 +677,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T11:15:10.041Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:15:10.041Z"
+      "firstSeenAt": "2026-12-24T11:15:10.041Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharzt-innere-medizin-notfallmedizin-mit-oberarztfunktion-bern-seiro-bern-bern-seiro-ch"
+        ],
+        "en": [
+          "facharzt-innere-medizin-notfallmedizin-mit-oberarztfunktion-bern-seiro-bern-bern-seiro-ch"
+        ],
+        "fr": [
+          "facharzt-innere-medizin-notfallmedizin-mit-oberarztfunktion-bern-seiro-bern-bern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-150faf092a24",
@@ -771,12 +782,12 @@
     },
     {
       "id": "seiro-53bddb605a5f",
-      "slug": "facharztin-facharzt-dermatologie-asthetik-bern-seiro-bern-bern-seiro-ch",
+      "slug": "specialista-specialista-dermatologia-estetica-bern-seiro-seiro-gmbh-bern-bern",
       "slugByLocale": {
         "de": "facharztin-facharzt-dermatologie-asthetik-bern-seiro-bern-bern-seiro-ch",
-        "it": "facharztin-facharzt-dermatologie-asthetik-bern-seiro-bern-bern-seiro-ch",
-        "en": "facharztin-facharzt-dermatologie-asthetik-bern-seiro-bern-bern-seiro-ch",
-        "fr": "facharztin-facharzt-dermatologie-asthetik-bern-seiro-bern-bern-seiro-ch"
+        "it": "specialista-specialista-dermatologia-estetica-bern-seiro-seiro-gmbh-bern-bern",
+        "en": "specialist-specialist-dermatology-aesthetics-bern-seiro-seiro-gmbh-bern-bern",
+        "fr": "specialiste-specialiste-en-dermatologie-esthetique-bern-seiro-gmbh-bern-bern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -838,14 +849,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T11:15:10.040Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T21:24:10.494Z"
+      "firstSeenAt": "2026-10-22T21:24:10.494Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-dermatologie-asthetik-bern-seiro-bern-bern-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-dermatologie-asthetik-bern-seiro-bern-bern-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-dermatologie-asthetik-bern-seiro-bern-bern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-2cbab8315592",
-      "slug": "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-seiro-gmbh-wil",
+      "slug": "specialista-in-psichiatria-psicoterapia-con-funzione-gestionale-seiro-seiro-gmbh-wil-zurich",
       "slugByLocale": {
         "de": "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-wil-zurich-seiro-ch",
-        "it": "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-seiro-gmbh-wil",
+        "it": "specialista-in-psichiatria-psicoterapia-con-funzione-gestionale-seiro-seiro-gmbh-wil-zurich",
         "en": "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-wil-zurich-seiro-ch",
         "fr": "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-wil-zurich-seiro-ch"
       },
@@ -900,7 +922,11 @@
           "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-seiro-gmbh-wil"
         ],
         "it": [
-          "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-wil-zurich-seiro-ch"
+          "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-wil-zurich-seiro-ch",
+          "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-seiro-gmbh-wil"
+        ],
+        "de": [
+          "facharzt-psychiatrie-psychotherapie-mit-leitungsfunktion-seiro-seiro-gmbh-wil"
         ]
       },
       "previousSlugs": [
@@ -928,12 +954,12 @@
     },
     {
       "id": "seiro-a9f8f1668e19",
-      "slug": "oberarztin-oberarzt-angiologie-rapperswil-seiro-lachen-sz-seiro-ch",
+      "slug": "medico-senior-senior-medico-angiology-rapperswil-seiro-seiro-gmbh-lachen-sz",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-angiologie-rapperswil-seiro-lachen-sz-seiro-ch",
-        "it": "oberarztin-oberarzt-angiologie-rapperswil-seiro-lachen-sz-seiro-ch",
-        "en": "oberarztin-oberarzt-angiologie-rapperswil-seiro-lachen-sz-seiro-ch",
-        "fr": "oberarztin-oberarzt-angiologie-rapperswil-seiro-lachen-sz-seiro-ch"
+        "it": "medico-senior-senior-medico-angiology-rapperswil-seiro-seiro-gmbh-lachen-sz",
+        "en": "senior-physician-senior-physician-angiology-rapperswil-seiro-seiro-gmbh-lachen-sz",
+        "fr": "medecin-superieur-medecin-superieur-angiologie-rapperswil-seiro-gmbh-lachen-sz"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -995,16 +1021,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T11:15:10.039Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:15:10.039Z"
+      "firstSeenAt": "2026-12-24T11:15:10.039Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-angiologie-rapperswil-seiro-lachen-sz-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-angiologie-rapperswil-seiro-lachen-sz-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-angiologie-rapperswil-seiro-lachen-sz-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-4c88f2d4154c",
-      "slug": "facharztin-facharzt-innere-medizin-50-100-seiro-jona-zug-seiro-ch",
+      "slug": "specialista-medicina-interna-specialista-50-100-seiro-seiro-gmbh-jona-zug",
       "slugByLocale": {
         "de": "facharztin-facharzt-innere-medizin-50-100-seiro-jona-zug-seiro-ch",
-        "it": "facharztin-facharzt-innere-medizin-50-100-seiro-jona-zug-seiro-ch",
-        "en": "facharztin-facharzt-innere-medizin-50-100-seiro-jona-zug-seiro-ch",
-        "fr": "facharztin-facharzt-innere-medizin-50-100-seiro-jona-zug-seiro-ch"
+        "it": "specialista-medicina-interna-specialista-50-100-seiro-seiro-gmbh-jona-zug",
+        "en": "specialist-specialist-internal-medicine-50-100-seiro-seiro-gmbh-jona-zug",
+        "fr": "specialiste-specialiste-medecine-interne-50-100-seiro-gmbh-jona-zug"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1066,16 +1103,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T11:15:10.038Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:15:10.038Z"
+      "firstSeenAt": "2026-12-24T11:15:10.038Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-innere-medizin-50-100-seiro-jona-zug-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-innere-medizin-50-100-seiro-jona-zug-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-innere-medizin-50-100-seiro-jona-zug-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-75a02da6b80a",
-      "slug": "facharztin-facharzt-dermatologie-gruppenpraxis-st-gallen-seiro-jona-zug-seiro-ch",
+      "slug": "specialista-specialist-dermatology-group-practice-st-gallen-seiro-seiro-gmbh-jona-zug",
       "slugByLocale": {
         "de": "facharztin-facharzt-dermatologie-gruppenpraxis-st-gallen-seiro-jona-zug-seiro-ch",
-        "it": "facharztin-facharzt-dermatologie-gruppenpraxis-st-gallen-seiro-jona-zug-seiro-ch",
-        "en": "facharztin-facharzt-dermatologie-gruppenpraxis-st-gallen-seiro-jona-zug-seiro-ch",
-        "fr": "facharztin-facharzt-dermatologie-gruppenpraxis-st-gallen-seiro-jona-zug-seiro-ch"
+        "it": "specialista-specialist-dermatology-group-practice-st-gallen-seiro-seiro-gmbh-jona-zug",
+        "en": "specialist-specialist-dermatology-group-practice-st-gallen-seiro-seiro-gmbh-jona-zug",
+        "fr": "specialiste-specialiste-dermatologie-groupe-pratique-st-gallen-seiro-gmbh-jona-zug"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1137,16 +1185,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T11:15:10.037Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:15:10.037Z"
+      "firstSeenAt": "2026-12-24T11:15:10.037Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-dermatologie-gruppenpraxis-st-gallen-seiro-jona-zug-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-dermatologie-gruppenpraxis-st-gallen-seiro-jona-zug-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-dermatologie-gruppenpraxis-st-gallen-seiro-jona-zug-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-ea3c45128c41",
-      "slug": "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-seiro-gmbh-aarau",
+      "slug": "medico-senior-medico-senior-terapia-intervenzionale-aarau-seiro-seiro-gmbh-aarau-aargau",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-aarau-aargau-seiro-ch",
-        "it": "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-seiro-gmbh-aarau",
-        "en": "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-seiro-gmbh-aarau",
-        "fr": "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-seiro-gmbh-aarau"
+        "it": "medico-senior-medico-senior-terapia-intervenzionale-aarau-seiro-seiro-gmbh-aarau-aargau",
+        "en": "senior-physician-senior-physician-interventional-pain-therapy-aarau-seiro-seiro-gmbh-aarau-aargau",
+        "fr": "medecin-principal-medecin-principal-therapie-antidouleur-interventionnelle-aarau-seiro-gmbh-aarau-aargau"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1193,16 +1252,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-aarau-aargau-seiro-ch"
+          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-aarau-aargau-seiro-ch",
+          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-seiro-gmbh-aarau"
         ],
         "en": [
-          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-aarau-aargau-seiro-ch"
+          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-aarau-aargau-seiro-ch",
+          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-seiro-gmbh-aarau"
         ],
         "fr": [
-          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-aarau-aargau-seiro-ch"
+          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-aarau-aargau-seiro-ch",
+          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-seiro-gmbh-aarau"
+        ],
+        "de": [
+          "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-seiro-gmbh-aarau"
         ]
       },
       "previousSlugs": [
+        "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-seiro-gmbh-aarau",
         "oberarztin-oberarzt-interventionelle-schmerztherapie-aarau-seiro-aarau-aargau-seiro-ch"
       ],
       "salaryMin": 87500,
@@ -1226,12 +1292,12 @@
     },
     {
       "id": "seiro-7894b68a0c23",
-      "slug": "facharztin-facharzt-dermatologie-venerologie-burgdorf-seiro-burgdorf-bern-seiro-ch",
+      "slug": "specialista-specialist-dermatology-venerology-burgdorf-seiro-seiro-gmbh-burgdorf-bern",
       "slugByLocale": {
         "de": "facharztin-facharzt-dermatologie-venerologie-burgdorf-seiro-burgdorf-bern-seiro-ch",
-        "it": "facharztin-facharzt-dermatologie-venerologie-burgdorf-seiro-burgdorf-bern-seiro-ch",
-        "en": "facharztin-facharzt-dermatologie-venerologie-burgdorf-seiro-burgdorf-bern-seiro-ch",
-        "fr": "facharztin-facharzt-dermatologie-venerologie-burgdorf-seiro-burgdorf-bern-seiro-ch"
+        "it": "specialista-specialist-dermatology-venerology-burgdorf-seiro-seiro-gmbh-burgdorf-bern",
+        "en": "specialist-specialist-dermatology-venerology-burgdorf-seiro-seiro-gmbh-burgdorf-bern",
+        "fr": "specialiste-specialiste-dermatologie-venerologie-burgdorf-seiro-gmbh-burgdorf-bern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1293,16 +1359,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T11:15:10.035Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:15:10.035Z"
+      "firstSeenAt": "2026-12-24T11:15:10.035Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-dermatologie-venerologie-burgdorf-seiro-burgdorf-bern-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-dermatologie-venerologie-burgdorf-seiro-burgdorf-bern-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-dermatologie-venerologie-burgdorf-seiro-burgdorf-bern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-601f480936d1",
-      "slug": "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-seiro-gmbh-unterseen",
+      "slug": "medico-senior-anestesiologia-medico-senior-60-80-interlaghi-seiro-seiro-gmbh-unterseen-bern",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-unterseen-bern-seiro-ch",
-        "it": "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-seiro-gmbh-unterseen",
-        "en": "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-seiro-gmbh-unterseen",
-        "fr": "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-seiro-gmbh-unterseen"
+        "it": "medico-senior-anestesiologia-medico-senior-60-80-interlaghi-seiro-seiro-gmbh-unterseen-bern",
+        "en": "senior-physician-senior-physician-anesthesiology-60-80-interlakes-seiro-seiro-gmbh-unterseen-bern",
+        "fr": "medecin-superieur-medecin-superieur-anesthesiologie-60-80-interlacs-seiro-gmbh-unterseen-bern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1349,16 +1426,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-unterseen-bern-seiro-ch"
+          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-unterseen-bern-seiro-ch",
+          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-seiro-gmbh-unterseen"
         ],
         "en": [
-          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-unterseen-bern-seiro-ch"
+          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-unterseen-bern-seiro-ch",
+          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-seiro-gmbh-unterseen"
         ],
         "fr": [
-          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-unterseen-bern-seiro-ch"
+          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-unterseen-bern-seiro-ch",
+          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-seiro-gmbh-unterseen"
+        ],
+        "de": [
+          "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-seiro-gmbh-unterseen"
         ]
       },
       "previousSlugs": [
+        "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-seiro-gmbh-unterseen",
         "oberarztin-oberarzt-anasthesiologie-60-80-interlaken-seiro-unterseen-bern-seiro-ch"
       ],
       "salaryMin": 67200,
@@ -1382,12 +1466,12 @@
     },
     {
       "id": "seiro-df0e4c66981a",
-      "slug": "oberarzt-oberarztin-kinder-e-jugendpsychiatrie-graubunden-seiro-gmbh-davos",
+      "slug": "medico-senior-medico-senior-psichiatria-infantile-e-adolescenziale-graubunden-seiro-seiro-gmbh-davos-graubunden",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-kinder-und-jugendpsychiatrie-graubunden-seiro-davos-graubunden-seiro",
-        "it": "oberarzt-oberarztin-kinder-e-jugendpsychiatrie-graubunden-seiro-gmbh-davos",
-        "en": "oberarzt-oberarztin-kinder-und-jugendpsychiatrie-graubunden-seiro-davos-graubunden-seiro",
-        "fr": "oberarzt-oberarztin-kinder-und-jugendpsychiatrie-graubunden-seiro-davos-graubunden-seiro"
+        "it": "medico-senior-medico-senior-psichiatria-infantile-e-adolescenziale-graubunden-seiro-seiro-gmbh-davos-graubunden",
+        "en": "senior-physician-child-and-adolescent-psychiatry-graubunden-seiro-seiro-gmbh-davos-graubunden",
+        "fr": "medecin-senior-psychiatrie-de-l-enfant-et-de-l-adolescent-graubunden-seiro-gmbh-davos-graubunden"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1434,10 +1518,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "oberarzt-oberarztin-kinder-und-jugendpsychiatrie-graubunden-seiro-davos-graubunden-seiro",
+          "oberarzt-oberarztin-kinder-e-jugendpsychiatrie-graubunden-seiro-gmbh-davos"
+        ],
+        "en": [
+          "oberarzt-oberarztin-kinder-e-jugendpsychiatrie-graubunden-seiro-gmbh-davos",
           "oberarzt-oberarztin-kinder-und-jugendpsychiatrie-graubunden-seiro-davos-graubunden-seiro"
+        ],
+        "fr": [
+          "oberarzt-oberarztin-kinder-e-jugendpsychiatrie-graubunden-seiro-gmbh-davos",
+          "oberarzt-oberarztin-kinder-und-jugendpsychiatrie-graubunden-seiro-davos-graubunden-seiro"
+        ],
+        "de": [
+          "oberarzt-oberarztin-kinder-e-jugendpsychiatrie-graubunden-seiro-gmbh-davos"
         ]
       },
       "previousSlugs": [
+        "oberarzt-oberarztin-kinder-e-jugendpsychiatrie-graubunden-seiro-gmbh-davos",
         "oberarzt-oberarztin-kinder-und-jugendpsychiatrie-graubunden-seiro-davos-graubunden-seiro"
       ],
       "salaryMin": 81000,

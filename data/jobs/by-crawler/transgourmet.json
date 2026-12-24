@@ -3009,12 +3009,12 @@
     },
     {
       "id": "transgourmet-fe9ade6a-264",
-      "slug": "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf",
+      "slug": "categoria-manager-categoria-manager-spirits-transgourmet-moosseedorf",
       "slugByLocale": {
         "de": "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf",
-        "it": "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf",
-        "en": "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf",
-        "fr": "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf"
+        "it": "categoria-manager-categoria-manager-spirits-transgourmet-moosseedorf",
+        "en": "category-manager-category-manager-spirits-transgourmet-moosseedorf",
+        "fr": "gestionnaire-de-categorie-gestionnaire-de-categorie-spiritueux-transgourmet-moosseedorf"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -3095,7 +3095,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T10:06:01.083Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:06:01.083Z"
+      "firstSeenAt": "2026-12-24T10:06:01.083Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf"
+        ],
+        "en": [
+          "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf"
+        ]
+      }
     },
     {
       "id": "transgourmet-a7ac66ce-23f",
@@ -3103,8 +3114,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-pratteln",
         "it": "mitarbeiterin-addetto-a-alle-vendite-food-transgourmet-pratteln",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-pratteln",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-pratteln"
+        "en": "food-sales-employee-transgourmet-pratteln",
+        "fr": "employe-de-la-vente-alimentaire-transgourmet-pratteln"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -3167,6 +3178,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-pratteln"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-pratteln"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-pratteln"
         ]
       },

@@ -4338,7 +4338,7 @@
         "de": "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
         "it": "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
         "en": "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "fr": "partenaire-d-acquisition-de-talents-en-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -4412,7 +4412,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T10:42:10.118Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:42:10.118Z"
+      "firstSeenAt": "2026-12-24T10:42:10.118Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      }
     }
   ]
 }

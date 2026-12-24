@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "ipw-4f25f45bae84",
-      "slug": "fachpsychologin-fachpsychologe-mba-70-ipw-winterthur",
+      "slug": "specialista-psicologo-specialista-psicologo-mba-70-integrierte-psychiatrie-winterthur-ipw-winterthur",
       "slugByLocale": {
         "de": "fachpsychologin-fachpsychologe-mba-70-ipw-winterthur",
-        "it": "fachpsychologin-fachpsychologe-mba-70-ipw-winterthur",
-        "en": "fachpsychologin-fachpsychologe-mba-70-ipw-winterthur",
-        "fr": "fachpsychologin-fachpsychologe-mba-70-ipw-winterthur"
+        "it": "specialista-psicologo-specialista-psicologo-mba-70-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "en": "specialist-psychologist-specialist-psychologist-mba-70-integrierte-psychiatrie-winterthur-ipw-winterthur",
+        "fr": "specialiste-psychologue-specialiste-psychologue-mba-70-integrierte-psychiatrie-winterthur-ipw-winterthur"
       },
       "company": "Integrierte Psychiatrie Winterthur (ipw)",
       "companyKey": "ipw",
@@ -76,7 +76,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:04:57.687Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:04:57.687Z"
+      "firstSeenAt": "2026-12-24T09:04:57.687Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachpsychologin-fachpsychologe-mba-70-ipw-winterthur"
+        ],
+        "en": [
+          "fachpsychologin-fachpsychologe-mba-70-ipw-winterthur"
+        ],
+        "fr": [
+          "fachpsychologin-fachpsychologe-mba-70-ipw-winterthur"
+        ]
+      }
     },
     {
       "id": "ipw-24f049048a9e",

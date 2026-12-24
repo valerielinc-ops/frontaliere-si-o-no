@@ -2317,12 +2317,12 @@
     },
     {
       "id": "stadt-bern-a48d4c5ebb93",
-      "slug": "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern",
+      "slug": "apprendistato-come-specialista-di-manutenzione-professionale-efz-stadt-bern-bern",
       "slugByLocale": {
         "de": "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern",
-        "it": "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern",
-        "en": "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern",
-        "fr": "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern"
+        "it": "apprendistato-come-specialista-di-manutenzione-professionale-efz-stadt-bern-bern",
+        "en": "apprenticeship-as-a-specialist-mann-business-maintenance-efz-stadt-bern-bern",
+        "fr": "apprentissage-en-tant-que-specialiste-mann-business-maintenance-efz-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -2370,10 +2370,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern",
+          "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern"
+        ],
+        "en": [
+          "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern",
           "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern"
+        ],
+        "fr": [
+          "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern",
+          "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern"
+        ],
+        "de": [
+          "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern"
         ]
       },
       "previousSlugs": [
+        "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern",
         "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern"
       ],
       "salaryMin": 7800,

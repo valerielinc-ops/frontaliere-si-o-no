@@ -6,12 +6,12 @@
     {
       "id": "stadt-thun-00177682-2039-4304-b1d7-d071f2e9fe8b",
       "externalId": "00177682-2039-4304-b1d7-d071f2e9fe8b",
-      "slug": "eismeisterin-eismeister-100-stadt-thun-thun-50b8af7b",
+      "slug": "maestro-di-ghiaccio-100-stadt-thun-thun-50b8af7b",
       "slugByLocale": {
         "de": "eismeisterin-eismeister-100-stadt-thun-thun-50b8af7b",
-        "it": "eismeisterin-eismeister-100-stadt-thun-thun-50b8af7b",
-        "en": "eismeisterin-eismeister-100-stadt-thun-thun-50b8af7b",
-        "fr": "eismeisterin-eismeister-100-stadt-thun-thun-50b8af7b"
+        "it": "maestro-di-ghiaccio-100-stadt-thun-thun-50b8af7b",
+        "en": "ice-master-100-stadt-thun-thun-50b8af7b",
+        "fr": "maitre-de-glace-100-stadt-thun-thun-50b8af7b"
       },
       "slugDisambiguator": "50b8af7b",
       "company": "Stadt Thun",
@@ -77,17 +77,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:08:59.806Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:08:59.806Z"
+      "firstSeenAt": "2026-12-24T10:08:59.806Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "eismeisterin-eismeister-100-stadt-thun-thun-50b8af7b"
+        ],
+        "en": [
+          "eismeisterin-eismeister-100-stadt-thun-thun-50b8af7b"
+        ],
+        "fr": [
+          "eismeisterin-eismeister-100-stadt-thun-thun-50b8af7b"
+        ]
+      }
     },
     {
       "id": "stadt-thun-8b90045f-f0d9-4fc3-b576-5d3b1f161297",
       "externalId": "8b90045f-f0d9-4fc3-b576-5d3b1f161297",
-      "slug": "ict-supporterin-ict-supporter-80-100-stadt-thun-thun-0345ac40",
+      "slug": "supporto-ict-supporto-ict-80-100-stadt-thun-thun-0345ac40",
       "slugByLocale": {
         "de": "ict-supporterin-ict-supporter-80-100-stadt-thun-thun-0345ac40",
-        "it": "ict-supporterin-ict-supporter-80-100-stadt-thun-thun-0345ac40",
+        "it": "supporto-ict-supporto-ict-80-100-stadt-thun-thun-0345ac40",
         "en": "ict-supporterin-ict-supporter-80-100-stadt-thun-thun-0345ac40",
-        "fr": "ict-supporterin-ict-supporter-80-100-stadt-thun-thun-0345ac40"
+        "fr": "supporteur-tic-supporteur-tic-80-100-stadt-thun-thun-0345ac40"
       },
       "slugDisambiguator": "0345ac40",
       "company": "Stadt Thun",
@@ -153,17 +164,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T10:08:49.800Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:08:49.800Z"
+      "firstSeenAt": "2026-12-24T10:08:49.800Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-supporterin-ict-supporter-80-100-stadt-thun-thun-0345ac40"
+        ],
+        "fr": [
+          "ict-supporterin-ict-supporter-80-100-stadt-thun-thun-0345ac40"
+        ]
+      }
     },
     {
       "id": "stadt-thun-8a755bdc-8ea5-4475-990e-ee53afa75700",
       "externalId": "8a755bdc-8ea5-4475-990e-ee53afa75700",
-      "slug": "bereichsverantwortliche-n-schulraumplanung-schulbauten-80-stadt-thun-thun-0768998e",
+      "slug": "area-responsabile-per-la-pianificazione-delle-scuole-edifici-scolastici-80-stadt-thun-thun-0768998e",
       "slugByLocale": {
         "de": "bereichsverantwortliche-n-schulraumplanung-schulbauten-80-stadt-thun-thun-0768998e",
-        "it": "bereichsverantwortliche-n-schulraumplanung-schulbauten-80-stadt-thun-thun-0768998e",
-        "en": "bereichsverantwortliche-n-schulraumplanung-schulbauten-80-stadt-thun-thun-0768998e",
-        "fr": "bereichsverantwortliche-n-schulraumplanung-schulbauten-80-stadt-thun-thun-0768998e"
+        "it": "area-responsabile-per-la-pianificazione-delle-scuole-edifici-scolastici-80-stadt-thun-thun-0768998e",
+        "en": "area-responsible-for-school-room-planning-school-buildings-80-stadt-thun-thun-0768998e",
+        "fr": "zone-responsable-de-la-planification-des-salles-d-ecole-batiments-scolaires-80-stadt-thun-thun-0768998e"
       },
       "slugDisambiguator": "0768998e",
       "company": "Stadt Thun",
@@ -229,17 +248,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T10:08:39.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:08:39.810Z"
+      "firstSeenAt": "2026-12-24T10:08:39.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bereichsverantwortliche-n-schulraumplanung-schulbauten-80-stadt-thun-thun-0768998e"
+        ],
+        "en": [
+          "bereichsverantwortliche-n-schulraumplanung-schulbauten-80-stadt-thun-thun-0768998e"
+        ],
+        "fr": [
+          "bereichsverantwortliche-n-schulraumplanung-schulbauten-80-stadt-thun-thun-0768998e"
+        ]
+      }
     },
     {
       "id": "stadt-thun-75a0b324-aed2-4efe-8158-993bcb8b7be7",
       "externalId": "75a0b324-aed2-4efe-8158-993bcb8b7be7",
-      "slug": "betreuungsperson-mit-padagogischer-sozialpadagogischer-ausbildung-20-40-stadt-thun-thun-6262fcff",
+      "slug": "assistente-con-formazione-pedagogica-socio-pedagogica-20-40-stadt-thun-thun-6262fcff",
       "slugByLocale": {
         "de": "betreuungsperson-mit-padagogischer-sozialpadagogischer-ausbildung-20-40-stadt-thun-thun-6262fcff",
-        "it": "betreuungsperson-mit-padagogischer-sozialpadagogischer-ausbildung-20-40-stadt-thun-thun-6262fcff",
-        "en": "betreuungsperson-mit-padagogischer-sozialpadagogischer-ausbildung-20-40-stadt-thun-thun-6262fcff",
-        "fr": "betreuungsperson-mit-padagogischer-sozialpadagogischer-ausbildung-20-40-stadt-thun-thun-6262fcff"
+        "it": "assistente-con-formazione-pedagogica-socio-pedagogica-20-40-stadt-thun-thun-6262fcff",
+        "en": "caregiver-with-pedagogical-socio-pedagogical-training-20-40-stadt-thun-thun-6262fcff",
+        "fr": "aide-a-la-formation-sociopedagogique-pedagogique-20-40-stadt-thun-thun-6262fcff"
       },
       "slugDisambiguator": "6262fcff",
       "company": "Stadt Thun",
@@ -305,17 +335,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T10:08:29.787Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:08:29.787Z"
+      "firstSeenAt": "2026-12-24T10:08:29.787Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betreuungsperson-mit-padagogischer-sozialpadagogischer-ausbildung-20-40-stadt-thun-thun-6262fcff"
+        ],
+        "en": [
+          "betreuungsperson-mit-padagogischer-sozialpadagogischer-ausbildung-20-40-stadt-thun-thun-6262fcff"
+        ],
+        "fr": [
+          "betreuungsperson-mit-padagogischer-sozialpadagogischer-ausbildung-20-40-stadt-thun-thun-6262fcff"
+        ]
+      }
     },
     {
       "id": "stadt-thun-5cfdf8fb-2255-4044-a03a-bd5941171821",
       "externalId": "5cfdf8fb-2255-4044-a03a-bd5941171821",
-      "slug": "standortleiterin-standortleiter-tagesschule-goldiwil-40-60-stadt-thun-thun-642f2ac8",
+      "slug": "site-manager-site-manager-day-school-goldiwil-40-60-stadt-thun-thun-642f2ac8",
       "slugByLocale": {
         "de": "standortleiterin-standortleiter-tagesschule-goldiwil-40-60-stadt-thun-thun-642f2ac8",
-        "it": "standortleiterin-standortleiter-tagesschule-goldiwil-40-60-stadt-thun-thun-642f2ac8",
+        "it": "site-manager-site-manager-day-school-goldiwil-40-60-stadt-thun-thun-642f2ac8",
         "en": "standortleiterin-standortleiter-tagesschule-goldiwil-40-60-stadt-thun-thun-642f2ac8",
-        "fr": "standortleiterin-standortleiter-tagesschule-goldiwil-40-60-stadt-thun-thun-642f2ac8"
+        "fr": "gestionnaire-de-site-gestionnaire-de-site-day-school-goldiwil-40-60-stadt-thun-thun-642f2ac8"
       },
       "slugDisambiguator": "642f2ac8",
       "company": "Stadt Thun",
@@ -381,17 +422,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T10:08:19.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:08:19.810Z"
+      "firstSeenAt": "2026-12-24T10:08:19.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "standortleiterin-standortleiter-tagesschule-goldiwil-40-60-stadt-thun-thun-642f2ac8"
+        ],
+        "fr": [
+          "standortleiterin-standortleiter-tagesschule-goldiwil-40-60-stadt-thun-thun-642f2ac8"
+        ]
+      }
     },
     {
       "id": "stadt-thun-7978088a-a9eb-4b2f-b349-c7b8e4324f58",
       "externalId": "7978088a-a9eb-4b2f-b349-c7b8e4324f58",
-      "slug": "aushilfe-friedhofunterhalt-40-stadt-thun-thun-935cafe3",
+      "slug": "manutenzione-dei-cimiteri-40-stadt-thun-thun-935cafe3",
       "slugByLocale": {
         "de": "aushilfe-friedhofunterhalt-40-stadt-thun-thun-935cafe3",
-        "it": "aushilfe-friedhofunterhalt-40-stadt-thun-thun-935cafe3",
-        "en": "aushilfe-friedhofunterhalt-40-stadt-thun-thun-935cafe3",
-        "fr": "aushilfe-friedhofunterhalt-40-stadt-thun-thun-935cafe3"
+        "it": "manutenzione-dei-cimiteri-40-stadt-thun-thun-935cafe3",
+        "en": "cemetery-maintenance-40-stadt-thun-thun-935cafe3",
+        "fr": "entretien-du-cimetiere-40-stadt-thun-thun-935cafe3"
       },
       "slugDisambiguator": "935cafe3",
       "company": "Stadt Thun",
@@ -457,17 +506,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T10:08:09.789Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:08:09.789Z"
+      "firstSeenAt": "2026-12-24T10:08:09.789Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-friedhofunterhalt-40-stadt-thun-thun-935cafe3"
+        ],
+        "en": [
+          "aushilfe-friedhofunterhalt-40-stadt-thun-thun-935cafe3"
+        ],
+        "fr": [
+          "aushilfe-friedhofunterhalt-40-stadt-thun-thun-935cafe3"
+        ]
+      }
     },
     {
       "id": "stadt-thun-48c6e6a6-8f23-44f6-a44e-2be4fc827519",
       "externalId": "48c6e6a6-8f23-44f6-a44e-2be4fc827519",
-      "slug": "sachbearbeiterin-sachbearbeiter-sozialdienst-100-stadt-thun-thun-315e5a72",
+      "slug": "personale-personale-servizio-sociale-100-stadt-thun-thun-315e5a72",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-sozialdienst-100-stadt-thun-thun-315e5a72",
-        "it": "sachbearbeiterin-sachbearbeiter-sozialdienst-100-stadt-thun-thun-315e5a72",
-        "en": "sachbearbeiterin-sachbearbeiter-sozialdienst-100-stadt-thun-thun-315e5a72",
-        "fr": "sachbearbeiterin-sachbearbeiter-sozialdienst-100-stadt-thun-thun-315e5a72"
+        "it": "personale-personale-servizio-sociale-100-stadt-thun-thun-315e5a72",
+        "en": "personnel-personnel-social-service-100-stadt-thun-thun-315e5a72",
+        "fr": "personnel-service-social-du-personnel-100-stadt-thun-thun-315e5a72"
       },
       "slugDisambiguator": "315e5a72",
       "company": "Stadt Thun",
@@ -533,7 +593,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T10:07:59.795Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:07:59.795Z"
+      "firstSeenAt": "2026-12-24T10:07:59.795Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-sozialdienst-100-stadt-thun-thun-315e5a72"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-sozialdienst-100-stadt-thun-thun-315e5a72"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-sozialdienst-100-stadt-thun-thun-315e5a72"
+        ]
+      }
     },
     {
       "id": "stadt-thun-4844fcb3-1e0e-452d-a227-c7e818470c2c",
@@ -623,12 +694,12 @@
     {
       "id": "stadt-thun-36e5a976-eaf2-49d5-9d81-7f53b51bd6da",
       "externalId": "36e5a976-eaf2-49d5-9d81-7f53b51bd6da",
-      "slug": "mitarbeiterin-collaboratore-trice-abfallsammelhof-70-sowie-90-stadt-thun",
+      "slug": "impiegato-del-deposito-di-raccolta-rifiuti-70-e-90-stadt-thun-thun-1ced57bf",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-abfallsammelhof-70-sowie-90-stadt-thun-thun-1ced57bf",
-        "it": "mitarbeiterin-collaboratore-trice-abfallsammelhof-70-sowie-90-stadt-thun",
-        "en": "mitarbeiterin-mitarbeiter-abfallsammelhof-70-sowie-90-stadt-thun-thun-1ced57bf",
-        "fr": "mitarbeiterin-mitarbeiter-abfallsammelhof-70-sowie-90-stadt-thun-thun-1ced57bf"
+        "it": "impiegato-del-deposito-di-raccolta-rifiuti-70-e-90-stadt-thun-thun-1ced57bf",
+        "en": "employee-employee-waste-collection-yard-70-and-90-stadt-thun-thun-1ced57bf",
+        "fr": "filiere-de-collecte-des-dechets-70-et-90-stadt-thun-thun-1ced57bf"
       },
       "slugDisambiguator": "1ced57bf",
       "company": "Stadt Thun",
@@ -679,10 +750,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-abfallsammelhof-70-sowie-90-stadt-thun-thun-1ced57bf",
+          "mitarbeiterin-collaboratore-trice-abfallsammelhof-70-sowie-90-stadt-thun"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-abfallsammelhof-70-sowie-90-stadt-thun",
           "mitarbeiterin-mitarbeiter-abfallsammelhof-70-sowie-90-stadt-thun-thun-1ced57bf"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-abfallsammelhof-70-sowie-90-stadt-thun",
+          "mitarbeiterin-mitarbeiter-abfallsammelhof-70-sowie-90-stadt-thun-thun-1ced57bf"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-abfallsammelhof-70-sowie-90-stadt-thun"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-abfallsammelhof-70-sowie-90-stadt-thun",
         "mitarbeiterin-mitarbeiter-abfallsammelhof-70-sowie-90-stadt-thun-thun-1ced57bf"
       ],
       "salaryMin": 67500,

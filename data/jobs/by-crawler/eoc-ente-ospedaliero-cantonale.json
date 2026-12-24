@@ -2088,7 +2088,7 @@
       },
       "slugByLocale": {
         "it": "sviluppatore-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1z",
-        "en": "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1z",
+        "en": "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona",
         "de": "entwickler-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1z",
         "fr": "developpeur-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1z"
       },
@@ -2120,7 +2120,15 @@
           "maxValue": 106500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1z"
+        ]
+      },
+      "previousSlugs": [
+        "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1z"
+      ]
     }
   ]
 }

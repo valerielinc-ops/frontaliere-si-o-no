@@ -10580,12 +10580,12 @@
     },
     {
       "id": "raiffeisen-ad4f8dc006bd",
-      "slug": "personalverantwortliche-a-raiffeisen-chur",
+      "slug": "responsabile-del-personale-a-raiffeisen-chur",
       "slugByLocale": {
         "de": "personalverantwortliche-a-raiffeisen-chur",
-        "it": "personalverantwortliche-a-raiffeisen-chur",
-        "en": "personalverantwortliche-a-raiffeisen-chur",
-        "fr": "personalverantwortliche-a-raiffeisen-chur"
+        "it": "responsabile-del-personale-a-raiffeisen-chur",
+        "en": "personnel-manager-a-raiffeisen-chur",
+        "fr": "directeur-du-personnel-a-raiffeisen-chur"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10647,16 +10647,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:24:43.548Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:24:43.548Z"
+      "firstSeenAt": "2026-12-24T10:24:43.548Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "personalverantwortliche-a-raiffeisen-chur"
+        ],
+        "en": [
+          "personalverantwortliche-a-raiffeisen-chur"
+        ],
+        "fr": [
+          "personalverantwortliche-a-raiffeisen-chur"
+        ]
+      }
     },
     {
       "id": "raiffeisen-c89751193712",
-      "slug": "leitung-firmen-amp-immobilienkunden-mitglied-der-bankleitung-m-w-d-raiffeisen-zurich",
+      "slug": "responsabile-corporate-real-estate-client-membro-della-direzione-banca-m-f-d-raiffeisen-zurich",
       "slugByLocale": {
         "de": "leitung-firmen-amp-immobilienkunden-mitglied-der-bankleitung-m-w-d-raiffeisen-zurich",
-        "it": "leitung-firmen-amp-immobilienkunden-mitglied-der-bankleitung-m-w-d-raiffeisen-zurich",
-        "en": "leitung-firmen-amp-immobilienkunden-mitglied-der-bankleitung-m-w-d-raiffeisen-zurich",
-        "fr": "leitung-firmen-amp-immobilienkunden-mitglied-der-bankleitung-m-w-d-raiffeisen-zurich"
+        "it": "responsabile-corporate-real-estate-client-membro-della-direzione-banca-m-f-d-raiffeisen-zurich",
+        "en": "head-of-corporate-real-estate-clients-member-of-bank-management-m-f-d-raiffeisen-zurich",
+        "fr": "responsable-des-clients-corporatifs-et-immobiliers-membre-de-la-direction-bancaire-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10718,7 +10729,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:24:43.542Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:24:43.542Z"
+      "firstSeenAt": "2026-12-24T10:24:43.542Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-firmen-amp-immobilienkunden-mitglied-der-bankleitung-m-w-d-raiffeisen-zurich"
+        ],
+        "en": [
+          "leitung-firmen-amp-immobilienkunden-mitglied-der-bankleitung-m-w-d-raiffeisen-zurich"
+        ],
+        "fr": [
+          "leitung-firmen-amp-immobilienkunden-mitglied-der-bankleitung-m-w-d-raiffeisen-zurich"
+        ]
+      }
     },
     {
       "id": "raiffeisen-a8f8200f42a7",

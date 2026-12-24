@@ -649,10 +649,10 @@
     },
     {
       "id": "apleona-schweiz-ag-0f285264230e",
-      "slug": "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
+      "slug": "tecnico-di-assistenza-elettrica-in-m-f-d-di-assistenza-e-manutenzione-apleona-schweiz-ag-schaffhausen",
       "slugByLocale": {
         "de": "servicetechniker-elektro-im-service-und-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "it": "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
+        "it": "tecnico-di-assistenza-elettrica-in-m-f-d-di-assistenza-e-manutenzione-apleona-schweiz-ag-schaffhausen",
         "en": "servicetechniker-elektro-im-service-und-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
         "fr": "servicetechniker-elektro-im-service-und-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
       },
@@ -700,10 +700,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-elektro-im-service-und-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
+          "servicetechniker-elektro-im-service-und-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
+          "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "en": [
+          "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "de": [
+          "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "fr": [
+          "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
         "servicetechniker-elektro-im-service-und-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
       ],
       "salaryMin": 65000,
@@ -739,12 +750,12 @@
     },
     {
       "id": "apleona-schweiz-ag-1e3e59689efa",
-      "slug": "fachmann-frau-tur-e-tor-m-w-d-apleona-schweiz-ag-zurich",
+      "slug": "m-f-d-specialistica-porta-a-porta-apleona-schweiz-ag-zurich",
       "slugByLocale": {
         "de": "fachmann-frau-tur-und-tor-m-w-d-apleona-schweiz-ag-zurich",
-        "it": "fachmann-frau-tur-e-tor-m-w-d-apleona-schweiz-ag-zurich",
-        "en": "fachmann-frau-tur-und-tor-m-w-d-apleona-schweiz-ag-zurich",
-        "fr": "fachmann-frau-tur-und-tor-m-w-d-apleona-schweiz-ag-zurich"
+        "it": "m-f-d-specialistica-porta-a-porta-apleona-schweiz-ag-zurich",
+        "en": "specialist-door-to-door-m-f-d-apleona-schweiz-ag-zurich",
+        "fr": "h-f-d-specialise-porte-a-porte-apleona-schweiz-ag-zurich"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -790,10 +801,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-tur-und-tor-m-w-d-apleona-schweiz-ag-zurich",
+          "fachmann-frau-tur-e-tor-m-w-d-apleona-schweiz-ag-zurich"
+        ],
+        "en": [
+          "fachmann-frau-tur-e-tor-m-w-d-apleona-schweiz-ag-zurich",
           "fachmann-frau-tur-und-tor-m-w-d-apleona-schweiz-ag-zurich"
+        ],
+        "fr": [
+          "fachmann-frau-tur-e-tor-m-w-d-apleona-schweiz-ag-zurich",
+          "fachmann-frau-tur-und-tor-m-w-d-apleona-schweiz-ag-zurich"
+        ],
+        "de": [
+          "fachmann-frau-tur-e-tor-m-w-d-apleona-schweiz-ag-zurich"
         ]
       },
       "previousSlugs": [
+        "fachmann-frau-tur-e-tor-m-w-d-apleona-schweiz-ag-zurich",
         "fachmann-frau-tur-und-tor-m-w-d-apleona-schweiz-ag-zurich"
       ],
       "salaryMin": 79000,

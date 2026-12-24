@@ -27952,12 +27952,12 @@
     {
       "id": "hirslanden-31f93cf79d11",
       "externalId": "1382312055",
-      "slug": "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden",
+      "slug": "personale-di-servizio-alberghiero-a-50-hirslanden-klinik-hirslanden-klinik-hirslanden",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-hirslanden",
-        "it": "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden",
-        "en": "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-hirslanden",
-        "fr": "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-hirslanden"
+        "it": "personale-di-servizio-alberghiero-a-50-hirslanden-klinik-hirslanden-klinik-hirslanden",
+        "en": "employee-hotel-service-a-50-hirslanden-klinik-hirslanden-klinik-hirslanden",
+        "fr": "employe-hotellerie-a-50-hirslanden-klinik-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -28004,10 +28004,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-hirslanden",
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden",
           "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-hirslanden"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden",
+          "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-hirslanden"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden",
         "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-hirslanden"
       ],
       "salaryMin": 45300,

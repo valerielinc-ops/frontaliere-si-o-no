@@ -4578,12 +4578,12 @@
     },
     {
       "id": "kispi-7f987534c024",
-      "slug": "assistenz-bildung-pflege-e-mtb-m-w-d-80-universitats-kinderspital-zurich",
+      "slug": "istruzione-assistenza-e-assistenza-mtb-m-f-d-80-universitats-kinderspital-zurich-zurich",
       "slugByLocale": {
         "de": "assistenz-bildung-pflege-und-mtb-m-w-d-80-kispi-zurich",
-        "it": "assistenz-bildung-pflege-e-mtb-m-w-d-80-universitats-kinderspital-zurich",
-        "en": "assistenz-bildung-pflege-und-mtb-m-w-d-80-kispi-zurich",
-        "fr": "assistenz-bildung-pflege-und-mtb-m-w-d-80-kispi-zurich"
+        "it": "istruzione-assistenza-e-assistenza-mtb-m-f-d-80-universitats-kinderspital-zurich-zurich",
+        "en": "assistant-education-care-and-mtb-m-f-d-80-universitats-kinderspital-zurich-zurich",
+        "fr": "soins-educatifs-auxiliaires-et-mtb-h-f-d-80-universitats-kinderspital-zurich-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich",
       "companyKey": "kispi",
@@ -4631,10 +4631,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "assistenz-bildung-pflege-und-mtb-m-w-d-80-kispi-zurich",
+          "assistenz-bildung-pflege-e-mtb-m-w-d-80-universitats-kinderspital-zurich"
+        ],
+        "en": [
+          "assistenz-bildung-pflege-e-mtb-m-w-d-80-universitats-kinderspital-zurich",
           "assistenz-bildung-pflege-und-mtb-m-w-d-80-kispi-zurich"
+        ],
+        "fr": [
+          "assistenz-bildung-pflege-e-mtb-m-w-d-80-universitats-kinderspital-zurich",
+          "assistenz-bildung-pflege-und-mtb-m-w-d-80-kispi-zurich"
+        ],
+        "de": [
+          "assistenz-bildung-pflege-e-mtb-m-w-d-80-universitats-kinderspital-zurich"
         ]
       },
       "previousSlugs": [
+        "assistenz-bildung-pflege-e-mtb-m-w-d-80-universitats-kinderspital-zurich",
         "assistenz-bildung-pflege-und-mtb-m-w-d-80-kispi-zurich"
       ],
       "salaryMin": 72400,

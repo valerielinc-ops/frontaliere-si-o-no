@@ -130,11 +130,14 @@
         "de": "ict-service-desk-mitarbeiter-in-senior-confederazione-bern",
         "it": "ict-service-desk-collaboratore-trice-in-senior-confederazione-svizzera-bern",
         "en": "ict-service-desk-mitarbeiter-in-senior-confederazione-bern",
-        "fr": "ict-service-desk-mitarbeiter-in-senior-confederazione-bern"
+        "fr": "employe-senior-du-comptoir-de-service-tic-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-ba13dc121b8d",
       "previousSlugsByLocale": {
         "it": [
+          "ict-service-desk-mitarbeiter-in-senior-confederazione-bern"
+        ],
+        "fr": [
           "ict-service-desk-mitarbeiter-in-senior-confederazione-bern"
         ]
       },
@@ -165,7 +168,7 @@
     },
     {
       "title": "Verfahrensassistent/-in (RTVC)",
-      "slug": "verfahrensassistent-in-rtvc-confederazione-bern",
+      "slug": "assistente-procedure-rtvc-confederazione-svizzera-bern",
       "url": "https://jobs.admin.ch/posti-vacanti/verfahrensassistent-in-rtvc/caa088ba-6d4c-40a9-9c25-427aa55a9523",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21481",
       "company": "Confederazione Svizzera",
@@ -202,9 +205,9 @@
       },
       "slugByLocale": {
         "de": "verfahrensassistent-in-rtvc-confederazione-bern",
-        "it": "verfahrensassistent-in-rtvc-confederazione-bern",
-        "en": "verfahrensassistent-in-rtvc-confederazione-bern",
-        "fr": "verfahrensassistent-in-rtvc-confederazione-bern"
+        "it": "assistente-procedure-rtvc-confederazione-svizzera-bern",
+        "en": "procedure-assistant-rtvc-confederazione-svizzera-bern",
+        "fr": "assistant-de-procedure-rtvc-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-224b64f56307",
       "salaryMin": 78500,
@@ -227,11 +230,22 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:11:08.172Z"
+      "firstSeenAt": "2026-12-24T09:11:08.172Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verfahrensassistent-in-rtvc-confederazione-bern"
+        ],
+        "en": [
+          "verfahrensassistent-in-rtvc-confederazione-bern"
+        ],
+        "fr": [
+          "verfahrensassistent-in-rtvc-confederazione-bern"
+        ]
+      }
     },
     {
       "title": "Assistenz-Staatsanwältin/Staatsanwalt des Bundes Staatsschutz und Kriminelle Organisationen",
-      "slug": "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-e-kriminelle-organisationen-confederazione-svizzera-bern",
+      "slug": "procuratore-aggiunto-della-confederazione-per-la-sicurezza-dello-stato-e-le-organizzazioni-criminali-confederazione",
       "url": "https://jobs.admin.ch/posti-vacanti/assistenz-staatsanwaeltin-staatsanwalt-des-bundes-staatsschutz-und-kriminelle-organisationen/7efc6a85-d03c-4b34-86fd-106ce1099c6f",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21483",
       "company": "Confederazione Svizzera",
@@ -268,17 +282,28 @@
       },
       "slugByLocale": {
         "de": "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-und-kriminelle-organisationen-confederazione-bern",
-        "it": "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-e-kriminelle-organisationen-confederazione-svizzera-bern",
+        "it": "procuratore-aggiunto-della-confederazione-per-la-sicurezza-dello-stato-e-le-organizzazioni-criminali-confederazione",
         "en": "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-und-kriminelle-organisationen-confederazione-bern",
         "fr": "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-und-kriminelle-organisationen-confederazione-bern"
       },
       "id": "confederazione-ticino-05c7cc436113",
       "previousSlugsByLocale": {
         "it": [
-          "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-und-kriminelle-organisationen-confederazione-bern"
+          "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-und-kriminelle-organisationen-confederazione-bern",
+          "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-e-kriminelle-organisationen-confederazione-svizzera-bern"
+        ],
+        "en": [
+          "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-e-kriminelle-organisationen-confederazione-svizzera-bern"
+        ],
+        "de": [
+          "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-e-kriminelle-organisationen-confederazione-svizzera-bern"
+        ],
+        "fr": [
+          "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-e-kriminelle-organisationen-confederazione-svizzera-bern"
         ]
       },
       "previousSlugs": [
+        "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-e-kriminelle-organisationen-confederazione-svizzera-bern",
         "assistenz-staatsanwaltin-staatsanwalt-des-bundes-staatsschutz-und-kriminelle-organisationen-confederazione-bern"
       ],
       "salaryMin": 78500,
@@ -305,7 +330,7 @@
     },
     {
       "title": "Jurist/in",
-      "slug": "jurist-in-confederazione-svizzera-bern-d835a38408",
+      "slug": "giurista-confederazione-svizzera-bern",
       "url": "https://jobs.admin.ch/posti-vacanti/jurist-in/054d103e-c23e-44ba-8ea9-da525a68ad4c",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21498",
       "company": "Confederazione Svizzera",
@@ -342,20 +367,29 @@
       },
       "slugByLocale": {
         "de": "jurist-in-confederazione-svizzera-bern",
-        "it": "jurist-in-confederazione-svizzera-bern-d835a38408",
+        "it": "giurista-confederazione-svizzera-bern",
         "en": "jurist-in-confederazione-bern",
         "fr": "jurist-in-confederazione-bern"
       },
       "id": "confederazione-ticino-30063e39d08e",
       "previousSlugsByLocale": {
         "de": [
+          "jurist-in-confederazione-svizzera-bern-d835a38408",
           "jurist-in-confederazione-bern"
         ],
         "it": [
-          "jurist-in-confederazione-bern"
+          "jurist-in-confederazione-bern",
+          "jurist-in-confederazione-svizzera-bern-d835a38408"
+        ],
+        "en": [
+          "jurist-in-confederazione-svizzera-bern-d835a38408"
+        ],
+        "fr": [
+          "jurist-in-confederazione-svizzera-bern-d835a38408"
         ]
       },
       "previousSlugs": [
+        "jurist-in-confederazione-svizzera-bern-d835a38408",
         "jurist-in-confederazione-bern"
       ],
       "salaryMin": 78500,
@@ -547,7 +581,7 @@
     },
     {
       "title": "Luftfahrzeugmechaniker/-in Helikopter - Loadmaster",
-      "slug": "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf",
+      "slug": "meccanico-a-aeronautico-a-per-elicotteri-loadmaster-confederazione-svizzera-dubendorf",
       "url": "https://jobs.admin.ch/posti-vacanti/luftfahrzeugmechaniker-in-helikopter-loadmaster/d81febd2-c6c3-4682-9bfc-e40c292c22ca",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21384",
       "company": "Confederazione Svizzera",
@@ -584,9 +618,9 @@
       },
       "slugByLocale": {
         "de": "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja",
-        "it": "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja",
-        "en": "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja",
-        "fr": "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja"
+        "it": "meccanico-a-aeronautico-a-per-elicotteri-loadmaster-confederazione-svizzera-dubendorf",
+        "en": "aircraft-mechanic-helicopter-loadmaster-confederazione-svizzera-dubendorf",
+        "fr": "mecanicien-mecanicienne-aeronautique-helicoptere-chef-cheffe-de-chargement-confederazione-svizzera-dubendorf"
       },
       "id": "confederazione-ticino-2ca1acc55957",
       "salaryMin": 76000,
@@ -615,12 +649,18 @@
       ],
       "previousSlugsByLocale": {
         "en": [
-          "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf"
+          "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf",
+          "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja"
         ],
         "de": [
           "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf"
         ],
         "fr": [
+          "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf",
+          "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja"
+        ],
+        "it": [
+          "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja",
           "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf"
         ]
       }
@@ -799,7 +839,7 @@
     },
     {
       "title": "Mitarbeiter/-in Ein- und Ausfuhrkontrolle",
-      "slug": "collaboratore-trice-in-ein-e-ausfuhrkontrolle-confederazione-svizzera-basel",
+      "slug": "addetto-a-al-controllo-delle-importazioni-e-delle-esportazioni-confederazione-svizzera-basel",
       "url": "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-ein-und-ausfuhrkontrolle/9ee91835-3a0c-430e-bc80-2514e45ba52d",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=20458",
       "company": "Confederazione Svizzera",
@@ -836,17 +876,28 @@
       },
       "slugByLocale": {
         "de": "mitarbeiter-in-ein-und-ausfuhrkontrolle-confederazione-basel",
-        "it": "collaboratore-trice-in-ein-e-ausfuhrkontrolle-confederazione-svizzera-basel",
+        "it": "addetto-a-al-controllo-delle-importazioni-e-delle-esportazioni-confederazione-svizzera-basel",
         "en": "mitarbeiter-in-ein-und-ausfuhrkontrolle-confederazione-basel",
         "fr": "mitarbeiter-in-ein-und-ausfuhrkontrolle-confederazione-basel"
       },
       "id": "confederazione-ticino-63ec37f3c1ae",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-ein-und-ausfuhrkontrolle-confederazione-basel"
+          "mitarbeiter-in-ein-und-ausfuhrkontrolle-confederazione-basel",
+          "collaboratore-trice-in-ein-e-ausfuhrkontrolle-confederazione-svizzera-basel"
+        ],
+        "en": [
+          "collaboratore-trice-in-ein-e-ausfuhrkontrolle-confederazione-svizzera-basel"
+        ],
+        "de": [
+          "collaboratore-trice-in-ein-e-ausfuhrkontrolle-confederazione-svizzera-basel"
+        ],
+        "fr": [
+          "collaboratore-trice-in-ein-e-ausfuhrkontrolle-confederazione-svizzera-basel"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-in-ein-e-ausfuhrkontrolle-confederazione-svizzera-basel",
         "mitarbeiter-in-ein-und-ausfuhrkontrolle-confederazione-basel"
       ],
       "salaryMin": 68500,
@@ -2530,7 +2581,7 @@
     },
     {
       "title": "Fachspezialist/-in Verwaltung & Assistent/-in der Direktion",
-      "slug": "fachspezialist-in-verwaltung-assistent-in-der-direktion-confederazione-bern",
+      "slug": "specialista-amministrativo-e-assistente-esecutivo-confederazione-svizzera-bern",
       "url": "https://jobs.admin.ch/posti-vacanti/fachspezialist-in-verwaltung-assistent-in-der-direktion/e281edb3-e247-4f28-aaa4-d691bfb99a7e",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21345",
       "company": "Confederazione Svizzera",
@@ -2567,9 +2618,9 @@
       },
       "slugByLocale": {
         "de": "fachspezialist-in-verwaltung-assistent-in-der-direktion-confederazione-bern",
-        "it": "fachspezialist-in-verwaltung-assistent-in-der-direktion-confederazione-bern",
-        "en": "fachspezialist-in-verwaltung-assistent-in-der-direktion-confederazione-bern",
-        "fr": "fachspezialist-in-verwaltung-assistent-in-der-direktion-confederazione-bern"
+        "it": "specialista-amministrativo-e-assistente-esecutivo-confederazione-svizzera-bern",
+        "en": "administration-specialist-executive-assistant-confederazione-svizzera-bern",
+        "fr": "specialiste-en-administration-et-assistant-executif-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-0438b718d5fe",
       "salaryMin": 75000,
@@ -2592,7 +2643,18 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:11:08.172Z"
+      "firstSeenAt": "2026-12-24T09:11:08.172Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-verwaltung-assistent-in-der-direktion-confederazione-bern"
+        ],
+        "en": [
+          "fachspezialist-in-verwaltung-assistent-in-der-direktion-confederazione-bern"
+        ],
+        "fr": [
+          "fachspezialist-in-verwaltung-assistent-in-der-direktion-confederazione-bern"
+        ]
+      }
     },
     {
       "title": "Leiter/-in Governance und Performance Management GPM",
@@ -9169,7 +9231,7 @@
     },
     {
       "title": "Oekonom/in",
-      "slug": "oekonom-in-confederazione-biel-bienne",
+      "slug": "economista-confederazione-svizzera-biel-bienne",
       "url": "https://jobs.admin.ch/posti-vacanti/oekonom-in/e33b76e6-0a05-4475-acfb-6865d9100be4",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21387",
       "company": "Confederazione Svizzera",
@@ -9206,9 +9268,9 @@
       },
       "slugByLocale": {
         "de": "oekonom-in-confederazione-biel-bienne",
-        "it": "oekonom-in-confederazione-biel-bienne",
-        "en": "oekonom-in-confederazione-biel-bienne",
-        "fr": "oekonom-in-confederazione-biel-bienne"
+        "it": "economista-confederazione-svizzera-biel-bienne",
+        "en": "economist-confederazione-svizzera-biel-bienne",
+        "fr": "economiste-confederazione-svizzera-biel-bienne"
       },
       "id": "confederazione-ticino-ad2aad11c312",
       "salaryMin": 75000,
@@ -9231,7 +9293,18 @@
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:08.172Z"
+      "firstSeenAt": "2026-12-24T09:11:08.172Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oekonom-in-confederazione-biel-bienne"
+        ],
+        "en": [
+          "oekonom-in-confederazione-biel-bienne"
+        ],
+        "fr": [
+          "oekonom-in-confederazione-biel-bienne"
+        ]
+      }
     },
     {
       "title": "Assistent/-in",

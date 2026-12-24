@@ -7316,12 +7316,12 @@
     },
     {
       "id": "zfv-unternehmungen-1011157ba1f1",
-      "slug": "betriebsassistent-in-zfv-unternehmungen-zurich",
+      "slug": "assistente-alle-operazioni-zfv-unternehmungen-zurich",
       "slugByLocale": {
         "de": "betriebsassistent-in-zfv-unternehmungen-zurich",
-        "it": "betriebsassistent-in-zfv-unternehmungen-zurich",
-        "en": "betriebsassistent-in-zfv-unternehmungen-zurich",
-        "fr": "betriebsassistent-in-zfv-unternehmungen-zurich"
+        "it": "assistente-alle-operazioni-zfv-unternehmungen-zurich",
+        "en": "operations-assistant-zfv-unternehmungen-zurich",
+        "fr": "assistant-aux-operations-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -7383,7 +7383,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T10:28:58.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:28:58.487Z"
+      "firstSeenAt": "2026-12-24T10:28:58.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsassistent-in-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "betriebsassistent-in-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "betriebsassistent-in-zfv-unternehmungen-zurich"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-0fa90c18202f",

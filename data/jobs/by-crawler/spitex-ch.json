@@ -2821,12 +2821,12 @@
     },
     {
       "id": "spitex-ch-95e4c6c40bd4",
-      "slug": "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf",
+      "slug": "dipl-specialista-di-cura-hf-spitex-gestione-case-gesundheitszentrum-dielsdorf-regensdorf-8db0b0",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf",
-        "it": "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf",
-        "en": "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf",
-        "fr": "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf"
+        "it": "dipl-specialista-di-cura-hf-spitex-gestione-case-gesundheitszentrum-dielsdorf-regensdorf-8db0b0",
+        "en": "dipl-care-specialist-hf-spitex-case-management-gesundheitszentrum-dielsdorf-regensdorf-8db0b0",
+        "fr": "dipl-specialiste-des-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "spitex-ch",
@@ -2888,7 +2888,18 @@
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:25:31.734Z"
+      "firstSeenAt": "2026-12-24T10:25:31.734Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf"
+        ]
+      }
     },
     {
       "id": "spitex-ch-538740a0848c",
@@ -2896,8 +2907,8 @@
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-ch-munchenstein",
         "it": "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-birseck-munchenstein",
-        "en": "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-ch-munchenstein",
-        "fr": "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-ch-munchenstein"
+        "en": "healthcare-specialist-in-outpatient-care-fage-20-100-spitex-birseck-munchenstein",
+        "fr": "assistant-e-en-soins-de-sante-communautaire-assc-20-100-spitex-birseck-munchenstein"
       },
       "company": "Spitex Birseck",
       "companyKey": "spitex-ch",
@@ -2945,6 +2956,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-ch-munchenstein"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-ch-munchenstein"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-ch-munchenstein"
         ]
       },

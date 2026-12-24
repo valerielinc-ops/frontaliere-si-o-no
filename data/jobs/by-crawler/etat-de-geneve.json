@@ -6,12 +6,12 @@
     {
       "id": "etat-de-geneve-1033",
       "externalId": "1033",
-      "slug": "asp-arme-etat-de-geneve-geneve-1b68b4e5",
+      "slug": "asp-armato-etat-de-geneve-geneve-1b68b4e5",
       "slugByLocale": {
         "fr": "asp-arme-etat-de-geneve-geneve-1b68b4e5",
-        "it": "asp-arme-etat-de-geneve-geneve-1b68b4e5",
-        "en": "asp-arme-etat-de-geneve-geneve-1b68b4e5",
-        "de": "asp-arme-etat-de-geneve-geneve-1b68b4e5"
+        "it": "asp-armato-etat-de-geneve-geneve-1b68b4e5",
+        "en": "armed-asp-etat-de-geneve-geneve-1b68b4e5",
+        "de": "bewaffnetes-asp-etat-de-geneve-geneve-1b68b4e5"
       },
       "slugDisambiguator": "1b68b4e5",
       "company": "État de Genève",
@@ -77,17 +77,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:13:08.122Z"
+      "firstSeenAt": "2026-12-24T09:13:08.122Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "asp-arme-etat-de-geneve-geneve-1b68b4e5"
+        ],
+        "en": [
+          "asp-arme-etat-de-geneve-geneve-1b68b4e5"
+        ],
+        "de": [
+          "asp-arme-etat-de-geneve-geneve-1b68b4e5"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-228",
       "externalId": "228",
-      "slug": "agent-e-s-de-detention-etat-de-geneve-geneve-f82c84ad",
+      "slug": "ufficiale-di-detenzione-etat-de-geneve-geneve-f82c84ad",
       "slugByLocale": {
         "fr": "agent-e-s-de-detention-etat-de-geneve-geneve-f82c84ad",
-        "it": "agent-e-s-de-detention-etat-de-geneve-geneve-f82c84ad",
-        "en": "agent-e-s-de-detention-etat-de-geneve-geneve-f82c84ad",
-        "de": "agent-e-s-de-detention-etat-de-geneve-geneve-f82c84ad"
+        "it": "ufficiale-di-detenzione-etat-de-geneve-geneve-f82c84ad",
+        "en": "detention-officer-etat-de-geneve-geneve-f82c84ad",
+        "de": "inhaftierter-etat-de-geneve-geneve-f82c84ad"
       },
       "slugDisambiguator": "f82c84ad",
       "company": "État de Genève",
@@ -153,17 +164,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:13:06.615Z"
+      "firstSeenAt": "2026-12-24T09:13:06.615Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-e-s-de-detention-etat-de-geneve-geneve-f82c84ad"
+        ],
+        "en": [
+          "agent-e-s-de-detention-etat-de-geneve-geneve-f82c84ad"
+        ],
+        "de": [
+          "agent-e-s-de-detention-etat-de-geneve-geneve-f82c84ad"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-1968",
       "externalId": "1968",
-      "slug": "psychologues-2-etat-de-geneve-geneve-6048c0a2",
+      "slug": "psicologi-2-etat-de-geneve-geneve-6048c0a2",
       "slugByLocale": {
         "fr": "psychologues-2-etat-de-geneve-geneve-6048c0a2",
-        "it": "psychologues-2-etat-de-geneve-geneve-6048c0a2",
-        "en": "psychologues-2-etat-de-geneve-geneve-6048c0a2",
-        "de": "psychologues-2-etat-de-geneve-geneve-6048c0a2"
+        "it": "psicologi-2-etat-de-geneve-geneve-6048c0a2",
+        "en": "psychologists-2-etat-de-geneve-geneve-6048c0a2",
+        "de": "psychologen-2-etat-de-geneve-geneve-6048c0a2"
       },
       "slugDisambiguator": "6048c0a2",
       "company": "État de Genève",
@@ -229,17 +251,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:13:05.114Z"
+      "firstSeenAt": "2026-12-24T09:13:05.114Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologues-2-etat-de-geneve-geneve-6048c0a2"
+        ],
+        "en": [
+          "psychologues-2-etat-de-geneve-geneve-6048c0a2"
+        ],
+        "de": [
+          "psychologues-2-etat-de-geneve-geneve-6048c0a2"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-1969",
       "externalId": "1969",
-      "slug": "psychologues-1-etat-de-geneve-geneve-833813c9",
+      "slug": "psicologi-1-etat-de-geneve-geneve-833813c9",
       "slugByLocale": {
         "fr": "psychologues-1-etat-de-geneve-geneve-833813c9",
-        "it": "psychologues-1-etat-de-geneve-geneve-833813c9",
-        "en": "psychologues-1-etat-de-geneve-geneve-833813c9",
-        "de": "psychologues-1-etat-de-geneve-geneve-833813c9"
+        "it": "psicologi-1-etat-de-geneve-geneve-833813c9",
+        "en": "psychologists-1-etat-de-geneve-geneve-833813c9",
+        "de": "psychologen-1-etat-de-geneve-geneve-833813c9"
       },
       "slugDisambiguator": "833813c9",
       "company": "État de Genève",
@@ -305,17 +338,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:13:03.610Z"
+      "firstSeenAt": "2026-12-24T09:13:03.610Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologues-1-etat-de-geneve-geneve-833813c9"
+        ],
+        "en": [
+          "psychologues-1-etat-de-geneve-geneve-833813c9"
+        ],
+        "de": [
+          "psychologues-1-etat-de-geneve-geneve-833813c9"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-224",
       "externalId": "224",
-      "slug": "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-b1960c6d",
+      "slug": "dipendente-commerciale-dipendente-commerciale-apprendista-cfc-etat-de-geneve-geneve-b1960c6d",
       "slugByLocale": {
         "fr": "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-b1960c6d",
-        "it": "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-b1960c6d",
-        "en": "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-b1960c6d",
-        "de": "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-b1960c6d"
+        "it": "dipendente-commerciale-dipendente-commerciale-apprendista-cfc-etat-de-geneve-geneve-b1960c6d",
+        "en": "apprenticeship-trade-employee-apprentice-trade-employee-cfc-etat-de-geneve-geneve-b1960c6d",
+        "de": "auszubildender-erwerbstatiger-cfc-etat-de-geneve-geneve-b1960c6d"
       },
       "slugDisambiguator": "b1960c6d",
       "company": "État de Genève",
@@ -367,13 +411,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-052241d0"
+          "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-052241d0",
+          "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-b1960c6d"
         ],
         "en": [
-          "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-052241d0"
+          "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-052241d0",
+          "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-b1960c6d"
         ],
         "de": [
-          "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-052241d0"
+          "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-052241d0",
+          "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-b1960c6d"
         ],
         "fr": [
           "apprentie-employee-de-commerce-apprenti-employe-de-commerce-cfc-etat-de-geneve-geneve-052241d0"
@@ -403,12 +450,12 @@
     {
       "id": "etat-de-geneve-191",
       "externalId": "191",
-      "slug": "medecins-internes-en-psychiatrie-de-l-enfant-et-de-l-adolescent-etat-de-geneve-geneve-4b4d12b3",
+      "slug": "medici-interni-figlio-e-psichiatria-adolescente-etat-de-geneve-geneve-4b4d12b3",
       "slugByLocale": {
         "fr": "medecins-internes-en-psychiatrie-de-l-enfant-et-de-l-adolescent-etat-de-geneve-geneve-4b4d12b3",
-        "it": "medecins-internes-en-psychiatrie-de-l-enfant-et-de-l-adolescent-etat-de-geneve-geneve-4b4d12b3",
-        "en": "medecins-internes-en-psychiatrie-de-l-enfant-et-de-l-adolescent-etat-de-geneve-geneve-4b4d12b3",
-        "de": "medecins-internes-en-psychiatrie-de-l-enfant-et-de-l-adolescent-etat-de-geneve-geneve-4b4d12b3"
+        "it": "medici-interni-figlio-e-psichiatria-adolescente-etat-de-geneve-geneve-4b4d12b3",
+        "en": "internal-doctors-child-and-adolescent-psychiatry-etat-de-geneve-geneve-4b4d12b3",
+        "de": "interne-arzte-kinder-und-jugendpsychiatrie-etat-de-geneve-geneve-4b4d12b3"
       },
       "slugDisambiguator": "4b4d12b3",
       "company": "État de Genève",
@@ -474,17 +521,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:59.110Z"
+      "firstSeenAt": "2026-12-24T09:12:59.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecins-internes-en-psychiatrie-de-l-enfant-et-de-l-adolescent-etat-de-geneve-geneve-4b4d12b3"
+        ],
+        "en": [
+          "medecins-internes-en-psychiatrie-de-l-enfant-et-de-l-adolescent-etat-de-geneve-geneve-4b4d12b3"
+        ],
+        "de": [
+          "medecins-internes-en-psychiatrie-de-l-enfant-et-de-l-adolescent-etat-de-geneve-geneve-4b4d12b3"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-518",
       "externalId": "518",
-      "slug": "medecin-cheffe-ou-chef-de-clinique-etat-de-geneve-geneve-de71f258",
+      "slug": "capo-medico-o-capo-della-clinica-etat-de-geneve-geneve-de71f258",
       "slugByLocale": {
         "fr": "medecin-cheffe-ou-chef-de-clinique-etat-de-geneve-geneve-de71f258",
-        "it": "medecin-cheffe-ou-chef-de-clinique-etat-de-geneve-geneve-de71f258",
-        "en": "medecin-cheffe-ou-chef-de-clinique-etat-de-geneve-geneve-de71f258",
-        "de": "medecin-cheffe-ou-chef-de-clinique-etat-de-geneve-geneve-de71f258"
+        "it": "capo-medico-o-capo-della-clinica-etat-de-geneve-geneve-de71f258",
+        "en": "chief-medical-officer-or-head-of-clinic-etat-de-geneve-geneve-de71f258",
+        "de": "chief-medical-officer-oder-leiter-der-klinik-etat-de-geneve-geneve-de71f258"
       },
       "slugDisambiguator": "de71f258",
       "company": "État de Genève",
@@ -550,17 +608,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:57.610Z"
+      "firstSeenAt": "2026-12-24T09:12:57.610Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-cheffe-ou-chef-de-clinique-etat-de-geneve-geneve-de71f258"
+        ],
+        "en": [
+          "medecin-cheffe-ou-chef-de-clinique-etat-de-geneve-geneve-de71f258"
+        ],
+        "de": [
+          "medecin-cheffe-ou-chef-de-clinique-etat-de-geneve-geneve-de71f258"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2387",
       "externalId": "2387",
-      "slug": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-developpement-d-5a394d42",
+      "slug": "apparecchi-informatici-o-apprendisti-informatici-cfc-linea-di-sviluppo-dell-applicazione-etat-de-geneve-geneve-5a394d42",
       "slugByLocale": {
         "fr": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-developpement-d-5a394d42",
-        "it": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-developpement-d-5a394d42",
-        "en": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-developpement-d-5a394d42",
-        "de": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-developpement-d-5a394d42"
+        "it": "apparecchi-informatici-o-apprendisti-informatici-cfc-linea-di-sviluppo-dell-applicazione-etat-de-geneve-geneve-5a394d42",
+        "en": "computer-apprentices-or-computer-apprentices-cfc-application-development-line-etat-de-geneve-geneve-5a394d42",
+        "de": "computerlehrlinge-oder-computerlehrlinge-cfc-anwendungsentwicklungslinie-etat-de-geneve-geneve-5a394d42"
       },
       "slugDisambiguator": "5a394d42",
       "company": "État de Genève",
@@ -626,17 +695,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:56.112Z"
+      "firstSeenAt": "2026-12-24T09:12:56.112Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-developpement-d-5a394d42"
+        ],
+        "en": [
+          "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-developpement-d-5a394d42"
+        ],
+        "de": [
+          "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-developpement-d-5a394d42"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2389",
       "externalId": "2389",
-      "slug": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-infrastructure-et-42bcdbe0",
+      "slug": "computer-apprentice-o-computer-apprentice-cfc-infrastruttura-e-operazioni-etat-de-geneve-geneve-42bcdbe0",
       "slugByLocale": {
         "fr": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-infrastructure-et-42bcdbe0",
-        "it": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-infrastructure-et-42bcdbe0",
-        "en": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-infrastructure-et-42bcdbe0",
-        "de": "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-infrastructure-et-42bcdbe0"
+        "it": "computer-apprentice-o-computer-apprentice-cfc-infrastruttura-e-operazioni-etat-de-geneve-geneve-42bcdbe0",
+        "en": "computer-apprentice-or-computer-apprentice-cfc-infrastructure-and-operations-etat-de-geneve-geneve-42bcdbe0",
+        "de": "computerlehrling-oder-computerlehrling-cfc-infrastruktur-und-betrieb-etat-de-geneve-geneve-42bcdbe0"
       },
       "slugDisambiguator": "42bcdbe0",
       "company": "État de Genève",
@@ -702,17 +782,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:54.612Z"
+      "firstSeenAt": "2026-12-24T09:12:54.612Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-infrastructure-et-42bcdbe0"
+        ],
+        "en": [
+          "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-infrastructure-et-42bcdbe0"
+        ],
+        "de": [
+          "apprentie-informaticienne-ou-apprenti-informaticien-cfc-filiere-infrastructure-et-42bcdbe0"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2393",
       "externalId": "2393",
-      "slug": "apprentie-operatrice-ou-apprenti-operateur-en-informatique-cfc-etat-de-geneve-geneve-fe69016a",
+      "slug": "operatore-di-apprendistato-o-apprentice-computer-operator-cfc-etat-de-geneve-geneve-fe69016a",
       "slugByLocale": {
         "fr": "apprentie-operatrice-ou-apprenti-operateur-en-informatique-cfc-etat-de-geneve-geneve-fe69016a",
-        "it": "apprentie-operatrice-ou-apprenti-operateur-en-informatique-cfc-etat-de-geneve-geneve-fe69016a",
-        "en": "apprentie-operatrice-ou-apprenti-operateur-en-informatique-cfc-etat-de-geneve-geneve-fe69016a",
-        "de": "apprentie-operatrice-ou-apprenti-operateur-en-informatique-cfc-etat-de-geneve-geneve-fe69016a"
+        "it": "operatore-di-apprendistato-o-apprentice-computer-operator-cfc-etat-de-geneve-geneve-fe69016a",
+        "en": "apprenticeship-operator-or-apprentice-computer-operator-cfc-etat-de-geneve-geneve-fe69016a",
+        "de": "lehrlingsbetreuer-oder-lehrlingsrechner-betreiber-cfc-etat-de-geneve-geneve-fe69016a"
       },
       "slugDisambiguator": "fe69016a",
       "company": "État de Genève",
@@ -778,17 +869,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:53.110Z"
+      "firstSeenAt": "2026-12-24T09:12:53.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-operatrice-ou-apprenti-operateur-en-informatique-cfc-etat-de-geneve-geneve-fe69016a"
+        ],
+        "en": [
+          "apprentie-operatrice-ou-apprenti-operateur-en-informatique-cfc-etat-de-geneve-geneve-fe69016a"
+        ],
+        "de": [
+          "apprentie-operatrice-ou-apprenti-operateur-en-informatique-cfc-etat-de-geneve-geneve-fe69016a"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2433",
       "externalId": "2433",
-      "slug": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-conciergerie-etat-de-geneve-a7df6c21",
+      "slug": "agente-di-apprendistato-o-agente-operativo-dell-apprendistato-cfc-opzione-di-concierge-etat-de-geneve-geneve-a7df6c21",
       "slugByLocale": {
         "fr": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-conciergerie-etat-de-geneve-a7df6c21",
-        "it": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-conciergerie-etat-de-geneve-a7df6c21",
-        "en": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-conciergerie-etat-de-geneve-a7df6c21",
-        "de": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-conciergerie-etat-de-geneve-a7df6c21"
+        "it": "agente-di-apprendistato-o-agente-operativo-dell-apprendistato-cfc-opzione-di-concierge-etat-de-geneve-geneve-a7df6c21",
+        "en": "apprentice-agent-or-apprentice-operating-officer-cfc-concierge-option-etat-de-geneve-geneve-a7df6c21",
+        "de": "lehrling-agent-oder-lehrling-operating-officer-cfc-concierge-option-etat-de-geneve-geneve-a7df6c21"
       },
       "slugDisambiguator": "a7df6c21",
       "company": "État de Genève",
@@ -854,17 +956,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:51.631Z"
+      "firstSeenAt": "2026-12-24T09:12:51.631Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-conciergerie-etat-de-geneve-a7df6c21"
+        ],
+        "en": [
+          "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-conciergerie-etat-de-geneve-a7df6c21"
+        ],
+        "de": [
+          "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-conciergerie-etat-de-geneve-a7df6c21"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2423",
       "externalId": "2423",
-      "slug": "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve",
+      "slug": "direttore-esecutivo-aggiunto-o-direttore-esecutivo-aggiunto-etat-de-geneve-geneve-146581dd",
       "slugByLocale": {
         "fr": "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve-geneve-146581dd",
-        "it": "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve",
-        "en": "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve-geneve-146581dd",
-        "de": "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve-geneve-146581dd"
+        "it": "direttore-esecutivo-aggiunto-o-direttore-esecutivo-aggiunto-etat-de-geneve-geneve-146581dd",
+        "en": "deputy-executive-director-or-deputy-executive-director-etat-de-geneve-geneve-146581dd",
+        "de": "stellvertretender-exekutivdirektor-oder-stellvertretender-exekutivdirektor-etat-de-geneve-geneve-146581dd"
       },
       "slugDisambiguator": "146581dd",
       "company": "État de Genève",
@@ -917,10 +1030,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve-geneve-146581dd",
+          "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve"
+        ],
+        "en": [
+          "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve",
           "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve-geneve-146581dd"
+        ],
+        "de": [
+          "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve",
+          "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve-geneve-146581dd"
+        ],
+        "fr": [
+          "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve",
         "directrice-generale-adjointe-ou-directeur-general-adjoint-etat-de-geneve-geneve-146581dd"
       ],
       "salaryMin": 67000,
@@ -943,12 +1069,12 @@
     {
       "id": "etat-de-geneve-1857",
       "externalId": "1857",
-      "slug": "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve",
+      "slug": "taxer-o-taxer-1-servizio-di-sicurezza-diversi-messaggi-etat-de-geneve-geneve-7a14bb20",
       "slugByLocale": {
         "fr": "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve-geneve-7a14bb20",
-        "it": "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve",
-        "en": "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve-geneve-7a14bb20",
-        "de": "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve-geneve-7a14bb20"
+        "it": "taxer-o-taxer-1-servizio-di-sicurezza-diversi-messaggi-etat-de-geneve-geneve-7a14bb20",
+        "en": "taxer-or-taxer-1-security-service-several-posts-etat-de-geneve-geneve-7a14bb20",
+        "de": "taxer-oder-taxer-1-sicherheitsdienst-mehrere-stellen-etat-de-geneve-geneve-7a14bb20"
       },
       "slugDisambiguator": "7a14bb20",
       "company": "État de Genève",
@@ -1001,10 +1127,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve-geneve-7a14bb20",
+          "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve"
+        ],
+        "en": [
+          "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve",
           "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve-geneve-7a14bb20"
+        ],
+        "de": [
+          "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve",
+          "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve-geneve-7a14bb20"
+        ],
+        "fr": [
+          "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve",
         "taxatrice-ou-taxateur-1-service-des-titres-plusieurs-postes-etat-de-geneve-geneve-7a14bb20"
       ],
       "salaryMin": 67000,
@@ -1027,12 +1166,12 @@
     {
       "id": "etat-de-geneve-2444",
       "externalId": "2444",
-      "slug": "secretaire-generale-ou-secretaire-general-etat-de-geneve-geneve-dd4a2aa6",
+      "slug": "segretario-generale-etat-de-geneve-geneve-dd4a2aa6",
       "slugByLocale": {
         "fr": "secretaire-generale-ou-secretaire-general-etat-de-geneve-geneve-dd4a2aa6",
-        "it": "secretaire-generale-ou-secretaire-general-etat-de-geneve-geneve-dd4a2aa6",
-        "en": "secretaire-generale-ou-secretaire-general-etat-de-geneve-geneve-dd4a2aa6",
-        "de": "secretaire-generale-ou-secretaire-general-etat-de-geneve-geneve-dd4a2aa6"
+        "it": "segretario-generale-etat-de-geneve-geneve-dd4a2aa6",
+        "en": "secretary-general-etat-de-geneve-geneve-dd4a2aa6",
+        "de": "generalsekretar-etat-de-geneve-geneve-dd4a2aa6"
       },
       "slugDisambiguator": "dd4a2aa6",
       "company": "État de Genève",
@@ -1098,17 +1237,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:47.113Z"
+      "firstSeenAt": "2026-12-24T09:12:47.113Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-generale-ou-secretaire-general-etat-de-geneve-geneve-dd4a2aa6"
+        ],
+        "en": [
+          "secretaire-generale-ou-secretaire-general-etat-de-geneve-geneve-dd4a2aa6"
+        ],
+        "de": [
+          "secretaire-generale-ou-secretaire-general-etat-de-geneve-geneve-dd4a2aa6"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2426",
       "externalId": "2426",
-      "slug": "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-geneve-les-acacia",
+      "slug": "3-100-costruttori-e-gestori-di-manutenzione-o-gestori-etat-de-geneve-les-acacia-b2ad4993",
       "slugByLocale": {
         "fr": "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-b2ad4993",
-        "it": "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-geneve-les-acacia",
-        "en": "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-b2ad4993",
-        "de": "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-b2ad4993"
+        "it": "3-100-costruttori-e-gestori-di-manutenzione-o-gestori-etat-de-geneve-les-acacia-b2ad4993",
+        "en": "3-100-construction-and-maintenance-managers-or-managers-etat-de-geneve-les-acacia-b2ad4993",
+        "de": "3-100-bau-und-instandhaltungsmanager-oder-manager-etat-de-geneve-les-acacia-b2ad4993"
       },
       "slugDisambiguator": "b2ad4993",
       "company": "État de Genève",
@@ -1161,10 +1311,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-b2ad4993",
+          "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-geneve-les-acacia"
+        ],
+        "en": [
+          "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-geneve-les-acacia",
           "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-b2ad4993"
+        ],
+        "de": [
+          "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-geneve-les-acacia",
+          "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-b2ad4993"
+        ],
+        "fr": [
+          "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-geneve-les-acacia"
         ]
       },
       "previousSlugs": [
+        "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-geneve-les-acacia",
         "3-postes-de-directrices-ou-directeurs-des-constructions-et-entretien-dce-a-100-etat-de-b2ad4993"
       ],
       "salaryMin": 67000,
@@ -1187,12 +1350,12 @@
     {
       "id": "etat-de-geneve-2425",
       "externalId": "2425",
-      "slug": "directrice-administrative-financiere-ou-directeur-administratif-financier-daf-a-100-etat-e86e58b5",
+      "slug": "direttore-amministrativo-finanziario-al-100-o-direttore-amministrativo-finanziario-fad-etat-de-geneve-les-e86e58b5",
       "slugByLocale": {
         "fr": "directrice-administrative-financiere-ou-directeur-administratif-financier-daf-a-100-etat-e86e58b5",
-        "it": "directrice-administrative-financiere-ou-directeur-administratif-financier-daf-a-100-etat-e86e58b5",
-        "en": "directrice-administrative-financiere-ou-directeur-administratif-financier-daf-a-100-etat-e86e58b5",
-        "de": "directrice-administrative-financiere-ou-directeur-administratif-financier-daf-a-100-etat-e86e58b5"
+        "it": "direttore-amministrativo-finanziario-al-100-o-direttore-amministrativo-finanziario-fad-etat-de-geneve-les-e86e58b5",
+        "en": "100-financial-administrative-director-or-financial-administrative-director-fad-etat-de-geneve-les-acacias-e86e58b5",
+        "de": "100-finanzverwaltungsdirektor-oder-finanzverwaltungsdirektor-fad-etat-de-geneve-les-acacias-e86e58b5"
       },
       "slugDisambiguator": "e86e58b5",
       "company": "État de Genève",
@@ -1258,17 +1421,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:44.121Z"
+      "firstSeenAt": "2026-12-24T09:12:44.121Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "directrice-administrative-financiere-ou-directeur-administratif-financier-daf-a-100-etat-e86e58b5"
+        ],
+        "en": [
+          "directrice-administrative-financiere-ou-directeur-administratif-financier-daf-a-100-etat-e86e58b5"
+        ],
+        "de": [
+          "directrice-administrative-financiere-ou-directeur-administratif-financier-daf-a-100-etat-e86e58b5"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2458",
       "externalId": "2458",
-      "slug": "apprentie-mediamaticienne-ou-apprenti-mediamaticien-cfc-etat-de-geneve-geneve-e4bddf6a",
+      "slug": "mediatic-apprenticeship-o-mediamatic-apprentice-cfc-etat-de-geneve-geneve-e4bddf6a",
       "slugByLocale": {
         "fr": "apprentie-mediamaticienne-ou-apprenti-mediamaticien-cfc-etat-de-geneve-geneve-e4bddf6a",
-        "it": "apprentie-mediamaticienne-ou-apprenti-mediamaticien-cfc-etat-de-geneve-geneve-e4bddf6a",
-        "en": "apprentie-mediamaticienne-ou-apprenti-mediamaticien-cfc-etat-de-geneve-geneve-e4bddf6a",
-        "de": "apprentie-mediamaticienne-ou-apprenti-mediamaticien-cfc-etat-de-geneve-geneve-e4bddf6a"
+        "it": "mediatic-apprenticeship-o-mediamatic-apprentice-cfc-etat-de-geneve-geneve-e4bddf6a",
+        "en": "mediatic-apprenticeship-or-mediamatic-apprentice-cfc-etat-de-geneve-geneve-e4bddf6a",
+        "de": "mediatischer-lehrling-oder-mediamatischer-lehrling-cfc-etat-de-geneve-geneve-e4bddf6a"
       },
       "slugDisambiguator": "e4bddf6a",
       "company": "État de Genève",
@@ -1334,17 +1508,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:42.611Z"
+      "firstSeenAt": "2026-12-24T09:12:42.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-mediamaticienne-ou-apprenti-mediamaticien-cfc-etat-de-geneve-geneve-e4bddf6a"
+        ],
+        "en": [
+          "apprentie-mediamaticienne-ou-apprenti-mediamaticien-cfc-etat-de-geneve-geneve-e4bddf6a"
+        ],
+        "de": [
+          "apprentie-mediamaticienne-ou-apprenti-mediamaticien-cfc-etat-de-geneve-geneve-e4bddf6a"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2424",
       "externalId": "2424",
-      "slug": "directrice-ou-directeur-de-la-gestion-du-patrimoine-dgp-a-100-etat-de-geneve-les-acacias-98d7b379",
+      "slug": "100-direttore-o-direttore-della-gestione-del-patrimonio-dgm-etat-de-geneve-les-acacias-98d7b379",
       "slugByLocale": {
         "fr": "directrice-ou-directeur-de-la-gestion-du-patrimoine-dgp-a-100-etat-de-geneve-les-acacias-98d7b379",
-        "it": "directrice-ou-directeur-de-la-gestion-du-patrimoine-dgp-a-100-etat-de-geneve-les-acacias-98d7b379",
-        "en": "directrice-ou-directeur-de-la-gestion-du-patrimoine-dgp-a-100-etat-de-geneve-les-acacias-98d7b379",
-        "de": "directrice-ou-directeur-de-la-gestion-du-patrimoine-dgp-a-100-etat-de-geneve-les-acacias-98d7b379"
+        "it": "100-direttore-o-direttore-della-gestione-del-patrimonio-dgm-etat-de-geneve-les-acacias-98d7b379",
+        "en": "100-director-or-director-of-heritage-management-dgm-etat-de-geneve-les-acacias-98d7b379",
+        "de": "100-direktor-oder-direktor-von-heritage-management-dgm-etat-de-geneve-les-acacias-98d7b379"
       },
       "slugDisambiguator": "98d7b379",
       "company": "État de Genève",
@@ -1410,17 +1595,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:41.128Z"
+      "firstSeenAt": "2026-12-24T09:12:41.128Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "directrice-ou-directeur-de-la-gestion-du-patrimoine-dgp-a-100-etat-de-geneve-les-acacias-98d7b379"
+        ],
+        "en": [
+          "directrice-ou-directeur-de-la-gestion-du-patrimoine-dgp-a-100-etat-de-geneve-les-acacias-98d7b379"
+        ],
+        "de": [
+          "directrice-ou-directeur-de-la-gestion-du-patrimoine-dgp-a-100-etat-de-geneve-les-acacias-98d7b379"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2456",
       "externalId": "2456",
-      "slug": "apprentie-mecanicienne-ou-apprenti-mecanicien-en-maintenance-d-automobiles-cfc-etat-de-9932e4b4",
+      "slug": "apparecchio-meccanico-o-apprendista-meccanico-in-manutenzione-auto-cfc-etat-de-geneve-geneve-9932e4b4",
       "slugByLocale": {
         "fr": "apprentie-mecanicienne-ou-apprenti-mecanicien-en-maintenance-d-automobiles-cfc-etat-de-9932e4b4",
-        "it": "apprentie-mecanicienne-ou-apprenti-mecanicien-en-maintenance-d-automobiles-cfc-etat-de-9932e4b4",
-        "en": "apprentie-mecanicienne-ou-apprenti-mecanicien-en-maintenance-d-automobiles-cfc-etat-de-9932e4b4",
-        "de": "apprentie-mecanicienne-ou-apprenti-mecanicien-en-maintenance-d-automobiles-cfc-etat-de-9932e4b4"
+        "it": "apparecchio-meccanico-o-apprendista-meccanico-in-manutenzione-auto-cfc-etat-de-geneve-geneve-9932e4b4",
+        "en": "apprentice-mechanic-or-apprentice-mechanic-in-car-maintenance-cfc-etat-de-geneve-geneve-9932e4b4",
+        "de": "auszubildender-mechaniker-oder-auszubildender-mechaniker-in-der-fahrzeugwartung-cfc-etat-de-geneve-geneve-9932e4b4"
       },
       "slugDisambiguator": "9932e4b4",
       "company": "État de Genève",
@@ -1486,17 +1682,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:39.614Z"
+      "firstSeenAt": "2026-12-24T09:12:39.614Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-mecanicienne-ou-apprenti-mecanicien-en-maintenance-d-automobiles-cfc-etat-de-9932e4b4"
+        ],
+        "en": [
+          "apprentie-mecanicienne-ou-apprenti-mecanicien-en-maintenance-d-automobiles-cfc-etat-de-9932e4b4"
+        ],
+        "de": [
+          "apprentie-mecanicienne-ou-apprenti-mecanicien-en-maintenance-d-automobiles-cfc-etat-de-9932e4b4"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2395",
       "externalId": "2395",
-      "slug": "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-115685-etat-de-geneve-les-acacias",
+      "slug": "altoparlante-di-protezione-per-bambini-80-100-posizioni-multiple-spmi-115685-etat-de-geneve-les-acacias-027673f9",
       "slugByLocale": {
         "fr": "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-027673f9",
-        "it": "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-115685-etat-de-geneve-les-acacias",
-        "en": "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-027673f9",
-        "de": "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-027673f9"
+        "it": "altoparlante-di-protezione-per-bambini-80-100-posizioni-multiple-spmi-115685-etat-de-geneve-les-acacias-027673f9",
+        "en": "80-child-protection-speaker-100-multiple-positions-spmi-115685-etat-de-geneve-les-acacias-027673f9",
+        "de": "80-kinderschutz-lautsprecher-100-mehrfachpositionen-spmi-115685-etat-de-geneve-les-acacias-027673f9"
       },
       "slugDisambiguator": "027673f9",
       "company": "État de Genève",
@@ -1549,10 +1756,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-027673f9",
+          "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-115685-etat-de-geneve-les-acacias"
+        ],
+        "en": [
+          "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-115685-etat-de-geneve-les-acacias",
           "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-027673f9"
+        ],
+        "de": [
+          "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-115685-etat-de-geneve-les-acacias",
+          "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-027673f9"
+        ],
+        "fr": [
+          "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-115685-etat-de-geneve-les-acacias"
         ]
       },
       "previousSlugs": [
+        "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-115685-etat-de-geneve-les-acacias",
         "intervenante-ou-intervenant-en-protection-de-l-enfant-a-80-100-plusieurs-postes-spmi-027673f9"
       ],
       "salaryMin": 67000,
@@ -1575,12 +1795,12 @@
     {
       "id": "etat-de-geneve-2396",
       "externalId": "2396",
-      "slug": "intervenante-ou-intervenant-en-protection-de-l-enfant-auxiliaires-a-80-100-plusieurs-0628c517",
+      "slug": "altoparlante-o-ausiliare-baby-protection-officer-all-80-100-diverse-posizioni-spmi-115686-etat-de-geneve-les-0628c517",
       "slugByLocale": {
         "fr": "intervenante-ou-intervenant-en-protection-de-l-enfant-auxiliaires-a-80-100-plusieurs-0628c517",
-        "it": "intervenante-ou-intervenant-en-protection-de-l-enfant-auxiliaires-a-80-100-plusieurs-0628c517",
-        "en": "intervenante-ou-intervenant-en-protection-de-l-enfant-auxiliaires-a-80-100-plusieurs-0628c517",
-        "de": "intervenante-ou-intervenant-en-protection-de-l-enfant-auxiliaires-a-80-100-plusieurs-0628c517"
+        "it": "altoparlante-o-ausiliare-baby-protection-officer-all-80-100-diverse-posizioni-spmi-115686-etat-de-geneve-les-0628c517",
+        "en": "speaker-or-auxiliary-child-protection-officer-at-80-100-several-positions-spmi-115686-etat-de-geneve-les-0628c517",
+        "de": "sprecher-oder-auxiliary-child-protection-officer-bei-80-100-mehrere-positionen-spmi-115686-etat-de-geneve-les-0628c517"
       },
       "slugDisambiguator": "0628c517",
       "company": "État de Genève",
@@ -1646,17 +1866,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:36.625Z"
+      "firstSeenAt": "2026-12-24T09:12:36.625Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intervenante-ou-intervenant-en-protection-de-l-enfant-auxiliaires-a-80-100-plusieurs-0628c517"
+        ],
+        "en": [
+          "intervenante-ou-intervenant-en-protection-de-l-enfant-auxiliaires-a-80-100-plusieurs-0628c517"
+        ],
+        "de": [
+          "intervenante-ou-intervenant-en-protection-de-l-enfant-auxiliaires-a-80-100-plusieurs-0628c517"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2470",
       "externalId": "2470",
-      "slug": "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-de0dc7ef",
+      "slug": "impiegato-legale-o-impiegato-6-mesi-etat-de-geneve-geneve-de0dc7ef",
       "slugByLocale": {
         "fr": "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-de0dc7ef",
-        "it": "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-de0dc7ef",
-        "en": "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-de0dc7ef",
-        "de": "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-de0dc7ef"
+        "it": "impiegato-legale-o-impiegato-6-mesi-etat-de-geneve-geneve-de0dc7ef",
+        "en": "legal-clerk-or-clerk-6-months-etat-de-geneve-geneve-de0dc7ef",
+        "de": "rechtsanwalt-oder-sachbearbeiter-6-monate-etat-de-geneve-geneve-de0dc7ef"
       },
       "slugDisambiguator": "de0dc7ef",
       "company": "État de Genève",
@@ -1709,15 +1940,18 @@
       "previousSlugsByLocale": {
         "it": [
           "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-47aa7fdb",
-          "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-876b1305"
+          "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-876b1305",
+          "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-de0dc7ef"
         ],
         "en": [
           "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-47aa7fdb",
-          "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-876b1305"
+          "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-876b1305",
+          "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-de0dc7ef"
         ],
         "de": [
           "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-47aa7fdb",
-          "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-876b1305"
+          "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-876b1305",
+          "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-de0dc7ef"
         ],
         "fr": [
           "greffiere-juriste-ou-greffier-juriste-6-mois-etat-de-geneve-geneve-47aa7fdb",
@@ -1749,12 +1983,12 @@
     {
       "id": "etat-de-geneve-2254",
       "externalId": "2254",
-      "slug": "acheteuse-ou-acheteur-specialiste-marches-publics-etat-de-geneve-les-acacias-77b689de",
+      "slug": "acquirente-approvvigionamento-specializzato-etat-de-geneve-les-acacias-77b689de",
       "slugByLocale": {
         "fr": "acheteuse-ou-acheteur-specialiste-marches-publics-etat-de-geneve-les-acacias-77b689de",
-        "it": "acheteuse-ou-acheteur-specialiste-marches-publics-etat-de-geneve-les-acacias-77b689de",
-        "en": "acheteuse-ou-acheteur-specialiste-marches-publics-etat-de-geneve-les-acacias-77b689de",
-        "de": "acheteuse-ou-acheteur-specialiste-marches-publics-etat-de-geneve-les-acacias-77b689de"
+        "it": "acquirente-approvvigionamento-specializzato-etat-de-geneve-les-acacias-77b689de",
+        "en": "buyer-specialist-procurement-etat-de-geneve-les-acacias-77b689de",
+        "de": "kaufer-fachbeschaffung-etat-de-geneve-les-acacias-77b689de"
       },
       "slugDisambiguator": "77b689de",
       "company": "État de Genève",
@@ -1820,17 +2054,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:33.616Z"
+      "firstSeenAt": "2026-12-24T09:12:33.616Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "acheteuse-ou-acheteur-specialiste-marches-publics-etat-de-geneve-les-acacias-77b689de"
+        ],
+        "en": [
+          "acheteuse-ou-acheteur-specialiste-marches-publics-etat-de-geneve-les-acacias-77b689de"
+        ],
+        "de": [
+          "acheteuse-ou-acheteur-specialiste-marches-publics-etat-de-geneve-les-acacias-77b689de"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2435",
       "externalId": "2435",
-      "slug": "conseillere-ou-conseiller-ope-responsable-de-la-reinsertion-professionnelle-etat-de-geneve-2f2d1a56",
+      "slug": "ope-advisor-responsabile-della-riabilitazione-professionale-etat-de-geneve-geneve-2f2d1a56",
       "slugByLocale": {
         "fr": "conseillere-ou-conseiller-ope-responsable-de-la-reinsertion-professionnelle-etat-de-geneve-2f2d1a56",
-        "it": "conseillere-ou-conseiller-ope-responsable-de-la-reinsertion-professionnelle-etat-de-geneve-2f2d1a56",
-        "en": "conseillere-ou-conseiller-ope-responsable-de-la-reinsertion-professionnelle-etat-de-geneve-2f2d1a56",
-        "de": "conseillere-ou-conseiller-ope-responsable-de-la-reinsertion-professionnelle-etat-de-geneve-2f2d1a56"
+        "it": "ope-advisor-responsabile-della-riabilitazione-professionale-etat-de-geneve-geneve-2f2d1a56",
+        "en": "ope-advisor-responsible-for-vocational-rehabilitation-etat-de-geneve-geneve-2f2d1a56",
+        "de": "ope-advisor-verantwortlich-fur-berufliche-rehabilitation-etat-de-geneve-geneve-2f2d1a56"
       },
       "slugDisambiguator": "2f2d1a56",
       "company": "État de Genève",
@@ -1896,17 +2141,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:32.115Z"
+      "firstSeenAt": "2026-12-24T09:12:32.115Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseillere-ou-conseiller-ope-responsable-de-la-reinsertion-professionnelle-etat-de-geneve-2f2d1a56"
+        ],
+        "en": [
+          "conseillere-ou-conseiller-ope-responsable-de-la-reinsertion-professionnelle-etat-de-geneve-2f2d1a56"
+        ],
+        "de": [
+          "conseillere-ou-conseiller-ope-responsable-de-la-reinsertion-professionnelle-etat-de-geneve-2f2d1a56"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2452",
       "externalId": "2452",
-      "slug": "directrice-ou-directeur-des-ressources-humaines-etat-de-geneve-geneve-2924ea56",
+      "slug": "direttore-o-direttore-delle-risorse-umane-etat-de-geneve-geneve-2924ea56",
       "slugByLocale": {
         "fr": "directrice-ou-directeur-des-ressources-humaines-etat-de-geneve-geneve-2924ea56",
-        "it": "directrice-ou-directeur-des-ressources-humaines-etat-de-geneve-geneve-2924ea56",
-        "en": "directrice-ou-directeur-des-ressources-humaines-etat-de-geneve-geneve-2924ea56",
-        "de": "directrice-ou-directeur-des-ressources-humaines-etat-de-geneve-geneve-2924ea56"
+        "it": "direttore-o-direttore-delle-risorse-umane-etat-de-geneve-geneve-2924ea56",
+        "en": "director-or-director-of-human-resources-etat-de-geneve-geneve-2924ea56",
+        "de": "direktor-oder-direktor-fur-human-resources-etat-de-geneve-geneve-2924ea56"
       },
       "slugDisambiguator": "2924ea56",
       "company": "État de Genève",
@@ -1972,17 +2228,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:30.614Z"
+      "firstSeenAt": "2026-12-24T09:12:30.614Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "directrice-ou-directeur-des-ressources-humaines-etat-de-geneve-geneve-2924ea56"
+        ],
+        "en": [
+          "directrice-ou-directeur-des-ressources-humaines-etat-de-geneve-geneve-2924ea56"
+        ],
+        "de": [
+          "directrice-ou-directeur-des-ressources-humaines-etat-de-geneve-geneve-2924ea56"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2440",
       "externalId": "2440",
-      "slug": "juriste-2-auxiliaire-etat-de-geneve",
+      "slug": "legal-officer-2-ausiliario-etat-de-geneve-geneve-7ace9b00",
       "slugByLocale": {
         "fr": "juriste-2-auxiliaire-etat-de-geneve-geneve-7ace9b00",
-        "it": "juriste-2-auxiliaire-etat-de-geneve",
-        "en": "juriste-2-auxiliaire-etat-de-geneve-geneve-7ace9b00",
-        "de": "juriste-2-auxiliaire-etat-de-geneve-geneve-7ace9b00"
+        "it": "legal-officer-2-ausiliario-etat-de-geneve-geneve-7ace9b00",
+        "en": "legal-officer-2-auxiliary-etat-de-geneve-geneve-7ace9b00",
+        "de": "legal-officer-2-hilfskrafte-etat-de-geneve-geneve-7ace9b00"
       },
       "slugDisambiguator": "7ace9b00",
       "company": "État de Genève",
@@ -2035,10 +2302,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "juriste-2-auxiliaire-etat-de-geneve-geneve-7ace9b00",
+          "juriste-2-auxiliaire-etat-de-geneve"
+        ],
+        "en": [
+          "juriste-2-auxiliaire-etat-de-geneve",
           "juriste-2-auxiliaire-etat-de-geneve-geneve-7ace9b00"
+        ],
+        "de": [
+          "juriste-2-auxiliaire-etat-de-geneve",
+          "juriste-2-auxiliaire-etat-de-geneve-geneve-7ace9b00"
+        ],
+        "fr": [
+          "juriste-2-auxiliaire-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "juriste-2-auxiliaire-etat-de-geneve",
         "juriste-2-auxiliaire-etat-de-geneve-geneve-7ace9b00"
       ],
       "salaryMin": 67000,
@@ -2061,12 +2341,12 @@
     {
       "id": "etat-de-geneve-2515",
       "externalId": "2515",
-      "slug": "apprentie-assistante-socio-educative-ou-apprenti-assistant-socio-educatif-cfc-etat-de-becf75ec",
+      "slug": "apprendistato-socio-educativo-o-apprendista-socio-educativo-assistente-cfc-etat-de-geneve-geneve-becf75ec",
       "slugByLocale": {
         "fr": "apprentie-assistante-socio-educative-ou-apprenti-assistant-socio-educatif-cfc-etat-de-becf75ec",
-        "it": "apprentie-assistante-socio-educative-ou-apprenti-assistant-socio-educatif-cfc-etat-de-becf75ec",
-        "en": "apprentie-assistante-socio-educative-ou-apprenti-assistant-socio-educatif-cfc-etat-de-becf75ec",
-        "de": "apprentie-assistante-socio-educative-ou-apprenti-assistant-socio-educatif-cfc-etat-de-becf75ec"
+        "it": "apprendistato-socio-educativo-o-apprendista-socio-educativo-assistente-cfc-etat-de-geneve-geneve-becf75ec",
+        "en": "apprenticeship-socio-educational-assistant-or-apprentice-socio-educational-assistant-cfc-etat-de-geneve-geneve-becf75ec",
+        "de": "sozialpadagogischer-assistent-oder-sozialpadagogischer-assistent-cfc-lehrling-etat-de-geneve-geneve-becf75ec"
       },
       "slugDisambiguator": "becf75ec",
       "company": "État de Genève",
@@ -2132,17 +2412,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:27.609Z"
+      "firstSeenAt": "2026-12-24T09:12:27.609Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-assistante-socio-educative-ou-apprenti-assistant-socio-educatif-cfc-etat-de-becf75ec"
+        ],
+        "en": [
+          "apprentie-assistante-socio-educative-ou-apprenti-assistant-socio-educatif-cfc-etat-de-becf75ec"
+        ],
+        "de": [
+          "apprentie-assistante-socio-educative-ou-apprenti-assistant-socio-educatif-cfc-etat-de-becf75ec"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-634",
       "externalId": "634",
-      "slug": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-voirie-etat-de-geneve-grand-98c049ec",
+      "slug": "apprentice-agent-o-apprentice-operating-officer-cfc-opzione-strada-etat-de-geneve-grand-lancy-98c049ec",
       "slugByLocale": {
         "fr": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-voirie-etat-de-geneve-grand-98c049ec",
-        "it": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-voirie-etat-de-geneve-grand-98c049ec",
-        "en": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-voirie-etat-de-geneve-grand-98c049ec",
-        "de": "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-voirie-etat-de-geneve-grand-98c049ec"
+        "it": "apprentice-agent-o-apprentice-operating-officer-cfc-opzione-strada-etat-de-geneve-grand-lancy-98c049ec",
+        "en": "apprentice-agent-or-apprentice-operating-officer-cfc-option-road-etat-de-geneve-grand-lancy-98c049ec",
+        "de": "auszubildender-agent-oder-auszubildender-operating-officer-cfc-option-stra-e-etat-de-geneve-grand-lancy-98c049ec"
       },
       "slugDisambiguator": "98c049ec",
       "company": "État de Genève",
@@ -2208,17 +2499,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:26.111Z"
+      "firstSeenAt": "2026-12-24T09:12:26.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-voirie-etat-de-geneve-grand-98c049ec"
+        ],
+        "en": [
+          "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-voirie-etat-de-geneve-grand-98c049ec"
+        ],
+        "de": [
+          "apprentie-agente-ou-apprenti-agent-d-exploitation-cfc-option-voirie-etat-de-geneve-grand-98c049ec"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-460",
       "externalId": "460",
-      "slug": "apprentie-logisticienne-ou-apprenti-logisticien-cfc-etat-de-geneve-geneve-e116df64",
+      "slug": "logistician-apprentice-o-logistician-apprentice-cfc-etat-de-geneve-geneve-e116df64",
       "slugByLocale": {
         "fr": "apprentie-logisticienne-ou-apprenti-logisticien-cfc-etat-de-geneve-geneve-e116df64",
-        "it": "apprentie-logisticienne-ou-apprenti-logisticien-cfc-etat-de-geneve-geneve-e116df64",
-        "en": "apprentie-logisticienne-ou-apprenti-logisticien-cfc-etat-de-geneve-geneve-e116df64",
-        "de": "apprentie-logisticienne-ou-apprenti-logisticien-cfc-etat-de-geneve-geneve-e116df64"
+        "it": "logistician-apprentice-o-logistician-apprentice-cfc-etat-de-geneve-geneve-e116df64",
+        "en": "logistician-apprentice-or-logistician-apprentice-cfc-etat-de-geneve-geneve-e116df64",
+        "de": "auszubildender-logistiker-oder-auszubildender-logistiker-cfc-etat-de-geneve-geneve-e116df64"
       },
       "slugDisambiguator": "e116df64",
       "company": "État de Genève",
@@ -2284,17 +2586,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:24.611Z"
+      "firstSeenAt": "2026-12-24T09:12:24.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-logisticienne-ou-apprenti-logisticien-cfc-etat-de-geneve-geneve-e116df64"
+        ],
+        "en": [
+          "apprentie-logisticienne-ou-apprenti-logisticien-cfc-etat-de-geneve-geneve-e116df64"
+        ],
+        "de": [
+          "apprentie-logisticienne-ou-apprenti-logisticien-cfc-etat-de-geneve-geneve-e116df64"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-372",
       "externalId": "372",
-      "slug": "apprentie-cuisiniere-ou-apprenti-cuisinier-cfc-etat-de-geneve-petit-lancy-97b00110",
+      "slug": "cucina-apprendista-cfc-etat-de-geneve-petit-lancy-97b00110",
       "slugByLocale": {
         "fr": "apprentie-cuisiniere-ou-apprenti-cuisinier-cfc-etat-de-geneve-petit-lancy-97b00110",
-        "it": "apprentie-cuisiniere-ou-apprenti-cuisinier-cfc-etat-de-geneve-petit-lancy-97b00110",
-        "en": "apprentie-cuisiniere-ou-apprenti-cuisinier-cfc-etat-de-geneve-petit-lancy-97b00110",
-        "de": "apprentie-cuisiniere-ou-apprenti-cuisinier-cfc-etat-de-geneve-petit-lancy-97b00110"
+        "it": "cucina-apprendista-cfc-etat-de-geneve-petit-lancy-97b00110",
+        "en": "apprentice-cook-cfc-etat-de-geneve-petit-lancy-97b00110",
+        "de": "auszubildender-kochen-cfc-etat-de-geneve-petit-lancy-97b00110"
       },
       "slugDisambiguator": "97b00110",
       "company": "État de Genève",
@@ -2360,17 +2673,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:23.112Z"
+      "firstSeenAt": "2026-12-24T09:12:23.112Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-cuisiniere-ou-apprenti-cuisinier-cfc-etat-de-geneve-petit-lancy-97b00110"
+        ],
+        "en": [
+          "apprentie-cuisiniere-ou-apprenti-cuisinier-cfc-etat-de-geneve-petit-lancy-97b00110"
+        ],
+        "de": [
+          "apprentie-cuisiniere-ou-apprenti-cuisinier-cfc-etat-de-geneve-petit-lancy-97b00110"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-369",
       "externalId": "369",
-      "slug": "apprentie-boulangere-patissiere-confiseuse-ou-apprenti-boulanger-patissier-confiseur-cfc-d2d46b3d",
+      "slug": "apprentice-confiscated-bakery-o-apprentice-baker-confiscated-bakery-cfc-etat-de-geneve-petit-lancy-d2d46b3d",
       "slugByLocale": {
         "fr": "apprentie-boulangere-patissiere-confiseuse-ou-apprenti-boulanger-patissier-confiseur-cfc-d2d46b3d",
-        "it": "apprentie-boulangere-patissiere-confiseuse-ou-apprenti-boulanger-patissier-confiseur-cfc-d2d46b3d",
-        "en": "apprentie-boulangere-patissiere-confiseuse-ou-apprenti-boulanger-patissier-confiseur-cfc-d2d46b3d",
-        "de": "apprentie-boulangere-patissiere-confiseuse-ou-apprenti-boulanger-patissier-confiseur-cfc-d2d46b3d"
+        "it": "apprentice-confiscated-bakery-o-apprentice-baker-confiscated-bakery-cfc-etat-de-geneve-petit-lancy-d2d46b3d",
+        "en": "apprentice-confiscated-bakery-or-apprentice-baker-confiscated-bakery-cfc-etat-de-geneve-petit-lancy-d2d46b3d",
+        "de": "auszubildende-konfiszierte-backerei-oder-auszubildende-konfiszierte-backerei-cfc-etat-de-geneve-petit-lancy-d2d46b3d"
       },
       "slugDisambiguator": "d2d46b3d",
       "company": "État de Genève",
@@ -2436,17 +2760,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:21.613Z"
+      "firstSeenAt": "2026-12-24T09:12:21.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-boulangere-patissiere-confiseuse-ou-apprenti-boulanger-patissier-confiseur-cfc-d2d46b3d"
+        ],
+        "en": [
+          "apprentie-boulangere-patissiere-confiseuse-ou-apprenti-boulanger-patissier-confiseur-cfc-d2d46b3d"
+        ],
+        "de": [
+          "apprentie-boulangere-patissiere-confiseuse-ou-apprenti-boulanger-patissier-confiseur-cfc-d2d46b3d"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2302",
       "externalId": "2302",
-      "slug": "apprentie-agente-ou-apprenti-agent-en-information-documentaire-cfc-etat-de-geneve-geneve-df8f091c",
+      "slug": "apprentice-information-officer-cfc-etat-de-geneve-geneve-df8f091c",
       "slugByLocale": {
         "fr": "apprentie-agente-ou-apprenti-agent-en-information-documentaire-cfc-etat-de-geneve-geneve-df8f091c",
-        "it": "apprentie-agente-ou-apprenti-agent-en-information-documentaire-cfc-etat-de-geneve-geneve-df8f091c",
+        "it": "apprentice-information-officer-cfc-etat-de-geneve-geneve-df8f091c",
         "en": "apprentie-agente-ou-apprenti-agent-en-information-documentaire-cfc-etat-de-geneve-geneve-df8f091c",
-        "de": "apprentie-agente-ou-apprenti-agent-en-information-documentaire-cfc-etat-de-geneve-geneve-df8f091c"
+        "de": "lehrlingsinformationsbeauftragter-cfc-etat-de-geneve-geneve-df8f091c"
       },
       "slugDisambiguator": "df8f091c",
       "company": "État de Genève",
@@ -2512,17 +2847,25 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:20.112Z"
+      "firstSeenAt": "2026-12-24T09:12:20.112Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-agente-ou-apprenti-agent-en-information-documentaire-cfc-etat-de-geneve-geneve-df8f091c"
+        ],
+        "de": [
+          "apprentie-agente-ou-apprenti-agent-en-information-documentaire-cfc-etat-de-geneve-geneve-df8f091c"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-371",
       "externalId": "371",
-      "slug": "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy",
+      "slug": "apprendista-o-apprendista-nel-restauro-del-sistema-cfc-etat-de-geneve-petit-lancy-4952b950",
       "slugByLocale": {
         "fr": "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy-4952b950",
-        "it": "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy",
-        "en": "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy-4952b950",
-        "de": "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy-4952b950"
+        "it": "apprendista-o-apprendista-nel-restauro-del-sistema-cfc-etat-de-geneve-petit-lancy-4952b950",
+        "en": "apprentice-or-apprentice-manager-in-cfc-system-restoration-etat-de-geneve-petit-lancy-4952b950",
+        "de": "auszubildender-oder-lehrlingsleiter-in-der-cfc-systemwiederherstellung-etat-de-geneve-petit-lancy-4952b950"
       },
       "slugDisambiguator": "4952b950",
       "company": "État de Genève",
@@ -2575,10 +2918,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy-4952b950",
+          "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy"
+        ],
+        "en": [
+          "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy",
           "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy-4952b950"
+        ],
+        "de": [
+          "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy",
+          "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy-4952b950"
+        ],
+        "fr": [
+          "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy"
         ]
       },
       "previousSlugs": [
+        "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy",
         "apprentie-ou-apprenti-gestionnaire-en-restauration-systeme-cfc-etat-de-geneve-petit-lancy-4952b950"
       ],
       "salaryMin": 9000,
@@ -2601,12 +2957,12 @@
     {
       "id": "etat-de-geneve-367",
       "externalId": "367",
-      "slug": "apprentie-ou-apprenti-specialiste-en-restauration-cfc-etat-de-geneve-petit-lancy-9999f21b",
+      "slug": "apprendimento-o-apprentice-specialista-nella-restaurazione-cfc-etat-de-geneve-petit-lancy-9999f21b",
       "slugByLocale": {
         "fr": "apprentie-ou-apprenti-specialiste-en-restauration-cfc-etat-de-geneve-petit-lancy-9999f21b",
-        "it": "apprentie-ou-apprenti-specialiste-en-restauration-cfc-etat-de-geneve-petit-lancy-9999f21b",
-        "en": "apprentie-ou-apprenti-specialiste-en-restauration-cfc-etat-de-geneve-petit-lancy-9999f21b",
-        "de": "apprentie-ou-apprenti-specialiste-en-restauration-cfc-etat-de-geneve-petit-lancy-9999f21b"
+        "it": "apprendimento-o-apprentice-specialista-nella-restaurazione-cfc-etat-de-geneve-petit-lancy-9999f21b",
+        "en": "learning-or-apprentice-specialist-in-cfc-restoration-etat-de-geneve-petit-lancy-9999f21b",
+        "de": "lernen-oder-lehrling-spezialist-in-cfc-restaurierung-etat-de-geneve-petit-lancy-9999f21b"
       },
       "slugDisambiguator": "9999f21b",
       "company": "État de Genève",
@@ -2672,17 +3028,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:17.116Z"
+      "firstSeenAt": "2026-12-24T09:12:17.116Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-ou-apprenti-specialiste-en-restauration-cfc-etat-de-geneve-petit-lancy-9999f21b"
+        ],
+        "en": [
+          "apprentie-ou-apprenti-specialiste-en-restauration-cfc-etat-de-geneve-petit-lancy-9999f21b"
+        ],
+        "de": [
+          "apprentie-ou-apprenti-specialiste-en-restauration-cfc-etat-de-geneve-petit-lancy-9999f21b"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-373",
       "externalId": "373",
-      "slug": "apprentie-employee-ou-apprenti-employe-en-cuisine-afp-etat-de-geneve-petit-lancy-a1af6f13",
+      "slug": "apprendistato-impiegato-o-apprendista-impiegato-in-cucina-afp-etat-de-geneve-petit-lancy-a1af6f13",
       "slugByLocale": {
         "fr": "apprentie-employee-ou-apprenti-employe-en-cuisine-afp-etat-de-geneve-petit-lancy-a1af6f13",
-        "it": "apprentie-employee-ou-apprenti-employe-en-cuisine-afp-etat-de-geneve-petit-lancy-a1af6f13",
-        "en": "apprentie-employee-ou-apprenti-employe-en-cuisine-afp-etat-de-geneve-petit-lancy-a1af6f13",
-        "de": "apprentie-employee-ou-apprenti-employe-en-cuisine-afp-etat-de-geneve-petit-lancy-a1af6f13"
+        "it": "apprendistato-impiegato-o-apprendista-impiegato-in-cucina-afp-etat-de-geneve-petit-lancy-a1af6f13",
+        "en": "apprenticeship-employed-or-apprentice-employed-in-kitchen-afp-etat-de-geneve-petit-lancy-a1af6f13",
+        "de": "lehrling-oder-lehrling-in-der-kuche-afp-etat-de-geneve-petit-lancy-a1af6f13"
       },
       "slugDisambiguator": "a1af6f13",
       "company": "État de Genève",
@@ -2748,17 +3115,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:15.611Z"
+      "firstSeenAt": "2026-12-24T09:12:15.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-employee-ou-apprenti-employe-en-cuisine-afp-etat-de-geneve-petit-lancy-a1af6f13"
+        ],
+        "en": [
+          "apprentie-employee-ou-apprenti-employe-en-cuisine-afp-etat-de-geneve-petit-lancy-a1af6f13"
+        ],
+        "de": [
+          "apprentie-employee-ou-apprenti-employe-en-cuisine-afp-etat-de-geneve-petit-lancy-a1af6f13"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2519",
       "externalId": "2519",
-      "slug": "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy",
+      "slug": "learning-or-apprentice-manager-in-hospitality-stewardship-cfc-etat-de-geneve-petit-lancy-ef213f6f",
       "slugByLocale": {
         "fr": "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy-ef213f6f",
-        "it": "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy",
+        "it": "learning-or-apprentice-manager-in-hospitality-stewardship-cfc-etat-de-geneve-petit-lancy-ef213f6f",
         "en": "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy-ef213f6f",
-        "de": "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy-ef213f6f"
+        "de": "lernen-oder-lehrling-manager-in-hospitality-stewardship-cfc-etat-de-geneve-petit-lancy-ef213f6f"
       },
       "slugDisambiguator": "ef213f6f",
       "company": "État de Genève",
@@ -2811,10 +3189,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy-ef213f6f",
+          "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy"
+        ],
+        "de": [
+          "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy",
           "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy-ef213f6f"
+        ],
+        "en": [
+          "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy"
+        ],
+        "fr": [
+          "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy"
         ]
       },
       "previousSlugs": [
+        "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy",
         "apprentie-ou-apprenti-gestionnaire-en-hotellerie-intendance-cfc-etat-de-geneve-petit-lancy-ef213f6f"
       ],
       "salaryMin": 12200,
@@ -2837,12 +3227,12 @@
     {
       "id": "etat-de-geneve-384",
       "externalId": "384",
-      "slug": "apprentie-employee-ou-apprenti-employe-en-restauration-afp-etat-de-geneve-petit-lancy-0187a448",
+      "slug": "apprendistato-o-apprendistato-impiegato-nella-ristorazione-afp-etat-de-geneve-petit-lancy-0187a448",
       "slugByLocale": {
         "fr": "apprentie-employee-ou-apprenti-employe-en-restauration-afp-etat-de-geneve-petit-lancy-0187a448",
-        "it": "apprentie-employee-ou-apprenti-employe-en-restauration-afp-etat-de-geneve-petit-lancy-0187a448",
-        "en": "apprentie-employee-ou-apprenti-employe-en-restauration-afp-etat-de-geneve-petit-lancy-0187a448",
-        "de": "apprentie-employee-ou-apprenti-employe-en-restauration-afp-etat-de-geneve-petit-lancy-0187a448"
+        "it": "apprendistato-o-apprendistato-impiegato-nella-ristorazione-afp-etat-de-geneve-petit-lancy-0187a448",
+        "en": "apprenticeship-employed-or-apprentice-employed-in-catering-afp-etat-de-geneve-petit-lancy-0187a448",
+        "de": "lehrling-oder-lehrling-im-catering-von-afp-etat-de-geneve-petit-lancy-0187a448"
       },
       "slugDisambiguator": "0187a448",
       "company": "État de Genève",
@@ -2908,17 +3298,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:12.612Z"
+      "firstSeenAt": "2026-12-24T09:12:12.612Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-employee-ou-apprenti-employe-en-restauration-afp-etat-de-geneve-petit-lancy-0187a448"
+        ],
+        "en": [
+          "apprentie-employee-ou-apprenti-employe-en-restauration-afp-etat-de-geneve-petit-lancy-0187a448"
+        ],
+        "de": [
+          "apprentie-employee-ou-apprenti-employe-en-restauration-afp-etat-de-geneve-petit-lancy-0187a448"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2434",
       "externalId": "2434",
-      "slug": "directrice-ou-directeur-de-la-direction-de-l-inspectorat-de-la-construction-etat-de-geneve-36ed8f10",
+      "slug": "direttore-o-direttore-ispettorato-delle-costruzioni-etat-de-geneve-geneve-36ed8f10",
       "slugByLocale": {
         "fr": "directrice-ou-directeur-de-la-direction-de-l-inspectorat-de-la-construction-etat-de-geneve-36ed8f10",
-        "it": "directrice-ou-directeur-de-la-direction-de-l-inspectorat-de-la-construction-etat-de-geneve-36ed8f10",
-        "en": "directrice-ou-directeur-de-la-direction-de-l-inspectorat-de-la-construction-etat-de-geneve-36ed8f10",
-        "de": "directrice-ou-directeur-de-la-direction-de-l-inspectorat-de-la-construction-etat-de-geneve-36ed8f10"
+        "it": "direttore-o-direttore-ispettorato-delle-costruzioni-etat-de-geneve-geneve-36ed8f10",
+        "en": "director-or-director-construction-inspectorate-etat-de-geneve-geneve-36ed8f10",
+        "de": "direktor-oder-direktor-bauaufsicht-etat-de-geneve-geneve-36ed8f10"
       },
       "slugDisambiguator": "36ed8f10",
       "company": "État de Genève",
@@ -2984,17 +3385,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:11.116Z"
+      "firstSeenAt": "2026-12-24T09:12:11.116Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "directrice-ou-directeur-de-la-direction-de-l-inspectorat-de-la-construction-etat-de-geneve-36ed8f10"
+        ],
+        "en": [
+          "directrice-ou-directeur-de-la-direction-de-l-inspectorat-de-la-construction-etat-de-geneve-36ed8f10"
+        ],
+        "de": [
+          "directrice-ou-directeur-de-la-direction-de-l-inspectorat-de-la-construction-etat-de-geneve-36ed8f10"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-438",
       "externalId": "438",
-      "slug": "apprentie-assistante-ou-apprenti-assistant-dentaire-cfc-etat-de-geneve-geneve-75e94b59",
+      "slug": "assistente-dentistico-cfc-etat-de-geneve-geneve-75e94b59",
       "slugByLocale": {
         "fr": "apprentie-assistante-ou-apprenti-assistant-dentaire-cfc-etat-de-geneve-geneve-75e94b59",
-        "it": "apprentie-assistante-ou-apprenti-assistant-dentaire-cfc-etat-de-geneve-geneve-75e94b59",
-        "en": "apprentie-assistante-ou-apprenti-assistant-dentaire-cfc-etat-de-geneve-geneve-75e94b59",
-        "de": "apprentie-assistante-ou-apprenti-assistant-dentaire-cfc-etat-de-geneve-geneve-75e94b59"
+        "it": "assistente-dentistico-cfc-etat-de-geneve-geneve-75e94b59",
+        "en": "apprentice-dental-assistant-cfc-etat-de-geneve-geneve-75e94b59",
+        "de": "auszubildende-assistent-oder-zahnarztliche-ausbildung-cfc-etat-de-geneve-geneve-75e94b59"
       },
       "slugDisambiguator": "75e94b59",
       "company": "État de Genève",
@@ -3060,17 +3472,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:09.611Z"
+      "firstSeenAt": "2026-12-24T09:12:09.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-assistante-ou-apprenti-assistant-dentaire-cfc-etat-de-geneve-geneve-75e94b59"
+        ],
+        "en": [
+          "apprentie-assistante-ou-apprenti-assistant-dentaire-cfc-etat-de-geneve-geneve-75e94b59"
+        ],
+        "de": [
+          "apprentie-assistante-ou-apprenti-assistant-dentaire-cfc-etat-de-geneve-geneve-75e94b59"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2543",
       "externalId": "2543",
-      "slug": "apprentie-menuisiere-ou-apprenti-menuisier-cfc-etat-de-geneve-aire-la-ville-de58cea3",
+      "slug": "apprentice-carpenter-o-apprendista-carpenter-cfc-etat-de-geneve-aire-la-ville-de58cea3",
       "slugByLocale": {
         "fr": "apprentie-menuisiere-ou-apprenti-menuisier-cfc-etat-de-geneve-aire-la-ville-de58cea3",
-        "it": "apprentie-menuisiere-ou-apprenti-menuisier-cfc-etat-de-geneve-aire-la-ville-de58cea3",
-        "en": "apprentie-menuisiere-ou-apprenti-menuisier-cfc-etat-de-geneve-aire-la-ville-de58cea3",
-        "de": "apprentie-menuisiere-ou-apprenti-menuisier-cfc-etat-de-geneve-aire-la-ville-de58cea3"
+        "it": "apprentice-carpenter-o-apprendista-carpenter-cfc-etat-de-geneve-aire-la-ville-de58cea3",
+        "en": "apprentice-carpenter-or-apprentice-carpenter-cfc-etat-de-geneve-aire-la-ville-de58cea3",
+        "de": "auszubildender-tischler-oder-auszubildender-tischler-cfc-etat-de-geneve-aire-la-ville-de58cea3"
       },
       "slugDisambiguator": "de58cea3",
       "company": "État de Genève",
@@ -3136,17 +3559,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:08.112Z"
+      "firstSeenAt": "2026-12-24T09:12:08.112Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-menuisiere-ou-apprenti-menuisier-cfc-etat-de-geneve-aire-la-ville-de58cea3"
+        ],
+        "en": [
+          "apprentie-menuisiere-ou-apprenti-menuisier-cfc-etat-de-geneve-aire-la-ville-de58cea3"
+        ],
+        "de": [
+          "apprentie-menuisiere-ou-apprenti-menuisier-cfc-etat-de-geneve-aire-la-ville-de58cea3"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2171",
       "externalId": "2171",
-      "slug": "chargee-ou-charge-d-evaluation-etat-de-geneve-les-acacias-01e033c5",
+      "slug": "responsabile-o-responsabile-della-valutazione-etat-de-geneve-les-acacias-01e033c5",
       "slugByLocale": {
         "fr": "chargee-ou-charge-d-evaluation-etat-de-geneve-les-acacias-01e033c5",
-        "it": "chargee-ou-charge-d-evaluation-etat-de-geneve-les-acacias-01e033c5",
-        "en": "chargee-ou-charge-d-evaluation-etat-de-geneve-les-acacias-01e033c5",
-        "de": "chargee-ou-charge-d-evaluation-etat-de-geneve-les-acacias-01e033c5"
+        "it": "responsabile-o-responsabile-della-valutazione-etat-de-geneve-les-acacias-01e033c5",
+        "en": "responsible-or-responsible-for-evaluation-etat-de-geneve-les-acacias-01e033c5",
+        "de": "verantwortlich-oder-verantwortlich-fur-die-bewertung-etat-de-geneve-les-acacias-01e033c5"
       },
       "slugDisambiguator": "01e033c5",
       "company": "État de Genève",
@@ -3212,16 +3646,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:06.616Z"
+      "firstSeenAt": "2026-12-24T09:12:06.616Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chargee-ou-charge-d-evaluation-etat-de-geneve-les-acacias-01e033c5"
+        ],
+        "en": [
+          "chargee-ou-charge-d-evaluation-etat-de-geneve-les-acacias-01e033c5"
+        ],
+        "de": [
+          "chargee-ou-charge-d-evaluation-etat-de-geneve-les-acacias-01e033c5"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2392",
       "externalId": "2392",
-      "slug": "assistante-ou-assistant-technique-etat-de-geneve-geneve-57a75f18",
+      "slug": "assistente-tecnico-etat-de-geneve-geneve-57a75f18",
       "slugByLocale": {
         "fr": "assistante-ou-assistant-technique-etat-de-geneve-geneve-57a75f18",
-        "it": "assistante-ou-assistant-technique-etat-de-geneve-geneve-57a75f18",
-        "en": "assistante-ou-assistant-technique-etat-de-geneve-geneve-57a75f18",
+        "it": "assistente-tecnico-etat-de-geneve-geneve-57a75f18",
+        "en": "technical-assistant-etat-de-geneve-geneve-57a75f18",
         "de": "assistante-ou-assistant-technique-etat-de-geneve-geneve-57a75f18"
       },
       "slugDisambiguator": "57a75f18",
@@ -3288,17 +3733,25 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:05.111Z"
+      "firstSeenAt": "2026-12-24T09:12:05.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistante-ou-assistant-technique-etat-de-geneve-geneve-57a75f18"
+        ],
+        "en": [
+          "assistante-ou-assistant-technique-etat-de-geneve-geneve-57a75f18"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2443",
       "externalId": "2443",
-      "slug": "architecte-hes-specialiste-etat-de-geneve-les-acacias-584aa811",
+      "slug": "specialista-architetto-hes-etat-de-geneve-les-acacias-584aa811",
       "slugByLocale": {
         "fr": "architecte-hes-specialiste-etat-de-geneve-les-acacias-584aa811",
-        "it": "architecte-hes-specialiste-etat-de-geneve-les-acacias-584aa811",
-        "en": "architecte-hes-specialiste-etat-de-geneve-les-acacias-584aa811",
-        "de": "architecte-hes-specialiste-etat-de-geneve-les-acacias-584aa811"
+        "it": "specialista-architetto-hes-etat-de-geneve-les-acacias-584aa811",
+        "en": "architect-hes-specialist-etat-de-geneve-les-acacias-584aa811",
+        "de": "architekt-hes-spezialist-etat-de-geneve-les-acacias-584aa811"
       },
       "slugDisambiguator": "584aa811",
       "company": "État de Genève",
@@ -3364,17 +3817,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:03.619Z"
+      "firstSeenAt": "2026-12-24T09:12:03.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "architecte-hes-specialiste-etat-de-geneve-les-acacias-584aa811"
+        ],
+        "en": [
+          "architecte-hes-specialiste-etat-de-geneve-les-acacias-584aa811"
+        ],
+        "de": [
+          "architecte-hes-specialiste-etat-de-geneve-les-acacias-584aa811"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2442",
       "externalId": "2442",
-      "slug": "cheffe-ou-chef-de-secteur-atelier-mecanique-etat-de-geneve-grand-lancy-704fb632",
+      "slug": "capo-del-laboratorio-meccanico-etat-de-geneve-grand-lancy-704fb632",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-secteur-atelier-mecanique-etat-de-geneve-grand-lancy-704fb632",
-        "it": "cheffe-ou-chef-de-secteur-atelier-mecanique-etat-de-geneve-grand-lancy-704fb632",
-        "en": "cheffe-ou-chef-de-secteur-atelier-mecanique-etat-de-geneve-grand-lancy-704fb632",
-        "de": "cheffe-ou-chef-de-secteur-atelier-mecanique-etat-de-geneve-grand-lancy-704fb632"
+        "it": "capo-del-laboratorio-meccanico-etat-de-geneve-grand-lancy-704fb632",
+        "en": "head-of-the-mechanical-workshop-etat-de-geneve-grand-lancy-704fb632",
+        "de": "leiter-der-mechanikwerkstatt-etat-de-geneve-grand-lancy-704fb632"
       },
       "slugDisambiguator": "704fb632",
       "company": "État de Genève",
@@ -3440,17 +3904,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:02.116Z"
+      "firstSeenAt": "2026-12-24T09:12:02.116Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-secteur-atelier-mecanique-etat-de-geneve-grand-lancy-704fb632"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-secteur-atelier-mecanique-etat-de-geneve-grand-lancy-704fb632"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-secteur-atelier-mecanique-etat-de-geneve-grand-lancy-704fb632"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-1884",
       "externalId": "1884",
-      "slug": "ingenieure-ou-ingenieur-informatique-3-bases-de-donnees-etat-de-geneve-geneve-7acc622e",
+      "slug": "computer-engineer-3-database-etat-de-geneve-geneve-7acc622e",
       "slugByLocale": {
         "fr": "ingenieure-ou-ingenieur-informatique-3-bases-de-donnees-etat-de-geneve-geneve-7acc622e",
-        "it": "ingenieure-ou-ingenieur-informatique-3-bases-de-donnees-etat-de-geneve-geneve-7acc622e",
-        "en": "ingenieure-ou-ingenieur-informatique-3-bases-de-donnees-etat-de-geneve-geneve-7acc622e",
-        "de": "ingenieure-ou-ingenieur-informatique-3-bases-de-donnees-etat-de-geneve-geneve-7acc622e"
+        "it": "computer-engineer-3-database-etat-de-geneve-geneve-7acc622e",
+        "en": "computer-engineer-3-databases-etat-de-geneve-geneve-7acc622e",
+        "de": "computeringenieur-3-datenbanken-etat-de-geneve-geneve-7acc622e"
       },
       "slugDisambiguator": "7acc622e",
       "company": "État de Genève",
@@ -3516,17 +3991,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:12:00.616Z"
+      "firstSeenAt": "2026-12-24T09:12:00.616Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieure-ou-ingenieur-informatique-3-bases-de-donnees-etat-de-geneve-geneve-7acc622e"
+        ],
+        "en": [
+          "ingenieure-ou-ingenieur-informatique-3-bases-de-donnees-etat-de-geneve-geneve-7acc622e"
+        ],
+        "de": [
+          "ingenieure-ou-ingenieur-informatique-3-bases-de-donnees-etat-de-geneve-geneve-7acc622e"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-1874",
       "externalId": "1874",
-      "slug": "greffiere-juriste-ou-greffier-juriste-etat-de-geneve-geneve-8a326443",
+      "slug": "registrazione-o-datore-di-lavoro-etat-de-geneve-geneve-8a326443",
       "slugByLocale": {
         "fr": "greffiere-juriste-ou-greffier-juriste-etat-de-geneve-geneve-8a326443",
-        "it": "greffiere-juriste-ou-greffier-juriste-etat-de-geneve-geneve-8a326443",
-        "en": "greffiere-juriste-ou-greffier-juriste-etat-de-geneve-geneve-8a326443",
-        "de": "greffiere-juriste-ou-greffier-juriste-etat-de-geneve-geneve-8a326443"
+        "it": "registrazione-o-datore-di-lavoro-etat-de-geneve-geneve-8a326443",
+        "en": "registrar-lawyer-or-clerk-lawyer-etat-de-geneve-geneve-8a326443",
+        "de": "rechtsanwalt-oder-sachbearbeiter-etat-de-geneve-geneve-8a326443"
       },
       "slugDisambiguator": "8a326443",
       "company": "État de Genève",
@@ -3592,17 +4078,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:59.117Z"
+      "firstSeenAt": "2026-12-24T09:11:59.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "greffiere-juriste-ou-greffier-juriste-etat-de-geneve-geneve-8a326443"
+        ],
+        "en": [
+          "greffiere-juriste-ou-greffier-juriste-etat-de-geneve-geneve-8a326443"
+        ],
+        "de": [
+          "greffiere-juriste-ou-greffier-juriste-etat-de-geneve-geneve-8a326443"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2562",
       "externalId": "2562",
-      "slug": "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve",
+      "slug": "2-posizioni-di-impiegati-o-impiegati-etat-de-geneve-geneve-c077c827",
       "slugByLocale": {
         "fr": "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve-geneve-c077c827",
-        "it": "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve",
-        "en": "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve-geneve-c077c827",
-        "de": "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve-geneve-c077c827"
+        "it": "2-posizioni-di-impiegati-o-impiegati-etat-de-geneve-geneve-c077c827",
+        "en": "2-positions-of-clerks-or-clerks-etat-de-geneve-geneve-c077c827",
+        "de": "2-positionen-von-angestellten-oder-angestellten-etat-de-geneve-geneve-c077c827"
       },
       "slugDisambiguator": "c077c827",
       "company": "État de Genève",
@@ -3654,10 +4151,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve-geneve-c077c827",
+          "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve"
+        ],
+        "en": [
+          "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve",
           "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve-geneve-c077c827"
+        ],
+        "de": [
+          "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve",
+          "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve-geneve-c077c827"
+        ],
+        "fr": [
+          "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve",
         "2-postes-de-commises-greffieres-ou-commis-greffiers-etat-de-geneve-geneve-c077c827"
       ],
       "salaryMin": 67000,
@@ -3681,12 +4191,12 @@
     {
       "id": "etat-de-geneve-2418",
       "externalId": "2418",
-      "slug": "inspectrice-ou-inspecteur-en-sante-etat-de-geneve-geneve-8556d865",
+      "slug": "ispettore-sanitario-etat-de-geneve-geneve-8556d865",
       "slugByLocale": {
         "fr": "inspectrice-ou-inspecteur-en-sante-etat-de-geneve-geneve-8556d865",
-        "it": "inspectrice-ou-inspecteur-en-sante-etat-de-geneve-geneve-8556d865",
-        "en": "inspectrice-ou-inspecteur-en-sante-etat-de-geneve-geneve-8556d865",
-        "de": "inspectrice-ou-inspecteur-en-sante-etat-de-geneve-geneve-8556d865"
+        "it": "ispettore-sanitario-etat-de-geneve-geneve-8556d865",
+        "en": "health-inspector-etat-de-geneve-geneve-8556d865",
+        "de": "gesundheitsinspektor-etat-de-geneve-geneve-8556d865"
       },
       "slugDisambiguator": "8556d865",
       "company": "État de Genève",
@@ -3752,17 +4262,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:56.112Z"
+      "firstSeenAt": "2026-12-24T09:11:56.112Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "inspectrice-ou-inspecteur-en-sante-etat-de-geneve-geneve-8556d865"
+        ],
+        "en": [
+          "inspectrice-ou-inspecteur-en-sante-etat-de-geneve-geneve-8556d865"
+        ],
+        "de": [
+          "inspectrice-ou-inspecteur-en-sante-etat-de-geneve-geneve-8556d865"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2462",
       "externalId": "2462",
-      "slug": "agente-ou-agent-de-securite-publique-non-armee-ou-non-arme-a-100-etat-de-geneve-grand-46ada11a",
+      "slug": "ufficiale-di-sicurezza-pubblica-disarmato-o-disarmato-al-100-etat-de-geneve-grand-lancy-46ada11a",
       "slugByLocale": {
         "fr": "agente-ou-agent-de-securite-publique-non-armee-ou-non-arme-a-100-etat-de-geneve-grand-46ada11a",
-        "it": "agente-ou-agent-de-securite-publique-non-armee-ou-non-arme-a-100-etat-de-geneve-grand-46ada11a",
-        "en": "agente-ou-agent-de-securite-publique-non-armee-ou-non-arme-a-100-etat-de-geneve-grand-46ada11a",
-        "de": "agente-ou-agent-de-securite-publique-non-armee-ou-non-arme-a-100-etat-de-geneve-grand-46ada11a"
+        "it": "ufficiale-di-sicurezza-pubblica-disarmato-o-disarmato-al-100-etat-de-geneve-grand-lancy-46ada11a",
+        "en": "100-unarmed-or-unarmed-public-security-officer-etat-de-geneve-grand-lancy-46ada11a",
+        "de": "100-unbewaffneter-oder-unbewaffneter-beamter-der-offentlichen-sicherheit-etat-de-geneve-grand-lancy-46ada11a"
       },
       "slugDisambiguator": "46ada11a",
       "company": "État de Genève",
@@ -3828,17 +4349,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:54.611Z"
+      "firstSeenAt": "2026-12-24T09:11:54.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agente-ou-agent-de-securite-publique-non-armee-ou-non-arme-a-100-etat-de-geneve-grand-46ada11a"
+        ],
+        "en": [
+          "agente-ou-agent-de-securite-publique-non-armee-ou-non-arme-a-100-etat-de-geneve-grand-46ada11a"
+        ],
+        "de": [
+          "agente-ou-agent-de-securite-publique-non-armee-ou-non-arme-a-100-etat-de-geneve-grand-46ada11a"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2576",
       "externalId": "2576",
-      "slug": "controleuse-ou-controleur-secretaire-comptable-6-mois-etat-de-geneve-geneve-0acf4c65",
+      "slug": "controller-6-mesi-etat-de-geneve-geneve-0acf4c65",
       "slugByLocale": {
         "fr": "controleuse-ou-controleur-secretaire-comptable-6-mois-etat-de-geneve-geneve-0acf4c65",
-        "it": "controleuse-ou-controleur-secretaire-comptable-6-mois-etat-de-geneve-geneve-0acf4c65",
-        "en": "controleuse-ou-controleur-secretaire-comptable-6-mois-etat-de-geneve-geneve-0acf4c65",
-        "de": "controleuse-ou-controleur-secretaire-comptable-6-mois-etat-de-geneve-geneve-0acf4c65"
+        "it": "controller-6-mesi-etat-de-geneve-geneve-0acf4c65",
+        "en": "controller-6-months-etat-de-geneve-geneve-0acf4c65",
+        "de": "controller-6-monate-etat-de-geneve-geneve-0acf4c65"
       },
       "slugDisambiguator": "0acf4c65",
       "company": "État de Genève",
@@ -3904,17 +4436,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:53.116Z"
+      "firstSeenAt": "2026-12-24T09:11:53.116Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleuse-ou-controleur-secretaire-comptable-6-mois-etat-de-geneve-geneve-0acf4c65"
+        ],
+        "en": [
+          "controleuse-ou-controleur-secretaire-comptable-6-mois-etat-de-geneve-geneve-0acf4c65"
+        ],
+        "de": [
+          "controleuse-ou-controleur-secretaire-comptable-6-mois-etat-de-geneve-geneve-0acf4c65"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2577",
       "externalId": "2577",
-      "slug": "controleuse-ou-controleur-secretaire-comptable-jusqu-au-31-12-2027-etat-de-geneve-geneve-ec5512b8",
+      "slug": "controller-segretario-contabile-fino-al-31-12-2027-etat-de-geneve-geneve-ec5512b8",
       "slugByLocale": {
         "fr": "controleuse-ou-controleur-secretaire-comptable-jusqu-au-31-12-2027-etat-de-geneve-geneve-ec5512b8",
-        "it": "controleuse-ou-controleur-secretaire-comptable-jusqu-au-31-12-2027-etat-de-geneve-geneve-ec5512b8",
-        "en": "controleuse-ou-controleur-secretaire-comptable-jusqu-au-31-12-2027-etat-de-geneve-geneve-ec5512b8",
-        "de": "controleuse-ou-controleur-secretaire-comptable-jusqu-au-31-12-2027-etat-de-geneve-geneve-ec5512b8"
+        "it": "controller-segretario-contabile-fino-al-31-12-2027-etat-de-geneve-geneve-ec5512b8",
+        "en": "controller-accounting-secretary-until-31-12-2027-etat-de-geneve-geneve-ec5512b8",
+        "de": "controller-rechnungsfuhrer-bis-31-12-2027-etat-de-geneve-geneve-ec5512b8"
       },
       "slugDisambiguator": "ec5512b8",
       "company": "État de Genève",
@@ -3980,17 +4523,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:51.615Z"
+      "firstSeenAt": "2026-12-24T09:11:51.615Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleuse-ou-controleur-secretaire-comptable-jusqu-au-31-12-2027-etat-de-geneve-geneve-ec5512b8"
+        ],
+        "en": [
+          "controleuse-ou-controleur-secretaire-comptable-jusqu-au-31-12-2027-etat-de-geneve-geneve-ec5512b8"
+        ],
+        "de": [
+          "controleuse-ou-controleur-secretaire-comptable-jusqu-au-31-12-2027-etat-de-geneve-geneve-ec5512b8"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2480",
       "externalId": "2480",
-      "slug": "secretaire-2-etat-de-geneve-geneve-bd07b61f",
+      "slug": "segretario-2-etat-de-geneve-geneve-bd07b61f",
       "slugByLocale": {
         "fr": "secretaire-2-etat-de-geneve-geneve-bd07b61f",
-        "it": "secretaire-2-etat-de-geneve-geneve-bd07b61f",
-        "en": "secretaire-2-etat-de-geneve-geneve-bd07b61f",
-        "de": "secretaire-2-etat-de-geneve-geneve-bd07b61f"
+        "it": "segretario-2-etat-de-geneve-geneve-bd07b61f",
+        "en": "secretary-2-etat-de-geneve-geneve-bd07b61f",
+        "de": "sekretar-2-etat-de-geneve-geneve-bd07b61f"
       },
       "slugDisambiguator": "bd07b61f",
       "company": "État de Genève",
@@ -4043,13 +4597,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "secretaire-2-etat-de-geneve-geneve-610fc110"
+          "secretaire-2-etat-de-geneve-geneve-610fc110",
+          "secretaire-2-etat-de-geneve-geneve-bd07b61f"
         ],
         "en": [
-          "secretaire-2-etat-de-geneve-geneve-610fc110"
+          "secretaire-2-etat-de-geneve-geneve-610fc110",
+          "secretaire-2-etat-de-geneve-geneve-bd07b61f"
         ],
         "de": [
-          "secretaire-2-etat-de-geneve-geneve-610fc110"
+          "secretaire-2-etat-de-geneve-geneve-610fc110",
+          "secretaire-2-etat-de-geneve-geneve-bd07b61f"
         ],
         "fr": [
           "secretaire-2-etat-de-geneve-geneve-610fc110"
@@ -4078,12 +4635,12 @@
     {
       "id": "etat-de-geneve-2479",
       "externalId": "2479",
-      "slug": "responsable-securite-de-l-information-etat-de-geneve-geneve-ad3b573e",
+      "slug": "responsabile-della-sicurezza-etat-de-geneve-geneve-ad3b573e",
       "slugByLocale": {
         "fr": "responsable-securite-de-l-information-etat-de-geneve-geneve-ad3b573e",
-        "it": "responsable-securite-de-l-information-etat-de-geneve-geneve-ad3b573e",
-        "en": "responsable-securite-de-l-information-etat-de-geneve-geneve-ad3b573e",
-        "de": "responsable-securite-de-l-information-etat-de-geneve-geneve-ad3b573e"
+        "it": "responsabile-della-sicurezza-etat-de-geneve-geneve-ad3b573e",
+        "en": "information-security-officer-etat-de-geneve-geneve-ad3b573e",
+        "de": "informationssicherheitsbeauftragter-etat-de-geneve-geneve-ad3b573e"
       },
       "slugDisambiguator": "ad3b573e",
       "company": "État de Genève",
@@ -4149,16 +4706,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:48.610Z"
+      "firstSeenAt": "2026-12-24T09:11:48.610Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-securite-de-l-information-etat-de-geneve-geneve-ad3b573e"
+        ],
+        "en": [
+          "responsable-securite-de-l-information-etat-de-geneve-geneve-ad3b573e"
+        ],
+        "de": [
+          "responsable-securite-de-l-information-etat-de-geneve-geneve-ad3b573e"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2478",
       "externalId": "2478",
-      "slug": "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-acacias",
+      "slug": "assistente-risorse-umane-100-ausiliario-6-mesi-etat-de-geneve-les-acacias-1a56f685",
       "slugByLocale": {
         "fr": "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-1a56f685",
-        "it": "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-acacias",
-        "en": "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-1a56f685",
+        "it": "assistente-risorse-umane-100-ausiliario-6-mesi-etat-de-geneve-les-acacias-1a56f685",
+        "en": "human-resources-assistant-100-auxiliary-6-months-etat-de-geneve-les-acacias-1a56f685",
         "de": "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-1a56f685"
       },
       "slugDisambiguator": "1a56f685",
@@ -4212,10 +4780,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-1a56f685",
+          "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-acacias"
+        ],
+        "en": [
+          "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-acacias",
           "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-1a56f685"
+        ],
+        "de": [
+          "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-acacias"
+        ],
+        "fr": [
+          "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-acacias"
         ]
       },
       "previousSlugs": [
+        "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-acacias",
         "assistante-ou-assistant-en-ressources-humaines-auxiliaire-a-100-6-mois-etat-de-geneve-les-1a56f685"
       ],
       "salaryMin": 67000,
@@ -4238,12 +4818,12 @@
     {
       "id": "etat-de-geneve-2473",
       "externalId": "2473",
-      "slug": "cheffe-de-secteur-ou-chef-de-secteur-centre-de-competences-des-systemes-d-information-223cf95b",
+      "slug": "capo-settore-o-capo-settore-centro-di-competenze-per-sistemi-di-informazione-di-polizia-al-100-cpsip-etat-de-223cf95b",
       "slugByLocale": {
         "fr": "cheffe-de-secteur-ou-chef-de-secteur-centre-de-competences-des-systemes-d-information-223cf95b",
-        "it": "cheffe-de-secteur-ou-chef-de-secteur-centre-de-competences-des-systemes-d-information-223cf95b",
-        "en": "cheffe-de-secteur-ou-chef-de-secteur-centre-de-competences-des-systemes-d-information-223cf95b",
-        "de": "cheffe-de-secteur-ou-chef-de-secteur-centre-de-competences-des-systemes-d-information-223cf95b"
+        "it": "capo-settore-o-capo-settore-centro-di-competenze-per-sistemi-di-informazione-di-polizia-al-100-cpsip-etat-de-223cf95b",
+        "en": "sector-head-or-sector-head-100-police-information-systems-skills-centre-cpsip-etat-de-geneve-les-acacias-223cf95b",
+        "de": "sector-head-oder-sector-head-100-police-information-systems-skills-centre-cpsip-etat-de-geneve-les-acacias-223cf95b"
       },
       "slugDisambiguator": "223cf95b",
       "company": "État de Genève",
@@ -4309,17 +4889,28 @@
       "streetAddress": "Les Acacias",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:45.624Z"
+      "firstSeenAt": "2026-12-24T09:11:45.624Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-de-secteur-ou-chef-de-secteur-centre-de-competences-des-systemes-d-information-223cf95b"
+        ],
+        "en": [
+          "cheffe-de-secteur-ou-chef-de-secteur-centre-de-competences-des-systemes-d-information-223cf95b"
+        ],
+        "de": [
+          "cheffe-de-secteur-ou-chef-de-secteur-centre-de-competences-des-systemes-d-information-223cf95b"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2579",
       "externalId": "2579",
-      "slug": "greffiere-ou-greffier-5-mois-etat-de-geneve-geneve-af8b4037",
+      "slug": "registratore-5-mesi-etat-de-geneve-geneve-af8b4037",
       "slugByLocale": {
         "fr": "greffiere-ou-greffier-5-mois-etat-de-geneve-geneve-af8b4037",
-        "it": "greffiere-ou-greffier-5-mois-etat-de-geneve-geneve-af8b4037",
-        "en": "greffiere-ou-greffier-5-mois-etat-de-geneve-geneve-af8b4037",
-        "de": "greffiere-ou-greffier-5-mois-etat-de-geneve-geneve-af8b4037"
+        "it": "registratore-5-mesi-etat-de-geneve-geneve-af8b4037",
+        "en": "registrar-5-months-etat-de-geneve-geneve-af8b4037",
+        "de": "registrar-5-monate-etat-de-geneve-geneve-af8b4037"
       },
       "slugDisambiguator": "af8b4037",
       "company": "État de Genève",
@@ -4385,17 +4976,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:44.111Z"
+      "firstSeenAt": "2026-12-24T09:11:44.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "greffiere-ou-greffier-5-mois-etat-de-geneve-geneve-af8b4037"
+        ],
+        "en": [
+          "greffiere-ou-greffier-5-mois-etat-de-geneve-geneve-af8b4037"
+        ],
+        "de": [
+          "greffiere-ou-greffier-5-mois-etat-de-geneve-geneve-af8b4037"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2537",
       "externalId": "2537",
-      "slug": "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-0f45164f",
+      "slug": "tecnico-informatico-3-etat-de-geneve-geneve-0f45164f",
       "slugByLocale": {
         "fr": "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-0f45164f",
-        "it": "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-0f45164f",
-        "en": "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-0f45164f",
-        "de": "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-0f45164f"
+        "it": "tecnico-informatico-3-etat-de-geneve-geneve-0f45164f",
+        "en": "computer-technician-3-etat-de-geneve-geneve-0f45164f",
+        "de": "computertechniker-3-etat-de-geneve-geneve-0f45164f"
       },
       "slugDisambiguator": "0f45164f",
       "company": "État de Genève",
@@ -4447,13 +5049,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-3eeabb27"
+          "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-3eeabb27",
+          "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-0f45164f"
         ],
         "en": [
-          "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-3eeabb27"
+          "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-3eeabb27",
+          "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-0f45164f"
         ],
         "de": [
-          "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-3eeabb27"
+          "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-3eeabb27",
+          "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-0f45164f"
         ],
         "fr": [
           "technicienne-ou-technicien-informatique-3-etat-de-geneve-geneve-3eeabb27"
@@ -4483,12 +5088,12 @@
     {
       "id": "etat-de-geneve-2439",
       "externalId": "2439",
-      "slug": "cheffe-ou-chef-de-service-relation-utilisateurs-et-metiers-portefeuille-dsm-et-services-1d76b3b2",
+      "slug": "capo-o-responsabile-servizio-relazioni-utenti-e-commercio-dsm-portfolio-e-servizi-condivisi-etat-de-geneve-1d76b3b2",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-service-relation-utilisateurs-et-metiers-portefeuille-dsm-et-services-1d76b3b2",
-        "it": "cheffe-ou-chef-de-service-relation-utilisateurs-et-metiers-portefeuille-dsm-et-services-1d76b3b2",
-        "en": "cheffe-ou-chef-de-service-relation-utilisateurs-et-metiers-portefeuille-dsm-et-services-1d76b3b2",
-        "de": "cheffe-ou-chef-de-service-relation-utilisateurs-et-metiers-portefeuille-dsm-et-services-1d76b3b2"
+        "it": "capo-o-responsabile-servizio-relazioni-utenti-e-commercio-dsm-portfolio-e-servizi-condivisi-etat-de-geneve-1d76b3b2",
+        "en": "head-or-head-of-service-relationship-users-and-trades-dsm-portfolio-and-shared-services-etat-de-geneve-geneve-1d76b3b2",
+        "de": "head-oder-head-of-service-relationship-user-and-trades-dsm-portfolio-und-shared-services-etat-de-geneve-geneve-1d76b3b2"
       },
       "slugDisambiguator": "1d76b3b2",
       "company": "État de Genève",
@@ -4554,17 +5159,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:41.113Z"
+      "firstSeenAt": "2026-12-24T09:11:41.113Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-service-relation-utilisateurs-et-metiers-portefeuille-dsm-et-services-1d76b3b2"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-service-relation-utilisateurs-et-metiers-portefeuille-dsm-et-services-1d76b3b2"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-service-relation-utilisateurs-et-metiers-portefeuille-dsm-et-services-1d76b3b2"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2584",
       "externalId": "2584",
-      "slug": "greffiere-ou-greffier-11-mois-etat-de-geneve-geneve-77aa1761",
+      "slug": "registratore-11-mesi-etat-de-geneve-geneve-77aa1761",
       "slugByLocale": {
         "fr": "greffiere-ou-greffier-11-mois-etat-de-geneve-geneve-77aa1761",
-        "it": "greffiere-ou-greffier-11-mois-etat-de-geneve-geneve-77aa1761",
-        "en": "greffiere-ou-greffier-11-mois-etat-de-geneve-geneve-77aa1761",
-        "de": "greffiere-ou-greffier-11-mois-etat-de-geneve-geneve-77aa1761"
+        "it": "registratore-11-mesi-etat-de-geneve-geneve-77aa1761",
+        "en": "registrar-11-months-etat-de-geneve-geneve-77aa1761",
+        "de": "registrar-11-monate-etat-de-geneve-geneve-77aa1761"
       },
       "slugDisambiguator": "77aa1761",
       "company": "État de Genève",
@@ -4630,17 +5246,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:39.611Z"
+      "firstSeenAt": "2026-12-24T09:11:39.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "greffiere-ou-greffier-11-mois-etat-de-geneve-geneve-77aa1761"
+        ],
+        "en": [
+          "greffiere-ou-greffier-11-mois-etat-de-geneve-geneve-77aa1761"
+        ],
+        "de": [
+          "greffiere-ou-greffier-11-mois-etat-de-geneve-geneve-77aa1761"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2585",
       "externalId": "2585",
-      "slug": "commise-greffiere-ou-commis-greffier-11-mois-etat-de-geneve-geneve-e5f02fc8",
+      "slug": "clerk-o-impiegato-11-mesi-etat-de-geneve-geneve-e5f02fc8",
       "slugByLocale": {
         "fr": "commise-greffiere-ou-commis-greffier-11-mois-etat-de-geneve-geneve-e5f02fc8",
-        "it": "commise-greffiere-ou-commis-greffier-11-mois-etat-de-geneve-geneve-e5f02fc8",
-        "en": "commise-greffiere-ou-commis-greffier-11-mois-etat-de-geneve-geneve-e5f02fc8",
-        "de": "commise-greffiere-ou-commis-greffier-11-mois-etat-de-geneve-geneve-e5f02fc8"
+        "it": "clerk-o-impiegato-11-mesi-etat-de-geneve-geneve-e5f02fc8",
+        "en": "clerk-or-clerk-11-months-etat-de-geneve-geneve-e5f02fc8",
+        "de": "sachbearbeiter-oder-sachbearbeiter-11-monate-etat-de-geneve-geneve-e5f02fc8"
       },
       "slugDisambiguator": "e5f02fc8",
       "company": "État de Genève",
@@ -4706,17 +5333,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:38.111Z"
+      "firstSeenAt": "2026-12-24T09:11:38.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commise-greffiere-ou-commis-greffier-11-mois-etat-de-geneve-geneve-e5f02fc8"
+        ],
+        "en": [
+          "commise-greffiere-ou-commis-greffier-11-mois-etat-de-geneve-geneve-e5f02fc8"
+        ],
+        "de": [
+          "commise-greffiere-ou-commis-greffier-11-mois-etat-de-geneve-geneve-e5f02fc8"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2541",
       "externalId": "2541",
-      "slug": "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-sps-seasp-de-80-a-100-etat-de-geneve-les-acacias",
+      "slug": "finance-hr-assistant-saslp-saj-sps-seasp-amministratore-o-amministratore-dall-80-al-100-etat-de-geneve-les-422c7b5e",
       "slugByLocale": {
         "fr": "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-422c7b5e",
-        "it": "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-sps-seasp-de-80-a-100-etat-de-geneve-les-acacias",
-        "en": "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-422c7b5e",
-        "de": "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-422c7b5e"
+        "it": "finance-hr-assistant-saslp-saj-sps-seasp-amministratore-o-amministratore-dall-80-al-100-etat-de-geneve-les-422c7b5e",
+        "en": "finance-hr-assistant-saslp-sasaj-sps-seasp-administrator-or-administrator-from-80-to-100-etat-de-geneve-les-422c7b5e",
+        "de": "finance-hr-assistant-saslp-sasaj-sps-seasp-administrator-oder-administrator-von-80-bis-100-etat-de-geneve-les-422c7b5e"
       },
       "slugDisambiguator": "422c7b5e",
       "company": "État de Genève",
@@ -4769,10 +5407,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-422c7b5e",
+          "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-sps-seasp-de-80-a-100-etat-de-geneve-les-acacias"
+        ],
+        "en": [
+          "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-sps-seasp-de-80-a-100-etat-de-geneve-les-acacias",
           "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-422c7b5e"
+        ],
+        "de": [
+          "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-sps-seasp-de-80-a-100-etat-de-geneve-les-acacias",
+          "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-422c7b5e"
+        ],
+        "fr": [
+          "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-sps-seasp-de-80-a-100-etat-de-geneve-les-acacias"
         ]
       },
       "previousSlugs": [
+        "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-sps-seasp-de-80-a-100-etat-de-geneve-les-acacias",
         "adjointe-ou-adjoint-de-direction-finances-rh-administratrice-ou-administrateur-saslp-sasaj-422c7b5e"
       ],
       "salaryMin": 67000,
@@ -4795,12 +5446,12 @@
     {
       "id": "etat-de-geneve-2476",
       "externalId": "2476",
-      "slug": "logisticienne-logisticien-huissiere-huissier-d-etablissement-etat-de-geneve-geneve-91899ae0",
+      "slug": "logisticista-logistico-ussier-oiler-di-stabilimento-etat-de-geneve-geneve-91899ae0",
       "slugByLocale": {
         "fr": "logisticienne-logisticien-huissiere-huissier-d-etablissement-etat-de-geneve-geneve-91899ae0",
-        "it": "logisticienne-logisticien-huissiere-huissier-d-etablissement-etat-de-geneve-geneve-91899ae0",
-        "en": "logisticienne-logisticien-huissiere-huissier-d-etablissement-etat-de-geneve-geneve-91899ae0",
-        "de": "logisticienne-logisticien-huissiere-huissier-d-etablissement-etat-de-geneve-geneve-91899ae0"
+        "it": "logisticista-logistico-ussier-oiler-di-stabilimento-etat-de-geneve-geneve-91899ae0",
+        "en": "logistician-logistician-ussier-oiler-of-establishment-etat-de-geneve-geneve-91899ae0",
+        "de": "logistiker-logistiker-verbraucher-ol-des-betriebs-etat-de-geneve-geneve-91899ae0"
       },
       "slugDisambiguator": "91899ae0",
       "company": "État de Genève",
@@ -4866,17 +5517,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:35.112Z"
+      "firstSeenAt": "2026-12-24T09:11:35.112Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logisticienne-logisticien-huissiere-huissier-d-etablissement-etat-de-geneve-geneve-91899ae0"
+        ],
+        "en": [
+          "logisticienne-logisticien-huissiere-huissier-d-etablissement-etat-de-geneve-geneve-91899ae0"
+        ],
+        "de": [
+          "logisticienne-logisticien-huissiere-huissier-d-etablissement-etat-de-geneve-geneve-91899ae0"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2587",
       "externalId": "2587",
-      "slug": "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-cf360aeb",
+      "slug": "registratore-6-mesi-etat-de-geneve-geneve-cf360aeb",
       "slugByLocale": {
         "fr": "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-cf360aeb",
-        "it": "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-cf360aeb",
-        "en": "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-cf360aeb",
-        "de": "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-cf360aeb"
+        "it": "registratore-6-mesi-etat-de-geneve-geneve-cf360aeb",
+        "en": "registrar-6-months-etat-de-geneve-geneve-cf360aeb",
+        "de": "registrar-6-monate-etat-de-geneve-geneve-cf360aeb"
       },
       "slugDisambiguator": "cf360aeb",
       "company": "État de Genève",
@@ -4929,13 +5591,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-7c932062"
+          "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-7c932062",
+          "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-cf360aeb"
         ],
         "en": [
-          "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-7c932062"
+          "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-7c932062",
+          "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-cf360aeb"
         ],
         "de": [
-          "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-7c932062"
+          "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-7c932062",
+          "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-cf360aeb"
         ],
         "fr": [
           "greffiere-ou-greffier-6-mois-etat-de-geneve-geneve-7c932062"
@@ -4964,11 +5629,11 @@
     {
       "id": "etat-de-geneve-2586",
       "externalId": "2586",
-      "slug": "juriste-2-etat-de-geneve-geneve-527fd844",
+      "slug": "ufficiale-2-etat-de-geneve-geneve-527fd844",
       "slugByLocale": {
         "fr": "juriste-2-etat-de-geneve-geneve-527fd844",
-        "it": "juriste-2-etat-de-geneve-geneve-527fd844",
-        "en": "juriste-2-etat-de-geneve-geneve-527fd844",
+        "it": "ufficiale-2-etat-de-geneve-geneve-527fd844",
+        "en": "legal-officer-2-etat-de-geneve-geneve-527fd844",
         "de": "juriste-2-etat-de-geneve-geneve-527fd844"
       },
       "slugDisambiguator": "527fd844",
@@ -5035,17 +5700,25 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:32.113Z"
+      "firstSeenAt": "2026-12-24T09:11:32.113Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juriste-2-etat-de-geneve-geneve-527fd844"
+        ],
+        "en": [
+          "juriste-2-etat-de-geneve-geneve-527fd844"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2575",
       "externalId": "2575",
-      "slug": "apprentie-agente-ou-apprenti-agent-relation-client-cfc-etat-de-geneve-geneve-669d2202",
+      "slug": "agente-di-apprendista-o-contratto-di-apprendistato-rapporto-cliente-cfc-etat-de-geneve-geneve-669d2202",
       "slugByLocale": {
         "fr": "apprentie-agente-ou-apprenti-agent-relation-client-cfc-etat-de-geneve-geneve-669d2202",
-        "it": "apprentie-agente-ou-apprenti-agent-relation-client-cfc-etat-de-geneve-geneve-669d2202",
-        "en": "apprentie-agente-ou-apprenti-agent-relation-client-cfc-etat-de-geneve-geneve-669d2202",
-        "de": "apprentie-agente-ou-apprenti-agent-relation-client-cfc-etat-de-geneve-geneve-669d2202"
+        "it": "agente-di-apprendista-o-contratto-di-apprendistato-rapporto-cliente-cfc-etat-de-geneve-geneve-669d2202",
+        "en": "apprentice-agent-or-apprentice-agent-client-relationship-cfc-etat-de-geneve-geneve-669d2202",
+        "de": "kundenbeziehung-von-auszubildenden-oder-auszubildenden-etat-de-geneve-geneve-669d2202"
       },
       "slugDisambiguator": "669d2202",
       "company": "État de Genève",
@@ -5111,17 +5784,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:29.111Z"
+      "firstSeenAt": "2026-12-24T09:11:29.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-agente-ou-apprenti-agent-relation-client-cfc-etat-de-geneve-geneve-669d2202"
+        ],
+        "en": [
+          "apprentie-agente-ou-apprenti-agent-relation-client-cfc-etat-de-geneve-geneve-669d2202"
+        ],
+        "de": [
+          "apprentie-agente-ou-apprenti-agent-relation-client-cfc-etat-de-geneve-geneve-669d2202"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2574",
       "externalId": "2574",
-      "slug": "apprentie-maraichere-ou-apprenti-maraicher-cfc-etat-de-geneve-jussy-73c4af25",
+      "slug": "marketplace-apprentice-o-marketer-apprentice-cfc-etat-de-geneve-jussy-73c4af25",
       "slugByLocale": {
         "fr": "apprentie-maraichere-ou-apprenti-maraicher-cfc-etat-de-geneve-jussy-73c4af25",
-        "it": "apprentie-maraichere-ou-apprenti-maraicher-cfc-etat-de-geneve-jussy-73c4af25",
-        "en": "apprentie-maraichere-ou-apprenti-maraicher-cfc-etat-de-geneve-jussy-73c4af25",
-        "de": "apprentie-maraichere-ou-apprenti-maraicher-cfc-etat-de-geneve-jussy-73c4af25"
+        "it": "marketplace-apprentice-o-marketer-apprentice-cfc-etat-de-geneve-jussy-73c4af25",
+        "en": "marketplace-apprentice-or-marketer-apprentice-cfc-etat-de-geneve-jussy-73c4af25",
+        "de": "marketplace-apprentice-oder-marketer-apprentice-cfc-etat-de-geneve-jussy-73c4af25"
       },
       "slugDisambiguator": "73c4af25",
       "company": "État de Genève",
@@ -5187,17 +5871,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:27.612Z"
+      "firstSeenAt": "2026-12-24T09:11:27.612Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-maraichere-ou-apprenti-maraicher-cfc-etat-de-geneve-jussy-73c4af25"
+        ],
+        "en": [
+          "apprentie-maraichere-ou-apprenti-maraicher-cfc-etat-de-geneve-jussy-73c4af25"
+        ],
+        "de": [
+          "apprentie-maraichere-ou-apprenti-maraicher-cfc-etat-de-geneve-jussy-73c4af25"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-468",
       "externalId": "468",
-      "slug": "apprentie-employee-de-commerce-ou-apprenti-employe-de-commerce-afp-etat-de-geneve-geneve-eab6f803",
+      "slug": "dipendente-del-commercio-di-apprendistato-o-dipendente-del-commercio-di-apprendistato-afp-etat-de-geneve-geneve-eab6f803",
       "slugByLocale": {
         "fr": "apprentie-employee-de-commerce-ou-apprenti-employe-de-commerce-afp-etat-de-geneve-geneve-eab6f803",
-        "it": "apprentie-employee-de-commerce-ou-apprenti-employe-de-commerce-afp-etat-de-geneve-geneve-eab6f803",
-        "en": "apprentie-employee-de-commerce-ou-apprenti-employe-de-commerce-afp-etat-de-geneve-geneve-eab6f803",
-        "de": "apprentie-employee-de-commerce-ou-apprenti-employe-de-commerce-afp-etat-de-geneve-geneve-eab6f803"
+        "it": "dipendente-del-commercio-di-apprendistato-o-dipendente-del-commercio-di-apprendistato-afp-etat-de-geneve-geneve-eab6f803",
+        "en": "apprenticeship-trade-employee-or-apprentice-trade-employee-afp-etat-de-geneve-geneve-eab6f803",
+        "de": "lehrlingserwerbstatiger-oder-lehrlingserwerbstatiger-afp-etat-de-geneve-geneve-eab6f803"
       },
       "slugDisambiguator": "eab6f803",
       "company": "État de Genève",
@@ -5263,17 +5958,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:26.115Z"
+      "firstSeenAt": "2026-12-24T09:11:26.115Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprentie-employee-de-commerce-ou-apprenti-employe-de-commerce-afp-etat-de-geneve-geneve-eab6f803"
+        ],
+        "en": [
+          "apprentie-employee-de-commerce-ou-apprenti-employe-de-commerce-afp-etat-de-geneve-geneve-eab6f803"
+        ],
+        "de": [
+          "apprentie-employee-de-commerce-ou-apprenti-employe-de-commerce-afp-etat-de-geneve-geneve-eab6f803"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2419",
       "externalId": "2419",
-      "slug": "cheffe-ou-chef-de-groupe-exploitation-et-marquages-routiers-etat-de-geneve-grand-lancy-82900c11",
+      "slug": "capo-o-gruppo-funzionamento-e-marcature-stradali-etat-de-geneve-grand-lancy-82900c11",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-groupe-exploitation-et-marquages-routiers-etat-de-geneve-grand-lancy-82900c11",
-        "it": "cheffe-ou-chef-de-groupe-exploitation-et-marquages-routiers-etat-de-geneve-grand-lancy-82900c11",
-        "en": "cheffe-ou-chef-de-groupe-exploitation-et-marquages-routiers-etat-de-geneve-grand-lancy-82900c11",
-        "de": "cheffe-ou-chef-de-groupe-exploitation-et-marquages-routiers-etat-de-geneve-grand-lancy-82900c11"
+        "it": "capo-o-gruppo-funzionamento-e-marcature-stradali-etat-de-geneve-grand-lancy-82900c11",
+        "en": "head-or-group-leader-operation-and-road-markings-etat-de-geneve-grand-lancy-82900c11",
+        "de": "leiter-oder-gruppenleiter-betriebs-und-stra-enmarkierungen-etat-de-geneve-grand-lancy-82900c11"
       },
       "slugDisambiguator": "82900c11",
       "company": "État de Genève",
@@ -5339,17 +6045,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:24.613Z"
+      "firstSeenAt": "2026-12-24T09:11:24.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-groupe-exploitation-et-marquages-routiers-etat-de-geneve-grand-lancy-82900c11"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-groupe-exploitation-et-marquages-routiers-etat-de-geneve-grand-lancy-82900c11"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-groupe-exploitation-et-marquages-routiers-etat-de-geneve-grand-lancy-82900c11"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2481",
       "externalId": "2481",
-      "slug": "secretaire-2-auxiliaire-etat-de-geneve-les-acacias",
+      "slug": "segretario-2-ausiliare-etat-de-geneve-les-acacias-ab3fefe4",
       "slugByLocale": {
         "fr": "secretaire-2-auxiliaire-etat-de-geneve-les-acacias-ab3fefe4",
-        "it": "secretaire-2-auxiliaire-etat-de-geneve-les-acacias",
-        "en": "secretaire-2-auxiliaire-etat-de-geneve-les-acacias-ab3fefe4",
-        "de": "secretaire-2-auxiliaire-etat-de-geneve-les-acacias-ab3fefe4"
+        "it": "segretario-2-ausiliare-etat-de-geneve-les-acacias-ab3fefe4",
+        "en": "secretary-2-auxiliary-etat-de-geneve-les-acacias-ab3fefe4",
+        "de": "sekretar-2-hilfskrafte-etat-de-geneve-les-acacias-ab3fefe4"
       },
       "slugDisambiguator": "ab3fefe4",
       "company": "État de Genève",
@@ -5402,10 +6119,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "secretaire-2-auxiliaire-etat-de-geneve-les-acacias-ab3fefe4",
+          "secretaire-2-auxiliaire-etat-de-geneve-les-acacias"
+        ],
+        "en": [
+          "secretaire-2-auxiliaire-etat-de-geneve-les-acacias",
           "secretaire-2-auxiliaire-etat-de-geneve-les-acacias-ab3fefe4"
+        ],
+        "de": [
+          "secretaire-2-auxiliaire-etat-de-geneve-les-acacias",
+          "secretaire-2-auxiliaire-etat-de-geneve-les-acacias-ab3fefe4"
+        ],
+        "fr": [
+          "secretaire-2-auxiliaire-etat-de-geneve-les-acacias"
         ]
       },
       "previousSlugs": [
+        "secretaire-2-auxiliaire-etat-de-geneve-les-acacias",
         "secretaire-2-auxiliaire-etat-de-geneve-les-acacias-ab3fefe4"
       ],
       "salaryMin": 67000,
@@ -5428,12 +6158,12 @@
     {
       "id": "etat-de-geneve-2547",
       "externalId": "2547",
-      "slug": "inspectrice-ou-inspecteur-en-protection-incendie-etat-de-geneve-geneve-dc9abb7f",
+      "slug": "ispettore-del-fuoco-etat-de-geneve-geneve-dc9abb7f",
       "slugByLocale": {
         "fr": "inspectrice-ou-inspecteur-en-protection-incendie-etat-de-geneve-geneve-dc9abb7f",
-        "it": "inspectrice-ou-inspecteur-en-protection-incendie-etat-de-geneve-geneve-dc9abb7f",
-        "en": "inspectrice-ou-inspecteur-en-protection-incendie-etat-de-geneve-geneve-dc9abb7f",
-        "de": "inspectrice-ou-inspecteur-en-protection-incendie-etat-de-geneve-geneve-dc9abb7f"
+        "it": "ispettore-del-fuoco-etat-de-geneve-geneve-dc9abb7f",
+        "en": "fire-inspector-etat-de-geneve-geneve-dc9abb7f",
+        "de": "brandinspektor-etat-de-geneve-geneve-dc9abb7f"
       },
       "slugDisambiguator": "dc9abb7f",
       "company": "État de Genève",
@@ -5499,7 +6229,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:21.611Z"
+      "firstSeenAt": "2026-12-24T09:11:21.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "inspectrice-ou-inspecteur-en-protection-incendie-etat-de-geneve-geneve-dc9abb7f"
+        ],
+        "en": [
+          "inspectrice-ou-inspecteur-en-protection-incendie-etat-de-geneve-geneve-dc9abb7f"
+        ],
+        "de": [
+          "inspectrice-ou-inspecteur-en-protection-incendie-etat-de-geneve-geneve-dc9abb7f"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-1161",
@@ -5580,12 +6321,12 @@
     {
       "id": "etat-de-geneve-2598",
       "externalId": "2598",
-      "slug": "chargee-ou-charge-d-information-et-de-communication-2-a-50-agent-specialise-etat-de-geneve-26ef5230",
+      "slug": "responsabile-dell-informazione-e-della-comunicazione-dal-2-al-50-personale-specializzato-etat-de-geneve-geneve-26ef5230",
       "slugByLocale": {
         "fr": "chargee-ou-charge-d-information-et-de-communication-2-a-50-agent-specialise-etat-de-geneve-26ef5230",
-        "it": "chargee-ou-charge-d-information-et-de-communication-2-a-50-agent-specialise-etat-de-geneve-26ef5230",
-        "en": "chargee-ou-charge-d-information-et-de-communication-2-a-50-agent-specialise-etat-de-geneve-26ef5230",
-        "de": "chargee-ou-charge-d-information-et-de-communication-2-a-50-agent-specialise-etat-de-geneve-26ef5230"
+        "it": "responsabile-dell-informazione-e-della-comunicazione-dal-2-al-50-personale-specializzato-etat-de-geneve-geneve-26ef5230",
+        "en": "information-and-communication-officer-2-to-50-specialised-staff-etat-de-geneve-geneve-26ef5230",
+        "de": "informations-und-kommunikationsbeauftragte-2-bis-50-fachpersonal-etat-de-geneve-geneve-26ef5230"
       },
       "slugDisambiguator": "26ef5230",
       "company": "État de Genève",
@@ -5651,17 +6392,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:18.633Z"
+      "firstSeenAt": "2026-12-24T09:11:18.633Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chargee-ou-charge-d-information-et-de-communication-2-a-50-agent-specialise-etat-de-geneve-26ef5230"
+        ],
+        "en": [
+          "chargee-ou-charge-d-information-et-de-communication-2-a-50-agent-specialise-etat-de-geneve-26ef5230"
+        ],
+        "de": [
+          "chargee-ou-charge-d-information-et-de-communication-2-a-50-agent-specialise-etat-de-geneve-26ef5230"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2565",
       "externalId": "2565",
-      "slug": "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-etat-de-geneve",
+      "slug": "ingegnere-informatico-3-sicurezza-informatica-operativa-due-posizioni-da-riempire-etat-de-geneve-geneve-d9d5928c",
       "slugByLocale": {
         "fr": "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-d9d5928c",
-        "it": "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-etat-de-geneve",
-        "en": "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-d9d5928c",
-        "de": "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-d9d5928c"
+        "it": "ingegnere-informatico-3-sicurezza-informatica-operativa-due-posizioni-da-riempire-etat-de-geneve-geneve-d9d5928c",
+        "en": "computer-engineer-3-operational-cybersecurity-two-positions-to-be-filled-etat-de-geneve-geneve-d9d5928c",
+        "de": "computeringenieur-3-operationelle-cybersicherheit-zwei-zu-besetzende-positionen-etat-de-geneve-geneve-d9d5928c"
       },
       "slugDisambiguator": "d9d5928c",
       "company": "État de Genève",
@@ -5713,10 +6465,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-d9d5928c",
+          "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-etat-de-geneve"
+        ],
+        "en": [
+          "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-etat-de-geneve",
           "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-d9d5928c"
+        ],
+        "de": [
+          "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-etat-de-geneve",
+          "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-d9d5928c"
+        ],
+        "fr": [
+          "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-etat-de-geneve",
         "ingenieure-ou-ingenieur-informatique-3-cybersecurite-operationnelle-deux-postes-a-pourvoir-d9d5928c"
       ],
       "salaryMin": 67000,
@@ -5740,12 +6505,12 @@
     {
       "id": "etat-de-geneve-2566",
       "externalId": "2566",
-      "slug": "operatrice-ou-operateur-editique-etat-de-geneve-le-lignon-67e9ecee",
+      "slug": "operatore-o-redazione-etat-de-geneve-le-lignon-67e9ecee",
       "slugByLocale": {
         "fr": "operatrice-ou-operateur-editique-etat-de-geneve-le-lignon-67e9ecee",
-        "it": "operatrice-ou-operateur-editique-etat-de-geneve-le-lignon-67e9ecee",
-        "en": "operatrice-ou-operateur-editique-etat-de-geneve-le-lignon-67e9ecee",
-        "de": "operatrice-ou-operateur-editique-etat-de-geneve-le-lignon-67e9ecee"
+        "it": "operatore-o-redazione-etat-de-geneve-le-lignon-67e9ecee",
+        "en": "operator-or-editorial-operator-etat-de-geneve-le-lignon-67e9ecee",
+        "de": "betreiber-oder-redaktioneller-betreiber-etat-de-geneve-le-lignon-67e9ecee"
       },
       "slugDisambiguator": "67e9ecee",
       "company": "État de Genève",
@@ -5811,17 +6576,28 @@
       "streetAddress": "Le Lignon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:15.616Z"
+      "firstSeenAt": "2026-12-24T09:11:15.616Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operatrice-ou-operateur-editique-etat-de-geneve-le-lignon-67e9ecee"
+        ],
+        "en": [
+          "operatrice-ou-operateur-editique-etat-de-geneve-le-lignon-67e9ecee"
+        ],
+        "de": [
+          "operatrice-ou-operateur-editique-etat-de-geneve-le-lignon-67e9ecee"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2567",
       "externalId": "2567",
-      "slug": "cheffe-ou-chef-de-service-systemes-informatiques-etat-de-geneve-geneve-82f982ee",
+      "slug": "capo-reparto-sistemi-informatici-etat-de-geneve-geneve-82f982ee",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-service-systemes-informatiques-etat-de-geneve-geneve-82f982ee",
-        "it": "cheffe-ou-chef-de-service-systemes-informatiques-etat-de-geneve-geneve-82f982ee",
-        "en": "cheffe-ou-chef-de-service-systemes-informatiques-etat-de-geneve-geneve-82f982ee",
-        "de": "cheffe-ou-chef-de-service-systemes-informatiques-etat-de-geneve-geneve-82f982ee"
+        "it": "capo-reparto-sistemi-informatici-etat-de-geneve-geneve-82f982ee",
+        "en": "head-of-department-computer-systems-etat-de-geneve-geneve-82f982ee",
+        "de": "abteilungsleiter-computersysteme-etat-de-geneve-geneve-82f982ee"
       },
       "slugDisambiguator": "82f982ee",
       "company": "État de Genève",
@@ -5887,17 +6663,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:14.117Z"
+      "firstSeenAt": "2026-12-24T09:11:14.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-service-systemes-informatiques-etat-de-geneve-geneve-82f982ee"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-service-systemes-informatiques-etat-de-geneve-geneve-82f982ee"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-service-systemes-informatiques-etat-de-geneve-geneve-82f982ee"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2573",
       "externalId": "2573",
-      "slug": "technicienne-ou-technicien-informatique-3-infrastructures-etat-de-geneve-geneve-1c91d10d",
+      "slug": "informatica-3-infrastrutture-etat-de-geneve-geneve-1c91d10d",
       "slugByLocale": {
         "fr": "technicienne-ou-technicien-informatique-3-infrastructures-etat-de-geneve-geneve-1c91d10d",
-        "it": "technicienne-ou-technicien-informatique-3-infrastructures-etat-de-geneve-geneve-1c91d10d",
-        "en": "technicienne-ou-technicien-informatique-3-infrastructures-etat-de-geneve-geneve-1c91d10d",
-        "de": "technicienne-ou-technicien-informatique-3-infrastructures-etat-de-geneve-geneve-1c91d10d"
+        "it": "informatica-3-infrastrutture-etat-de-geneve-geneve-1c91d10d",
+        "en": "computer-technician-3-infrastructure-etat-de-geneve-geneve-1c91d10d",
+        "de": "computertechniker-3-infrastruktur-etat-de-geneve-geneve-1c91d10d"
       },
       "slugDisambiguator": "1c91d10d",
       "company": "État de Genève",
@@ -5963,17 +6750,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:12.613Z"
+      "firstSeenAt": "2026-12-24T09:11:12.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicienne-ou-technicien-informatique-3-infrastructures-etat-de-geneve-geneve-1c91d10d"
+        ],
+        "en": [
+          "technicienne-ou-technicien-informatique-3-infrastructures-etat-de-geneve-geneve-1c91d10d"
+        ],
+        "de": [
+          "technicienne-ou-technicien-informatique-3-infrastructures-etat-de-geneve-geneve-1c91d10d"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2552",
       "externalId": "2552",
-      "slug": "cheffe-ou-chef-de-projets-2-etat-de-geneve-geneve-e05a43dc",
+      "slug": "leader-del-progetto-2-etat-de-geneve-geneve-e05a43dc",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-projets-2-etat-de-geneve-geneve-e05a43dc",
-        "it": "cheffe-ou-chef-de-projets-2-etat-de-geneve-geneve-e05a43dc",
-        "en": "cheffe-ou-chef-de-projets-2-etat-de-geneve-geneve-e05a43dc",
-        "de": "cheffe-ou-chef-de-projets-2-etat-de-geneve-geneve-e05a43dc"
+        "it": "leader-del-progetto-2-etat-de-geneve-geneve-e05a43dc",
+        "en": "project-leader-2-etat-de-geneve-geneve-e05a43dc",
+        "de": "projektleiter-2-etat-de-geneve-geneve-e05a43dc"
       },
       "slugDisambiguator": "e05a43dc",
       "company": "État de Genève",
@@ -6039,17 +6837,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:11.114Z"
+      "firstSeenAt": "2026-12-24T09:11:11.114Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-projets-2-etat-de-geneve-geneve-e05a43dc"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-projets-2-etat-de-geneve-geneve-e05a43dc"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-projets-2-etat-de-geneve-geneve-e05a43dc"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2526",
       "externalId": "2526",
-      "slug": "cheffe-ou-chef-de-service-service-gestion-des-actifs-etat-de-geneve-geneve-e528a463",
+      "slug": "responsabile-del-servizio-servizio-di-gestione-delle-risorse-etat-de-geneve-geneve-e528a463",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-service-service-gestion-des-actifs-etat-de-geneve-geneve-e528a463",
-        "it": "cheffe-ou-chef-de-service-service-gestion-des-actifs-etat-de-geneve-geneve-e528a463",
-        "en": "cheffe-ou-chef-de-service-service-gestion-des-actifs-etat-de-geneve-geneve-e528a463",
-        "de": "cheffe-ou-chef-de-service-service-gestion-des-actifs-etat-de-geneve-geneve-e528a463"
+        "it": "responsabile-del-servizio-servizio-di-gestione-delle-risorse-etat-de-geneve-geneve-e528a463",
+        "en": "head-or-head-of-service-asset-management-service-etat-de-geneve-geneve-e528a463",
+        "de": "head-oder-head-of-service-asset-management-service-etat-de-geneve-geneve-e528a463"
       },
       "slugDisambiguator": "e528a463",
       "company": "État de Genève",
@@ -6115,17 +6924,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:09.615Z"
+      "firstSeenAt": "2026-12-24T09:11:09.615Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-service-service-gestion-des-actifs-etat-de-geneve-geneve-e528a463"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-service-service-gestion-des-actifs-etat-de-geneve-geneve-e528a463"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-service-service-gestion-des-actifs-etat-de-geneve-geneve-e528a463"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2525",
       "externalId": "2525",
-      "slug": "cheffe-ou-chef-de-service-service-poste-de-travail-etat-de-geneve-geneve-81a2d07b",
+      "slug": "capo-o-capo-servizio-servizio-postazione-di-lavoro-etat-de-geneve-geneve-81a2d07b",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-service-service-poste-de-travail-etat-de-geneve-geneve-81a2d07b",
-        "it": "cheffe-ou-chef-de-service-service-poste-de-travail-etat-de-geneve-geneve-81a2d07b",
-        "en": "cheffe-ou-chef-de-service-service-poste-de-travail-etat-de-geneve-geneve-81a2d07b",
-        "de": "cheffe-ou-chef-de-service-service-poste-de-travail-etat-de-geneve-geneve-81a2d07b"
+        "it": "capo-o-capo-servizio-servizio-postazione-di-lavoro-etat-de-geneve-geneve-81a2d07b",
+        "en": "head-or-head-of-service-workstation-service-etat-de-geneve-geneve-81a2d07b",
+        "de": "head-oder-head-of-service-workstation-service-etat-de-geneve-geneve-81a2d07b"
       },
       "slugDisambiguator": "81a2d07b",
       "company": "État de Genève",
@@ -6191,17 +7011,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:08.118Z"
+      "firstSeenAt": "2026-12-24T09:11:08.118Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-service-service-poste-de-travail-etat-de-geneve-geneve-81a2d07b"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-service-service-poste-de-travail-etat-de-geneve-geneve-81a2d07b"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-service-service-poste-de-travail-etat-de-geneve-geneve-81a2d07b"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2502",
       "externalId": "2502",
-      "slug": "ingenieure-ou-ingenieur-informatique-poste-de-travail-etat-de-geneve-geneve-55842c93",
+      "slug": "postazione-di-lavoro-per-ingegneri-informatici-etat-de-geneve-geneve-55842c93",
       "slugByLocale": {
         "fr": "ingenieure-ou-ingenieur-informatique-poste-de-travail-etat-de-geneve-geneve-55842c93",
-        "it": "ingenieure-ou-ingenieur-informatique-poste-de-travail-etat-de-geneve-geneve-55842c93",
-        "en": "ingenieure-ou-ingenieur-informatique-poste-de-travail-etat-de-geneve-geneve-55842c93",
-        "de": "ingenieure-ou-ingenieur-informatique-poste-de-travail-etat-de-geneve-geneve-55842c93"
+        "it": "postazione-di-lavoro-per-ingegneri-informatici-etat-de-geneve-geneve-55842c93",
+        "en": "computer-engineer-workstation-etat-de-geneve-geneve-55842c93",
+        "de": "computeringenieur-workstation-etat-de-geneve-geneve-55842c93"
       },
       "slugDisambiguator": "55842c93",
       "company": "État de Genève",
@@ -6267,17 +7098,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:06.615Z"
+      "firstSeenAt": "2026-12-24T09:11:06.615Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieure-ou-ingenieur-informatique-poste-de-travail-etat-de-geneve-geneve-55842c93"
+        ],
+        "en": [
+          "ingenieure-ou-ingenieur-informatique-poste-de-travail-etat-de-geneve-geneve-55842c93"
+        ],
+        "de": [
+          "ingenieure-ou-ingenieur-informatique-poste-de-travail-etat-de-geneve-geneve-55842c93"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2514",
       "externalId": "2514",
-      "slug": "responsable-de-secteur-rh-etat-de-geneve-geneve-14b40fbc",
+      "slug": "responsabile-del-settore-hr-etat-de-geneve-geneve-14b40fbc",
       "slugByLocale": {
         "fr": "responsable-de-secteur-rh-etat-de-geneve-geneve-14b40fbc",
-        "it": "responsable-de-secteur-rh-etat-de-geneve-geneve-14b40fbc",
-        "en": "responsable-de-secteur-rh-etat-de-geneve-geneve-14b40fbc",
-        "de": "responsable-de-secteur-rh-etat-de-geneve-geneve-14b40fbc"
+        "it": "responsabile-del-settore-hr-etat-de-geneve-geneve-14b40fbc",
+        "en": "hr-sector-manager-etat-de-geneve-geneve-14b40fbc",
+        "de": "hr-sektormanager-etat-de-geneve-geneve-14b40fbc"
       },
       "slugDisambiguator": "14b40fbc",
       "company": "État de Genève",
@@ -6343,17 +7185,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:11:02.118Z"
+      "firstSeenAt": "2026-12-24T09:11:02.118Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-secteur-rh-etat-de-geneve-geneve-14b40fbc"
+        ],
+        "en": [
+          "responsable-de-secteur-rh-etat-de-geneve-geneve-14b40fbc"
+        ],
+        "de": [
+          "responsable-de-secteur-rh-etat-de-geneve-geneve-14b40fbc"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2538",
       "externalId": "2538",
-      "slug": "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve",
+      "slug": "responsabile-dell-organizzazione-scolastica-ausiliaria-presso-la-yss-dal-60-all-80-etat-de-geneve-geneve-145df9ee",
       "slugByLocale": {
         "fr": "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve-geneve-145df9ee",
-        "it": "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve",
-        "en": "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve-geneve-145df9ee",
-        "de": "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve-geneve-145df9ee"
+        "it": "responsabile-dell-organizzazione-scolastica-ausiliaria-presso-la-yss-dal-60-all-80-etat-de-geneve-geneve-145df9ee",
+        "en": "auxiliary-school-organization-manager-at-the-yss-from-60-to-80-etat-de-geneve-geneve-145df9ee",
+        "de": "auxiliary-school-organisation-manager-an-der-yss-von-60-bis-80-etat-de-geneve-geneve-145df9ee"
       },
       "slugDisambiguator": "145df9ee",
       "company": "État de Genève",
@@ -6405,10 +7258,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve-geneve-145df9ee",
+          "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve"
+        ],
+        "en": [
+          "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve",
           "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve-geneve-145df9ee"
+        ],
+        "de": [
+          "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve",
+          "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve-geneve-145df9ee"
+        ],
+        "fr": [
+          "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve",
         "gestionnaire-en-organisation-scolaire-auxiliaire-au-ssej-de-60-a-80-etat-de-geneve-geneve-145df9ee"
       ],
       "salaryMin": 53600,
@@ -6432,12 +7298,12 @@
     {
       "id": "etat-de-geneve-2601",
       "externalId": "2601",
-      "slug": "une-cheffe-ou-un-chef-de-projet-service-des-routes-etat-de-geneve-petit-lancy-3a8990c9",
+      "slug": "capo-o-capo-progetto-servizio-stradale-etat-de-geneve-petit-lancy-3a8990c9",
       "slugByLocale": {
         "fr": "une-cheffe-ou-un-chef-de-projet-service-des-routes-etat-de-geneve-petit-lancy-3a8990c9",
-        "it": "une-cheffe-ou-un-chef-de-projet-service-des-routes-etat-de-geneve-petit-lancy-3a8990c9",
-        "en": "une-cheffe-ou-un-chef-de-projet-service-des-routes-etat-de-geneve-petit-lancy-3a8990c9",
-        "de": "une-cheffe-ou-un-chef-de-projet-service-des-routes-etat-de-geneve-petit-lancy-3a8990c9"
+        "it": "capo-o-capo-progetto-servizio-stradale-etat-de-geneve-petit-lancy-3a8990c9",
+        "en": "a-chief-or-project-leader-road-service-etat-de-geneve-petit-lancy-3a8990c9",
+        "de": "ein-chef-oder-projektleiter-road-service-etat-de-geneve-petit-lancy-3a8990c9"
       },
       "slugDisambiguator": "3a8990c9",
       "company": "État de Genève",
@@ -6503,17 +7369,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:59.117Z"
+      "firstSeenAt": "2026-12-24T09:10:59.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "une-cheffe-ou-un-chef-de-projet-service-des-routes-etat-de-geneve-petit-lancy-3a8990c9"
+        ],
+        "en": [
+          "une-cheffe-ou-un-chef-de-projet-service-des-routes-etat-de-geneve-petit-lancy-3a8990c9"
+        ],
+        "de": [
+          "une-cheffe-ou-un-chef-de-projet-service-des-routes-etat-de-geneve-petit-lancy-3a8990c9"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2507",
       "externalId": "2507",
-      "slug": "conseillere-ou-conseiller-en-organisation-des-systemes-d-information-rh-gta-etat-de-geneve-b94572dd",
+      "slug": "hr-gta-sistemi-informativi-consigliere-organizzativo-etat-de-geneve-geneve-b94572dd",
       "slugByLocale": {
         "fr": "conseillere-ou-conseiller-en-organisation-des-systemes-d-information-rh-gta-etat-de-geneve-b94572dd",
-        "it": "conseillere-ou-conseiller-en-organisation-des-systemes-d-information-rh-gta-etat-de-geneve-b94572dd",
-        "en": "conseillere-ou-conseiller-en-organisation-des-systemes-d-information-rh-gta-etat-de-geneve-b94572dd",
-        "de": "conseillere-ou-conseiller-en-organisation-des-systemes-d-information-rh-gta-etat-de-geneve-b94572dd"
+        "it": "hr-gta-sistemi-informativi-consigliere-organizzativo-etat-de-geneve-geneve-b94572dd",
+        "en": "hr-gta-information-systems-organizational-advisor-etat-de-geneve-geneve-b94572dd",
+        "de": "hr-gta-information-systems-organisationsberater-etat-de-geneve-geneve-b94572dd"
       },
       "slugDisambiguator": "b94572dd",
       "company": "État de Genève",
@@ -6579,17 +7456,28 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:57.618Z"
+      "firstSeenAt": "2026-12-24T09:10:57.618Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseillere-ou-conseiller-en-organisation-des-systemes-d-information-rh-gta-etat-de-geneve-b94572dd"
+        ],
+        "en": [
+          "conseillere-ou-conseiller-en-organisation-des-systemes-d-information-rh-gta-etat-de-geneve-b94572dd"
+        ],
+        "de": [
+          "conseillere-ou-conseiller-en-organisation-des-systemes-d-information-rh-gta-etat-de-geneve-b94572dd"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2535",
       "externalId": "2535",
-      "slug": "gestionnaire-de-services-secteur-institution-etat-de-geneve",
+      "slug": "service-manager-settore-istituzionale-etat-de-geneve-geneve-74027f98",
       "slugByLocale": {
         "fr": "gestionnaire-de-services-secteur-institution-etat-de-geneve-geneve-74027f98",
-        "it": "gestionnaire-de-services-secteur-institution-etat-de-geneve",
-        "en": "gestionnaire-de-services-secteur-institution-etat-de-geneve-geneve-74027f98",
-        "de": "gestionnaire-de-services-secteur-institution-etat-de-geneve-geneve-74027f98"
+        "it": "service-manager-settore-istituzionale-etat-de-geneve-geneve-74027f98",
+        "en": "service-manager-institution-sector-etat-de-geneve-geneve-74027f98",
+        "de": "service-manager-institution-sektor-etat-de-geneve-geneve-74027f98"
       },
       "slugDisambiguator": "74027f98",
       "company": "État de Genève",
@@ -6641,10 +7529,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-de-services-secteur-institution-etat-de-geneve-geneve-74027f98",
+          "gestionnaire-de-services-secteur-institution-etat-de-geneve"
+        ],
+        "en": [
+          "gestionnaire-de-services-secteur-institution-etat-de-geneve",
           "gestionnaire-de-services-secteur-institution-etat-de-geneve-geneve-74027f98"
+        ],
+        "de": [
+          "gestionnaire-de-services-secteur-institution-etat-de-geneve",
+          "gestionnaire-de-services-secteur-institution-etat-de-geneve-geneve-74027f98"
+        ],
+        "fr": [
+          "gestionnaire-de-services-secteur-institution-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "gestionnaire-de-services-secteur-institution-etat-de-geneve",
         "gestionnaire-de-services-secteur-institution-etat-de-geneve-geneve-74027f98"
       ],
       "salaryMin": 67000,
@@ -6668,10 +7569,10 @@
     {
       "id": "etat-de-geneve-2605",
       "externalId": "2605",
-      "slug": "assistante-administrative-2-assistant-administratif-2-etat-de-geneve-geneve-259c7744",
+      "slug": "assistente-amministrativo-2-assistente-amministrativo-2-etat-de-geneve-geneve-259c7744",
       "slugByLocale": {
         "fr": "assistante-administrative-2-assistant-administratif-2-etat-de-geneve-geneve-259c7744",
-        "it": "assistante-administrative-2-assistant-administratif-2-etat-de-geneve-geneve-259c7744",
+        "it": "assistente-amministrativo-2-assistente-amministrativo-2-etat-de-geneve-geneve-259c7744",
         "en": "assistante-administrative-2-assistant-administratif-2-etat-de-geneve-geneve-259c7744",
         "de": "assistante-administrative-2-assistant-administratif-2-etat-de-geneve-geneve-259c7744"
       },
@@ -6739,17 +7640,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:54.612Z"
+      "firstSeenAt": "2026-12-24T09:10:54.612Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistante-administrative-2-assistant-administratif-2-etat-de-geneve-geneve-259c7744"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2603",
       "externalId": "2603",
-      "slug": "greffiere-ou-greffier-9-mois-etat-de-geneve-geneve-e14dc2a5",
+      "slug": "registratore-9-mesi-etat-de-geneve-geneve-e14dc2a5",
       "slugByLocale": {
         "fr": "greffiere-ou-greffier-9-mois-etat-de-geneve-geneve-e14dc2a5",
-        "it": "greffiere-ou-greffier-9-mois-etat-de-geneve-geneve-e14dc2a5",
-        "en": "greffiere-ou-greffier-9-mois-etat-de-geneve-geneve-e14dc2a5",
-        "de": "greffiere-ou-greffier-9-mois-etat-de-geneve-geneve-e14dc2a5"
+        "it": "registratore-9-mesi-etat-de-geneve-geneve-e14dc2a5",
+        "en": "registrar-9-months-etat-de-geneve-geneve-e14dc2a5",
+        "de": "registrar-9-monate-etat-de-geneve-geneve-e14dc2a5"
       },
       "slugDisambiguator": "e14dc2a5",
       "company": "État de Genève",
@@ -6815,17 +7721,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:53.110Z"
+      "firstSeenAt": "2026-12-24T09:10:53.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "greffiere-ou-greffier-9-mois-etat-de-geneve-geneve-e14dc2a5"
+        ],
+        "en": [
+          "greffiere-ou-greffier-9-mois-etat-de-geneve-geneve-e14dc2a5"
+        ],
+        "de": [
+          "greffiere-ou-greffier-9-mois-etat-de-geneve-geneve-e14dc2a5"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2544",
       "externalId": "2544",
-      "slug": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-7af940d8",
+      "slug": "ciclo-amministrativo-5-o-impiegato-amministrativo-5-etat-de-geneve-geneve-7af940d8",
       "slugByLocale": {
         "fr": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-7af940d8",
-        "it": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-7af940d8",
-        "en": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-7af940d8",
-        "de": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-7af940d8"
+        "it": "ciclo-amministrativo-5-o-impiegato-amministrativo-5-etat-de-geneve-geneve-7af940d8",
+        "en": "administrative-clerk-5-or-administrative-clerk-5-etat-de-geneve-geneve-7af940d8",
+        "de": "verwaltungsbeamter-5-oder-verwaltungsbeamter-5-etat-de-geneve-geneve-7af940d8"
       },
       "slugDisambiguator": "7af940d8",
       "company": "État de Genève",
@@ -6891,17 +7808,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:51.611Z"
+      "firstSeenAt": "2026-12-24T09:10:51.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-7af940d8"
+        ],
+        "en": [
+          "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-7af940d8"
+        ],
+        "de": [
+          "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-7af940d8"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2549",
       "externalId": "2549",
-      "slug": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-70910190",
+      "slug": "ciclo-amministrativo-5-o-impiegato-amministrativo-5-etat-de-geneve-geneve-70910190",
       "slugByLocale": {
         "fr": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-70910190",
-        "it": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-70910190",
-        "en": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-70910190",
-        "de": "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-70910190"
+        "it": "ciclo-amministrativo-5-o-impiegato-amministrativo-5-etat-de-geneve-geneve-70910190",
+        "en": "administrative-clerk-5-or-administrative-clerk-5-etat-de-geneve-geneve-70910190",
+        "de": "verwaltungsbeamter-5-oder-verwaltungsbeamter-5-etat-de-geneve-geneve-70910190"
       },
       "slugDisambiguator": "70910190",
       "company": "État de Genève",
@@ -6967,17 +7895,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:50.112Z"
+      "firstSeenAt": "2026-12-24T09:10:50.112Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-70910190"
+        ],
+        "en": [
+          "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-70910190"
+        ],
+        "de": [
+          "commise-administrative-5-ou-commis-administratif-5-etat-de-geneve-geneve-70910190"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2551",
       "externalId": "2551",
-      "slug": "commise-administrative-3-ou-commis-administratif-3-etat-de-geneve-geneve-c209c217",
+      "slug": "ciclo-amministrativo-3-o-impiegato-amministrativo-3-etat-de-geneve-geneve-c209c217",
       "slugByLocale": {
         "fr": "commise-administrative-3-ou-commis-administratif-3-etat-de-geneve-geneve-c209c217",
-        "it": "commise-administrative-3-ou-commis-administratif-3-etat-de-geneve-geneve-c209c217",
-        "en": "commise-administrative-3-ou-commis-administratif-3-etat-de-geneve-geneve-c209c217",
-        "de": "commise-administrative-3-ou-commis-administratif-3-etat-de-geneve-geneve-c209c217"
+        "it": "ciclo-amministrativo-3-o-impiegato-amministrativo-3-etat-de-geneve-geneve-c209c217",
+        "en": "administrative-clerk-3-or-administrative-clerk-3-etat-de-geneve-geneve-c209c217",
+        "de": "verwaltungsbeamter-3-oder-verwaltungsbeamter-3-etat-de-geneve-geneve-c209c217"
       },
       "slugDisambiguator": "c209c217",
       "company": "État de Genève",
@@ -7043,17 +7982,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:48.610Z"
+      "firstSeenAt": "2026-12-24T09:10:48.610Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commise-administrative-3-ou-commis-administratif-3-etat-de-geneve-geneve-c209c217"
+        ],
+        "en": [
+          "commise-administrative-3-ou-commis-administratif-3-etat-de-geneve-geneve-c209c217"
+        ],
+        "de": [
+          "commise-administrative-3-ou-commis-administratif-3-etat-de-geneve-geneve-c209c217"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2557",
       "externalId": "2557",
-      "slug": "secretaire-2-etat-de-geneve-geneve-cdc967cb",
+      "slug": "segretario-2-etat-de-geneve-geneve-cdc967cb",
       "slugByLocale": {
         "fr": "secretaire-2-etat-de-geneve-geneve-cdc967cb",
-        "it": "secretaire-2-etat-de-geneve-geneve-cdc967cb",
-        "en": "secretaire-2-etat-de-geneve-geneve-cdc967cb",
-        "de": "secretaire-2-etat-de-geneve-geneve-cdc967cb"
+        "it": "segretario-2-etat-de-geneve-geneve-cdc967cb",
+        "en": "secretary-2-etat-de-geneve-geneve-cdc967cb",
+        "de": "sekretar-2-etat-de-geneve-geneve-cdc967cb"
       },
       "slugDisambiguator": "cdc967cb",
       "company": "État de Genève",
@@ -7119,16 +8069,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:47.113Z"
+      "firstSeenAt": "2026-12-24T09:10:47.113Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-2-etat-de-geneve-geneve-cdc967cb"
+        ],
+        "en": [
+          "secretaire-2-etat-de-geneve-geneve-cdc967cb"
+        ],
+        "de": [
+          "secretaire-2-etat-de-geneve-geneve-cdc967cb"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2215",
       "externalId": "2215",
-      "slug": "juriste-3-etat-de-geneve-geneve-09d8253c",
+      "slug": "ufficiale-3-etat-de-geneve-geneve-09d8253c",
       "slugByLocale": {
         "fr": "juriste-3-etat-de-geneve-geneve-09d8253c",
-        "it": "juriste-3-etat-de-geneve-geneve-09d8253c",
-        "en": "juriste-3-etat-de-geneve-geneve-09d8253c",
+        "it": "ufficiale-3-etat-de-geneve-geneve-09d8253c",
+        "en": "legal-officer-3-etat-de-geneve-geneve-09d8253c",
         "de": "juriste-3-etat-de-geneve-geneve-09d8253c"
       },
       "slugDisambiguator": "09d8253c",
@@ -7195,17 +8156,25 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:45.610Z"
+      "firstSeenAt": "2026-12-24T09:10:45.610Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juriste-3-etat-de-geneve-geneve-09d8253c"
+        ],
+        "en": [
+          "juriste-3-etat-de-geneve-geneve-09d8253c"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2581",
       "externalId": "2581",
-      "slug": "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin",
+      "slug": "operaio-amministrativo-3-o-impiegato-amministrativo-3-100-ausiliario-etat-de-geneve-meyrin-3c27ae64",
       "slugByLocale": {
         "fr": "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin-3c27ae64",
-        "it": "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin",
-        "en": "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin-3c27ae64",
-        "de": "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin-3c27ae64"
+        "it": "operaio-amministrativo-3-o-impiegato-amministrativo-3-100-ausiliario-etat-de-geneve-meyrin-3c27ae64",
+        "en": "administrative-clerk-3-or-administrative-clerk-3-100-auxiliary-etat-de-geneve-meyrin-3c27ae64",
+        "de": "verwaltungsangestellter-3-oder-verwaltungsangestellter-3-100-hilfskrafte-etat-de-geneve-meyrin-3c27ae64"
       },
       "slugDisambiguator": "3c27ae64",
       "company": "État de Genève",
@@ -7258,10 +8227,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin-3c27ae64",
+          "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin"
+        ],
+        "en": [
+          "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin",
           "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin-3c27ae64"
+        ],
+        "de": [
+          "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin",
+          "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin-3c27ae64"
+        ],
+        "fr": [
+          "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin"
         ]
       },
       "previousSlugs": [
+        "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin",
         "commise-administrative-3-ou-commis-administratif-3-auxiliaire-a-100-etat-de-geneve-meyrin-3c27ae64"
       ],
       "salaryMin": 67000,
@@ -7284,12 +8266,12 @@
     {
       "id": "etat-de-geneve-2561",
       "externalId": "2561",
-      "slug": "preposee-ou-prepose-a-l-enregistrement-et-a-la-gestion-des-donnees-a-100-etat-de-geneve-b94dd930",
+      "slug": "registratore-di-dati-al-100-e-responsabile-dati-etat-de-geneve-les-acacias-b94dd930",
       "slugByLocale": {
         "fr": "preposee-ou-prepose-a-l-enregistrement-et-a-la-gestion-des-donnees-a-100-etat-de-geneve-b94dd930",
-        "it": "preposee-ou-prepose-a-l-enregistrement-et-a-la-gestion-des-donnees-a-100-etat-de-geneve-b94dd930",
-        "en": "preposee-ou-prepose-a-l-enregistrement-et-a-la-gestion-des-donnees-a-100-etat-de-geneve-b94dd930",
-        "de": "preposee-ou-prepose-a-l-enregistrement-et-a-la-gestion-des-donnees-a-100-etat-de-geneve-b94dd930"
+        "it": "registratore-di-dati-al-100-e-responsabile-dati-etat-de-geneve-les-acacias-b94dd930",
+        "en": "100-data-recorder-and-data-manager-etat-de-geneve-les-acacias-b94dd930",
+        "de": "100-data-recorder-und-data-manager-etat-de-geneve-les-acacias-b94dd930"
       },
       "slugDisambiguator": "b94dd930",
       "company": "État de Genève",
@@ -7355,17 +8337,28 @@
       "streetAddress": "Les Acacias",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:41.121Z"
+      "firstSeenAt": "2026-12-24T09:10:41.121Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "preposee-ou-prepose-a-l-enregistrement-et-a-la-gestion-des-donnees-a-100-etat-de-geneve-b94dd930"
+        ],
+        "en": [
+          "preposee-ou-prepose-a-l-enregistrement-et-a-la-gestion-des-donnees-a-100-etat-de-geneve-b94dd930"
+        ],
+        "de": [
+          "preposee-ou-prepose-a-l-enregistrement-et-a-la-gestion-des-donnees-a-100-etat-de-geneve-b94dd930"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2527",
       "externalId": "2527",
-      "slug": "cheffe-ou-chef-de-secteur-etat-de-geneve-geneve-54396646",
+      "slug": "capo-settore-etat-de-geneve-geneve-54396646",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-secteur-etat-de-geneve-geneve-54396646",
-        "it": "cheffe-ou-chef-de-secteur-etat-de-geneve-geneve-54396646",
-        "en": "cheffe-ou-chef-de-secteur-etat-de-geneve-geneve-54396646",
-        "de": "cheffe-ou-chef-de-secteur-etat-de-geneve-geneve-54396646"
+        "it": "capo-settore-etat-de-geneve-geneve-54396646",
+        "en": "head-of-sector-etat-de-geneve-geneve-54396646",
+        "de": "leiter-des-sektors-etat-de-geneve-geneve-54396646"
       },
       "slugDisambiguator": "54396646",
       "company": "État de Genève",
@@ -7431,17 +8424,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:39.612Z"
+      "firstSeenAt": "2026-12-24T09:10:39.612Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-secteur-etat-de-geneve-geneve-54396646"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-secteur-etat-de-geneve-geneve-54396646"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-secteur-etat-de-geneve-geneve-54396646"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2529",
       "externalId": "2529",
-      "slug": "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve",
+      "slug": "capo-settore-ausiliare-etat-de-geneve-geneve-a498c160",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve-geneve-a498c160",
-        "it": "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve",
-        "en": "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve-geneve-a498c160",
-        "de": "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve-geneve-a498c160"
+        "it": "capo-settore-ausiliare-etat-de-geneve-geneve-a498c160",
+        "en": "head-of-sector-auxiliary-etat-de-geneve-geneve-a498c160",
+        "de": "leiter-des-sektors-auxiliary-etat-de-geneve-geneve-a498c160"
       },
       "slugDisambiguator": "a498c160",
       "company": "État de Genève",
@@ -7494,10 +8498,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve-geneve-a498c160",
+          "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve",
           "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve-geneve-a498c160"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve",
+          "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve-geneve-a498c160"
+        ],
+        "fr": [
+          "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve",
         "cheffe-ou-chef-de-secteur-auxiliaire-etat-de-geneve-geneve-a498c160"
       ],
       "salaryMin": 67000,
@@ -7520,12 +8537,12 @@
     {
       "id": "etat-de-geneve-2610",
       "externalId": "2610",
-      "slug": "greffiere-juriste-ou-greffier-juriste-7-mois-etat-de-geneve-petit-lancy-082c0eee",
+      "slug": "registrar-jurist-7-mesi-etat-de-geneve-petit-lancy-082c0eee",
       "slugByLocale": {
         "fr": "greffiere-juriste-ou-greffier-juriste-7-mois-etat-de-geneve-petit-lancy-082c0eee",
-        "it": "greffiere-juriste-ou-greffier-juriste-7-mois-etat-de-geneve-petit-lancy-082c0eee",
-        "en": "greffiere-juriste-ou-greffier-juriste-7-mois-etat-de-geneve-petit-lancy-082c0eee",
-        "de": "greffiere-juriste-ou-greffier-juriste-7-mois-etat-de-geneve-petit-lancy-082c0eee"
+        "it": "registrar-jurist-7-mesi-etat-de-geneve-petit-lancy-082c0eee",
+        "en": "registrar-jurist-7-months-etat-de-geneve-petit-lancy-082c0eee",
+        "de": "registrar-jurist-7-monate-etat-de-geneve-petit-lancy-082c0eee"
       },
       "slugDisambiguator": "082c0eee",
       "company": "État de Genève",
@@ -7591,17 +8608,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:36.613Z"
+      "firstSeenAt": "2026-12-24T09:10:36.613Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "greffiere-juriste-ou-greffier-juriste-7-mois-etat-de-geneve-petit-lancy-082c0eee"
+        ],
+        "en": [
+          "greffiere-juriste-ou-greffier-juriste-7-mois-etat-de-geneve-petit-lancy-082c0eee"
+        ],
+        "de": [
+          "greffiere-juriste-ou-greffier-juriste-7-mois-etat-de-geneve-petit-lancy-082c0eee"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2611",
       "externalId": "2611",
-      "slug": "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve",
+      "slug": "assistente-amministrativo-o-assistente-amministrativo-etat-de-geneve-geneve-8e0d99a6",
       "slugByLocale": {
         "fr": "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve-geneve-8e0d99a6",
-        "it": "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve",
-        "en": "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve-geneve-8e0d99a6",
-        "de": "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve-geneve-8e0d99a6"
+        "it": "assistente-amministrativo-o-assistente-amministrativo-etat-de-geneve-geneve-8e0d99a6",
+        "en": "administrative-assistant-or-administrative-assistant-etat-de-geneve-geneve-8e0d99a6",
+        "de": "verwaltungsassistent-oder-verwaltungsassistent-etat-de-geneve-geneve-8e0d99a6"
       },
       "slugDisambiguator": "8e0d99a6",
       "company": "État de Genève",
@@ -7653,10 +8681,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve-geneve-8e0d99a6",
+          "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve"
+        ],
+        "en": [
+          "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve",
           "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve-geneve-8e0d99a6"
+        ],
+        "de": [
+          "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve",
+          "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve-geneve-8e0d99a6"
+        ],
+        "fr": [
+          "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve",
         "adjointe-administrative-ou-adjoint-administratif-etat-de-geneve-geneve-8e0d99a6"
       ],
       "salaryMin": 67000,
@@ -7680,12 +8721,12 @@
     {
       "id": "etat-de-geneve-2582",
       "externalId": "2582",
-      "slug": "cheffe-ou-chef-de-service-etat-de-geneve-geneve-a50b4b53",
+      "slug": "capo-dipartimento-etat-de-geneve-geneve-a50b4b53",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-service-etat-de-geneve-geneve-a50b4b53",
-        "it": "cheffe-ou-chef-de-service-etat-de-geneve-geneve-a50b4b53",
-        "en": "cheffe-ou-chef-de-service-etat-de-geneve-geneve-a50b4b53",
-        "de": "cheffe-ou-chef-de-service-etat-de-geneve-geneve-a50b4b53"
+        "it": "capo-dipartimento-etat-de-geneve-geneve-a50b4b53",
+        "en": "head-of-department-etat-de-geneve-geneve-a50b4b53",
+        "de": "abteilungsleiter-etat-de-geneve-geneve-a50b4b53"
       },
       "slugDisambiguator": "a50b4b53",
       "company": "État de Genève",
@@ -7751,17 +8792,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:33.617Z"
+      "firstSeenAt": "2026-12-24T09:10:33.617Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-service-etat-de-geneve-geneve-a50b4b53"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-service-etat-de-geneve-geneve-a50b4b53"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-service-etat-de-geneve-geneve-a50b4b53"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2512",
       "externalId": "2512",
-      "slug": "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve",
+      "slug": "ausiliare-community-health-infermiere-dal-60-all-80-etat-de-geneve-geneve-0c3abc0b",
       "slugByLocale": {
         "fr": "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve-geneve-0c3abc0b",
-        "it": "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve",
-        "en": "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve-geneve-0c3abc0b",
-        "de": "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve-geneve-0c3abc0b"
+        "it": "ausiliare-community-health-infermiere-dal-60-all-80-etat-de-geneve-geneve-0c3abc0b",
+        "en": "auxiliary-community-health-nurse-from-60-to-80-etat-de-geneve-geneve-0c3abc0b",
+        "de": "auxiliary-community-health-nurse-von-60-bis-80-etat-de-geneve-geneve-0c3abc0b"
       },
       "slugDisambiguator": "0c3abc0b",
       "company": "État de Genève",
@@ -7813,10 +8865,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve-geneve-0c3abc0b",
+          "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve"
+        ],
+        "en": [
+          "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve",
           "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve-geneve-0c3abc0b"
+        ],
+        "de": [
+          "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve",
+          "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve-geneve-0c3abc0b"
+        ],
+        "fr": [
+          "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve",
         "infirmiere-ou-infirmier-en-sante-communautaire-auxiliaire-de-60-a-80-etat-de-geneve-geneve-0c3abc0b"
       ],
       "salaryMin": 53600,
@@ -7840,12 +8905,12 @@
     {
       "id": "etat-de-geneve-2511",
       "externalId": "2511",
-      "slug": "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve",
+      "slug": "infermiera-sanitaria-comunitaria-dal-55-al-90-4-posizioni-etat-de-geneve-geneve-455bdc8c",
       "slugByLocale": {
         "fr": "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve-geneve-455bdc8c",
-        "it": "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve",
-        "en": "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve-geneve-455bdc8c",
-        "de": "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve-geneve-455bdc8c"
+        "it": "infermiera-sanitaria-comunitaria-dal-55-al-90-4-posizioni-etat-de-geneve-geneve-455bdc8c",
+        "en": "community-health-nurse-from-55-to-90-4-positions-etat-de-geneve-geneve-455bdc8c",
+        "de": "community-health-nurse-von-55-auf-90-4-positionen-etat-de-geneve-geneve-455bdc8c"
       },
       "slugDisambiguator": "455bdc8c",
       "company": "État de Genève",
@@ -7897,10 +8962,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve-geneve-455bdc8c",
+          "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve"
+        ],
+        "en": [
+          "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve",
           "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve-geneve-455bdc8c"
+        ],
+        "de": [
+          "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve",
+          "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve-geneve-455bdc8c"
+        ],
+        "fr": [
+          "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve",
         "infirmiere-ou-infirmier-en-sante-communautaire-de-55-a-90-4-postes-etat-de-geneve-geneve-455bdc8c"
       ],
       "salaryMin": 60300,
@@ -7924,12 +9002,12 @@
     {
       "id": "etat-de-geneve-2042",
       "externalId": "2042",
-      "slug": "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve",
+      "slug": "assistente-medico-o-assistente-medico-a-yss-dal-60-al-90-2-posizioni-etat-de-geneve-geneve-cdbeeef8",
       "slugByLocale": {
         "fr": "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve-cdbeeef8",
-        "it": "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve",
-        "en": "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve-cdbeeef8",
-        "de": "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve-cdbeeef8"
+        "it": "assistente-medico-o-assistente-medico-a-yss-dal-60-al-90-2-posizioni-etat-de-geneve-geneve-cdbeeef8",
+        "en": "assistant-physician-or-assistant-physician-at-yss-from-60-to-90-2-positions-etat-de-geneve-geneve-cdbeeef8",
+        "de": "assistenzarzt-oder-assistenzarzt-bei-yss-von-60-bis-90-2-positionen-etat-de-geneve-geneve-cdbeeef8"
       },
       "slugDisambiguator": "cdbeeef8",
       "company": "État de Genève",
@@ -7981,10 +9059,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve-cdbeeef8",
+          "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve"
+        ],
+        "en": [
+          "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve",
           "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve-cdbeeef8"
+        ],
+        "de": [
+          "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve",
+          "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve-cdbeeef8"
+        ],
+        "fr": [
+          "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve"
         ]
       },
       "previousSlugs": [
+        "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve",
         "medecin-adjointe-ou-medecin-adjoint-auxiliaire-au-ssej-de-60-a-90-2-postes-etat-de-geneve-cdbeeef8"
       ],
       "salaryMin": 60300,
@@ -8008,12 +9099,12 @@
     {
       "id": "etat-de-geneve-2235",
       "externalId": "2235",
-      "slug": "technicien-es-genie-electrique-etat-de-geneve-bernex-68edcea6",
+      "slug": "ingegneria-elettrotecnica-es-etat-de-geneve-bernex-68edcea6",
       "slugByLocale": {
         "fr": "technicien-es-genie-electrique-etat-de-geneve-bernex-68edcea6",
-        "it": "technicien-es-genie-electrique-etat-de-geneve-bernex-68edcea6",
-        "en": "technicien-es-genie-electrique-etat-de-geneve-bernex-68edcea6",
-        "de": "technicien-es-genie-electrique-etat-de-geneve-bernex-68edcea6"
+        "it": "ingegneria-elettrotecnica-es-etat-de-geneve-bernex-68edcea6",
+        "en": "es-technician-electrical-engineering-etat-de-geneve-bernex-68edcea6",
+        "de": "es-techniker-elektrotechnik-etat-de-geneve-bernex-68edcea6"
       },
       "slugDisambiguator": "68edcea6",
       "company": "État de Genève",
@@ -8079,17 +9170,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:26.128Z"
+      "firstSeenAt": "2026-12-24T09:10:26.128Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-es-genie-electrique-etat-de-geneve-bernex-68edcea6"
+        ],
+        "en": [
+          "technicien-es-genie-electrique-etat-de-geneve-bernex-68edcea6"
+        ],
+        "de": [
+          "technicien-es-genie-electrique-etat-de-geneve-bernex-68edcea6"
+        ]
+      }
     },
     {
       "id": "etat-de-geneve-2613",
       "externalId": "2613",
-      "slug": "responsable-de-secteur-rh-etat-de-geneve-carouge-f1e771be",
+      "slug": "responsabile-del-settore-hr-etat-de-geneve-carouge-f1e771be",
       "slugByLocale": {
         "fr": "responsable-de-secteur-rh-etat-de-geneve-carouge-f1e771be",
-        "it": "responsable-de-secteur-rh-etat-de-geneve-carouge-f1e771be",
-        "en": "responsable-de-secteur-rh-etat-de-geneve-carouge-f1e771be",
-        "de": "responsable-de-secteur-rh-etat-de-geneve-carouge-f1e771be"
+        "it": "responsabile-del-settore-hr-etat-de-geneve-carouge-f1e771be",
+        "en": "hr-sector-manager-etat-de-geneve-carouge-f1e771be",
+        "de": "hr-sektormanager-etat-de-geneve-carouge-f1e771be"
       },
       "slugDisambiguator": "f1e771be",
       "company": "État de Genève",
@@ -8155,7 +9257,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T09:10:24.714Z"
+      "firstSeenAt": "2026-12-24T09:10:24.714Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-secteur-rh-etat-de-geneve-carouge-f1e771be"
+        ],
+        "en": [
+          "responsable-de-secteur-rh-etat-de-geneve-carouge-f1e771be"
+        ],
+        "de": [
+          "responsable-de-secteur-rh-etat-de-geneve-carouge-f1e771be"
+        ]
+      }
     }
   ]
 }

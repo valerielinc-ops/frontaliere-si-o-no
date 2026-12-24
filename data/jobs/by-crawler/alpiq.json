@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "alpiq-722140b8ffd5",
-      "slug": "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen",
+      "slug": "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
       "slugByLocale": {
         "it": "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
         "en": "technical-operations-employee-at-gosgen-hydroelectric-power-plant-alpiq-niedergosgen",
@@ -66,8 +66,12 @@
         "fr": [
           "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
           "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen"
+        ],
+        "it": [
+          "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen"
         ]
       },
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
       "retranslationAttempts": 99,
@@ -87,12 +91,11 @@
           "maxValue": 138000,
           "unitText": "YEAR"
         }
-      },
-      "needsRetranslation": true
+      }
     },
     {
       "id": "alpiq-f196c2eca833",
-      "slug": "senior-application-operation-manager-alpiq-switzerland",
+      "slug": "gestione-delle-applicazioni-senior-alpiq-lausanne",
       "slugByLocale": {
         "it": "gestione-delle-applicazioni-senior-alpiq-lausanne",
         "en": "senior-application-operation-manager-alpiq-switzerland",
@@ -153,6 +156,9 @@
         "fr": [
           "gestione-delle-applicazioni-senior-alpiq-lausanne",
           "senior-application-operation-manager-alpiq-switzerland"
+        ],
+        "it": [
+          "senior-application-operation-manager-alpiq-switzerland"
         ]
       },
       "firstSeenAt": "2026-12-02T15:06:33.616Z",
@@ -175,7 +181,7 @@
     },
     {
       "id": "alpiq-d4b7d5a85b98",
-      "slug": "senior-option-trader-alpiq-lausanne",
+      "slug": "commercio-di-opzione-senior-alpiq-lausanne",
       "slugByLocale": {
         "it": "commercio-di-opzione-senior-alpiq-lausanne",
         "en": "senior-option-trader-alpiq-lausanne",
@@ -235,6 +241,9 @@
         ],
         "fr": [
           "commercio-di-opzione-senior-alpiq-lausanne",
+          "senior-option-trader-alpiq-lausanne"
+        ],
+        "it": [
           "senior-option-trader-alpiq-lausanne"
         ]
       },
@@ -324,7 +333,7 @@
     },
     {
       "id": "alpiq-14c2b4523174",
-      "slug": "head-of-trading-southern-europe-alpiq-olten-switzerland",
+      "slug": "responsabile-del-trading-europa-meridionale-alpiq-olten-switzerland",
       "slugByLocale": {
         "it": "responsabile-del-trading-europa-meridionale-alpiq-olten-switzerland",
         "en": "head-of-trading-southern-europe-alpiq-olten-switzerland",
@@ -385,6 +394,9 @@
         "fr": [
           "responsabile-del-trading-europa-meridionale-alpiq-olten-switzerland",
           "head-of-trading-southern-europe-alpiq-olten-switzerland"
+        ],
+        "it": [
+          "head-of-trading-southern-europe-alpiq-olten-switzerland"
         ]
       },
       "firstSeenAt": "2026-12-15T12:12:42.660Z",
@@ -407,7 +419,7 @@
     },
     {
       "id": "alpiq-7bbd67c3dfa0",
-      "slug": "social-media-content-creator-alpiq-switzerland",
+      "slug": "creatore-di-contenuti-social-media-alpiq-lausanne",
       "slugByLocale": {
         "it": "creatore-di-contenuti-social-media-alpiq-lausanne",
         "en": "social-media-content-creator-alpiq-switzerland",
@@ -468,6 +480,9 @@
         "fr": [
           "creatore-di-contenuti-social-media-alpiq-lausanne",
           "social-media-content-creator-alpiq-switzerland"
+        ],
+        "it": [
+          "social-media-content-creator-alpiq-switzerland"
         ]
       },
       "firstSeenAt": "2026-11-23T21:46:17.450Z",
@@ -490,7 +505,7 @@
     },
     {
       "id": "alpiq-87ea11228d7f",
-      "slug": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
+      "slug": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne",
       "slugByLocale": {
         "it": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne",
         "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
@@ -547,7 +562,8 @@
       "previousSlugsByLocale": {
         "it": [
           "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten"
+          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne"
         ],
         "en": [
           "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne",
@@ -587,7 +603,7 @@
     },
     {
       "id": "alpiq-e26fbb9194c3",
-      "slug": "disaster-continuity-advisor-alpiq-prague-olten-or-lausanne",
+      "slug": "consulente-per-la-continua-di-disastro-alpiq-prague-olten-or-lausanne",
       "slugByLocale": {
         "it": "consulente-per-la-continua-di-disastro-alpiq-prague-olten-or-lausanne",
         "en": "disaster-continuity-advisor-alpiq-prague-olten-or-lausanne",
@@ -648,6 +664,9 @@
         ],
         "en": [
           "consulente-per-la-continua-di-disastro-alpiq-prague-olten-or-lausanne"
+        ],
+        "it": [
+          "disaster-continuity-advisor-alpiq-prague-olten-or-lausanne"
         ]
       },
       "firstSeenAt": "2026-12-22T09:10:41.238Z",
@@ -670,7 +689,7 @@
     },
     {
       "id": "alpiq-1524c2afbf72",
-      "slug": "asset-trader-alpiq-lausanne",
+      "slug": "commerciante-di-beni-alpiq-lausanne-8122fc81c8",
       "slugByLocale": {
         "it": "commerciante-di-beni-alpiq-lausanne-8122fc81c8",
         "en": "asset-trader-alpiq-lausanne",
@@ -727,7 +746,8 @@
       "previousSlugsByLocale": {
         "it": [
           "commerciante-di-beni-alpiq-lausanne",
-          "commerciante-di-beni-alpiq-lausanne-62dbe10da3"
+          "commerciante-di-beni-alpiq-lausanne-62dbe10da3",
+          "asset-trader-alpiq-lausanne"
         ],
         "en": [
           "commerciante-di-beni-alpiq-lausanne-8122fc81c8"
@@ -761,7 +781,7 @@
     },
     {
       "id": "alpiq-0d0796c1317c",
-      "slug": "ot-network-system-engineer-alpiq-switzerland",
+      "slug": "ingegnere-di-rete-e-sistemi-ot-alpiq-lausanne",
       "slugByLocale": {
         "it": "ingegnere-di-rete-e-sistemi-ot-alpiq-lausanne",
         "en": "ot-network-system-engineer-alpiq-switzerland",
@@ -821,6 +841,9 @@
         ],
         "fr": [
           "ingegnere-di-rete-e-sistemi-ot-alpiq-lausanne",
+          "ot-network-system-engineer-alpiq-switzerland"
+        ],
+        "it": [
           "ot-network-system-engineer-alpiq-switzerland"
         ]
       },

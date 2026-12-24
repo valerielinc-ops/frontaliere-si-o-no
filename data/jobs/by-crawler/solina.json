@@ -2017,12 +2017,12 @@
     },
     {
       "id": "solina-0a81730fb050",
-      "slug": "hauptberufsbildner-in-fabe-solina-spiez",
+      "slug": "formatore-principale-professionale-fabe-stiftung-solina-spiez",
       "slugByLocale": {
         "de": "hauptberufsbildner-in-fabe-solina-spiez",
-        "it": "hauptberufsbildner-in-fabe-solina-spiez",
-        "en": "hauptberufsbildner-in-fabe-solina-spiez",
-        "fr": "hauptberufsbildner-in-fabe-solina-spiez"
+        "it": "formatore-principale-professionale-fabe-stiftung-solina-spiez",
+        "en": "main-vocational-trainer-fabe-stiftung-solina-spiez",
+        "fr": "principal-formateur-professionnel-fabe-stiftung-solina-spiez"
       },
       "company": "Stiftung Solina",
       "companyKey": "solina",
@@ -2098,7 +2098,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T11:08:30.519Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:08:30.519Z"
+      "firstSeenAt": "2026-12-24T11:08:30.519Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hauptberufsbildner-in-fabe-solina-spiez"
+        ],
+        "en": [
+          "hauptberufsbildner-in-fabe-solina-spiez"
+        ],
+        "fr": [
+          "hauptberufsbildner-in-fabe-solina-spiez"
+        ]
+      }
     }
   ]
 }

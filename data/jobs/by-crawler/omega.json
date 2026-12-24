@@ -481,10 +481,10 @@
     },
     {
       "id": "omega-36211",
-      "slug": "product-management-leader-h-f-omega-biel-bienne",
+      "slug": "leader-m-f-omega-sa-biel-bienne",
       "slugByLocale": {
         "fr": "product-management-leader-h-f-omega-biel-bienne",
-        "it": "product-management-leader-h-f-omega-biel-bienne",
+        "it": "leader-m-f-omega-sa-biel-bienne",
         "en": "product-management-leader-h-f-omega-biel-bienne",
         "de": "product-management-leader-h-f-omega-biel-bienne"
       },
@@ -572,7 +572,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T10:29:42.664Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:29:42.664Z"
+      "firstSeenAt": "2026-12-24T10:29:42.664Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-management-leader-h-f-omega-biel-bienne"
+        ]
+      }
     }
   ]
 }

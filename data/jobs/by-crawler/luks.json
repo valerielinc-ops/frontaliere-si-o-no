@@ -19683,8 +19683,8 @@
       "slugByLocale": {
         "de": "assistentin-assistent-gesundheit-und-soziales-oder-pflegeassistentin-pflegeassistent",
         "it": "assistentin-assistent-gesundheit-e-soziales-o-pflegeassistentin-pflegeassistent-zentrum-per-intensivmedizin-80-100-befristet-bis-31-10-2027-luzerner-kantonsspital-luks-luzern",
-        "en": "assistentin-assistent-gesundheit-und-soziales-oder-pflegeassistentin-pflegeassistent",
-        "fr": "assistentin-assistent-gesundheit-und-soziales-oder-pflegeassistentin-pflegeassistent"
+        "en": "assistant-assistant-health-and-social-affairs-or-nursing-assistant-nursing-assistant-center-for-intensive-care-medicine",
+        "fr": "assistant-assistant-en-sante-et-en-affaires-sociales-ou-assistant-en-soins-infirmiers-assistant-en-soins-infirmiers"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -19732,6 +19732,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "assistentin-assistent-gesundheit-und-soziales-oder-pflegeassistentin-pflegeassistent"
+        ],
+        "en": [
+          "assistentin-assistent-gesundheit-und-soziales-oder-pflegeassistentin-pflegeassistent"
+        ],
+        "fr": [
           "assistentin-assistent-gesundheit-und-soziales-oder-pflegeassistentin-pflegeassistent"
         ]
       },

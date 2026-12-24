@@ -6768,12 +6768,12 @@
     },
     {
       "id": "rolex-9b2f2310400c",
-      "slug": "operateur-polyvalent-sav-h-f-rolex-ch",
+      "slug": "operatore-multiuso-sav-m-f-rolex-fribourg",
       "slugByLocale": {
         "fr": "operateur-polyvalent-sav-h-f-rolex-ch",
-        "it": "operateur-polyvalent-sav-h-f-rolex-ch",
-        "en": "operateur-polyvalent-sav-h-f-rolex-ch",
-        "de": "operateur-polyvalent-sav-h-f-rolex-ch"
+        "it": "operatore-multiuso-sav-m-f-rolex-fribourg",
+        "en": "multipurpose-operator-sav-m-f-rolex-fribourg",
+        "de": "mehrzweckbetreiber-sav-m-w-rolex-fribourg"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -6834,7 +6834,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T10:05:24.233Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:05:24.233Z"
+      "firstSeenAt": "2026-12-24T10:05:24.233Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-polyvalent-sav-h-f-rolex-ch"
+        ],
+        "en": [
+          "operateur-polyvalent-sav-h-f-rolex-ch"
+        ],
+        "de": [
+          "operateur-polyvalent-sav-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-85b48836cccf",

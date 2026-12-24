@@ -12974,12 +12974,12 @@
     },
     {
       "id": "eth-zurich-cb3a2794d263",
-      "slug": "doctoral-position-on-engineering-of-machine-perfusion-platforms-for-vascularized-composite",
+      "slug": "posizione-dottorale-sull-ingegneria-delle-piattaforme-di-perfusione-della-macchina-per-allograti-compositi",
       "slugByLocale": {
         "en": "doctoral-position-on-engineering-of-machine-perfusion-platforms-for-vascularized-composite",
-        "it": "doctoral-position-on-engineering-of-machine-perfusion-platforms-for-vascularized-composite",
-        "de": "doctoral-position-on-engineering-of-machine-perfusion-platforms-for-vascularized-composite",
-        "fr": "doctoral-position-on-engineering-of-machine-perfusion-platforms-for-vascularized-composite"
+        "it": "posizione-dottorale-sull-ingegneria-delle-piattaforme-di-perfusione-della-macchina-per-allograti-compositi",
+        "de": "doktorandenposition-zum-engineering-von-maschinenperfusionsplattformen-fur-vaskulare-komposit-allotransplantate-eth",
+        "fr": "position-au-doctorat-sur-l-ingenierie-des-plates-formes-de-perfusion-de-machines-pour-allogreffes-composites-vasculaires"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -13041,7 +13041,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:14:17.156Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:14:17.156Z"
+      "firstSeenAt": "2026-12-24T09:14:17.156Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "doctoral-position-on-engineering-of-machine-perfusion-platforms-for-vascularized-composite"
+        ],
+        "de": [
+          "doctoral-position-on-engineering-of-machine-perfusion-platforms-for-vascularized-composite"
+        ],
+        "fr": [
+          "doctoral-position-on-engineering-of-machine-perfusion-platforms-for-vascularized-composite"
+        ]
+      }
     },
     {
       "id": "eth-zurich-80612ec41df5",

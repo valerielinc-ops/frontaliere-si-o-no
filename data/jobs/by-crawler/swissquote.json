@@ -2873,12 +2873,12 @@
     },
     {
       "id": "swissquote-9a318f22917a",
-      "slug": "hnwi-client-lifecycle-officer-swissquote-gland",
+      "slug": "responsabile-del-ciclo-di-vita-del-cliente-hnwi-swissquote-gland",
       "slugByLocale": {
         "en": "hnwi-client-lifecycle-officer-swissquote-gland",
-        "it": "hnwi-client-lifecycle-officer-swissquote-gland",
-        "de": "hnwi-client-lifecycle-officer-swissquote-gland",
-        "fr": "hnwi-client-lifecycle-officer-swissquote-gland"
+        "it": "responsabile-del-ciclo-di-vita-del-cliente-hnwi-swissquote-gland",
+        "de": "lebenszyklusoffizier-fur-hnwi-kunden-swissquote-gland",
+        "fr": "agent-charge-du-cycle-de-vie-des-clients-de-l-initiative-swissquote-gland"
       },
       "company": "Swissquote",
       "companyKey": "swissquote",
@@ -2941,7 +2941,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T09:21:56.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:21:56.803Z"
+      "firstSeenAt": "2026-12-24T09:21:56.803Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hnwi-client-lifecycle-officer-swissquote-gland"
+        ],
+        "de": [
+          "hnwi-client-lifecycle-officer-swissquote-gland"
+        ],
+        "fr": [
+          "hnwi-client-lifecycle-officer-swissquote-gland"
+        ]
+      }
     },
     {
       "id": "swissquote-d22f78b59946",

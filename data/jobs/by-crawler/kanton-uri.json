@@ -6,12 +6,12 @@
     {
       "id": "kanton-uri-4909",
       "externalId": "4909",
-      "slug": "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen",
+      "slug": "centro-operativo-80-100-kanton-uri-fluelen-9fc67b75",
       "slugByLocale": {
         "de": "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen-9fc67b75",
-        "it": "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen",
-        "en": "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen-9fc67b75",
-        "fr": "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen-9fc67b75"
+        "it": "centro-operativo-80-100-kanton-uri-fluelen-9fc67b75",
+        "en": "disponent-disponent-operations-center-80-100-kanton-uri-fluelen-9fc67b75",
+        "fr": "disposant-disposent-operations-center-80-100-kanton-uri-fluelen-9fc67b75"
       },
       "slugDisambiguator": "9fc67b75",
       "company": "Kanton Uri",
@@ -62,10 +62,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen-9fc67b75",
+          "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen"
+        ],
+        "en": [
+          "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen",
           "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen-9fc67b75"
+        ],
+        "fr": [
+          "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen",
+          "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen-9fc67b75"
+        ],
+        "de": [
+          "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen"
         ]
       },
       "previousSlugs": [
+        "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen",
         "disponentin-disponent-einsatzzentrale-80-100-kanton-uri-fluelen-9fc67b75"
       ],
       "salaryMin": 76000,
@@ -90,12 +103,12 @@
     {
       "id": "kanton-uri-4906",
       "externalId": "4906",
-      "slug": "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c",
+      "slug": "specialista-in-ai-intelligenza-artificiale-kanton-uri-altdorf-edcbd88c",
       "slugByLocale": {
         "de": "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c",
-        "it": "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c",
-        "en": "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c",
-        "fr": "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c"
+        "it": "specialista-in-ai-intelligenza-artificiale-kanton-uri-altdorf-edcbd88c",
+        "en": "specialist-in-ai-artificial-intelligence-kanton-uri-altdorf-edcbd88c",
+        "fr": "specialiste-en-ia-intelligence-artificielle-kanton-uri-altdorf-edcbd88c"
       },
       "slugDisambiguator": "edcbd88c",
       "company": "Kanton Uri",
@@ -161,17 +174,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:36:55.229Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:36:55.229Z"
+      "firstSeenAt": "2026-12-24T10:36:55.229Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c"
+        ],
+        "en": [
+          "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c"
+        ],
+        "fr": [
+          "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4900",
       "externalId": "4900",
-      "slug": "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332",
+      "slug": "psicologo-scolastico-psicologo-scolastico-kanton-uri-altdorf-f9ebe332",
       "slugByLocale": {
         "de": "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332",
-        "it": "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332",
-        "en": "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332",
-        "fr": "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332"
+        "it": "psicologo-scolastico-psicologo-scolastico-kanton-uri-altdorf-f9ebe332",
+        "en": "school-psychologist-school-psychologist-kanton-uri-altdorf-f9ebe332",
+        "fr": "psychologue-psychologue-scolaire-kanton-uri-altdorf-f9ebe332"
       },
       "slugDisambiguator": "f9ebe332",
       "company": "Kanton Uri",
@@ -237,17 +261,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:36:53.734Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:36:53.734Z"
+      "firstSeenAt": "2026-12-24T10:36:53.734Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332"
+        ],
+        "en": [
+          "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332"
+        ],
+        "fr": [
+          "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4897",
       "externalId": "4897",
-      "slug": "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550",
+      "slug": "investigatore-investigatore-della-polizia-criminale-concentrarsi-sul-crimine-economico-80-100-kanton-uri-1c3d7550",
       "slugByLocale": {
         "de": "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550",
-        "it": "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550",
-        "en": "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550",
-        "fr": "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550"
+        "it": "investigatore-investigatore-della-polizia-criminale-concentrarsi-sul-crimine-economico-80-100-kanton-uri-1c3d7550",
+        "en": "investigator-investigator-of-the-criminal-police-focus-on-economic-crime-80-100-kanton-uri-altdorf-1c3d7550",
+        "fr": "enqueteur-enqueteur-de-la-police-criminelle-se-concentrer-sur-la-criminalite-economique-80-100-kanton-uri-1c3d7550"
       },
       "slugDisambiguator": "1c3d7550",
       "company": "Kanton Uri",
@@ -313,17 +348,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:36:52.230Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:36:52.230Z"
+      "firstSeenAt": "2026-12-24T10:36:52.230Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550"
+        ],
+        "en": [
+          "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550"
+        ],
+        "fr": [
+          "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4891",
       "externalId": "4891",
-      "slug": "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7",
+      "slug": "investigatore-investigatore-della-polizia-criminale-80-100-kanton-uri-altdorf-7a1a26d7",
       "slugByLocale": {
         "de": "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7",
-        "it": "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7",
-        "en": "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7",
-        "fr": "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7"
+        "it": "investigatore-investigatore-della-polizia-criminale-80-100-kanton-uri-altdorf-7a1a26d7",
+        "en": "investigator-investigator-of-the-criminal-police-80-100-kanton-uri-altdorf-7a1a26d7",
+        "fr": "enqueteur-enqueteur-de-la-police-criminelle-80-100-kanton-uri-altdorf-7a1a26d7"
       },
       "slugDisambiguator": "7a1a26d7",
       "company": "Kanton Uri",
@@ -389,17 +435,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:36:50.730Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:36:50.730Z"
+      "firstSeenAt": "2026-12-24T10:36:50.730Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7"
+        ],
+        "en": [
+          "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7"
+        ],
+        "fr": [
+          "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4885",
       "externalId": "4885",
-      "slug": "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8",
+      "slug": "circolo-commerciale-80-100-kanton-uri-altdorf-54a30fe8",
       "slugByLocale": {
         "de": "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8",
-        "it": "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8",
-        "en": "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8",
-        "fr": "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8"
+        "it": "circolo-commerciale-80-100-kanton-uri-altdorf-54a30fe8",
+        "en": "commercial-clerk-80-100-kanton-uri-altdorf-54a30fe8",
+        "fr": "commis-commercial-80-100-kanton-uri-altdorf-54a30fe8"
       },
       "slugDisambiguator": "54a30fe8",
       "company": "Kanton Uri",
@@ -465,17 +522,28 @@
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:36:49.332Z"
+      "firstSeenAt": "2026-12-24T10:36:49.332Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8"
+        ],
+        "en": [
+          "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8"
+        ],
+        "fr": [
+          "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4873",
       "externalId": "4873",
-      "slug": "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1",
+      "slug": "polizia-polizia-80-100-kanton-uri-altdorf-aa4455e1",
       "slugByLocale": {
         "de": "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1",
-        "it": "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1",
-        "en": "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1",
-        "fr": "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1"
+        "it": "polizia-polizia-80-100-kanton-uri-altdorf-aa4455e1",
+        "en": "policewoman-policewoman-80-100-kanton-uri-altdorf-aa4455e1",
+        "fr": "police-police-80-100-kanton-uri-altdorf-aa4455e1"
       },
       "slugDisambiguator": "aa4455e1",
       "company": "Kanton Uri",
@@ -541,17 +609,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:36:47.848Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:36:47.848Z"
+      "firstSeenAt": "2026-12-24T10:36:47.848Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1"
+        ],
+        "en": [
+          "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1"
+        ],
+        "fr": [
+          "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4867",
       "externalId": "4867",
-      "slug": "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c",
+      "slug": "assistente-professionale-80-kanton-uri-altdorf-f9a7bc8c",
       "slugByLocale": {
         "de": "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c",
-        "it": "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c",
-        "en": "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c",
-        "fr": "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c"
+        "it": "assistente-professionale-80-kanton-uri-altdorf-f9a7bc8c",
+        "en": "professional-assistant-80-kanton-uri-altdorf-f9a7bc8c",
+        "fr": "assistant-professionnel-80-kanton-uri-altdorf-f9a7bc8c"
       },
       "slugDisambiguator": "f9a7bc8c",
       "company": "Kanton Uri",
@@ -617,17 +696,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:36:46.257Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:36:46.257Z"
+      "firstSeenAt": "2026-12-24T10:36:46.257Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c"
+        ],
+        "en": [
+          "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c"
+        ],
+        "fr": [
+          "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4861",
       "externalId": "4861",
-      "slug": "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0",
+      "slug": "assistente-alla-revisione-contabile-per-entita-giuridiche-carico-di-lavoro-temporaneo-40-50-kanton-uri-altdorf-303c90d0",
       "slugByLocale": {
         "de": "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0",
-        "it": "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0",
-        "en": "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0",
-        "fr": "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0"
+        "it": "assistente-alla-revisione-contabile-per-entita-giuridiche-carico-di-lavoro-temporaneo-40-50-kanton-uri-altdorf-303c90d0",
+        "en": "audit-assistant-for-legal-entities-temporary-40-50-workload-kanton-uri-altdorf-303c90d0",
+        "fr": "assistant-a-l-audit-pour-les-entites-juridiques-charge-temporaire-de-travail-40-50-kanton-uri-altdorf-303c90d0"
       },
       "slugDisambiguator": "303c90d0",
       "company": "Kanton Uri",
@@ -693,17 +783,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T10:36:44.804Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:36:44.804Z"
+      "firstSeenAt": "2026-12-24T10:36:44.804Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0"
+        ],
+        "en": [
+          "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0"
+        ],
+        "fr": [
+          "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4855",
       "externalId": "4855",
-      "slug": "projektleiterin-projektleiter-gewasserschutz-e-entwasserung-80-90-kanton-uri-altdorf",
+      "slug": "project-manager-protezione-e-drenaggio-delle-acque-80-90-kanton-uri-altdorf-399f89cc",
       "slugByLocale": {
         "de": "projektleiterin-projektleiter-gewasserschutz-und-entwasserung-80-90-kanton-uri-altdorf-399f89cc",
-        "it": "projektleiterin-projektleiter-gewasserschutz-e-entwasserung-80-90-kanton-uri-altdorf",
-        "en": "projektleiterin-projektleiter-gewasserschutz-und-entwasserung-80-90-kanton-uri-altdorf-399f89cc",
-        "fr": "projektleiterin-projektleiter-gewasserschutz-und-entwasserung-80-90-kanton-uri-altdorf-399f89cc"
+        "it": "project-manager-protezione-e-drenaggio-delle-acque-80-90-kanton-uri-altdorf-399f89cc",
+        "en": "project-manager-project-manager-water-protection-and-drainage-80-90-kanton-uri-altdorf-399f89cc",
+        "fr": "gestionnaire-de-projet-gestionnaire-de-projet-pour-la-protection-de-l-eau-et-le-drainage-80-90-kanton-uri-399f89cc"
       },
       "slugDisambiguator": "399f89cc",
       "company": "Kanton Uri",
@@ -754,10 +855,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiterin-projektleiter-gewasserschutz-und-entwasserung-80-90-kanton-uri-altdorf-399f89cc",
+          "projektleiterin-projektleiter-gewasserschutz-e-entwasserung-80-90-kanton-uri-altdorf"
+        ],
+        "en": [
+          "projektleiterin-projektleiter-gewasserschutz-e-entwasserung-80-90-kanton-uri-altdorf",
           "projektleiterin-projektleiter-gewasserschutz-und-entwasserung-80-90-kanton-uri-altdorf-399f89cc"
+        ],
+        "fr": [
+          "projektleiterin-projektleiter-gewasserschutz-e-entwasserung-80-90-kanton-uri-altdorf",
+          "projektleiterin-projektleiter-gewasserschutz-und-entwasserung-80-90-kanton-uri-altdorf-399f89cc"
+        ],
+        "de": [
+          "projektleiterin-projektleiter-gewasserschutz-e-entwasserung-80-90-kanton-uri-altdorf"
         ]
       },
       "previousSlugs": [
+        "projektleiterin-projektleiter-gewasserschutz-e-entwasserung-80-90-kanton-uri-altdorf",
         "projektleiterin-projektleiter-gewasserschutz-und-entwasserung-80-90-kanton-uri-altdorf-399f89cc"
       ],
       "salaryMin": 68400,
@@ -782,12 +896,12 @@
     {
       "id": "kanton-uri-4849",
       "externalId": "4849",
-      "slug": "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441",
+      "slug": "diritto-di-migrazione-del-personale-70-kanton-uri-altdorf-96870441",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441",
-        "it": "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441",
-        "en": "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441",
-        "fr": "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441"
+        "it": "diritto-di-migrazione-del-personale-70-kanton-uri-altdorf-96870441",
+        "en": "personnel-personnel-migration-law-70-kanton-uri-altdorf-96870441",
+        "fr": "droit-du-personnel-migration-du-personnel-70-kanton-uri-altdorf-96870441"
       },
       "slugDisambiguator": "96870441",
       "company": "Kanton Uri",
@@ -853,17 +967,28 @@
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:36:41.861Z"
+      "firstSeenAt": "2026-12-24T10:36:41.861Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4843",
       "externalId": "4843",
-      "slug": "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178",
+      "slug": "psicologo-scolastico-deputy-kanton-uri-altdorf-c06f4178",
       "slugByLocale": {
         "de": "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178",
-        "it": "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178",
-        "en": "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178",
-        "fr": "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178"
+        "it": "psicologo-scolastico-deputy-kanton-uri-altdorf-c06f4178",
+        "en": "school-psychologist-deputy-kanton-uri-altdorf-c06f4178",
+        "fr": "psychologue-scolaire-depute-kanton-uri-altdorf-c06f4178"
       },
       "slugDisambiguator": "c06f4178",
       "company": "Kanton Uri",
@@ -929,17 +1054,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:36:40.229Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:36:40.229Z"
+      "firstSeenAt": "2026-12-24T10:36:40.229Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178"
+        ],
+        "en": [
+          "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178"
+        ],
+        "fr": [
+          "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4831",
       "externalId": "4831",
-      "slug": "fachperson-mandats-e-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-altdorf",
+      "slug": "specialista-nella-revisione-di-mandati-e-fatture-40-100-idealmente-in-job-sharing-kanton-uri-altdorf-dcbcba31",
       "slugByLocale": {
         "de": "fachperson-mandats-und-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-dcbcba31",
-        "it": "fachperson-mandats-e-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-altdorf",
-        "en": "fachperson-mandats-und-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-dcbcba31",
-        "fr": "fachperson-mandats-und-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-dcbcba31"
+        "it": "specialista-nella-revisione-di-mandati-e-fatture-40-100-idealmente-in-job-sharing-kanton-uri-altdorf-dcbcba31",
+        "en": "professional-mandate-and-account-audit-40-100-ideally-in-job-sharing-kanton-uri-altdorf-dcbcba31",
+        "fr": "mandat-professionnel-et-verification-des-comptes-40-100-idealement-en-partage-d-emploi-kanton-uri-altdorf-dcbcba31"
       },
       "slugDisambiguator": "dcbcba31",
       "company": "Kanton Uri",
@@ -990,10 +1126,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-mandats-und-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-dcbcba31",
+          "fachperson-mandats-e-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-altdorf"
+        ],
+        "en": [
+          "fachperson-mandats-e-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-altdorf",
           "fachperson-mandats-und-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-dcbcba31"
+        ],
+        "fr": [
+          "fachperson-mandats-e-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-altdorf",
+          "fachperson-mandats-und-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-dcbcba31"
+        ],
+        "de": [
+          "fachperson-mandats-e-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-altdorf"
         ]
       },
       "previousSlugs": [
+        "fachperson-mandats-e-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-altdorf",
         "fachperson-mandats-und-rechnungsprufung-40-100-idealerweise-im-jobsharing-kanton-uri-dcbcba31"
       ],
       "salaryMin": 76000,
@@ -1018,12 +1167,12 @@
     {
       "id": "kanton-uri-4825",
       "externalId": "4825",
-      "slug": "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83",
+      "slug": "avvocato-avvocato-50-70-kanton-uri-altdorf-68f89a83",
       "slugByLocale": {
         "de": "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83",
-        "it": "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83",
-        "en": "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83",
-        "fr": "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83"
+        "it": "avvocato-avvocato-50-70-kanton-uri-altdorf-68f89a83",
+        "en": "lawyer-lawyer-50-70-kanton-uri-altdorf-68f89a83",
+        "fr": "avocat-avocat-50-70-kanton-uri-altdorf-68f89a83"
       },
       "slugDisambiguator": "68f89a83",
       "company": "Kanton Uri",
@@ -1089,17 +1238,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:36:37.320Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:36:37.320Z"
+      "firstSeenAt": "2026-12-24T10:36:37.320Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83"
+        ],
+        "en": [
+          "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83"
+        ],
+        "fr": [
+          "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83"
+        ]
+      }
     },
     {
       "id": "kanton-uri-4816",
       "externalId": "4816",
-      "slug": "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e",
+      "slug": "infermiere-in-camera-infermiere-in-camera-alla-base-goschenen-in-salari-orari-kanton-uri-goschenen-2105fa3e",
       "slugByLocale": {
         "de": "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e",
-        "it": "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e",
-        "en": "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e",
-        "fr": "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e"
+        "it": "infermiere-in-camera-infermiere-in-camera-alla-base-goschenen-in-salari-orari-kanton-uri-goschenen-2105fa3e",
+        "en": "room-nurse-room-nurse-at-the-base-goschenen-in-hourly-wages-kanton-uri-goschenen-2105fa3e",
+        "fr": "infirmiere-de-chambre-infirmiere-de-chambre-a-la-base-goschenen-en-salaire-horaire-kanton-uri-goschenen-2105fa3e"
       },
       "slugDisambiguator": "2105fa3e",
       "company": "Kanton Uri",
@@ -1162,7 +1322,18 @@
       "streetAddress": "Göschenen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:36:35.895Z"
+      "firstSeenAt": "2026-12-24T10:36:35.895Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e"
+        ],
+        "en": [
+          "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e"
+        ],
+        "fr": [
+          "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e"
+        ]
+      }
     }
   ]
 }

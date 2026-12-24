@@ -6,12 +6,12 @@
     {
       "id": "canton-du-jura-42057",
       "externalId": "42057",
-      "slug": "commis-greffier-h-f-a-80-90-canton-du-jura-porrentruy-0e8ca726",
+      "slug": "clerk-m-f-a-80-90-canton-du-jura-porrentruy-0e8ca726",
       "slugByLocale": {
         "fr": "commis-greffier-h-f-a-80-90-canton-du-jura-porrentruy-0e8ca726",
-        "it": "commis-greffier-h-f-a-80-90-canton-du-jura-porrentruy-0e8ca726",
-        "en": "commis-greffier-h-f-a-80-90-canton-du-jura-porrentruy-0e8ca726",
-        "de": "commis-greffier-h-f-a-80-90-canton-du-jura-porrentruy-0e8ca726"
+        "it": "clerk-m-f-a-80-90-canton-du-jura-porrentruy-0e8ca726",
+        "en": "clerk-m-f-at-80-90-canton-du-jura-porrentruy-0e8ca726",
+        "de": "clerk-m-w-bei-80-90-canton-du-jura-porrentruy-0e8ca726"
       },
       "slugDisambiguator": "0e8ca726",
       "company": "Canton du Jura",
@@ -77,17 +77,28 @@
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:53.649Z"
+      "firstSeenAt": "2026-12-24T10:52:53.649Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commis-greffier-h-f-a-80-90-canton-du-jura-porrentruy-0e8ca726"
+        ],
+        "en": [
+          "commis-greffier-h-f-a-80-90-canton-du-jura-porrentruy-0e8ca726"
+        ],
+        "de": [
+          "commis-greffier-h-f-a-80-90-canton-du-jura-porrentruy-0e8ca726"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42055",
       "externalId": "42055",
-      "slug": "responsable-de-la-gestion-financiere-des-transports-publics-h-f-a-80-100-canton-du-jura-0e4fe06c",
+      "slug": "responsabile-della-gestione-finanziaria-dei-trasporti-pubblici-m-f-a-80-100-canton-du-jura-delemont-0e4fe06c",
       "slugByLocale": {
         "fr": "responsable-de-la-gestion-financiere-des-transports-publics-h-f-a-80-100-canton-du-jura-0e4fe06c",
-        "it": "responsable-de-la-gestion-financiere-des-transports-publics-h-f-a-80-100-canton-du-jura-0e4fe06c",
-        "en": "responsable-de-la-gestion-financiere-des-transports-publics-h-f-a-80-100-canton-du-jura-0e4fe06c",
-        "de": "responsable-de-la-gestion-financiere-des-transports-publics-h-f-a-80-100-canton-du-jura-0e4fe06c"
+        "it": "responsabile-della-gestione-finanziaria-dei-trasporti-pubblici-m-f-a-80-100-canton-du-jura-delemont-0e4fe06c",
+        "en": "responsible-for-the-financial-management-of-public-transport-m-f-at-80-100-canton-du-jura-delemont-0e4fe06c",
+        "de": "verantwortlich-fur-das-finanzmanagement-des-offentlichen-verkehrs-m-w-bei-80-100-canton-du-jura-delemont-0e4fe06c"
       },
       "slugDisambiguator": "0e4fe06c",
       "company": "Canton du Jura",
@@ -153,17 +164,28 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:52.152Z"
+      "firstSeenAt": "2026-12-24T10:52:52.152Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-la-gestion-financiere-des-transports-publics-h-f-a-80-100-canton-du-jura-0e4fe06c"
+        ],
+        "en": [
+          "responsable-de-la-gestion-financiere-des-transports-publics-h-f-a-80-100-canton-du-jura-0e4fe06c"
+        ],
+        "de": [
+          "responsable-de-la-gestion-financiere-des-transports-publics-h-f-a-80-100-canton-du-jura-0e4fe06c"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42053",
       "externalId": "42053",
-      "slug": "collaborateur-pedagogique-h-f-pour-l-enseignement-obligatoire-a-50-canton-du-jura-delemont-e99403db",
+      "slug": "collaboratore-educativo-m-f-per-l-istruzione-obbligatoria-al-50-canton-du-jura-delemont-e99403db",
       "slugByLocale": {
         "fr": "collaborateur-pedagogique-h-f-pour-l-enseignement-obligatoire-a-50-canton-du-jura-delemont-e99403db",
-        "it": "collaborateur-pedagogique-h-f-pour-l-enseignement-obligatoire-a-50-canton-du-jura-delemont-e99403db",
-        "en": "collaborateur-pedagogique-h-f-pour-l-enseignement-obligatoire-a-50-canton-du-jura-delemont-e99403db",
-        "de": "collaborateur-pedagogique-h-f-pour-l-enseignement-obligatoire-a-50-canton-du-jura-delemont-e99403db"
+        "it": "collaboratore-educativo-m-f-per-l-istruzione-obbligatoria-al-50-canton-du-jura-delemont-e99403db",
+        "en": "educational-collaborator-m-f-for-compulsory-education-at-50-canton-du-jura-delemont-e99403db",
+        "de": "padagogischer-mitarbeiter-m-w-fur-obligatorische-bildung-bei-50-canton-du-jura-delemont-e99403db"
       },
       "slugDisambiguator": "e99403db",
       "company": "Canton du Jura",
@@ -229,17 +251,28 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:50.646Z"
+      "firstSeenAt": "2026-12-24T10:52:50.646Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-pedagogique-h-f-pour-l-enseignement-obligatoire-a-50-canton-du-jura-delemont-e99403db"
+        ],
+        "en": [
+          "collaborateur-pedagogique-h-f-pour-l-enseignement-obligatoire-a-50-canton-du-jura-delemont-e99403db"
+        ],
+        "de": [
+          "collaborateur-pedagogique-h-f-pour-l-enseignement-obligatoire-a-50-canton-du-jura-delemont-e99403db"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42046",
       "externalId": "42046",
-      "slug": "inspecteur-scolaire-de-l-enseignement-obligatoire-h-f-a-50-canton-du-jura-delemont-f387e308",
+      "slug": "ispettore-scolastico-dell-istruzione-obbligatoria-m-f-al-50-canton-du-jura-delemont-f387e308",
       "slugByLocale": {
         "fr": "inspecteur-scolaire-de-l-enseignement-obligatoire-h-f-a-50-canton-du-jura-delemont-f387e308",
-        "it": "inspecteur-scolaire-de-l-enseignement-obligatoire-h-f-a-50-canton-du-jura-delemont-f387e308",
-        "en": "inspecteur-scolaire-de-l-enseignement-obligatoire-h-f-a-50-canton-du-jura-delemont-f387e308",
-        "de": "inspecteur-scolaire-de-l-enseignement-obligatoire-h-f-a-50-canton-du-jura-delemont-f387e308"
+        "it": "ispettore-scolastico-dell-istruzione-obbligatoria-m-f-al-50-canton-du-jura-delemont-f387e308",
+        "en": "school-inspector-of-compulsory-education-m-f-at-50-canton-du-jura-delemont-f387e308",
+        "de": "schulinspektor-m-w-bei-50-canton-du-jura-delemont-f387e308"
       },
       "slugDisambiguator": "f387e308",
       "company": "Canton du Jura",
@@ -305,17 +338,28 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:49.149Z"
+      "firstSeenAt": "2026-12-24T10:52:49.149Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "inspecteur-scolaire-de-l-enseignement-obligatoire-h-f-a-50-canton-du-jura-delemont-f387e308"
+        ],
+        "en": [
+          "inspecteur-scolaire-de-l-enseignement-obligatoire-h-f-a-50-canton-du-jura-delemont-f387e308"
+        ],
+        "de": [
+          "inspecteur-scolaire-de-l-enseignement-obligatoire-h-f-a-50-canton-du-jura-delemont-f387e308"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42045",
       "externalId": "42045",
-      "slug": "urbaniste-amenagiste-h-f-a-50-100-pour-une-duree-determinee-de-4-a-6-mois-canton-du-jura-a448f368",
+      "slug": "urban-manager-m-f-al-50-100-per-un-periodo-fisso-di-4-6-mesi-canton-du-jura-delemont-a448f368",
       "slugByLocale": {
         "fr": "urbaniste-amenagiste-h-f-a-50-100-pour-une-duree-determinee-de-4-a-6-mois-canton-du-jura-a448f368",
-        "it": "urbaniste-amenagiste-h-f-a-50-100-pour-une-duree-determinee-de-4-a-6-mois-canton-du-jura-a448f368",
-        "en": "urbaniste-amenagiste-h-f-a-50-100-pour-une-duree-determinee-de-4-a-6-mois-canton-du-jura-a448f368",
-        "de": "urbaniste-amenagiste-h-f-a-50-100-pour-une-duree-determinee-de-4-a-6-mois-canton-du-jura-a448f368"
+        "it": "urban-manager-m-f-al-50-100-per-un-periodo-fisso-di-4-6-mesi-canton-du-jura-delemont-a448f368",
+        "en": "urban-manager-m-f-at-50-100-for-a-fixed-period-of-4-to-6-months-canton-du-jura-delemont-a448f368",
+        "de": "urban-manager-m-w-bei-50-100-fur-einen-festen-zeitraum-von-4-bis-6-monaten-canton-du-jura-delemont-a448f368"
       },
       "slugDisambiguator": "a448f368",
       "company": "Canton du Jura",
@@ -381,17 +425,28 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:47.654Z"
+      "firstSeenAt": "2026-12-24T10:52:47.654Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "urbaniste-amenagiste-h-f-a-50-100-pour-une-duree-determinee-de-4-a-6-mois-canton-du-jura-a448f368"
+        ],
+        "en": [
+          "urbaniste-amenagiste-h-f-a-50-100-pour-une-duree-determinee-de-4-a-6-mois-canton-du-jura-a448f368"
+        ],
+        "de": [
+          "urbaniste-amenagiste-h-f-a-50-100-pour-une-duree-determinee-de-4-a-6-mois-canton-du-jura-a448f368"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42037",
       "externalId": "42037",
-      "slug": "secretaire-comptable-a-80-100-canton-du-jura-porrentruy-494fd934",
+      "slug": "80-100-segretaria-contabile-canton-du-jura-porrentruy-494fd934",
       "slugByLocale": {
         "fr": "secretaire-comptable-a-80-100-canton-du-jura-porrentruy-494fd934",
-        "it": "secretaire-comptable-a-80-100-canton-du-jura-porrentruy-494fd934",
-        "en": "secretaire-comptable-a-80-100-canton-du-jura-porrentruy-494fd934",
-        "de": "secretaire-comptable-a-80-100-canton-du-jura-porrentruy-494fd934"
+        "it": "80-100-segretaria-contabile-canton-du-jura-porrentruy-494fd934",
+        "en": "80-100-accounting-secretary-canton-du-jura-porrentruy-494fd934",
+        "de": "80-100-rechnungsfuhrer-canton-du-jura-porrentruy-494fd934"
       },
       "slugDisambiguator": "494fd934",
       "company": "Canton du Jura",
@@ -457,17 +512,28 @@
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:46.159Z"
+      "firstSeenAt": "2026-12-24T10:52:46.159Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-comptable-a-80-100-canton-du-jura-porrentruy-494fd934"
+        ],
+        "en": [
+          "secretaire-comptable-a-80-100-canton-du-jura-porrentruy-494fd934"
+        ],
+        "de": [
+          "secretaire-comptable-a-80-100-canton-du-jura-porrentruy-494fd934"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42034",
       "externalId": "42034",
-      "slug": "juriste-h-f-a-60-canton-du-jura-delemont-52728c0f",
+      "slug": "jurist-m-f-al-60-canton-du-jura-delemont-52728c0f",
       "slugByLocale": {
         "fr": "juriste-h-f-a-60-canton-du-jura-delemont-52728c0f",
-        "it": "juriste-h-f-a-60-canton-du-jura-delemont-52728c0f",
-        "en": "juriste-h-f-a-60-canton-du-jura-delemont-52728c0f",
-        "de": "juriste-h-f-a-60-canton-du-jura-delemont-52728c0f"
+        "it": "jurist-m-f-al-60-canton-du-jura-delemont-52728c0f",
+        "en": "jurist-m-f-at-60-canton-du-jura-delemont-52728c0f",
+        "de": "jurist-m-w-bei-60-canton-du-jura-delemont-52728c0f"
       },
       "slugDisambiguator": "52728c0f",
       "company": "Canton du Jura",
@@ -533,17 +599,28 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:44.660Z"
+      "firstSeenAt": "2026-12-24T10:52:44.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juriste-h-f-a-60-canton-du-jura-delemont-52728c0f"
+        ],
+        "en": [
+          "juriste-h-f-a-60-canton-du-jura-delemont-52728c0f"
+        ],
+        "de": [
+          "juriste-h-f-a-60-canton-du-jura-delemont-52728c0f"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42033",
       "externalId": "42033",
-      "slug": "collaborateur-scientifique-charge-de-projet-h-f-a-80-100-contrat-de-duree-determinee-jusqu-d65ebe7a",
+      "slug": "collaboratore-scientifico-responsabile-del-progetto-m-f-a-80-100-contratto-di-termine-fino-al-31-dicembre-2031-d65ebe7a",
       "slugByLocale": {
         "fr": "collaborateur-scientifique-charge-de-projet-h-f-a-80-100-contrat-de-duree-determinee-jusqu-d65ebe7a",
-        "it": "collaborateur-scientifique-charge-de-projet-h-f-a-80-100-contrat-de-duree-determinee-jusqu-d65ebe7a",
-        "en": "collaborateur-scientifique-charge-de-projet-h-f-a-80-100-contrat-de-duree-determinee-jusqu-d65ebe7a",
-        "de": "collaborateur-scientifique-charge-de-projet-h-f-a-80-100-contrat-de-duree-determinee-jusqu-d65ebe7a"
+        "it": "collaboratore-scientifico-responsabile-del-progetto-m-f-a-80-100-contratto-di-termine-fino-al-31-dicembre-2031-d65ebe7a",
+        "en": "scientific-collaborator-in-charge-of-project-m-f-at-80-100-term-contract-until-31-december-2031-canton-du-jura-d65ebe7a",
+        "de": "wissenschaftlicher-mitarbeiter-verantwortlich-fur-das-projekt-m-w-zu-80-100-befristung-bis-31-dezember-2031-d65ebe7a"
       },
       "slugDisambiguator": "d65ebe7a",
       "company": "Canton du Jura",
@@ -609,17 +686,28 @@
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:43.175Z"
+      "firstSeenAt": "2026-12-24T10:52:43.175Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-scientifique-charge-de-projet-h-f-a-80-100-contrat-de-duree-determinee-jusqu-d65ebe7a"
+        ],
+        "en": [
+          "collaborateur-scientifique-charge-de-projet-h-f-a-80-100-contrat-de-duree-determinee-jusqu-d65ebe7a"
+        ],
+        "de": [
+          "collaborateur-scientifique-charge-de-projet-h-f-a-80-100-contrat-de-duree-determinee-jusqu-d65ebe7a"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42032",
       "externalId": "42032",
-      "slug": "technicien-h-f-de-maintenance-ees-a-80-100-canton-du-jura-delemont-7a4b737f",
+      "slug": "tecnico-di-manutenzione-m-f-80-100-ees-canton-du-jura-delemont-7a4b737f",
       "slugByLocale": {
         "fr": "technicien-h-f-de-maintenance-ees-a-80-100-canton-du-jura-delemont-7a4b737f",
-        "it": "technicien-h-f-de-maintenance-ees-a-80-100-canton-du-jura-delemont-7a4b737f",
+        "it": "tecnico-di-manutenzione-m-f-80-100-ees-canton-du-jura-delemont-7a4b737f",
         "en": "technicien-h-f-de-maintenance-ees-a-80-100-canton-du-jura-delemont-7a4b737f",
-        "de": "technicien-h-f-de-maintenance-ees-a-80-100-canton-du-jura-delemont-7a4b737f"
+        "de": "wartungstechniker-m-w-80-100-ees-canton-du-jura-delemont-7a4b737f"
       },
       "slugDisambiguator": "7a4b737f",
       "company": "Canton du Jura",
@@ -685,7 +773,15 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:41.657Z"
+      "firstSeenAt": "2026-12-24T10:52:41.657Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-h-f-de-maintenance-ees-a-80-100-canton-du-jura-delemont-7a4b737f"
+        ],
+        "de": [
+          "technicien-h-f-de-maintenance-ees-a-80-100-canton-du-jura-delemont-7a4b737f"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42028",
@@ -766,12 +862,12 @@
     {
       "id": "canton-du-jura-42013",
       "externalId": "42013",
-      "slug": "agent-d-exploitation-batiment-iv-h-f-a-80-100-canton-du-jura-porrentruy-4c5c8101",
+      "slug": "operazioni-edili-ufficiale-iv-m-f-a-80-100-canton-du-jura-porrentruy-4c5c8101",
       "slugByLocale": {
         "fr": "agent-d-exploitation-batiment-iv-h-f-a-80-100-canton-du-jura-porrentruy-4c5c8101",
-        "it": "agent-d-exploitation-batiment-iv-h-f-a-80-100-canton-du-jura-porrentruy-4c5c8101",
-        "en": "agent-d-exploitation-batiment-iv-h-f-a-80-100-canton-du-jura-porrentruy-4c5c8101",
-        "de": "agent-d-exploitation-batiment-iv-h-f-a-80-100-canton-du-jura-porrentruy-4c5c8101"
+        "it": "operazioni-edili-ufficiale-iv-m-f-a-80-100-canton-du-jura-porrentruy-4c5c8101",
+        "en": "building-operations-officer-iv-m-f-at-80-100-canton-du-jura-porrentruy-4c5c8101",
+        "de": "building-operations-officer-iv-m-w-bei-80-100-canton-du-jura-porrentruy-4c5c8101"
       },
       "slugDisambiguator": "4c5c8101",
       "company": "Canton du Jura",
@@ -837,17 +933,28 @@
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:38.653Z"
+      "firstSeenAt": "2026-12-24T10:52:38.653Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-d-exploitation-batiment-iv-h-f-a-80-100-canton-du-jura-porrentruy-4c5c8101"
+        ],
+        "en": [
+          "agent-d-exploitation-batiment-iv-h-f-a-80-100-canton-du-jura-porrentruy-4c5c8101"
+        ],
+        "de": [
+          "agent-d-exploitation-batiment-iv-h-f-a-80-100-canton-du-jura-porrentruy-4c5c8101"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42012",
       "externalId": "42012",
-      "slug": "agent-d-exploitation-batiment-iii-h-f-a-80-100-canton-du-jura-porrentruy-fb658367",
+      "slug": "operazioni-edili-ufficiale-iii-m-f-a-80-100-canton-du-jura-porrentruy-fb658367",
       "slugByLocale": {
         "fr": "agent-d-exploitation-batiment-iii-h-f-a-80-100-canton-du-jura-porrentruy-fb658367",
-        "it": "agent-d-exploitation-batiment-iii-h-f-a-80-100-canton-du-jura-porrentruy-fb658367",
-        "en": "agent-d-exploitation-batiment-iii-h-f-a-80-100-canton-du-jura-porrentruy-fb658367",
-        "de": "agent-d-exploitation-batiment-iii-h-f-a-80-100-canton-du-jura-porrentruy-fb658367"
+        "it": "operazioni-edili-ufficiale-iii-m-f-a-80-100-canton-du-jura-porrentruy-fb658367",
+        "en": "building-operations-officer-iii-m-f-at-80-100-canton-du-jura-porrentruy-fb658367",
+        "de": "building-operations-officer-iii-m-w-bei-80-100-canton-du-jura-porrentruy-fb658367"
       },
       "slugDisambiguator": "fb658367",
       "company": "Canton du Jura",
@@ -913,7 +1020,18 @@
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:37.159Z"
+      "firstSeenAt": "2026-12-24T10:52:37.159Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-d-exploitation-batiment-iii-h-f-a-80-100-canton-du-jura-porrentruy-fb658367"
+        ],
+        "en": [
+          "agent-d-exploitation-batiment-iii-h-f-a-80-100-canton-du-jura-porrentruy-fb658367"
+        ],
+        "de": [
+          "agent-d-exploitation-batiment-iii-h-f-a-80-100-canton-du-jura-porrentruy-fb658367"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42006",
@@ -998,8 +1116,8 @@
       "slugByLocale": {
         "fr": "stagiaires-heg-a-50-canton-du-jura-delemont-084058cd",
         "it": "stagiaires-heg-a-50-canton-du-jura-delemont-084058cd",
-        "en": "stagiaires-heg-a-50-canton-du-jura-delemont-084058cd",
-        "de": "stagiaires-heg-a-50-canton-du-jura-delemont-084058cd"
+        "en": "50-heg-trainees-canton-du-jura-delemont-084058cd",
+        "de": "50-heg-auszubildende-canton-du-jura-delemont-084058cd"
       },
       "slugDisambiguator": "084058cd",
       "company": "Canton du Jura",
@@ -1065,17 +1183,25 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:34.151Z"
+      "firstSeenAt": "2026-12-24T10:52:34.151Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "stagiaires-heg-a-50-canton-du-jura-delemont-084058cd"
+        ],
+        "de": [
+          "stagiaires-heg-a-50-canton-du-jura-delemont-084058cd"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42004",
       "externalId": "42004",
-      "slug": "stagiaire-heg-en-informatique-de-gestion-a-50-canton-du-jura-delemont-55036161",
+      "slug": "formazione-heg-nella-gestione-it-al-50-canton-du-jura-delemont-55036161",
       "slugByLocale": {
         "fr": "stagiaire-heg-en-informatique-de-gestion-a-50-canton-du-jura-delemont-55036161",
-        "it": "stagiaire-heg-en-informatique-de-gestion-a-50-canton-du-jura-delemont-55036161",
-        "en": "stagiaire-heg-en-informatique-de-gestion-a-50-canton-du-jura-delemont-55036161",
-        "de": "stagiaire-heg-en-informatique-de-gestion-a-50-canton-du-jura-delemont-55036161"
+        "it": "formazione-heg-nella-gestione-it-al-50-canton-du-jura-delemont-55036161",
+        "en": "heg-trainee-in-management-it-at-50-canton-du-jura-delemont-55036161",
+        "de": "heg-trainee-im-management-it-bei-50-canton-du-jura-delemont-55036161"
       },
       "slugDisambiguator": "55036161",
       "company": "Canton du Jura",
@@ -1141,7 +1267,18 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:32.673Z"
+      "firstSeenAt": "2026-12-24T10:52:32.673Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-heg-en-informatique-de-gestion-a-50-canton-du-jura-delemont-55036161"
+        ],
+        "en": [
+          "stagiaire-heg-en-informatique-de-gestion-a-50-canton-du-jura-delemont-55036161"
+        ],
+        "de": [
+          "stagiaire-heg-en-informatique-de-gestion-a-50-canton-du-jura-delemont-55036161"
+        ]
+      }
     },
     {
       "id": "canton-du-jura-42000",
@@ -1151,7 +1288,7 @@
         "fr": "aspirants-h-f-ecole-2028-2029-canton-du-jura-delemont-eb88f632",
         "it": "aspirants-h-f-ecole-2028-2029-canton-du-jura-delemont-eb88f632",
         "en": "aspirants-h-f-ecole-2028-2029-canton-du-jura-delemont-eb88f632",
-        "de": "aspirants-h-f-ecole-2028-2029-canton-du-jura-delemont-eb88f632"
+        "de": "aspiranten-m-w-schule-2028-2029-canton-du-jura-delemont-eb88f632"
       },
       "slugDisambiguator": "eb88f632",
       "company": "Canton du Jura",
@@ -1217,7 +1354,12 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:52:31.227Z"
+      "firstSeenAt": "2026-12-24T10:52:31.227Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "aspirants-h-f-ecole-2028-2029-canton-du-jura-delemont-eb88f632"
+        ]
+      }
     }
   ]
 }

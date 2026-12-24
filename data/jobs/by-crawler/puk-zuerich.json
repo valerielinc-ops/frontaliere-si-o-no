@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "puk-zuerich-ce573901194d",
-      "slug": "verantwortliche-verantwortlichen-qualitats-e-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich",
+      "slug": "persone-responsabili-persone-responsabili-della-qualita-e-della-gestione-del-rischio-inclusa-ics-qrm-psychiatrische",
       "slugByLocale": {
         "de": "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-puk-zuerich",
-        "it": "verantwortliche-verantwortlichen-qualitats-e-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich",
-        "en": "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich",
-        "fr": "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich"
+        "it": "persone-responsabili-persone-responsabili-della-qualita-e-della-gestione-del-rischio-inclusa-ics-qrm-psychiatrische",
+        "en": "responsible-responsible-quality-and-risk-management-including-iks-qrm-psychiatrische-universitatsklinik-zurich-zurich",
+        "fr": "gestion-responsable-de-la-qualite-et-des-risques-y-compris-l-iks-qrm-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -61,17 +61,27 @@
       "pensum": "80%",
       "previousSlugsByLocale": {
         "it": [
-          "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-puk-zuerich"
+          "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-puk-zuerich",
+          "verantwortliche-verantwortlichen-qualitats-e-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich"
         ],
         "en": [
-          "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-puk-zuerich"
+          "verantwortliche-verantwortlichen-qualitats-e-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich",
+          "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-puk-zuerich",
+          "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich"
         ],
         "fr": [
-          "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-puk-zuerich"
+          "verantwortliche-verantwortlichen-qualitats-e-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich",
+          "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-puk-zuerich",
+          "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich"
+        ],
+        "de": [
+          "verantwortliche-verantwortlichen-qualitats-e-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich"
         ]
       },
       "previousSlugs": [
-        "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-puk-zuerich"
+        "verantwortliche-verantwortlichen-qualitats-e-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich",
+        "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-puk-zuerich",
+        "verantwortliche-verantwortlichen-qualitats-und-risikomanagement-inkl-iks-qrm-psychiatrische-universitatsklinik-zurich"
       ],
       "salaryMin": 90500,
       "salaryMax": 128000,
@@ -471,7 +481,7 @@
       "slugByLocale": {
         "it": "social-worker-in-education-maia-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "social-worker-in-education-maia-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-puk-zuerich-rheinau",
+        "de": "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-psychiatrische-universitatsklinik-zurich-rheinau",
         "fr": "travailleur-social-dans-l-education-maia-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -522,7 +532,7 @@
       "pensum": "50%",
       "previousSlugsByLocale": {
         "de": [
-          "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-psychiatrische-universitatsklinik-zurich-rheinau"
+          "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-puk-zuerich-rheinau"
         ],
         "it": [
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-puk-zuerich-rheinau",
@@ -1140,7 +1150,7 @@
       "slugByLocale": {
         "it": "psicologo-a-post-laurea-pg-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "postgraduate-pg-psychologist-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "postgraduierte-pg-psychologin-psychologen-puk-zuerich-rheinau",
+        "de": "postgraduierte-pg-psychologin-psychologen-psychiatrische-universitatsklinik-zurich-rheinau",
         "fr": "psychologue-s-de-troisieme-cycle-pg-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1190,7 +1200,7 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "postgraduierte-pg-psychologin-psychologen-psychiatrische-universitatsklinik-zurich-rheinau"
+          "postgraduierte-pg-psychologin-psychologen-puk-zuerich-rheinau"
         ],
         "it": [
           "postgraduierte-pg-psychologin-psychologen-puk-zuerich-rheinau"
@@ -1203,8 +1213,7 @@
         ]
       },
       "previousSlugs": [
-        "postgraduierte-pg-psychologin-psychologen-puk-zuerich-rheinau",
-        "postgraduierte-pg-psychologin-psychologen-psychiatrische-universitatsklinik-zurich-rheinau"
+        "postgraduierte-pg-psychologin-psychologen-puk-zuerich-rheinau"
       ],
       "firstSeenAt": "2026-12-18T23:37:18.087Z",
       "salaryMin": 90500,
@@ -2559,7 +2568,7 @@
       "slugByLocale": {
         "it": "pedagoga-del-discorso-peech-pedagogue-psychiatrische-universitatsklinik-zurich-mannedorf",
         "en": "speech-pedagogue-speech-pedagogue-psychiatrische-universitatsklinik-zurich-mannedorf",
-        "de": "logopadin-logopaden-puk-zuerich-mannedorf",
+        "de": "logopadin-logopaden-psychiatrische-universitatsklinik-zurich-mannedorf",
         "fr": "pedagogue-pedagogue-du-discours-psychiatrische-universitatsklinik-zurich-mannedorf"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -2610,7 +2619,7 @@
       "pensum": "30%",
       "previousSlugsByLocale": {
         "de": [
-          "logopadin-logopaden-psychiatrische-universitatsklinik-zurich-mannedorf"
+          "logopadin-logopaden-puk-zuerich-mannedorf"
         ],
         "it": [
           "logopadin-logopaden-puk-zuerich-mannedorf"
@@ -2623,8 +2632,7 @@
         ]
       },
       "previousSlugs": [
-        "logopadin-logopaden-puk-zuerich-mannedorf",
-        "logopadin-logopaden-psychiatrische-universitatsklinik-zurich-mannedorf"
+        "logopadin-logopaden-puk-zuerich-mannedorf"
       ],
       "firstSeenAt": "2026-11-27T21:22:44.964Z",
       "salaryMin": 90500,
@@ -2831,7 +2839,7 @@
       "slugByLocale": {
         "it": "responsabile-gestione-oggetti-tecnologia-psychiatrische-universitatsklinik-zurich-zurich-7ab6dd9513",
         "en": "head-of-object-management-technology-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "leiterin-leiter-objektmanagement-technik-puk-zuerich-zurich",
+        "de": "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich",
         "fr": "responsable-de-la-gestion-des-objets-technologie-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -2882,7 +2890,7 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich"
+          "leiterin-leiter-objektmanagement-technik-puk-zuerich-zurich"
         ],
         "it": [
           "leiterin-leiter-objektmanagement-technik-puk-zuerich-zurich",
@@ -2897,8 +2905,7 @@
       },
       "previousSlugs": [
         "leiterin-leiter-objektmanagement-technik-puk-zuerich-zurich",
-        "responsabile-gestione-oggetti-tecnologia-psychiatrische-universitatsklinik-zurich-zurich",
-        "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich"
+        "responsabile-gestione-oggetti-tecnologia-psychiatrische-universitatsklinik-zurich-zurich"
       ],
       "firstSeenAt": "2026-10-26T21:31:13.914Z",
       "salaryMin": 122500,
@@ -3552,7 +3559,7 @@
       "slugByLocale": {
         "it": "terapeuta-d-arte-terapeuta-d-arte-in-formazione-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "art-therapist-art-therapist-in-training-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau",
+        "de": "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau",
         "fr": "art-therapeute-art-therapeute-en-formation-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -3603,7 +3610,7 @@
       "pensum": "50%",
       "previousSlugsByLocale": {
         "de": [
-          "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
+          "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau"
         ],
         "it": [
           "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau",
@@ -3828,7 +3835,7 @@
       "slugByLocale": {
         "it": "capogruppo-come-formatrice-formatore-professionale-asilo-nido-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "group-leader-group-leader-as-vocational-trainer-vocational-trainer-creche-psychiatrische-universitatsklinik-zurich",
-        "de": "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-puk-zuerich",
+        "de": "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich",
         "fr": "chef-de-groupe-chef-de-groupe-formateur-professionnel-formateur-professionnel-creche-psychiatrische-universitatsklinik"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -3879,7 +3886,7 @@
       "pensum": "80%",
       "previousSlugsByLocale": {
         "de": [
-          "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich"
+          "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-puk-zuerich"
         ],
         "it": [
           "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-puk-zuerich",
@@ -4109,7 +4116,7 @@
       "slugByLocale": {
         "it": "assistenza-specialistica-educazione-sociale-psychiatrische-universitatsklinik-zurich-mannedorf",
         "en": "specialist-care-social-education-psychiatrische-universitatsklinik-zurich-mannedorf",
-        "de": "fachperson-pflege-sozialpadagogik-puk-zuerich-mannedorf",
+        "de": "fachperson-pflege-sozialpadagogik-psychiatrische-universitatsklinik-zurich-mannedorf",
         "fr": "soins-specialises-education-sociale-psychiatrische-universitatsklinik-zurich-mannedorf"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4160,7 +4167,7 @@
       "pensum": "60%",
       "previousSlugsByLocale": {
         "de": [
-          "fachperson-pflege-sozialpadagogik-psychiatrische-universitatsklinik-zurich-mannedorf"
+          "fachperson-pflege-sozialpadagogik-puk-zuerich-mannedorf"
         ],
         "it": [
           "fachperson-pflege-sozialpadagogik-puk-zuerich-mannedorf",
@@ -4204,7 +4211,7 @@
       "slugByLocale": {
         "it": "terapia-professionale-assistita-da-cavalli-psychiatrische-universitatsklinik-zurich-mannedorf",
         "en": "professional-horse-assisted-therapy-psychiatrische-universitatsklinik-zurich-mannedorf",
-        "de": "fachperson-pferdegestutzte-therapie-puk-zuerich-mannedorf",
+        "de": "fachperson-pferdegestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf",
         "fr": "therapie-professionnelle-assistee-par-cheval-psychiatrische-universitatsklinik-zurich-mannedorf"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4255,7 +4262,7 @@
       "pensum": "40%",
       "previousSlugsByLocale": {
         "de": [
-          "fachperson-pferdegestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
+          "fachperson-pferdegestutzte-therapie-puk-zuerich-mannedorf"
         ],
         "it": [
           "fachperson-pferdegestutzte-therapie-puk-zuerich-mannedorf",
@@ -4868,7 +4875,7 @@
       "slugByLocale": {
         "it": "responsabile-i-della-pianificazione-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "dispatcher-s-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "disponentin-disponenten-puk-zuerich-rheinau",
+        "de": "disponentin-disponenten-psychiatrische-universitatsklinik-zurich-rheinau",
         "fr": "gestionnaire-gestionnaires-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4919,7 +4926,7 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "disponentin-disponenten-psychiatrische-universitatsklinik-zurich-rheinau"
+          "disponentin-disponenten-puk-zuerich-rheinau"
         ],
         "it": [
           "disponentin-disponenten-puk-zuerich-rheinau",
@@ -5430,7 +5437,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-centro-per-la-depressione-e-i-disturbi-d-ansia-psychiatrische",
         "en": "dipl-nursing-specialist-center-for-depression-and-anxiety-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-puk",
+        "de": "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-psychiatrische-universitatsklinik-zurich",
         "fr": "dipl-specialiste-des-soins-infirmiers-centre-de-depression-et-d-anxiete-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5481,7 +5488,7 @@
       "pensum": "80%",
       "previousSlugsByLocale": {
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-psychiatrische-universitatsklinik-zurich"
+          "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-puk"
         ],
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-puk",
@@ -5817,7 +5824,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-specializzazione-demenza-delirium-e-psicosi-acute-psychiatrische",
         "en": "dipl-nursing-specialist-focus-dementia-delirium-and-acute-psychosis-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk",
+        "de": "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-psychiatrische-universitatsklinik-zurich",
         "fr": "dipl-specialiste-des-soins-infirmiers-demence-delire-et-psychose-aigue-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5868,7 +5875,7 @@
       "pensum": "50%",
       "previousSlugsByLocale": {
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-psychiatrische-universitatsklinik-zurich"
+          "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk"
         ],
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk",
@@ -5883,8 +5890,7 @@
       },
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk",
-        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-e-akute-psychosen-psychiatrische-universitatsklinik-zurich",
-        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-psychiatrische-universitatsklinik-zurich"
+        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-e-akute-psychosen-psychiatrische-universitatsklinik-zurich"
       ],
       "firstSeenAt": "2026-10-29T21:24:59.417Z",
       "salaryMin": 90500,
@@ -6777,7 +6783,7 @@
       "slugByLocale": {
         "it": "gestione-della-terapia-assistita-da-animali-psychiatrische-universitatsklinik-zurich-mannedorf",
         "en": "management-of-animal-assisted-therapy-psychiatrische-universitatsklinik-zurich-mannedorf",
-        "de": "betriebsleitung-tiergestutzte-therapie-puk-zuerich-mannedorf",
+        "de": "betriebsleitung-tiergestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf",
         "fr": "prise-en-charge-des-therapies-assistees-par-des-animaux-psychiatrische-universitatsklinik-zurich-mannedorf"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -6828,7 +6834,7 @@
       "pensum": "60%",
       "previousSlugsByLocale": {
         "de": [
-          "betriebsleitung-tiergestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
+          "betriebsleitung-tiergestutzte-therapie-puk-zuerich-mannedorf"
         ],
         "it": [
           "betriebsleitung-tiergestutzte-therapie-puk-zuerich-mannedorf",
@@ -7057,7 +7063,7 @@
       "slugByLocale": {
         "it": "assistente-psicologo-assistente-psicologo-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "assistant-psychologist-assistant-psychologist-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau",
+        "de": "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau",
         "fr": "assistant-psychologue-assistant-psychologue-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -7108,7 +7114,7 @@
       "previousSlugsByLocale": {
         "de": [
           "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-c24fab34",
-          "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau"
+          "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau"
         ],
         "it": [
           "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau",

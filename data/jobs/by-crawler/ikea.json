@@ -2631,12 +2631,12 @@
     },
     {
       "id": "ikea-1fc486d9b5b8",
-      "slug": "addetto-a-alle-vendite-im-ikea-plan-order-point-bern-40-ikea-lyssach",
+      "slug": "impiegato-commerciale-presso-ikea-plan-order-point-berna-40-ikea-lyssach-bern",
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-im-ikea-plan-order-point-bern-40-ikea-ch",
-        "it": "addetto-a-alle-vendite-im-ikea-plan-order-point-bern-40-ikea-lyssach",
+        "it": "impiegato-commerciale-presso-ikea-plan-order-point-berna-40-ikea-lyssach-bern",
         "en": "mitarbeiter-in-verkauf-im-ikea-plan-order-point-bern-40-ikea-ch",
-        "fr": "mitarbeiter-in-verkauf-im-ikea-plan-order-point-bern-40-ikea-ch"
+        "fr": "employe-commercial-chez-ikea-plan-order-point-berne-40-ikea-lyssach-bern"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2683,10 +2683,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-verkauf-im-ikea-plan-order-point-bern-40-ikea-ch",
+          "addetto-a-alle-vendite-im-ikea-plan-order-point-bern-40-ikea-lyssach"
+        ],
+        "fr": [
+          "addetto-a-alle-vendite-im-ikea-plan-order-point-bern-40-ikea-lyssach",
           "mitarbeiter-in-verkauf-im-ikea-plan-order-point-bern-40-ikea-ch"
+        ],
+        "en": [
+          "addetto-a-alle-vendite-im-ikea-plan-order-point-bern-40-ikea-lyssach"
+        ],
+        "de": [
+          "addetto-a-alle-vendite-im-ikea-plan-order-point-bern-40-ikea-lyssach"
         ]
       },
       "previousSlugs": [
+        "addetto-a-alle-vendite-im-ikea-plan-order-point-bern-40-ikea-lyssach",
         "mitarbeiter-in-verkauf-im-ikea-plan-order-point-bern-40-ikea-ch"
       ],
       "salaryMin": 31000,
@@ -3013,12 +3025,12 @@
     },
     {
       "id": "ikea-6db32cf99741",
-      "slug": "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-spreitenbach",
+      "slug": "collaboratore-logistico-limitato-fino-al-30-06-2027-100-ikea-spreitenbach-aargau",
       "slugByLocale": {
         "de": "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-ch",
-        "it": "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-spreitenbach",
-        "en": "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-ch",
-        "fr": "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-ch"
+        "it": "collaboratore-logistico-limitato-fino-al-30-06-2027-100-ikea-spreitenbach-aargau",
+        "en": "logistics-collaborator-limited-until-30-06-2027-100-ikea-spreitenbach-aargau",
+        "fr": "collaborateur-logistique-limite-jusqu-au-30-06-2027-100-ikea-spreitenbach-aargau"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -3065,10 +3077,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-ch",
+          "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-spreitenbach"
+        ],
+        "en": [
+          "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-spreitenbach",
           "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-ch"
+        ],
+        "fr": [
+          "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-spreitenbach",
+          "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-ch"
+        ],
+        "de": [
+          "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-spreitenbach"
         ]
       },
       "previousSlugs": [
+        "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-spreitenbach",
         "mitabeiter-in-logistik-befristet-bis-30-06-2027-100-ikea-ch"
       ],
       "salaryMin": 62500,

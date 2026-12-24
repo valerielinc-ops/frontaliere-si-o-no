@@ -627,12 +627,12 @@
     },
     {
       "id": "kantonsspital-uri-fc753d373593",
-      "slug": "oberarztin-oberarzt-handchirurgie-w-m-d-60-100-kantonsspital-uri-altdorf",
+      "slug": "chirurgia-a-mano-superiore-m-f-d-60-100-kantonsspital-uri-altdorf",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-handchirurgie-w-m-d-60-100-kantonsspital-uri-altdorf",
-        "it": "oberarztin-oberarzt-handchirurgie-w-m-d-60-100-kantonsspital-uri-altdorf",
-        "en": "oberarztin-oberarzt-handchirurgie-w-m-d-60-100-kantonsspital-uri-altdorf",
-        "fr": "oberarztin-oberarzt-handchirurgie-w-m-d-60-100-kantonsspital-uri-altdorf"
+        "it": "chirurgia-a-mano-superiore-m-f-d-60-100-kantonsspital-uri-altdorf",
+        "en": "senior-physician-superior-hand-surgery-m-f-d-60-100-kantonsspital-uri-altdorf",
+        "fr": "medecin-principal-chirurgie-de-la-main-superieure-h-f-d-60-100-kantonsspital-uri-altdorf"
       },
       "company": "Kantonsspital Uri",
       "companyKey": "kantonsspital-uri",
@@ -694,7 +694,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T10:37:26.281Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:37:26.281Z"
+      "firstSeenAt": "2026-12-24T10:37:26.281Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-handchirurgie-w-m-d-60-100-kantonsspital-uri-altdorf"
+        ],
+        "en": [
+          "oberarztin-oberarzt-handchirurgie-w-m-d-60-100-kantonsspital-uri-altdorf"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-handchirurgie-w-m-d-60-100-kantonsspital-uri-altdorf"
+        ]
+      }
     },
     {
       "id": "kantonsspital-uri-eb3cfbf27411",

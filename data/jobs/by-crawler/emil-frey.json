@@ -2137,9 +2137,9 @@
     },
     {
       "id": "emil-frey-3ab85ece1e20",
-      "slug": "sfoglia-la-mappa-emil-frey-lausanne-lugano",
+      "slug": "driver-logistici-emil-frey-lausanne-lugano",
       "slugByLocale": {
-        "it": "sfoglia-la-mappa-emil-frey-lausanne-lugano",
+        "it": "driver-logistici-emil-frey-lausanne-lugano",
         "en": "chauffeur-locique-emil-frey-lausanne-lugano",
         "de": "logistic-driver-emil-frey-lausanne-lugano",
         "fr": "chauffeur-logistique-emil-frey-lausanne-lugano"
@@ -2187,6 +2187,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "sfoglia-la-mappa-emil-frey-lausanne-lugano",
         "chauffeur-logistique-emil-frey-lausanne-lugano",
         "logistic-driver-emil-frey-lausanne-lugano",
         "logistic-driver-wie-gemacht-fur-rentner-innen-emil-frey-lausanne-lugano"
@@ -2195,17 +2196,21 @@
         "it": [
           "chauffeur-logistique-emil-frey-lausanne-lugano",
           "logistic-driver-emil-frey-lausanne-lugano",
-          "logistic-driver-wie-gemacht-fur-rentner-innen-emil-frey-lausanne-lugano"
+          "logistic-driver-wie-gemacht-fur-rentner-innen-emil-frey-lausanne-lugano",
+          "sfoglia-la-mappa-emil-frey-lausanne-lugano"
         ],
         "en": [
+          "sfoglia-la-mappa-emil-frey-lausanne-lugano",
           "chauffeur-logistique-emil-frey-lausanne-lugano",
           "logistic-driver-wie-gemacht-fur-rentner-innen-emil-frey-lausanne-lugano"
         ],
         "de": [
+          "sfoglia-la-mappa-emil-frey-lausanne-lugano",
           "chauffeur-logistique-emil-frey-lausanne-lugano",
           "logistic-driver-wie-gemacht-fur-rentner-innen-emil-frey-lausanne-lugano"
         ],
         "fr": [
+          "sfoglia-la-mappa-emil-frey-lausanne-lugano",
           "logistic-driver-wie-gemacht-fur-rentner-innen-emil-frey-lausanne-lugano"
         ]
       },
@@ -7557,12 +7562,12 @@
     },
     {
       "id": "emil-frey-995b0691fe07",
-      "slug": "sachbearbeiter-in-accounting-60-70-emil-frey-glattbrugg",
+      "slug": "responsabile-contabile-60-70-emil-frey-glattbrugg",
       "slugByLocale": {
         "de": "sachbearbeiter-in-accounting-60-70-emil-frey-glattbrugg",
-        "it": "sachbearbeiter-in-accounting-60-70-emil-frey-glattbrugg",
-        "en": "sachbearbeiter-in-accounting-60-70-emil-frey-glattbrugg",
-        "fr": "sachbearbeiter-in-accounting-60-70-emil-frey-glattbrugg"
+        "it": "responsabile-contabile-60-70-emil-frey-glattbrugg",
+        "en": "accounting-officer-60-70-emil-frey-glattbrugg",
+        "fr": "comptable-60-70-emil-frey-glattbrugg"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7624,7 +7629,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T09:12:36.493Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:12:36.493Z"
+      "firstSeenAt": "2026-12-24T09:12:36.493Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-accounting-60-70-emil-frey-glattbrugg"
+        ],
+        "en": [
+          "sachbearbeiter-in-accounting-60-70-emil-frey-glattbrugg"
+        ],
+        "fr": [
+          "sachbearbeiter-in-accounting-60-70-emil-frey-glattbrugg"
+        ]
+      }
     },
     {
       "id": "emil-frey-46f2dd4e91a8",
@@ -7632,7 +7648,7 @@
       "slugByLocale": {
         "de": "fleet-controlling-specialist-60-emil-frey-glattbrugg",
         "it": "fleet-controlling-specialist-60-emil-frey-glattbrugg",
-        "en": "fleet-controlling-specialist-60-emil-frey-glattbrugg",
+        "en": "quality-assurance-specialist-60-emil-frey-glattbrugg",
         "fr": "fleet-controlling-specialist-60-emil-frey-glattbrugg"
       },
       "company": "Emil Frey",
@@ -7695,7 +7711,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T09:12:36.469Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:12:36.469Z"
+      "firstSeenAt": "2026-12-24T09:12:36.469Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "fleet-controlling-specialist-60-emil-frey-glattbrugg"
+        ]
+      }
     },
     {
       "id": "emil-frey-2b9a5566c6e2",

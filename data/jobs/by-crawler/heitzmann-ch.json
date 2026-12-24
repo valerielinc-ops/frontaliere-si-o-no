@@ -88,12 +88,12 @@
     },
     {
       "id": "heitzmann-ch-933c9de2c87c",
-      "slug": "servicetechniker-m-w-d-heitzmann-ag-schachen",
+      "slug": "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
       "slugByLocale": {
         "de": "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
-        "it": "servicetechniker-m-w-d-heitzmann-ag-schachen",
-        "en": "servicetechniker-m-w-heitzmann-ag-schachen",
-        "fr": "servicetechniker-m-w-heitzmann-ag-schachen"
+        "it": "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
+        "en": "service-technician-m-f-heitzmann-ag-6105-schachen-luzern",
+        "fr": "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern"
       },
       "company": "Heitzmann AG",
       "companyKey": "heitzmann-ch",
@@ -142,20 +142,17 @@
       "previousSlugs": [
         "servicetechniker-m-w-d-heitzmann-ag-schachen",
         "servicetechniker-m-w-heitzmann-ag-schachen",
-        "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
-        "service-technician-m-f-heitzmann-ag-6105-schachen-luzern",
-        "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern",
         "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
-          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
+          "servicetechniker-m-w-d-heitzmann-ag-schachen"
         ],
         "en": [
           "servicetechniker-m-w-d-heitzmann-ag-schachen",
-          "service-technician-m-f-heitzmann-ag-6105-schachen-luzern",
-          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
+          "servicetechniker-m-w-heitzmann-ag-schachen"
         ],
         "de": [
           "servicetechniker-m-w-d-heitzmann-ag-schachen",
@@ -163,8 +160,8 @@
         ],
         "fr": [
           "servicetechniker-m-w-d-heitzmann-ag-schachen",
-          "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern",
-          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
+          "servicetechniker-m-w-heitzmann-ag-schachen"
         ]
       },
       "salaryMin": 75000,

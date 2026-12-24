@@ -5618,7 +5618,7 @@
       "slugByLocale": {
         "it": "psicologo-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
         "en": "psychologist-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
-        "de": "psychologe-m-w-d-60-80-lups-hochdorf",
+        "de": "psychologe-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf",
         "fr": "psychologue-h-f-d-60-80-luzerner-psychiatrie-lups-hochdorf"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
@@ -5664,7 +5664,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "psychologe-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf"
+          "psychologe-m-w-d-60-80-lups-hochdorf"
         ],
         "it": [
           "psychologe-m-w-d-60-80-lups-hochdorf"
@@ -5677,8 +5677,7 @@
         ]
       },
       "previousSlugs": [
-        "psychologe-m-w-d-60-80-lups-hochdorf",
-        "psychologe-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf"
+        "psychologe-m-w-d-60-80-lups-hochdorf"
       ],
       "firstSeenAt": "2026-12-22T21:27:52.551Z",
       "salaryMin": 68400,
@@ -5705,7 +5704,7 @@
       "slugByLocale": {
         "it": "assistente-medico-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
         "en": "assistant-doctor-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
-        "de": "assistenzarztin-m-w-d-60-80-lups-hochdorf",
+        "de": "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf",
         "fr": "assistant-medecin-h-f-d-60-80-luzerner-psychiatrie-lups-hochdorf"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
@@ -5751,7 +5750,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf"
+          "assistenzarztin-m-w-d-60-80-lups-hochdorf"
         ],
         "it": [
           "assistenzarztin-m-w-d-60-80-lups-hochdorf",
@@ -5872,12 +5871,12 @@
     },
     {
       "id": "lups-126f1bf7e01c",
-      "slug": "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
+      "slug": "sub-assistante-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
       "slugByLocale": {
         "de": "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens",
-        "it": "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
-        "en": "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens",
-        "fr": "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens"
+        "it": "sub-assistante-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
+        "en": "sub-assistant-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
+        "fr": "sous-assistant-h-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
       "companyKey": "lups",
@@ -5924,10 +5923,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens",
+          "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
+        ],
+        "en": [
+          "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
           "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens"
+        ],
+        "fr": [
+          "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
+          "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens"
+        ],
+        "de": [
+          "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
         ]
       },
       "previousSlugs": [
+        "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
         "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens"
       ],
       "salaryMin": 85500,

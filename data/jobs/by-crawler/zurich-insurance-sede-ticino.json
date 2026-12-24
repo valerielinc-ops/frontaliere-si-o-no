@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1381007557",
-      "slug": "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich",
+      "slug": "specialista-in-sinistri-uvg-e-ktg-nelle-richieste-di-sinistro-dei-dipendenti-de-fr-it-m-f-d-zurich-insurance-1381007557",
       "slugByLocale": {
         "de": "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede",
-        "it": "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich",
-        "en": "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich-1381007557",
-        "fr": "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich-1381007557"
+        "it": "specialista-in-sinistri-uvg-e-ktg-nelle-richieste-di-sinistro-dei-dipendenti-de-fr-it-m-f-d-zurich-insurance-1381007557",
+        "en": "damage-specialist-uvg-and-ktg-in-employee-damage-de-fr-it-m-f-d-zurich-insurance-zurich-1381007557",
+        "fr": "specialiste-des-dommages-uvg-et-ktg-en-dommages-aux-employes-de-fr-it-h-f-d-zurich-insurance-zurich-1381007557"
       },
       "slugDisambiguator": "1381007557",
       "company": "Zurich Insurance",
@@ -59,17 +59,27 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede"
+          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede",
+          "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich"
         ],
         "en": [
-          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede"
+          "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich",
+          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede",
+          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich-1381007557"
         ],
         "fr": [
-          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede"
+          "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich",
+          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede",
+          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich-1381007557"
+        ],
+        "de": [
+          "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich"
         ]
       },
       "previousSlugs": [
-        "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede"
+        "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich",
+        "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede",
+        "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich-1381007557"
       ],
       "salaryMin": 76000,
       "salaryMax": 113500,

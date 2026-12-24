@@ -87,12 +87,12 @@
     },
     {
       "id": "le-team-f000b65627c8",
-      "slug": "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656",
+      "slug": "cfc-mason-e-specializzato-in-ingegneria-civile-m-f-d-le-team-sa-yverdon-les-bains-f000b656",
       "slugByLocale": {
         "fr": "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656",
-        "it": "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656",
-        "en": "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656",
-        "de": "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656"
+        "it": "cfc-mason-e-specializzato-in-ingegneria-civile-m-f-d-le-team-sa-yverdon-les-bains-f000b656",
+        "en": "mason-ne-cfc-specializing-in-civil-engineering-m-f-d-le-team-sa-yverdon-les-bains-f000b656",
+        "de": "mason-ne-cfc-spezialisiert-auf-bauingenieurwesen-m-w-d-le-team-sa-yverdon-les-bains-f000b656"
       },
       "slugDisambiguator": "f000b656",
       "company": "le team sa",
@@ -155,16 +155,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:57:15.042Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:57:15.042Z"
+      "firstSeenAt": "2026-12-24T09:57:15.042Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656"
+        ],
+        "en": [
+          "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656"
+        ],
+        "de": [
+          "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656"
+        ]
+      }
     },
     {
       "id": "le-team-83215e2cf3cf",
-      "slug": "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c",
+      "slug": "muratore-capo-squadra-edilizia-m-f-d-edilizia-le-team-sa-yverdon-les-bains-83215e2c",
       "slugByLocale": {
         "fr": "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c",
-        "it": "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c",
-        "en": "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c",
-        "de": "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c"
+        "it": "muratore-capo-squadra-edilizia-m-f-d-edilizia-le-team-sa-yverdon-les-bains-83215e2c",
+        "en": "chief-team-mason-building-m-f-d-le-team-sa-yverdon-les-bains-83215e2c",
+        "de": "chief-team-mason-building-m-w-d-le-team-sa-yverdon-les-bains-83215e2c"
       },
       "slugDisambiguator": "83215e2c",
       "company": "le team sa",
@@ -227,7 +238,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:57:15.042Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:57:15.042Z"
+      "firstSeenAt": "2026-12-24T09:57:15.042Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c"
+        ],
+        "en": [
+          "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c"
+        ],
+        "de": [
+          "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c"
+        ]
+      }
     },
     {
       "id": "le-team-8a63f36d10bb",
@@ -235,8 +257,8 @@
       "slugByLocale": {
         "fr": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d",
         "it": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d",
-        "en": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d",
-        "de": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
+        "en": "mason-ne-cfc-building-m-f-d-le-team-sa-yverdon-les-bains-8a63f36d",
+        "de": "freimaurer-ne-cfc-building-m-w-d-le-team-sa-yverdon-les-bains-8a63f36d"
       },
       "slugDisambiguator": "8a63f36d",
       "company": "le team sa",
@@ -299,7 +321,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:57:15.041Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:57:15.041Z"
+      "firstSeenAt": "2026-12-24T09:57:15.041Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
+        ],
+        "de": [
+          "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
+        ]
+      }
     },
     {
       "id": "le-team-fb27e3ce8ed7",
@@ -307,8 +337,8 @@
       "slugByLocale": {
         "fr": "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce",
         "it": "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce",
-        "en": "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce",
-        "de": "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce"
+        "en": "mason-b-building-m-f-d-le-team-sa-yverdon-les-bains-fb27e3ce",
+        "de": "mason-b-gebaude-m-w-d-le-team-sa-yverdon-les-bains-fb27e3ce"
       },
       "slugDisambiguator": "fb27e3ce",
       "company": "le team sa",
@@ -371,7 +401,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:57:15.040Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:57:15.040Z"
+      "firstSeenAt": "2026-12-24T09:57:15.040Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce"
+        ],
+        "de": [
+          "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce"
+        ]
+      }
     },
     {
       "id": "le-team-828346f40194",
@@ -379,8 +417,8 @@
       "slugByLocale": {
         "fr": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4",
         "it": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4",
-        "en": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4",
-        "de": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
+        "en": "mason-b-civil-engineering-m-f-d-le-team-sa-yverdon-les-bains-828346f4",
+        "de": "mason-b-bauingenieurwesen-m-w-d-le-team-sa-yverdon-les-bains-828346f4"
       },
       "slugDisambiguator": "828346f4",
       "company": "le team sa",
@@ -443,7 +481,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:57:15.039Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:57:15.039Z"
+      "firstSeenAt": "2026-12-24T09:57:15.039Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
+        ],
+        "de": [
+          "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
+        ]
+      }
     },
     {
       "id": "le-team-d97be7d37731",
@@ -451,8 +497,8 @@
       "slugByLocale": {
         "fr": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3",
         "it": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3",
-        "en": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3",
-        "de": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
+        "en": "mason-a-building-m-f-d-le-team-sa-yverdon-les-bains-d97be7d3",
+        "de": "mason-a-building-m-w-d-le-team-sa-yverdon-les-bains-d97be7d3"
       },
       "slugDisambiguator": "d97be7d3",
       "company": "le team sa",
@@ -515,7 +561,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:57:15.038Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:57:15.038Z"
+      "firstSeenAt": "2026-12-24T09:57:15.038Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
+        ],
+        "de": [
+          "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
+        ]
+      }
     },
     {
       "id": "le-team-9a9f44d2b861",
@@ -523,8 +577,8 @@
       "slugByLocale": {
         "fr": "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2",
         "it": "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2",
-        "en": "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2",
-        "de": "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2"
+        "en": "mason-a-civil-engineering-m-f-d-le-team-sa-yverdon-les-bains-9a9f44d2",
+        "de": "mason-a-civil-engineering-m-w-d-le-team-sa-yverdon-les-bains-9a9f44d2"
       },
       "slugDisambiguator": "9a9f44d2",
       "company": "le team sa",
@@ -587,7 +641,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:57:15.037Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:57:15.037Z"
+      "firstSeenAt": "2026-12-24T09:57:15.037Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2"
+        ],
+        "de": [
+          "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2"
+        ]
+      }
     }
   ]
 }

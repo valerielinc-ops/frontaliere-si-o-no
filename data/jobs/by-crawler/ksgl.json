@@ -873,12 +873,12 @@
     },
     {
       "id": "ksgl-1c1e7de47ee1",
-      "slug": "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus",
+      "slug": "dottore-di-piombo-dottore-di-piombo-clinica-femminile-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus",
-        "it": "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus",
-        "en": "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus",
-        "fr": "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus"
+        "it": "dottore-di-piombo-dottore-di-piombo-clinica-femminile-kantonsspital-glarus-ksgl-glarus",
+        "en": "lead-doctor-lead-doctor-women-s-clinic-kantonsspital-glarus-ksgl-glarus",
+        "fr": "medecin-en-chef-medecin-en-chef-clinique-pour-femmes-kantonsspital-glarus-ksgl-glarus-678d50"
       },
       "company": "Kantonsspital Glarus (KSGL)",
       "companyKey": "ksgl",
@@ -940,16 +940,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:06:27.816Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:06:27.816Z"
+      "firstSeenAt": "2026-12-24T09:06:27.816Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus"
+        ]
+      }
     },
     {
       "id": "ksgl-201bb1533649",
-      "slug": "oberarztin-oberarzt-frauenklinik-ksgl-glarus",
+      "slug": "medico-senior-clinica-senior-femminile-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-frauenklinik-ksgl-glarus",
-        "it": "oberarztin-oberarzt-frauenklinik-ksgl-glarus",
-        "en": "oberarztin-oberarzt-frauenklinik-ksgl-glarus",
-        "fr": "oberarztin-oberarzt-frauenklinik-ksgl-glarus"
+        "it": "medico-senior-clinica-senior-femminile-kantonsspital-glarus-ksgl-glarus",
+        "en": "senior-physician-senior-physician-women-s-clinic-kantonsspital-glarus-ksgl-glarus",
+        "fr": "medecin-principal-medecin-principal-clinique-pour-femmes-kantonsspital-glarus-ksgl-glarus"
       },
       "company": "Kantonsspital Glarus (KSGL)",
       "companyKey": "ksgl",
@@ -1011,7 +1022,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:06:27.331Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:06:27.331Z"
+      "firstSeenAt": "2026-12-24T09:06:27.331Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-frauenklinik-ksgl-glarus"
+        ],
+        "en": [
+          "oberarztin-oberarzt-frauenklinik-ksgl-glarus"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-frauenklinik-ksgl-glarus"
+        ]
+      }
     },
     {
       "id": "ksgl-bf4fbb4e721a",

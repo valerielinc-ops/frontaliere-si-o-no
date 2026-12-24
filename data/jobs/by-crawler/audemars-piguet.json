@@ -3181,12 +3181,12 @@
     },
     {
       "id": "audemars-piguet-09ce9ac3a3ed",
-      "slug": "stagiaire-achats-audemars-piguet-le-brassus-vd-switzerland",
+      "slug": "appalti-di-stage-audemars-piguet-le-brassus-vd-switzerland",
       "slugByLocale": {
         "fr": "stagiaire-achats-audemars-piguet-le-brassus-vd-switzerland",
-        "it": "stagiaire-achats-audemars-piguet-le-brassus-vd-switzerland",
-        "en": "stagiaire-achats-audemars-piguet-le-brassus-vd-switzerland",
-        "de": "stagiaire-achats-audemars-piguet-le-brassus-vd-switzerland"
+        "it": "appalti-di-stage-audemars-piguet-le-brassus-vd-switzerland",
+        "en": "internship-procurement-audemars-piguet-le-brassus-vd-switzerland",
+        "de": "vergabe-von-praktika-audemars-piguet-le-brassus-vd-switzerland"
       },
       "company": "Audemars Piguet",
       "companyKey": "audemars-piguet",
@@ -3249,7 +3249,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T11:14:30.251Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:14:30.251Z"
+      "firstSeenAt": "2026-12-24T11:14:30.251Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-achats-audemars-piguet-le-brassus-vd-switzerland"
+        ],
+        "en": [
+          "stagiaire-achats-audemars-piguet-le-brassus-vd-switzerland"
+        ],
+        "de": [
+          "stagiaire-achats-audemars-piguet-le-brassus-vd-switzerland"
+        ]
+      }
     },
     {
       "id": "audemars-piguet-bcedc46dab42",
@@ -3421,10 +3432,10 @@
     },
     {
       "id": "audemars-piguet-990c68fda6c2",
-      "slug": "agent-methode-qualite-audemars-piguet-meyrin-ge-switzerland",
+      "slug": "metodo-di-qualita-audemars-piguet-meyrin-ge-switzerland",
       "slugByLocale": {
         "fr": "agent-methode-qualite-audemars-piguet-meyrin-ge-switzerland",
-        "it": "agent-methode-qualite-audemars-piguet-meyrin-ge-switzerland",
+        "it": "metodo-di-qualita-audemars-piguet-meyrin-ge-switzerland",
         "en": "agent-methode-qualite-audemars-piguet-meyrin-ge-switzerland",
         "de": "agent-methode-qualite-audemars-piguet-meyrin-ge-switzerland"
       },
@@ -3489,7 +3500,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T11:14:30.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:14:30.202Z"
+      "firstSeenAt": "2026-12-24T11:14:30.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-methode-qualite-audemars-piguet-meyrin-ge-switzerland"
+        ]
+      }
     },
     {
       "id": "audemars-piguet-3830ea72df9f",

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "okjob-cb44be5ef8fb",
-      "slug": "machiniste-de-chantier-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e",
+      "slug": "ingegnere-di-costruzione-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e",
       "slugByLocale": {
         "fr": "machiniste-de-chantier-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e",
-        "it": "machiniste-de-chantier-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e",
-        "en": "machiniste-de-chantier-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e",
-        "de": "machiniste-de-chantier-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e"
+        "it": "ingegnere-di-costruzione-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e",
+        "en": "construction-engineer-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e",
+        "de": "bauingenieur-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e"
       },
       "slugDisambiguator": "cb44be5e",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -73,16 +73,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:22:58.133Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:22:58.133Z"
+      "firstSeenAt": "2026-12-24T09:22:58.133Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machiniste-de-chantier-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e"
+        ],
+        "en": [
+          "machiniste-de-chantier-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e"
+        ],
+        "de": [
+          "machiniste-de-chantier-ok-job-sa-succursale-di-mendrisio-1700-fribourg-cb44be5e"
+        ]
+      }
     },
     {
       "id": "okjob-f9586cf41fd3",
-      "slug": "constructeur-de-routes-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4",
+      "slug": "costruttore-stradale-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4",
       "slugByLocale": {
         "fr": "constructeur-de-routes-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4",
-        "it": "constructeur-de-routes-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4",
-        "en": "constructeur-de-routes-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4",
-        "de": "constructeur-de-routes-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4"
+        "it": "costruttore-stradale-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4",
+        "en": "road-builder-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4",
+        "de": "stra-enbauer-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4"
       },
       "slugDisambiguator": "f9586cf4",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -145,7 +156,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:22:58.132Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:22:58.132Z"
+      "firstSeenAt": "2026-12-24T09:22:58.132Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "constructeur-de-routes-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4"
+        ],
+        "en": [
+          "constructeur-de-routes-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4"
+        ],
+        "de": [
+          "constructeur-de-routes-ok-job-sa-succursale-di-mendrisio-1700-fribourg-f9586cf4"
+        ]
+      }
     },
     {
       "id": "okjob-d321dd82ddb9",
@@ -385,9 +407,9 @@
       "slug": "meccanico-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77",
       "slugByLocale": {
         "it": "meccanico-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77",
-        "en": "meccanico-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77",
-        "de": "meccanico-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77",
-        "fr": "meccanico-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77"
+        "en": "mechanical-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77",
+        "de": "mechanisch-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77",
+        "fr": "mecanique-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77"
       },
       "slugDisambiguator": "527cee77",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -450,16 +472,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:22:58.129Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:22:58.129Z"
+      "firstSeenAt": "2026-12-24T09:22:58.129Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccanico-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77"
+        ],
+        "de": [
+          "meccanico-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77"
+        ],
+        "fr": [
+          "meccanico-ok-job-sa-succursale-di-mendrisio-mendrisio-527cee77"
+        ]
+      }
     },
     {
       "id": "okjob-f8ba14ab7a3f",
-      "slug": "zolldeklarant-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab",
+      "slug": "dichiarazione-doganale-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab",
       "slugByLocale": {
         "de": "zolldeklarant-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab",
-        "it": "zolldeklarant-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab",
-        "en": "zolldeklarant-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab",
-        "fr": "zolldeklarant-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab"
+        "it": "dichiarazione-doganale-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab",
+        "en": "customs-declaration-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab",
+        "fr": "declaration-en-douane-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab"
       },
       "slugDisambiguator": "f8ba14ab",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -522,16 +555,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:22:58.128Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:22:58.128Z"
+      "firstSeenAt": "2026-12-24T09:22:58.128Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zolldeklarant-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab"
+        ],
+        "en": [
+          "zolldeklarant-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab"
+        ],
+        "fr": [
+          "zolldeklarant-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-f8ba14ab"
+        ]
+      }
     },
     {
       "id": "okjob-65e2b5578318",
-      "slug": "diatkoch-diatkochin-efz-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557",
+      "slug": "chef-dietetico-efz-al-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557",
       "slugByLocale": {
         "de": "diatkoch-diatkochin-efz-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557",
-        "it": "diatkoch-diatkochin-efz-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557",
-        "en": "diatkoch-diatkochin-efz-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557",
-        "fr": "diatkoch-diatkochin-efz-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557"
+        "it": "chef-dietetico-efz-al-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557",
+        "en": "diet-cook-diet-cook-efz-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557",
+        "fr": "cuisine-dietetique-cuisine-dietetique-efz-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557"
       },
       "slugDisambiguator": "65e2b557",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -594,16 +638,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:22:58.127Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:22:58.127Z"
+      "firstSeenAt": "2026-12-24T09:22:58.127Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "diatkoch-diatkochin-efz-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557"
+        ],
+        "en": [
+          "diatkoch-diatkochin-efz-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557"
+        ],
+        "fr": [
+          "diatkoch-diatkochin-efz-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-65e2b557"
+        ]
+      }
     },
     {
       "id": "okjob-cf887984720b",
-      "slug": "dipl-pflegefachperson-hf-fh-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984",
+      "slug": "infermiera-hf-fh-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984",
-        "it": "dipl-pflegefachperson-hf-fh-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984",
+        "it": "infermiera-hf-fh-80-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984",
         "en": "dipl-pflegefachperson-hf-fh-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984",
-        "fr": "dipl-pflegefachperson-hf-fh-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984"
+        "fr": "infirmiere-diplomee-hf-fh-80-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984"
       },
       "slugDisambiguator": "cf887984",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -666,16 +721,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:22:58.126Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:22:58.126Z"
+      "firstSeenAt": "2026-12-24T09:22:58.126Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-80-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-cf887984"
+        ]
+      }
     },
     {
       "id": "okjob-25cb2722810b",
-      "slug": "fachfrau-fachmann-gesundheit-efz-nachtwache-80-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722",
+      "slug": "specialista-sanitario-efz-night-watch-80-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-nachtwache-80-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722",
-        "it": "fachfrau-fachmann-gesundheit-efz-nachtwache-80-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722",
-        "en": "fachfrau-fachmann-gesundheit-efz-nachtwache-80-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722",
-        "fr": "fachfrau-fachmann-gesundheit-efz-nachtwache-80-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722"
+        "it": "specialista-sanitario-efz-night-watch-80-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722",
+        "en": "professional-health-efz-night-watch-80-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722",
+        "fr": "surveillance-de-nuit-efz-professionnelle-de-sante-80-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722"
       },
       "slugDisambiguator": "25cb2722",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -738,14 +801,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:22:58.125Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:22:58.125Z"
+      "firstSeenAt": "2026-12-24T09:22:58.125Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-nachtwache-80-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-nachtwache-80-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-nachtwache-80-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-25cb2722"
+        ]
+      }
     },
     {
       "id": "okjob-109ffd856961",
-      "slug": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
+      "slug": "assistente-amministrativo-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
       "slugByLocale": {
         "fr": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
-        "it": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
+        "it": "assistente-amministrativo-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
         "en": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85",
         "de": "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85"
       },
@@ -810,7 +884,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T09:22:58.124Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T23:35:57.211Z"
+      "firstSeenAt": "2026-12-21T23:35:57.211Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-assistant-e-administratif-ve-ok-job-sa-succursale-di-mendrisio-1201-geneve-109ffd85"
+        ]
+      }
     },
     {
       "id": "okjob-7eb6195044d8",

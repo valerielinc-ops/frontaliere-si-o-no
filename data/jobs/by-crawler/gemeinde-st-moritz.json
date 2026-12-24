@@ -198,12 +198,12 @@
     },
     {
       "id": "gemeinde-st-moritz-220720ed57e6",
-      "slug": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch",
+      "slug": "pulizia-dei-dipendenti-50-m-f-d-gemeinde-st-moritz-st-moritz",
       "slugByLocale": {
         "de": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch",
-        "it": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch",
-        "en": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch",
-        "fr": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+        "it": "pulizia-dei-dipendenti-50-m-f-d-gemeinde-st-moritz-st-moritz",
+        "en": "employee-cleaning-50-m-f-d-gemeinde-st-moritz-st-moritz",
+        "fr": "nettoyage-des-employes-50-h-f-d-gemeinde-st-moritz-st-moritz"
       },
       "company": "Gemeinde St. Moritz",
       "companyKey": "gemeinde-st-moritz",
@@ -265,7 +265,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T11:18:56.741Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:18:56.741Z"
+      "firstSeenAt": "2026-12-24T11:18:56.741Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+        ],
+        "en": [
+          "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+        ],
+        "fr": [
+          "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+        ]
+      }
     }
   ]
 }
