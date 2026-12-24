@@ -748,17 +748,51 @@ const RELATED_POSTINGS_HEADING_RX = /^(?:similar|related|recommended|other|more|
 const RELATED_POSTINGS_CONTAINER_TAGS = new Set(['section', 'aside', 'div', 'ul', 'nav']);
 
 /**
+ * Whether a link leads to another page than the one being read. An unreadable
+ * link, a fragment of the same page or a page the caller did not name proves
+ * nothing and answers false. A query parameter counts only when both URLs
+ * carry it (`?id=7` against `?id=8`), so a tracking parameter on either side
+ * is not another page.
+ *
+ * @param {string} href
+ * @param {string} pageUrl
+ * @returns {boolean}
+ */
+function linksToAnotherPage(href = '', pageUrl = '') {
+  if (!href || !pageUrl) return false;
+  let page;
+  let target;
+  try {
+    page = new URL(pageUrl);
+    target = new URL(decodeEntities(href), page);
+  } catch {
+    return false;
+  }
+  if (!/^https?:$/.test(target.protocol)) return false;
+  const pathOf = (url) => url.pathname.replace(/\/+$/, '').toLowerCase();
+  if (pathOf(target) !== pathOf(page)) return true;
+  return [...target.searchParams].some(([name, value]) => page.searchParams.has(name)
+    && page.searchParams.get(name) !== value);
+}
+
+/**
  * Whether an element is a block of OTHER postings (see the two spellings
  * above): never part of this vacancy's body. A block that carries this
- * vacancy's own title as a heading is not one, whatever it is called.
+ * vacancy's own title as a heading is not one, whatever it is called — unless
+ * that heading is a link to another page: an agency lists the same role in
+ * several towns, so «Ähnliche Stellen» shows a different vacancy under an
+ * identical title. Yellowshark's list rotates on every visit and its
+ * same-title rows were published as part of the ad, which changed the source
+ * text of 42-48 ads per crawl wave (2026-12-21..23).
  *
  * @param {string} html
  * @param {{ name: string, raw: string, end: number }} opening
  * @param {{ contentEnd: number }} bounds
  * @param {string[]} titles
+ * @param {string} [pageUrl] the page being read; without it every own-title heading keeps the block
  * @returns {boolean}
  */
-function isRelatedPostingsBlock(html, opening, bounds, titles) {
+function isRelatedPostingsBlock(html, opening, bounds, titles, pageUrl = '') {
   if (!RELATED_POSTINGS_CONTAINER_TAGS.has(opening.name)) return false;
   const named = [readAttr(opening.raw, 'id'), ...readAttr(opening.raw, 'class').split(/\s+/)]
     .some((token) => token && RELATED_POSTINGS_NAME_RX.test(token));
@@ -775,7 +809,9 @@ function isRelatedPostingsBlock(html, opening, bounds, titles) {
   if (!own.length) return true;
   const content = html.slice(opening.end, bounds.contentEnd);
   for (const heading of content.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)) {
-    if (own.includes(textOf(heading[1]).toLowerCase())) return false;
+    if (!own.includes(textOf(heading[1]).toLowerCase())) continue;
+    const link = /<a\b[^>]*>/i.exec(heading[1]);
+    if (!link || !linksToAnotherPage(readAttr(link[0], 'href'), pageUrl)) return false;
   }
   return true;
 }
@@ -880,10 +916,10 @@ function disjointRanges(ranges = []) {
  * @param {string} html
  * @param {HtmlTagIndex} index
  * @param {string[]} titles
- * @param {{ excludeWorkplaceChrome?: boolean }} [options]
+ * @param {{ excludeWorkplaceChrome?: boolean, pageUrl?: string }} [options]
  * @returns {Array<{start: number, end: number}>}
  */
-function vacancyChromeRanges(html, index, titles, { excludeWorkplaceChrome = false } = {}) {
+function vacancyChromeRanges(html, index, titles, { excludeWorkplaceChrome = false, pageUrl = '' } = {}) {
   const ranges = [];
   for (const opening of index.openings) {
     if (opening.selfClosing || VOID_HTML_TAGS.has(opening.name)) continue;
@@ -896,7 +932,7 @@ function vacancyChromeRanges(html, index, titles, { excludeWorkplaceChrome = fal
       || isContactChromePanel(opening)
       || (isPrintLayout(opening.raw)
         && !printRegionCarriesTitle(html, index, opening.end, bounds.contentEnd, titles))
-      || isRelatedPostingsBlock(html, opening, bounds, titles)
+      || isRelatedPostingsBlock(html, opening, bounds, titles, pageUrl)
       || (excludeWorkplaceChrome
         && (opening.name === 'aside'
           || opening.name === 'form'
@@ -1284,7 +1320,7 @@ export function extractDetailFields(html = '', pageUrl = '', opts = {}) {
   // carries the vacancy title. Prefer the page-scoped structured record and
   // use the rendered heading only when no structured title is available.
   const title = structured.title || renderedTitle || '';
-  const renderedJobLocationFields = renderedJobLocationValues(html, title);
+  const renderedJobLocationFields = renderedJobLocationValues(html, title, pageUrl);
   // A legacy singular CSS selector may see only the first item of a
   // multi-site workplace block. Let the source-scoped extractor below keep
   // all values and refuse the singular fallback when it found more than one.
@@ -1321,7 +1357,7 @@ export function extractDetailFields(html = '', pageUrl = '', opts = {}) {
   // evidence, not a default: `resolveSourceBackedSwissGeography` still has to
   // recognise the municipality, and the employer address in header/footer/nav
   // is out of scope by construction so an HQ cannot stand in for a workplace.
-  const workplaceLabels = renderedWorkplaceLabelValues(html, title);
+  const workplaceLabels = renderedWorkplaceLabelValues(html, title, pageUrl);
   // Some source pages declare the workplace as a labelled field rather than
   // an address block (`Lieu de travail : Genève`). Keep that value as source
   // evidence when the shared geography resolver can verify it; street-only or
@@ -1465,7 +1501,7 @@ export function extractDetailFields(html = '', pageUrl = '', opts = {}) {
   // `printLayout` on every page), wherever it sits — also inside the <main>
   // the fallback reads.
   const titles = [title, renderedTitle];
-  chromeRanges.push(...vacancyChromeRanges(html, semanticIndex, titles));
+  chromeRanges.push(...vacancyChromeRanges(html, semanticIndex, titles, { pageUrl }));
   let blocks = distinctBodyTexts(html, bodyRanges, chromeRanges);
   const structuredDescriptions = structuredRecords.map((record) => record.description || '');
   // A detail page with no useful class still commonly puts the vacancy body
@@ -1614,15 +1650,17 @@ function inlineWorkplaceLabelValue(html = '') {
  *
  * @param {string} html
  * @param {string} [title]
+ * @param {string} [pageUrl]
  * @returns {string[]}
  */
-export function renderedJobLocationValues(html = '', title = '') {
+export function renderedJobLocationValues(html = '', title = '', pageUrl = '') {
   const source = vacancyContentRegion(html, title)
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
   const index = indexHtmlTags(source);
   const chromeRanges = vacancyChromeRanges(source, index, [title], {
     excludeWorkplaceChrome: true,
+    pageUrl,
   });
   const inChrome = (opening) => chromeRanges.some((range) => (
     opening.index >= range.start && opening.index < range.end
@@ -1688,9 +1726,10 @@ const MAX_WORKPLACE_LABEL_VALUE = 120;
  *
  * @param {string} html
  * @param {string} [title] vacancy title, to pick its own content region
+ * @param {string} [pageUrl]
  * @returns {string[]}
  */
-export function renderedWorkplaceLabelValues(html = '', title = '') {
+export function renderedWorkplaceLabelValues(html = '', title = '', pageUrl = '') {
   const source = vacancyContentRegion(html, title)
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
@@ -1712,7 +1751,7 @@ export function renderedWorkplaceLabelValues(html = '', title = '') {
   // next text fragment loses the actual per-vacancy geography.
   let structuredLabelFound = false;
   const index = indexHtmlTags(source);
-  const chromeRanges = vacancyChromeRanges(source, index, [title], { excludeWorkplaceChrome: true });
+  const chromeRanges = vacancyChromeRanges(source, index, [title], { excludeWorkplaceChrome: true, pageUrl });
   const inChrome = (opening) => chromeRanges.some((range) => (
     opening.index >= range.start && opening.index < range.end
   ));
