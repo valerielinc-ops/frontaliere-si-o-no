@@ -1061,6 +1061,14 @@ export function isSameFastJobPage(live, rendered, expectedRelatedHrefs) {
   return comparison.relatedMatchesPlan && comparison.live === comparison.rendered;
 }
 
+function describeFastJobPageDifference(live, rendered, expectedRelatedHrefs) {
+  const comparison = normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs);
+  let at = 0;
+  while (at < comparison.live.length && comparison.live[at] === comparison.rendered[at]) at += 1;
+  const around = (html) => JSON.stringify(html.slice(Math.max(0, at - 80), at + 80));
+  return `related_matches_plan=${comparison.relatedMatchesPlan} live=${around(comparison.live)} rendered=${around(comparison.rendered)}`;
+}
+
 async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offloadedDist, tempDir) {
   let compared = 0;
   for (const locale of LOCALES) {
@@ -2719,6 +2727,8 @@ export async function runJobsFastPublish({
             const offloaded = prepareOffloadedPages(rootDir, rendered.pages, adoptDist, path.join(tempDir, "adopt-stage"));
             const listed = extractSitemapUrls(listedJobsXml);
             const pagesById = Map.groupBy(rendered.pages, ({ id }) => id);
+            // A few examples per run: without them a low match rate cannot be explained.
+            let examples = 0;
             return {
               // All the pages a publish would write, or none.
               pagesForId: (id) => {
@@ -2735,11 +2745,15 @@ export async function runJobsFastPublish({
                 await response.body?.cancel();
                 return { status: response.status };
               },
-              samePage: (live, page) => isSameFastJobPage(
-                live,
-                fs.readFileSync(routeToDistFile(offloaded, page.path), "utf8"),
-                page.relatedHrefs,
-              ),
+              samePage: (live, page) => {
+                const expected = fs.readFileSync(routeToDistFile(offloaded, page.path), "utf8");
+                const same = isSameFastJobPage(live, expected, page.relatedHrefs);
+                if (!same && examples < 5) {
+                  examples += 1;
+                  console.log(`[jobs-fast] adoption differs path=${page.path} ${describeFastJobPageDifference(live, expected, page.relatedHrefs)}`);
+                }
+                return same;
+              },
               isListed: (route) => !eligible.has(`${BASE_URL}${route}`) || listed.has(`${BASE_URL}${route}`),
             };
           },
