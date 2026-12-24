@@ -24,7 +24,7 @@ const SALARY_LANDING_FAQ_SCHEMA = {
  },
  {
  '@type': 'Question',
- name: 'Che differenza c\'è tra vecchio e nuovo frontaliere (accordo 2026)?',
+ name: 'Che differenza c\'è tra vecchio e nuovo frontaliere (accordo del 2020)?',
  acceptedAnswer: {
  '@type': 'Answer',
  text: 'I nuovi frontalieri (assunti dopo il 17/07/2023) hanno una tassazione mista con franchigia e credito d\'imposta; i vecchi frontalieri restano nel regime storico con regole differenti.',

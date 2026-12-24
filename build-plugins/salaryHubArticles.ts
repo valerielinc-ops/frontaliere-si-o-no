@@ -1329,7 +1329,7 @@ export function generateArticleHtml(
   // ad units, scoped CSS, hreflang block) dominates the rendered HTML and
   // every article trips audit:text-html-ratio. The prose below is
   // page-relevant — it ties each article's headline to the live calculator
-  // and the published 2026 New Agreement rules.
+  // and the published rules of the 2020 Agreement.
   const methodologyBlock = (() => {
     const articleTitle = title;
     const calcUrl = `${LOCALE_CALC_PREFIX[locale]}/`;

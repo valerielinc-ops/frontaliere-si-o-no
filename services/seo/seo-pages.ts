@@ -410,7 +410,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  ogDescription: 'Cos\'è la franchigia e come influisce sulle tasse dei frontalieri.',
  canonicalPath: '/glossario-frontaliere/franchigia/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: 'Franchigia', description: "Deduzione italiana fino a 10.000 € per redditi di lavoro dipendente qualificati, se ricorrono i requisiti dell'articolo 4 della legge 83/2023.", url: `${BASE_URL}/glossario-frontaliere/franchigia/`, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Glossario Frontalieri', url: `${BASE_URL}/glossario-frontaliere/` } },
+ { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: 'Franchigia', description: "Franchigia italiana fino a 10.000 € per redditi di lavoro dipendente qualificati, se ricorrono i requisiti dell'articolo 4 della legge 83/2023.", url: `${BASE_URL}/glossario-frontaliere/franchigia/`, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Glossario Frontalieri', url: `${BASE_URL}/glossario-frontaliere/` } },
  {
  '@context': 'https://schema.org',
  '@type': 'FAQPage',
@@ -418,9 +418,9 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { '@type': 'Question', name: "Cos'è la franchigia di €10.000 per i nuovi frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "L'articolo 4 della legge 83/2023 fissa a 10.000 € la soglia esclusa dall'imposizione per redditi di lavoro dipendente qualificati, se ricorrono i requisiti previsti; non è una franchigia determinata dalla sola data di assunzione. Fonte: https://documenti.camera.it/leg19/dossier/testi/FI0093.htm" } },
  { '@type': 'Question', name: "Chi può usufruire della franchigia €10.000?", acceptedAnswer: { '@type': 'Answer', text: "La franchigia di 10.000 euro riguarda i redditi di lavoro dipendente prestato continuativamente e come oggetto esclusivo del rapporto in zone di frontiera o paesi limitrofi da residenti italiani, alle condizioni dell’articolo 4 della legge 83/2023. Non è limitata ai soli comuni entro 20 km. I vecchi frontalieri qualificati non ne hanno bisogno per il salario già esente da imposizione italiana ai sensi dell’articolo 9. https://documenti.camera.it/leg19/dossier/testi/FI0093.htm" } },
  { '@type': 'Question', name: "Come si applica in pratica la franchigia in dichiarazione?", acceptedAnswer: { '@type': 'Answer', text: "L'applicazione in dichiarazione dipende dalla categoria di reddito e dai requisiti previsti dall'articolo 4 della legge 83/2023. Verifica il quadro e le modalità con le istruzioni dell'Agenzia delle Entrate o con un professionista." } },
- { '@type': 'Question', name: "La franchigia vale anche per la tredicesima e i bonus?", acceptedAnswer: { '@type': 'Answer', text: "La deduzione si applica al reddito qualificato secondo la legge italiana; per includere tredicesima, bonus o altre voci occorre verificare come rientrano nel reddito di lavoro dipendente e nell'imponibile dichiarato." } },
+ { '@type': 'Question', name: "La franchigia vale anche per la tredicesima e i bonus?", acceptedAnswer: { '@type': 'Answer', text: "La franchigia si applica al reddito qualificato secondo la legge italiana; per includere tredicesima, bonus o altre voci occorre verificare come rientrano nel reddito di lavoro dipendente e nell'imponibile dichiarato." } },
  { '@type': 'Question', name: "Se vivo oltre 20 km dal confine posso usare la franchigia?", acceptedAnswer: { '@type': 'Answer', text: "La distanza oltre i 20 km non esclude da sola la franchigia. L’articolo 4 della legge 83/2023 riguarda il lavoro dipendente prestato continuativamente e come oggetto esclusivo in zone di frontiera o Paesi limitrofi da residenti italiani. Verifica queste condizioni: sono distinte dalla definizione fiscale dell’accordo frontalieri. https://documenti.camera.it/leg19/dossier/testi/FI0093.htm" } },
- { '@type': 'Question', name: "La franchigia verrà mantenuta anche negli anni successivi?", acceptedAnswer: { '@type': 'Answer', text: "La deduzione di 10.000 € deriva dall'articolo 4 della legge italiana 83/2023, non dall'accordo bilaterale in sé. Verifica l'ambito di applicazione e l'importo vigente con le istruzioni fiscali italiane." } }
+ { '@type': 'Question', name: "La franchigia verrà mantenuta anche negli anni successivi?", acceptedAnswer: { '@type': 'Answer', text: "La franchigia di 10.000 € deriva dall'articolo 4 della legge italiana 83/2023, non dall'accordo bilaterale in sé. Verifica l'ambito di applicazione e l'importo vigente con le istruzioni fiscali italiane." } }
  ],
  speakable: SPEAKABLE_SECTION,
  }
@@ -695,10 +695,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // See docs/seo-semrush-growth-plan.md Task A.3.
  title: 'Calcolo stipendio netto Svizzera 2026',
  h1: 'Simulatore stipendio netto per frontalieri 2026',
- description: 'Calcola lo stipendio netto da frontaliere: imposta alla fonte, AVS e LPP. La deduzione italiana di 10.000 € dipende dai requisiti di legge.',
+ description: 'Calcola lo stipendio netto da frontaliere: imposta alla fonte, AVS e LPP. La franchigia italiana di 10.000 € dipende dai requisiti di legge.',
  keywords: 'calcolo stipendio netto svizzera, calcolo stipendio frontaliere, simulatore stipendio netto, busta paga frontaliere, confronto ral svizzera italia, calcolatore imposte alla fonte 2026, etax ticino 2026, imposta alla fonte ticino, bonus frontaliere, congedo parentale frontaliere, permesso g vs b',
  ogTitle: 'Calcolo stipendio netto Svizzera 2026',
- ogDescription: 'Simula il reddito netto con imposta alla fonte, contributi e imposte italiane. La deduzione di 10.000 € dipende dai requisiti di legge.',
+ ogDescription: 'Simula il reddito netto con imposta alla fonte, contributi e imposte italiane. La franchigia di 10.000 € dipende dai requisiti di legge.',
  canonicalPath: '/calcola-stipendio/',
  structuredData: [
  {
@@ -1077,7 +1077,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "HowToStep", "position": 1, "name": "Inserisci lo stipendio lordo annuo in CHF", "text": "Inserisci il tuo stipendio lordo annuo in franchi svizzeri. Il simulatore lo userà per calcolare contributi sociali (AVS 5,3%, LPP, AC 1,1%) e imposta alla fonte.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
  { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e numero di figli", "text": "Scegli stato civile (celibe/nubile, coniugato, genitore solo) e indica i figli a carico. Questi dati determinano la tariffa d'imposta alla fonte (R, S, T o U per i nuovi frontalieri con comune entro i 20 km; A, B, C, H per i vecchi frontalieri; oltre 20 km W, X, Y, Z dal 2027) e le detrazioni IRPEF.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
  { "@type": "HowToStep", "position": 3, "name": "Scegli il tipo di frontaliere e la zona di residenza", "text": "Indica se sei un nuovo o un vecchio frontaliere e se risiedi entro o oltre i 20 km; la percentuale di addizionale IRPEF si può modificare. Per il regime dell'accordo contano anche l'inclusione del comune nell'elenco ufficiale, il lavoro nei Cantoni previsti e il rientro abituale; la distanza da sola non determina l'aliquota.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
- { "@type": "HowToStep", "position": 4, "name": "Leggi il risultato: netto mensile in EUR", "text": "Il simulatore stima imposta alla fonte, imposta italiana e credito quando applicabili. Il trattamento dipende dallo status fiscale e dai requisiti della legge italiana per l'eventuale deduzione di 10.000 €; verifica i risultati con le autorità competenti.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` }
+ { "@type": "HowToStep", "position": 4, "name": "Leggi il risultato: netto mensile in EUR", "text": "Il simulatore stima imposta alla fonte, imposta italiana e credito quando applicabili. Il trattamento dipende dallo status fiscale e dai requisiti della legge italiana per l'eventuale franchigia di 10.000 €; verifica i risultati con le autorità competenti.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` }
  ]
  },
  {
@@ -2864,7 +2864,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Che cos'è il Nuovo Accordo frontalieri 2026?",
+ "name": "Che cos'è il nuovo accordo frontalieri in vigore nel 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "È l’accordo fiscale Italia-Svizzera entrato in vigore il 17 luglio 2023 e applicabile dal 1° gennaio 2024, non un nuovo accordo stipulato nel 2026. Distingue i vecchi frontalieri qualificati dall’articolo 9, tassati solo in Svizzera sul salario interessato, dai nuovi frontalieri fiscali: per questi ultimi imposta svizzera all’80% dell’ordinaria e imposizione italiana con credito. La sola data di assunzione non determina lo status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -3535,10 +3535,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  faq: {
  title: 'Domande Frequenti Frontalieri | FAQ Tasse e Lavoro CH-IT',
- description: 'Le 30 domande più frequenti sui frontalieri Svizzera-Italia: tasse, permessi, assicurazione LAMal, pensione AVS/LPP, comuni entro 20 km e nuovo accordo 2026.',
+ description: 'Le 30 domande più frequenti sui frontalieri Svizzera-Italia: tasse, permessi, assicurazione LAMal, pensione AVS/LPP, comuni entro 20 km e nuovo accordo fiscale.',
  keywords: 'domande frequenti frontalieri, faq frontaliere svizzera, tasse frontalieri domande, permesso g domande, lamal frontaliere faq, pensione frontaliere domande, nuovo accordo frontalieri faq',
  ogTitle: 'FAQ Frontalieri 2026 | 30 Domande e Risposte',
- ogDescription: 'Le 30 domande più frequenti sui frontalieri Svizzera-Italia: tasse, permessi, LAMal, pensione e nuovo accordo 2026.',
+ ogDescription: 'Le 30 domande più frequenti sui frontalieri Svizzera-Italia: tasse, permessi, LAMal, pensione e nuovo accordo fiscale.',
  canonicalPath: '/domande-frequenti-frontalieri/',
  structuredData: {
  "@context": "https://schema.org",
@@ -3558,7 +3558,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Come funziona il nuovo accordo fiscale frontalieri 2026?",
+ "name": "Come funziona nel 2026 il nuovo accordo fiscale frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -3882,7 +3882,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 1,
  "name": "Panoramica e regime fiscale",
- "text": "Verifica il regime in base all'accordo Italia-Svizzera del 2020 e ai requisiti transitori dell'articolo 9. La sola data di assunzione non basta. Per l'eventuale deduzione italiana di 10.000 € controlla i requisiti dell'articolo 4 della legge 83/2023.",
+ "text": "Verifica il regime in base all'accordo Italia-Svizzera del 2020 e ai requisiti transitori dell'articolo 9. La sola data di assunzione non basta. Per l'eventuale franchigia italiana di 10.000 € controlla i requisiti dell'articolo 4 della legge 83/2023.",
  "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi/`
  },
  {
@@ -3948,7 +3948,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cos'è la franchigia di €10.000?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La legge italiana prevede una deduzione di 10.000 € per redditi di lavoro dipendente qualificati, se ricorrono i requisiti dell'articolo 4 della legge 83/2023; non è un'esenzione automatica per chiunque sia assunto dopo il 2023."
+ "text": "La legge italiana prevede una franchigia di 10.000 € per redditi di lavoro dipendente qualificati, se ricorrono i requisiti dell'articolo 4 della legge 83/2023; non è un'esenzione automatica per chiunque sia assunto dopo il 2023."
  }
  },
  {
@@ -3981,7 +3981,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT2H",
  "estimatedCost": { "@type": "MonetaryAmount", "currency": "EUR", "value": "0" },
  "step": [
- { "@type": "HowToStep", "position": 1, "name": "Verifica regime fiscale", "text": "Controlla il regime transitorio previsto dall'articolo 9 dell'accordo del 2020 e, separatamente, l'eventuale deduzione italiana di 10.000 € prevista dall'articolo 4 della legge 83/2023. La data di assunzione da sola non determina il regime.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
+ { "@type": "HowToStep", "position": 1, "name": "Verifica regime fiscale", "text": "Controlla il regime transitorio previsto dall'articolo 9 dell'accordo del 2020 e, separatamente, l'eventuale franchigia italiana di 10.000 € prevista dall'articolo 4 della legge 83/2023. La data di assunzione da sola non determina il regime.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 2, "name": "Raccogli documenti", "text": "Lohnausweis, CU, attestato LPP, ricevute spese mediche e trasporti.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 3, "name": "Calcola deduzioni", "text": "Verifica con le istruzioni del modello italiano quali contributi e spese sono deducibili o detraibili. Non trasferire nella dichiarazione italiana i limiti di deduzione svizzeri.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC e CE. Se la giacenza media dei conti svizzeri presso lo stesso intermediario supera 5.000 euro, compila anche il quadro RW (quadro W nel 730) per l'IVAFE. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
@@ -4774,7 +4774,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  blog: {
  title: 'Articoli Frontaliere 2027 | Guide Pratiche Svizzera-Italia',
- description: 'Articoli e guide aggiornate per frontalieri: stipendio netto, nuovo accordo fiscale 2024, LAMal vs CMI, terzo pilastro 3a, migliori comuni, costo della.',
+ description: 'Articoli e guide aggiornate per frontalieri: stipendio netto, nuovo accordo fiscale, LAMal vs CMI, terzo pilastro 3a, migliori comuni, costo della.',
  keywords: 'articoli frontalieri, guida frontaliere 2027, blog frontaliere svizzera italia, stipendio netto svizzera, nuovo accordo fiscale, lamal cmi frontaliere, terzo pilastro frontaliere',
  ogTitle: 'Articoli Frontaliere 2027 | Guide Pratiche',
  ogDescription: 'Articoli aggiornati per frontalieri: stipendio netto, tasse, assicurazioni, pensione e vita pratica per chi lavora in Svizzera.',
@@ -4911,7 +4911,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Gli articoli coprono anche le novità del nuovo accordo fiscale 2024?",
+ "name": "Gli articoli coprono anche le novità del nuovo accordo fiscale applicato dal 2024?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Sì: tassazione concorrente, Comuni ammessi, status dei vecchi frontalieri, ristorni e telelavoro. Il telelavoro fiscale a domicilio fino al 25% segue una disciplina distinta dai 45 mancati rientri annui per motivi professionali: questi ultimi non sono un contingente di giorni di lavoro da remoto. https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0 https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -6628,7 +6628,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "description": "Guida completa per i lavoratori frontalieri in Svizzera: simulatore fiscale, pensione, assicurazione sanitaria, cambio valuta e offerte di lavoro.",
   "knowsAbout": [
  "Fiscalità frontalieri Svizzera-Italia",
- "Nuovo accordo fiscale 2026",
+ "Nuovo accordo fiscale Italia-Svizzera",
  "Previdenza sociale AVS/LPP",
  "Assicurazione malattia LAMal/CMB",
  "Permesso G e permesso B",
@@ -7310,7 +7310,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Quante aziende assumono a Lugano ogni settimana?", "acceptedAnswer": { "@type": "Answer", "text": "Il mercato del lavoro di Lugano pubblica mediamente 80-120 nuove posizioni a settimana aperte a frontalieri italiani. La job board di Frontaliere Ticino aggiorna settimanalmente l'elenco delle aziende che assumono con link diretto alle candidature. Le posizioni vanno da junior a management, con concentrazione in banking, healthcare e ICT." } },
  { "@type": "Question", "name": "Quali sono le migliori zone di Lugano dove lavorare da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Il centro (Piazza Riforma, Via Nassa, Quartiere di Besso) concentra banche e studi professionali ed è ben servito dal treno TiLo e dal Park&Ride. Il distretto di Cornaredo-Trevano ospita cliniche private, SUPSI e ICT; Pregassona e Viganello sono ideali per sanità pubblica (EOC Civico). La zona industriale di Manno-Bioggio è hub logistico/manifatturiero con ampi parcheggi aziendali, ma meno collegata ai valichi di Chiasso." } },
  { "@type": "Question", "name": "Serve il tedesco o il francese per lavorare a Lugano?", "acceptedAnswer": { "@type": "Answer", "text": "No, a Lugano l'italiano è lingua ufficiale del Cantone Ticino e copre oltre il 90% delle posizioni aperte ai frontalieri. L'inglese è richiesto nella finanza internazionale, nell'ICT e in alcune multinazionali farmaceutiche. Il tedesco è un plus per banche federali (UBS, ZKB) e per chi vuole crescere verso la Svizzera interna; il francese è raramente richiesto a Lugano tranne che in ruoli federali e nelle assicurazioni pan-svizzere." } },
- { "@type": "Question", "name": "Si può lavorare in smart working a Lugano come frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, ma con limiti. L'accordo Italia-Svizzera del 23/12/2023 consente fino al 25% di telelavoro dall'Italia senza compromettere lo status fiscale di frontaliere. Oltre il 25% si perde la qualifica di frontaliere con conseguenze su imposta alla fonte, ristorni e residenza fiscale. I datori svizzeri a Lugano spesso offrono 1 giorno di smart working a settimana, compatibile con il limite del 25%." } }
+ { "@type": "Question", "name": "Si può lavorare in smart working a Lugano come frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, ma con limiti. Il Protocollo che modifica l'Accordo del 2020, firmato nel 2024 e applicabile dal 1° gennaio 2024, consente fino al 25% di telelavoro dall'Italia senza compromettere lo status fiscale di frontaliere. Oltre il 25% si perde la qualifica di frontaliere con conseguenze su imposta alla fonte, ristorni e residenza fiscale. I datori svizzeri a Lugano spesso offrono 1 giorno di smart working a settimana, compatibile con il limite del 25%." } }
  ]
  }
  ]
