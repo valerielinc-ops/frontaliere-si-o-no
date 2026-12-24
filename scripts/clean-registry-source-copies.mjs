@@ -48,9 +48,8 @@ import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pruneSourceCopySlots } from './lib/dedicated-crawler-common.mjs';
+import { applySlugRegistryCorrections, pruneSourceCopySlots } from './lib/dedicated-crawler-common.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
-import { applySlugRegistryCorrections } from './lib/slug-registry-corrections.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_REGISTRY_PATH = path.resolve(__dirname, '..', 'data', 'slug-registry.json');

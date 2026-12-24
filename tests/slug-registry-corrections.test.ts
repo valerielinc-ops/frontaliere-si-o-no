@@ -9,15 +9,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  applySlugRegistryCorrections,
   fingerprintJob,
   hardenJobLocaleFields,
   loadSlugRegistry,
   mergeAndDeduplicate,
 } from '../scripts/lib/dedicated-crawler-common.mjs';
-import {
-  applySlugRegistryCorrections,
-  SLUG_REGISTRY_CORRECTIONS,
-} from '../scripts/lib/slug-registry-corrections.mjs';
+import { SLUG_REGISTRY_CORRECTIONS } from '../scripts/lib/slug-registry-corrections.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const tmpDirs: string[] = [];

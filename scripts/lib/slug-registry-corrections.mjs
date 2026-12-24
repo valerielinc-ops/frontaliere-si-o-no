@@ -5,8 +5,10 @@
  * entry and every crawl pins the job back to it. So a slug that names another
  * job (a cookie banner, another vacancy's role) cannot be fixed in the job
  * data alone: the next pass restores it. An entry here is the one way to change
- * a pin. `loadSlugRegistry` applies the list on every read, so a writer that
- * still holds the old file cannot bring the wrong slug back.
+ * a pin. This module holds only the list: applySlugRegistryCorrections in
+ * dedicated-crawler-common.mjs (the module allowed to write slug fields) applies
+ * it, and `loadSlugRegistry` runs it on every read, so a writer that still holds
+ * the old file cannot bring the wrong slug back.
  *
  * How to add one:
  *  - only when the slug names a different job than the title does. A slug that
@@ -141,34 +143,3 @@ export const SLUG_REGISTRY_CORRECTIONS = Object.freeze([
     },
   },
 ]);
-
-const LOCALE_ORDER = ['it', 'en', 'de', 'fr'];
-const isWrong = (slug, slot) => Boolean(slot) && [slot.from].flat().includes(slug);
-
-/**
- * Apply the corrections to a loaded registry, in place. Idempotent: a value that
- * is no longer `from` is not touched.
- *
- * @param {Record<string, any>} registry parsed data/slug-registry.json
- * @param {readonly SlugRegistryCorrection[]} [corrections]
- * @returns {number} slots changed (canonicalSlug counts as one)
- */
-export function applySlugRegistryCorrections(registry, corrections = SLUG_REGISTRY_CORRECTIONS) {
-  let changed = 0;
-  for (const { key, locales } of corrections) {
-    const entry = registry?.[key];
-    if (!entry || typeof entry !== 'object') continue;
-    const canonicalLocale = LOCALE_ORDER.find((l) => isWrong(entry.canonicalSlug, locales[l]));
-    if (canonicalLocale) {
-      // The canonical slug is the Italian route: take the Italian replacement when there is one.
-      entry.canonicalSlug = (locales.it || locales[canonicalLocale]).to;
-      changed += 1;
-    }
-    for (const [locale, slot] of Object.entries(locales)) {
-      if (!isWrong(entry.slugByLocale?.[locale], slot)) continue;
-      entry.slugByLocale[locale] = slot.to;
-      changed += 1;
-    }
-  }
-  return changed;
-}
