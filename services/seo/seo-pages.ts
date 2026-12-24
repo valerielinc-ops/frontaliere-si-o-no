@@ -6843,7 +6843,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "datePublished": "2026-04-22",
- "dateModified": "2026-12-22",
+ "dateModified": "2026-12-24",
  "inLanguage": "it",
  "mainEntityOfPage": `${BASE_URL}/guida-frontaliere/tassa-salute-frontalieri/`,
  "speakable": SPEAKABLE_SECTION
@@ -6865,7 +6865,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto è la tassa salute frontalieri nel 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Al 23 dicembre 2026 il contributo sanitario introdotto dal 2024 non risulta ancora attuato dalle Regioni, secondo un documento della Camera dei deputati del 20 dicembre. Oggi la legge indica il 3–6% del salario netto svizzero, con limiti di 30–200 euro al mese. La manovra 2027, approvata dalla Camera il 22 dicembre e non ancora legge, prevede un importo fisso deciso dalla Regione tra 30 e 150 euro al mese e, per i familiari a carico, fino a 50 euro al mese. Riguarda i vecchi frontalieri che hanno scelto il servizio sanitario italiano, i frontalieri che scelgono l'imposta sostitutiva italiana pari al 25% di quella svizzera e chi risiede in Italia, lavora e soggiorna in Svizzera e usa il servizio sanitario italiano. Non riguarda gli altri nuovi frontalieri che rientrano ogni giorno."
+ "text": "Al 24 dicembre 2026 il contributo sanitario introdotto dal 2024 non risulta ancora attuato dalle Regioni, secondo un dossier della Camera dei deputati del 21 dicembre. Il 18 dicembre la Regione Lombardia ha comunicato che il Ministero dell'Economia esclude l'applicazione retroattiva. Oggi la legge indica il 3–6% del salario netto svizzero, con limiti di 30–200 euro al mese. La manovra 2027, approvata dalla Camera il 22 dicembre e non ancora legge, prevede un importo fisso deciso dalla Regione tra 30 e 150 euro al mese e, per i familiari a carico, fino a 50 euro al mese. Riguarda i vecchi frontalieri che hanno scelto il servizio sanitario italiano, chi risiede in Italia, lavora e soggiorna in Svizzera e usa il servizio sanitario italiano, e chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera (possibile solo nei comuni elencati dalla legge, a chi ha lavorato nei Cantoni Grigioni, Ticino o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023). Non pagano i nuovi frontalieri che rientrano ogni giorno, cioè chi ha iniziato dopo il 17 luglio 2023, né i vecchi frontalieri che non hanno fatto nessuna di queste scelte."
  }
  },
  {
@@ -6873,7 +6873,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "I vecchi frontalieri devono pagare la tassa salute?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "I vecchi frontalieri non sono esclusi: la legge richiama espressamente quelli dell'articolo 9, paragrafo 1, che hanno esercitato il diritto d'opzione per il SSN. Occorre verificare copertura sanitaria, condizioni personali e provvedimenti territoriali; il solo permesso G o la data di assunzione non bastano."
+ "text": "I vecchi frontalieri non sono esclusi in blocco: pagano se hanno scelto il servizio sanitario italiano, perché la legge richiama i frontalieri dell'articolo 9, paragrafo 1, che hanno esercitato il diritto d'opzione per il SSN. Pagano anche se scelgono l'imposta sostitutiva. Chi non ha fatto né l'una né l'altra scelta non è tra chi deve il contributo; il solo permesso G o la data di assunzione non bastano a stabilirlo."
  }
  },
  {
@@ -6897,7 +6897,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Tassa salute e LAMal sono la stessa cosa?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "No. La LAMal riguarda l'assicurazione malattie svizzera; il contributo sanitario italiano dipende dalle categorie e dalle condizioni stabilite dalla legge. Non si può affermare che ogni nuovo frontaliere debba pagare entrambi: va verificato il diritto d'opzione e il proprio inquadramento sanitario."
+ "text": "No. La LAMal riguarda l'assicurazione malattie svizzera; il contributo sanitario italiano dipende dalle categorie e dalle condizioni stabilite dalla legge. I nuovi frontalieri che rientrano ogni giorno non sono tra chi deve il contributo."
  }
  }
  ]
