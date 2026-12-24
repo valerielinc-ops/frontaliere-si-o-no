@@ -11,21 +11,23 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 const dayMs = 86_400_000;
 const start = Date.UTC(2027, 0, 4, 10, 45);
 const site = 'frontaliereticino.ch';
+// T01-T10 sostituiscono i temi che ripetevano gli articoli Pulse già programmati (#22687).
+// P11 e P12 restano: sono i due prompt della griglia senza un articolo programmato.
 const editorial = [
-  ['P06', 'Permesso G o permesso B', 'bozza-permesso-g-vs-b.md'],
-  ['P14', 'Comuni nella fascia di confine', 'bozza-comuni-fascia-confine.md'],
-  ['P02', 'Stipendio netto frontaliere con CHF 6.000 lordi', null, 'Dichiarare anno, ipotesi e contratto del calcolatore pubblicato. Spiegare il risultato senza estenderlo ad altri casi.'],
-  ['P04', 'Vecchio o nuovo frontaliere', null, 'Separare i requisiti fiscali e confrontare due casi sostenuti dalle fonti ufficiali.'],
-  ['P08', 'Cassa malati svizzera o SSN italiano', null, 'Chiarire premessa, anno, diritto d’opzione e costi verificati del comparatore.'],
-  ['P10', 'NASpI per frontalieri', null, 'Descrivere gli adempimenti pratici delle autorità italiane e svizzere per il caso documentato.'],
-  ['P11', 'Pensione del frontaliere', null, 'Spiegare termini e soglie UFAS per il caso scelto e distinguere le regole di prelievo.'],
-  ['P12', 'Stipendi per professione in Ticino', null, 'Specificare anno, popolazione e professione del dato RSS. Spiegare le differenze con il confronto interno.'],
-  ['P07', 'Permesso G in Ticino', null, 'Spiegare la procedura solo per i casi che ricadono nelle regole amministrative documentate.'],
-  ['P09', 'Telelavoro per frontalieri', null, 'Separare le regole fiscali da quelle di sicurezza sociale con decorrenze e condizioni.'],
-  ['P13', 'Lavorare a Lugano e vivere a Como', null, 'Presentare due scenari confrontabili con costi, valuta, data e ipotesi del calcolo.'],
-  ['P15', 'Cross-border tax for Ticino workers living in Italy', null, 'Use one explicit cross-border tax scenario with a localized URL and current institutional sources.'],
+  ['T01', 'Festività in Ticino 2027', 'Elencare le date 2027 dei giorni festivi ufficiali e spiegare quale è pagato per legge e quando conta il contratto.'],
+  ['T02', 'Salario minimo in Ticino 2027', 'Spiegare intervallo orario, differenze per settore, ambito di applicazione ed esclusioni.'],
+  ['T03', 'Terzo pilastro per frontalieri', 'Distinguere il versamento nel pilastro 3a dalla deduzione fiscale, con i massimi dell’anno.'],
+  ['T04', 'Assegni familiari per frontalieri', 'Spiegare importi ticinesi 2027, priorità tra Stati e complemento differenziale.'],
+  ['T05', 'Dimissioni in Ticino', 'Spiegare periodo di prova, termini di disdetta e modifiche per contratto, senza trattare la disoccupazione.'],
+  ['T06', 'Concorsi pubblici in Ticino', 'Spiegare cosa controllare prima di candidarsi da residenti all’estero: domicilio, nazionalità e documenti.'],
+  ['P11', 'Pensione del frontaliere', 'Spiegare termini e soglie UFAS per il caso scelto e distinguere le regole di prelievo.'],
+  ['P12', 'Stipendi per professione in Ticino', 'Specificare anno, popolazione e professione del dato RSS. Spiegare le differenze con il confronto interno.'],
+  ['T07', 'Maternità e paternità per frontalieri', 'Spiegare durata, indennità, massimale e requisiti dei due congedi svizzeri.'],
+  ['T08', 'Tredicesima in Svizzera', 'Spiegare quando è dovuta e cosa succede se il rapporto finisce prima del pagamento.'],
+  ['T09', 'Dichiarazione dei redditi del frontaliere', 'Spiegare chi dichiara in Italia, dove va lo stipendio svizzero e il credito d’imposta, con l’anno delle istruzioni usate.'],
+  ['T10', 'Dogana tra Italia e Svizzera', 'Separare i limiti in entrata in Italia per un frontaliere da quelli in entrata in Svizzera.'],
 ];
-const institutional = ['admin.ch', 'ti.ch', 'inps.it', 'agenziaentrate.gov.it', 'mef.gov.it', 'lavoro.gov.it', 'salute.gov.it', 'istat.it', 'comune.como.it', 'lugano.ch'];
+const institutional = ['admin.ch', 'ti.ch', 'inps.it', 'agenziaentrate.gov.it', 'mef.gov.it', 'lavoro.gov.it', 'salute.gov.it', 'istat.it', 'comune.como.it', 'lugano.ch', 'normattiva.it'];
 const schema = fileURLToPath(new URL('./seo-pulse-drafts.schema.json', import.meta.url));
 
 export function isoWeek(date) {
@@ -38,10 +40,10 @@ export function isoWeek(date) {
 }
 
 export function pilotSlots() {
-  return editorial.map(([promptId, keyword, existing, brief], i) => {
+  return editorial.map(([promptId, keyword, brief], i) => {
     const plannedAt = new Date(start + (Math.floor(i / 2) * 7 + (i % 2) * 3) * dayMs);
     const week = isoWeek(plannedAt);
-    return { id: week + '-' + promptId, week, promptId, keyword, plannedAt: plannedAt.toISOString(), existing, brief };
+    return { id: week + '-' + promptId, week, promptId, keyword, plannedAt: plannedAt.toISOString(), brief };
   });
 }
 
@@ -82,11 +84,10 @@ async function writeRecord(path, record) {
   }
 }
 
-function publicUrl(value, suffixes, exactHosts = []) {
+function publicUrl(value, suffixes) {
   const url = new URL(value);
   if (url.protocol !== 'https:' || url.port || url.username || url.password || url.hash ||
-      !(exactHosts.includes(url.hostname) ||
-        suffixes.some(host => url.hostname === host || url.hostname.endsWith('.' + host)))) throw new Error('Invalid URL');
+      !suffixes.some(host => url.hostname === host || url.hostname.endsWith('.' + host))) throw new Error('Invalid URL');
   return url;
 }
 
@@ -103,14 +104,13 @@ function checkedDossier(data, slot, today) {
   }
   const cta = publicUrl(data.cta, [site]);
   if (cta.hostname !== site || cta.search || !cta.pathname.endsWith('/') || cta.pathname === '/') throw new Error('Invalid CTA');
-  const exactHosts = slot.promptId === 'P13' ? ['arcobaleno.ch', 'www.ecb.europa.eu'] : [];
   const sources = data.sources.map(({ url, title, verifiedOn, version }) => {
     if (typeof title !== 'string' || !title.trim() || title.length > 180 ||
         typeof version !== 'string' || !version.trim() || version.length > 180 ||
         !dateOnly(verifiedOn) || verifiedOn > today || Date.parse(today) - Date.parse(verifiedOn) > 31 * dayMs) {
       throw new Error('Incomplete source');
     }
-    return { url: publicUrl(url, institutional, exactHosts).href, title, verifiedOn, version };
+    return { url: publicUrl(url, institutional).href, title, verifiedOn, version };
   });
   if (new Set(sources.map(source => source.url)).size !== sources.length) throw new Error('Duplicate source');
   return { evidence: data.evidence, sources, cta: cta.href };
@@ -166,9 +166,7 @@ function checkedDraft(output, slot, dossier) {
       body.trim().split(/\s+/u).length < 220 || !Array.isArray(sourceUrls) ||
       sourceUrls.length !== dossier.sources.length ||
       !dossier.sources.every(source => sourceUrls.includes(source.url))) throw new Error('Incomplete draft');
-  const disclosure = slot.promptId === 'P15'
-    ? 'AI helped prepare this draft. Review the official sources before publication.'
-    : 'L’intelligenza artificiale ha contribuito alla preparazione di questa bozza. Verificare le fonti ufficiali prima della pubblicazione.';
+  const disclosure = 'L’intelligenza artificiale ha contribuito alla preparazione di questa bozza. Verificare le fonti ufficiali prima della pubblicazione.';
   return { title, body, disclosure, cta: dossier.cta, sources: dossier.sources, checkedOn: dossier.checkedOn };
 }
 
@@ -176,42 +174,34 @@ function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
-async function attestDraft(record, slot, imports) {
+function attestDraft(record, slot) {
   if (record.slot?.id !== slot.id || record.status !== 'ready_for_review') throw new Error('Invalid record');
-  const mismatch = new Error('Digest della bozza diverso dal record privato o originale non accessibile.');
+  const mismatch = new Error('Digest della bozza diverso dal record privato.');
   mismatch.code = 'draft_attestation_mismatch';
-  if (slot.existing) {
-    const reference = join(imports, slot.existing);
-    if (record.import?.reference !== reference) throw mismatch;
-    const bytes = await readLocal(reference).catch(() => { throw mismatch; });
-    const digest = sha256(bytes);
-    if (digest !== record.import.sha256) throw mismatch;
-    return digest;
-  }
   if (!record.draft) throw mismatch;
   const digest = sha256(JSON.stringify(record.draft));
   if (digest !== record.draftSha256) throw mismatch;
   return digest;
 }
 
-export async function recordReview({ directory, imports, id, verdict, now }) {
+export async function recordReview({ directory, id, verdict, now }) {
   await privateDirectory(directory);
   const slot = pilotSlots().find(entry => entry.id === id);
   if (!slot || !['approved', 'changes_requested'].includes(verdict)) throw new Error('Invalid review');
   const bytes = await readLocal(join(directory, id + '.json'));
-  const digest = await attestDraft(JSON.parse(bytes), slot, imports);
+  const digest = attestDraft(JSON.parse(bytes), slot);
   await writeRecord(join(directory, id + '-review-' + randomUUID() + '.json'),
     { id, verdict, reviewedAt: now.toISOString(), sha256: digest, recordSha256: sha256(bytes) });
 }
 
-export async function runSlots({ directory, imports, dossiers, now, fetchImpl, generate }) {
+export async function runSlots({ directory, dossiers, now, fetchImpl, generate }) {
   await privateDirectory(directory);
-  const counts = { ready: 0, imported: 0, recovered: 0, pending: 0, integrityFailures: [] };
+  const counts = { ready: 0, recovered: 0, pending: 0, integrityFailures: [] };
   for (const slot of pilotSlots().filter(entry => Date.parse(entry.plannedAt) <= now.getTime())) {
     const path = join(directory, slot.id + '.json');
     try {
       const previous = JSON.parse(await readLocal(path));
-      await attestDraft(previous, slot, imports);
+      attestDraft(previous, slot);
       counts.recovered += 1;
       continue;
     } catch (error) {
@@ -222,20 +212,13 @@ export async function runSlots({ directory, imports, dossiers, now, fetchImpl, g
     }
     try {
       const record = { slot, status: 'ready_for_review', readyAt: now.toISOString() };
-      if (slot.existing) {
-        const reference = join(imports, slot.existing);
-        const bytes = await readLocal(reference);
-        if (!bytes.length) throw new Error('Missing original draft');
-        record.import = { reference, sha256: sha256(bytes) };
-      } else {
-        const input = JSON.parse(await readLocal(join(dossiers, slot.promptId + '.json')));
-        const today = now.toISOString().slice(0, 10);
-        const dossier = await verifyDossier(checkedDossier(input, slot, today), fetchImpl, today);
-        record.draft = checkedDraft(await generate(slot, dossier), slot, dossier);
-        record.draftSha256 = sha256(JSON.stringify(record.draft));
-      }
+      const input = JSON.parse(await readLocal(join(dossiers, slot.promptId + '.json')));
+      const today = now.toISOString().slice(0, 10);
+      const dossier = await verifyDossier(checkedDossier(input, slot, today), fetchImpl, today);
+      record.draft = checkedDraft(await generate(slot, dossier), slot, dossier);
+      record.draftSha256 = sha256(JSON.stringify(record.draft));
       await writeRecord(path, record);
-      counts[slot.existing ? 'imported' : 'ready'] += 1;
+      counts.ready += 1;
     } catch (error) {
       if (error.code === 75) throw error;
       counts.pending += 1;
@@ -270,7 +253,7 @@ async function generateDraft(workspace, directory, slot, dossier) {
         'Apri il titolo con la parola chiave. Rispondi al quesito con il contesto e le date del dossier.',
         'Non inventare fatti, importi o condizioni. Se le evidenze non bastano, restituisci un corpo vuoto.',
         'Il corpo non contiene link. Restituisci gli URL delle sole fonti usate nel campo sourceUrls.',
-        slot.promptId === 'P15' ? 'Scrivi in inglese.' : 'Scrivi in italiano.',
+        'Scrivi in italiano.',
         JSON.stringify({ keyword: slot.keyword, brief: slot.brief, ...dossier }),
       ].join('\n');
       command.stdin.end(prompt);
@@ -284,10 +267,11 @@ async function generateDraft(workspace, directory, slot, dossier) {
 async function main() {
   process.umask(0o077);
   const { values } = parseArgs({ options: {
+    // `imports` non serve più a nessuno slot, ma il launcher installato sull'host lo passa ancora.
     workspace: { type: 'string' }, directory: { type: 'string' }, imports: { type: 'string' },
     dossiers: { type: 'string' }, review: { type: 'string' }, verdict: { type: 'string' },
   } });
-  if (![values.workspace, values.directory, values.imports, values.dossiers].every(path => path && isAbsolute(path))) {
+  if (![values.workspace, values.directory, values.dossiers].every(path => path && isAbsolute(path))) {
     throw new Error('Invalid configuration');
   }
   if (values.review || values.verdict) {
