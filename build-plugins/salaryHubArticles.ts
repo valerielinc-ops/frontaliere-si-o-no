@@ -888,7 +888,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       const findOver = data.scenarios.find(sc => sc.salary === 80_000 && sc.frontierType === 'NEW' && sc.maritalStatus === 'SINGLE' && sc.children === 0 && sc.distanceZone === 'OVER_20KM');
       const over80 = findOver ? fmtCHF(data.results.get(findOver)?.itResident.netIncomeAnnual ?? 0) : '—';
       if (locale === 'it') return `
-        <p>Con il nuovo accordo fiscale Italia-Svizzera del 2024, la distanza del domicilio dal confine svizzero è diventata un fattore determinante per i nuovi frontalieri. La soglia dei 20 km traccia una linea netta tra due trattamenti fiscali diversi.</p>
+        <p>Con l'accordo fiscale Italia-Svizzera del 2020, applicato dal 2024, la distanza del domicilio dal confine svizzero è diventata un fattore determinante per i nuovi frontalieri. La soglia dei 20 km traccia una linea netta tra due trattamenti fiscali diversi.</p>
         <h2>Frontalieri entro 20 km dal confine</h2>
         <p>I nuovi frontalieri che risiedono entro 20 km dal confine svizzero beneficiano del regime standard: imposta alla fonte ridotta all'80% in Svizzera e tassazione concorrente IRPEF in Italia con franchigia di EUR 10'000 e credito d'imposta proporzionale. Con CHF 80'000 lordi, il netto annuo è circa CHF ${within80}.</p>
         <h2>Frontalieri oltre 20 km dal confine</h2>
@@ -896,7 +896,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <h2>Come si misura la distanza</h2>
         <p>Non serve misurare la distanza: fa fede l'elenco ufficiale dei Comuni allegato all'accordo amichevole del 22 dicembre 2023. Basta che il territorio comunale ricada anche solo parzialmente nella zona di 20 km. Non conta la distanza dal luogo di lavoro né il percorso stradale.</p>`;
       return `
-        <p>With the 2024 Italy-Switzerland tax agreement, the distance from the Swiss border has become a determining factor for new cross-border workers. The 20 km threshold draws a clear line between two different tax treatments.</p>
+        <p>Under the 2020 Italy-Switzerland tax agreement, applied since 2024, the distance from the Swiss border has become a determining factor for new cross-border workers. The 20 km threshold draws a clear line between two different tax treatments.</p>
         <h2>Cross-border workers within 20 km</h2>
         <p>New cross-border workers residing within 20 km of the Swiss border benefit from the standard regime: 80% withholding tax in Switzerland and concurrent IRPEF taxation in Italy with EUR 10,000 allowance. With CHF 80,000 gross, annual net is approximately CHF ${within80}.</p>
         <h2>Cross-border workers over 20 km</h2>

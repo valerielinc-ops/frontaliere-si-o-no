@@ -33,6 +33,9 @@ const REMOVED: Array<[string, RegExp]> = [
   // Tabella B è di chi è sposato con un solo reddito; gli assegni familiari contano per l'imposta.
   ['services/seo/seo-pages.ts', /B per single con figli|non soggetti a trattenute sociali e imposta alla fonte|circa 1 punto percentuale/],
   ['services/seo/faq-translations.ts', /B for singles with children|B fuer Alleinstehende mit|B pour les celibataires avec|not subject to social deductions and withholding tax|1-2 percentage points|1-2 Prozentpunkte|1 à 2 points/],
+  // L'Accordo è del 23.12.2020 (in vigore dal 2023, applicato dal 2024): il 2024 non è il suo nome. I 10.000 € sono una franchigia.
+  ['build-plugins/editorialContent.ts', /Nuovo Accordo (fiscale )?202[34]|202[34] New (Fiscal )?Agreement|Abkommen 202[34]|Accord (fiscal )?202[34]|deduzione (italiana )?di 10\.000|Abzug von 10\.000|déduction de 10 000|€10,000 deduction/],
+  ['build-plugins/staticPagesPlugin.ts', /Nuovo Accordo (fiscale )?202[34]|202[34] New (Fiscal )?Agreement|Abkommen 202[34]|Accord (fiscal )?202[34]/],
 ];
 
 describe('testi statici: le frasi smentite non tornano', () => {
