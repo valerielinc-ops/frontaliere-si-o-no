@@ -56,7 +56,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 77500,
       "salaryMax": 121000,
       "salarySource": "estimated",
@@ -128,7 +127,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 69000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -200,7 +198,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-detailhandel-backerei-leimbach-zurich-coople-com-ch"
@@ -352,7 +349,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "weihnachtsaushilfe-i-mitarbeiter-in-warenservice-haushalt-in-i-40-60-p40-luzern-coople-com"
@@ -454,7 +450,7 @@
       "id": "coople-com-5a8ab2e53ece",
       "slug": "express-pflegehelfer-in-srk-schanzlistrasse-21-3013-bern-bern-coople-com-ch-2",
       "slugByLocale": {
-        "de": "express-pflegehelfer-in-srk-schanzlistrasse-21-3013-bern-bern-coople-com-ch",
+        "de": "express-pflegehelfer-in-srk-schanzlistrasse-21-3013-bern-bern-coople-com-ch-gpeopg",
         "it": "express-pflegehelfer-in-srk-schanzlistrasse-21-3013-bern-bern-coople-com-ch-2",
         "en": "express-pflegehelfer-in-srk-schanzlistrasse-21-3013-bern-bern-coople-com-ch-2",
         "fr": "express-pflegehelfer-in-srk-schanzlistrasse-21-3013-bern-bern-coople-com-ch-2"
@@ -520,7 +516,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:19:16.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.487Z"
+      "firstSeenAt": "2026-12-24T09:19:16.487Z",
+      "previousSlugs": [
+        "express-pflegehelfer-in-srk-schanzlistrasse-21-3013-bern-bern-coople-com-ch"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "express-pflegehelfer-in-srk-schanzlistrasse-21-3013-bern-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-0c8bad8bdabd",
@@ -647,7 +651,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 55200,
       "salaryMax": 86000,
       "salarySource": "estimated",
@@ -719,7 +722,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -791,7 +793,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -863,7 +864,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "weihnachtsaushilfe-mitarbeiter-in-stewarding-i-80-100-p80-zurich-coople-com-ch"
@@ -943,7 +943,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "restaurationsfachfrau-mann-meilen-coople-com-ch",
@@ -1034,7 +1033,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "restaurationsfachfrau-mann-meilen-coople-com-ch-2",
@@ -1126,7 +1124,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "weihnachtsaushilfe-i-mitarbeiter-in-kasse-packlitisch-reisen-pap-i-60-80-p60-st-gallen"
@@ -1206,7 +1203,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 77500,
       "salaryMax": 121000,
       "salarySource": "estimated",
@@ -1278,7 +1274,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gesucht-wird-kellner-fur-die-wintersaison-fiesch-coople-com-ch"
@@ -1358,7 +1353,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "weihnachtsaushilfe-mitarbeiter-in-kundenservice-geschenkeservice-80-100-p80-wallisellen"
@@ -1580,7 +1574,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -1652,7 +1645,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 67200,
       "salaryMax": 104800,
       "salarySource": "estimated",
@@ -1724,7 +1716,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -2017,7 +2008,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",

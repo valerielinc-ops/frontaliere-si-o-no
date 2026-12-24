@@ -3744,7 +3744,6 @@
         "fr": "flugzeugspenglerin-technician-sheet-metal-f-a-18-100-w-m-d-ruag-ag-emmen"
       },
       "id": "ruag-ag-b9416fb4297b",
-      "needsRetranslation": true,
       "salaryMin": 72000,
       "salaryMax": 107500,
       "currency": "CHF",
@@ -3824,7 +3823,6 @@
         "fr": "transporteur-d-aeronefs-technicien-feuille-metallique-f-a-18-100-h-f-d-ruag-ag-emmen"
       },
       "id": "ruag-ag-a1862ffcdcd9",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "flugzeugspenglerin-technician-sheet-metal-f-a-18-100-w-m-d-ruag-ag-emmen"
@@ -3834,10 +3832,14 @@
         ],
         "fr": [
           "flugzeugspenglerin-technician-sheet-metal-f-a-18-100-w-m-d-ruag-ag-emmen"
+        ],
+        "de": [
+          "flugzeugspenglerin-technician-sheet-metal-f-a-18-100-w-m-d-ruag-ag-emmen-6f8gyq"
         ]
       },
       "previousSlugs": [
-        "flugzeugspenglerin-technician-sheet-metal-f-a-18-100-w-m-d-ruag-ag-emmen"
+        "flugzeugspenglerin-technician-sheet-metal-f-a-18-100-w-m-d-ruag-ag-emmen",
+        "flugzeugspenglerin-technician-sheet-metal-f-a-18-100-w-m-d-ruag-ag-emmen-6f8gyq"
       ],
       "salaryMin": 72000,
       "salaryMax": 107500,

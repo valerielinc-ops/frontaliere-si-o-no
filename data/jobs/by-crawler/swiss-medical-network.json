@@ -811,10 +811,9 @@
           "hr-administration-agent-swiss-medical-network"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2504,
-      "retranslationAttempts": 15,
+      "retranslationAttempts": 16,
       "firstSeenAt": "2026-12-02T14:57:05.985Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T09:03:07.386Z",
@@ -832,7 +831,8 @@
           "maxValue": 113500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000167609782-assistant-e-technique-bloc-operatoire",
@@ -5112,10 +5112,9 @@
           "team-lead-hr-administration-payroll-de-swiss-medical-network"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2859,
-      "retranslationAttempts": 15,
+      "retranslationAttempts": 16,
       "firstSeenAt": "2026-10-08T09:16:14.363Z",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-18T09:03:07.458Z",
@@ -5133,7 +5132,8 @@
           "maxValue": 152000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162489230-team-lead-administration-payroll-it",
@@ -5276,10 +5276,9 @@
           "team-lead-hr-administration-payroll-it-swiss-medical-network"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2871,
-      "retranslationAttempts": 15,
+      "retranslationAttempts": 16,
       "firstSeenAt": "2026-11-11T21:22:44.865Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T09:03:07.459Z",
@@ -5297,7 +5296,8 @@
           "maxValue": 99500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162484702-apprenti-e-cuisinier-ere-cfc-saint-imier-",
