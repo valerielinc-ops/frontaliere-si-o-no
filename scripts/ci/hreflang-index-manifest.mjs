@@ -29,10 +29,10 @@
  *     settled. Other batches can be rewritten locally, but a failed workflow
  *     step cannot upload that partial `dist/`.
  *   - One summary line `[hreflang-index-manifest] {...}` with every counter,
- *     `pagesDeferred` (heads read a second time), `phaseMs` (walk, pass1,
- *     pass2, write, manifest), `writeDetail` (write workers and the time
- *     summed over them in stage, commit and cleanup) and `memoryMB` at the
- *     end of the run.
+ *     `pagesDeferred` (heads read a second time), `phaseMs` (walk and pass1, or
+ *     scan when workers do both; pass2, write, manifest), `writeDetail` (write
+ *     workers and the time summed over them in stage, commit and cleanup) and
+ *     `memoryMB` at the end of the run.
  *
  * Reads: each owned page head is read ONCE per run of this CLI. With a reused
  * pre-pass cache, only the blocks that need a manifest are read again: a strip
@@ -41,6 +41,8 @@
  * non-IT publish leg); only a block that needs this run's own manifest is
  * read again after the scan. Nothing extra is kept per page — see the pass-1
  * comment and the heap guard in tests/hreflang-index-manifest.test.ts.
+ * With --manifest-only no block is decided against a manifest, so walk and
+ * pass 1 run together in scan workers; see scanInWorkers.
  *
  * Usage:
  *   node scripts/ci/hreflang-index-manifest.mjs [distDir]
@@ -50,15 +52,15 @@
  *       [--prepass-run-id <build run id>]]
  *     [--require-foreign-manifests]
  *     [--base-url https://frontaliereticino.ch] [--concurrency 64]
- *     [--write-workers 8]
+ *     [--write-workers 8] [--scan-workers 8]
  *
  * `--prepass-run-id` is for a cache written by ANOTHER run: the non-IT publish
  * legs reuse the pre-pass of the build whose artifact they publish. The run id
  * is the one the cache must carry, and every page the cache lists is then read
  * again and must still say what the cache says; see listedPageDrift.
  *
- * This file is also the entry point of its own write workers, and it must stay
- * the only file of the write path: post-build-matrix-test.yml overlays this
+ * This file is also the entry point of its own workers, and it must stay the
+ * only file of the write path: post-build-matrix-test.yml overlays this
  * file alone on an older source commit to measure it on a real IT shard.
  */
 import fs from 'node:fs';
@@ -69,7 +71,7 @@ import { performance } from 'node:perf_hooks';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { readHeadOrAll } from '../lib/readHead.mjs';
+import { readHeadOrAll, readHeadOrAllSync } from '../lib/readHead.mjs';
 import { distFileToUrlPath } from '../lib/externally-served-paths.mjs';
 import {
   DEFAULT_BASE_URL,
@@ -97,6 +99,24 @@ export const HREFLANG_REWRITE_BATCH_SIZE = 64;
  */
 export const HREFLANG_WRITE_WORKERS = 8;
 const WRITE_WORKER_ROLE = 'hreflang-rewrite';
+/**
+ * Threads of the --manifest-only scan (0 = this thread only). On one thread
+ * the pre-barrier pass of run 51454681554 listed the tree for 226-330 s and
+ * only then read 2.1M heads for 410-491 s, about 200 µs of JS per page. One
+ * per vCPU of the runner, which the other background checks share: 8 scanned
+ * 400k local pages 22% faster than 4 but held 230 MB more.
+ */
+export const HREFLANG_SCAN_WORKERS = 4;
+const SCAN_WORKER_ROLE = 'hreflang-scan';
+/** Directories sent to a scan worker at a time; almost all hold one page. */
+const SCAN_BATCH_DIRS = 64;
+/** Subdirectories found after which a batch stops, so they are read first. */
+const SCAN_BATCH_FOUND_DIRS = 4_096;
+/**
+ * A worker that found this many subdirectories is replaced. Listing 400k of
+ * them left 570 MB in its heap, which nothing it does afterwards collects.
+ */
+const SCAN_WORKER_RECYCLE_DIRS = 50_000;
 const HREFLANG_PREPASS_CACHE_VERSION = 3;
 /**
  * The strips `decideHreflangBlock` returns before it asks any manifest: they
@@ -158,7 +178,8 @@ export function ownedLocalesFromEnv(raw = process.env.BUILD_LOCALE) {
 }
 
 /**
- * Yield every HTML page under `dir` (serial walk, same order as before).
+ * The subdirectories to walk and the HTML pages of ONE directory, in listing
+ * order.
  *
  * Also answers, without a Map over every page, the one question that used to
  * need one — which of `foo.html` and `foo/index.html` is the primary document
@@ -167,12 +188,8 @@ export function ownedLocalesFromEnv(raw = process.env.BUILD_LOCALE) {
  * `index.html` is a regular file, i.e. when this walk also yields
  * `X/index.html`. Those rare flat files are added to `shadowed`; the directory
  * index wins, as before.
- *
- * Deliberately serial: a concurrent walk was measured (+170 B/page of live
- * heap on a 24k-page dist) to hold the whole directory frontier at once, which
- * on a 2.5M-page locale is the kind of heap growth this step cannot afford.
  */
-function* walkHtml(dir, shadowed) {
+function* listHtmlDirectory(dir, shadowed) {
   let entries;
   try {
     entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -196,8 +213,7 @@ function* walkHtml(dir, shadowed) {
   for (const entry of entries) {
     const p = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (SKIP_DIRS.has(entry.name)) continue;
-      yield* walkHtml(p, shadowed);
+      if (!SKIP_DIRS.has(entry.name)) yield { path: p, directory: true };
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       if (entry.name !== 'index.html' && twinDirs?.has(entry.name.slice(0, -'.html'.length))) {
         let index = null;
@@ -208,8 +224,22 @@ function* walkHtml(dir, shadowed) {
         }
         if (index?.isFile()) shadowed.add(p);
       }
-      yield p;
+      yield { path: p, directory: false };
     }
+  }
+}
+
+/**
+ * Yield every HTML page under `dir` (serial walk, same order as before).
+ *
+ * Deliberately serial: a concurrent walk was measured (+170 B/page of live
+ * heap on a 24k-page dist) to hold the whole directory frontier at once, which
+ * on a 2.5M-page locale is the kind of heap growth this step cannot afford.
+ */
+function* walkHtml(dir, shadowed) {
+  for (const entry of listHtmlDirectory(dir, shadowed)) {
+    if (entry.directory) yield* walkHtml(entry.path, shadowed);
+    else yield entry.path;
   }
 }
 
@@ -502,7 +532,7 @@ function serveRewriteWorker({ distDir }) {
 }
 
 /** Send one batch to an idle worker and wait for its outcome. */
-function rewriteInWorker(worker, batch) {
+function runInWorker(worker, batch) {
   return new Promise((resolve, reject) => {
     const settle = (done, value) => {
       worker.off('message', onMessage);
@@ -512,7 +542,7 @@ function rewriteInWorker(worker, batch) {
     };
     const onMessage = ({ result, error }) => (error ? settle(reject, error) : settle(resolve, result));
     const onError = (error) => settle(reject, error);
-    const onExit = (code) => settle(reject, new Error(`hreflang write worker exited with code ${code} during a batch`));
+    const onExit = (code) => settle(reject, new Error(`hreflang worker exited with code ${code} during a batch`));
     worker.on('message', onMessage);
     worker.on('error', onError);
     worker.on('exit', onExit);
@@ -543,7 +573,7 @@ async function rewriteChanges({ distDir, changes, batchSize, workers }) {
         // execArgv emptied: the worker loads this file and must not inherit
         // flags of the parent that only fit its own entry (`--input-type`).
         worker ??= new Worker(new URL(import.meta.url), { execArgv: [], workerData: { role: WRITE_WORKER_ROLE, distDir } });
-        results.push({ offset, ...await rewriteInWorker(worker, batch) });
+        results.push({ offset, ...await runInWorker(worker, batch) });
       }
     } catch (error) {
       failure ??= { error };
@@ -570,9 +600,114 @@ async function rewriteChanges({ distDir, changes, batchSize, workers }) {
   };
 }
 
-function normaliseWriteWorkers(value) {
+function normaliseWorkers(value, fallback) {
   const number = Number(value);
-  return Number.isInteger(number) && number >= 0 ? number : HREFLANG_WRITE_WORKERS;
+  return Number.isInteger(number) && number >= 0 ? number : fallback;
+}
+
+/**
+ * Walk and pass 1 of the --manifest-only run for some directories. `rest` are
+ * the ones left unread because those before them held many subdirectories.
+ */
+function scanDirectoriesSync({ distDir, baseUrl, owned }, dirs) {
+  const result = { dirs: [], rest: [], pagesScanned: 0, pagesByReason: {}, entries: [], withHreflang: [], shadowed: [], unreadable: [] };
+  const shadowed = new Set();
+  for (const [index, dir] of dirs.entries()) {
+    if (result.dirs.length >= SCAN_BATCH_FOUND_DIRS) {
+      result.rest = dirs.slice(index);
+      break;
+    }
+    for (const entry of listHtmlDirectory(dir, shadowed)) {
+      if (entry.directory) {
+        result.dirs.push(entry.path);
+        continue;
+      }
+      const file = entry.path;
+      const urlPath = distFileToUrlPath(file, distDir);
+      if (urlPath === null || !owned.has(localeOfPath(urlPath))) continue;
+      result.pagesScanned++;
+      let head;
+      try {
+        head = readHeadOrAllSync(file);
+      } catch {
+        result.unreadable.push(file);
+        continue;
+      }
+      const page = classifyHreflangPage(head, urlPath, { baseUrl });
+      bump(result.pagesByReason, page.reason);
+      if (page.eligible && !shadowed.has(file)) result.entries.push([urlPath, page.clusterKey]);
+      if (!page.hasHreflang) continue;
+      const { pageOnlyStrip } = decideBlock(page, () => ({ status: 'unknown', reason: 'deferred' }), owned);
+      result.withHreflang.push({ file, urlPath, pageOnlyStrip });
+      if (shadowed.has(file)) result.shadowed.push(file);
+    }
+  }
+  return result;
+}
+
+function serveScanWorker({ distDir, baseUrl, ownedLocales }) {
+  const context = { distDir, baseUrl, owned: new Set(ownedLocales) };
+  parentPort.on('message', (dirs) => {
+    try {
+      parentPort.postMessage({ result: scanDirectoriesSync(context, dirs) });
+    } catch (error) {
+      parentPort.postMessage({ error });
+    }
+  });
+}
+
+/**
+ * Scan `distDir` with `workers` threads, handing each batch result to
+ * `onResult`. Directories still to read are taken from the END of the list and
+ * a batch stops at a large one, so the tree is walked depth first: the list
+ * holds the pages of a few sections, not of the whole tree.
+ */
+async function scanInWorkers({ distDir, baseUrl, ownedLocales, workers, onResult }) {
+  const pending = [distDir];
+  let inFlight = 0;
+  let failure = null;
+  let wake = [];
+  const wakeAll = () => {
+    const waiting = wake;
+    wake = [];
+    for (const resolve of waiting) resolve();
+  };
+  const lane = async () => {
+    let worker = null;
+    try {
+      while (failure === null) {
+        if (pending.length === 0) {
+          if (inFlight === 0) return;
+          await new Promise((resolve) => wake.push(resolve));
+          continue;
+        }
+        const batch = pending.splice(-SCAN_BATCH_DIRS);
+        inFlight++;
+        try {
+          worker ??= new Worker(new URL(import.meta.url), { execArgv: [], workerData: { role: SCAN_WORKER_ROLE, distDir, baseUrl, ownedLocales } });
+          const result = await runInWorker(worker, batch);
+          for (const dir of result.rest) pending.push(dir);
+          for (const dir of result.dirs) pending.push(dir);
+          onResult(result);
+          if (result.dirs.length >= SCAN_WORKER_RECYCLE_DIRS) {
+            const spent = worker;
+            worker = null;
+            await spent.terminate();
+          }
+        } finally {
+          inFlight--;
+        }
+        wakeAll();
+      }
+    } catch (error) {
+      failure ??= { error };
+    } finally {
+      wakeAll();
+      await worker?.terminate();
+    }
+  };
+  await Promise.all(Array.from({ length: workers }, lane));
+  if (failure !== null) throw failure.error;
 }
 
 /**
@@ -593,6 +728,7 @@ export async function runHreflangIndexManifest({
   runId = process.env.GITHUB_RUN_ID || '',
   rewriteBatchSize = HREFLANG_REWRITE_BATCH_SIZE,
   writeWorkers = HREFLANG_WRITE_WORKERS,
+  scanWorkers = HREFLANG_SCAN_WORKERS,
   log = (line) => console.log(line),
 }) {
   if (manifestOnly && !dryRun) throw new Error('--manifest-only requires --dry-run');
@@ -716,7 +852,27 @@ export async function runHreflangIndexManifest({
 
   // Pages whose block cannot be decided in pass 1 and are read again in pass 2.
   let deferred = [];
-  if (prepassCache !== 'reused') {
+  const parallelScan = manifestOnly && prepassCache !== 'reused' ? normaliseWorkers(scanWorkers, HREFLANG_SCAN_WORKERS) : 0;
+  if (parallelScan > 0) {
+    await scanInWorkers({
+      distDir,
+      baseUrl,
+      ownedLocales: [...owned],
+      workers: parallelScan,
+      onResult: (result) => {
+        pagesScanned += result.pagesScanned;
+        for (const [reason, count] of Object.entries(result.pagesByReason)) bump(pagesByReason, reason, count);
+        for (const [urlPath, clusterKey] of result.entries) current.get(localeOfPath(urlPath)).set(urlPath, clusterKey);
+        for (const item of result.withHreflang) withHreflang.push(item);
+        for (const file of result.shadowed) shadowed.add(file);
+        for (const file of result.unreadable) readFailures.push(file);
+      },
+    });
+    if (readFailures.length > 0) {
+      throw new Error(`${readFailures.length} HTML file(s) unreadable, first: ${readFailures[0]}`);
+    }
+    phaseMs.scan = elapsed();
+  } else if (prepassCache !== 'reused') {
     files = [];
     for (const file of walkHtml(distDir, shadowed)) {
       const urlPath = distFileToUrlPath(file, distDir);
@@ -805,13 +961,13 @@ export async function runHreflangIndexManifest({
   let filesRewritten = 0;
   let stagingRecords = [];
   let writeDetail = null;
-  const parallelBatches = Math.max(1, normaliseWriteWorkers(writeWorkers));
+  const parallelBatches = Math.max(1, normaliseWorkers(writeWorkers, HREFLANG_WRITE_WORKERS));
   if (!dryRun) {
     ({ records: stagingRecords, detail: writeDetail } = await rewriteChanges({
       distDir,
       changes,
       batchSize: Number.isFinite(batchSize) ? batchSize : Math.max(1, changes.length),
-      workers: normaliseWriteWorkers(writeWorkers),
+      workers: normaliseWorkers(writeWorkers, HREFLANG_WRITE_WORKERS),
     }));
     filesRewritten = stagingRecords.length;
   }
@@ -904,7 +1060,8 @@ function parseArgs(argv) {
     else if (a === '--prepass-run-id') args.prepassRunId = argv[++i];
     else if (a === '--base-url') args.baseUrl = argv[++i];
     else if (a === '--concurrency') args.concurrency = Number(argv[++i]) || 64;
-    else if (a === '--write-workers') args.writeWorkers = normaliseWriteWorkers(argv[++i]);
+    else if (a === '--write-workers') args.writeWorkers = normaliseWorkers(argv[++i], HREFLANG_WRITE_WORKERS);
+    else if (a === '--scan-workers') args.scanWorkers = normaliseWorkers(argv[++i], HREFLANG_SCAN_WORKERS);
     else rest.push(a);
   }
   if (rest[0]) args.distDir = rest[0];
@@ -938,6 +1095,7 @@ if (invokedDirectly) {
     prepassRunId: args.prepassRunId ?? null,
     concurrency: args.concurrency,
     writeWorkers: args.writeWorkers,
+    scanWorkers: args.scanWorkers,
   }).catch((error) => {
     console.error(`[hreflang-index-manifest] failed: ${error instanceof Error ? error.stack : String(error)}`);
     process.exit(1);
@@ -945,3 +1103,4 @@ if (invokedDirectly) {
 }
 
 if (!isMainThread && workerData?.role === WRITE_WORKER_ROLE) serveRewriteWorker(workerData);
+if (!isMainThread && workerData?.role === SCAN_WORKER_ROLE) serveScanWorker(workerData);

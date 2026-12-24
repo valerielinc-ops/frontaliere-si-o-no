@@ -791,6 +791,72 @@ describe('runHreflangIndexManifest is byte-identical to the two-pass reference',
     expect(reused.pagesDeferred).toBeLessThanOrEqual(reused.pagesWithHreflang - settled);
   });
 
+  /** Manifests as written, bar `generatedAt`, and the page list in path order. */
+  async function prepass(distDir: string, name: string, ownedLocales: readonly string[], scanWorkers: number) {
+    const manifestDir = path.join(tmp, name);
+    const cache = path.join(manifestDir, 'pages.jsonl');
+    const summary = await runHreflangIndexManifest({
+      distDir, manifestDir, ownedLocales: [...ownedLocales], runId: 'eq', dryRun: true, manifestOnly: true, prepassCachePath: cache, scanWorkers, log: quiet,
+    });
+    const manifests = ownedLocales.map((l) => fs.readFileSync(path.join(manifestDir, `${l}.json`), 'utf-8')
+      .replace(/"generatedAt":\s*"[^"]*"/, '"generatedAt":""'));
+    const [, ...records] = fs.readFileSync(cache, 'utf-8').trim().split('\n');
+    return { summary, manifests, records: records.sort() };
+  }
+
+  it.each([['it'], ['en'], ['de'], ['fr'], [...LOCALES]])('scan workers write the manifests and page list of the single-threaded pre-pass (%s)', async (...owned) => {
+    const dist = path.join(tmp, 'dist');
+    emitEquivalenceCorpus(dist);
+    const before = snapshot(dist);
+    const single = await prepass(dist, 'm0', owned, 0);
+    expect(single.summary.phaseMs).toHaveProperty('walk');
+    expect(single.records.length).toBeGreaterThan(0);
+    for (const workers of [1, 3]) {
+      const scanned = await prepass(dist, `m${workers}`, owned, workers);
+      expect(scanned.summary.phaseMs).toHaveProperty('scan');
+      expect(scanned.manifests).toEqual(single.manifests);
+      expect(scanned.records).toEqual(single.records);
+      for (const key of ['pagesScanned', 'pagesByReason', 'pagesWithHreflang', 'manifestCounts'] as const) {
+        expect(scanned.summary[key], key).toEqual(single.summary[key]);
+      }
+    }
+    expect(snapshot(dist)).toEqual(before);
+  });
+
+  it('scan workers read every directory of sections large enough to cut a batch short', async () => {
+    const dist = path.join(tmp, 'dist');
+    emitEquivalenceCorpus(dist);
+    const PER_SECTION = 4_200; // above SCAN_BATCH_FOUND_DIRS
+    for (const section of ['large-a', 'large-b']) {
+      for (let i = 0; i < PER_SECTION; i++) write(dist, `/${section}/${i}/`, page(`/${section}/${i}/`, null));
+    }
+    const single = await prepass(dist, 'm0', ['it'], 0);
+    const scanned = await prepass(dist, 'm3', ['it'], 3);
+    expect(single.summary.pagesScanned).toBeGreaterThan(2 * PER_SECTION);
+    expect(scanned.summary.pagesScanned).toBe(single.summary.pagesScanned);
+    expect(scanned.manifests).toEqual(single.manifests);
+    expect(scanned.records).toEqual(single.records);
+  }, 60_000);
+
+  // Permission bits do not stop root, so there is nothing to observe there.
+  it.skipIf(process.getuid?.() === 0).each([
+    ['directory', path.join('de', 'ok-de'), /cannot read HTML directory .*ok-de/],
+    ['page', path.join('de', 'ok-de', 'index.html'), /1 HTML file\(s\) unreadable, first: .*ok-de/],
+  ])('an unreadable %s fails the pre-pass with and without scan workers, and no manifest is written', async (_kind, rel, message) => {
+    const dist = path.join(tmp, 'dist');
+    emitEquivalenceCorpus(dist);
+    const target = path.join(dist, rel);
+    fs.chmodSync(target, 0o000);
+    try {
+      for (const workers of [0, 3]) {
+        await expect(prepass(dist, `m${workers}`, LOCALES, workers)).rejects.toThrow(message);
+        expect(fs.existsSync(path.join(tmp, `m${workers}`))).toBe(false);
+      }
+    } finally {
+      fs.chmodSync(target, 0o755);
+    }
+  });
+
   /**
    * The two halves of a non-IT locale: the build leg reads its tree and packs
    * it, then another run unpacks the same tree and finalizes it. `change` runs
