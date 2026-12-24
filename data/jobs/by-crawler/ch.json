@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ch",
-  "assembledAt": "2026-12-23T14:12:00.848Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:31:28.513Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ch-9e72d8e76c62",
@@ -34,7 +34,7 @@
       "url": "https://ch.talent.com/view?id=554547064889945322",
       "source": "Global Sana Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:12:00.477Z",
+      "crawledAt": "2026-12-24T10:31:28.286Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -67,23 +67,23 @@
         ]
       },
       "firstSeenAt": "2026-10-24T21:27:08.936Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:12:00.477Z",
+      "validThrough": "2027-01-23T10:31:28.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -156,16 +156,16 @@
         "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-convit-central-gmbh-niederglatt",
         "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-global-sana-niederglatt"
       ],
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -246,16 +246,16 @@
         "vorsorgeberater-profil-leben-vbv-konformer-einstieg-global-sana-dietlikon"
       ],
       "firstSeenAt": "2026-12-03T21:28:37.965Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -336,16 +336,16 @@
         ]
       },
       "firstSeenAt": "2026-11-22T21:23:04.740Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -425,16 +425,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.494Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -514,16 +514,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.494Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -603,16 +603,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.499Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -693,16 +693,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.493Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -782,16 +782,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.496Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -873,16 +873,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.492Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -963,16 +963,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.496Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -1052,16 +1052,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.488Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -1145,16 +1145,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.501Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
