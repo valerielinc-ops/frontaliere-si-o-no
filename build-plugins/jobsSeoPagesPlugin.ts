@@ -16424,9 +16424,8 @@ ${staticAnalyticsHtml}
  const recordedJobTitleByLocale: Partial<Record<JobSeoLocale, string>> = recordedJobTitle
   ? Object.fromEntries(localeList.map((loc) => [loc, stripLiteralMarkdownFromTitle(recordedTitleForLocale(loc))]))
   : {};
- const expiredTitleLocaleQualifiers: Partial<Record<JobSeoLocale, string>> = recordedJobTitle
-  ? jobTitleLocaleQualifiers(recordedJobTitle, jobCompany, jobLocation, (s) => esc(s).length, recordedJobTitleByLocale)
-  : {};
+ // Headlines already composed for this record, shared by its locales.
+ const __expiredTitleKeys: string[] = [];
  const sameCompanyActiveJobs = jobCompany
  ? (companyActiveJobsMap.get(`${jobCanton}:${jobCompany.toLowerCase()}`) || [])
  : [];
@@ -16572,13 +16571,16 @@ ${staticAnalyticsHtml}
  // measured escaped, because esc() is applied ONCE at the <title> call site.
  const __expiredMeasure = (s: string): number => esc(s).length;
  const __expiredRole = titleNamingRole(jobTitle, [recordedJobTitle, ...Object.values(recordedJobTitleByLocale)]);
+ const __expiredLocaleQualifier = recordedJobTitle
+  ? jobTitleLocaleQualifiers(recordedJobTitle, jobCompany, jobLocation, __expiredMeasure, recordedJobTitleByLocale, locale, __expiredTitleKeys)[locale]
+  : undefined;
  const __expiredCompose = (disambiguator?: string, replaces?: ReadonlySet<'company' | 'city'>): string => composeSerpJobTitle(
   __expiredRole,
   replaces?.has('company') ? '' : jobCompany,
   replaces?.has('city') ? '' : jobLocation,
   locale,
   {
-   disambiguator: combineTitleDisambiguators(expiredTitleLocaleQualifiers[locale], disambiguator),
+   disambiguator: combineTitleDisambiguators(__expiredLocaleQualifier, disambiguator),
    measureLength: __expiredMeasure,
   },
  );
@@ -18701,7 +18703,7 @@ ${staticAnalyticsHtml}
   const section = buildCantonAwareSection(locale, canton);
   const listingPath = `${localePrefix[locale]}/${section}`.replace(/\/+/g, '/');
   const historicalUrl = `${BASE_URL}${withSlash(relPath)}`;
-  const archiveTitleQualifier = jobTitleLocaleQualifiers(titleRaw, company, location, (s) => esc(s).length)[locale];
+  const archiveTitleQualifier = jobTitleLocaleQualifiers(titleRaw, company, location, (s) => esc(s).length, {}, locale)[locale];
   const pageTitleRaw = composeSerpJobTitle(titleRaw, company, location, locale, {
    disambiguator: archiveTitleQualifier,
    measureLength: (s) => esc(s).length,
