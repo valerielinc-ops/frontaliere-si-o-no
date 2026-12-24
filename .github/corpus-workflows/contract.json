@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "efcf6cceb3b6918f1414de337af0eba9aa99420a",
-  "sourceCommitVerified": true,
+  "sourceCommit": "34f8da8b654be06eb974e2eefde28dba174e52ee",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "efcf6cceb3b6918f1414de337af0eba9aa99420a"
+    "sourceCommit": "34f8da8b654be06eb974e2eefde28dba174e52ee"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 775,
+  "crawlerCount": 777,
   "crawlerRosterCardinality": {
-    "sourceCommit": "efcf6cceb3b6918f1414de337af0eba9aa99420a",
+    "sourceCommit": "34f8da8b654be06eb974e2eefde28dba174e52ee",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 775
+    "crawlerCount": 777
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:7dd40bad996e81c2ff11881898d7dfefd7071814ceadcf3d5cb98576dbb5c714",
+    "rosterDigest": "sha256:7f2dde08149672f88cd19449d46b92cc05c904e1579a3c3da4468d305bd4bfaf",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -214,6 +214,7 @@
     "scripts/update-cham-swiss-properties-jobs.mjs",
     "scripts/update-chicco-doro-jobs.mjs",
     "scripts/update-chopard-jobs.mjs",
+    "scripts/update-chrampfcheibe-ch-2-jobs.mjs",
     "scripts/update-christinavassalli-jobs.mjs",
     "scripts/update-cippatrasporti-jobs.mjs",
     "scripts/update-city-pop-jobs.mjs",
@@ -243,6 +244,7 @@
     "scripts/update-conservatorio-jobs.mjs",
     "scripts/update-constellium-jobs.mjs",
     "scripts/update-coopers-jobs.mjs",
+    "scripts/update-coople-com-jobs.mjs",
     "scripts/update-cordenpharma-jobs.mjs",
     "scripts/update-corealis-consulting-ag-jobs.mjs",
     "scripts/update-creditx-ch-jobs.mjs",
@@ -1655,8 +1657,8 @@
     {
       "file": "crawler-group-21.yml",
       "sourceLogic": "crawler-group-21-logic.yml",
-      "sourceSha256": "7eb2979b76e8d87ab06cbb77942c6a3e329b5f7ab89d1bc0da2f17f3caef42ca",
-      "artifactSha256": "1f0363fcf5970f30e80e5d230847c9c14bf0a5965d66017e72be46d1345433a7",
+      "sourceSha256": "c4ca2ca8d196c6f5f2b12a3d70c08ee7af726dd210e03543b60023a7fdd4d2df",
+      "artifactSha256": "e947225bfde2f5b27de6f5b45440539018917b2c2d9d22358259306d9bfdd479",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "orell-fuessli-thalia",
@@ -1692,14 +1694,15 @@
         "policelavaux-ch",
         "bernertagesschulen-ch",
         "info-centro",
-        "umantis-schaffhausen-schulen"
+        "umantis-schaffhausen-schulen",
+        "coople-com"
       ]
     },
     {
       "file": "crawler-group-22.yml",
       "sourceLogic": "crawler-group-22-logic.yml",
-      "sourceSha256": "4a96f2bcb2178b4b60a8248f4ca4475e83b5ab8f8bc391376ab601a0e4cbead1",
-      "artifactSha256": "c83acdba76a1758d0d05f2a8db7069329488f93d6fad3f9f24ed17133e5e26b4",
+      "sourceSha256": "130be9b1a229100478c16f73018fa08eedae497ad07fea30616e993659fa1a1f",
+      "artifactSha256": "e5b6e62887ff836e4723c12930758629bb502ae45b795182f14bd14e7b294722",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "rittmeyer",
@@ -1735,7 +1738,8 @@
         "pks-bewerbung-ch",
         "4-b-ch",
         "grotto-ca-nostra",
-        "dekra-arbeit-ch"
+        "dekra-arbeit-ch",
+        "chrampfcheibe-ch-2"
       ]
     },
     {
