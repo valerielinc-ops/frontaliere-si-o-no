@@ -3443,7 +3443,7 @@ Règles :
  'seo.jobs.description': 'Comparez jusqu\'à 4 offres d\'emploi en Suisse pour frontaliers : net réel après impôts, coût du trajet, temps de transport, télétravail et avantages.',
  'seo.taxReturnItalia.description': 'Déclaration de revenus en Italie pour frontaliers : modèle 730 et Redditi PF, franchise de 10 000 euros, crédit d\'impôt et échéances fiscales 2026.',
  'seo.taxReturnSvizzera.description': 'Impôt à la source des frontaliers : qui peut demander un nouveau calcul au Tessin d\'ici le 31 mars, quels versements comptent et quand c\'est utile.',
- 'seo.nursery.description': 'Comparez les crèches entre le Tessin et l\'Italie pour frontaliers : tarifs mensuels, horaires, critères d\'admission et aides pour le coût réel de la garde.',
+ 'seo.nursery.description': 'Comparez une sélection de crèches au Tessin : tarifs indicatifs, horaires et listes d’attente, avec une estimation du coût pour les familles frontalières.',
  'seo.renovation.description': 'Primes de rénovation italiennes pour frontaliers résidant en Italie : superbonus, écobonus, prime mobilier et prime façades, avec calcul des déductions.',
  'seo.quiz.description': 'Quiz hebdomadaire sur la fiscalité transfrontalière Suisse-Italie : testez vos connaissances sur les impôts, déductions, permis et règles des frontaliers.',
  'seo.firstDay.description': 'Guide du premier jour de frontalier : checklist de toutes les étapes, du permis G au choix de l\'assurance maladie jusqu\'au compte bancaire suisse.',

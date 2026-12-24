@@ -3466,7 +3466,7 @@ Rules:
  'seo.jobs.description': 'Compare up to 4 job offers in Switzerland for cross-border workers: real net pay after tax, commute cost, travel time, home office and company benefits.',
  'seo.taxReturnItalia.description': 'Italian tax return for cross-border workers: Form 730 and Redditi PF, the 10,000-euro exemption, foreign tax credit and 2026 filing deadlines explained.',
  'seo.taxReturnSvizzera.description': 'Tax at source for cross-border workers: who can ask for a recalculation in Ticino by 31 March, which payments count and when it is really worth it.',
- 'seo.nursery.description': 'Compare nurseries between Ticino and Italy for cross-border workers: monthly fees, hours, admission criteria and subsidies to gauge the real childcare cost.',
+ 'seo.nursery.description': 'Compare a sample of nurseries in Ticino: indicative fees, opening hours and waiting lists, with a cost estimate for cross-border families.',
  'seo.renovation.description': 'Italian home-renovation bonuses for cross-border residents: superbonus, ecobonus, furniture bonus and facade bonus, with a calculation of the tax deductions.',
  'seo.quiz.description': 'Weekly quiz on Switzerland-Italy cross-border taxation: test your knowledge of taxes, deductions, permits and the rules that apply to frontier workers.',
  'seo.firstDay.description': 'First-day guide for new cross-border workers: a checklist of every step, from the G permit and health insurance to opening your Swiss bank account.',

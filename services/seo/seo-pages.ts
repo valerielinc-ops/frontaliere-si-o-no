@@ -4108,20 +4108,20 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  nursery: {
- title: 'Confronta Asili Nido Ticino vs Italia 2026 | Costi',
- description: 'Confronta asili nido tra Ticino e Italia: costi mensili, orari, criteri di ammissione, sussidi disponibili. Calcola il costo reale della custodia per.',
- keywords: 'asili nido ticino, asili nido como, costi asilo svizzera, asili frontalieri, custodia bambini ticino, confronto asili nido, sussidi asilo svizzera italia',
- ogTitle: 'Asili Nido Ticino vs Italia | Confronto per Frontalieri',
- ogDescription: '👶 Confronta costi, orari e sussidi asili nido tra Ticino e Italia per famiglie di frontalieri.',
+ title: 'Asili Nido in Ticino per Frontalieri | Rette e Orari',
+ description: 'Dieci asili nido ticinesi campione con fasce di retta, orari e liste d’attesa indicativi, e una stima del costo in base al tuo stipendio.',
+ keywords: 'asili nido ticino, costi asilo svizzera, asili frontalieri, custodia bambini ticino, confronto asili nido ticino',
+ ogTitle: 'Asili Nido in Ticino | Confronto per Frontalieri',
+ ogDescription: '👶 Fasce di retta, orari e liste d’attesa indicativi di 10 asili nido ticinesi campione.',
  canonicalPath: '/vivere-in-ticino/confronta-asili-nido/',
- h1: 'Confronta asili nido Ticino vs Italia 2026 — costi, orari e liste d\'attesa',
+ h1: 'Confronta asili nido in Ticino — rette, orari e liste d\'attesa',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "Confronto Asili Nido Ticino-Italia",
+ "name": "Confronto Asili Nido in Ticino",
  "url": `${BASE_URL}/vivere-in-ticino/confronta-asili-nido/`,
- "description": "Confronto costi e disponibilità asili nido tra Canton Ticino e Italia per famiglie di frontalieri",
+ "description": "Confronto di un campione di asili nido del Canton Ticino per famiglie di frontalieri",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Web",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },

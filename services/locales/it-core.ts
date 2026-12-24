@@ -3555,7 +3555,7 @@ Regole:
  'seo.jobs.description': 'Confronta fino a 4 offerte di lavoro in Svizzera per frontalieri: netto reale al netto di tasse, trasporti, tempo di viaggio, home office e benefit aziendali.',
  'seo.taxReturnItalia.description': 'Dichiarazione dei redditi in Italia per frontalieri: Modello 730 e Redditi PF, franchigia di 10.000 euro, credito d\'imposta e scadenze fiscali 2026.',
  'seo.taxReturnSvizzera.description': 'Imposta alla fonte dei frontalieri: chi può chiedere il ricalcolo in Ticino entro il 31 marzo, quali versamenti contano e quando conviene davvero.',
- 'seo.nursery.description': 'Confronta gli asili nido tra Ticino e Italia per frontalieri: rette mensili, orari, criteri di ammissione e sussidi per calcolare il costo reale della custodia.',
+ 'seo.nursery.description': 'Confronta un campione di asili nido del Ticino: rette indicative, orari e liste d’attesa, con una stima del costo per le famiglie frontaliere.',
  'seo.renovation.description': 'Bonus ristrutturazione casa per frontalieri residenti in Italia: superbonus, ecobonus, bonus mobili e bonus facciate, con calcolo delle detrazioni fiscali.',
  'seo.quiz.description': 'Quiz settimanale sulla fiscalità transfrontaliera Svizzera-Italia: metti alla prova le tue conoscenze su tasse, deduzioni, permessi e normative frontaliere.',
  'seo.firstDay.description': 'Guida al primo giorno da frontaliere: checklist dei passaggi, dal permesso G alla scelta della cassa malati fino al conto svizzero.',

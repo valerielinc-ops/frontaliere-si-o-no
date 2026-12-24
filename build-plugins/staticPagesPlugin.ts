@@ -5085,7 +5085,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  } else if (canonicalPath.startsWith('/vivere-in-ticino/confronta-asili-nido')) {
  // H.5: introduzione comparativa + metodologia
  editorialBlocks.push(
- `<h2 class="s-o3IET6">Confronta asili nido Ticino vs Italia — panoramica e differenze</h2>`,
+ `<h2 class="s-o3IET6">Asili nido in Ticino per le famiglie frontaliere — panoramica</h2>`,
  `Per una famiglia di frontalieri con figli sotto i 3 anni, la scelta dell’asilo nido è tra le decisioni economicamente più impattanti dell’anno: in Ticino la retta dipende dal comune, dalla struttura e dal reddito; in un nido comunale italiano di Como, Varese o Luino dipende dal comune e dall’ISEE. Prima di scegliere chiedi il tariffario aggiornato a ogni struttura: la differenza può pesare molto sul vantaggio economico del lavoro frontaliere.`,
  `Il comparatore elenca <strong>10 strutture ticinesi campione</strong> (comunali, private e aziendali) a Lugano, Bellinzona, Locarno, Mendrisio, Chiasso e Manno, con fascia di retta mensile, età dei bambini, orari e lista d’attesa. Non contiene nidi italiani. Sono valori indicativi, senza una fonte ufficiale struttura per struttura: prima di scegliere chiedi a ogni nido tariffario, orari e posti aggiornati.`,
  `<h2 class="s-o3IET6">Come si calcola la stima</h2>`,
