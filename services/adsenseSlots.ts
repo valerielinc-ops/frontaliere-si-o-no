@@ -92,8 +92,8 @@ export const AD_SLOTS = {
  placeholderMinHeight: 336,
  },
  /** Event listing: one responsive in-feed display unit after the first
-  * value block. Dedicated console unit `FT_EVENTS_INFEED_DISPLAY`
-  * (`2143648225`) keeps event-list reporting separate from job lists. */
+  * value block. Console unit `FT_EVENTS_INFEED_DISPLAY`
+  * (`2143648225`), also borrowed by JOBLIST_END_DISPLAY. */
  EVENTS_LIST_INFEED: {
  slot: '2143648225',
  format: 'auto',
@@ -120,11 +120,14 @@ export const AD_SLOTS = {
  placeholderMinHeight: 400,
  },
  /** Job listing: end-of-list display, the treatment of listend-v1
-  *  (services/jobListEndExperiment.ts). The unit does not exist in the console
-  *  yet: while `slot` is empty the list keeps JOBLIST_END_MULTIPLEX and the
-  *  test enrols nobody. */
+  *  (services/jobListEndExperiment.ts). This is the responsive unit
+  *  `FT_EVENTS_INFEED_DISPLAY` of EVENTS_LIST_INFEED, reused because the API
+  *  cannot create one and it gets about 1 impression a day: in the console the
+  *  two placements report together. Both entries must keep the same reserve.
+  *  With an empty `slot` the list keeps JOBLIST_END_MULTIPLEX and the test
+  *  enrols nobody. */
  JOBLIST_END_DISPLAY: {
- slot: '' as string,
+ slot: '2143648225' as string,
  format: 'auto',
  fullWidthResponsive: true,
  placeholderMinHeight: 336,
@@ -347,10 +350,10 @@ export function shouldPlaceInfeedAd(
  * can no longer drift and a slot's reserve is edited in exactly one place.
  *
  * Registry entries use distinct console units for each placement context, so
- * reporting remains attributable and no two entries share a slot id. The
- * resolver remains keyed on the (slot, format, layout) triple as
- * defense-in-depth for future migrations; the registry test rejects both
- * triple collisions and slot-id aliases.
+ * reporting remains attributable. The one shared slot id is documented on
+ * JOBLIST_END_DISPLAY; the registry test rejects any other alias and any
+ * (slot, format, layout) triple with two reserves, because the resolver is
+ * keyed on that triple.
  */
 
 /** How close to the viewport an ad slot must come before it is allowed to spend
