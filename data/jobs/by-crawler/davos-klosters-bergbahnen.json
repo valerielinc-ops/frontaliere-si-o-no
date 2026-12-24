@@ -1,7 +1,7 @@
 {
   "crawlerKey": "davos-klosters-bergbahnen",
-  "assembledAt": "2026-12-23T23:15:48.302Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:19:13.301Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "davos-klosters-bergbahnen-708b780574e3",
@@ -46,7 +46,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Service-Restaurant-Bolgen-Plaza-100_j_3958627",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:44.681Z",
+      "crawledAt": "2026-12-24T11:19:10.208Z",
       "previousSlugs": [
         "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos"
       ],
@@ -57,16 +57,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-02T15:04:03.244Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
@@ -75,7 +75,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:44.681Z",
+      "validThrough": "2027-01-23T11:19:10.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Seilbahnmechatroniker-in-Parsenn-100_j_3958639",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:44.595Z",
+      "crawledAt": "2026-12-24T11:19:10.124Z",
       "previousSlugs": [
         "seilbahnmechatroniker-in-parsenn-100-davos-klosters-bergbahnen-davos",
         "meccatronico-funiviario-a-parsenn-100-davos-klosters-bergbahnen-ag-davos-761809",
@@ -169,16 +169,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:27:08.619Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
@@ -187,7 +187,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:44.595Z",
+      "validThrough": "2027-01-23T11:19:10.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -233,19 +233,19 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Paechter-in-Bergrestaurant-Hubelhuette-Rinerhorn_j_4066125",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:44.509Z",
+      "crawledAt": "2026-12-24T11:19:10.038Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T11:49:14.792Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
@@ -254,7 +254,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T23:15:44.509Z",
+      "validThrough": "2027-02-06T11:19:10.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +300,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebselektriker-in-Immobilienunterhalt-100_j_3958640",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:44.419Z",
+      "crawledAt": "2026-12-24T11:19:09.945Z",
       "previousSlugs": [
         "betriebselektriker-in-immobilienunterhalt-100-davos-klosters-bergbahnen-davos",
         "industrial-electrician-realestate-maintenance-100-davos-klosters-bergbahnen-ag-davos",
@@ -330,16 +330,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:27:07.823Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
@@ -348,7 +348,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:44.419Z",
+      "validThrough": "2027-01-23T11:19:09.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -394,7 +394,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebs-Mechaniker-in-Parsenn-100_j_3958638",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:44.329Z",
+      "crawledAt": "2026-12-24T11:19:09.854Z",
       "previousSlugs": [
         "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos",
         "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-7038e2eb",
@@ -424,7 +424,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-5cb4d3a9",
           "mecanicien-d-exploitation-a-parsenn-100-davos-klosters-bergbahnen-ag-davos",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-7038e2eb",
@@ -443,7 +442,8 @@
           "operations-mechanic-parsenn-100-davos-klosters-bergbahnen-ag-davos-21bde3",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-62761b6b",
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-cb875572",
-          "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-6b0779a1"
+          "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-6b0779a1",
+          "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-5cb4d3a9"
         ],
         "en": [
           "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-62761b6b",
@@ -511,16 +511,16 @@
         ]
       },
       "firstSeenAt": "2026-11-03T21:58:55.152Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
@@ -529,7 +529,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:44.329Z",
+      "validThrough": "2027-01-23T11:19:09.854Z",
       "validThroughSource": "last-observed-window"
     }
   ]

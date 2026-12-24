@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-nidwalden",
-  "assembledAt": "2026-12-23T14:46:50.885Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:18:34.046Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "spital-nidwalden-f65863ed2978",
@@ -35,7 +35,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/radiologiefachperson-hf/79dad9bc-89ca-4b07-b71e-d3b51ea59932",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.527Z",
+      "crawledAt": "2026-12-24T11:18:08.375Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -70,16 +70,16 @@
         ]
       },
       "firstSeenAt": "2026-10-02T09:25:16.460Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -98,7 +98,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T14:46:19.527Z",
+      "validThrough": "2027-01-23T11:18:08.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +132,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/fachfrau-fachmann-operationstechnik-hf/45f4512e-6a88-4c53-a91f-5320b5cfdc5e",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.522Z",
+      "crawledAt": "2026-12-24T11:18:08.373Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -167,16 +167,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:47:33.130Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -195,7 +195,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T14:46:19.522Z",
+      "validThrough": "2027-02-19T11:18:08.373Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -230,7 +230,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/dipl-pflegefachperson-hf-endoskopie/7ac18f85-7877-4bed-ac28-3ce4e6cf3951",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.515Z",
+      "crawledAt": "2026-12-24T11:18:08.370Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -265,16 +265,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:47:33.128Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
+      "salaryMin": 68400,
+      "salaryMax": 97200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
+          "minValue": 68400,
+          "maxValue": 97200,
           "unitText": "YEAR"
         }
       },
@@ -293,7 +293,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T14:46:19.515Z",
+      "validThrough": "2027-02-19T11:18:08.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -328,7 +328,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/mpa-fuer-das-sekretariat-klinik-allgemeine-und-viszerale-chirurgie-sowie-adipositaszentrum/e6155ee4-f93f-4e5c-a6fc-6d0ec5c87210",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.508Z",
+      "crawledAt": "2026-12-24T11:18:08.367Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -363,16 +363,16 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:27:25.513Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -391,7 +391,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T14:46:19.508Z",
+      "validThrough": "2027-02-25T11:18:08.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -425,7 +425,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/koch-koechin-efz/693ec60e-bc96-4b5a-99c8-7100d93a8fb7",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.503Z",
+      "crawledAt": "2026-12-24T11:18:08.364Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -460,7 +460,7 @@
         ]
       },
       "firstSeenAt": "2026-11-19T09:36:34.270Z",
-      "salaryMin": 69000,
+      "salaryMin": 69500,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -468,7 +468,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69000,
+          "minValue": 69500,
           "maxValue": 86500,
           "unitText": "YEAR"
         }
@@ -488,7 +488,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-01T14:46:19.503Z",
+      "validThrough": "2027-03-01T11:18:08.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -523,7 +523,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/oberaerztin-oberarzt-radiologie/49a32500-965f-462e-a358-a87ee28e9434",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.499Z",
+      "crawledAt": "2026-12-24T11:18:08.362Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -558,16 +558,16 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:42:20.422Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
@@ -586,7 +586,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T14:46:19.499Z",
+      "validThrough": "2027-03-04T11:18:08.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -621,7 +621,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/ausbildungsplatz-zur-dipl-expertin-notfallpflege-nds-hf-zum-dipl-experten-notfallpflege-nds-hf-mit-ausbildungsstart-im-september-2027/4bcbdc68-e76f-4b5f-9d15-2caaf74689e6",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.491Z",
+      "crawledAt": "2026-12-24T11:18:08.357Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -656,16 +656,16 @@
         ]
       },
       "firstSeenAt": "2026-09-30T21:21:33.218Z",
-      "salaryMin": 51000,
-      "salaryMax": 93500,
+      "salaryMin": 61500,
+      "salaryMax": 99500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 93500,
+          "minValue": 61500,
+          "maxValue": 99500,
           "unitText": "YEAR"
         }
       },
@@ -684,7 +684,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T14:46:19.491Z",
+      "validThrough": "2027-01-23T11:18:08.357Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -719,7 +719,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/chefaerztin-chefarzt-allgemeine-innere-medizin-standort-stans/76b803fc-c4ed-43da-a84e-7ab609b136cb",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.485Z",
+      "crawledAt": "2026-12-24T11:18:08.353Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -754,16 +754,16 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:07:26.578Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
@@ -782,7 +782,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T14:46:19.485Z",
+      "validThrough": "2027-01-23T11:18:08.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -817,7 +817,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/experte-in-intensivpflege-nds-hf-80-optional-mit-berufsbildungsfunktion/3300d505-1615-47b9-b03d-9a94c63094c0",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.473Z",
+      "crawledAt": "2026-12-24T11:18:08.345Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -852,16 +852,16 @@
         ]
       },
       "firstSeenAt": "2026-12-18T14:42:29.393Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -880,7 +880,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T14:46:19.473Z",
+      "validThrough": "2027-03-16T11:18:08.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -914,7 +914,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/dipl-pflegefachperson-hf-fh/ed203cca-3ea4-40a7-8e08-bfcb960f9b8d",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.405Z",
+      "crawledAt": "2026-12-24T11:18:08.315Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -949,16 +949,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:44:08.050Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -977,114 +977,8 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T14:46:19.405Z",
+      "validThrough": "2027-03-18T11:18:08.315Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "spital-nidwalden-a25ed5821709",
-      "slug": "specialista-clinica-specialista-clinico-in-ortopedia-e-chirurgia-traumatologica-90-100-spital-nidwalden-stans",
-      "slugByLocale": {
-        "it": "specialista-clinica-specialista-clinico-in-ortopedia-e-chirurgia-traumatologica-90-100-spital-nidwalden-stans",
-        "en": "clinical-specialist-clinical-specialist-orthopaedics-trauma-surgery-90-100-spital-nidwalden-stans",
-        "de": "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-amp-unfallchirurgie-90-100",
-        "fr": "specialiste-clinique-specialiste-clinique-orthopedie-et-chirurgie-des-traumatismes-90-100-spital-nidwalden-stans"
-      },
-      "company": "Spital Nidwalden",
-      "companyKey": "spital-nidwalden",
-      "companyDomain": "spital-nidwalden.ch",
-      "title": "Klinische Fachspezialistin / Klinischer Fachspezialist Orthopädie & Unfallchirurgie 90-100%",
-      "titleByLocale": {
-        "it": "Specialista Clinico in Ortopedia e Chirurgia Traumatica 90-100%",
-        "en": "Clinical Specialist / Clinical Specialist Orthopedics & Trauma Surgery 90-100%",
-        "de": "Klinische Fachspezialistin / Klinischer Fachspezialist Orthopädie & Unfallchirurgie 90-100%",
-        "fr": "Spécialiste clinique en orthopédie et chirurgie traumatologique 90-100 %"
-      },
-      "description": "Das Spital Nidwalden ist ein modernes Akutspital mit 90 Betten, rund 600 engagierten Mitarbeitenden und ist für die erweiterte Grundversorgung verantwortlich. Als Unternehmen der LUKS Gruppe sind wir Teil eines leistungsstarken Netzwerks, das zu den führenden Spitalgruppen der Schweiz gehört. Gemeinsam sorgen wir rund um die Uhr mit Leidenschaft und Engagement für eine koordinierte, digital vernetzte und für alle zugängliche Gesundheitsversorgung.\nWir suchen per 1. Dezember 2026 oder nach Vereinbarung eine/n\n\n## Ihr Wirkungsfeld\n• Als Teil des ärztlichen Teams begleiten Sie stationäre Patientinnen und Patienten über den gesamten Behandlungsverlauf und übernehmen vielseitige medizinische Aufgaben\n• Im interdisziplinären Austausch mit Pflege sowie diagnostischen und therapeutischen Diensten sorgen Sie für eine gut abgestimmte und kontinuierliche Betreuung\n• Auf Basis definierter Behandlungspfade und unter ärztlicher Supervision übernehmen Sie Verantwortung in stabilen Patientensituationen und führen delegierte medizinische Aufgaben aus\n• Bei Visiten, Untersuchungen sowie der Organisation diagnostischer und therapeutischer Massnahmen bringen Sie sich aktiv ein und unterstützen das ärztliche Team bei komplexeren Verläufen\n\n## Ihre Erfahrung\n• Eine abgeschlossene Ausbildung als diplomierte Pflegefachperson HF/FH sowie mehrere Jahre Berufserfahrung im akutsomatischen Bereich bringen Sie mit, idealerweise in der Orthopädie und Unfallchirurgie\n• Besonders willkommen sind erfahrene Klinische Fachspezialistinnen und Klinische Fachspezialisten mit Bachelor- oder Masterabschluss und fachlicher Weiterbildung, beispielsweise in Anästhesie- oder Intensivpflege\n• Alternativ bringen Sie die Bereitschaft mit, das CAS Klinische Fachspezialistin/Klinischer Fachspezialist zu absolvieren\n• Im Team arbeiten Sie gerne zusammen und übernehmen Ihre Aufgaben zugleich selbstständig, strukturiert und verlässlich\n• Auch in anspruchsvollen Situationen erfassen Sie neue Zusammenhänge rasch und behalten bei hoher Arbeitsbelastung den Überblick\n\n## Ihre Perspektiven\n• Mit vielfältigen Möglichkeiten zur fachlichen Weiterentwicklung bauen Sie Ihre Kompetenzen kontinuierlich aus und gestalten das Stellenprofil innerhalb der Klinik aktiv mit\n• In einem abwechslungsreichen und anspruchsvollen Aufgabengebiet gewinnen Sie vielseitige Einblicke und erweitern durch die interdisziplinäre Zusammenarbeit Ihr berufliches Netzwerk\n• Attraktive Anstellungsbedingungen, zahlreiche Mitarbeitendenangebote und geregelte Arbeitszeiten im Tagdienst von Montag bis Freitag schaffen verlässliche Rahmenbedingungen\n• Vom umfassenden Fachwissen innerhalb des LUKS und dem Austausch in einem grossen, vernetzten Umfeld profitieren Sie fachlich wie persönlich",
-      "descriptionByLocale": {
-        "it": "L'Ospedale Nidwalden è un moderno ospedale acuto con 90 posti letto, circa 600 dipendenti dedicati, ed è responsabile dell'assistenza primaria estesa. Come azienda all'interno del Gruppo LUKS, facciamo parte di una potente rete che è tra i principali gruppi ospedalieri in Svizzera. Insieme, garantiamo con passione e passione un sistema sanitario coordinato, digitalmente connesso e accessibile per tutti.\nCerchiamo qualcuno dal 1 dicembre 2026 o su appuntamento\n\nIl tuo campo di attività\n• Nell'ambito dell'équipe medica accompagnerai i pazienti ricoverati durante l'intero percorso del trattamento e assumerai una vasta gamma di compiti medici\n• In collaborazione interdisciplinare con l'infermieristica così come con i servizi diagnostici e terapeutici, garantisci un supporto ben coordinato e continuo\n• Sulla base di percorsi di trattamento definiti e sotto supervisione medica, assumi la responsabilità in situazioni di pazienti stabili ed esegui compiti medici delegati\n• Sarai coinvolto attivamente nelle visite, negli esami e nell'organizzazione degli interventi diagnostici e terapeutici e affiancherai l'equipe medica nei casi più complessi\n\nLa tua esperienza\n• Hai completato la formazione come infermiere HF/FH qualificato e diversi anni di esperienza professionale nell'area somatica acuta, idealmente in ortopedia e chirurgia traumatologica\n• Sono particolarmente benvenuti specialisti clinici esperti con una laurea o un master e una formazione professionale continua, ad esempio in anestesia o terapia intensiva.\n• In alternativa, sei disposto a completare il CAS Clinical Specialist\n• Ti piace lavorare insieme in squadra e allo stesso tempo svolgere i tuoi compiti in modo indipendente, strutturato e affidabile\n• Anche in situazioni impegnative, si comprendono rapidamente nuove relazioni e si mantiene una visione d'insieme anche sotto carichi di lavoro pesanti\n\nLe vostre prospettive\n• Con diverse opportunità di sviluppo professionale, ampli continuamente le tue competenze e modelli attivamente il profilo lavorativo all'interno della clinica\n• In un campo di lavoro vario ed impegnativo, acquisisci conoscenze versatili e amplii la tua rete professionale attraverso la collaborazione interdisciplinare\n• Condizioni di lavoro attraenti, numerose offerte di lavoro e orari di lavoro regolamentati durante i turni diurni dal lunedì al venerdì creano condizioni di riferimento affidabili\n• Benefici sia professionalmente che personalmente dell'esperienza completa all'interno del LUKS e dello scambio in un ambiente ampio e connesso",
-        "en": "Nidwalden Hospital is a modern acute hospital with 90 beds, around 600 dedicated staff, and is responsible for extended primary care. As a company within the LUKS Group, we are part of a powerful network that is among the leading hospital groups in Switzerland. Together, we passionately and passionately ensure around the clock a coordinated, digitally connected, and accessible healthcare system for everyone.\nWe are looking for someone as of December 1, 2026 or by appointment\n\nYour field of activity\n• As part of the medical team, you will accompany inpatients throughout the entire course of treatment and take on a wide range of medical tasks\n• In interdisciplinary collaboration with nursing as well as diagnostic and therapeutic services, you ensure well-coordinated and continuous support\n• Based on defined treatment paths and under medical supervision, you will assume responsibility in stable patient situations and carry out delegated medical tasks\n• You will be actively involved in visits, examinations and the organization of diagnostic and therapeutic measures and will support the medical team in more complex cases\n\nYour experience\n• You have completed training as a qualified HF/FH nurse and several years of professional experience in the acute somatic area, ideally in orthopedics and trauma surgery\n• Experienced clinical specialists with a bachelor's or master's degree and further professional training, for example in anesthesia or intensive care, are particularly welcome\n• Alternatively, you are willing to complete the CAS Clinical Specialist\n• In a team, you enjoy working together and taking on your tasks independently, in a structured and reliable manner\n• Even in demanding situations, you quickly grasp new relationships and maintain an overview even under heavy workloads\n\nYour perspectives\n• With diverse opportunities for professional development, you continuously expand your skills and actively shape the job profile within the clinic\n• In a varied and demanding field of work, you gain versatile insights and expand your professional network through interdisciplinary collaboration\n• Attractive employment conditions, numerous employee offers, and regulated working hours during day shifts from Monday to Friday create reliable framework conditions\n• You benefit both professionally and personally from the comprehensive expertise within the LUKS and the exchange in a large, networked environment",
-        "de": "Das Spital Nidwalden ist ein modernes Akutspital mit 90 Betten, rund 600 engagierten Mitarbeitenden und ist für die erweiterte Grundversorgung verantwortlich. Als Unternehmen der LUKS Gruppe sind wir Teil eines leistungsstarken Netzwerks, das zu den führenden Spitalgruppen der Schweiz gehört. Gemeinsam sorgen wir rund um die Uhr mit Leidenschaft und Engagement für eine koordinierte, digital vernetzte und für alle zugängliche Gesundheitsversorgung.\nWir suchen per 1. Dezember 2026 oder nach Vereinbarung eine/n\n\n## Ihr Wirkungsfeld\n• Als Teil des ärztlichen Teams begleiten Sie stationäre Patientinnen und Patienten über den gesamten Behandlungsverlauf und übernehmen vielseitige medizinische Aufgaben\n• Im interdisziplinären Austausch mit Pflege sowie diagnostischen und therapeutischen Diensten sorgen Sie für eine gut abgestimmte und kontinuierliche Betreuung\n• Auf Basis definierter Behandlungspfade und unter ärztlicher Supervision übernehmen Sie Verantwortung in stabilen Patientensituationen und führen delegierte medizinische Aufgaben aus\n• Bei Visiten, Untersuchungen sowie der Organisation diagnostischer und therapeutischer Massnahmen bringen Sie sich aktiv ein und unterstützen das ärztliche Team bei komplexeren Verläufen\n\n## Ihre Erfahrung\n• Eine abgeschlossene Ausbildung als diplomierte Pflegefachperson HF/FH sowie mehrere Jahre Berufserfahrung im akutsomatischen Bereich bringen Sie mit, idealerweise in der Orthopädie und Unfallchirurgie\n• Besonders willkommen sind erfahrene Klinische Fachspezialistinnen und Klinische Fachspezialisten mit Bachelor- oder Masterabschluss und fachlicher Weiterbildung, beispielsweise in Anästhesie- oder Intensivpflege\n• Alternativ bringen Sie die Bereitschaft mit, das CAS Klinische Fachspezialistin/Klinischer Fachspezialist zu absolvieren\n• Im Team arbeiten Sie gerne zusammen und übernehmen Ihre Aufgaben zugleich selbstständig, strukturiert und verlässlich\n• Auch in anspruchsvollen Situationen erfassen Sie neue Zusammenhänge rasch und behalten bei hoher Arbeitsbelastung den Überblick\n\n## Ihre Perspektiven\n• Mit vielfältigen Möglichkeiten zur fachlichen Weiterentwicklung bauen Sie Ihre Kompetenzen kontinuierlich aus und gestalten das Stellenprofil innerhalb der Klinik aktiv mit\n• In einem abwechslungsreichen und anspruchsvollen Aufgabengebiet gewinnen Sie vielseitige Einblicke und erweitern durch die interdisziplinäre Zusammenarbeit Ihr berufliches Netzwerk\n• Attraktive Anstellungsbedingungen, zahlreiche Mitarbeitendenangebote und geregelte Arbeitszeiten im Tagdienst von Montag bis Freitag schaffen verlässliche Rahmenbedingungen\n• Vom umfassenden Fachwissen innerhalb des LUKS und dem Austausch in einem grossen, vernetzten Umfeld profitieren Sie fachlich wie persönlich",
-        "fr": "L'hôpital Nidwalden est un hôpital aigu moderne avec 90 lits, environ 600 membres du personnel dédié, et responsable des soins primaires étendus. En tant qu'entreprise au sein du groupe LUKS, nous faisons partie d'un puissant réseau qui figure parmi les principaux groupes hospitaliers en Suisse. Ensemble, nous assurons avec passion et passion, 24h/24, un système de santé coordonné, numériquement connecté et accessible pour tous.\nNous recherchons quelqu'un à compter du 1er décembre 2026 ou sur rendez-vous\n\nVotre domaine d'activité\n• En tant que membre de l'équipe médicale, vous accompagnez les patients hospitalisés tout au long du processus de traitement et assumez une variété de tâches médicales\n• En échange interdisciplinaire avec les services infirmiers ainsi que les services diagnostiques et thérapeutiques, vous assurez des soins bien coordonnés et continus.\n• Sur la base de parcours de soins définis et sous contrôle médical, vous assumerez des responsabilités dans des situations de patients stables et réaliserez des tâches médicales déléguées.\n• Vous participerez activement aux visites, aux examens et à l'organisation des mesures diagnostiques et thérapeutiques et soutiendrez l'équipe médicale dans les cas plus complexes.\n\nVotre expérience\n• Vous disposez d'une formation d'infirmier qualifié HF/FH et de plusieurs années d'expérience professionnelle dans le domaine somatique aigu, idéalement en orthopédie et chirurgie traumatologique.\n• Les spécialistes cliniques expérimentés titulaires d'un baccalauréat ou d'un master et d'une formation professionnelle continue, par exemple en anesthésie ou en soins intensifs, sont particulièrement les bienvenus.\n• Sinon, vous êtes prêt à terminer le CAS Clinical Specialist\n• En équipe, vous aimez travailler ensemble et assumer vos tâches de manière autonome, structurée et fiable\n• Même dans des situations exigeantes, vous saisissez rapidement de nouvelles relations et maintenez une vue d'ensemble même sous une charge de travail lourde\n\nVos points de vue\n• Avec des opportunités variées de développement professionnel, vous développez continuellement vos compétences et façonnez activement votre profil professionnel au sein de la clinique\n• Dans un domaine varié et exigeant, vous acquiert des connaissances polyvalentes et élargissez votre réseau professionnel grâce à une collaboration interdisciplinaire\n• Des conditions d'emploi attractives, de nombreuses offres d'emploi et des horaires réglementés pendant les équipes de jour du lundi au vendredi créent des conditions-cadres fiables\n• Vous bénéficiez tant professionnellement que personnellement de l'expertise complète au sein du LUKS et de l'échange dans un vaste environnement en réseau"
-      },
-      "location": "Stans",
-      "canton": "NW",
-      "url": "https://jobs.luks.ch/offene-stellen/klinische-fachspezialistin-klinischer-fachspezialist-orthopaedie-unfallchirurgie/14f66b0b-b429-4827-ae56-8ccbe9964e3d",
-      "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:06:03.067Z",
-      "addressLocality": "Stans",
-      "addressRegion": "NW",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6370",
-      "streetAddress": "Ennetmooserstrasse 19",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-13",
-      "postedDate": "2026-10-13",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a00ec08e01a11a95f96b3108&j=jobexchange",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-amp-unfallchirurgie-90-100",
-        "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-unfallchirurgie-90-100-spital-nidwalden-stans"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-amp-unfallchirurgie-90-100",
-          "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-unfallchirurgie-90-100-spital-nidwalden-stans"
-        ],
-        "en": [
-          "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-unfallchirurgie-90-100-spital-nidwalden-stans",
-          "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-amp-unfallchirurgie-90-100"
-        ],
-        "de": [
-          "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-unfallchirurgie-90-100-spital-nidwalden-stans"
-        ],
-        "fr": [
-          "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-unfallchirurgie-90-100-spital-nidwalden-stans",
-          "klinische-fachspezialistin-klinischer-fachspezialist-orthopadie-amp-unfallchirurgie-90-100"
-        ]
-      },
-      "firstSeenAt": "2026-10-13T09:20:18.529Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Spital Nidwalden",
-        "streetAddress": "Ennetmooserstrasse 19",
-        "postalCode": "6370",
-        "registeredName": "Spital Nidwalden AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "6370",
-        "addressLocality": "Stans",
-        "addressRegion": "NW",
-        "checkedAt": "2026-11-09T15:43:18.299Z"
-      },
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:06:03.067Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:46:42.482Z"
     }
   ]
 }

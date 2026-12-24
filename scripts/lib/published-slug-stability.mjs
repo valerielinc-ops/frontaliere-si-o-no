@@ -53,6 +53,7 @@ import {
   activeJobEmittedRouteSlugsForLocale,
 } from './active-job-route-slug.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
+import { slugHasPlaceholderArtifact } from './placeholder-artifact.mjs';
 import { loadFirstSeen, urlFirstSeenStorePaths } from './url-first-seen-store.mjs';
 import {
   TRANSLATION_HOLD_RELEASED_FIELD,
@@ -786,6 +787,8 @@ export function mayReplacePublishedSlug(
   // a slug carrying an offensive term the employer's title lacks is replaced
   // even when it was served and indexed. Everything else stays frozen.
   if (job && locale && introducesOffensiveTerm(currentSlug, locale, jobOffensiveSourceTitle(job))) return true;
+  // Same for a slug printed from a program value (`object-object`, `undefined`).
+  if (job && slugHasPlaceholderArtifact(currentSlug, job)) return true;
   if (jobSlugsUnpublished(job, { justReleased, nowMs })) return true;
   if (locale && slugWasServed(locale, currentSlug, job) === false) return true;
   return !publishedSlugKeepsIdentity(currentSlug, identity);

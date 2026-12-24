@@ -39,7 +39,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     withholdingRates2027: WITHHOLDING_2027_COPY.en,
     fisco: {
       title: 'Taxes & Pension for Cross-Border Workers',
-      description: 'Tax section for cross-border workers: withholding tax, IRPEF, 2026 new agreement, tax simulator and pension planning.',
+      description: 'Tax section for cross-border workers: withholding tax, IRPEF, the agreement applied since 2024, tax simulator and pension planning.',
     },
     'tax-return': {
       title: 'Tax Return Guide',
@@ -51,7 +51,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     'tax-return-svizzera': {
       title: 'Swiss Tax Return Guide',
-      description: 'Swiss tax return for cross-border workers: withholding tax, tariff correction (TDR), Ticino deductions and third-pillar 3a contributions.',
+      description: 'Tax at source for cross-border workers: who can ask for a recalculation in Ticino by 31 March, which payments count and when it is really worth it.',
     },
     calendar: {
       title: 'Tax Deadline Calendar 2026 and 2027',
@@ -63,7 +63,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     ristorni: {
       title: 'Swiss Tax Rebates for Italy',
-      description: 'Statistics on Swiss tax rebates (ristorni) for cross-border workers: amounts by Italian municipality, historical trends and province comparisons.',
+      description: 'How the compensation (ristorni) paid to Italy works: 40% of the tax of old cross-border workers up to tax year 2033, with an estimate.',
     },
     pension: {
       title: 'Cross-Border Pension Planner',
@@ -87,14 +87,14 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     newFrontierTaxSim: {
       title: 'Tax Simulation for New Cross-Border Workers',
-      description: 'Calculate Ticino withholding tax, Italian IRPEF with EUR 10,000 franchise, tax credit and net salary for workers who started after 17/07/2023.',
+      description: 'Calculate Ticino withholding tax, Italian IRPEF with the EUR 10,000 allowance, tax credit and net salary for new cross-border workers.',
     },
   },
   de: {
     withholdingRates2027: WITHHOLDING_2027_COPY.de,
     fisco: {
       title: 'Steuern & Vorsorge für Grenzgänger',
-      description: 'Steuerbereich für Grenzgänger: Quellensteuer, IRPEF, neues Abkommen 2026, Steuerrechner und Vorsorgeplanung.',
+      description: 'Steuerbereich für Grenzgänger: Quellensteuer, IRPEF, das seit 2024 angewendete Abkommen, Steuerrechner und Vorsorgeplanung.',
     },
     'tax-return': {
       title: 'Leitfaden zur Steuererklärung',
@@ -106,7 +106,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     'tax-return-svizzera': {
       title: 'Schweizer Steuererklärung',
-      description: 'Schweizer Steuererklärung für Grenzgänger: Quellensteuer, Tarifkorrektur (TDR), Tessiner Abzüge und Beiträge zur dritten Säule 3a.',
+      description: 'Quellensteuer der Grenzgänger: wer im Tessin bis zum 31. März eine Neuberechnung verlangen kann, welche Einzahlungen zählen und wann es sich lohnt.',
     },
     calendar: {
       title: 'Steuerterminkalender 2026 und 2027',
@@ -118,7 +118,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     ristorni: {
       title: 'Steuerrückerstattungen für Italien',
-      description: 'Statistiken zu Ristorni der Grenzgänger: Beträge je italienischer Gemeinde, historischer Verlauf und Vergleich der Provinzen.',
+      description: 'So funktioniert der Ausgleich (Ristorni) an Italien: 40 % der Steuer alter Grenzgänger bis zum Steuerjahr 2033, mit Schätzung.',
     },
     pension: {
       title: 'Grenzgänger-Rentenplaner',
@@ -142,14 +142,14 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     newFrontierTaxSim: {
       title: 'Steuerberechnung für neue Grenzgänger',
-      description: 'Berechnen Sie Tessiner Quellensteuer, italienische IRPEF mit EUR 10.000 Franchise, Steuergutschrift und Nettogehalt für Arbeitnehmer ab 17.07.2023.',
+      description: 'Tessiner Quellensteuer, italienische IRPEF mit EUR 10.000 Freibetrag, Steuergutschrift und Nettolohn für neue Grenzgänger berechnen.',
     },
   },
   fr: {
     withholdingRates2027: WITHHOLDING_2027_COPY.fr,
     fisco: {
       title: 'Impôts & Prévoyance pour Frontaliers',
-      description: 'Section fiscale pour frontaliers : impôt à la source, IRPEF, nouvel accord 2026, simulateur fiscal et planification retraite.',
+      description: "Section fiscale pour frontaliers : impôt à la source, IRPEF, l'accord appliqué depuis 2024, simulateur et planification retraite.",
     },
     'tax-return': {
       title: 'Guide de la déclaration fiscale',
@@ -161,7 +161,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     'tax-return-svizzera': {
       title: 'Déclaration fiscale suisse',
-      description: 'Déclaration suisse pour frontaliers : impôt à la source, rectification du tarif (TDR), déductions tessinoises et troisième pilier 3a.',
+      description: "Impôt à la source des frontaliers : qui peut demander un nouveau calcul au Tessin d'ici le 31 mars, quels versements comptent et quand c'est utile.",
     },
     calendar: {
       title: 'Échéances fiscales 2026 et 2027',
@@ -173,7 +173,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     ristorni: {
       title: 'Rétrocessions fiscales aux communes',
-      description: 'Statistiques sur les ristorni des frontaliers : montants par commune italienne, évolution historique et comparaison des provinces.',
+      description: "La compensation (ristorni) versée à l'Italie : 40 % de l'impôt des anciens frontaliers jusqu'à l'année fiscale 2033, avec estimation.",
     },
     pension: {
       title: 'Planificateur de Retraite Frontalier',
@@ -197,7 +197,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     newFrontierTaxSim: {
       title: 'Simulation fiscale pour nouveaux frontaliers',
-      description: "Calculez l'impôt à la source du Tessin, l'IRPEF italienne avec franchise de 10 000 EUR, le crédit d'impôt et le salaire net après le 17/07/2023.",
+      description: "Impôt à la source du Tessin, IRPEF avec franchise de 10 000 EUR, crédit d'impôt et salaire net des nouveaux frontaliers.",
     },
   },
 };

@@ -1,31 +1,29 @@
 {
   "key": "spital-nidwalden",
   "label": "Spital Nidwalden",
-  "generatedAt": "2026-12-23T23:15:01.007Z",
-  "total": 11,
+  "generatedAt": "2026-12-24T11:18:34.169Z",
+  "total": 10,
   "discovered": null,
   "parsed": 10,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 11,
+  "written": 10,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 11,
-  "durationMs": 27464,
-  "avgDurationMs": 27464,
+  "updatedCount": 10,
+  "removedCount": 1,
+  "unchangedCount": 0,
+  "durationMs": 26790,
+  "avgDurationMs": 26790,
   "durationHistory": [
-    27464
+    26790
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "spital-nidwalden-f65863ed2978",
       "slug": "specialista-di-radiologia-hf-80-100-spital-nidwalden-stans",
@@ -39,7 +37,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/radiologiefachperson-hf/79dad9bc-89ca-4b07-b71e-d3b51ea59932",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.421Z",
+      "crawledAt": "2026-12-24T11:18:08.375Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -58,8 +56,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a00ec08e01a0fc83f4176ba1&j=jobexchange",
       "firstSeenAt": "2026-10-02T09:25:16.460Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -76,7 +74,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:14:34.421Z",
+      "validThrough": "2027-01-23T11:18:08.375Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -98,7 +96,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/fachfrau-fachmann-operationstechnik-hf/45f4512e-6a88-4c53-a91f-5320b5cfdc5e",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.419Z",
+      "crawledAt": "2026-12-24T11:18:08.373Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -117,8 +115,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a153a96a01a1e86168d83c8b&j=jobexchange",
       "firstSeenAt": "2026-11-21T21:47:33.130Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -135,7 +133,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:14:34.419Z",
+      "validThrough": "2027-02-19T11:18:08.373Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -158,7 +156,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/dipl-pflegefachperson-hf-endoskopie/7ac18f85-7877-4bed-ac28-3ce4e6cf3951",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.416Z",
+      "crawledAt": "2026-12-24T11:18:08.370Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -177,8 +175,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a1f3d65801a1f8003e407254&j=jobexchange",
       "firstSeenAt": "2026-11-21T21:47:33.128Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
+      "salaryMin": 68400,
+      "salaryMax": 97200,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -195,7 +193,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:14:34.416Z",
+      "validThrough": "2027-02-19T11:18:08.370Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -218,7 +216,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/mpa-fuer-das-sekretariat-klinik-allgemeine-und-viszerale-chirurgie-sowie-adipositaszentrum/e6155ee4-f93f-4e5c-a6fc-6d0ec5c87210",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.414Z",
+      "crawledAt": "2026-12-24T11:18:08.367Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -237,8 +235,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a1f3d65801a21d5028045a8b&j=jobexchange",
       "firstSeenAt": "2026-11-27T21:27:25.513Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -255,7 +253,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T23:14:34.414Z",
+      "validThrough": "2027-02-25T11:18:08.367Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -277,7 +275,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/koch-koechin-efz/693ec60e-bc96-4b5a-99c8-7100d93a8fb7",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.411Z",
+      "crawledAt": "2026-12-24T11:18:08.364Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -296,7 +294,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a153a96a01a1ea2b4a2f2869&j=jobexchange",
       "firstSeenAt": "2026-11-19T09:36:34.270Z",
-      "salaryMin": 69000,
+      "salaryMin": 69500,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
@@ -314,7 +312,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-01T23:14:34.411Z",
+      "validThrough": "2027-03-01T11:18:08.364Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -337,7 +335,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/oberaerztin-oberarzt-radiologie/49a32500-965f-462e-a358-a87ee28e9434",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.409Z",
+      "crawledAt": "2026-12-24T11:18:08.362Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -356,8 +354,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a153a96a01a1ef5f158922ef&j=jobexchange",
       "firstSeenAt": "2026-12-04T21:42:20.422Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -374,7 +372,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:14:34.409Z",
+      "validThrough": "2027-03-04T11:18:08.362Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -397,7 +395,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/ausbildungsplatz-zur-dipl-expertin-notfallpflege-nds-hf-zum-dipl-experten-notfallpflege-nds-hf-mit-ausbildungsstart-im-september-2027/4bcbdc68-e76f-4b5f-9d15-2caaf74689e6",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.404Z",
+      "crawledAt": "2026-12-24T11:18:08.357Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -416,8 +414,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a00ec08e01a0f1389d83694d&j=jobexchange",
       "firstSeenAt": "2026-09-30T21:21:33.218Z",
-      "salaryMin": 51000,
-      "salaryMax": 93500,
+      "salaryMin": 61500,
+      "salaryMax": 99500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -434,7 +432,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:14:34.404Z",
+      "validThrough": "2027-01-23T11:18:08.357Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -457,7 +455,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/chefaerztin-chefarzt-allgemeine-innere-medizin-standort-stans/76b803fc-c4ed-43da-a84e-7ab609b136cb",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.401Z",
+      "crawledAt": "2026-12-24T11:18:08.353Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -476,8 +474,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a00ec08e01a0b4609b8b7986&j=jobexchange",
       "firstSeenAt": "2026-09-19T23:07:26.578Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -494,7 +492,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:14:34.401Z",
+      "validThrough": "2027-01-23T11:18:08.353Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 89,
       "_qualityBreakdown": {
@@ -517,7 +515,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/experte-in-intensivpflege-nds-hf-80-optional-mit-berufsbildungsfunktion/3300d505-1615-47b9-b03d-9a94c63094c0",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.396Z",
+      "crawledAt": "2026-12-24T11:18:08.345Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -536,8 +534,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a1f3d65801a27e47d8c91e6f&j=jobexchange",
       "firstSeenAt": "2026-12-18T14:42:29.393Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -554,7 +552,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T23:14:34.396Z",
+      "validThrough": "2027-03-16T11:18:08.345Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 89,
       "_qualityBreakdown": {
@@ -576,7 +574,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/dipl-pflegefachperson-hf-fh/ed203cca-3ea4-40a7-8e08-bfcb960f9b8d",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:34.377Z",
+      "crawledAt": "2026-12-24T11:18:08.315Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -595,8 +593,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://recruitment.luks.ch/engage/jobexchange/applyBy.do?jobOfferId=8a888302a1f3d65801a28a1584e803c6&j=jobexchange",
       "firstSeenAt": "2026-12-19T01:44:08.050Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -613,7 +611,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:14:34.377Z",
+      "validThrough": "2027-03-18T11:18:08.315Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -622,7 +620,9 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [
     {
       "id": "spital-nidwalden-a25ed5821709",
       "slug": "specialista-clinica-specialista-clinico-in-ortopedia-e-chirurgia-traumatologica-90-100-spital-nidwalden-stans",
@@ -685,5 +685,6 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

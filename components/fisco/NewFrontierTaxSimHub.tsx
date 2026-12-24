@@ -49,10 +49,10 @@ const ICON_MAP = { shield: Shield, receipt: Receipt, users: Users, calculator: C
 
 const COPY_BY_LOCALE: Record<Locale, Copy> = {
  it: {
- badge: 'Nuovo accordo 2024',
+ badge: 'Accordo applicato dal 2024',
  title: 'Simulazione Tasse Nuovi Frontalieri',
  intro: 'Sei un nuovo frontaliere se lavori in Ticino, nei Grigioni o in Vallese, abiti in un comune italiano dell\'elenco, rientri di regola ogni giorno e non sei un vecchio frontaliere: cioè non lavoravi già da frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023 abitando in un comune che il Cantone di lavoro riconosceva allora come di confine. Paghi le imposte sia in Svizzera sia in Italia: qui trovi come funzionano e come calcolare lo stipendio netto.',
- disclaimer: 'Le informazioni sono aggiornate all\'accordo fiscale Italia-Svizzera 2024 e alle tabelle Ticino ' + EXAMPLE.tariffYear + '. Per casi particolari si consiglia di consultare un professionista fiscale.',
+ disclaimer: 'Le informazioni sono aggiornate all\'accordo fiscale Italia-Svizzera del 2020, applicato dal 2024, e alle tabelle Ticino ' + EXAMPLE.tariffYear + '. Per casi particolari si consiglia di consultare un professionista fiscale.',
  regimeTitle: 'Come funziona la tassazione dei nuovi frontalieri',
  regimeCards: [
  {
@@ -68,7 +68,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'users',
  title: 'Credito d\'imposta anti-doppia imposizione',
- body: 'Per evitare di pagare due volte, l\'imposta alla fonte svizzera viene detratta dall\'IRPEF italiana tramite il credito d\'imposta (Art. 165 TUIR). Il credito non può superare la quota di IRPEF relativa al reddito estero.',
+ body: 'Per evitare di pagare due volte, l\'imposta alla fonte svizzera viene detratta dall\'IRPEF italiana tramite il credito d\'imposta (Art. 165 TUIR). Il credito si riduce in proporzione alla parte di reddito tassata in Italia (art. 165, comma 10, TUIR; circolare dell\'Agenzia delle Entrate 25/E del 2023) e non può superare la quota di IRPEF relativa al reddito estero.',
  },
  {
  icon: 'calculator',
@@ -140,10 +140,10 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  },
  en: {
- badge: 'New Agreement 2024',
+ badge: 'Agreement applied since 2024',
  title: 'Tax Simulation for New Cross-Border Workers',
  intro: 'You are a new cross-border worker if you work in Ticino, Graubünden or Valais, live in an Italian municipality on the list, as a rule return home every day and are not an old cross-border worker: that is, you did not already work as a cross-border worker between 31 December 2018 and 17 July 2023 while living in a municipality that the canton where you worked recognised as a border municipality at the time. You pay tax in both Switzerland and Italy: this page explains how it works and how to calculate your net salary.',
- disclaimer: 'Information is based on the Italy-Switzerland fiscal agreement 2024 and Ticino ' + EXAMPLE.tariffYear + ' tax tables. For complex cases, consult a tax professional.',
+ disclaimer: 'Information is based on the 2020 Italy-Switzerland tax agreement, applied since 2024, and Ticino ' + EXAMPLE.tariffYear + ' tax tables. For complex cases, consult a tax professional.',
  regimeTitle: 'How new cross-border worker taxation works',
  regimeCards: [
  {
@@ -159,7 +159,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'users',
  title: 'Tax credit to avoid double taxation',
- body: 'To prevent paying twice, Swiss withholding tax is deducted from Italian IRPEF through the foreign tax credit (Art. 165 TUIR). The credit cannot exceed the IRPEF share attributable to foreign income.',
+ body: 'To prevent paying twice, Swiss withholding tax is deducted from Italian IRPEF through the foreign tax credit (Art. 165 TUIR). The credit is reduced in proportion to the share of income taxed in Italy (Art. 165, paragraph 10, TUIR; Agenzia delle Entrate circular 25/E of 2023) and cannot exceed the IRPEF share attributable to foreign income.',
  },
  {
  icon: 'calculator',
@@ -231,10 +231,10 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  },
  de: {
- badge: 'Neues Abkommen 2024',
+ badge: 'Abkommen, angewendet seit 2024',
  title: 'Steuerberechnung für neue Grenzgänger',
  intro: 'Sie sind neuer Grenzgänger, wenn Sie im Tessin, in Graubünden oder im Wallis arbeiten, in einer italienischen Gemeinde der Liste wohnen, in der Regel täglich nach Hause zurückkehren und kein alter Grenzgänger sind, also nicht schon zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als Grenzgänger arbeiteten und dabei in einer Gemeinde wohnten, die der Arbeitskanton damals als Grenzgemeinde anerkannte. Sie zahlen Steuern in der Schweiz und in Italien: Hier lesen Sie, wie das funktioniert und wie Sie Ihren Nettolohn berechnen.',
- disclaimer: 'Die Angaben basieren auf dem Steuerabkommen Italien-Schweiz 2024 und den Tessiner Tabellen ' + EXAMPLE.tariffYear + '. Bei besonderen Fällen empfehlen wir eine professionelle Steuerberatung.',
+ disclaimer: 'Die Angaben basieren auf dem seit 2024 angewendeten Steuerabkommen Italien-Schweiz von 2020 und den Tessiner Tabellen ' + EXAMPLE.tariffYear + '. Bei besonderen Fällen empfehlen wir eine professionelle Steuerberatung.',
  regimeTitle: 'So funktioniert die Besteuerung neuer Grenzgänger',
  regimeCards: [
  {
@@ -250,7 +250,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'users',
  title: 'Steuergutschrift gegen Doppelbesteuerung',
- body: 'Um doppelte Zahlung zu vermeiden, wird die Schweizer Quellensteuer von der italienischen IRPEF über die Steuergutschrift (Art. 165 TUIR) abgezogen. Die Gutschrift darf den IRPEF-Anteil des ausländischen Einkommens nicht übersteigen.',
+ body: 'Um doppelte Zahlung zu vermeiden, wird die Schweizer Quellensteuer von der italienischen IRPEF über die Steuergutschrift (Art. 165 TUIR) abgezogen. Die Gutschrift wird im Verhältnis zum in Italien besteuerten Einkommensteil gekürzt (Art. 165 Abs. 10 TUIR; Rundschreiben 25/E von 2023 der Agenzia delle Entrate) und darf den IRPEF-Anteil des ausländischen Einkommens nicht übersteigen.',
  },
  {
  icon: 'calculator',
@@ -322,10 +322,10 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  },
  fr: {
- badge: 'Nouvel accord 2024',
+ badge: 'Accord appliqué depuis 2024',
  title: 'Simulation fiscale pour nouveaux frontaliers',
  intro: 'Vous êtes un nouveau frontalier si vous travaillez au Tessin, dans les Grisons ou en Valais, habitez dans une commune italienne de la liste, rentrez en principe chaque jour et n\'êtes pas un ancien frontalier : c\'est-à-dire que vous ne travailliez pas déjà comme frontalier entre le 31 décembre 2018 et le 17 juillet 2023 en habitant dans une commune que le canton de travail reconnaissait alors comme frontalière. Vous payez des impôts en Suisse et en Italie : cette page explique comment cela fonctionne et comment calculer votre salaire net.',
- disclaimer: 'Les informations sont basées sur l\'accord fiscal Italie-Suisse 2024 et les barèmes du Tessin ' + EXAMPLE.tariffYear + '. Pour les cas complexes, consultez un professionnel fiscal.',
+ disclaimer: 'Les informations sont basées sur l\'accord fiscal Italie-Suisse de 2020, appliqué depuis 2024, et les barèmes du Tessin ' + EXAMPLE.tariffYear + '. Pour les cas complexes, consultez un professionnel fiscal.',
  regimeTitle: 'Comment fonctionne la taxation des nouveaux frontaliers',
  regimeCards: [
  {
@@ -341,7 +341,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'users',
  title: 'Crédit d\'impôt anti-double imposition',
- body: 'Pour éviter de payer deux fois, l\'impôt à la source suisse est déduit de l\'IRPEF italienne via le crédit d\'impôt (Art. 165 TUIR). Le crédit ne peut pas dépasser la part d\'IRPEF relative au revenu étranger.',
+ body: 'Pour éviter de payer deux fois, l\'impôt à la source suisse est déduit de l\'IRPEF italienne via le crédit d\'impôt (Art. 165 TUIR). Le crédit est réduit en proportion de la part du revenu imposée en Italie (art. 165, alinéa 10, TUIR ; circulaire 25/E de 2023 de l\'Agenzia delle Entrate) et ne peut pas dépasser la part d\'IRPEF relative au revenu étranger.',
  },
  {
  icon: 'calculator',

@@ -5,6 +5,7 @@ import { losslessSlugTitle, slugDropsSourceWords } from './job-title-identity.mj
 import { jobSlugsUnpublished, mayReplacePublishedSlug, slugWasServed } from './published-slug-stability.mjs';
 import { activeJobEmittedRouteSlugsForLocale } from './active-job-route-slug.mjs';
 import { stripEntityArtifactTokens } from './entity-artifact-slug.mjs';
+import { textHasPlaceholderArtifact, stripPlaceholderArtifacts, slugHasPlaceholderArtifact, titleFromPostingUrl } from './placeholder-artifact.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { decode as decodeHTML } from 'html-entities';
 import { createHash } from 'node:crypto';
@@ -7070,6 +7071,9 @@ function acceptedRegistryPin(registered, locale, sourceLang, opts = {}) {
   if (!regLoc) return null;
   const src = sourceLang || null;
   if (registryEntryIsForAnotherVacancy(registered, src, opts)) return null;
+  // A pin frozen with `undefined` / `object-object` in place of a word is not a
+  // published name to defend (lib/placeholder-artifact.mjs).
+  if (slugHasPlaceholderArtifact(regLoc, { title: opts.sourceTitle, company: opts.company, location: opts.location })) return null;
   // offensive_repair exception (K7): the immutable registry must not re-pin a
   // slug whose translated title carries a term the employer's title lacks. The
   // source locale is never judged: it spells the employer's own words.
@@ -7396,7 +7400,7 @@ export function registerJobSlug(job, registry) {
   const fp = fingerprintJob(job);
   if (!fp || fp.startsWith('tl|')) return;
   const slug = String(job.slug || '').trim();
-  if (!slug) return;
+  if (!slug || slugHasPlaceholderArtifact(slug, job)) return;
   if (registry[fp]) return; // Never overwrite — immutable
   // Persist canton at registration time so downstream consumers (and the
   // cathedral-slug-registry-canton-backfill test gate) don't see new
@@ -7418,7 +7422,7 @@ export function registerJobSlug(job, registry) {
   const slugByLocale = {};
   for (const [locale, value] of Object.entries(rawByLocale)) {
     const cur = normalizeSpace(String(value || ''));
-    if (!cur) continue;
+    if (!cur || slugHasPlaceholderArtifact(cur, job)) continue;
     if (src && locale !== src && srcSlug && cur === srcSlug) continue; // untranslated copy — let it settle first
     if (!src) {
       // Source locale unknown: a value identical to another locale's value is a
@@ -9349,6 +9353,135 @@ export function repairOffensiveJobLocales(job, { sourceLang, claims, count = tru
     }
   }
   return result;
+}
+
+/**
+ * The shared guard against `[object Object]`, `undefined` and `NaN` printed
+ * where a word should be (lib/placeholder-artifact.mjs), applied to what a
+ * crawler slice is about to persist. A broken text takes the previous good
+ * value of the same field, else loses the artifact (a description made of
+ * nothing else becomes empty); a broken slug is replaced and stays in
+ * previousSlugs (301). A title made of nothing else takes another name the
+ * record already has; with none, the posting is left out of this write, or
+ * stays as it is online when the previous run already had it.
+ *
+ * @param {object[]} jobs repaired (and, for a nameless posting, spliced) in place
+ * @param {object[]} [previousJobs] the previous run's rows, matched by id or url
+ * @returns {{ fields: number, slugs: number, withheld: number }}
+ */
+export function repairPlaceholderArtifactsInPlace(jobs, previousJobs = []) {
+  const total = { fields: 0, slugs: 0, withheld: 0 };
+  if (!Array.isArray(jobs)) return total;
+  const previousByKey = new Map();
+  for (const row of Array.isArray(previousJobs) ? previousJobs : []) {
+    for (const key of [row?.url, row?.id]) if (key) previousByKey.set(key, row);
+  }
+  let claims = null;
+  const previousFor = (job) => previousByKey.get(job?.id) || previousByKey.get(job?.url) || null;
+  const nameless = new Set();
+  // A title must still name something: «(m/w/d)» or «80%» left behind does not.
+  const isName = (title) => typeof title === 'string' && /\p{L}{3}/u.test(title)
+    && !textHasPlaceholderArtifact(title);
+
+  for (const job of jobs) {
+    if (!job || typeof job !== 'object') continue;
+    const previous = previousFor(job);
+    const fix = (holder, key, fallback, prose = false) => {
+      const value = holder?.[key];
+      if (!textHasPlaceholderArtifact(value, { prose })) return;
+      const usable = typeof fallback === 'string' && fallback && !textHasPlaceholderArtifact(fallback, { prose });
+      let next = usable ? fallback : stripPlaceholderArtifacts(value, { prose });
+      if (!/[\p{L}\p{N}]/u.test(next)) next = '';
+      if (next === value) return;
+      holder[key] = next;
+      total.fields += 1;
+    };
+    if (textHasPlaceholderArtifact(job.title)) {
+      const title = [
+        previous?.title,
+        stripPlaceholderArtifacts(job.title),
+        job.titleByLocale?.[job.sourceLang],
+        previous?.titleByLocale?.[job.sourceLang],
+        ...DEFAULT_LOCALES.map((locale) => job.titleByLocale?.[locale]),
+        job.sourceTitle,
+        titleFromPostingUrl(job.url),
+      ].find(isName);
+      if (!title) {
+        nameless.add(job);
+        continue;
+      }
+      job.title = title;
+      total.fields += 1;
+    }
+    fix(job, 'location', previous?.location);
+    fix(job, 'addressLocality', previous?.addressLocality);
+    fix(job, 'description', previous?.description, true);
+    for (const locale of DEFAULT_LOCALES) {
+      const localized = job.titleByLocale?.[locale];
+      if (textHasPlaceholderArtifact(localized)) {
+        const next = [previous?.titleByLocale?.[locale], stripPlaceholderArtifacts(localized)].find(isName)
+          || (locale === job.sourceLang ? job.title : '');
+        // Without one the translation step fills the locale again.
+        if (next) job.titleByLocale[locale] = next;
+        else delete job.titleByLocale[locale];
+        total.fields += 1;
+      }
+      fix(job.descriptionByLocale, locale, previous?.descriptionByLocale?.[locale], true);
+    }
+
+    const slugs = job.slugByLocale && typeof job.slugByLocale === 'object' ? job.slugByLocale : {};
+    const broken = DEFAULT_LOCALES.filter((locale) => slugHasPlaceholderArtifact(slugs[locale], job));
+    const masterBroken = slugHasPlaceholderArtifact(job.slug, job);
+    if (broken.length === 0 && !masterBroken) continue;
+
+    claims ||= buildLocaleSlugClaims(jobs);
+    const owner = String(job.id || job.slug || '');
+    const replacement = (locale, fallback) => {
+      if (fallback && !slugHasPlaceholderArtifact(fallback, job)
+        && !claimedByAnotherJob(claims, locale, fallback, owner)) return fallback;
+      const base = slugifyLocalizedLabel(
+        [job.titleByLocale?.[locale] || job.title, job.company, job.addressLocality || job.location]
+          .map((part) => stripPlaceholderArtifacts(part)).filter(Boolean).join(' '),
+      );
+      const disambiguator = String(job.slugDisambiguator || '').trim();
+      const next = disambiguator ? appendSlugDisambiguator(truncateSlugAtWordBoundary(base, 120), disambiguator) : base;
+      if (!next || slugHasPlaceholderArtifact(next, job)) return '';
+      return claimedByAnotherJob(claims, locale, next, owner) ? firstFreeLocaleSlug(claims, locale, next, owner) : next;
+    };
+    const master = String(job.slug || '');
+    for (const locale of broken) {
+      const old = slugs[locale];
+      const next = replacement(locale, previous?.slugByLocale?.[locale]);
+      if (!next) continue;
+      addPreviousSlugForLocale(job, locale, old, DEFAULT_PREV_SLUG_CAP, 'placeholder_artifact');
+      slugs[locale] = next;
+      if (locale === 'it' && master === old) job.slug = next;
+      total.slugs += 1;
+    }
+    if (slugHasPlaceholderArtifact(job.slug, job)) {
+      const next = slugs.it && !slugHasPlaceholderArtifact(slugs.it, job) ? slugs.it : replacement('it', previous?.slug);
+      if (next) {
+        addPreviousSlugForLocale(job, 'it', job.slug, DEFAULT_PREV_SLUG_CAP, 'placeholder_artifact');
+        job.slug = next;
+        total.slugs += 1;
+      }
+    }
+    cleanPreviousSlugsPerLocale(job);
+  }
+
+  for (let index = jobs.length - 1; index >= 0; index -= 1) {
+    const job = jobs[index];
+    if (!nameless.has(job)) continue;
+    const online = previousFor(job);
+    if (online) jobs[index] = online;
+    else jobs.splice(index, 1);
+    total.withheld += 1;
+    console.warn(
+      `  🚫 no usable title, only a program value: ${online ? 'kept as already online' : 'not published this run'} `
+        + `(${job.url || job.id})`,
+    );
+  }
+  return total;
 }
 
 /**

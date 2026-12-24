@@ -449,6 +449,9 @@ const TaxCreditCalculator: React.FC = () => {
  <p className="text-sm text-warning">
  {t('taxCredit.explanation')}
  </p>
+ <a className="text-sm text-link underline" href="https://www.agenziaentrate.gov.it/portale/documents/20143/5476618/Circolare+Smart+working+e+Frontalieri+18+ago+2023.pdf/988122df-912b-afd1-8942-c2b20f0ab64c" target="_blank" rel="noopener noreferrer">
+ {t('taxCredit.source')}
+ </a>
  </div>
  </div>
  )}
