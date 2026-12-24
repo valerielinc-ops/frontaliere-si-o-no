@@ -250,6 +250,17 @@ describe("jobs fast lane: one defective offer does not stop the batch", () => {
     );
   });
 
+  // A systemic run undoes its holds, so the next one would pick the same batch.
+  it("accepts in a larger batch the same proportion of defective employers", async () => {
+    const run = (batchSize: number, employers: number) =>
+      createOfferDefects({ employerForId: (id: string) => id, save: vi.fn(), undo: vi.fn(), batchSize })
+        .defer(new Map(offers(employers).map(({ id }) => [id, "logo 404"])), "asset-unavailable");
+    await expect(run(50, 3)).resolves.toBeUndefined();
+    await expect(run(50, 4)).rejects.toThrow("(limit 3)");
+    await expect(run(200, 12)).resolves.toBeUndefined();
+    await expect(run(200, 13)).rejects.toThrow("(limit 12)");
+  });
+
   it("saves each deferral once and does not fail the batch when saving fails", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const save = vi.fn().mockRejectedValue(new Error("firestore unavailable"));
