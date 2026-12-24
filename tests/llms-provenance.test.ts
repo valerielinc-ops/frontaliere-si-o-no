@@ -276,3 +276,18 @@ describe('AI fiscal reference consistency', () => {
     expect(text).not.toMatch(/ODER wohnhaft über 20 km|OU résidant au-delà de 20 km/);
   });
 });
+
+describe('AI reference exchange-rate sources', () => {
+  it.each([
+    'public/llms.txt', 'public/llms-full.txt', 'public/en/llms.txt',
+    'public/en/llms-full.txt', 'public/de/llms.txt', 'public/fr/llms.txt',
+  ])('%s attributes the historical series to the provider that builds it', (file) => {
+    // The committed history is written from Frankfurter; no code reads SNB rates.
+    expect(fs.readFileSync(path.resolve('scripts/update-exchange-history.mjs'), 'utf8')).toContain("source: 'frankfurter'");
+    const rows = fs.readFileSync(path.resolve(file), 'utf8').split('\n').filter((line) => line.startsWith('|'));
+    expect(rows.filter((line) => line.startsWith('| Frankfurter |'))).toHaveLength(1);
+    expect(rows.filter((line) => /\b(SNB|BNS)\b/.test(line))).toEqual([]);
+    expect(rows.find((line) => line.startsWith('| TwelveData'))).not.toMatch(/real-?time|Echtzeit|temps réel/i);
+    expect(fs.readFileSync(path.resolve(file), 'utf8')).not.toContain('BNS/SNB published reference rates');
+  });
+});

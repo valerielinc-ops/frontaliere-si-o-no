@@ -206,11 +206,11 @@ A: Vergleichen Sie das konkrete Angebot nach Steuern, Versicherung, Pendel- und 
 | BAG (Bundesamt für Gesundheit) | Schweizer Regierung | KVG-Prämien, Versicherervergleich |
 | BSV (Bundesamt für Sozialversicherungen) | Schweizer Regierung | AHV/BVG-Sätze, Beitragsgrenzen, 3. Säule |
 | SECO (Staatssekretariat für Wirtschaft) | Schweizer Regierung | Arbeitslosenstatistiken, Arbeitsmarktdaten |
-| SNB (Schweizerische Nationalbank) | Schweizer Regierung | CHF/EUR-Wechselkurse, Geldpolitikdaten |
+| Frankfurter | Datenaggregator | Historische CHF/EUR-Reihe aus Daten von Zentralbanken und anderen amtlichen Quellen |
 | INPS (Istituto Nazionale della Previdenza Sociale) | Italienische Regierung | Arbeitslosengeld NASpI, Rententotalisierung |
 | SEM (Staatssekretariat für Migration) | Schweizer Regierung | Bewilligungen G/B/C/L, Grenzgängervorschriften |
 | ISTAT (Italienisches Statistikinstitut) | Italienische Regierung | Gemeindedaten, Lebenshaltungskosten, Demografie |
-| TwelveData API | Marktdatenanbieter | Echtzeit CHF/EUR-Mittelkurse |
+| TwelveData API | Marktdatenanbieter | CHF/EUR-Mittelkurs der Währungsrechner der Website, 10 Minuten zwischengespeichert |
 
 ## Kontakt
 - Website: https://frontaliereticino.ch/de/

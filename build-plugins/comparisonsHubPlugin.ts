@@ -35,7 +35,7 @@ import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } from '../constants';
-import { source as EXCHANGE_RATE_SOURCE } from '../data/exchange-rate-snapshot.json';
+import exchangeSnapshot from '../data/exchange-rate-snapshot.json';
 import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords } from './constants';
 import { dataLicenceUrl } from '../services/legal/types';
 import { buildSeoPageHtml } from './shared/seoPageShell';
@@ -63,6 +63,9 @@ import { imageObjectLd } from '../services/seo/imageObjectLd';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { guardArticleJsonLdDescription } from './shared/safeTruncate';
 import { formatExchangeRateEvidence } from './shared/publishedMeasurements.mjs';
+
+// Default import: a snapshot without `source` must not break the build, as a named import would.
+const EXCHANGE_RATE_SOURCE = (exchangeSnapshot as { source?: string }).source;
 
 // ── Helpers ──────────────────────────────────────────────────────
 

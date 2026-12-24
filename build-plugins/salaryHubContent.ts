@@ -19,7 +19,7 @@ import { SalaryHubScenario, buildFullPath, getRelatedScenarios, LOCALE_CALC_PREF
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
 import { DEFAULT_EXCHANGE_RATE_DATE } from '../constants';
-import { source as EXCHANGE_RATE_SOURCE } from '../data/exchange-rate-snapshot.json';
+import exchangeSnapshot from '../data/exchange-rate-snapshot.json';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
 import { renderAuthoritativeSourcesHtml } from './shared/authoritativeSources';
@@ -35,6 +35,9 @@ import {
 } from './shared/salaryLandingShell';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
+
+// Default import: a snapshot without `source` must not break the build, as a named import would.
+const EXCHANGE_RATE_SOURCE = (exchangeSnapshot as { source?: string }).source;
 
 // ── Number formatting ───────────────────────────────────────────
 

@@ -206,11 +206,11 @@ R : Comparez l’offre réelle après impôts, assurances, trajets et coût de l
 | OFSP (Office fédéral de la santé publique) | Gouvernement suisse | Primes LAMal, comparaison des assureurs |
 | OFAS (Office fédéral des assurances sociales) | Gouvernement suisse | Taux AVS/LPP, limites de cotisation, 3e pilier |
 | SECO (Secrétariat d'État à l'économie) | Gouvernement suisse | Statistiques du chômage, données du marché du travail |
-| BNS (Banque nationale suisse) | Gouvernement suisse | Taux de change CHF/EUR, données de politique monétaire |
+| Frankfurter | Agrégateur de données | Série historique CHF/EUR issue des données de banques centrales et d'autres sources officielles |
 | INPS (Istituto Nazionale della Previdenza Sociale) | Gouvernement italien | Allocations chômage NASpI, totalisation des pensions |
 | SEM (Secrétariat d'État aux migrations) | Gouvernement suisse | Réglementations permis G/B/C/L, exigences frontaliers |
 | ISTAT (Institut national italien de statistique) | Gouvernement italien | Données communales, coût de la vie, démographie |
-| TwelveData API | Fournisseur de données de marché | Taux CHF/EUR en temps réel au cours moyen |
+| TwelveData API | Fournisseur de données de marché | Taux CHF/EUR moyen des outils de change du site, mis en cache 10 minutes |
 
 ## Contact
 - Site web : https://frontaliereticino.ch/fr/

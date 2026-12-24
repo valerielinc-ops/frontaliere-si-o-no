@@ -9,7 +9,7 @@ import AffiliateLink from '@/components/shared/AffiliateLink';
 import RevenueNote from '@/components/shared/RevenueNote';
 import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } from '@/constants';
-import { source as exchangeReferenceSource } from '@/data/exchange-rate-snapshot.json';
+import exchangeSnapshot from '@/data/exchange-rate-snapshot.json';
 import { snapshotRateProvider } from '@/scripts/lib/exchange-rate-provider.mjs';
 import { buildSpreadExample } from '@/services/spreadExample';
 import { reportCaughtError } from '@/services/errorReporter';
@@ -246,7 +246,7 @@ const CurrencyExchange: React.FC = () => {
  const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
  // `source` dello snapshot dice chi pubblica il tasso di quel giorno. Un valore senza
  // fornitore registrato (`firestore`, il nostro archivio) non ne nomina nessuno.
- const rateProvider = snapshotRateProvider(exchangeReferenceSource);
+ const rateProvider = snapshotRateProvider((exchangeSnapshot as { source?: string }).source);
  const sourceLabel = rateProvider
   ? t(rateProvider === 'twelvedata' ? 'currency.source_market' : 'currency.source_series')
   : undefined;

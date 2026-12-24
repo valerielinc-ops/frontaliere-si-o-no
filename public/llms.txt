@@ -281,11 +281,11 @@ Sources include the following authorities and data providers; individual pages i
 | UFSP/BAG (Swiss Federal Office of Public Health) | Swiss Government | LAMal health insurance premiums, insurer comparison data |
 | UFAS/BSV (Swiss Federal Social Insurance Office) | Swiss Government | AVS/LPP pension rates, contribution limits, 3rd pillar caps |
 | SECO (State Secretariat for Economic Affairs) | Swiss Government | Unemployment statistics, labor market data |
-| BNS/SNB (Swiss National Bank) | Swiss Government | CHF/EUR exchange rates, monetary policy data |
+| Frankfurter | Data Aggregator | Historical CHF/EUR series, blended from central banks and other official sources |
 | INPS (Istituto Nazionale della Previdenza Sociale) | Italian Government | NASpI unemployment benefits, pension totalisation |
 | SEM (State Secretariat for Migration) | Swiss Government | Permit G/B/C/L regulations, border worker requirements |
 | ISTAT (Italian National Institute of Statistics) | Italian Government | Municipal data, cost of living, demographic data |
-| TwelveData API | Market Data Provider | Real-time mid-market CHF/EUR exchange rates |
+| TwelveData API | Market Data Provider | Mid-market CHF/EUR rate of the on-site currency tools, cached for 10 minutes |
 
 ## Contact
 - Website: https://frontaliereticino.ch
