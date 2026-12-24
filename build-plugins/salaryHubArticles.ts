@@ -40,6 +40,9 @@ import {
   type GuideDossierLocale,
 } from './shared/guideDossier';
 
+/** Divisione delle contribuzioni, versione 1.2 (dicembre 2026): chi sceglie il 25% in Italia usa W-Z dal 2027. */
+const OMNIBUS_DIRECTIVE_URL = 'https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/nuovo_accordo/Direttiva_Decreto_Omnibus__vers._1.2_-_dicembre_2026_.pdf';
+
 type Locale = 'it' | 'en' | 'de' | 'fr';
 
 const fmtCHF = (n: number): string => Math.round(n).toLocaleString('de-CH');
@@ -747,19 +750,19 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
     body: (locale) => {
       const copy = {
         it: {
-          intro: 'Dal 1° gennaio 2027 verifica prima il gruppo fiscale e poi la lettera sulla busta paga. Il Cantone usa W/X/Y/Z per i residenti all’estero fuori dai regimi dei vecchi e dei nuovi frontalieri fiscali. In Italia, ad esempio, il gruppo include chi abita fuori dall’elenco 1 dei comuni, oppure vi abita e rientra settimanalmente. Le tabelle W, X, Y e Z valgono anche per chi sceglie in Italia l\'imposta sostitutiva del 25%.',
+          intro: `Dal 1° gennaio 2027 verifica prima il gruppo fiscale e poi la lettera sulla busta paga. Il Cantone usa W/X/Y/Z per i residenti all’estero fuori dai regimi dei vecchi e dei nuovi frontalieri fiscali. In Italia, ad esempio, il gruppo include chi abita fuori dall’elenco 1 dei comuni, oppure vi abita e rientra settimanalmente. Le tabelle W, X, Y e Z valgono anche per chi sceglie in Italia l’imposta sostitutiva del 25%, secondo la <a href="${OMNIBUS_DIRECTIVE_URL}">direttiva del Cantone sul decreto Omnibus</a> (versione 1.2, dicembre 2026).`,
           source: 'Indice ufficiale delle tabelle del Cantone Ticino',
         },
         en: {
-          intro: 'From 1 January 2027, check your tax group first and then the letter on your payslip. Ticino uses W/X/Y/Z for residents abroad outside the old and new cross-border tax regimes. In Italy, examples include people who live outside the List 1 municipalities or live in one of them and return home weekly. Tables W, X, Y and Z also apply to people who choose the 25% substitute tax in Italy.',
+          intro: `From 1 January 2027, check your tax group first and then the letter on your payslip. Ticino uses W/X/Y/Z for residents abroad outside the old and new cross-border tax regimes. In Italy, examples include people who live outside the List 1 municipalities or live in one of them and return home weekly. Tables W, X, Y and Z also apply to people who choose the 25% substitute tax in Italy, under the <a href="${OMNIBUS_DIRECTIVE_URL}">cantonal directive on the Omnibus decree</a> (version 1.2, December 2026; in Italian).`,
           source: 'Canton Ticino’s official index of withholding tax tables',
         },
         de: {
-          intro: 'Prüfen Sie ab 1. Januar 2027 zuerst Ihre Tarifgruppe und dann den Buchstaben auf der Lohnabrechnung. Der Kanton Tessin verwendet W/X/Y/Z für im Ausland Ansässige ausserhalb der alten und neuen Grenzgänger-Steuerregelung. Dazu zählen in Italien etwa Personen ausserhalb der Gemeinden der Liste 1 und Personen in diesen Gemeinden, die wöchentlich heimkehren. Die Tarife W, X, Y und Z gelten auch für alle, die in Italien die Ersatzsteuer von 25 % wählen.',
+          intro: `Prüfen Sie ab 1. Januar 2027 zuerst Ihre Tarifgruppe und dann den Buchstaben auf der Lohnabrechnung. Der Kanton Tessin verwendet W/X/Y/Z für im Ausland Ansässige ausserhalb der alten und neuen Grenzgänger-Steuerregelung. Dazu zählen in Italien etwa Personen ausserhalb der Gemeinden der Liste 1 und Personen in diesen Gemeinden, die wöchentlich heimkehren. Die Tarife W, X, Y und Z gelten auch für alle, die in Italien die Ersatzsteuer von 25 % wählen, gemäss der <a href="${OMNIBUS_DIRECTIVE_URL}">kantonalen Weisung zum Omnibus-Dekret</a> (Version 1.2, Dezember 2026; italienisch).`,
           source: 'Amtliches Verzeichnis der Quellensteuertabellen des Kantons Tessin',
         },
         fr: {
-          intro: 'Dès le 1er janvier 2027, vérifiez d’abord votre groupe fiscal, puis la lettre sur votre fiche de salaire. Le Tessin applique W/X/Y/Z aux résidents à l’étranger hors des régimes des anciens et nouveaux frontaliers fiscaux. En Italie, ce groupe comprend notamment les personnes hors des communes de la liste 1 et celles qui y résident mais rentrent chaque semaine. Les barèmes W, X, Y et Z valent aussi pour qui choisit en Italie l\'impôt substitutif de 25 %.',
+          intro: `Dès le 1er janvier 2027, vérifiez d’abord votre groupe fiscal, puis la lettre sur votre fiche de salaire. Le Tessin applique W/X/Y/Z aux résidents à l’étranger hors des régimes des anciens et nouveaux frontaliers fiscaux. En Italie, ce groupe comprend notamment les personnes hors des communes de la liste 1 et celles qui y résident mais rentrent chaque semaine. Les barèmes W, X, Y et Z valent aussi pour qui choisit en Italie l’impôt substitutif de 25 %, selon la <a href="${OMNIBUS_DIRECTIVE_URL}">directive cantonale sur le décret Omnibus</a> (version 1.2, décembre 2026 ; en italien).`,
           source: 'Index officiel des barèmes du canton du Tessin',
         },
       }[locale];

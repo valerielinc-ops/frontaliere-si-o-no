@@ -158,6 +158,8 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
 
     expect(document.title).toContain('2027');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toMatch(/2027.*W\/X\/Y\/Z/);
+    // La regola sull'imposta sostitutiva porta la sua fonte: direttiva cantonale sul decreto Omnibus.
+    expect(document.querySelector('a[href$="Direttiva_Decreto_Omnibus__vers._1.2_-_dicembre_2026_.pdf"]')).not.toBeNull();
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       `https://frontaliereticino.ch${withholdingCodeGuideLink(locale).href}`,
     );
