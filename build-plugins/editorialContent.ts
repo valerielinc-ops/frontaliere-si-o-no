@@ -2714,18 +2714,18 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '/statistiche/prezzi-benzina-confine': {
  en: [
  'The border fuel price tracker monitors petrol and diesel prices at service stations on both sides of the Swiss-Italian border, updated hourly from official sources. The price differential between Swiss and Italian fuel is a significant daily cost factor for cross-border commuters.',
- 'On average, fuel in Italy is 15-25% cheaper than in Ticino, but the gap fluctuates with international oil prices, national excise taxes, and seasonal demand. The tracker shows current prices at stations near major border crossings (Chiasso, Stabio, Ponte Tresa), helping you decide where to fill up each day.',
- 'Annual savings from consistently fuelling in Italy can reach EUR 800-1,200 for a daily 50 km round trip commute. The tool also factors in the time cost of detouring to Italian stations and Swiss customs rules on fuel quantity limits when crossing the border.',
+ 'The gap between fuel prices in Italy and Ticino changes with international oil prices, national excise taxes, and seasonal demand. The tracker shows current prices at stations near major border crossings (Chiasso, Stabio, Ponte Tresa), helping you decide where to fill up each day.',
+ 'Whether filling up in Italy pays off depends on the prices of the day and the extra kilometres. The tool also factors in the time cost of detouring to Italian stations and Swiss customs rules on fuel quantity limits when crossing the border.',
  ],
  de: [
  'Der Benzinpreis-Tracker an der Grenze überwacht Benzin- und Dieselpreise an Tankstellen beiderseits der schweizerisch-italienischen Grenze, stündlich aktualisiert aus offiziellen Quellen. Das Preisgefälle zwischen Schweizer und italienischem Kraftstoff ist ein erheblicher täglicher Kostenfaktor für Grenzpendler.',
- 'Im Durchschnitt ist Kraftstoff in Italien 15-25 % günstiger als im Tessin, aber die Differenz schwankt mit internationalen Ölpreisen, nationalen Verbrauchssteuern und saisonaler Nachfrage. Der Tracker zeigt aktuelle Preise an Tankstellen nahe den Hauptgrenzübergängen (Chiasso, Stabio, Ponte Tresa).',
- 'Die jährlichen Einsparungen durch konsequentes Tanken in Italien können EUR 800-1.200 für einen täglichen 50-km-Rundweg-Pendel erreichen. Das Tool berücksichtigt auch den Zeitaufwand für Umwege und Schweizer Zollregeln zur Kraftstoffmengenbeschränkung beim Grenzübertritt.',
+ 'Der Preisunterschied beim Kraftstoff zwischen Italien und dem Tessin ändert sich mit internationalen Ölpreisen, nationalen Verbrauchssteuern und saisonaler Nachfrage. Der Tracker zeigt aktuelle Preise an Tankstellen nahe den Hauptgrenzübergängen (Chiasso, Stabio, Ponte Tresa).',
+ 'Ob sich das Tanken in Italien lohnt, hängt von den Tagespreisen und den zusätzlichen Kilometern ab. Das Tool berücksichtigt auch den Zeitaufwand für Umwege und Schweizer Zollregeln zur Kraftstoffmengenbeschränkung beim Grenzübertritt.',
  ],
  fr: [
  'Le tracker des prix du carburant à la frontière surveille les prix de l\'essence et du diesel aux stations-service des deux côtés de la frontière suisse-italienne, mis à jour toutes les heures à partir de sources officielles. L\'écart de prix entre le carburant suisse et italien est un facteur de coût quotidien significatif pour les pendulaires.',
- 'En moyenne, le carburant en Italie est 15-25 % moins cher qu\'au Tessin, mais l\'écart fluctue avec les prix internationaux du pétrole, les accises nationales et la demande saisonnière. Le tracker affiche les prix actuels aux stations proches des principaux postes frontières (Chiasso, Stabio, Ponte Tresa).',
- 'Les économies annuelles en faisant le plein systématiquement en Italie peuvent atteindre 800-1 200 EUR pour un trajet quotidien de 50 km aller-retour. L\'outil prend aussi en compte le coût en temps du détour et les règles douanières suisses sur les limites de quantité de carburant.',
+ 'L\'écart de prix du carburant entre l\'Italie et le Tessin varie avec les prix internationaux du pétrole, les accises nationales et la demande saisonnière. Le tracker affiche les prix actuels aux stations proches des principaux postes frontières (Chiasso, Stabio, Ponte Tresa).',
+ 'L\'intérêt de faire le plein en Italie dépend des prix du jour et des kilomètres supplémentaires. L\'outil prend aussi en compte le coût en temps du détour et les règles douanières suisses sur les limites de quantité de carburant.',
  ],
  },
 

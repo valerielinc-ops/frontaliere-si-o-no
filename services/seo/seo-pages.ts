@@ -596,10 +596,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  'glossario-terzoPilastro': {
  title: 'Terzo Pilastro | Glossario Frontalieri',
- description: 'Definizione di 3° pilastro (3a/3b): deduzioni fiscali e previdenza complementare per chi lavora in Svizzera.',
- keywords: 'terzo pilastro 3a, deduzione 3a 2026, previdenza svizzera',
+ description: '3° pilastro (3a/3b): la previdenza complementare in Svizzera. Con l’imposta alla fonte la deduzione 3a non è automatica.',
+ keywords: 'terzo pilastro 3a, pilastro 3a imposta alla fonte, previdenza svizzera',
  ogTitle: 'Terzo Pilastro — Glossario Frontalieri',
- ogDescription: 'Cos\'è il terzo pilastro e come si usa per ridurre le tasse.',
+ ogDescription: 'Cos\'è il terzo pilastro e quando il versamento 3a si può dedurre: con l\'imposta alla fonte non è automatico.',
  canonicalPath: '/glossario-frontaliere/terzo-pilastro/',
  structuredData: [
  { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: 'Terzo Pilastro', description: 'Terzo pilastro (3a/3b): previdenza privata svizzera con vantaggi fiscali. La deducibilità dipende dallo status fiscale: non è automatica per i frontalieri fiscali dell’accordo Italia–Svizzera.', url: `${BASE_URL}/glossario-frontaliere/terzo-pilastro/`, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Glossario Frontalieri', url: `${BASE_URL}/glossario-frontaliere/` } },
@@ -1720,10 +1720,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  pillar3: {
  title: '3° pilastro 2026: limite CHF 7\'258 e simulatore',
- description: '3° pilastro svizzero 2026: versamento massimo 3a di CHF 7\'258 con il secondo pilastro, proiezione del capitale e limiti fiscali per i frontalieri.',
- keywords: 'terzo pilastro svizzera, pilastro 3a calcolo, pilastro 3b, risparmio fiscale svizzera, previdenza privata svizzera, deduzione fiscale pilastro 3a, investimento pilastro svizzera',
+ description: '3° pilastro 2026: versamento massimo 3a di CHF 7\'258 con il secondo pilastro e proiezione del capitale. Per i frontalieri la deduzione non è automatica.',
+ keywords: 'terzo pilastro svizzera, pilastro 3a calcolo, pilastro 3b, risparmio fiscale svizzera, previdenza privata svizzera, ricalcolo imposta alla fonte pilastro 3a, investimento pilastro svizzera',
  ogTitle: 'Simulatore 3° Pilastro | Risparmio Fiscale Svizzera',
- ogDescription: '💰 Calcola quanto risparmi con il 3° pilastro: deducibilità fiscale, proiezione rendimento e confronto 3a vs 3b.',
+ ogDescription: '💰 3° pilastro: limiti 2026, proiezione del capitale e confronto 3a vs 3b. Per i frontalieri la deduzione non è automatica: in Ticino serve il ricalcolo, con almeno il 90% dei redditi imponibile in Svizzera.',
  canonicalPath: '/tasse-e-pensione/simula-terzo-pilastro/',
  structuredData: [
  {
@@ -1731,7 +1731,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Simulatore 3° Pilastro Svizzera",
  "url": `${BASE_URL}/tasse-e-pensione/simula-terzo-pilastro/`,
- "description": "Calcola risparmio fiscale e crescita del 3° pilastro svizzero (3a e 3b) con proiezione a lungo termine",
+ "description": "Simula la crescita del 3° pilastro svizzero (3a e 3b) con proiezione a lungo termine; la deduzione non è automatica",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -1808,7 +1808,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  description: 'Confronta i prezzi della spesa tra Migros, Coop, Aldi in Svizzera e Esselunga, Lidl, Eurospin in Italia. Mappa interattiva di 40+ supermercati di frontiera.',
  keywords: 'prezzi supermercato svizzera vs italia, migros prezzi, coop svizzera caro, spesa frontiera ticino, supermercati confine svizzera italia, esselunga como prezzi, lidl italia vs lidl svizzera, denner prezzi, shopping transfrontaliero, aldi svizzera prezzi, eurospin como, risparmio spesa frontaliere, limite doganale CHF 150, indice convenienza zona confine',
  ogTitle: 'Prezzi Supermercato Svizzera vs Italia | Mappa e Confronto',
- ogDescription: '🛒 Mappa 40+ supermercati di frontiera + confronto prezzi 25 prodotti CH vs IT. Indice di convenienza per zona: risparmio fino al 42%!',
+ ogDescription: '🛒 Mappa 40+ supermercati di frontiera + confronto prezzi 25 prodotti CH vs IT. Indice di convenienza per zona.',
  canonicalPath: '/compara-servizi/confronta-prezzi-spesa/',
  structuredData: [
  {
@@ -1833,7 +1833,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@type": "Question",
  "name": "Quanto si risparmia facendo la spesa in Italia?",
- "acceptedAnswer": { "@type": "Answer", "text": "In media, un carrello tipo di prodotti alimentari costa il 35-42% in meno in Italia rispetto alla Svizzera. I risparmi maggiori si registrano su carne, latticini e prodotti per la casa. La zona Chiasso-Como offre il miglior rapporto qualità-prezzo considerando la vicinanza al confine." }
+ "acceptedAnswer": { "@type": "Answer", "text": "Nell’indice Eurostat 2024 dei livelli dei prezzi (media UE=100), alimentari e bevande analcoliche sono a 159,6 in Svizzera e 100,8 in Italia. È un confronto nazionale, non dei supermercati di confine, e non dice quanto risparmia una famiglia. Fonte: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table" }
  },
  {
  "@type": "Question",

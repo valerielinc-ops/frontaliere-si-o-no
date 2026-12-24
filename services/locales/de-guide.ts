@@ -323,7 +323,7 @@ const deGuide: Record<string, string> = {
  'guide.costs.milk': 'Milch (1L)',
  'guide.costs.pasta': 'Pasta (500g)',
  'guide.costs.meat': 'Fleisch (1 kg)',
- 'guide.costs.foodTip': 'Viele Grenzgänger kaufen in Italien ein, um 30-40% zu sparen',
+ 'guide.costs.foodTip': 'Lebensmittel sind in Italien im Schnitt günstiger als in der Schweiz (Eurostat-Index 2024, nationaler Wert)',
  'guide.costs.housingTitle': 'Wohnkosten',
  'guide.costs.monthlyRent': 'Monatsmiete (3.5 Zimmer)',
  'guide.costs.housePurchase': 'Hauskauf (Preis/m²)',

@@ -241,3 +241,25 @@ describe('pagine hub: le cifre nel testo stampato, in quattro lingue', () => {
     expect(text).not.toMatch(/[≈~] ?\d+ ?%|60 ?%|\b[39]-(6|13) ?%/);
   });
 });
+
+describe('risparmi sulla spesa e 3a: niente percentuali senza fonte e niente deduzione incondizionata', () => {
+  it.each<[string, RegExp]>([
+    ['services/seo/faq-translations.ts', /35\s?(–|-|à)\s?42 ?%|30(–|-)40 ?%|Aldi.{0,80}20(–|-)30 ?%/],
+    ['services/seo/seo-pages.ts', /35-42 ?%|fino al 42 ?%|deducibilità fiscale, proiezione/],
+    ['services/locales/it-comparatori.ts', /35-42 ?%/],
+    ['services/locales/en-comparatori.ts', /35-42 ?%/],
+    ['services/locales/de-comparatori.ts', /35-42 ?%/],
+    ['services/locales/fr-comparatori.ts', /35 à 42 ?%/],
+    ['services/locales/it-guide.ts', /30-40 ?%/],
+    ['services/locales/en-guide.ts', /30-40 ?%/],
+    ['services/locales/de-guide.ts', /30-40 ?%/],
+    ['services/locales/fr-guide.ts', /30-40 ?%/],
+    ['build-plugins/costOfLivingLandingsCopy.ts', /40(–|-)55 ?%/],
+    ['build-plugins/editorialContent.ts', /15-25 ?%|800-1[.,\s]?200/],
+    ['services/newsletter-seasonal.mjs', /deduzione 3a per il 2026 arriva|3a deduction goes up to|3a-Abzug 2026 geht bis|déduction 3a 2026 va jusqu/],
+    ['build-plugins/sectionPagesPlugin.ts', /3a deducibile|deductible pillar 3a|abzugsfähigen Säule 3a|3e pilier déductible/],
+    ['build-plugins/shared/fiscoLocaleSeo.ts', /tax deductions, 2026|Steuerabzüge, Grenzen 2026|déductions fiscales, limites 2026/],
+  ])('%s', (file, banned) => {
+    expect(readFileSync(file, 'utf8')).not.toMatch(banned);
+  });
+});

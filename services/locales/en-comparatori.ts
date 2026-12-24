@@ -563,7 +563,7 @@ const enComparatori: Record<string, string> = {
  'shopping.methodologyText2': 'The convenience index per zone accounts for average savings on a standard basket (€200 grocery spend), round-trip fuel costs, and average border traffic levels. Traffic data is based on surveys by the Cantonal Police and FEDRO.',
  'shopping.faqTitle': 'Frequently Asked Questions about Cross-Border Shopping',
  'shopping.faq1Q': 'How much can you save by shopping in Italy?',
- 'shopping.faq1A': 'On average, a standard grocery basket costs 35-42% less in Italy compared to Switzerland. The biggest savings are on meat, dairy, and household products. The Chiasso-Como zone offers the best value considering proximity to the border.',
+ 'shopping.faq1A': 'In the 2024 Eurostat price level index (EU average=100), food and non-alcoholic drinks stand at 159.6 in Switzerland and 100.8 in Italy. It is a national comparison, not one of border supermarkets, and it does not say how much a household saves.',
  'shopping.faq2Q': 'What are the customs limits for shopping in Italy?',
  'shopping.faq2A': 'The allowance is CHF 150 per person per day and also applies to children. If the total exceeds CHF 150, Swiss VAT is due on the full value: 2.6% for food, 8.1% for everything else. There are also quantity limits per person: 1 kg of meat, 1 kg or litre of butter and cream, 5 litres of drinks up to 18% ABV and 1 litre above 18% ABV. Above these quantities customs duty applies.',
  'shopping.faq3Q': 'Which is the cheapest supermarket near the border?',

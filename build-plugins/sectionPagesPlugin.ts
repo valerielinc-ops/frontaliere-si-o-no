@@ -624,7 +624,7 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         context:
           'La pensione è la parte meno visibile della busta paga frontaliera, ma è quella che decide il tenore di vita post-lavoro. ' +
           'In questa sezione spieghiamo come funziona il sistema svizzero a tre pilastri (AVS, LPP, 3a/3b), la totalizzazione con l’INPS, il riscatto del LPP al rientro in Italia e gli effetti della tredicesima AVS sui contributi. ' +
-          'Ogni articolo è collegato al simulatore di Frontaliere Ticino e alle guide pratiche per scegliere fra prelievo capitale, rendita e pilastro 3a deducibile. ' +
+          'Ogni articolo è collegato al simulatore di Frontaliere Ticino e alle guide pratiche per scegliere fra prelievo capitale e rendita e per capire il pilastro 3a, che con l’imposta alla fonte non si deduce in automatico. ' +
           'Aggiorniamo la rubrica a ogni decisione del Consiglio federale, riforma INPS o cambiamento delle convenzioni bilaterali.',
       },
       en: {
@@ -637,7 +637,7 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         context:
           'The pension is the least visible piece of a cross-border pay slip, yet it determines post-retirement living standards. ' +
           'This section explains the Swiss three-pillar system (AVS, LPP, 3a/3b), aggregation with the Italian INPS, the LPP buy-out when returning to Italy and the impact of the new 13th AVS pension on contributions. ' +
-          'Each article links to the Frontaliere Ticino simulator and to practical guides on the lump-sum vs annuity decision and on the deductible pillar 3a. ' +
+          'Each article links to the Frontaliere Ticino simulator and to practical guides on the lump-sum vs annuity decision and on pillar 3a, which is not deducted automatically under tax at source. ' +
           'We refresh this section after every Federal Council decision, INPS reform or change in the bilateral agreements.',
       },
       de: {
@@ -650,7 +650,7 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         context:
           'Die Rente ist der unsichtbarste Teil des Grenzgänger-Lohnzettels und entscheidet über den Lebensstandard nach dem Erwerbsleben. ' +
           'In dieser Rubrik erklären wir das Schweizer Drei-Säulen-System (AHV, BVG, 3a/3b), die Zusammenrechnung mit der italienischen INPS, die BVG-Auszahlung bei Rückkehr nach Italien und die Auswirkungen der 13. AHV-Rente auf die Beiträge. ' +
-          'Jeder Artikel verlinkt zum Frontaliere-Ticino-Simulator und zu Praxisratgebern zur Wahl zwischen Kapitalbezug und Rente sowie zur abzugsfähigen Säule 3a. ' +
+          'Jeder Artikel verlinkt zum Frontaliere-Ticino-Simulator und zu Praxisratgebern zur Wahl zwischen Kapitalbezug und Rente sowie zur Säule 3a, die bei der Quellensteuer nicht automatisch abgezogen wird. ' +
           'Wir aktualisieren die Rubrik nach jedem Entscheid des Bundesrats, jeder INPS-Reform oder Änderung der bilateralen Abkommen.',
       },
       fr: {
@@ -663,7 +663,7 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         context:
           'La retraite est la partie la plus invisible de la fiche de paie frontalière, mais elle détermine le niveau de vie après le travail. ' +
           'Cette rubrique explique le système suisse à trois piliers (AVS, LPP, 3a/3b), la totalisation avec l’INPS italien, le rachat du LPP au retour en Italie et l’impact de la nouvelle 13e rente AVS sur les cotisations. ' +
-          'Chaque article renvoie au simulateur Frontaliere Ticino et aux guides pratiques pour choisir entre capital et rente, et pour optimiser le 3e pilier déductible. ' +
+          'Chaque article renvoie au simulateur Frontaliere Ticino et aux guides pratiques pour choisir entre capital et rente, et pour comprendre le 3e pilier, qui n’est pas déduit automatiquement avec l’impôt à la source. ' +
           'Nous actualisons la rubrique à chaque décision du Conseil fédéral, réforme INPS ou modification des accords bilatéraux.',
       },
     },
