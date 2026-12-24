@@ -144,6 +144,35 @@ describe('permesso G', () => {
     expect(value).toContain("prima di iniziare l'attività");
   });
 
+  it.each([
+    ['it', 'Il permesso G va richiesto entro 14 giorni dall’inizio dell’attività.', 'Permesso G in Ticino: i termini', 'Nel Canton Zurigo il permesso G va richiesto entro 14 giorni dall’inizio dell’attività.'],
+    ['en', 'The G permit must be requested within 14 days of the start of work.', 'G permit in Ticino: deadlines', 'In the Canton of Zurich the G permit must be requested within 14 days of the start of work.'],
+    ['de', 'Die G-Bewilligung muss innerhalb von 14 Tagen nach Arbeitsbeginn beantragt werden.', 'G-Bewilligung im Tessin: Fristen', 'Im Kanton Zürich muss die G-Bewilligung innerhalb von 14 Tagen nach Arbeitsbeginn beantragt werden.'],
+    ['fr', 'Le permis G doit être demandé dans les 14 jours suivant le début de l’activité.', 'Permis G au Tessin : délais', 'Dans le canton de Zurich, le permis G doit être demandé dans les 14 jours suivant le début de l’activité.'],
+  ])('%s: l’ufficio del Ticino si nomina solo in un articolo ticinese', (locale, sentence, title, elsewhere) => {
+    const ticino = repairEditorialClaims(sentence, { locale, title }).value;
+    expect(ticino).toMatch(/Ticino|Tessin/);
+    expect(repairEditorialClaims(ticino, { locale, title }).value).toBe(ticino);
+    expect(repairEditorialClaims(sentence, { locale }).value).not.toMatch(/Ticino|Tessin/);
+    expect(repairEditorialClaims(elsewhere, { locale, ticino: true }).value).not.toMatch(/Ticino|Tessin/);
+  });
+
+  it('un accenno al Ticino nel corpo o due cantoni lasciano la frase neutra', () => {
+    const frase = 'Il permesso G va richiesto entro 14 giorni dall’inizio dell’attività.';
+    const neutra = /autorità cantonale della migrazione/;
+    const title = 'Permesso G: le regole 2026';
+    for (const corpo of [
+      `Molti frontalieri lavorano in Ticino, ma a Basilea le regole cambiano. ${frase}`,
+      'A differenza del Ticino, a Basilea il permesso G va richiesto entro 14 giorni dall’inizio dell’attività.',
+    ]) {
+      const { value } = repairEditorialClaims(corpo, { title });
+      expect(value).toMatch(neutra);
+      expect(value).not.toContain('In Ticino la richiesta');
+    }
+    expect(repairEditorialClaims(frase, { title: 'Permesso G in Ticino e nei Grigioni' }).value).toMatch(neutra);
+    expect(repairEditorialClaims(frase, { title, ticino: true }).value).toContain('In Ticino la richiesta');
+  });
+
   it('lascia stare apprendisti, patente e affermazioni corrette', () => {
     for (const sentence of [
       'La mozione chiede di estendere la validità del permesso G a 36 mesi per gli apprendisti.',

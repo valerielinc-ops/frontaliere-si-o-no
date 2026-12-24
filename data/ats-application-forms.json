@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T12:47:33.140Z",
+  "updatedAt": "2026-12-24T12:51:53.443Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -2129,70 +2129,6 @@
         ]
       }
     },
-    "workable:guess-europe-c1cf935f8ad7:5ab308c877b6": {
-      "provider": "workable",
-      "jobId": "guess-europe-c1cf935f8ad7",
-      "jobSlug": "product-sviluppatore-off-price-tirocinante-guess-europe-sagl-stabio",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/D08822164A/apply",
-      "snapshot": {
-        "provider": "workable",
-        "sourceUrl": "https://apply.workable.com/guess-europe-sagl/j/D08822164A/apply/",
-        "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/D08822164A/apply/",
-        "checkedAt": "2026-12-17T18:21:03.346Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Resume",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Are you currently enrolled in a study program? Please note that this is mandatory in order to be eligible for an internship contract",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          }
-        ]
-      }
-    },
     "greenhouse:on-running-dc83e58b998c:2ce978462823": {
       "provider": "greenhouse",
       "jobId": "on-running-dc83e58b998c",
@@ -3065,195 +3001,6 @@
             "type": "checkbox",
             "required": false,
             "kind": "consent"
-          }
-        ]
-      }
-    },
-    "workable:sophia-genetics-010b991190d9:0e99c91647b7": {
-      "provider": "workable",
-      "jobId": "sophia-genetics-010b991190d9",
-      "jobSlug": "responsabile-senior-degli-affari-clinici-sophia-genetics-rolle",
-      "jobUrl": "https://apply.workable.com/sophia-genetics/j/AC77213E76",
-      "snapshot": {
-        "provider": "workable",
-        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/AC77213E76/",
-        "jobUrl": "https://apply.workable.com/sophia-genetics/j/AC77213E76/",
-        "checkedAt": "2026-12-17T18:21:14.726Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Address",
-            "type": "text",
-            "required": false,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Resume",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
-            "type": "multiselect",
-            "required": false,
-            "kind": "question",
-            "section": "Profile",
-            "options": [
-              "333681",
-              "333682"
-            ]
-          },
-          {
-            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
-            "type": "text",
-            "required": false,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What are your salary expectations?",
-            "type": "number",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
-            "type": "number",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What is your notice period/availability?",
-            "type": "multiselect",
-            "required": true,
-            "kind": "question",
-            "section": "Details",
-            "options": [
-              "392436",
-              "392437",
-              "392438",
-              "392439",
-              "392440",
-              "392441",
-              "392442"
-            ]
-          },
-          {
-            "label": "Are you legally authorized to work in Switzerland, France or the United States, and able to travel freely across Europe and the US?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What type of work authorization currently allows you to work in country? For example, citizenship, a residence permit, or a work permit. If it's time-limited, please include the expiry date.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you have direct working experience in clinical affairs, clinical operations or clinical science with an IVD or MDx environment?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you have experience designing clinical performance studies or protocols for an IVD, IVDR or CDx product?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you have clinical operations / clinical affairs experience with NGS assays, workflows or applications?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Have you managed CRO relationships, including reviewing deliverables and holding them accountable for quality and timelines?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "What has been your proudest or most impactful achievement during your career? (Suitable to this role)",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "We love curiosity - What's the last interesting thing you learnt?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Where do you find AI most useful in your daily work— or where do you consciously choose not to use it?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
           }
         ]
       }
@@ -34083,117 +33830,6 @@
         ]
       }
     },
-    "recruitee:climeworks-6cfe925dccbe:25f1f23b9de0": {
-      "provider": "recruitee",
-      "jobId": "climeworks-6cfe925dccbe",
-      "jobSlug": "intern-in-data-and-ai-products-80-100-climeworks-zurich",
-      "jobUrl": "https://climeworks.recruitee.com/o/intern-in-data-and-ai-products-80-100",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://climeworks.recruitee.com/o/intern-in-data-and-ai-products-80-100",
-        "jobUrl": "https://climeworks.recruitee.com/o/intern-in-data-and-ai-products-80-100",
-        "checkedAt": "2026-12-18T02:12:29.879Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Why do you think you are a good fit for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "As of when are you available / What is your notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What is your highest educational qualification and when did you graduate? (Please indicate month and year)",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Transcript of Records, Degrees and Certificates",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Further documents (cover letter, work certificates, etc.)",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Our salaries during BSc & MSc are CHF 2,000 per month and after completion of MSc CHF 2,500 per month. Please confirm that you have taken note of this.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "I confirm to have read the Privacy Notice.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "recruitee:climeworks-a6c5439c4965:4b5895c1b09e": {
       "provider": "recruitee",
       "jobId": "climeworks-a6c5439c4965",
@@ -39494,6 +39130,708 @@
           }
         ]
       }
+    },
+    "greenhouse:vaxcyte-b1d12bd03aba:4596e1097928": {
+      "provider": "greenhouse",
+      "jobId": "vaxcyte-b1d12bd03aba",
+      "jobSlug": "quality-assurance-specialista-ii-external-manufacturing-vaxcyte-visp",
+      "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5518957008",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5518957008",
+        "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5518957008",
+        "checkedAt": "2026-12-24T12:51:51.313Z",
+        "stage": "Quality Assurance Specialist II, External Manufacturing",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Preferred First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn Profile",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Are you willing to relocate?",
+            "type": "select",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "Do you have any non-compete, non-solicitation, or confidentiality/non-disclosure agreements with a current or former employer?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "If yes, please briefly describe the nature of the restriction(s), including the employer, general scope, and expiration date (if known):",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Where did you hear about this job?",
+            "type": "select",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Career Site",
+              "Job Board (Linkedin, Indeed, etc)",
+              "Employee Referral",
+              "Vaxcyte Talent Acquisition Team",
+              "Previous Employee"
+            ]
+          },
+          {
+            "label": "VeteranStatus",
+            "type": "select",
+            "required": false,
+            "kind": "consent",
+            "section": "eeoc",
+            "options": [
+              "I don't wish to answer",
+              "I identify as one or more of the classifications of a protected veteran",
+              "I am not a protected veteran"
+            ]
+          },
+          {
+            "label": "Race",
+            "type": "select",
+            "required": false,
+            "kind": "consent",
+            "section": "eeoc",
+            "options": [
+              "Decline To Self Identify",
+              "Two or More Races",
+              "Native Hawaiian or Other Pacific Islander",
+              "White",
+              "Hispanic or Latino",
+              "Black or African American",
+              "Asian",
+              "American Indian or Alaskan Native"
+            ]
+          },
+          {
+            "label": "Gender",
+            "type": "select",
+            "required": false,
+            "kind": "consent",
+            "section": "eeoc",
+            "options": [
+              "Decline To Self Identify",
+              "Female",
+              "Male"
+            ]
+          }
+        ]
+      }
+    },
+    "greenhouse:vaxcyte-c88e9ef3d462:69b0bfc9c9e6": {
+      "provider": "greenhouse",
+      "jobId": "vaxcyte-c88e9ef3d462",
+      "jobSlug": "quality-assurance-specialista-iii-external-manufacturing-vaxcyte-visp",
+      "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5518802008",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5518802008",
+        "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5518802008",
+        "checkedAt": "2026-12-24T12:51:51.580Z",
+        "stage": "Quality Assurance Specialist III, External Manufacturing",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Preferred First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn Profile",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Are you willing to relocate?",
+            "type": "select",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "Do you have any non-compete, non-solicitation, or confidentiality/non-disclosure agreements with a current or former employer?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "If yes, please briefly describe the nature of the restriction(s), including the employer, general scope, and expiration date (if known):",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Where did you hear about this job?",
+            "type": "select",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Career Site",
+              "Job Board (Linkedin, Indeed, etc)",
+              "Employee Referral",
+              "Vaxcyte Talent Acquisition Team",
+              "Previous Employee"
+            ]
+          },
+          {
+            "label": "VeteranStatus",
+            "type": "select",
+            "required": false,
+            "kind": "consent",
+            "section": "eeoc",
+            "options": [
+              "I don't wish to answer",
+              "I identify as one or more of the classifications of a protected veteran",
+              "I am not a protected veteran"
+            ]
+          },
+          {
+            "label": "Race",
+            "type": "select",
+            "required": false,
+            "kind": "consent",
+            "section": "eeoc",
+            "options": [
+              "Decline To Self Identify",
+              "Two or More Races",
+              "Native Hawaiian or Other Pacific Islander",
+              "White",
+              "Hispanic or Latino",
+              "Black or African American",
+              "Asian",
+              "American Indian or Alaskan Native"
+            ]
+          },
+          {
+            "label": "Gender",
+            "type": "select",
+            "required": false,
+            "kind": "consent",
+            "section": "eeoc",
+            "options": [
+              "Decline To Self Identify",
+              "Female",
+              "Male"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2888118:88168c307817": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2888118",
+      "jobSlug": "datacenter-di-vendita-specializzato-brack-alltron-ag-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/specialized-sales-datacenter/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/specialized-sales-datacenter/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/specialized-sales-datacenter/c/new",
+        "checkedAt": "2026-12-24T12:51:51.311Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie viel praktische Berufserfahrung bringst du im Verkauf von IT-Infrastruktur- und Datacenter-Lösungen (Server, Storage, Netzwerk) mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "1 bis unter 3 Jahre Erfahrung im Verkauf von IT-Infrastruktur- und Datacenter-Lösungen",
+              "3 bis 5 Jahre Erfahrung im Verkauf von IT-Infrastruktur- und Datacenter-Lösungen",
+              "Keine Erfahrung im Verkauf von IT-Infrastruktur- und Datacenter-Lösungen",
+              "Mehr als 5 Jahre Erfahrung im Verkauf von IT-Infrastruktur- und Datacenter-Lösungen"
+            ]
+          },
+          {
+            "label": "Welche Kenntnisse hast du von Herstellern und Technologien im Datacenter- und Infrastrukturumfeld?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Gute Kenntnisse einzelner relevanter Hersteller und deren Lösungen",
+              "Sehr gute Kenntnisse mehrerer relevanter Hersteller und deren Lösungen",
+              "Keine Kenntnisse von Herstellern im Datacenter- und Infrastrukturumfeld",
+              "Erste Berührungspunkte mit Herstellern und deren Lösungen"
+            ]
+          },
+          {
+            "label": "Hast du bereits Erfahrung bei einem Hersteller oder Technologiepartner im Datacenter- und Infrastrukturumfeld gesammelt? (von Vorteil)",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, erste Erfahrung bei einem Hersteller oder Technologiepartner (z. B. Projekt, Praktikum oder kürzere Anstellung)",
+              "Ja, mehrjährige Erfahrung bei einem Hersteller oder Technologiepartner",
+              "Nein, bisher keine Erfahrung bei einem Hersteller oder Technologiepartner"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2888127:e3e15b6efe76": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2888127",
+      "jobSlug": "supporto-vendite-brack-alltron-ag-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/sales-support/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/sales-support/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/sales-support/c/new",
+        "checkedAt": "2026-12-24T12:51:51.545Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welche Erfahrung bringst du im Umgang mit Kundinnen und Kunden (Telefon, E-Mail, Beratung) mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Mehr als 3 Jahre Erfahrung im Kundenkontakt, idealerweise im B2B-Umfeld",
+              "1 bis 3 Jahre Erfahrung im Kundenkontakt",
+              "Keine Erfahrung im Kundenkontakt",
+              "Erste Erfahrung im Kundenkontakt (z. B. während der Ausbildung oder in einem Praktikum)"
+            ]
+          },
+          {
+            "label": "Wie gut sind deine Excel-Kenntnisse?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Excel-Kenntnisse",
+              "Sehr gut (z. B. Pivot-Tabellen, komplexe Formeln, Auswertungen)",
+              "Gut (z. B. Tabellen erstellen, Formeln und Filter anwenden)",
+              "Grundkenntnisse (z. B. einfache Tabellen und Berechnungen)"
+            ]
+          },
+          {
+            "label": "Welche Erfahrung bringst du in der kaufmännischen Auftragsabwicklung bzw. im Verkaufsinnendienst (Offerten, Bestellungen, ERP/CRM) mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Erste Erfahrung (z. B. Lehre oder Praktikum)",
+              "Keine Erfahrung / keine Kenntnisse",
+              "Mehr als 3 Jahre Erfahrung",
+              "1 bis 3 Jahre Erfahrung"
+            ]
+          }
+        ]
+      }
+    },
+    "lever:anybotics-c9a3ed6ee0f2:bf9dd9012fd8": {
+      "provider": "lever",
+      "jobId": "anybotics-c9a3ed6ee0f2",
+      "jobSlug": "tecnologia-di-produzione-ii-robotics-anybotics-zurich-switzerland",
+      "jobUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d/apply",
+        "jobUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d",
+        "checkedAt": "2026-12-24T12:51:51.312Z",
+        "stage": "Production Technician II (Robotics)",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other website",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Nationality",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Afghanistan",
+              "Albania",
+              "Algeria",
+              "Andorra",
+              "Angola",
+              "Antigua and Barbuda",
+              "Argentina",
+              "Armenia",
+              "Australia",
+              "Austria",
+              "Azerbaijan",
+              "Bahamas",
+              "Bahrain",
+              "Bangladesh",
+              "Barbados",
+              "Belarus",
+              "Belgium",
+              "Belize",
+              "Benin",
+              "Bhutan",
+              "Bolivia",
+              "Bosnia and Herzegovina",
+              "Botswana",
+              "Brazil",
+              "Brunei",
+              "Bulgaria",
+              "Burkina Faso",
+              "Burundi",
+              "Cabo Verde",
+              "Cambodia",
+              "Cameroon",
+              "Canada",
+              "Central African Republic",
+              "Chad",
+              "Chile",
+              "China",
+              "Colombia",
+              "Comoros",
+              "Congo (Congo-Brazzaville)"
+            ]
+          },
+          {
+            "label": "Work Permit",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "No Permit",
+              "B",
+              "C",
+              "L",
+              "Swiss Citizen"
+            ]
+          },
+          {
+            "label": "When are you able to start?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Upload Letter of Motivation",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Upload Reference Letters",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Upload Grade Transcript",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other Uploads",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Yes, ANYbotics can contact me about future job opportunities for up to 2 years",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -39566,9 +39904,9 @@
     "ashby:mistral-ai-01b2b0d2cc89:82cf28a4b3c4": {
       "provider": "ashby",
       "jobUrl": "https://jobs.ashbyhq.com/mistral.ai/865fced4-d279-4073-848d-f078c0053155",
-      "attemptedAt": "2026-12-17T12:01:07.512Z",
-      "nextAttemptAt": "2026-12-24T12:01:07.672Z",
-      "attemptCount": 5,
+      "attemptedAt": "2026-12-24T12:51:51.438Z",
+      "nextAttemptAt": "2026-12-31T12:51:51.545Z",
+      "attemptCount": 6,
       "outcome": "gone",
       "status": 404
     },
@@ -39583,9 +39921,9 @@
     "ashby:mistral-ai-c24d6a4a84d2:2133e2a3526a": {
       "provider": "ashby",
       "jobUrl": "https://jobs.ashbyhq.com/mistral.ai/19026237-fb3d-480d-a1a3-27204bcb154a",
-      "attemptedAt": "2026-12-17T12:01:07.515Z",
-      "nextAttemptAt": "2026-12-24T12:01:07.672Z",
-      "attemptCount": 5,
+      "attemptedAt": "2026-12-24T12:51:51.666Z",
+      "nextAttemptAt": "2026-12-31T12:51:51.694Z",
+      "attemptCount": 6,
       "outcome": "gone",
       "status": 404
     },
@@ -39600,9 +39938,9 @@
     "workable:debiopharm-60b50584043a:ad60971590e5": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/D4AF57DF23/apply",
-      "attemptedAt": "2026-12-17T12:01:07.493Z",
-      "nextAttemptAt": "2026-12-24T12:01:07.738Z",
-      "attemptCount": 5,
+      "attemptedAt": "2026-12-24T12:51:51.297Z",
+      "nextAttemptAt": "2026-12-31T12:51:51.438Z",
+      "attemptCount": 6,
       "outcome": "gone",
       "status": 404
     },
@@ -39617,9 +39955,9 @@
     "workable:debiopharm-a0cab5a687f9:3d54056eb3ab": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/6024013BC6/apply",
-      "attemptedAt": "2026-12-17T12:01:07.514Z",
-      "nextAttemptAt": "2026-12-24T12:01:07.699Z",
-      "attemptCount": 5,
+      "attemptedAt": "2026-12-24T12:51:51.538Z",
+      "nextAttemptAt": "2026-12-31T12:51:51.580Z",
+      "attemptCount": 6,
       "outcome": "gone",
       "status": 404
     },
@@ -39712,14 +40050,6 @@
       "attemptCount": 2,
       "outcome": "empty"
     },
-    "workable:guess-europe-c1cf935f8ad7:5ab308c877b6": {
-      "provider": "workable",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/D08822164A/apply",
-      "attemptedAt": "2026-12-17T18:21:03.346Z",
-      "nextAttemptAt": "2027-01-16T18:21:03.517Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
     "ncoreplat:sintetica-d948cce11290:25229d9352cf": {
       "provider": "ncoreplat",
       "jobUrl": "https://app.ncoreplat.com/jobposition/808005/cmc-senior-specialist-mendrisio-site-ticino-ch/sintetica",
@@ -39797,14 +40127,6 @@
       "jobUrl": "https://jobs.lever.co/anybotics/a9b799c5-61d9-41a2-a093-9529edcd9bd4",
       "attemptedAt": "2026-12-17T18:21:12.628Z",
       "nextAttemptAt": "2027-01-16T18:21:14.723Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "workable:sophia-genetics-010b991190d9:0e99c91647b7": {
-      "provider": "workable",
-      "jobUrl": "https://apply.workable.com/sophia-genetics/j/AC77213E76",
-      "attemptedAt": "2026-12-17T18:21:14.726Z",
-      "nextAttemptAt": "2027-01-16T18:21:14.889Z",
       "attemptCount": 2,
       "outcome": "captured"
     },
@@ -41928,14 +42250,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "recruitee:climeworks-6cfe925dccbe:25f1f23b9de0": {
-      "provider": "recruitee",
-      "jobUrl": "https://climeworks.recruitee.com/o/intern-in-data-and-ai-products-80-100",
-      "attemptedAt": "2026-12-18T02:12:29.879Z",
-      "nextAttemptAt": "2027-01-17T02:12:31.390Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "recruitee:climeworks-a6c5439c4965:4b5895c1b09e": {
       "provider": "recruitee",
       "jobUrl": "https://climeworks.recruitee.com/o/intern-in-carbon-dioxide-removals-cdr-verification-80-100",
@@ -42293,6 +42607,46 @@
       "jobUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-logistics/c/new",
       "attemptedAt": "2026-12-23T12:47:33.009Z",
       "nextAttemptAt": "2027-01-22T12:47:33.137Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:vaxcyte-b1d12bd03aba:4596e1097928": {
+      "provider": "greenhouse",
+      "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5518957008",
+      "attemptedAt": "2026-12-24T12:51:51.313Z",
+      "nextAttemptAt": "2027-01-23T12:51:51.538Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:vaxcyte-c88e9ef3d462:69b0bfc9c9e6": {
+      "provider": "greenhouse",
+      "jobUrl": "https://boards.greenhouse.io/vaxcyte/jobs/5518802008",
+      "attemptedAt": "2026-12-24T12:51:51.580Z",
+      "nextAttemptAt": "2027-01-23T12:51:51.666Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2888118:88168c307817": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/specialized-sales-datacenter/c/new",
+      "attemptedAt": "2026-12-24T12:51:51.311Z",
+      "nextAttemptAt": "2027-01-23T12:51:52.049Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2888127:e3e15b6efe76": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/sales-support/c/new",
+      "attemptedAt": "2026-12-24T12:51:51.545Z",
+      "nextAttemptAt": "2027-01-23T12:51:52.049Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:anybotics-c9a3ed6ee0f2:bf9dd9012fd8": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d",
+      "attemptedAt": "2026-12-24T12:51:51.312Z",
+      "nextAttemptAt": "2027-01-23T12:51:53.439Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

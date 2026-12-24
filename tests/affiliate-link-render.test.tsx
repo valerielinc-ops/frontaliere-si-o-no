@@ -63,12 +63,12 @@ describe('referral CTA rendered contract', () => {
   expect(observed).toHaveLength(0);
  });
 
- it('preserves the twelve exchange providers and neutral sponsored links after amount changes', async () => {
+ it('preserves the exchange providers and neutral sponsored links after amount changes', async () => {
   const user = userEvent.setup();
   const view = render(<CurrencyExchange />);
   const providerNames = () => screen.getAllByRole('heading', { level: 3 }).map(heading => heading.textContent);
   const names = providerNames();
-  expect(names).toHaveLength(12);
+  expect(names).toHaveLength(11);
   expect(names).toContain('Cambiavalute.ch');
 
   const assertLinks = () => {

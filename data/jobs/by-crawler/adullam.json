@@ -1,7 +1,7 @@
 {
   "crawlerKey": "adullam",
-  "assembledAt": "2026-12-23T14:50:17.300Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:19:45.945Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "adullam-1818a2dcb8c3",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4117423",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:06.595Z",
+      "crawledAt": "2026-12-24T11:19:42.398Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -74,22 +74,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T14:44:09.090Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T14:50:06.595Z",
+      "validThrough": "2027-03-19T11:19:42.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://live.solique.ch/adullam/job/details/3998235",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:06.085Z",
+      "crawledAt": "2026-12-24T11:19:42.019Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -189,22 +189,22 @@
         "diplomierte-pflegefachfrau-hf-fh-oder-fachfrau-gesundheit-efz-im-pflegezentrum-adullam"
       ],
       "firstSeenAt": "2026-12-15T10:08:24.243Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:50:06.085Z",
+      "validThrough": "2027-03-15T11:19:42.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -238,7 +238,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4009855",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:05.579Z",
+      "crawledAt": "2026-12-24T11:19:41.640Z",
       "addressLocality": "Basel und Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -280,22 +280,22 @@
         ]
       },
       "firstSeenAt": "2026-06-05T21:29:09.540Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel und Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:50:05.579Z",
+      "validThrough": "2027-01-23T11:19:41.640Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -330,7 +330,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4108926",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:05.158Z",
+      "crawledAt": "2026-12-24T11:19:41.259Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -369,22 +369,22 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:28:43.247Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T14:50:05.158Z",
+      "validThrough": "2027-02-26T11:19:41.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -419,7 +419,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4119920",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:04.749Z",
+      "crawledAt": "2026-12-24T11:19:40.877Z",
       "addressLocality": "Basel und Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -460,22 +460,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T10:48:14.112Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel und Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T14:50:04.749Z",
+      "validThrough": "2027-03-21T11:19:40.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -510,7 +510,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4052086",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:04.326Z",
+      "crawledAt": "2026-12-24T11:19:40.493Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -549,22 +549,22 @@
         ]
       },
       "firstSeenAt": "2026-08-10T22:09:14.908Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:50:04.326Z",
+      "validThrough": "2027-01-23T11:19:40.493Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -599,7 +599,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4028198",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:03.863Z",
+      "crawledAt": "2026-12-24T11:19:40.109Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -682,22 +682,22 @@
         ]
       },
       "firstSeenAt": "2026-09-07T15:14:05.696Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:50:03.863Z",
+      "validThrough": "2027-01-23T11:19:40.109Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -732,7 +732,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4044685",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:03.419Z",
+      "crawledAt": "2026-12-24T11:19:39.721Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -773,22 +773,22 @@
         ]
       },
       "firstSeenAt": "2026-07-27T13:01:15.011Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:50:03.419Z",
+      "validThrough": "2027-01-23T11:19:39.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -822,7 +822,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4049813",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:02.964Z",
+      "crawledAt": "2026-12-24T11:19:39.274Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -887,22 +887,22 @@
         ]
       },
       "firstSeenAt": "2026-07-27T13:01:14.308Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:50:02.964Z",
+      "validThrough": "2027-01-23T11:19:39.274Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -937,7 +937,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4087150",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:02.537Z",
+      "crawledAt": "2026-12-24T11:19:38.885Z",
       "addressLocality": "Basel und Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -976,22 +976,22 @@
         ]
       },
       "firstSeenAt": "2026-06-05T21:29:07.865Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel und Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:50:02.537Z",
+      "validThrough": "2027-01-23T11:19:38.885Z",
       "validThroughSource": "last-observed-window"
     }
   ]

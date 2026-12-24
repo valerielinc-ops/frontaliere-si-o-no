@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ksb",
-  "assembledAt": "2026-12-23T23:26:36.844Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:10:49.075Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ksb-6f0501ceca4a",
@@ -29,12 +29,13 @@
         "de": "Wir suchen eine/n\n\nFachmann/frau Operationstechnik i.A.\n\nDeine Vorteile:\n\nDas KSB bietet mehr als einen spannenden Arbeitsplatz bei guten Arbeitsbedingungen.\nLerne unsere Benefits HIER kennen.\n\nTechnische Fragen betreffend der Einreichung deiner Bewerbung beantwortet dir die HR Berufsbildung unter der Telefonnummer +41 56 486 29 53.\n\nFür fachliche Auskünfte steht dir Conny Hochstrasser unter der Telefonnummer +41 56 486 32 23 gerne zur Verfügung.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
         "fr": "Nous cherchons une\n\nPersonne du métier/technique chirurgicale i.A.\n\nVos avantages :\n\nLe KSB offre plus qu'un lieu de travail passionnant avec de bonnes conditions de travail.\nApprenez à connaître nos avantages ici.\n\nLes questions techniques relatives au dépôt de votre demande sont posées par RH Formation professionnelle au numéro de téléphone +41 56 486 29 53.\n\nPour des informations techniques, Conny Hochstrasser est disponible au numéro de téléphone +41 56 486 32 23 .\n\nÀ propos de nous\n\nLe KSB fournit des soins de santé sûrs et proches de la maison à plus de 300 000 résidents dans la partie orientale du canton d'Argovia. Tous nos clients bénéficient de la médecine high-tech au plus haut niveau. Cependant, au KSB, la technologie la plus moderne ne remplace jamais le contact direct et la conversation avec nos clients et patients touchés. Nous écoutons leurs souhaits et leurs préoccupations.\n\nPlus de 2000 employés dans sept services médicaux et infirmiers, ainsi que trois services administratifs, s'occupent quotidiennement du bien-être de nos patients. Des spécialistes de diverses disciplines travaillent en étroite collaboration dans huit centres interdisciplinaires. Le KSB est non seulement représenté dans le Bade (capitole du canton d'Argovie), mais également présent dans plusieurs lieux extérieurs. Nous gardons les distances courtes et la communication simple: Nous sommes proches de nos patients."
       },
+      "needsRetranslation": false,
       "location": "Baden",
       "canton": "AG",
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Operationstechnik-iA_R2689",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:23.032Z",
+      "crawledAt": "2026-12-24T11:10:42.591Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -70,22 +71,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:45.033Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:23.032Z",
+      "validThrough": "2027-01-23T11:10:42.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +121,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent-in-Pdiatrie_R2466",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:22.631Z",
+      "crawledAt": "2026-12-24T11:10:42.189Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -167,22 +168,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:40.107Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:22.631Z",
+      "validThrough": "2027-01-23T11:10:42.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -217,7 +218,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/UnterassistentIn-Gynkologie-und-Geburtshilfe_R2468",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:22.230Z",
+      "crawledAt": "2026-12-24T11:10:41.787Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -253,22 +254,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:39.022Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:22.230Z",
+      "validThrough": "2027-01-23T11:10:41.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -302,7 +303,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Spontanbewerbungen-AA-Pdiatrie_R1845",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:21.829Z",
+      "crawledAt": "2026-12-24T11:10:41.382Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -336,22 +337,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:37.158Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:21.829Z",
+      "validThrough": "2027-01-23T11:10:41.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -385,7 +386,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in-Chirurgie_R2666",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:21.427Z",
+      "crawledAt": "2026-12-24T11:10:40.980Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -436,22 +437,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:36.170Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:21.427Z",
+      "validThrough": "2027-01-23T11:10:40.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -486,7 +487,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachmann-frau-Endoskopie-60-100-_R10123",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:21.025Z",
+      "crawledAt": "2026-12-24T11:10:40.578Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -522,22 +523,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:33.231Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:21.025Z",
+      "validThrough": "2027-01-23T11:10:40.578Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -572,7 +573,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in_R2246",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:20.623Z",
+      "crawledAt": "2026-12-24T11:10:40.176Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -606,22 +607,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:31.364Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:20.623Z",
+      "validThrough": "2027-01-23T11:10:40.176Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -656,7 +657,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Physiotherapeut-in-100-_R8164",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:20.221Z",
+      "crawledAt": "2026-12-24T11:10:39.772Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -692,22 +693,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:27.059Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:20.221Z",
+      "validThrough": "2027-01-23T11:10:39.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -736,12 +737,13 @@
         "de": "Im Interdisziplinären Notfallzentrum (INZ) erwartet dich eine praxisnahe Ausbildung mit abwechslungsreichen Tätigkeiten. Zusammen mit einem interprofessionellen Team arbeitest du in einem strukturierten klinischen Umfeld und erhältst einen Einblick in die Versorgung und Betreuung der Patientinnen und Patienten.\n\nIhre Aufgaben:\n\n• Du arbeitest unter Anleitung erfahrener Ärztinnen und Ärzte im Notfallzentrum und der Notfallpraxis.\n\n• Du nimmst am internen Fortbildungsprogramm teil.\n\nIhr Profil:\n\n• Du machst aktuell ein Medizinstudium oder hast es bereits abgeschlossen.\n\n• Du sprichst Deutsch auf mindestens B2-Niveau.\n\n• Du hast einen Pass eines EU-/EFTA-Staats.\n\n• Du arbeitest sorgfältig, strukturiert, und auf Augenhöhe.\n\nIhre Vorteile:\n\nDas KSB bietet mehr als einen spannenden Arbeitsplatz bei guten Arbeitsbedingungen.\nDie vollständige Übersicht der Benefits gibt es HIER .\n\nFragen zum Bewerbungsablauf beantwortet Ihnen gerne Corinne Brütsch unter der Telefonnummer +41 56 486 33 05.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
         "fr": "Dans le Centre interdisciplinaire d'urgence (INZ), vous trouverez une formation pratique avec des activités variées. En collaboration avec une équipe interprofessionnelle, vous travaillez dans un environnement clinique structuré et découvrez les soins et les soins des patients. Vos tâches:\n• Vous travaillez sous la direction de médecins expérimentés dans le centre d'urgence et la pratique d'urgence.\n• Vous participez au programme de formation interne. Votre profil:\n• Vous étudiez actuellement la médecine ou vous l'avez déjà complétée.\n• Vous parlez allemand au moins au niveau B2.\n• Vous avez un passeport d'un État de l'UE/AELE.\n• Vous travaillez avec soin, structuré et au niveau des yeux. Leurs avantages: Le KSB offre plus qu'un lieu de travail passionnant avec de bonnes conditions de travail. L'aperçu complet des avantages est ICI . Corinne Brütsch répond aux questions sur la procédure de demande au +41 56 486 33 05."
       },
+      "needsRetranslation": false,
       "location": "Baden",
       "canton": "AG",
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in_R2247",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:19.820Z",
+      "crawledAt": "2026-12-24T11:10:39.367Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -775,22 +777,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:25.213Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:19.820Z",
+      "validThrough": "2027-01-23T11:10:39.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -825,7 +827,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Allgemeine-Innere-Medizin-80-100-_R1890",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:19.418Z",
+      "crawledAt": "2026-12-24T11:10:38.964Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -859,22 +861,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:24.298Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:19.418Z",
+      "validThrough": "2027-01-23T11:10:38.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -909,7 +911,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in-Urologie_R5055",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:19.016Z",
+      "crawledAt": "2026-12-24T11:10:38.562Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -943,22 +945,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:21.106Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:19.016Z",
+      "validThrough": "2027-01-23T11:10:38.562Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -992,7 +994,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-Endoskopie-80-100-_R11967-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:18.213Z",
+      "crawledAt": "2026-12-24T11:10:37.759Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1028,22 +1030,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:14.375Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:18.213Z",
+      "validThrough": "2027-01-23T11:10:37.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1078,7 +1080,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Htelier-ire---Restaurateur-trice-iA_R2701",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:17.811Z",
+      "crawledAt": "2026-12-24T11:10:37.355Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1112,22 +1114,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:53.019Z",
-      "salaryMin": 90500,
-      "salaryMax": 113500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 90500,
-          "maxValue": 113500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:17.811Z",
+      "validThrough": "2027-01-23T11:10:37.355Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1156,12 +1158,13 @@
         "de": "Wir suchen Lernende für unsere Lehrstellen als\nFachmann/frau Betriebsunterhalt Werkdienst i.A.\n\nIn deiner Ausbildung lernst du, wie man Gebäude, Wege und Anlagen instand hält – mit Maschinen, Werkzeugen und viel praktischem Geschick. Du arbeitest oft draussen und sorgst dafür, dass alles läuft.\n\nDeine Vorteile:\n\nDas KSB bietet mehr als einen spannenden Arbeitsplatz bei guten Arbeitsbedingungen.\nLerne unsere Benefits HIER kennen.\n\nTechnische Fragen betreffend der Einreichung deiner Bewerbung beantwortet dir die HR Berufsbildung unter der Telefonnummer +41 56 486 29 53.\n\nFür fachliche Auskünfte steht dir Michel Signer unter der Telefonnummer +41 56 486 24 21 gerne zur Verfügung.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
         "fr": "Nous recherchons des apprenants pour nos postes d'enseignant\nSpécialiste/Frau Betriebsunterhalt Werkdienst i.A.\n\nDans votre formation, vous apprendrez à entretenir des bâtiments, des sentiers et des installations – avec des machines, des outils et beaucoup de compétences pratiques. Vous travaillez souvent dehors et assurez-vous que tout fonctionne.\n\nVos avantages :\n\nLe KSB offre plus qu'un lieu de travail passionnant avec de bonnes conditions de travail.\nApprenez à connaître nos avantages ici.\n\nLes questions techniques relatives au dépôt de votre demande sont posées par RH Formation professionnelle au numéro de téléphone +41 56 486 29 53.\n\nPour toute information technique Michel Signer est à votre disposition au numéro de téléphone +41 56 486 24 21.\n\nÀ propos de nous\n\nLe KSB fournit des soins de santé sûrs et proches de la maison à plus de 300 000 résidents dans la partie orientale du canton d'Argovia. Tous nos clients bénéficient de la médecine high-tech au plus haut niveau. Cependant, au KSB, la technologie la plus moderne ne remplace jamais le contact direct et la conversation avec nos clients et patients touchés. Nous écoutons leurs souhaits et leurs préoccupations.\n\nPlus de 2000 employés dans sept services médicaux et infirmiers, ainsi que trois services administratifs, s'occupent quotidiennement du bien-être de nos patients. Des spécialistes de diverses disciplines travaillent en étroite collaboration dans huit centres interdisciplinaires. Le KSB est non seulement représenté dans le Bade (capitole du canton d'Argovie), mais également présent dans plusieurs lieux extérieurs. Nous gardons les distances courtes et la communication simple: Nous sommes proches de nos patients."
       },
+      "needsRetranslation": false,
       "location": "Baden",
       "canton": "AG",
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Betriebsunterhalt-Werkdienst-iA_R12247",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:17.008Z",
+      "crawledAt": "2026-12-24T11:10:36.551Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1195,22 +1198,22 @@
         ]
       },
       "firstSeenAt": "2026-06-29T22:37:01.196Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:17.008Z",
+      "validThrough": "2027-01-23T11:10:36.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1245,7 +1248,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Hotellerie-Hauswirtschaft-iA--Fachrichtung-Hotellerie_R12254",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:16.607Z",
+      "crawledAt": "2026-12-24T11:10:36.151Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1291,22 +1294,22 @@
         ]
       },
       "firstSeenAt": "2026-06-29T22:37:05.092Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:16.607Z",
+      "validThrough": "2027-01-23T11:10:36.151Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1341,7 +1344,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Hotellerie-Hauswirtschaft-iA--Fachrichtung-Hotellerie_R12252",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:16.204Z",
+      "crawledAt": "2026-12-24T11:10:35.749Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1377,22 +1380,22 @@
         ]
       },
       "firstSeenAt": "2026-09-28T03:37:57.649Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:16.204Z",
+      "validThrough": "2027-01-23T11:10:35.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1427,7 +1430,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Gefss-Chirurgie_R9854",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:15.802Z",
+      "crawledAt": "2026-12-24T11:10:35.347Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1490,22 +1493,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:04.757Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:15.802Z",
+      "validThrough": "2027-01-23T11:10:35.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1540,7 +1543,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Viszeralchirurgie-80-100-_R12912-29",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:15.400Z",
+      "crawledAt": "2026-12-24T11:10:34.945Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1593,22 +1596,22 @@
         ]
       },
       "firstSeenAt": "2026-07-30T11:14:24.978Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:15.400Z",
+      "validThrough": "2027-01-23T11:10:34.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1643,7 +1646,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Nachdiplomstudium--NDS-HF--Notfallpflege-Schwerpunkt-Pdiatrie_R12766",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:14.999Z",
+      "crawledAt": "2026-12-24T11:10:34.543Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1679,22 +1682,22 @@
         ]
       },
       "firstSeenAt": "2026-06-30T12:15:20.284Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:14.999Z",
+      "validThrough": "2027-01-23T11:10:34.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1729,7 +1732,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Expert-in-Notfallpflege-oder-Dipl-Pflegefachfrau-mann-fr-Notfall-Kinder-und-Jugendliche-80-100-_R10768",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:14.598Z",
+      "crawledAt": "2026-12-24T11:10:34.140Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1782,22 +1785,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:45.758Z",
-      "salaryMin": 61600,
-      "salaryMax": 86100,
+      "salaryMin": 61200,
+      "salaryMax": 86800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 61600,
-          "maxValue": 86100,
+          "minValue": 61200,
+          "maxValue": 86800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:14.598Z",
+      "validThrough": "2027-01-23T11:10:34.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1832,7 +1835,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-Operationstechnik-HF_R10159",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:14.196Z",
+      "crawledAt": "2026-12-24T11:10:33.738Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1889,22 +1892,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:53.991Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:14.196Z",
+      "validThrough": "2027-01-23T11:10:33.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1939,7 +1942,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Expertin-Notfallpflege-NDS-HF-100--im-Nachdiplomstudiengang_R5977",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:13.795Z",
+      "crawledAt": "2026-12-24T11:10:33.333Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1973,22 +1976,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:48.921Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:13.795Z",
+      "validThrough": "2027-01-23T11:10:33.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2022,7 +2025,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Assistenzarzt-rztin-INZ-60-100-_R11393",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:13.393Z",
+      "crawledAt": "2026-12-24T11:10:32.931Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2069,22 +2072,22 @@
         ]
       },
       "firstSeenAt": "2026-05-22T12:12:36.303Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:13.393Z",
+      "validThrough": "2027-01-23T11:10:32.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2119,7 +2122,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Experte-Expertin-Intensivpflege-NDS-HF-100--im-Nachdiplomstudiengang_R5988",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:12.991Z",
+      "crawledAt": "2026-12-24T11:10:32.529Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2153,22 +2156,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:47.976Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:12.991Z",
+      "validThrough": "2027-01-23T11:10:32.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2203,7 +2206,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Expert-in-Notfallpflege-NDS-HF-50-100-_R9720",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:12.590Z",
+      "crawledAt": "2026-12-24T11:10:32.127Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2239,22 +2242,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:43.225Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:12.590Z",
+      "validThrough": "2027-01-23T11:10:32.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2289,7 +2292,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfau-mann-50-100--IMC-fr-interdisziplinres-Notfallzentrum_R12801-26",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:12.188Z",
+      "crawledAt": "2026-12-24T11:10:31.724Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2323,22 +2326,22 @@
         ]
       },
       "firstSeenAt": "2026-07-02T11:36:06.909Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:12.188Z",
+      "validThrough": "2027-01-23T11:10:31.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2372,7 +2375,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Medizin_R9874",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:11.786Z",
+      "crawledAt": "2026-12-24T11:10:31.322Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2423,22 +2426,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:48.565Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:11.786Z",
+      "validThrough": "2027-01-23T11:10:31.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2473,7 +2476,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-Onkologie-und-Palliativ-Care_R9875",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:11.384Z",
+      "crawledAt": "2026-12-24T11:10:30.919Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2507,22 +2510,22 @@
         ]
       },
       "firstSeenAt": "2026-08-05T11:29:37.129Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:11.384Z",
+      "validThrough": "2027-01-23T11:10:30.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2557,7 +2560,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Akutgeriaterie-100-_R12280",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:10.983Z",
+      "crawledAt": "2026-12-24T11:10:30.516Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2614,22 +2617,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:51.239Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:10.983Z",
+      "validThrough": "2027-01-23T11:10:30.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2663,7 +2666,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Mitarbeiter-in-Service-Hotellerie-40-50-_R11510",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:10.580Z",
+      "crawledAt": "2026-12-24T11:10:30.113Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2720,22 +2723,22 @@
         ]
       },
       "firstSeenAt": "2026-08-05T11:29:38.587Z",
-      "salaryMin": 33800,
-      "salaryMax": 42300,
+      "salaryMin": 34300,
+      "salaryMax": 42800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 33800,
-          "maxValue": 42300,
+          "minValue": 34300,
+          "maxValue": 42800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:10.580Z",
+      "validThrough": "2027-01-23T11:10:30.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2770,7 +2773,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberarzt-rztin-Kardio-Onkologie-80-100---Fellowship-_R12413-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:10.178Z",
+      "crawledAt": "2026-12-24T11:10:29.709Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2804,22 +2807,22 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:22:17.316Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:10.178Z",
+      "validThrough": "2027-01-23T11:10:29.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2854,7 +2857,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachrztin-arzt-fr-Kinder--und-Jugendpsychiatrie-und--psychotherapie-40-60-_R11363-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:09.776Z",
+      "crawledAt": "2026-12-24T11:10:29.307Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2890,22 +2893,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:28.556Z",
-      "salaryMin": 52800,
-      "salaryMax": 73800,
+      "salaryMin": 52500,
+      "salaryMax": 74400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52800,
-          "maxValue": 73800,
+          "minValue": 52500,
+          "maxValue": 74400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:09.776Z",
+      "validThrough": "2027-01-23T11:10:29.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2923,14 +2926,14 @@
       "title": "Senior Data Platform Engineer (Azure & Databricks) 80-100%",
       "titleByLocale": {
         "it": "Ingegnere di piattaforma dati senior (Azur & Databricks) 80- 100%",
-        "en": "Senior Data Platform Engineer (Azure & Databricks) 80-100%",
+        "en": "Senior Data Platform Engineer (Azure & Databricks) 80- 100%",
         "de": "Senior Data Platform Engineer (Azure & Databricks) 80-100%",
         "fr": "Ingénieur principal de la plate-forme de données (Azure & Databricks) 80- 100%"
       },
       "description": "Du möchtest moderne Datenlösungen nicht nur betreiben, sondern aktiv weiterentwickeln und verbessern. Im Data & AI Center of Excellence des Kantonsspitals Baden gestaltest du die zentrale Daten- und AI-Plattform für Analytics, Reporting und AI-Anwendungen mit. Dabei arbeitest du mit Azure, Databricks und modernen Cloud-Technologien und bringst deine Erfahrung direkt in die Weiterentwicklung der Plattform ein. Die Stelle ist per sofort oder nach Vereinbarung verfügbar.\n\nIhre Aufgaben:\n\n• Du betreibst und entwickelst unsere Azure- und Databricks-Plattform weiter und sorgst für einen stabilen und zuverlässigen Betrieb.\n\n• Du automatisierst Infrastruktur-, Deployment- und Betriebsprozesse mit Terraform, Git und CI/CD und entwickelst bestehende Abläufe kontinuierlich weiter.\n\n• Du entwickelst und optimierst Datenpipelines und Datenprodukte und unterstützt bei der Umsetzung von Dashboards und AI-Anwendungen.\n\n• Du nimmst Anforderungen von internen Stakeholdern und Fachbereichen auf, berätst zu technischen Möglichkeiten und überführst diese in passende produktive Lösungen.\n\n• Du unterstützt Data Scientists und Data Engineers dabei, Analytics-, Machine-Learning- und GenAI-Lösungen zuverlässig in den produktiven Betrieb zu bringen.\n\n• Du verbesserst die Stabilität, Sicherheit, Performance und Kosteneffizienz der Plattform und evaluierst neue Technologien auf ihren konkreten Nutzen.\n\nIhr Profil:\n\n• Du bringst mehrere Jahre praktische Erfahrung als Data Platform Engineer, Cloud Engineer, Data Engineer oder in einer vergleichbaren Funktion mit.\n\n• Du verfügst über sehr gute Kenntnisse in Azure, Azure Databricks, Python, SQL und Apache Spark.\n\n• Du hast Erfahrung mit Terraform, Git, CI/CD und modernen DevOps-Praktiken.\n\n• Du kennst den Aufbau und Betrieb moderner Cloud-Datenplattformen aus der Praxis.\n\n• Du arbeitest selbstständig, pragmatisch und lösungsorientiert und findest auch für komplexe technische Herausforderungen passende Lösungen.\n\n• Du kommunizierst gerne mit internen Stakeholdern und Fachbereichen und kannst technische Zusammenhänge verständlich vermitteln.\n\n• Du hast Erfahrung mit medizinischen Daten, HL7/FHIR oder im Gesundheitswesen ist von Vorteil.\n\n• Du verfügst über sehr gute Deutsch- und Englischkenntnisse.\n\nFür diese Stelle werden Bewerbungen von Personaldienstleistenden entgegengenommen.\nBitte reichen Sie Kandidatendossiers ausschliesslich über Ihren Account ein. Sie haben noch keinen Account? Bitte wenden Sie sich an recruiting@ksb.ch .\n\nIhre Vorteile:\n\nDas KSB bietet mehr als einen spannenden Arbeitsplatz bei guten Arbeitsbedingungen.\nDie vollständige Übersicht der Benefits gibt es HIER .\n\nFragen zum Bewerbungsablauf beantwortet Ihnen gerne Katharina Sanna unter der Telefonnummer +41 56 486 12 40.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
       "descriptionByLocale": {
         "it": "Non solo volete eseguire soluzioni moderne di dati, ma anche svilupparle e migliorarle attivamente. Presso il Data & AI Center of Excellence del Kantonsspinal Baden sarete coinvolti nella definizione della piattaforma centrale di dati e AI per applicazioni di analisi, reporting e AI. Lavorerete con Azure, Databricks e moderne tecnologie cloud e porterete la vostra esperienza direttamente nell'ulteriore sviluppo della piattaforma. Il lavoro è disponibile al più presto o su appuntamento.\n\nI vostri compiti:\n\n• Continui a operare e sviluppare la nostra piattaforma Azure e Databrecks e a garantire un funzionamento stabile e affidabile.\n\n• Automatizzi l'infrastruttura, l'implementazione e i processi operativi con Terraform, Git e CI/CD e sviluppi continuamente i processi esistenti.\n\n• Sviluppi e ottimizzi i prodotti e i pipeline di dati e supporti l'implementazione di Dashboard e applicazioni AI.\n\n• Assumete le esigenze degli stakeholder e dei reparti interni, consigliate le possibilità tecniche e tradotte in soluzioni produttive adeguate.\n\n• Supporti gli scienziati e gli ingegneri dei dati per portare in modo affidabile le soluzioni di analisi, machine learning e GenAI alle operazioni produttive.\n\n• Migliorare la stabilità, la sicurezza, le prestazioni e l'efficienza in termini di costi della piattaforma e valutare le nuove tecnologie per i loro vantaggi concreti.\n\nIl tuo profilo:\n\n• Hai diversi anni di esperienza pratica come ingegnere della piattaforma dati, ingegnere cloud, ingegnere dati o in una funzione comparabile.\n\n• Hai una buona conoscenza di Azure, Azure Databrecks, Python, SQL e Apache Spark.\n\n• Hai esperienza con pratiche di Terraform, Git, CI/CD e DevOps moderne.\n\n• Sai come costruire e gestire le moderne piattaforme dati cloud dal punto di vista pratico.\n\n• Lavorate in modo indipendente, pragmatico e orientato alla soluzione e trovate soluzioni adatte per sfide tecniche complesse.\n\n• Ti piace comunicare con gli stakeholder interni e con i reparti specializzati e puoi comunicare i collegamenti tecnici in modo comprensibile.\n\n• Ha esperienza con dati medici, HL7/FHIR o nel settore sanitario è vantaggioso.\n\n• Hai una buona conoscenza del tedesco e dell'inglese.\n\nPer questo lavoro, le domande sono accettate dai fornitori di servizi del personale. Si prega di inviare i file dei candidati esclusivamente attraverso il vostro account. Non hai ancora un account? Contattateci all'indirizzo:\n\nI vostri vantaggi:\n\nLa K.S.A. offre più di un lavoro emozionante in buone condizioni di lavoro. La panoramica completa delle LANDS è disponibile QUI.\n\nKatharina Sanna sarà lieta di rispondere a qualsiasi domanda riguardante il processo di candidatura chiamando il +41 56 486 12 40.",
-        "en": "You want to not only run modern data solutions, but also actively develop and improve them. At the Data & AI Center of Excellence at the Kantonssspital Baden, you will be involved in shaping the central data and AI platform for analytics, reporting and AI applications. You will work with Azure, Databricks and modern cloud technologies and bring your experience directly into the further development of the platform. The job is available as soon as possible or by appointment.\n\nYour tasks:\n\n• You continue to operate and develop our Azure and Databricks platform and ensure stable and reliable operation.\n\n• You automate infrastructure, deployment and operation processes with Terraform, Git and CI/CD and continuously develop existing processes.\n\n• You develop and optimize data pipelines and data products and support the implementation of Dashboards and AI applications.\n\n• You take on requirements from internal stakeholders and departments, advise on technical possibilities and translate them into suitable productive solutions.\n\n• You support Data Scientists and Data Engineers in reliably bringing analytics, machine learning and GenAI solutions to productive operations.\n\n• You improve the stability, security, performance and cost-efficiency of the platform and evaluate new technologies for their concrete benefits.\n\nYour profile:\n\n• You have several years of practical experience as a Data Platform Engineer, Cloud Engineer, Data Engineer or in a comparable function.\n\n• You have very good knowledge of Azure, Azure Databricks, Python, SQL and Apache Spark.\n\n• You have experience with Terraform, Git, CI/CD and modern DevOps practices.\n\n• You know how to build and operate modern cloud data platforms from the practical point of view.\n\n• You work independently, pragmatically and solution-oriented and find suitable solutions for complex technical challenges.\n\n• You like to communicate with internal stakeholders and specialist departments and can communicate technical connections in a comprehensible way.\n\n• You have experience with medical data, HL7/FHIR or in healthcare is beneficial.\n\n• You have very good knowledge of German and English.\n\nFor this job, applications are accepted by personnel service providers. Please submit candidate files exclusively via your account. Do you not have an account yet? Please contact us at the address:\n\nYour benefits:\n\nThe K.S.A. offers more than an exciting job in good working conditions. The complete overview of the LANDS is available HERE.\n\nKatharina Sanna will be happy to answer any questions regarding the application process by calling +41 56 486 12 40.",
+        "en": "You want to not only operate modern data solutions but also actively develop and improve them. In the Data & AI Center of Excellence of the Kantonsspital Baden you will help shape the central data and AI platform for analytics, reporting, and AI applications. You will work with Azure, Databricks, and modern cloud technologies and bring your experience directly into the further development of the platform. The position is available immediately or by agreement.\n\nYour responsibilities:\n\n• You operate and further develop our Azure and Databricks platform and ensure stable and reliable operation.\n\n• You automate infrastructure, deployment, and operational processes with Terraform, Git, and CI/CD and continuously improve existing workflows.\n\n• You develop and optimize data pipelines and data products and support the implementation of dashboards and AI applications.\n\n• You gather requirements from internal stakeholders and business units, advise on technical possibilities, and translate them into suitable production solutions.\n\n• You support data scientists and data engineers in reliably bringing analytics, machine‑learning, and GenAI solutions into production.\n\n• You improve the stability, security, performance, and cost efficiency of the platform and evaluate new technologies for their concrete benefit.\n\nYour profile:\n\n• You have several years of practical experience as a Data Platform Engineer, Cloud Engineer, Data Engineer, or in a comparable role.\n\n• You possess very good knowledge of Azure, Azure Databricks, Python, SQL, and Apache Spark.\n\n• You have experience with Terraform, Git, CI/CD, and modern DevOps practices.\n\n• You are familiar with the design and operation of modern cloud data platforms from practice.\n\n• You work independently, pragmatically, and solution‑oriented and find appropriate solutions even for complex technical challenges.\n\n• You enjoy communicating with internal stakeholders and business units and can convey technical concepts understandably.\n\n• Experience with medical data, HL7/FHIR, or the healthcare sector is an advantage.\n\n• You have very good German and English language skills.\n\nApplications for this position are accepted from staffing service providers. Please submit candidate dossiers exclusively through your account. Do not have an account yet? Please contact recruiting@ksb.ch.\n\nYour benefits:\n\nKSB offers more than an exciting workplace with good working conditions. The complete overview of benefits is available HERE.\n\nFor questions about the application process, please contact Katharina Sanna at +41 56 486 12 40.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high‑tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well‑being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capital of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
         "de": "Du möchtest moderne Datenlösungen nicht nur betreiben, sondern aktiv weiterentwickeln und verbessern. Im Data & AI Center of Excellence des Kantonsspitals Baden gestaltest du die zentrale Daten- und AI-Plattform für Analytics, Reporting und AI-Anwendungen mit. Dabei arbeitest du mit Azure, Databricks und modernen Cloud-Technologien und bringst deine Erfahrung direkt in die Weiterentwicklung der Plattform ein. Die Stelle ist per sofort oder nach Vereinbarung verfügbar.\n\nIhre Aufgaben:\n\n• Du betreibst und entwickelst unsere Azure- und Databricks-Plattform weiter und sorgst für einen stabilen und zuverlässigen Betrieb.\n\n• Du automatisierst Infrastruktur-, Deployment- und Betriebsprozesse mit Terraform, Git und CI/CD und entwickelst bestehende Abläufe kontinuierlich weiter.\n\n• Du entwickelst und optimierst Datenpipelines und Datenprodukte und unterstützt bei der Umsetzung von Dashboards und AI-Anwendungen.\n\n• Du nimmst Anforderungen von internen Stakeholdern und Fachbereichen auf, berätst zu technischen Möglichkeiten und überführst diese in passende produktive Lösungen.\n\n• Du unterstützt Data Scientists und Data Engineers dabei, Analytics-, Machine-Learning- und GenAI-Lösungen zuverlässig in den produktiven Betrieb zu bringen.\n\n• Du verbesserst die Stabilität, Sicherheit, Performance und Kosteneffizienz der Plattform und evaluierst neue Technologien auf ihren konkreten Nutzen.\n\nIhr Profil:\n\n• Du bringst mehrere Jahre praktische Erfahrung als Data Platform Engineer, Cloud Engineer, Data Engineer oder in einer vergleichbaren Funktion mit.\n\n• Du verfügst über sehr gute Kenntnisse in Azure, Azure Databricks, Python, SQL und Apache Spark.\n\n• Du hast Erfahrung mit Terraform, Git, CI/CD und modernen DevOps-Praktiken.\n\n• Du kennst den Aufbau und Betrieb moderner Cloud-Datenplattformen aus der Praxis.\n\n• Du arbeitest selbstständig, pragmatisch und lösungsorientiert und findest auch für komplexe technische Herausforderungen passende Lösungen.\n\n• Du kommunizierst gerne mit internen Stakeholdern und Fachbereichen und kannst technische Zusammenhänge verständlich vermitteln.\n\n• Du hast Erfahrung mit medizinischen Daten, HL7/FHIR oder im Gesundheitswesen ist von Vorteil.\n\n• Du verfügst über sehr gute Deutsch- und Englischkenntnisse.\n\nFür diese Stelle werden Bewerbungen von Personaldienstleistenden entgegengenommen.\nBitte reichen Sie Kandidatendossiers ausschliesslich über Ihren Account ein. Sie haben noch keinen Account? Bitte wenden Sie sich an recruiting@ksb.ch .\n\nIhre Vorteile:\n\nDas KSB bietet mehr als einen spannenden Arbeitsplatz bei guten Arbeitsbedingungen.\nDie vollständige Übersicht der Benefits gibt es HIER .\n\nFragen zum Bewerbungsablauf beantwortet Ihnen gerne Katharina Sanna unter der Telefonnummer +41 56 486 12 40.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
         "fr": "Vous souhaitez non seulement lancer des solutions de données modernes, mais aussi les développer et les améliorer activement. Au Centre d'excellence Data & AI du Kantonssspital Baden, vous participerez à la mise en place de la plateforme centrale de données et d'IA pour l'analyse, la notification et les applications d'IA. Vous travaillerez avec Azure, Databricks et les technologies cloud modernes et apporterez votre expérience directement dans le développement ultérieur de la plateforme.\n\nVos tâches :\n\n• Vous continuez à utiliser et développer notre plateforme Azure et Databricks et vous assurez un fonctionnement stable et fiable.\n\n• Automatiser les processus d'infrastructure, de déploiement et d'exploitation avec Terraform, Git et CI/CD et développer en permanence les processus existants.\n\n• Vous développez et optimisez les pipelines de données et les produits de données et vous supportez la mise en œuvre des tableaux de bord et des applications d'IA.\n\n• Vous acceptez les exigences des acteurs internes et des départements, vous conseillez sur les possibilités techniques et les traduisez en solutions productives appropriées.\n\n• Vous aidez Data Scientists et Data Engineers à apporter de manière fiable des solutions d'analyse, d'apprentissage automatique et de GenAI aux opérations productives.\n\n• Vous améliorez la stabilité, la sécurité, les performances et l'efficacité de la plateforme et évaluez les nouvelles technologies pour leurs avantages concrets.\n\nVotre profil:\n\n• Vous avez plusieurs années d'expérience pratique en tant qu'ingénieur de la plateforme de données, ingénieur de Cloud, ingénieur de données ou dans une fonction comparable.\n\n• Vous avez une très bonne connaissance de Azure, Azure Databricks, Python, SQL et Apache Spark.\n\n• Vous avez de l'expérience avec Terraform, Git, CI/CD et les pratiques DevOps modernes.\n\n• Vous savez comment construire et exploiter des plateformes de données cloud modernes du point de vue pratique.\n\n• Vous travaillez de manière indépendante, pragmatique et orientée vers la solution et trouvez des solutions adaptées aux défis techniques complexes.\n\n• Vous aimez communiquer avec les acteurs internes et les services spécialisés et pouvez communiquer des connexions techniques de manière compréhensible.\n\n• Vous avez de l'expérience en matière de données médicales, HL7/FHIR ou en soins de santé est bénéfique.\n\n• Vous avez une très bonne connaissance de l'allemand et de l'anglais.\n\nPour ce poste, les candidatures sont acceptées par les fournisseurs de services au personnel. Veuillez soumettre les dossiers de candidature exclusivement via votre compte. N'avez-vous pas encore de compte? Veuillez nous contacter à l'adresse:\n\nVos avantages :\n\nLe K.S.A. offre plus qu'un travail passionnant dans de bonnes conditions de travail. L'aperçu complet des LANDS est disponible ICI.\n\nKatharina Sanna sera heureuse de répondre à toutes les questions concernant le processus de candidature en composant le +41 56 486 12 40."
       },
@@ -2940,7 +2943,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Senior-Data-Platform-Engineer--Azure---Databricks--80-100-_R13068",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:09.374Z",
+      "crawledAt": "2026-12-24T11:10:28.905Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2971,23 +2974,24 @@
         ]
       },
       "firstSeenAt": "2026-09-08T13:47:57.524Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:09.374Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-23T11:10:28.905Z",
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 2
     },
     {
       "id": "ksb-61b42eb6af7e",
@@ -3021,7 +3025,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/MPA---FaGe-Urologie-100-_R13298",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:08.972Z",
+      "crawledAt": "2026-12-24T11:10:28.502Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3055,22 +3059,22 @@
         ]
       },
       "firstSeenAt": "2026-09-25T15:00:57.903Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:08.972Z",
+      "validThrough": "2027-01-23T11:10:28.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3105,7 +3109,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-Gesundheit-EFZ-zentraler-Pflegepool-60----80-_R8868",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:08.570Z",
+      "crawledAt": "2026-12-24T11:10:28.100Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3167,22 +3171,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:40.789Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:08.570Z",
+      "validThrough": "2027-01-23T11:10:28.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3217,7 +3221,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Geriatrie-80-100-_R12954",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:08.169Z",
+      "crawledAt": "2026-12-24T11:10:27.697Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3251,22 +3255,22 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:29:38.485Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:08.169Z",
+      "validThrough": "2027-01-23T11:10:27.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3300,7 +3304,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau---Fachann-Gesundheit-FaGe-EFZ---Zentraler-Pflegepool--50-100---_R13330",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:07.767Z",
+      "crawledAt": "2026-12-24T11:10:27.294Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3342,22 +3346,22 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:29:39.658Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:07.767Z",
+      "validThrough": "2027-01-23T11:10:27.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3392,7 +3396,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Teamleiter-in-Leistungsmanagement-100-_R13274",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:07.365Z",
+      "crawledAt": "2026-12-24T11:10:26.891Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3426,22 +3430,22 @@
         ]
       },
       "firstSeenAt": "2026-09-30T21:25:46.097Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:07.365Z",
+      "validThrough": "2027-01-23T11:10:26.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3476,7 +3480,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-Gesundheit-interdisziplinrer-Notfall--70-100-_R10913",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:06.963Z",
+      "crawledAt": "2026-12-24T11:10:26.487Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3512,22 +3516,22 @@
         ]
       },
       "firstSeenAt": "2026-09-02T23:23:08.796Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:06.963Z",
+      "validThrough": "2027-01-23T11:10:26.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3562,7 +3566,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachspezialist-in-Leistungsmanagement-100-_R13355-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:06.562Z",
+      "crawledAt": "2026-12-24T11:10:26.084Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3596,22 +3600,22 @@
         ]
       },
       "firstSeenAt": "2026-10-07T21:51:45.084Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:06.562Z",
+      "validThrough": "2027-01-23T11:10:26.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3645,7 +3649,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/MPA-Onkologie-Hmatologie-60-80-_R13299",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:06.159Z",
+      "crawledAt": "2026-12-24T11:10:25.680Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3679,22 +3683,22 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:41:57.905Z",
-      "salaryMin": 70400,
-      "salaryMax": 98400,
+      "salaryMin": 70000,
+      "salaryMax": 99200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70400,
-          "maxValue": 98400,
+          "minValue": 70000,
+          "maxValue": 99200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:06.159Z",
+      "validThrough": "2027-01-23T11:10:25.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3729,7 +3733,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-Gesundheit-EFZ-Sptdienstverstrkung-20--30-_R13445",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:05.757Z",
+      "crawledAt": "2026-12-24T11:10:25.277Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3765,22 +3769,22 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:46:17.853Z",
-      "salaryMin": 26400,
-      "salaryMax": 36900,
+      "salaryMin": 26300,
+      "salaryMax": 37200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 26400,
-          "maxValue": 36900,
+          "minValue": 26300,
+          "maxValue": 37200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:05.757Z",
+      "validThrough": "2027-01-23T11:10:25.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3815,7 +3819,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Ergotherapeut-in-stationres-Setting-im-Wunschpensum_R12940",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:05.355Z",
+      "crawledAt": "2026-12-24T11:10:24.875Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3849,22 +3853,22 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:45:49.321Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:05.355Z",
+      "validThrough": "2027-01-23T11:10:24.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3899,7 +3903,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Privatstation-Chirurgie-100-_R13551-72",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:04.954Z",
+      "crawledAt": "2026-12-24T11:10:24.472Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3935,22 +3939,22 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:56:23.908Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:26:04.954Z",
+      "validThrough": "2027-01-31T11:10:24.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3985,7 +3989,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Stationsleiter-in-auf-der-Urologie-100-_R10923",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:04.551Z",
+      "crawledAt": "2026-12-24T11:10:24.067Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4019,22 +4023,22 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:56:23.184Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:26:04.551Z",
+      "validThrough": "2027-01-31T11:10:24.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4068,7 +4072,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Biomedizinische-r-Analytiker-in-iA_R13570",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:04.149Z",
+      "crawledAt": "2026-12-24T11:10:23.665Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4106,22 +4110,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:44.138Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T23:26:04.149Z",
+      "validThrough": "2027-02-02T11:10:23.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4155,7 +4159,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-Privatstation-HF-FH-100-_R11288",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:03.747Z",
+      "crawledAt": "2026-12-24T11:10:23.263Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4222,22 +4226,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:44.788Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:03.747Z",
+      "validThrough": "2027-01-23T11:10:23.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4272,7 +4276,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Dietikon/Physiotherapeut-in-Physiozentrum-Limmatfeld-50-100-_R11641",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:03.345Z",
+      "crawledAt": "2026-12-24T11:10:22.860Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4306,7 +4310,7 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:07:58.302Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4314,14 +4318,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:26:03.345Z",
+      "validThrough": "2027-01-23T11:10:22.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4356,7 +4360,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Arztsekretr-in-Urologie-60-_R13528",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:02.911Z",
+      "crawledAt": "2026-12-24T11:10:22.362Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4375,41 +4379,41 @@
       "applyUrl": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Arztsekretr-in-Urologie-60-_R13528",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "arztsekretar-in-urologie-60-ksb-ch",
+        "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
-        ],
         "it": [
           "arztsekretar-in-urologie-60-ksb-ch"
         ],
         "en": [
           "arztsekretar-in-urologie-60-ksb-ch"
         ],
+        "de": [
+          "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
+        ],
         "fr": [
           "arztsekretar-in-urologie-60-ksb-ch"
         ]
       },
-      "previousSlugs": [
-        "arztsekretar-in-urologie-60-ksb-ch",
-        "arztsekretar-in-urologie-60-kantonsspital-baden-ksb-baden"
-      ],
       "firstSeenAt": "2026-11-06T21:54:19.509Z",
-      "salaryMin": 52800,
-      "salaryMax": 73800,
+      "salaryMin": 52500,
+      "salaryMax": 74400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52800,
-          "maxValue": 73800,
+          "minValue": 52500,
+          "maxValue": 74400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:26:02.911Z",
+      "validThrough": "2027-02-04T11:10:22.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4443,7 +4447,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Studienkoordinator-in-Forschung-80-100-_R10761",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:02.508Z",
+      "crawledAt": "2026-12-24T11:10:21.957Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4477,22 +4481,22 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:41:19.189Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T23:26:02.508Z",
+      "validThrough": "2027-02-07T11:10:21.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4526,7 +4530,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Rettungssanitter-in-HF_R8600",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:02.106Z",
+      "crawledAt": "2026-12-24T11:10:21.555Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4560,22 +4564,22 @@
         ]
       },
       "firstSeenAt": "2026-11-12T22:04:12.795Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:26:02.106Z",
+      "validThrough": "2027-02-10T11:10:21.555Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4609,7 +4613,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Senior-Application-Manager-in-100-_R13318",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:01.703Z",
+      "crawledAt": "2026-12-24T11:10:21.139Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4637,22 +4641,22 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:51:01.954Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:26:01.703Z",
+      "validThrough": "2027-02-15T11:10:21.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4686,7 +4690,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Teamleiter-in-Gipszimmer-60---100-_R13681",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:01.300Z",
+      "crawledAt": "2026-12-24T11:10:20.730Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4726,22 +4730,22 @@
         ]
       },
       "firstSeenAt": "2026-11-19T22:03:26.758Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:26:01.300Z",
+      "validThrough": "2027-02-17T11:10:20.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4776,7 +4780,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Rettungssanitter-in-iA_R13685",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:00.897Z",
+      "crawledAt": "2026-12-24T11:10:20.328Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4795,10 +4799,13 @@
       "applyUrl": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Rettungssanitter-in-iA_R13685",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "rettungssanitater-in-i-a-ksb-ch",
+        "soccorritore-trice-sanitario-a-in-formazione-kantonsspital-baden-ksb-baden",
+        "ambulancier-ambulanciere-en-formation-kantonsspital-baden-ksb-baden",
+        "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
-        ],
         "it": [
           "rettungssanitater-in-i-a-ksb-ch",
           "soccorritore-trice-sanitario-a-in-formazione-kantonsspital-baden-ksb-baden",
@@ -4808,35 +4815,32 @@
           "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden",
           "rettungssanitater-in-i-a-ksb-ch"
         ],
+        "de": [
+          "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
+        ],
         "fr": [
           "ambulancier-ambulanciere-en-formation-kantonsspital-baden-ksb-baden",
           "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden",
           "rettungssanitater-in-i-a-ksb-ch"
         ]
       },
-      "previousSlugs": [
-        "rettungssanitater-in-i-a-ksb-ch",
-        "soccorritore-trice-sanitario-a-in-formazione-kantonsspital-baden-ksb-baden",
-        "ambulancier-ambulanciere-en-formation-kantonsspital-baden-ksb-baden",
-        "rettungssanitater-in-i-a-kantonsspital-baden-ksb-baden"
-      ],
       "firstSeenAt": "2026-11-19T22:03:16.119Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:26:00.897Z",
+      "validThrough": "2027-02-17T11:10:20.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4871,7 +4875,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Radiologiefachfrau-mann-100-_R12977",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:00.494Z",
+      "crawledAt": "2026-12-24T11:10:19.925Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4899,22 +4903,22 @@
         ]
       },
       "firstSeenAt": "2026-08-21T21:25:30.426Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:26:00.494Z",
+      "validThrough": "2027-02-17T11:10:19.925Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4949,7 +4953,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Radiologiefachmann--frau-60-100-_R1196",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:00.093Z",
+      "crawledAt": "2026-12-24T11:10:19.523Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4985,22 +4989,22 @@
         ]
       },
       "firstSeenAt": "2026-11-20T22:17:41.221Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:26:00.093Z",
+      "validThrough": "2027-02-18T11:10:19.523Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5034,7 +5038,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Arztsekretr-in-Pathologie-80-100-_R13709",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:59.691Z",
+      "crawledAt": "2026-12-24T11:10:19.120Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5068,22 +5072,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:32.208Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:25:59.691Z",
+      "validThrough": "2027-02-24T11:10:19.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5118,7 +5122,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachexpertin-experte-Pflege-Urologie-100-_R10259",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:59.289Z",
+      "crawledAt": "2026-12-24T11:10:18.716Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5155,22 +5159,22 @@
         "fachexpertin-experte-pflege-chirurgie-100-ksb-ch"
       ],
       "firstSeenAt": "2026-12-19T01:39:31.797Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:25:59.289Z",
+      "validThrough": "2027-02-24T11:10:18.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5204,7 +5208,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Ergotherapeut-in-Handtherapie-80-100-_R12127",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:58.887Z",
+      "crawledAt": "2026-12-24T11:10:18.314Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5252,22 +5256,22 @@
         "ergotherapeut-in-handtherapie-40-80-ksb-ch"
       ],
       "firstSeenAt": "2026-05-28T13:13:07.577Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:58.887Z",
+      "validThrough": "2027-01-23T11:10:18.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5302,7 +5306,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Leiter-in-Pflege-Frauen-und-Kinder-80-100-_R13499",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:58.486Z",
+      "crawledAt": "2026-12-24T11:10:17.913Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5338,22 +5342,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:30.970Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T23:25:58.486Z",
+      "validThrough": "2027-02-25T11:10:17.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5387,7 +5391,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Unterassistent--in-Ansthesie_R3460",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:58.084Z",
+      "crawledAt": "2026-12-24T11:10:17.510Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5421,22 +5425,22 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:47:46.519Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:25:58.084Z",
+      "validThrough": "2027-02-09T11:10:17.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5471,7 +5475,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/ICT-Business-Analyst-in-80-100---m-w-d-_R12802-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:57.682Z",
+      "crawledAt": "2026-12-24T11:10:17.108Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5505,22 +5509,22 @@
         ]
       },
       "firstSeenAt": "2026-07-08T22:09:01.973Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:25:57.682Z",
+      "validThrough": "2027-02-28T11:10:17.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5555,7 +5559,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-IMC_R9789",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:57.280Z",
+      "crawledAt": "2026-12-24T11:10:16.706Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5583,22 +5587,22 @@
         ]
       },
       "firstSeenAt": "2026-10-23T09:40:25.799Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:57.280Z",
+      "validThrough": "2027-01-23T11:10:16.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5632,7 +5636,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Pharmaassistent-in-80-100-_R13718-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:56.878Z",
+      "crawledAt": "2026-12-24T11:10:16.303Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5672,22 +5676,22 @@
           "pharmaassistent-in-80-100-ksb-ch"
         ]
       },
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:25:56.878Z",
+      "validThrough": "2027-03-01T11:10:16.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5721,7 +5725,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Koch-Kchin-EFZ-100---befristet-3-Monate-_R13753",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:56.476Z",
+      "crawledAt": "2026-12-24T11:10:15.901Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5757,22 +5761,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:28.910Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:25:56.476Z",
+      "validThrough": "2027-03-02T11:10:15.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5807,7 +5811,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-interdisziplinre-Gynkologie_R8522",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:56.074Z",
+      "crawledAt": "2026-12-24T11:10:15.499Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5844,22 +5848,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:28.507Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:25:56.074Z",
+      "validThrough": "2027-03-02T11:10:15.499Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5893,7 +5897,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Leuggern/Radiologiefachfrau-mann-Leuggern-80-100-_R13743",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:55.672Z",
+      "crawledAt": "2026-12-24T11:10:15.096Z",
       "addressLocality": "Leuggern",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5929,22 +5933,22 @@
         ]
       },
       "firstSeenAt": "2026-09-25T15:00:56.858Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Leuggern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:25:55.672Z",
+      "validThrough": "2027-03-04T11:10:15.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5979,7 +5983,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachexpert-in-Palliative-Care---Onkologie-100-_R13804-30",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:55.267Z",
+      "crawledAt": "2026-12-24T11:10:14.690Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6013,22 +6017,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:27.665Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:25:55.267Z",
+      "validThrough": "2027-03-07T11:10:14.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6062,7 +6066,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Pdiatrie--60--100-_R10471-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:54.864Z",
+      "crawledAt": "2026-12-24T11:10:14.287Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6096,22 +6100,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:20.355Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:25:54.864Z",
+      "validThrough": "2027-03-07T11:10:14.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6145,7 +6149,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Category-Manager-in-Medizinprodukte--Direct-Spend--80-100-_R13543",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:54.461Z",
+      "crawledAt": "2026-12-24T11:10:13.885Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6179,22 +6183,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:26.841Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:25:54.461Z",
+      "validThrough": "2027-03-10T11:10:13.885Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6228,7 +6232,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Assistenzarzt-rztin-Innere-Medizin_R1889",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:54.059Z",
+      "crawledAt": "2026-12-24T11:10:13.483Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6265,22 +6269,22 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:29:41.207Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:54.059Z",
+      "validThrough": "2027-01-23T11:10:13.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6314,7 +6318,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/MPA-ambulante-Schmerztherapie-80-100-_R13792",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:53.657Z",
+      "crawledAt": "2026-12-24T11:10:13.081Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6348,22 +6352,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:25.592Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:25:53.657Z",
+      "validThrough": "2027-03-10T11:10:13.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6398,7 +6402,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachmann-frau-Betriebsunterhalt-Werkdienst-100-_R13600",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:53.255Z",
+      "crawledAt": "2026-12-24T11:10:12.678Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6434,22 +6438,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:25.179Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:25:53.255Z",
+      "validThrough": "2027-03-10T11:10:12.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6483,7 +6487,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/MPA---FaGe-ambulante-Sprechstunde-Chirurgie-60-100-_R13573",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:52.852Z",
+      "crawledAt": "2026-12-24T11:10:12.272Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6517,22 +6521,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:24.759Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:25:52.852Z",
+      "validThrough": "2027-03-10T11:10:12.272Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6567,7 +6571,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Fachfrau-mann-OP-Lagerung-50--100-_R8845",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:52.451Z",
+      "crawledAt": "2026-12-24T11:10:11.870Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6604,22 +6608,22 @@
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:46.413Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:52.451Z",
+      "validThrough": "2027-01-23T11:10:11.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6648,12 +6652,13 @@
         "de": "Für den Aufbau eines Pflegepools Dialyse suchen wir Dipl. Pflegefachpersonen mit Erfahrung im Bereich der Hämodialyse. Hast du freie Kapazität, bist du vielleicht bereits in Pension und du möchtest dich gerne im Bereich der Dialyse engagieren? Deine Einsätze und dein Privatleben für dich passend gestalten und dabei die maximale Flexibilität erhalten? Dann freuen wir uns darauf, dich kennenzulernen.\n\nIhre Aufgaben:\n\n• Im Pflegepool Dialyse arbeitest du wahlweise auf unseren Dialysestationen in Baden, Brugg oder Muri.\n\n• Du hast die Flexibilität auf Anfrage spontan einzuspringen oder du planst deine Einsätze im Voraus.\n\n• Wir bieten dir, nach Bedarf und eine dir angepasste Einarbeitungszeit\n\n• Wir wollen weiterkommen. Bring dich aktiv ein, für eine erfolgreiche Zusammenarbeit\n\nIhr Profil:\n\n• Du hast einen Abschluss als Dipl. Pflegefachfrau_mann HF/FH (bei ausländischen Diplomen: SRK-Anerkennung)\n\n• Dazu hast du mindestens 1 bis 2 Jahre Erfahrung im Bereich der Hämodialyse.\n\n• Die Teamarbeit ist dir wichtig und du bist empathisch und bringst dich aktiv ein.\n\n• Du magst einen abwechslungsreichen und lebhaften Betrieb sowie die interprofessionelle Zusammenarbeit.\n\nFür diese Stelle werden Bewerbungen von Personaldienstleistenden entgegengenommen.\nBitte reichen Sie Kandidatendossiers ausschliesslich über Ihren Account ein. Sie haben noch keinen Account? Bitte wenden Sie sich an recruiting@ksb.ch .\n\nIhre Vorteile:\n\nDas KSB bietet mehr als einen spannenden Arbeitsplatz bei guten Arbeitsbedingungen.\nDie vollständige Übersicht der Benefits gibt es HIER .\n\nFragen zum Bewerbungsablauf beantwortet Ihnen gerne Lakshiya Vigneswaran unter der Telefonnummer +41 56 486 12 50.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
         "fr": "Nous cherchons Dipl. Professionnels de soins ayant une expérience en dialyse. Avez-vous une capacité gratuite, vous êtes peut-être déjà à la retraite et vous aimeriez entreprendre une dialyse? Faites vos paris et votre vie privée qui vous conviennent tout en conservant une flexibilité maximale? Alors nous avons hâte de vous rencontrer. Vos tâches:\n• Vous travaillez sur nos stations de dialyse (Baden, Brugg, Muri)\n• Vous avez la flexibilité de sauter sur demande spontanément ou vous planifiez vos paris à l'avance.\n• Nous vous offrons, comme vous le souhaitez et un temps de constitution personnalisé\n• Nous voulons continuer. Introduisez activement votre profil pour une coopération réussie:\n• Vous avez un diplôme comme Dipl. Career Professional HF/FH (pour les diplômes étrangers: reconnaissance SRK)\n• Pour cela, vous avez 1 à 2 ans d'expérience en hémodialyse.\n• Le travail d'équipe est important pour vous et vous êtes empathique et vous êtes actif.\n• Vous aimez une opération variée et animée et la coopération interprofessionnelle. Leurs avantages: Le KSB offre plus qu'un lieu de travail passionnant avec de bonnes conditions de travail. L'aperçu complet des avantages est ICI . Lakshiya Vigneswaran répond aux questions concernant la procédure de demande au +41 56 486 12 50."
       },
+      "needsRetranslation": false,
       "location": "Baden",
       "canton": "AG",
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-FH-Pflegepool-Dialyse-im-Stundenlohn_R11657",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:52.049Z",
+      "crawledAt": "2026-12-24T11:10:11.465Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6689,22 +6694,22 @@
         ]
       },
       "firstSeenAt": "2026-05-28T13:13:26.178Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:52.049Z",
+      "validThrough": "2027-01-23T11:10:11.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6739,7 +6744,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-Dialyse-80-100-_R8373",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:51.646Z",
+      "crawledAt": "2026-12-24T11:10:11.055Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6788,22 +6793,22 @@
         ]
       },
       "firstSeenAt": "2026-08-10T21:43:38.416Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:51.646Z",
+      "validThrough": "2027-01-23T11:10:11.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6837,7 +6842,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Arztsekretr-in-Urologie-100-_R13723",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:51.243Z",
+      "crawledAt": "2026-12-24T11:10:10.652Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6871,22 +6876,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:23.095Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T23:25:51.243Z",
+      "validThrough": "2027-03-11T11:10:10.652Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6921,7 +6926,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Verantwortliche-r-Business-Continuity-Management-100-_R13089-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:50.841Z",
+      "crawledAt": "2026-12-24T11:10:10.245Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6955,22 +6960,22 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:08:03.175Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:50.841Z",
+      "validThrough": "2027-01-23T11:10:10.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7005,7 +7010,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Expert-in-Ansthesiepflege-NDS-HF-100--im-Nachdiplomstudiengang_R8510",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:50.439Z",
+      "crawledAt": "2026-12-24T11:10:09.842Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7039,22 +7044,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:21.424Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:25:50.439Z",
+      "validThrough": "2027-03-17T11:10:09.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7089,7 +7094,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Departementsmanager-in-Medizinische-Dienste-80-100-_R13891-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:50.037Z",
+      "crawledAt": "2026-12-24T11:10:09.439Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7123,22 +7128,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:21.011Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:25:50.037Z",
+      "validThrough": "2027-03-17T11:10:09.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7172,7 +7177,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Mitarbeiter-in-Service-Hotellerie-Privatstation-70-80-_R13796",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:49.634Z",
+      "crawledAt": "2026-12-24T11:10:09.035Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7208,22 +7213,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:20.159Z",
-      "salaryMin": 54000,
-      "salaryMax": 67600,
+      "salaryMin": 54800,
+      "salaryMax": 68400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54000,
-          "maxValue": 67600,
+          "minValue": 54800,
+          "maxValue": 68400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:25:49.634Z",
+      "validThrough": "2027-03-17T11:10:09.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7257,7 +7262,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Neurologie-40-50-_R13704",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:49.232Z",
+      "crawledAt": "2026-12-24T11:10:08.632Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7291,22 +7296,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T21:40:54.451Z",
-      "salaryMin": 59500,
-      "salaryMax": 83000,
+      "salaryMin": 59300,
+      "salaryMax": 84000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59500,
-          "maxValue": 83000,
+          "minValue": 59300,
+          "maxValue": 84000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:25:49.232Z",
+      "validThrough": "2027-03-18T11:10:08.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7341,7 +7346,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Werkstudent-in-Departementsmanagement-20-60-_R13668",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:48.830Z",
+      "crawledAt": "2026-12-24T11:10:08.229Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7360,10 +7365,11 @@
       "applyUrl": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Werkstudent-in-Departementsmanagement-20-60-_R13668",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "werkstudent-in-departementsmanagement-20-60-ksb-ch",
+        "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
-        ],
         "it": [
           "werkstudent-in-departementsmanagement-20-60-ksb-ch",
           "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
@@ -7372,15 +7378,14 @@
           "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
           "werkstudent-in-departementsmanagement-20-60-ksb-ch"
         ],
+        "de": [
+          "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
+        ],
         "fr": [
           "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden",
           "werkstudent-in-departementsmanagement-20-60-ksb-ch"
         ]
       },
-      "previousSlugs": [
-        "werkstudent-in-departementsmanagement-20-60-ksb-ch",
-        "werkstudent-in-departementsmanagement-20-60-kantonsspital-baden-ksb-baden"
-      ],
       "firstSeenAt": "2026-12-19T21:40:54.034Z",
       "salaryMin": 20700,
       "salaryMax": 28900,
@@ -7397,7 +7402,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:25:48.830Z",
+      "validThrough": "2027-03-18T11:10:08.229Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7432,7 +7437,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Orthopdie-und-Traumatologie-mit-Schwerpunkt-Fusschirurgie-80-100-_R13456",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:48.428Z",
+      "crawledAt": "2026-12-24T11:10:07.823Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7473,22 +7478,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T22:28:17.662Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:25:48.428Z",
+      "validThrough": "2027-03-21T11:10:07.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7522,7 +7527,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Arztsekretr-in-Radiologie-100-_R13350",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:48.025Z",
+      "crawledAt": "2026-12-24T11:10:07.419Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7556,57 +7561,56 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:20.598Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:25:48.025Z",
+      "validThrough": "2027-03-17T11:10:07.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ksb-28cd40681a30",
-      "slug": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch",
+      "slug": "assistente-nella-direzione-del-dipartimento-donne-e-bambini-50-60-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
-        "it": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch",
-        "en": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch",
+        "it": "assistente-nella-direzione-del-dipartimento-donne-e-bambini-50-60-kantonsspital-baden-ksb-baden",
+        "en": "assistant-in-department-management-women-children-50-60-kantonsspital-baden-ksb-baden",
         "de": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch",
-        "fr": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch"
+        "fr": "assistante-dans-la-gestion-departementale-femmes-et-enfants-50-60-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
       "companyDomain": "ksb.ch",
       "title": "Assistent_in Departementsmanagement Frauen & Kinder 50-60%",
       "titleByLocale": {
-        "it": "Assistent_in Departementsmanagement Frauen & Kinder 50-60%",
-        "en": "Assistent_in Departementsmanagement Frauen & Kinder 50-60%",
+        "it": "Assistente nella direzione del dipartimento Donne e bambini 50-60",
+        "en": "Assistant in Department Management Women & Children 50-60",
         "de": "Assistent_in Departementsmanagement Frauen & Kinder 50-60%",
-        "fr": "Assistent_in Departementsmanagement Frauen & Kinder 50-60%"
+        "fr": "Assistante dans la gestion départementale Femmes et enfants 50-60"
       },
       "description": "Du unterstützt das Departementsmanagement Frauen & Kinder bei organisatorischen, administrativen und analytischen Aufgaben und hast dabei verschiedene Themen im Blick. Du erstellst Auswertungen im Finanz- und Leistungscontrolling, unterstützt bei Qualitätsfragen und wirkst in Projekten zur Weiterentwicklung von Abläufen mit. Dabei arbeitest du eng mit unterschiedlichen Fachbereichen zusammen und bringst deine Ideen aktiv ein. Die Stelle ist per 1. Januar 2027 oder nach Vereinbarung verfügbar.\n\nIhre Aufgaben:\n\n• Du erstellst Analysen und Reports im Finanz- und Leistungscontrolling und überprüfst regelmässig die ambulanten Abrechnungen.\n\n• Du übernimmst administrative und organisatorische Aufgaben und organisierst Sitzungen und Veranstaltungen .\n\n• Du erstellst Präsentationen und Protokolle und bereitest Informationen für das Departementsmanagement auf.\n\n• Du unterstützt das Departement bei der Sicherstellung der Qualitätsstandards und im Zusammenhang mit den ISO-Zertifizierungen.\n\n• Du wirkst in verschiedenen Projekten zur Organisations- und Prozessoptimierung mit und unterstützt bei der Umsetzung von Verbesserungen.\n\n• Du arbeitest bei unterschiedlichen Fragestellungen mit und bringst dich auch über dein eigenes Aufgabengebiet hinaus aktiv ein.\n\nIhr Profil:\n\n• Du verfügst über mindestens drei Jahre Erfahrung im Spitalwesen, idealerweise in einer vergleichbaren Funktion.\n\n• Du hast ein Studium in Betriebswirtschaft oder Gesundheitsökonomie abgeschlossen.\n\n• Du arbeitest proaktiv, kommunizierst klar und denkst bei deinen Aufgaben mit.\n\n• Du gehst strukturiert vor, arbeitest selbstständig und bringst eigene Ideen zur Lösung von Fragestellungen ein.\n\n• Du verfügst über sehr gute MS-Office-Kenntnisse, insbesondere in Excel, Word und PowerPoint.\n\n• Die Arbeitstage Mittwoch bis Freitag sind für dich bis August 2027 verbindlich möglich.\n\nIhre Vorteile:\n\nDas KSB bietet mehr als einen spannenden Arbeitsplatz bei guten Arbeitsbedingungen.\nDie vollständige Übersicht der Benefits gibt es HIER .\n\nFragen zum Bewerbungsablauf beantwortet Ihnen gerne Fabienne Zollinger unter der Telefonnummer +41 56 486 21 39.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
       "descriptionByLocale": {
         "it": "Lei sostiene la gestione dipartimentale di donne e bambini in compiti organizzativi, amministrativi e analitici e hanno argomenti diversi in mente. Crea valutazioni nel controllo finanziario e delle prestazioni, il supporto a problemi di qualità e partecipa a progetti per l'ulteriore sviluppo dei processi. Lavori a stretto contatto con diverse aree specialistiche e contribuisci attivamente alle tue idee. La posizione è disponibile al 1° gennaio 2027 o d'accordo.\n\nI loro compiti:\n\n• Crea analisi e report nel controllo finanziario e delle prestazioni e controlla regolarmente la fatturazione ambulatoriale.\n\n• Voi assumete compiti amministrativi e organizzativi e organizzate riunioni ed eventi.\n\n• È possibile creare presentazioni e minuti e preparare informazioni per la gestione del reparto.\n\n• Supporta il dipartimento per garantire standard qualitativi e in relazione alle certificazioni ISO.\n\n• Partecipa a vari progetti per l'ottimizzazione organizzativa e di processo e supporta l'implementazione di miglioramenti.\n\n• Si lavora su diverse domande e sono anche attivamente coinvolti oltre la propria area di responsabilità.\n\nIl tuo profilo:\n\n• Hai almeno tre anni di esperienza ospedaliera, idealmente in una funzione paragonabile.\n\n• Hai completato una laurea in economia aziendale o sanitaria.\n\n• Lavorate proattivamente, comunicate con chiarezza e pensate insieme ai vostri compiti.\n\n• Si prende un approccio strutturato, lavorare in modo indipendente e portare le proprie idee per risolvere i problemi.\n\n• Hai ottime capacità di MS Office, soprattutto in Excel, Word e PowerPoint.\n\n• I giorni lavorativi da mercoledì a venerdì sono vincolanti per voi fino a agosto 2027.\n\nI loro vantaggi:\n\nIl KSB offre più di un posto di lavoro emozionante con buone condizioni di lavoro.\nLa panoramica completa dei benefici è disponibile QUI.\n\nFabienne Zollinger è felice di rispondere alle domande sul processo di applicazione chiamando +41 56 486 21 39.\n\nInformazioni su di noi\n\nIl KSB fornisce assistenza sanitaria sicura e vicina a casa per oltre 300.000 residenti nella parte orientale del cantone di Argovia. Tutti i nostri clienti beneficiano di farmaci high-tech al massimo livello. Tuttavia, al KSB la tecnologia più moderna non sostituisce mai il contatto diretto e la conversazione con i nostri clienti e pazienti colpiti. Ascoltiamo i loro desideri e le loro preoccupazioni.\n\nPiù di 2000 dipendenti in sette dipartimenti medici e di cura, così come tre dipartimenti amministrativi, cura ogni giorno per il benessere dei nostri pazienti. Specialisti di varie discipline lavorano a stretto contatto in otto centri interdisciplinari. Il KSB non è rappresentato solo nel Baden (capitolo del cantone Argovia), ma è presente anche in diverse località esterne. Teniamo le distanze brevi e la comunicazione semplice: siamo vicini ai nostri pazienti.",
-        "en": "You support the departmental management of women & children in organizational, administrative and analytical tasks and have different topics in mind. You create evaluations in financial and performance controlling, support in quality issues and participate in projects for the further development of processes. You work closely with different specialist areas and actively contribute your ideas. The position is available as of 1 January 2027 or by agreement.\n\nTheir tasks:\n\n• You create analyses and reports in financial and performance controlling and regularly check outpatient billing.\n\n• You take on administrative and organizational tasks and organize meetings and events.\n\n• You create presentations and minutes and prepare information for department management.\n\n• You support the department in ensuring quality standards and in connection with ISO certifications.\n\n• You participate in various projects for organizational and process optimization and support the implementation of improvements.\n\n• You work on different questions and are also actively involved beyond your own area of responsibility.\n\nYour profile:\n\n• You have at least three years of hospital experience, ideally in a comparable function.\n\n• You have completed a degree in business administration or health economics.\n\n• You work proactively, communicate clearly and think along with your tasks.\n\n• You take a structured approach, work independently and bring your own ideas to solve problems.\n\n• You have very good MS Office skills, especially in Excel, Word and PowerPoint.\n\n• The working days Wednesday to Friday are binding for you until August 2027.\n\nTheir advantages:\n\nThe KSB offers more than an exciting workplace with good working conditions.\nThe full overview of the benefits is available HERE.\n\nFabienne Zollinger is happy to answer questions about the application process by calling +41 56 486 21 39.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: We are close to our patients.",
+        "en": "You support the Department Management for Women & Children with organizational, administrative, and analytical tasks, keeping various topics in view. You create evaluations in financial and performance controlling, support quality-related matters, and contribute to projects aimed at further developing processes. In doing so, you work closely with various specialized areas and actively contribute your ideas. The position is available as of January 1, 2027, or by agreement.\n\nYour tasks:\n\n• You create analyses and reports in financial and performance controlling and regularly review outpatient billing.\n\n• You take on administrative and organizational tasks and organize meetings and events.\n\n• You create presentations and minutes and prepare information for the Department Management.\n\n• You support the department in ensuring quality standards and in connection with ISO certifications.\n\n• You contribute to various projects for organizational and process optimization and support the implementation of improvements.\n\n• You work on various issues and actively contribute beyond your own area of responsibility.\n\nYour profile:\n\n• You have at least three years of experience in the hospital sector, ideally in a comparable role.\n\n• You have completed a degree in business administration or health economics.\n\n• You work proactively, communicate clearly, and think critically about your tasks.\n\n• You proceed in a structured manner, work independently, and bring your own ideas to solving issues.\n\n• You have very good MS Office skills, particularly in Excel, Word, and PowerPoint.\n\n• The working days Wednesday through Friday are reliably possible for you until August 2027.\n\nYour benefits:\n\nThe KSB offers more than an exciting workplace with good working conditions.\nThe complete overview of benefits is available HERE.\n\nFabienne Zollinger will gladly answer any questions regarding the application process at the phone number +41 56 486 21 39.\n\nAbout us\n\nThe KSB provides safe and close-to-home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB, the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capital of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
         "de": "Du unterstützt das Departementsmanagement Frauen & Kinder bei organisatorischen, administrativen und analytischen Aufgaben und hast dabei verschiedene Themen im Blick. Du erstellst Auswertungen im Finanz- und Leistungscontrolling, unterstützt bei Qualitätsfragen und wirkst in Projekten zur Weiterentwicklung von Abläufen mit. Dabei arbeitest du eng mit unterschiedlichen Fachbereichen zusammen und bringst deine Ideen aktiv ein. Die Stelle ist per 1. Januar 2027 oder nach Vereinbarung verfügbar.\n\nIhre Aufgaben:\n\n• Du erstellst Analysen und Reports im Finanz- und Leistungscontrolling und überprüfst regelmässig die ambulanten Abrechnungen.\n\n• Du übernimmst administrative und organisatorische Aufgaben und organisierst Sitzungen und Veranstaltungen .\n\n• Du erstellst Präsentationen und Protokolle und bereitest Informationen für das Departementsmanagement auf.\n\n• Du unterstützt das Departement bei der Sicherstellung der Qualitätsstandards und im Zusammenhang mit den ISO-Zertifizierungen.\n\n• Du wirkst in verschiedenen Projekten zur Organisations- und Prozessoptimierung mit und unterstützt bei der Umsetzung von Verbesserungen.\n\n• Du arbeitest bei unterschiedlichen Fragestellungen mit und bringst dich auch über dein eigenes Aufgabengebiet hinaus aktiv ein.\n\nIhr Profil:\n\n• Du verfügst über mindestens drei Jahre Erfahrung im Spitalwesen, idealerweise in einer vergleichbaren Funktion.\n\n• Du hast ein Studium in Betriebswirtschaft oder Gesundheitsökonomie abgeschlossen.\n\n• Du arbeitest proaktiv, kommunizierst klar und denkst bei deinen Aufgaben mit.\n\n• Du gehst strukturiert vor, arbeitest selbstständig und bringst eigene Ideen zur Lösung von Fragestellungen ein.\n\n• Du verfügst über sehr gute MS-Office-Kenntnisse, insbesondere in Excel, Word und PowerPoint.\n\n• Die Arbeitstage Mittwoch bis Freitag sind für dich bis August 2027 verbindlich möglich.\n\nIhre Vorteile:\n\nDas KSB bietet mehr als einen spannenden Arbeitsplatz bei guten Arbeitsbedingungen.\nDie vollständige Übersicht der Benefits gibt es HIER .\n\nFragen zum Bewerbungsablauf beantwortet Ihnen gerne Fabienne Zollinger unter der Telefonnummer +41 56 486 21 39.\n\nAbout us\n\nThe KSB provides safe and close to home healthcare for more than 300,000 residents in the eastern part of the canton of Argovia. All our clients benefit from high-tech medicine at the highest level. However, at the KSB the most modern technology never replaces direct contact and conversation with our affected clients and patients. We listen to their wishes and concerns.\n\nMore than 2000 employees in seven medical and nursing departments, as well as three administrative departments, care every day for the well-being of our patients. Specialists from various disciplines work closely together in eight interdisciplinary centers. The KSB is not only represented in Baden (capitol of canton Argovia), but also present at several external locations. We keep distances short and communication simple: we are close to our patients.",
         "fr": "Vous soutenez la gestion départementale des femmes et des enfants dans les tâches organisationnelles, administratives et analytiques et avez différents sujets à l'esprit. Vous créez des évaluations en contrôle financier et de performance, soutien dans les questions de qualité et participez à des projets pour le développement ultérieur des processus. Vous travaillez en étroite collaboration avec différents domaines spécialisés et contribuez activement à vos idées. Le poste est disponible au 1er janvier 2027 ou par accord.\n\nLeurs tâches:\n\n• Vous créez des analyses et des rapports en contrôle financier et de performance et vérifiez régulièrement la facturation externe.\n\n• Vous assumez des tâches administratives et organisationnelles et organisez des réunions et des événements.\n\n• Vous créez des présentations et des minutes et préparez de l'information pour la gestion du ministère.\n\n• Vous aidez le département à garantir les normes de qualité et les certifications ISO.\n\n• Vous participez à divers projets d'optimisation organisationnelle et de processus et soutenez la mise en œuvre des améliorations.\n\n• Vous travaillez sur différentes questions et êtes également activement impliqué au-delà de votre propre domaine de responsabilité.\n\nVotre profil:\n\n• Vous avez au moins trois ans d'expérience hospitalière, idéalement dans une fonction comparable.\n\n• Vous avez obtenu un diplôme en administration des affaires ou en économie de la santé.\n\n• Vous travaillez de façon proactive, communiquez clairement et réfléchissez avec vos tâches.\n\n• Vous adoptez une approche structurée, travaillez de manière indépendante et apportez vos propres idées pour résoudre les problèmes.\n\n• Vous avez de très bonnes compétences MS Office, en particulier dans Excel, Word et PowerPoint.\n\n• Les jours ouvrables du mercredi au vendredi sont contraignants pour vous jusqu'en août 2027.\n\nLeurs avantages:\n\nLe KSB offre plus qu'un lieu de travail passionnant avec de bonnes conditions de travail.\nLa liste complète des prestations est disponible ICI.\n\nFabienne Zollinger est heureuse de répondre aux questions sur le processus de candidature en composant le +41 56 486 21 39.\n\nSur nous\n\nLe KSB fournit des soins de santé sûrs et proches de la maison à plus de 300 000 résidents de la partie orientale du canton d'Argovie. Tous nos clients bénéficient de la médecine high-tech au plus haut niveau. Cependant, au KSB, la technologie la plus moderne ne remplace jamais le contact direct et la conversation avec nos clients et patients touchés. Nous écoutons leurs souhaits et leurs préoccupations.\n\nPlus de 2000 employés dans sept départements médicaux et infirmiers, ainsi que trois départements administratifs, s'occupent chaque jour du bien-être de nos patients. Des spécialistes de diverses disciplines travaillent en étroite collaboration dans huit centres interdisciplinaires. Le KSB est non seulement représenté dans le Bade (capitole du canton d'Argovie), mais aussi présent dans plusieurs lieux extérieurs. Nous gardons les distances courtes et la communication simple: Nous sommes proches de nos patients."
       },
-      "needsRetranslation": true,
       "location": "Baden",
       "canton": "AG",
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Assistent-in-Departementsmanagement-Frauen---Kinder-50-60-_R13295",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:47.623Z",
+      "crawledAt": "2026-12-24T11:10:07.016Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7625,23 +7629,37 @@
       "applyUrl": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Assistent-in-Departementsmanagement-Frauen---Kinder-50-60-_R13295",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch"
+        ],
+        "en": [
+          "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch"
+        ],
+        "fr": [
+          "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch"
+        ]
+      },
+      "previousSlugs": [
+        "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch"
+      ],
       "firstSeenAt": "2026-12-22T23:48:28.806Z",
-      "salaryMin": 52800,
-      "salaryMax": 73800,
+      "salaryMin": 52500,
+      "salaryMax": 74400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52800,
-          "maxValue": 73800,
+          "minValue": 52500,
+          "maxValue": 74400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:25:47.623Z",
+      "validThrough": "2027-03-22T11:10:07.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7676,7 +7694,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Oberrztin-arzt-Ansthesie-60-100---mit-Mglichkeit-zur-Rotation-auf-IMC-oder-IPS-_R13643",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:47.220Z",
+      "crawledAt": "2026-12-24T11:10:06.610Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7712,22 +7730,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:22.260Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:25:47.220Z",
+      "validThrough": "2027-03-15T11:10:06.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7762,7 +7780,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Dipl-Pflegefachfrau-mann-HF-Ambulatorium-Innere-Medizin-50-70-_R13741-1",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:46.817Z",
+      "crawledAt": "2026-12-24T11:10:06.207Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7805,22 +7823,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:26.428Z",
-      "salaryMin": 61600,
-      "salaryMax": 86100,
+      "salaryMin": 61200,
+      "salaryMax": 86800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 61600,
-          "maxValue": 86100,
+          "minValue": 61200,
+          "maxValue": 86800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:25:46.817Z",
+      "validThrough": "2027-03-10T11:10:06.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7855,7 +7873,7 @@
       "url": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/de-DE/ksb-careers/job/Baden/Leiter-in-Indirect-Spend-80-100-_R13692",
       "source": "Kantonsspital Baden (KSB) Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:46.412Z",
+      "crawledAt": "2026-12-24T11:10:05.797Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7896,22 +7914,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T22:28:16.825Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:25:46.412Z",
+      "validThrough": "2027-03-21T11:10:05.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7982,16 +8000,16 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:37:18.295Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -8071,16 +8089,16 @@
         "mitarbeiter-in-guest-relations-80-100-ksb-ch"
       ],
       "firstSeenAt": "2026-12-19T01:39:22.677Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },

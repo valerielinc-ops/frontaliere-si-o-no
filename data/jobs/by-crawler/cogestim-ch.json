@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cogestim-ch",
-  "assembledAt": "2026-12-23T14:33:04.527Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:44:07.602Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "cogestim-ch-235f78413034",
@@ -34,7 +34,7 @@
       "url": "https://cogestim.ch/carriere",
       "source": "COGESTIM SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:33:00.556Z",
+      "crawledAt": "2026-12-24T10:44:05.428Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -76,21 +76,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:27:39.149Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:33:00.556Z",
+      "validThrough": "2027-01-23T10:44:05.428Z",
       "validThroughSource": "last-observed-window"
     }
   ]

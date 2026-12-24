@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swica",
-  "assembledAt": "2026-12-23T23:15:07.686Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:18:07.632Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "swica-c77bbc77017c",
@@ -35,7 +35,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/leiter-agentur-alle/7d81878c-e2d8-4eba-9819-013813722c42",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:55.091Z",
+      "crawledAt": "2026-12-24T11:17:53.949Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "streetAddress": "Bahnhofstrasse 8",
@@ -72,21 +72,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T12:28:48.137Z",
-      "salaryMin": 165000,
-      "salaryMax": 290000,
+      "salaryMin": 134000,
+      "salaryMax": 284500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 165000,
-          "maxValue": 290000,
+          "minValue": 134000,
+          "maxValue": 284500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:55.091Z",
+      "validThrough": "2027-01-23T11:17:53.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/sachbearbeiter-leistungen-ausland-alle/0f0ca9a5-8730-47fb-97c8-4ef72ddd5cb1",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:50.500Z",
+      "crawledAt": "2026-12-24T11:17:53.648Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Aeschenvorstadt 56",
@@ -169,21 +169,105 @@
         ]
       },
       "firstSeenAt": "2026-08-24T21:45:37.054Z",
-      "salaryMin": 67000,
-      "salaryMax": 111000,
+      "salaryMin": 72000,
+      "salaryMax": 130000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 111000,
+          "minValue": 72000,
+          "maxValue": 130000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:50.500Z",
+      "validThrough": "2027-01-23T11:17:53.648Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "swica-22f0ed36fc6b",
+      "slug": "underwriter-corporate-business-tutti-swica-gesundheitsorganisation-winterthur",
+      "slugByLocale": {
+        "it": "underwriter-corporate-business-tutti-swica-gesundheitsorganisation-winterthur",
+        "en": "underwriter-corporate-business-all-swica-gesundheitsorganisation-winterthur",
+        "de": "underwriter-unternehmensgeschaft-alle-swica-winterthur",
+        "fr": "societes-d-assurances-tous-swica-gesundheitsorganisation-winterthur"
+      },
+      "company": "SWICA Gesundheitsorganisation",
+      "companyKey": "swica",
+      "companyDomain": "swica.ch",
+      "title": "Underwriter Unternehmensgeschäft (alle)",
+      "titleByLocale": {
+        "it": "Underwriter Corporate Business (tutti)",
+        "en": "Underwriter Corporate Business (all)",
+        "de": "Underwriter Unternehmensgeschäft (alle)",
+        "fr": "Sociétés d'assurances (tous)"
+      },
+      "description": "Wir engagieren uns für die Gesundheit – weil Gesundheit alles ist. Dafür setzen wir uns ein, auch als Arbeitgeberin. Wir sind überzeugt: Nur in einer gesunden Arbeitswelt fühlen sich die besten Talente wohl und kommen weiter: beruflich wie persönlich. Dafür geben wir alles.\n So gestaltest du Gesundheit mit\n\n• Vertragsseitige Bewirtschaftung der zugewiesenen Kollektivverträge (Krankentaggeld, UVG und UVG-Z)\n• Risikoanalyse, Prämienberechnung und Erstellung von Offerten und Vertragsbedingungen entlang der gültigen Richtlinien und Weisungen\n• Antragsprüfung und Erstellung von Policen- und Vertragsdokumenten\n• Courtagen-, Provisions- und Inkassobewirtschaftung\n• Ansprechpartner für Unternehmensberater, Makler und Agenturen bei komplexen Anfragen\n Das zeichnet dich aus\n\n• Abgeschlossene kaufmännische Grundausbildung im Versicherungswesen mit Weiterbildung auf Stufe Eidgenössische Prüfung\n• VBV-Ausbildung vorhanden oder Bereitschaft, diese raschmöglichst zu absolvieren\n• Mehrjährige Berufserfahrung in der Versicherungsbranche wird vorausgesetzt\n• Flexible, verantwortungsbewusste und belastbare Persönlichkeit sowie exakte und selbständige Arbeitsweise zeichnen dich aus\n• Gute EDV-Kenntnisse sowie ein ausgeprägtes Zahlenflair\n• Stilsicheres Deutsch in Wort und Schrift\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und auf Wunsch auch Ferienzukauf. Mit Teilzeitmodellen und grosszügigem Home Office im Rahmen der Möglichkeiten der Stelle gestaltest du deinen Alltag weitgehend flexibel.\n• Wir schätzen und honorieren deine Arbeit – mit einem marktgerechten Lohn, bis zu 1500 Franken Jahrespauschale für persönliche Wünsche und einer grosszügigen Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Loredana Bishat, HR Recruiting, gibt dir gerne Auskunft.",
+      "descriptionByLocale": {
+        "it": "Siamo impegnati nella salute – perché la salute è tutto. Ci impegniamo a questo, anche come datore di lavoro. Siamo convinti: Solo in un mondo di lavoro sano i migliori talenti si sentono a proprio agio e vanno avanti: professionalmente e personalmente. Per questo diamo tutto.\nQuesto è il modo in cui si forma la salute\n\n• Gestione del contratto degli accordi collettivi assegnati (indennità giornaliera di malattia, UVG e UVG-Z)\n• Analisi del rischio, calcolo premium e preparazione delle offerte e condizioni contrattuali secondo le linee guida e le istruzioni applicabili\n• Esame delle domande e preparazione dei documenti politici e contrattuali\n• Gestione di tribunali, commissioni e debiti\n• Contatto per consulenti aziendali, broker e agenzie per indagini complesse\nQuesto ti distingue\n\n• Completata l'istruzione commerciale di base nel settore assicurativo con ulteriore formazione a livello di esame federale\n• Formazione VBV disponibile o disposta a completarlo il prima possibile\n• Diversi anni di esperienza professionale nel settore assicurativo sono richiesti\n• Personalità flessibile, responsabile e resiliente, nonché metodi di lavoro precisi e indipendenti ti distinguono\n• Buona conoscenza dell'IT e una marcata sfumatura\n• Tedesco stilistico in Parola e scrittura\nPerché SWICA\n\n• Costruiamo sull'umanità. Ecco perché ci concentriamo sull'apertura, il rispetto e la fiducia nel nostro lavoro quotidiano. Ci assumiamo la responsabilità e pensiamo in termini di soluzioni – insieme, per i nostri clienti. Questo è anche il motivo per cui siamo stati il numero 1 nella soddisfazione del cliente per molti anni.\n• Ci fidiamo di te e ti diamo spazio. Con orari di lavoro annuali, almeno 5 settimane di vacanza e su richiesta anche l'acquisto di vacanza. Con modelli part-time e generoso ufficio di casa nell'ambito delle possibilità del lavoro, si rendono la vostra vita quotidiana in gran parte flessibile.\n• Valoriamo e premiamo il vostro lavoro – con un salario basato sul mercato, fino a 1.500 franchi quota annuale per i desideri personali e una generosa partecipazione all'assicurazione di base e aggiuntiva per voi e la vostra famiglia.\n• Vi offriamo prospettive. Con un generoso regolamento di formazione, sosteniamo il vostro sviluppo professionale e personale – per il vostro ruolo oggi e per i vostri obiettivi di domani.\n• Perché la salute è tutto. Con la nostra gestione della salute aziendale e le offerte specifiche per la regione, ci occupiamo del vostro benessere. E se si tratta altrimenti: 100% salario netto continuato pagamento.\n• Pensiamo a lungo termine. Con tre piani di risparmio, deduzione di coordinamento pensum-dipendente e benefici ben al di sopra del minimo legale, si garantisce bene per il vostro futuro.\nLoredana Bishat, HR Recruiting, è lieto di fornirvi informazioni.",
+        "en": "We are committed to health – because health is everything. We are committed to this, also as an employer. We are convinced: Only in a healthy working world do the best talents feel comfortable and move forward: professionally and personally. For that we give everything.\nThis is how you shape health\n\n• Contract management of the assigned collective agreements (daily sickness allowance, UVG and UVG-Z)\n• Risk analysis, premium calculation and preparation of offers and contract conditions according to the applicable guidelines and instructions\n• Examination of applications and preparation of policy and contract documents\n• Management of courts, commissions and debt\n• Contact for business consultants, brokers and agencies for complex inquiries\nThis sets you apart\n\n• Completed basic commercial education in the insurance sector with further training at the level of Federal Examination\n• VBV training available or willing to complete it as soon as possible\n• Several years of professional experience in the insurance industry are required\n• Flexible, responsible and resilient personality as well as exact and independent working methods distinguish you\n• Good IT knowledge and a pronounced figures flair\n• Stylistic German in Word and Writing\nWhy SWICA\n\n• We build on humanity. That is why we focus on openness, respect and trust in our everyday work. We take on responsibility and think in terms of solutions – together, for our customers. This is also why we have been number 1 in customer satisfaction for many years.\n• We trust you and give you space. With annual working hours, at least 5 weeks holidays and on request also holiday purchase. With part-time models and generous home office within the scope of the possibilities of the job, you make your everyday life largely flexible.\n• We value and reward your work – with a market-based wage, up to 1,500 francs annual fee for personal wishes and a generous participation in the basic and additional insurance for you and your family.\n• We offer you prospects. With a generous training regulations, we support your professional and personal development – for your role today and for your goals of tomorrow.\n• Because health is everything. With our company health management and region-specific offers, we take care of your well-being. And if it comes otherwise: 100% net wage continued payment.\n• We think long term. With three savings plans, pensum-dependent coordination deduction and benefits well above the legal minimum, you ensure good for your future.\nLoredana Bishat, HR Recruiting, is happy to provide you with information.",
+        "de": "Wir engagieren uns für die Gesundheit – weil Gesundheit alles ist. Dafür setzen wir uns ein, auch als Arbeitgeberin. Wir sind überzeugt: Nur in einer gesunden Arbeitswelt fühlen sich die besten Talente wohl und kommen weiter: beruflich wie persönlich. Dafür geben wir alles.\nSo gestaltest du Gesundheit mit\n\n• Vertragsseitige Bewirtschaftung der zugewiesenen Kollektivverträge (Krankentaggeld, UVG und UVG-Z)\n• Risikoanalyse, Prämienberechnung und Erstellung von Offerten und Vertragsbedingungen entlang der gültigen Richtlinien und Weisungen\n• Antragsprüfung und Erstellung von Policen- und Vertragsdokumenten\n• Courtagen-, Provisions- und Inkassobewirtschaftung\n• Ansprechpartner für Unternehmensberater, Makler und Agenturen bei komplexen Anfragen\nDas zeichnet dich aus\n\n• Abgeschlossene kaufmännische Grundausbildung im Versicherungswesen mit Weiterbildung auf Stufe Eidgenössische Prüfung\n• VBV-Ausbildung vorhanden oder Bereitschaft, diese raschmöglichst zu absolvieren\n• Mehrjährige Berufserfahrung in der Versicherungsbranche wird vorausgesetzt\n• Flexible, verantwortungsbewusste und belastbare Persönlichkeit sowie exakte und selbständige Arbeitsweise zeichnen dich aus\n• Gute EDV-Kenntnisse sowie ein ausgeprägtes Zahlenflair\n• Stilsicheres Deutsch in Wort und Schrift\nWarum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und auf Wunsch auch Ferienzukauf. Mit Teilzeitmodellen und grosszügigem Home Office im Rahmen der Möglichkeiten der Stelle gestaltest du deinen Alltag weitgehend flexibel.\n• Wir schätzen und honorieren deine Arbeit – mit einem marktgerechten Lohn, bis zu 1500 Franken Jahrespauschale für persönliche Wünsche und einer grosszügigen Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\nLoredana Bishat, HR Recruiting, gibt dir gerne Auskunft.",
+        "fr": "Nous sommes attachés à la santé – car la santé est tout. Nous nous y engageons, aussi en tant qu'employeur. Nous sommes convaincus : Ce n'est que dans un monde du travail sain que les meilleurs talents se sentent à l'aise et progressent : professionnellement et personnellement. Pour cela, nous donnons tout.\nVoilà comment vous façonnez la santé\n\n• Gestion contractuelle des conventions collectives attribuées (indemnité journalière de maladie, UVG et UVG-Z)\n• Analyse des risques, calcul de la prime et préparation des offres et des conditions contractuelles conformément aux lignes directrices et instructions applicables\n• Examen des demandes et préparation des documents de politique et de contrat\n• Gestion des tribunaux, commissions et dettes\n• Contact pour les consultants, courtiers et agences d'affaires pour les demandes complexes\nCela vous distingue\n\n• Achevé l'enseignement commercial de base dans le secteur des assurances avec une formation complémentaire au niveau de l'examen fédéral\n• Formation VBV disponible ou prêt à l'achever dès que possible\n• Plusieurs années d'expérience professionnelle dans le secteur de l'assurance sont nécessaires\n• Une personnalité flexible, responsable et résistante ainsi que des méthodes de travail précises et indépendantes vous distinguent\n• Bonne connaissance de l'informatique et des chiffres prononcés flair\n• L'allemand styliste dans la parole et l'écriture\nPourquoi SWICA\n\n• Nous bâtissons sur l'humanité. C'est pourquoi nous nous concentrons sur l'ouverture, le respect et la confiance dans notre travail quotidien. Nous assumons la responsabilité et pensons en termes de solutions – ensemble, pour nos clients. C'est aussi la raison pour laquelle nous sommes le numéro 1 en satisfaction client depuis de nombreuses années.\n• Nous vous faisons confiance et vous donnons de l'espace. Avec des heures de travail annuelles, au moins 5 semaines de vacances et sur demande achat de vacances. Avec des modèles à temps partiel et un bureau à domicile généreux dans le cadre des possibilités de l'emploi, vous rendez votre vie quotidienne largement flexible.\n• Nous apprécions et récompensons votre travail – avec un salaire basé sur le marché, jusqu'à 1.500 francs frais annuels pour les souhaits personnels et une participation généreuse à l'assurance de base et supplémentaire pour vous et votre famille.\n• Nous vous offrons des perspectives. Avec une réglementation de formation généreuse, nous soutenons votre développement professionnel et personnel – pour votre rôle aujourd'hui et pour vos objectifs de demain.\n• Parce que la santé est tout. Avec notre entreprise de gestion de la santé et des offres spécifiques à la région, nous prenons soin de votre bien-être. Et s'il en est autrement : 100% de salaire net continu.\n• Nous pensons à long terme. Avec trois régimes d'épargne, une déduction de coordination dépendante du capital-investissement et des avantages bien au-dessus du minimum légal, vous assurez le bien pour votre avenir.\nLoredana Bishat, Recrutement RH, est heureux de vous fournir des informations."
+      },
+      "needsRetranslation": false,
+      "location": "Winterthur",
+      "canton": "ZH",
+      "url": "https://jobs.swica.ch/offene-stellen/underwriter-unternehmensgeschaeft-alle/f9ff186b-22fa-48a3-888f-4409cd056563",
+      "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T11:17:53.351Z",
+      "addressLocality": "Winterthur",
+      "addressRegion": "ZH",
+      "streetAddress": "Zürcherstrasse 31",
+      "postalCode": "8400",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Assicurazioni",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-15",
+      "postedDate": "2026-09-15",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.swica.ch/offene-stellen/underwriter-unternehmensgeschaeft-alle/f9ff186b-22fa-48a3-888f-4409cd056563",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "underwriter-unternehmensgeschaft-alle-swica-winterthur"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "underwriter-unternehmensgeschaft-alle-swica-winterthur"
+        ],
+        "en": [
+          "underwriter-unternehmensgeschaft-alle-swica-winterthur"
+        ],
+        "fr": [
+          "underwriter-unternehmensgeschaft-alle-swica-winterthur"
+        ]
+      },
+      "firstSeenAt": "2026-09-19T23:06:33.723Z",
+      "salaryMin": 85000,
+      "salaryMax": 153000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 153000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-23T11:17:53.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +302,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/2aa8a610-024b-48e3-b95b-7355e65404c0",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:37.599Z",
+      "crawledAt": "2026-12-24T11:17:53.047Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "streetAddress": "Poststrasse 19",
@@ -253,21 +337,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:06:32.248Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 63000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 63000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:37.599Z",
+      "validThrough": "2027-01-23T11:17:53.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -302,7 +386,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/e359d94a-74c5-4318-b4d6-384af4898864",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:35.372Z",
+      "crawledAt": "2026-12-24T11:17:52.776Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Teufener Strasse 5",
@@ -337,21 +421,21 @@
         ]
       },
       "firstSeenAt": "2026-10-19T21:32:10.459Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 63000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 63000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:35.372Z",
+      "validThrough": "2027-01-23T11:17:52.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -386,7 +470,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/2c8577d6-f377-4610-8b8f-5d4c017936a0",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:33.581Z",
+      "crawledAt": "2026-12-24T11:17:52.506Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -427,21 +511,21 @@
         ]
       },
       "firstSeenAt": "2026-07-28T22:14:24.090Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:33.581Z",
+      "validThrough": "2027-01-23T11:17:52.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -476,7 +560,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/vertrauensarzt-alle/95012dfb-7904-4391-8b15-75bd962c2194",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:33.308Z",
+      "crawledAt": "2026-12-24T11:17:52.212Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -511,7 +595,7 @@
         ]
       },
       "firstSeenAt": "2026-11-13T09:38:59.788Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -519,13 +603,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:14:33.308Z",
+      "validThrough": "2027-02-11T11:17:52.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -560,7 +644,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/gesundheitsberater-mit-sehr-guten-deutsch-und-italienischkenntnissen-alle/52be5189-9535-4a84-997e-ec20c07be956",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:31.579Z",
+      "crawledAt": "2026-12-24T11:17:51.902Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -595,7 +679,7 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:28:24.381Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -603,13 +687,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T23:14:31.579Z",
+      "validThrough": "2027-02-14T11:17:51.902Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,7 +727,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/lehre-als-kauffrau-kaufmann-efz-kranken-und-sozialversicherungen-2027/1e97a654-4f8a-404c-ac7c-a27410f2c446",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:31.263Z",
+      "crawledAt": "2026-12-24T11:17:51.594Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Aeschenvorstadt 56",
@@ -726,7 +810,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T23:14:31.263Z",
+      "validThrough": "2027-03-01T11:17:51.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -760,7 +844,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/oberpsychologin-oberpsychologe-alle/145e4098-141a-4e62-8729-6cc699104999",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:29.535Z",
+      "crawledAt": "2026-12-24T11:17:51.322Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -802,21 +886,21 @@
         "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
       ],
       "firstSeenAt": "2026-12-04T09:42:02.683Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:14:29.535Z",
+      "validThrough": "2027-03-04T11:17:51.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -851,7 +935,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/bf74c189-1dac-40c5-83c0-a99efc73fa3f",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:29.233Z",
+      "crawledAt": "2026-12-24T11:17:51.020Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "streetAddress": "Hauptstrasse 63",
@@ -886,21 +970,21 @@
         ]
       },
       "firstSeenAt": "2026-12-04T09:42:02.210Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 63000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 63000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:14:29.233Z",
+      "validThrough": "2027-03-04T11:17:51.020Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -934,7 +1018,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/gestionnaire-sante-ambulatoire-tous/6ad22a73-7ac1-4e72-bad7-56c4723c26cc",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:14:25.145Z",
+      "crawledAt": "2026-12-24T11:17:50.749Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Boulevard de Grancy 39",
@@ -971,21 +1055,21 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:40:30.413Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 67000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 67000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T23:14:25.145Z",
+      "validThrough": "2027-03-07T11:17:50.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1019,7 +1103,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/gestionnaire-sante-stationnaire-tous/c92dc608-74cb-4efb-abb8-5d438b8fac42",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:14:23.686Z",
+      "crawledAt": "2026-12-24T11:17:50.449Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Boulevard de Grancy 39",
@@ -1050,21 +1134,21 @@
         ]
       },
       "firstSeenAt": "2026-08-19T10:15:49.785Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 91500,
+      "salaryMax": 147500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 91500,
+          "maxValue": 147500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T23:14:23.686Z",
+      "validThrough": "2027-03-07T11:17:50.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1099,7 +1183,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/sachbearbeiter-fallmanagement-krankentaggeld-alle/c9d6deb6-0230-440e-8ee5-65217a7b9b64",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:21.636Z",
+      "crawledAt": "2026-12-24T11:17:50.124Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Teufener Strasse 5",
@@ -1151,21 +1235,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T12:28:43.367Z",
-      "salaryMin": 62000,
-      "salaryMax": 103000,
+      "salaryMin": 66500,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 103000,
+          "minValue": 66500,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T23:14:21.636Z",
+      "validThrough": "2027-03-10T11:17:50.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1200,7 +1284,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenbetreuer-alle/b50ca7ed-a682-47aa-b37e-34772a103ff5",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:19.538Z",
+      "crawledAt": "2026-12-24T11:17:49.810Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zollstrasse 42",
@@ -1254,21 +1338,21 @@
         ]
       },
       "firstSeenAt": "2026-10-30T09:39:47.552Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-12T23:14:19.538Z",
+      "validThrough": "2027-03-12T11:17:49.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1303,7 +1387,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-alle/038210e7-f73d-4312-a6a0-ad5ab9cd94f2",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:19.244Z",
+      "crawledAt": "2026-12-24T11:17:49.520Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "streetAddress": "Aarbergstrasse 121",
@@ -1369,21 +1453,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T10:52:07.720Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T23:14:19.244Z",
+      "validThrough": "2027-03-14T11:17:49.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1418,7 +1502,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/apprendistato-come-impiegata-impiegato-di-commercio-afc-assicurazioni-sociali-e-malattia-2027/c0f262bc-ccb6-4b52-b5f4-ae8987c2fc63",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T23:14:18.931Z",
+      "crawledAt": "2026-12-24T11:17:49.221Z",
       "addressLocality": "Bellinzona",
       "addressRegion": "TI",
       "streetAddress": "Viale Stazione 28a",
@@ -1475,7 +1559,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T23:14:18.931Z",
+      "validThrough": "2027-03-14T11:17:49.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1510,7 +1594,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-aussendienst-quereinstieg-moeglich-alle/55b1e6d0-26fb-4f62-a19f-7afd6da687dd",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:16.677Z",
+      "crawledAt": "2026-12-24T11:17:48.846Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Hirschengraben",
@@ -1545,21 +1629,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:24:52.097Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:14:16.677Z",
+      "validThrough": "2027-03-16T11:17:48.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1593,7 +1677,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-retention-vertriebsunterstuetzung-alle/54e506a9-fe54-4d8d-9873-321e82311fe6",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:16.377Z",
+      "crawledAt": "2026-12-24T11:17:48.549Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Aeschenplatz",
@@ -1628,21 +1712,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T10:45:29.614Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 68500,
+      "salaryMax": 110500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 68500,
+          "maxValue": 110500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:14:16.377Z",
+      "validThrough": "2027-03-21T11:17:48.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1677,7 +1761,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/arzt-aerztin-telemedizin-alle/1425ce57-700e-457d-9d2f-12c43314fe3d",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:12.560Z",
+      "crawledAt": "2026-12-24T11:17:48.240Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Zürcherstrasse 31",
@@ -1712,7 +1796,7 @@
         ]
       },
       "firstSeenAt": "2026-12-22T11:47:07.613Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1720,13 +1804,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T23:14:12.560Z",
+      "validThrough": "2027-03-22T11:17:48.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1761,7 +1845,7 @@
       "url": "https://jobs.swica.ch/offene-stellen/kundenberater-aussendienst-quereinstieg-moeglich-alle/19f9b876-b657-4af6-a4f2-8c2783e59533",
       "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:10.588Z",
+      "crawledAt": "2026-12-24T11:17:47.934Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "streetAddress": "Aarbergstrasse 121",
@@ -1803,225 +1887,22 @@
         ]
       },
       "firstSeenAt": "2026-10-21T09:23:02.029Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T23:14:10.588Z",
+      "validThrough": "2027-03-22T11:17:47.934Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "swica-22f0ed36fc6b",
-      "slug": "underwriter-corporate-business-tutti-swica-gesundheitsorganisation-winterthur",
-      "slugByLocale": {
-        "it": "underwriter-corporate-business-tutti-swica-gesundheitsorganisation-winterthur",
-        "en": "underwriter-corporate-business-all-swica-gesundheitsorganisation-winterthur",
-        "de": "underwriter-unternehmensgeschaft-alle-swica-winterthur",
-        "fr": "societes-d-assurances-tous-swica-gesundheitsorganisation-winterthur"
-      },
-      "company": "SWICA Gesundheitsorganisation",
-      "companyKey": "swica",
-      "companyDomain": "swica.ch",
-      "title": "Underwriter Unternehmensgeschäft (alle)",
-      "titleByLocale": {
-        "it": "Underwriter Corporate Business (tutti)",
-        "en": "Underwriter Corporate Business (all)",
-        "de": "Underwriter Unternehmensgeschäft (alle)",
-        "fr": "Sociétés d'assurances (tous)"
-      },
-      "description": "Wir engagieren uns für die Gesundheit – weil Gesundheit alles ist. Dafür setzen wir uns ein, auch als Arbeitgeberin. Wir sind überzeugt: Nur in einer gesunden Arbeitswelt fühlen sich die besten Talente wohl und kommen weiter: beruflich wie persönlich. Dafür geben wir alles.\n So gestaltest du Gesundheit mit\n\n• Vertragsseitige Bewirtschaftung der zugewiesenen Kollektivverträge (Krankentaggeld, UVG und UVG-Z)\n• Risikoanalyse, Prämienberechnung und Erstellung von Offerten und Vertragsbedingungen entlang der gültigen Richtlinien und Weisungen\n• Antragsprüfung und Erstellung von Policen- und Vertragsdokumenten\n• Courtagen-, Provisions- und Inkassobewirtschaftung\n• Ansprechpartner für Unternehmensberater, Makler und Agenturen bei komplexen Anfragen\n Das zeichnet dich aus\n\n• Abgeschlossene kaufmännische Grundausbildung im Versicherungswesen mit Weiterbildung auf Stufe Eidgenössische Prüfung\n• VBV-Ausbildung vorhanden oder Bereitschaft, diese raschmöglichst zu absolvieren\n• Mehrjährige Berufserfahrung in der Versicherungsbranche wird vorausgesetzt\n• Flexible, verantwortungsbewusste und belastbare Persönlichkeit sowie exakte und selbständige Arbeitsweise zeichnen dich aus\n• Gute EDV-Kenntnisse sowie ein ausgeprägtes Zahlenflair\n• Stilsicheres Deutsch in Wort und Schrift\n Warum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und auf Wunsch auch Ferienzukauf. Mit Teilzeitmodellen und grosszügigem Home Office im Rahmen der Möglichkeiten der Stelle gestaltest du deinen Alltag weitgehend flexibel.\n• Wir schätzen und honorieren deine Arbeit – mit einem marktgerechten Lohn, bis zu 1500 Franken Jahrespauschale für persönliche Wünsche und einer grosszügigen Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\n Loredana Bishat, HR Recruiting, gibt dir gerne Auskunft.",
-      "descriptionByLocale": {
-        "it": "Siamo impegnati nella salute – perché la salute è tutto. Ci impegniamo a questo, anche come datore di lavoro. Siamo convinti: Solo in un mondo di lavoro sano i migliori talenti si sentono a proprio agio e vanno avanti: professionalmente e personalmente. Per questo diamo tutto.\nQuesto è il modo in cui si forma la salute\n\n• Gestione del contratto degli accordi collettivi assegnati (indennità giornaliera di malattia, UVG e UVG-Z)\n• Analisi del rischio, calcolo premium e preparazione delle offerte e condizioni contrattuali secondo le linee guida e le istruzioni applicabili\n• Esame delle domande e preparazione dei documenti politici e contrattuali\n• Gestione di tribunali, commissioni e debiti\n• Contatto per consulenti aziendali, broker e agenzie per indagini complesse\nQuesto ti distingue\n\n• Completata l'istruzione commerciale di base nel settore assicurativo con ulteriore formazione a livello di esame federale\n• Formazione VBV disponibile o disposta a completarlo il prima possibile\n• Diversi anni di esperienza professionale nel settore assicurativo sono richiesti\n• Personalità flessibile, responsabile e resiliente, nonché metodi di lavoro precisi e indipendenti ti distinguono\n• Buona conoscenza dell'IT e una marcata sfumatura\n• Tedesco stilistico in Parola e scrittura\nPerché SWICA\n\n• Costruiamo sull'umanità. Ecco perché ci concentriamo sull'apertura, il rispetto e la fiducia nel nostro lavoro quotidiano. Ci assumiamo la responsabilità e pensiamo in termini di soluzioni – insieme, per i nostri clienti. Questo è anche il motivo per cui siamo stati il numero 1 nella soddisfazione del cliente per molti anni.\n• Ci fidiamo di te e ti diamo spazio. Con orari di lavoro annuali, almeno 5 settimane di vacanza e su richiesta anche l'acquisto di vacanza. Con modelli part-time e generoso ufficio di casa nell'ambito delle possibilità del lavoro, si rendono la vostra vita quotidiana in gran parte flessibile.\n• Valoriamo e premiamo il vostro lavoro – con un salario basato sul mercato, fino a 1.500 franchi quota annuale per i desideri personali e una generosa partecipazione all'assicurazione di base e aggiuntiva per voi e la vostra famiglia.\n• Vi offriamo prospettive. Con un generoso regolamento di formazione, sosteniamo il vostro sviluppo professionale e personale – per il vostro ruolo oggi e per i vostri obiettivi di domani.\n• Perché la salute è tutto. Con la nostra gestione della salute aziendale e le offerte specifiche per la regione, ci occupiamo del vostro benessere. E se si tratta altrimenti: 100% salario netto continuato pagamento.\n• Pensiamo a lungo termine. Con tre piani di risparmio, deduzione di coordinamento pensum-dipendente e benefici ben al di sopra del minimo legale, si garantisce bene per il vostro futuro.\nLoredana Bishat, HR Recruiting, è lieto di fornirvi informazioni.",
-        "en": "We are committed to health – because health is everything. We are committed to this, also as an employer. We are convinced: Only in a healthy working world do the best talents feel comfortable and move forward: professionally and personally. For that we give everything.\nThis is how you shape health\n\n• Contract management of the assigned collective agreements (daily sickness allowance, UVG and UVG-Z)\n• Risk analysis, premium calculation and preparation of offers and contract conditions according to the applicable guidelines and instructions\n• Examination of applications and preparation of policy and contract documents\n• Management of courts, commissions and debt\n• Contact for business consultants, brokers and agencies for complex inquiries\nThis sets you apart\n\n• Completed basic commercial education in the insurance sector with further training at the level of Federal Examination\n• VBV training available or willing to complete it as soon as possible\n• Several years of professional experience in the insurance industry are required\n• Flexible, responsible and resilient personality as well as exact and independent working methods distinguish you\n• Good IT knowledge and a pronounced figures flair\n• Stylistic German in Word and Writing\nWhy SWICA\n\n• We build on humanity. That is why we focus on openness, respect and trust in our everyday work. We take on responsibility and think in terms of solutions – together, for our customers. This is also why we have been number 1 in customer satisfaction for many years.\n• We trust you and give you space. With annual working hours, at least 5 weeks holidays and on request also holiday purchase. With part-time models and generous home office within the scope of the possibilities of the job, you make your everyday life largely flexible.\n• We value and reward your work – with a market-based wage, up to 1,500 francs annual fee for personal wishes and a generous participation in the basic and additional insurance for you and your family.\n• We offer you prospects. With a generous training regulations, we support your professional and personal development – for your role today and for your goals of tomorrow.\n• Because health is everything. With our company health management and region-specific offers, we take care of your well-being. And if it comes otherwise: 100% net wage continued payment.\n• We think long term. With three savings plans, pensum-dependent coordination deduction and benefits well above the legal minimum, you ensure good for your future.\nLoredana Bishat, HR Recruiting, is happy to provide you with information.",
-        "de": "Wir engagieren uns für die Gesundheit – weil Gesundheit alles ist. Dafür setzen wir uns ein, auch als Arbeitgeberin. Wir sind überzeugt: Nur in einer gesunden Arbeitswelt fühlen sich die besten Talente wohl und kommen weiter: beruflich wie persönlich. Dafür geben wir alles.\nSo gestaltest du Gesundheit mit\n\n• Vertragsseitige Bewirtschaftung der zugewiesenen Kollektivverträge (Krankentaggeld, UVG und UVG-Z)\n• Risikoanalyse, Prämienberechnung und Erstellung von Offerten und Vertragsbedingungen entlang der gültigen Richtlinien und Weisungen\n• Antragsprüfung und Erstellung von Policen- und Vertragsdokumenten\n• Courtagen-, Provisions- und Inkassobewirtschaftung\n• Ansprechpartner für Unternehmensberater, Makler und Agenturen bei komplexen Anfragen\nDas zeichnet dich aus\n\n• Abgeschlossene kaufmännische Grundausbildung im Versicherungswesen mit Weiterbildung auf Stufe Eidgenössische Prüfung\n• VBV-Ausbildung vorhanden oder Bereitschaft, diese raschmöglichst zu absolvieren\n• Mehrjährige Berufserfahrung in der Versicherungsbranche wird vorausgesetzt\n• Flexible, verantwortungsbewusste und belastbare Persönlichkeit sowie exakte und selbständige Arbeitsweise zeichnen dich aus\n• Gute EDV-Kenntnisse sowie ein ausgeprägtes Zahlenflair\n• Stilsicheres Deutsch in Wort und Schrift\nWarum SWICA\n\n• Wir bauen auf Menschlichkeit. Darum stellen wir in unserem Arbeitsalltag Offenheit, Respekt und Vertrauen ins Zentrum. Dabei packen wir an, übernehmen Verantwortung und denken in Lösungen – zusammen, für unsere Kundinnen und Kunden. Auch deshalb sind wir seit vielen Jahren die Nummer 1 in der Kundenzufriedenheit.\n• Wir vertrauen dir und geben dir Raum. Mit Jahresarbeitszeit, mindestens 5 Wochen Ferien und auf Wunsch auch Ferienzukauf. Mit Teilzeitmodellen und grosszügigem Home Office im Rahmen der Möglichkeiten der Stelle gestaltest du deinen Alltag weitgehend flexibel.\n• Wir schätzen und honorieren deine Arbeit – mit einem marktgerechten Lohn, bis zu 1500 Franken Jahrespauschale für persönliche Wünsche und einer grosszügigen Beteiligung an der Grund- und Zusatzversicherung für dich und deine Familie.\n• Wir bieten dir Perspektiven. Mit einem grosszügigen Weiterbildungsreglement unterstützen wir deine berufliche und persönliche Entwicklung – für deine heutige Rolle und für deine Ziele von morgen.\n• Weil Gesundheit alles ist. Mit unserem betrieblichen Gesundheitsmanagement und regionenspezifischen Angeboten kümmern wir uns um dein Wohlbefinden. Und falls es doch anders kommt: 100% Nettolohn-Fortzahlung.\n• Wir denken langfristig. Mit drei Sparplänen, pensumsabhängigem Koordinationsabzug und Leistungen deutlich über dem gesetzlichen Minimum sorgst du gut für deine Zukunft vor.\nLoredana Bishat, HR Recruiting, gibt dir gerne Auskunft.",
-        "fr": "Nous sommes attachés à la santé – car la santé est tout. Nous nous y engageons, aussi en tant qu'employeur. Nous sommes convaincus : Ce n'est que dans un monde du travail sain que les meilleurs talents se sentent à l'aise et progressent : professionnellement et personnellement. Pour cela, nous donnons tout.\nVoilà comment vous façonnez la santé\n\n• Gestion contractuelle des conventions collectives attribuées (indemnité journalière de maladie, UVG et UVG-Z)\n• Analyse des risques, calcul de la prime et préparation des offres et des conditions contractuelles conformément aux lignes directrices et instructions applicables\n• Examen des demandes et préparation des documents de politique et de contrat\n• Gestion des tribunaux, commissions et dettes\n• Contact pour les consultants, courtiers et agences d'affaires pour les demandes complexes\nCela vous distingue\n\n• Achevé l'enseignement commercial de base dans le secteur des assurances avec une formation complémentaire au niveau de l'examen fédéral\n• Formation VBV disponible ou prêt à l'achever dès que possible\n• Plusieurs années d'expérience professionnelle dans le secteur de l'assurance sont nécessaires\n• Une personnalité flexible, responsable et résistante ainsi que des méthodes de travail précises et indépendantes vous distinguent\n• Bonne connaissance de l'informatique et des chiffres prononcés flair\n• L'allemand styliste dans la parole et l'écriture\nPourquoi SWICA\n\n• Nous bâtissons sur l'humanité. C'est pourquoi nous nous concentrons sur l'ouverture, le respect et la confiance dans notre travail quotidien. Nous assumons la responsabilité et pensons en termes de solutions – ensemble, pour nos clients. C'est aussi la raison pour laquelle nous sommes le numéro 1 en satisfaction client depuis de nombreuses années.\n• Nous vous faisons confiance et vous donnons de l'espace. Avec des heures de travail annuelles, au moins 5 semaines de vacances et sur demande achat de vacances. Avec des modèles à temps partiel et un bureau à domicile généreux dans le cadre des possibilités de l'emploi, vous rendez votre vie quotidienne largement flexible.\n• Nous apprécions et récompensons votre travail – avec un salaire basé sur le marché, jusqu'à 1.500 francs frais annuels pour les souhaits personnels et une participation généreuse à l'assurance de base et supplémentaire pour vous et votre famille.\n• Nous vous offrons des perspectives. Avec une réglementation de formation généreuse, nous soutenons votre développement professionnel et personnel – pour votre rôle aujourd'hui et pour vos objectifs de demain.\n• Parce que la santé est tout. Avec notre entreprise de gestion de la santé et des offres spécifiques à la région, nous prenons soin de votre bien-être. Et s'il en est autrement : 100% de salaire net continu.\n• Nous pensons à long terme. Avec trois régimes d'épargne, une déduction de coordination dépendante du capital-investissement et des avantages bien au-dessus du minimum légal, vous assurez le bien pour votre avenir.\nLoredana Bishat, Recrutement RH, est heureux de vous fournir des informations."
-      },
-      "needsRetranslation": false,
-      "location": "Winterthur",
-      "canton": "ZH",
-      "url": "https://jobs.swica.ch/offene-stellen/underwriter-unternehmensgeschaeft-alle/f9ff186b-22fa-48a3-888f-4409cd056563",
-      "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:01.519Z",
-      "addressLocality": "Winterthur",
-      "addressRegion": "ZH",
-      "streetAddress": "Zürcherstrasse 31",
-      "postalCode": "8400",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Assicurazioni",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-15",
-      "postedDate": "2026-09-15",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.swica.ch/offene-stellen/underwriter-unternehmensgeschaeft-alle/f9ff186b-22fa-48a3-888f-4409cd056563",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "underwriter-unternehmensgeschaft-alle-swica-winterthur"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "underwriter-unternehmensgeschaft-alle-swica-winterthur"
-        ],
-        "en": [
-          "underwriter-unternehmensgeschaft-alle-swica-winterthur"
-        ],
-        "fr": [
-          "underwriter-unternehmensgeschaft-alle-swica-winterthur"
-        ]
-      },
-      "firstSeenAt": "2026-09-19T23:06:33.723Z",
-      "salaryMin": 79000,
-      "salaryMax": 131000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 131000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:46:01.519Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T23:14:55.301Z"
-    },
-    {
-      "id": "swica-840ec7e4c5d4",
-      "slug": "apprendistato-di-impiegata-impiegato-di-commercio-cfp-assicurazioni-malattia-e-sociali-2027-swica",
-      "slugByLocale": {
-        "it": "apprendistato-di-impiegata-impiegato-di-commercio-cfp-assicurazioni-malattia-e-sociali-2027-swica",
-        "en": "apprenticeship-as-business-professional-efz-health-and-social-insurance-2027-swica-gesundheitsorganisation-bern",
-        "de": "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
-        "fr": "apprenti-e-en-commerce-efz-assurances-maladie-et-sociales-2027-swica-gesundheitsorganisation-bern"
-      },
-      "company": "SWICA Gesundheitsorganisation",
-      "companyKey": "swica",
-      "companyDomain": "swica.ch",
-      "title": "Lehre als Kauffrau/Kaufmann EFZ \"Kranken- und Sozialversicherungen\", 2027",
-      "titleByLocale": {
-        "it": "Apprendistato di impiegata/impiegato di commercio CFP «assicurazioni malattia e sociali», 2027",
-        "en": "Apprenticeship as Business Professional EFZ \"Health and Social Insurance\", 2027",
-        "de": "Lehre als Kauffrau/Kaufmann EFZ \"Kranken- und Sozialversicherungen\", 2027",
-        "fr": "Apprenti(e) en commerce EFZ « assurances maladie et sociales », 2027"
-      },
-      "description": "Tschüss Schule, hallo Berufswelt. Oder noch besser: Hallo SWICA! Wir bilden fürs Leben gern junge Menschen wie dich aus. Darum legen wir uns so richtig ins Zeug, um dir den Start ins Berufsleben einfach zu machen. Von der Einführungswoche bis zur Lehrabschlussprüfung: Das packen wir gemeinsam!\n Was du bei uns lernst und machst\n\n• Du kümmerst dich um sämtliche Kundenanfragen (am Schalter, telefonisch oder per Mail)\n• Du weisst, welche Leistungen von der Versicherung übernommen werden\n• Du erkennst die Zusammenhänge zwischen den Sozialversicherungen\n• Du lernst die verschiedenen Gesetze und Verordnungen kennen\n• Du betreust Kundendossiers und pflegst die Daten\n Was du mitbringst\n\n• Gute Leistungen in allen Hauptfächern (D/F/E/M) der höchsten Volksschulstufe oder des 10. Schuljahres (Noten 4.5 oder höher)\n• Beim Multicheck Wirtschaft und Administration erreichst du mindestens 50 Punkte\n• Du interessierst dich für die Themen Versicherungen und Gesundheitswesen\n• Du bist zuverlässig, freundlich und kommunikativ und hast Freude am Kontakt mit Menschen\n• Du hast ein sicheres und gepflegtes Auftreten und angenehme Umgangsformen\n• Du hast Talent im Umgang mit Zahlen und verfügst über eine rasche Auffassungsgabe\n Warum SWICA\n\n• Optimal ins Berufsleben starten: In der Einführungswoche die ganze SWICA und deine Mitlernenden kennenlernen.\n• Ein gut durchdachtes Ausbildungsprogramm mit viel Abwechslung und Einblicken in verschiedene Abteilungen und Bereiche.\n• Berufsbildnerinnen und Berufsbildner, die dich kompetent begleiten und auch mit Rat und Tat unterstützen.\n• Interne Branchenkunde, damit du den Schritt von der Theorie zur Praxis schon früh schaffst und \"richtig\" mitarbeiten kannst.\n• Interessante Möglichkeiten für die Zeit nach deinem erfolgreichen Lehrabschluss – Fremdsprachenaufenthalt inklusive.\n• Ein starker Teamgeist unter den rund 60 Mitlernenden (KV und IT) und in der ganzen SWICA – du bist vom ersten Tag an mit allen per Du.\n Danielle Grimm, Verantwortliche Fachbereich Berufsbildung, gibt dir gerne Auskunft.",
-      "descriptionByLocale": {
-        "it": "Addio scuola, ciao mondo professionale. O meglio ancora: Ciao SWICA! Amiamo formare i giovani come te per la vita. Ecco perché facciamo davvero tutto il possibile per facilitarti l'inizio della tua vita professionale. Dalla settimana introduttiva all'esame finale di apprendistato: possiamo farlo insieme!\n\nCosa impari e fai con noi\n\n- Ti prendi cura di tutte le richieste dei clienti (allo sportello, per telefono o via e-mail)\n- Sapete quali servizi sono coperti dall'assicurazione\n- Riconoscete i collegamenti tra le assicurazioni sociali\n- Imparerai a conoscere le diverse leggi e regolamenti\n- Gestisci i dossier dei clienti e mantieni i dati\n\nCosa porti\n\n- Buone prestazioni in tutte le materie principali (D/F/E/M) del livello più alto della scuola elementare o della decima classe (classi 4.5 o superiori)\n- Conseguirai almeno 50 punti nel Multicheck Economia e Amministrazione\n- Ti interessano i temi delle assicurazioni e della sanità\n- Sei affidabile, amichevole e comunicativo e ti piace il contatto con le persone\n- Hai un comportamento sicuro e ben curato e modi piacevoli\n- Hai un talento nel gestire i numeri e hai una rapida comprensione\n\nPerché SWICA\n\n- Iniziate nel migliore dei modi la vostra vita professionale: conoscete tutta SWICA e i vostri compagni di apprendistato durante la settimana introduttiva.\n- Un programma di formazione ben pensato con molta varietà e approfondimenti su diversi dipartimenti e aree.\n- Formatori professionali che vi accompagneranno con competenza e vi supporteranno con consigli e sostegno.\n- Conoscenza interna del settore in modo da poter passare presto dalla teoria alla pratica ed essere in grado di lavorare “correttamente”.\n- Opportunità interessanti per il periodo successivo al completamento con successo del tuo apprendistato, incluso un soggiorno linguistico.\n- Un forte spirito di squadra tra i circa 60 colleghi apprendisti (commerciali e informatici) e in tutta SWICA: siete per nome con tutti fin dal primo giorno.\n\nDanielle Grimm, responsabile del dipartimento di formazione professionale, sarà lieta di fornirvi informazioni.",
-        "en": "Goodbye school, hello professional world. Or even better: Hello SWICA! We love training young people like you for life. That's why we really do everything we can to make it easy for you to start your professional life. From the introductory week to the final apprenticeship exam: we can do it together!\n\nWhat you learn and do with us\n\n- You take care of all customer inquiries (at the counter, by phone or by email)\n- You know which services are covered by the insurance\n- You recognize the connections between social insurance\n- You will get to know the different laws and regulations\n- You manage customer dossiers and maintain the data\n\nWhat you bring with you\n\n- Good performance in all main subjects (D/F/E/M) at the highest elementary school level or the 10th school year (grades 4.5 or higher)\n- You will achieve at least 50 points in the Multicheck Economics and Administration\n- You are interested in the topics of insurance and healthcare\n- You are reliable, friendly and communicative and enjoy contact with people\n- You have a confident and well-groomed demeanor and pleasant manners\n- You have a talent for dealing with numbers and have a quick comprehension\n\nWhy SWICA\n\n- Get the best possible start to your professional life: Get to know the whole of SWICA and your fellow apprentices during the introductory week.\n- A well-thought-out training program with a lot of variety and insights into different departments and areas.\n- Vocational trainers who will accompany you competently and support you with advice and support.\n- Internal industry knowledge so that you can make the step from theory to practice early on and be able to work “properly”.\n- Interesting opportunities for the time after you have successfully completed your apprenticeship - including a foreign language stay.\n- A strong team spirit among the around 60 fellow trainees (commercial and IT) and throughout SWICA - you are on a first-name basis with everyone from day one.\n\nDanielle Grimm, responsible for the vocational training department, will be happy to provide you with information.",
-        "de": "Tschüss Schule, hallo Berufswelt. Oder noch besser: Hallo SWICA! Wir bilden fürs Leben gern junge Menschen wie dich aus. Darum legen wir uns so richtig ins Zeug, um dir den Start ins Berufsleben einfach zu machen. Von der Einführungswoche bis zur Lehrabschlussprüfung: Das packen wir gemeinsam!\nWas du bei uns lernst und machst\n\n• Du kümmerst dich um sämtliche Kundenanfragen (am Schalter, telefonisch oder per Mail)\n• Du weisst, welche Leistungen von der Versicherung übernommen werden\n• Du erkennst die Zusammenhänge zwischen den Sozialversicherungen\n• Du lernst die verschiedenen Gesetze und Verordnungen kennen\n• Du betreust Kundendossiers und pflegst die Daten\nWas du mitbringst\n\n• Gute Leistungen in allen Hauptfächern (D/F/E/M) der höchsten Volksschulstufe oder des 10. Schuljahres (Noten 4.5 oder höher)\n• Beim Multicheck Wirtschaft und Administration erreichst du mindestens 50 Punkte\n• Du interessierst dich für die Themen Versicherungen und Gesundheitswesen\n• Du bist zuverlässig, freundlich und kommunikativ und hast Freude am Kontakt mit Menschen\n• Du hast ein sicheres und gepflegtes Auftreten und angenehme Umgangsformen\n• Du hast Talent im Umgang mit Zahlen und verfügst über eine rasche Auffassungsgabe\nWarum SWICA\n\n• Optimal ins Berufsleben starten: In der Einführungswoche die ganze SWICA und deine Mitlernenden kennenlernen.\n• Ein gut durchdachtes Ausbildungsprogramm mit viel Abwechslung und Einblicken in verschiedene Abteilungen und Bereiche.\n• Berufsbildnerinnen und Berufsbildner, die dich kompetent begleiten und auch mit Rat und Tat unterstützen.\n• Interne Branchenkunde, damit du den Schritt von der Theorie zur Praxis schon früh schaffst und \"richtig\" mitarbeiten kannst.\n• Interessante Möglichkeiten für die Zeit nach deinem erfolgreichen Lehrabschluss – Fremdsprachenaufenthalt inklusive.\n• Ein starker Teamgeist unter den rund 60 Mitlernenden (KV und IT) und in der ganzen SWICA – du bist vom ersten Tag an mit allen per Du.\nDanielle Grimm, Verantwortliche Fachbereich Berufsbildung, gibt dir gerne Auskunft.",
-        "fr": "Adieu l’école, bonjour le monde professionnel. Ou encore mieux : bonjour SWICA ! Nous aimons former des jeunes comme vous pour la vie. C'est pourquoi nous mettons tout en œuvre pour vous faciliter le démarrage de votre vie professionnelle. De la semaine d'initiation à l'examen final d'apprentissage : nous pouvons le faire ensemble !\n\nCe que vous apprenez et faites avec nous\n\n- Vous vous occupez de toutes les demandes des clients (au comptoir, par téléphone ou par email)\n- Vous savez quels services sont couverts par l'assurance\n- Vous reconnaissez les liens entre l'assurance sociale\n- Vous apprendrez à connaître les différentes lois et réglementations\n- Vous gérez les dossiers clients et maintenez les données\n\nCe que vous apportez avec vous\n\n- Bonne performance dans toutes les matières principales (D/F/E/M) au niveau élémentaire le plus élevé ou en 10e année scolaire (niveaux 4,5 ou plus)\n- Vous obtiendrez au moins 50 points dans le Multicheck Economics and Administration\n- Vous êtes intéressé par les thèmes de l'assurance et de la santé\n- Vous êtes fiable, sympathique et communicatif et aimez le contact avec les gens\n- Vous avez une attitude confiante et soignée et des manières agréables\n- Vous avez un talent pour gérer les chiffres et avez une compréhension rapide\n\nPourquoi SWICA\n\n- Démarrez votre vie professionnelle dans les meilleures conditions: découvrez SWICA et vos camarades apprentis au cours de la semaine d'introduction.\n- Un programme de formation bien pensé avec beaucoup de variété et un aperçu des différents départements et domaines.\n- Des formateurs professionnels qui vous accompagneront avec compétence et vous soutiendront avec conseils et accompagnement.\n- Connaissance interne du secteur afin que vous puissiez passer très tôt de la théorie à la pratique et être capable de travailler « correctement ».\n- Des opportunités intéressantes pour la période après la réussite de votre apprentissage - y compris un séjour de langue étrangère.\n- Un fort esprit d'équipe parmi les quelque 60 collègues stagiaires (commerciaux et informatiques) et au sein de SWICA - vous êtes en contact avec tout le monde dès le premier jour.\n\nDanielle Grimm, responsable du département de formation professionnelle, se fera un plaisir de vous renseigner."
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.swica.ch/offene-stellen/lehre-als-kauffrau-kaufmann-efz-kranken-und-sozialversicherungen-2027/7edac4ae-8a36-4d07-acb7-482d4bb66657",
-      "source": "SWICA Dedicated Parser (Prospective careercenter + JobPosting JSON-LD)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:06:35.829Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "streetAddress": "Hirschengraben 8",
-      "postalCode": "3004",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "finance",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-01",
-      "postedDate": "2026-12-01",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.swica.ch/offene-stellen/lehre-als-kauffrau-kaufmann-efz-kranken-und-sozialversicherungen-2027/7edac4ae-8a36-4d07-acb7-482d4bb66657",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Almeno 50 punti al Multicheck Economia e amministrazione",
-          "Interesse per i temi delle assicurazioni e del settore sanitario",
-          "Affidabile, cordiale e comunicativo, con piacere nel contatto con le persone",
-          "Contegno sicuro e curato e modi.gradevoli",
-          "Talento nel trattamento dei numeri e rapida capacità di comprensione"
-        ],
-        "en": [
-          "At least 50 points in the Multicheck Economy and Administration test",
-          "Interest in the topics of insurance and healthcare",
-          "Reliable, friendly and communicative, with enjoyment of contact with people",
-          "Confident, polished appearance and pleasant manners",
-          "Talent for working with numbers and a quick grasp of things"
-        ],
-        "fr": [
-          "Au moins 50 points au Multicheck Économie et administration",
-          "Intérêt pour les thèmes des assurances et du secteur de la santé",
-          "Fiable, aimable et communicatif, avec plaisir au contact des personnes",
-          "Allure sûre et soignée et manières agréables",
-          "Talent dans le traitement des chiffres et compréhension rapide"
-        ]
-      },
-      "previousSlugs": [
-        "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
-        "apprendistato-come-kauffrau-kaufmann-cfc-kranken-e-sozialversicherungen-2027-swica-gesundheitsorganisation-bern",
-        "apprendistato-come-kauffrau-kaufmann-cfc-kranken-e-sozialversicherungen-2027-swica-gesundheitsorganisation-bern-19ebaf4b7f",
-        "apprentissage-d-employee-employe-de-commerce-cfc-assurances-maladie-et-assurances-sociales-2027-swica",
-        "apprendistato-come-impiegata-o-di-commercio-afc-assicurazioni-malattia-e-sociali-2027-swica-gesundheitsorganisation-bern",
-        "apprenticeship-as-a-commercial-employee-efz-health-and-social-insurance-2027-swica-gesundheitsorganisation-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
-          "apprendistato-come-kauffrau-kaufmann-cfc-kranken-e-sozialversicherungen-2027-swica-gesundheitsorganisation-bern",
-          "apprendistato-come-kauffrau-kaufmann-cfc-kranken-e-sozialversicherungen-2027-swica-gesundheitsorganisation-bern-19ebaf4b7f",
-          "apprendistato-come-impiegata-o-di-commercio-afc-assicurazioni-malattia-e-sociali-2027-swica-gesundheitsorganisation-bern"
-        ],
-        "en": [
-          "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
-          "apprenticeship-as-a-commercial-employee-efz-health-and-social-insurance-2027-swica-gesundheitsorganisation-bern"
-        ],
-        "fr": [
-          "lehre-als-kauffrau-kaufmann-efz-34-kranken-und-sozialversicherungen-34-2027-swica-bern",
-          "apprentissage-d-employee-employe-de-commerce-cfc-assurances-maladie-et-assurances-sociales-2027-swica"
-        ]
-      },
-      "firstSeenAt": "2026-07-07T22:19:02.125Z",
-      "salaryMin": 10000,
-      "salaryMax": 18200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 10000,
-          "maxValue": 18200,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T23:06:35.829Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:46:02.374Z"
     }
   ]
 }

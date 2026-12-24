@@ -85,7 +85,7 @@ const STREET_END_RE = new RegExp(String.raw`${STREET}[^,–]*?\d+\s?[A-Za-z]?(?:
  * French contact lines, which the shared removal does not read. In the
  * workplace block an address line loses its number only.
  */
-function withoutContactLines(text) {
+export function withoutContactLines(text) {
   const heading = WORKPLACE_HEADING_RE.exec(text);
   const blockStart = heading ? heading.index + heading[0].length : text.length;
   let offset = 0;

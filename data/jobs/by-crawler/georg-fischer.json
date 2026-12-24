@@ -1,7 +1,7 @@
 {
   "crawlerKey": "georg-fischer",
-  "assembledAt": "2026-12-23T14:56:53.667Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:10:25.636Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "georg-fischer-0e543d38cc53",
@@ -35,7 +35,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Sissach-Basel-Country/EinrichterIn-Gussputzerei--m-w-d-_JR11347",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:45.788Z",
+      "crawledAt": "2026-12-24T11:10:19.901Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -76,23 +76,23 @@
           "einrichterin-gussputzerei-m-w-d-georg-fischer-ch"
         ]
       },
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4450",
       "streetAddress": "Sissach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:55:45.788Z",
+      "validThrough": "2027-01-23T11:10:19.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Seewis-Graubunden/TeamleiterIn-Spritzguss--m-w-d-_JR11463",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:45.421Z",
+      "crawledAt": "2026-12-24T11:10:19.542Z",
       "addressLocality": "Seewis",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -161,23 +161,23 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:35:30.742Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "7000",
       "streetAddress": "Seewis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T14:55:45.421Z",
+      "validThrough": "2027-02-09T11:10:19.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +212,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/TeamleiterIn-Produktionsplanung--m-w-d-_JR11512",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:45.050Z",
+      "crawledAt": "2026-12-24T11:10:19.184Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -246,16 +246,16 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:38:55.431Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -273,7 +273,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T14:55:45.050Z",
+      "validThrough": "2027-02-11T11:10:19.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -307,7 +307,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/Indirect-Sales---Advisory-Manager-Customer-Experience-Center--m-f-d-_JR11557",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:55:44.681Z",
+      "crawledAt": "2026-12-24T11:10:18.821Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -341,16 +341,16 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:49:58.576Z",
-      "salaryMin": 96000,
-      "salaryMax": 147500,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 147500,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -368,7 +368,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T14:55:44.681Z",
+      "validThrough": "2027-02-15T11:10:18.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -403,7 +403,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Sissach-Basel-Country/SchichtfhrerIn-Giesserei--m-w-d-_JR10584",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:44.314Z",
+      "crawledAt": "2026-12-24T11:10:18.460Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -437,23 +437,23 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:08:12.482Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4450",
       "streetAddress": "Sissach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T14:55:44.314Z",
+      "validThrough": "2027-02-25T11:10:18.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -488,7 +488,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Subingen-Solothurn/IT-Systemadministrator-Werk-Subingen--m-w-d--100-_JR11935",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:43.945Z",
+      "crawledAt": "2026-12-24T11:10:18.104Z",
       "addressLocality": "Subingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -522,23 +522,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:39.309Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4553",
       "streetAddress": "Subingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T14:55:43.945Z",
+      "validThrough": "2027-03-04T11:10:18.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -573,7 +573,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Sissach-Basel-Country/Diplomand--m-w-d--fr-Masterthesis---Digitale-Fertigungssimulation---Werk-Sissach_JR11856",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:43.564Z",
+      "crawledAt": "2026-12-24T11:10:17.732Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -607,23 +607,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:38.911Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4450",
       "streetAddress": "Sissach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T14:55:43.564Z",
+      "validThrough": "2027-03-04T11:10:17.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -658,7 +658,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Sissach-Basel-Country/AutomatikerIn--m-w-d-_JR11484-1",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:43.198Z",
+      "crawledAt": "2026-12-24T11:10:17.369Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -701,23 +701,23 @@
         ]
       },
       "firstSeenAt": "2026-10-16T09:32:14.038Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4450",
       "streetAddress": "Sissach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:55:43.198Z",
+      "validThrough": "2027-01-23T11:10:17.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -752,7 +752,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Renens-Vaud/Conseiller-de-Vente--h-f-d-_JR11986-1",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:55:42.828Z",
+      "crawledAt": "2026-12-24T11:10:17.003Z",
       "addressLocality": "Renens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -783,23 +783,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:38.155Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1020",
       "streetAddress": "Renens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T14:55:42.828Z",
+      "validThrough": "2027-03-09T11:10:17.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -834,7 +834,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/Product-Manager-Tooling-Portfolio--m-f-d-_JR11774",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:55:42.453Z",
+      "crawledAt": "2026-12-24T11:10:16.638Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -868,16 +868,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:37.756Z",
-      "salaryMin": 87500,
-      "salaryMax": 154500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 87500,
-          "maxValue": 154500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
@@ -895,7 +895,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T14:55:42.453Z",
+      "validThrough": "2027-03-11T11:10:16.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -930,7 +930,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/Product-Manager-Plumbing-Systems--m-f-d-_JR11773-1",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:55:42.068Z",
+      "crawledAt": "2026-12-24T11:10:16.276Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -964,16 +964,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:37.363Z",
-      "salaryMin": 87500,
-      "salaryMax": 154500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 87500,
-          "maxValue": 154500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
@@ -991,7 +991,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T14:55:42.068Z",
+      "validThrough": "2027-03-11T11:10:16.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1025,7 +1025,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schlatt-Thurgau/Sous-Chef--m-w-d-_JR12053",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:41.697Z",
+      "crawledAt": "2026-12-24T11:10:15.915Z",
       "addressLocality": "Schlatt, Thurgau",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1053,23 +1053,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:36.971Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8252",
       "streetAddress": "Schlatt, Thurgau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T14:55:41.697Z",
+      "validThrough": "2027-03-11T11:10:15.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1103,7 +1103,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Subingen-Solothurn/Schichtleiter--m-w-d--100-_JR11850",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:41.257Z",
+      "crawledAt": "2026-12-24T11:10:15.532Z",
       "addressLocality": "Subingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1137,23 +1137,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:36.534Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4553",
       "streetAddress": "Subingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T14:55:41.257Z",
+      "validThrough": "2027-03-14T11:10:15.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1188,7 +1188,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Seewis-Graubunden/Logistiker-EFZ-mit-Verantwortung-Berufsbildung-100---m-w-d-_JR12127",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:40.869Z",
+      "crawledAt": "2026-12-24T11:10:15.171Z",
       "addressLocality": "Seewis",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1222,23 +1222,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:36.111Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "7000",
       "streetAddress": "Seewis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:55:40.869Z",
+      "validThrough": "2027-03-15T11:10:15.171Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1273,7 +1273,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/EHS-Spezialist--m-w-d-_JR12045",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:40.489Z",
+      "crawledAt": "2026-12-24T11:10:14.808Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1307,16 +1307,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:35.297Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
@@ -1334,7 +1334,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T14:55:40.489Z",
+      "validThrough": "2027-03-17T11:10:14.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1369,7 +1369,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/Technische-r-BeraterIn-Haustechnik---Heizung--m-w-d-_JR12134",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:40.114Z",
+      "crawledAt": "2026-12-24T11:10:14.445Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1403,16 +1403,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:34.890Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -1430,7 +1430,7 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T14:55:40.114Z",
+      "validThrough": "2027-03-17T11:10:14.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1464,7 +1464,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Seewis-Graubunden/Verfahrenstechniker-Spritzguss-mit-Verantwortung-fr-Berufsbildung-100---m-w-d-_JR12103",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:39.729Z",
+      "crawledAt": "2026-12-24T11:10:14.083Z",
       "addressLocality": "Seewis",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1498,32 +1498,32 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:39:35.702Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "7000",
       "streetAddress": "Seewis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:55:39.729Z",
+      "validThrough": "2027-03-15T11:10:14.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "georg-fischer-2dcd109d01f1",
       "slug": "consulente-commerciale-m-f-d-be-bs-bl-ag-georg-fischer-schaffhausen",
       "slugByLocale": {
-        "de": "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch",
         "it": "consulente-commerciale-m-f-d-be-bs-bl-ag-georg-fischer-schaffhausen",
         "en": "sales-consultant-m-f-d-be-bs-bl-ag-georg-fischer-schaffhausen",
+        "de": "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch",
         "fr": "consultant-en-ventes-h-f-d-be-bs-bl-ag-georg-fischer-schaffhausen"
       },
       "company": "Georg Fischer",
@@ -1548,7 +1548,7 @@
       "url": "https://georgfischer.wd103.myworkdayjobs.com/en-US/GeorgFischer_Careers/job/Schaffhausen-Schaffhausen/VerkaufsberaterIn-lndustrie--m-w-d---BE--BS--BL--AG_JR11886",
       "source": "Georg Fischer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:55:39.354Z",
+      "crawledAt": "2026-12-24T11:10:13.709Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1567,16 +1567,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "JR11886",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "previousSlugs": [
+        "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
+        ],
+        "en": [
+          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
+        ],
+        "fr": [
+          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-22T23:49:15.683Z",
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
@@ -1594,23 +1609,8 @@
       },
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T14:55:39.354Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:49:15.683Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
-        ],
-        "en": [
-          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
-        ],
-        "fr": [
-          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
-        ]
-      },
-      "previousSlugs": [
-        "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
-      ]
+      "validThrough": "2027-03-22T11:10:13.709Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

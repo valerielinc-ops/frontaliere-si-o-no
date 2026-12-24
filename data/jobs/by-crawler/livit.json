@@ -1,7 +1,7 @@
 {
   "crawlerKey": "livit",
-  "assembledAt": "2026-12-23T22:52:20.780Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:14:48.226Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "livit-3a7086af624d",
@@ -35,7 +35,7 @@
       "url": "https://jobs.livit.ch/postes-vacantes/gerant-e-d-immeubles-commerciaux/bb55610b-7cea-48d1-89f8-896cd70c344a",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:50:05.689Z",
+      "crawledAt": "2026-12-24T09:11:05.148Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -72,21 +72,21 @@
         ]
       },
       "firstSeenAt": "2026-11-09T09:52:24.472Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:50:05.689Z",
+      "validThrough": "2027-03-09T09:11:05.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobs.livit.ch/offene-stellen/immobilienbewirtschafter-in-deutschschweiz/47447489-3ed7-49c3-abcf-dc6a501f01dc",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:50:05.687Z",
+      "crawledAt": "2026-12-24T09:11:05.146Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -160,21 +160,21 @@
         ]
       },
       "firstSeenAt": "2026-08-20T09:49:28.736Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 90500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 90500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:50:05.687Z",
+      "validThrough": "2027-03-10T09:11:05.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://jobs.livit.ch/offene-stellen/projektleitung-mieter-innencoach-romandie/01a47b9f-3f95-4d20-b39d-05409fdc91c0",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:50:05.685Z",
+      "crawledAt": "2026-12-24T09:11:05.141Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -243,21 +243,21 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:48:37.247Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 115500,
+      "salaryMax": 164000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
+          "minValue": 115500,
+          "maxValue": 164000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:50:05.685Z",
+      "validThrough": "2027-03-11T09:11:05.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +292,7 @@
       "url": "https://jobs.livit.ch/offene-stellen/immobilienbewirtschafter-in/ebca768c-3d56-49ad-8e00-f7acbe9c5be0",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:50:05.682Z",
+      "crawledAt": "2026-12-24T09:11:05.139Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -327,21 +327,21 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:50:01.144Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 90500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 90500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:50:05.682Z",
+      "validThrough": "2027-03-16T09:11:05.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -376,7 +376,7 @@
       "url": "https://jobs.livit.ch/offene-stellen/teamleiter-in-bewirtschaftung/b8c2abe6-edd9-4317-8479-192c50eca5b0",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:50:05.678Z",
+      "crawledAt": "2026-12-24T09:11:05.135Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -405,21 +405,21 @@
         ]
       },
       "firstSeenAt": "2026-10-01T21:27:18.048Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 90500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 90500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:50:05.678Z",
+      "validThrough": "2027-02-25T09:11:05.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -454,7 +454,7 @@
       "url": "https://jobs.livit.ch/offene-stellen/immobilienbewirtschafter-in/398b1333-2dc2-4c4c-9eaa-cfb08a2573b6",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:50:05.669Z",
+      "crawledAt": "2026-12-24T09:11:05.128Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -491,16 +491,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:29:15.183Z",
-      "salaryMin": 66300,
-      "salaryMax": 92400,
+      "salaryMin": 48600,
+      "salaryMax": 68700,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 66300,
-          "maxValue": 92400,
+          "minValue": 48600,
+          "maxValue": 68700,
           "unitText": "YEAR"
         }
       },
@@ -516,7 +516,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T22:50:05.669Z",
+      "validThrough": "2027-03-17T09:11:05.128Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -551,7 +551,7 @@
       "url": "https://jobs.livit.ch/offene-stellen/immobilienbewirtschafter-in/c34f35a9-43e8-45f2-9af5-bb5506735622",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:50:05.667Z",
+      "crawledAt": "2026-12-24T09:11:05.126Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -584,21 +584,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:20:18.456Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 84000,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 84000,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:50:05.667Z",
+      "validThrough": "2027-03-17T09:11:05.126Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -633,7 +633,7 @@
       "url": "https://jobs.livit.ch/offene-stellen/senior-vermarkter-in/36d0c17b-1f32-4fcc-a67e-b38d54c04c79",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:50:05.666Z",
+      "crawledAt": "2026-12-24T09:11:05.125Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -674,16 +674,16 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:40:06.739Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
@@ -699,7 +699,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T22:50:05.666Z",
+      "validThrough": "2027-03-22T09:11:05.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -734,7 +734,7 @@
       "url": "https://jobs.livit.ch/postes-vacantes/gerant-e-d-immeubles/811a1bbf-949a-4edb-884e-83ca17d302e1",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:50:05.664Z",
+      "crawledAt": "2026-12-24T09:11:05.123Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -776,21 +776,21 @@
         ]
       },
       "firstSeenAt": "2026-10-28T09:50:28.489Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:50:05.664Z",
+      "validThrough": "2027-03-23T09:11:05.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -825,7 +825,7 @@
       "url": "https://jobs.livit.ch/offene-stellen/immobilienbewirtschafter-in/240d3860-ca38-415f-8564-4793be434451",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:50:05.650Z",
+      "crawledAt": "2026-12-24T09:11:05.110Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -860,21 +860,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:20:18.461Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:50:05.650Z",
+      "validThrough": "2027-03-23T09:11:05.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -909,7 +909,7 @@
       "url": "https://jobs.livit.ch/offene-stellen/full-stack-software-engineer/3fb07b25-80c7-452a-975e-749c8642bb39",
       "source": "Livit AG Dedicated Parser (Prospective medium 1006570)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:50:05.637Z",
+      "crawledAt": "2026-12-24T09:11:05.097Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -930,21 +930,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-23T13:19:54.984Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:50:05.637Z",
+      "validThrough": "2027-03-23T09:11:05.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1014,16 +1014,16 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:24:22.757Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -1113,16 +1113,16 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:20:18.461Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1210,16 +1210,16 @@
         ]
       },
       "firstSeenAt": "2026-10-28T09:50:28.489Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },

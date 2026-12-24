@@ -533,6 +533,13 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
  */
 export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
   {
+    file: 'tests/crawler-group-early-commit.test.ts',
+    roots: ['data/jobs/'],
+    since: '2026-12-24',
+    evidence: 'review',
+    reason: 'the by-crawler slices are files the test writes in its own mkdtemp repository and reads back from the temporary bare remote; from the checkout it takes only scripts/ (linked into that repository) and the generated crawler-group-07 workflow as the source of the commit and finalizer steps',
+  },
+  {
     file: 'tests/build-plugins/visible-copy-jargon.test.ts',
     roots: ['services/locales/'],
     since: '2026-12-24',

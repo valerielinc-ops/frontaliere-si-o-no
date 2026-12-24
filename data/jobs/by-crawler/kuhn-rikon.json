@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kuhn-rikon",
-  "assembledAt": "2026-12-23T22:41:38.091Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:30:09.883Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "kuhn-rikon-4edc9ba1b5a5",
@@ -35,7 +35,7 @@
       "url": "https://my.jobalino.ch/job/7ae949ca06781987fbd101ae9e246d6a/verkaufsberater-in-outlet-landquart-w-m",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:41:35.161Z",
+      "crawledAt": "2026-12-24T10:30:06.669Z",
       "addressLocality": "Landquart",
       "streetAddress": "Industriestrasse 1",
       "postalCode": "7302",
@@ -153,21 +153,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T11:54:15.071Z",
-      "salaryMin": 54800,
-      "salaryMax": 84000,
+      "salaryMin": 55200,
+      "salaryMax": 86000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54800,
-          "maxValue": 84000,
+          "minValue": 55200,
+          "maxValue": 86000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:41:35.161Z",
+      "validThrough": "2027-01-23T10:30:06.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://my.jobalino.ch/job/093cd182d6b09fd293edc53c732daa2d/lehrstelle-detailhandelsfachmann-frau-efz-gestalten-von-einkaufserlebnissen-haushalt",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:41:34.857Z",
+      "crawledAt": "2026-12-24T10:30:06.369Z",
       "addressLocality": "Rikon im Tösstal",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -255,7 +255,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:41:34.857Z",
+      "validThrough": "2027-01-23T10:30:06.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://my.jobalino.ch/job/32d44bf225d93aeca1f2eea1de8acc55/produktionsmitarbeiter-in_1275",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:41:34.554Z",
+      "crawledAt": "2026-12-24T10:30:06.074Z",
       "addressLocality": "Rikon",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -334,21 +334,21 @@
         ]
       },
       "firstSeenAt": "2026-08-18T22:07:50.326Z",
-      "salaryMin": 76000,
-      "salaryMax": 102500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 102500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:41:34.554Z",
+      "validThrough": "2027-01-23T10:30:06.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -383,7 +383,7 @@
       "url": "https://my.jobalino.ch/job/e4d6d5c22448bf0488f22b458dfc3c7b/verkaufsberater-in-im-store-luzern-m-w_9104",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:41:34.249Z",
+      "crawledAt": "2026-12-24T10:30:05.777Z",
       "addressLocality": "Luzern",
       "streetAddress": "Weinmarkt 9",
       "postalCode": "6003",
@@ -421,21 +421,21 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:28:35.718Z",
-      "salaryMin": 39500,
-      "salaryMax": 60800,
+      "salaryMin": 39800,
+      "salaryMax": 62000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 39500,
-          "maxValue": 60800,
+          "minValue": 39800,
+          "maxValue": 62000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:41:34.249Z",
+      "validThrough": "2027-02-09T10:30:05.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -470,7 +470,7 @@
       "url": "https://my.jobalino.ch/job/c61e58abe5e399c34a90717c1135565a/teamleiter-in-kunden-und-verkaufsinnendienst",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:41:33.945Z",
+      "crawledAt": "2026-12-24T10:30:05.484Z",
       "addressLocality": "Rikon",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -515,21 +515,21 @@
         ]
       },
       "firstSeenAt": "2026-11-24T21:21:37.431Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 119000,
+      "salaryMax": 185500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 119000,
+          "maxValue": 185500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:41:33.945Z",
+      "validThrough": "2027-02-22T10:30:05.484Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -564,7 +564,7 @@
       "url": "https://my.jobalino.ch/job/d88599d7e31642a3df9a96034ccb2b88/sachbearbeiter-in-produktmanagement-80-100_2203",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:41:33.620Z",
+      "crawledAt": "2026-12-24T10:30:05.159Z",
       "addressLocality": "Rikon",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -602,21 +602,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:19:23.436Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:41:33.620Z",
+      "validThrough": "2027-03-03T10:30:05.159Z",
       "validThroughSource": "last-observed-window"
     }
   ]

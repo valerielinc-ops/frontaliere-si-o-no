@@ -1,7 +1,7 @@
 {
   "key": "engadin-tourismus",
   "label": "Engadin Tourismus AG",
-  "generatedAt": "2026-12-23T21:41:48.850Z",
+  "generatedAt": "2026-12-24T11:10:59.257Z",
   "total": 3,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 9041,
-  "avgDurationMs": 9041,
+  "unchangedCount": 0,
+  "durationMs": 11460,
+  "avgDurationMs": 11460,
   "durationHistory": [
-    9041
+    11460
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "engadin-tourismus-eed9351c5a30",
       "slug": "impiegato-a-finanza-e-contabilita-60-100-engadin-tourismus-ag-st-moritz",
@@ -53,10 +51,10 @@
       "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/mitarbeiter-in-finanz-rechnungswesen-60-100",
       "source": "Engadin Tourismus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:40.327Z",
+      "crawledAt": "2026-12-24T11:10:48.312Z",
       "firstSeenAt": "2026-12-19T00:14:40.051Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "currency": "CHF",
       "salarySource": "estimated",
       "companyRegisteredAddress": {
@@ -72,7 +70,7 @@
       },
       "streetAddress": "Via Maistra 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T21:41:40.327Z",
+      "validThrough": "2027-03-19T11:10:48.312Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -109,10 +107,10 @@
       "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/lead-digital-100-m-w-d",
       "source": "Engadin Tourismus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:40.202Z",
+      "crawledAt": "2026-12-24T11:10:48.106Z",
       "firstSeenAt": "2026-12-19T00:14:39.344Z",
       "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMax": 159000,
       "currency": "CHF",
       "salarySource": "estimated",
       "companyRegisteredAddress": {
@@ -128,7 +126,7 @@
       },
       "streetAddress": "Via Maistra 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T21:41:40.202Z",
+      "validThrough": "2027-03-19T11:10:48.106Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -167,8 +165,8 @@
       "sourceLang": "de",
       "crawledAt": "2026-12-23T09:08:24.654Z",
       "firstSeenAt": "2026-09-29T21:19:13.663Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "currency": "CHF",
       "salarySource": "estimated",
       "companyRegisteredAddress": {
@@ -197,5 +195,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hib-broye",
-  "assembledAt": "2026-12-23T23:19:45.390Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:33:46.479Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "hib-broye-be77ba41ecb9",
@@ -34,7 +34,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/responsable-secretariats-medicaux-a-80-215",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.216Z",
+      "crawledAt": "2026-12-24T10:33:34.533Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -68,22 +68,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:50:17.765Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
+      "salaryMin": 68000,
+      "salaryMax": 96800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
+          "minValue": 68000,
+          "maxValue": 96800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:19:33.216Z",
+      "validThrough": "2027-03-18T10:33:34.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/physiotherapeute-de-80-a-100-95",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.214Z",
+      "crawledAt": "2026-12-24T10:33:34.532Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -158,22 +158,22 @@
         ]
       },
       "firstSeenAt": "2026-09-29T09:12:26.741Z",
-      "salaryMin": 56800,
-      "salaryMax": 86000,
+      "salaryMin": 55200,
+      "salaryMax": 80800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 56800,
-          "maxValue": 86000,
+          "minValue": 55200,
+          "maxValue": 80800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.214Z",
+      "validThrough": "2027-01-23T10:33:34.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier-ere-clinicien-ne-specialise-e-icls-80-100-94",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.212Z",
+      "crawledAt": "2026-12-24T10:33:34.530Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -248,7 +248,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.574Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -256,14 +256,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.212Z",
+      "validThrough": "2027-01-23T10:33:34.530Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -297,7 +297,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/technologue-en-dispositifs-medicaux-a-100-93",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.211Z",
+      "crawledAt": "2026-12-24T10:33:34.528Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -374,22 +374,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.573Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.211Z",
+      "validThrough": "2027-01-23T10:33:34.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -424,7 +424,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-de-90-a-100-91",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.209Z",
+      "crawledAt": "2026-12-24T10:33:34.526Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -465,22 +465,22 @@
         ]
       },
       "firstSeenAt": "2026-09-29T09:12:26.733Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.209Z",
+      "validThrough": "2027-01-23T10:33:34.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -515,7 +515,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-de-90-a-100-90",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.207Z",
+      "crawledAt": "2026-12-24T10:33:34.524Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -549,22 +549,22 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:11.497Z",
-      "salaryMin": 43300,
-      "salaryMax": 60300,
+      "salaryMin": 42500,
+      "salaryMax": 60500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 43300,
-          "maxValue": 60300,
+          "minValue": 42500,
+          "maxValue": 60500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.207Z",
+      "validThrough": "2027-01-23T10:33:34.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -598,7 +598,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/offre-spontanee-medecin-assistant.e-pour-le-centre-de-readaptation-75",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.205Z",
+      "crawledAt": "2026-12-24T10:33:34.523Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -668,22 +668,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.555Z",
-      "salaryMin": 35500,
-      "salaryMax": 53800,
+      "salaryMin": 34500,
+      "salaryMax": 50500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 35500,
-          "maxValue": 53800,
+          "minValue": 34500,
+          "maxValue": 50500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.205Z",
+      "validThrough": "2027-01-23T10:33:34.523Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -717,7 +717,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-specialise.e-de-80-a-100-dans-le-service-danesthesie-110",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.203Z",
+      "crawledAt": "2026-12-24T10:33:34.521Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -788,22 +788,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.552Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.203Z",
+      "validThrough": "2027-01-23T10:33:34.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -838,7 +838,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier-ere-specialise-e-de-80-a-100-pour-le-service-des-soins-intensifs-109",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.201Z",
+      "crawledAt": "2026-12-24T10:33:34.518Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -907,22 +907,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.551Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.201Z",
+      "validThrough": "2027-01-23T10:33:34.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -957,7 +957,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-de-80-a-100-pour-le-service-de-chirurgie-108",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.199Z",
+      "crawledAt": "2026-12-24T10:33:34.516Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1030,7 +1030,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.549Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1038,14 +1038,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.199Z",
+      "validThrough": "2027-01-23T10:33:34.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1079,7 +1079,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/chef.fe-de-clinique-ou-chef.fe-de-clinique-adjoint.e-106",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.197Z",
+      "crawledAt": "2026-12-24T10:33:34.514Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1154,22 +1154,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.548Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.197Z",
+      "validThrough": "2027-01-23T10:33:34.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1203,7 +1203,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-gyneco-obstetrique-de-50-a-100-105",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.195Z",
+      "crawledAt": "2026-12-24T10:33:34.512Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1282,7 +1282,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.547Z",
-      "salaryMin": 76500,
+      "salaryMin": 75600,
       "salaryMax": 107100,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1290,14 +1290,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76500,
+          "minValue": 75600,
           "maxValue": 107100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.195Z",
+      "validThrough": "2027-01-23T10:33:34.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1331,7 +1331,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdm-104",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.193Z",
+      "crawledAt": "2026-12-24T10:33:34.510Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1400,22 +1400,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.546Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.193Z",
+      "validThrough": "2027-01-23T10:33:34.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1449,7 +1449,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/physiotherapeute-de-80-a-100-103",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.191Z",
+      "crawledAt": "2026-12-24T10:33:34.508Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1485,7 +1485,7 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:13:11.481Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1493,14 +1493,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.191Z",
+      "validThrough": "2027-01-23T10:33:34.508Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1534,7 +1534,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/physiotherapeute-a-100-102",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.190Z",
+      "crawledAt": "2026-12-24T10:33:34.506Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1632,22 +1632,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.543Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.190Z",
+      "validThrough": "2027-01-23T10:33:34.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1682,7 +1682,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-du-service-chirurgie-orthopedique-101",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.187Z",
+      "crawledAt": "2026-12-24T10:33:34.504Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1730,22 +1730,22 @@
         ]
       },
       "firstSeenAt": "2026-08-11T10:10:25.454Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.187Z",
+      "validThrough": "2027-01-23T10:33:34.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1779,7 +1779,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-rh-114",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.185Z",
+      "crawledAt": "2026-12-24T10:33:34.502Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1838,22 +1838,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T09:58:42.540Z",
-      "salaryMin": 30300,
-      "salaryMax": 45800,
+      "salaryMin": 30500,
+      "salaryMax": 45500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 30300,
-          "maxValue": 45800,
+          "minValue": 30500,
+          "maxValue": 45500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.185Z",
+      "validThrough": "2027-01-23T10:33:34.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1887,7 +1887,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-comptable-de-60-a-80-136",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.183Z",
+      "crawledAt": "2026-12-24T10:33:34.500Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1954,7 +1954,7 @@
         ]
       },
       "firstSeenAt": "2026-06-17T22:43:37.125Z",
-      "salaryMin": 68000,
+      "salaryMin": 67200,
       "salaryMax": 95200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1962,14 +1962,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68000,
+          "minValue": 67200,
           "maxValue": 95200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.183Z",
+      "validThrough": "2027-01-23T10:33:34.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2003,7 +2003,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-pour-le-ctr-de-50-a-100-168",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.182Z",
+      "crawledAt": "2026-12-24T10:33:34.498Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2049,22 +2049,22 @@
         ]
       },
       "firstSeenAt": "2026-07-17T11:00:17.471Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.182Z",
+      "validThrough": "2027-01-23T10:33:34.498Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2098,7 +2098,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/codificateur-trice-medical-e-80-100-150",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.179Z",
+      "crawledAt": "2026-12-24T10:33:34.496Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2134,22 +2134,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T11:52:15.305Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.179Z",
+      "validThrough": "2027-01-23T10:33:34.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2183,7 +2183,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-a-80-155",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.178Z",
+      "crawledAt": "2026-12-24T10:33:34.494Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2224,22 +2224,22 @@
         ]
       },
       "firstSeenAt": "2026-08-25T21:31:55.273Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.178Z",
+      "validThrough": "2027-01-23T10:33:34.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2273,7 +2273,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-de-nettoyage-a-80-185",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.176Z",
+      "crawledAt": "2026-12-24T10:33:34.492Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2322,7 +2322,7 @@
         ]
       },
       "firstSeenAt": "2026-09-29T09:12:26.688Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2330,14 +2330,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.176Z",
+      "validThrough": "2027-01-23T10:33:34.492Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2372,7 +2372,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef-fe-en-medecine-physique-et-readaptation-de-80-a-100-184",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.174Z",
+      "crawledAt": "2026-12-24T10:33:34.491Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2406,22 +2406,22 @@
         ]
       },
       "firstSeenAt": "2026-08-25T21:31:55.267Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.174Z",
+      "validThrough": "2027-01-23T10:33:34.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2456,7 +2456,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/secretaire-medical.e-a-40-181",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.172Z",
+      "crawledAt": "2026-12-24T10:33:34.489Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2500,22 +2500,22 @@
         ]
       },
       "firstSeenAt": "2026-08-20T09:46:47.177Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.172Z",
+      "validThrough": "2027-01-23T10:33:34.489Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2549,7 +2549,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/apprenti.e-technologue-en-dispositifs-medicaux-cfc-a-100-180",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.171Z",
+      "crawledAt": "2026-12-24T10:33:34.487Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2591,7 +2591,7 @@
         ]
       },
       "firstSeenAt": "2026-08-20T09:46:47.174Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2599,14 +2599,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.171Z",
+      "validThrough": "2027-01-23T10:33:34.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2640,7 +2640,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/trm-a-100-179",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.169Z",
+      "crawledAt": "2026-12-24T10:33:34.485Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2682,22 +2682,22 @@
         ]
       },
       "firstSeenAt": "2026-08-18T21:41:53.542Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.169Z",
+      "validThrough": "2027-01-23T10:33:34.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2732,7 +2732,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assc-pour-le-service-de-chirurgie-de-50-a-100-167",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.167Z",
+      "crawledAt": "2026-12-24T10:33:34.483Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2766,22 +2766,22 @@
         ]
       },
       "firstSeenAt": "2026-07-17T11:00:17.442Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.167Z",
+      "validThrough": "2027-01-23T10:33:34.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2815,7 +2815,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-adjoint-e-en-medecine-interne-de-50-a-100-166",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.166Z",
+      "crawledAt": "2026-12-24T10:33:34.482Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2851,7 +2851,7 @@
         ]
       },
       "firstSeenAt": "2026-07-17T11:00:17.441Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2859,14 +2859,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.166Z",
+      "validThrough": "2027-01-23T10:33:34.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2900,7 +2900,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-geriatrie-de-50-a-100-164",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.165Z",
+      "crawledAt": "2026-12-24T10:33:34.481Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2934,22 +2934,22 @@
         ]
       },
       "firstSeenAt": "2026-07-17T11:00:17.435Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.165Z",
+      "validThrough": "2027-01-23T10:33:34.481Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2984,7 +2984,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-medical.e-a-100-170",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.162Z",
+      "crawledAt": "2026-12-24T10:33:34.479Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3042,22 +3042,22 @@
         ]
       },
       "firstSeenAt": "2026-07-23T22:11:07.455Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.162Z",
+      "validThrough": "2027-01-23T10:33:34.479Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3092,7 +3092,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/apprenti-e-test-173",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.160Z",
+      "crawledAt": "2026-12-24T10:33:34.477Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3126,22 +3126,22 @@
         ]
       },
       "firstSeenAt": "2026-08-05T22:31:02.414Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
+      "salaryMin": 68000,
+      "salaryMax": 96800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
+          "minValue": 68000,
+          "maxValue": 96800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.160Z",
+      "validThrough": "2027-01-23T10:33:34.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3175,7 +3175,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-du-service-en-gynecologie-obstetrique-de-80-a-100-190",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.157Z",
+      "crawledAt": "2026-12-24T10:33:34.475Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3209,22 +3209,22 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:04:37.532Z",
-      "salaryMin": 77900,
-      "salaryMax": 108500,
+      "salaryMin": 76500,
+      "salaryMax": 108900,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77900,
-          "maxValue": 108500,
+          "minValue": 76500,
+          "maxValue": 108900,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.157Z",
+      "validThrough": "2027-01-23T10:33:34.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3258,7 +3258,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-anesthesie-de-50-a-100-191",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.155Z",
+      "crawledAt": "2026-12-24T10:33:34.472Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3294,22 +3294,22 @@
         ]
       },
       "firstSeenAt": "2026-09-01T14:09:58.022Z",
-      "salaryMin": 28400,
-      "salaryMax": 43000,
+      "salaryMin": 27600,
+      "salaryMax": 40400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 28400,
-          "maxValue": 43000,
+          "minValue": 27600,
+          "maxValue": 40400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.155Z",
+      "validThrough": "2027-01-23T10:33:34.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3343,7 +3343,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/dieteticien.ne-a-70-197",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.153Z",
+      "crawledAt": "2026-12-24T10:33:34.470Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3374,22 +3374,22 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:39:19.567Z",
-      "salaryMin": 30300,
-      "salaryMax": 45800,
+      "salaryMin": 30500,
+      "salaryMax": 45500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 30300,
-          "maxValue": 45800,
+          "minValue": 30500,
+          "maxValue": 45500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.153Z",
+      "validThrough": "2027-01-23T10:33:34.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3423,7 +3423,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/psychologue-a-60-196",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.151Z",
+      "crawledAt": "2026-12-24T10:33:34.468Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3469,7 +3469,7 @@
         ]
       },
       "firstSeenAt": "2026-09-18T13:42:26.619Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3477,14 +3477,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:33.151Z",
+      "validThrough": "2027-01-23T10:33:34.468Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3518,7 +3518,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-cardiologie-de-50-a-100-212",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.149Z",
+      "crawledAt": "2026-12-24T10:33:34.467Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3567,7 +3567,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:19:33.149Z",
+      "validThrough": "2027-03-09T10:33:34.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3602,7 +3602,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdd-a-lheure-208",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.147Z",
+      "crawledAt": "2026-12-24T10:33:34.465Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3651,7 +3651,7 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:19:33.147Z",
+      "validThrough": "2027-02-23T10:33:34.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3686,7 +3686,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-en-dietetique-a-80-204",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.146Z",
+      "crawledAt": "2026-12-24T10:33:34.464Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3735,7 +3735,7 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T23:19:33.146Z",
+      "validThrough": "2027-02-12T10:33:34.464Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3770,7 +3770,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/responsable-du-service-de-radiologie-a-100-206",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.144Z",
+      "crawledAt": "2026-12-24T10:33:34.462Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -3804,22 +3804,22 @@
         ]
       },
       "firstSeenAt": "2026-11-19T10:20:06.304Z",
-      "salaryMin": 41100,
-      "salaryMax": 62400,
+      "salaryMin": 42300,
+      "salaryMax": 63300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41100,
-          "maxValue": 62400,
+          "minValue": 42300,
+          "maxValue": 63300,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:19:33.144Z",
+      "validThrough": "2027-02-17T10:33:34.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3853,7 +3853,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-dadministration-a-80-205",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.143Z",
+      "crawledAt": "2026-12-24T10:33:34.461Z",
       "addressLocality": "Maison médicalisée de Moudon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3884,22 +3884,22 @@
         ]
       },
       "firstSeenAt": "2026-11-19T10:20:06.294Z",
-      "salaryMin": 48400,
-      "salaryMax": 73200,
+      "salaryMin": 48800,
+      "salaryMax": 72800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48400,
-          "maxValue": 73200,
+          "minValue": 48800,
+          "maxValue": 72800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Maison médicalisée de Moudon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:19:33.143Z",
+      "validThrough": "2027-02-17T10:33:34.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3934,7 +3934,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-assistant.e-en-gynecologie-obstetrique-a-100-207",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.140Z",
+      "crawledAt": "2026-12-24T10:33:34.459Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3989,7 +3989,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T23:19:33.140Z",
+      "validThrough": "2027-02-20T10:33:34.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4023,7 +4023,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-de-nettoyage-a-100-209",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.138Z",
+      "crawledAt": "2026-12-24T10:33:34.457Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4057,22 +4057,22 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:19:51.228Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:19:33.138Z",
+      "validThrough": "2027-02-24T10:33:34.457Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4107,7 +4107,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe-e-dadministration-a-40-211",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.137Z",
+      "crawledAt": "2026-12-24T10:33:34.455Z",
       "addressLocality": "Maison médicalisée de Moudon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4141,22 +4141,22 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:24:27.702Z",
-      "salaryMin": 24200,
-      "salaryMax": 36600,
+      "salaryMin": 24400,
+      "salaryMax": 36400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 24200,
-          "maxValue": 36600,
+          "minValue": 24400,
+          "maxValue": 36400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Maison médicalisée de Moudon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:19:33.137Z",
+      "validThrough": "2027-02-25T10:33:34.455Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4191,7 +4191,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-a-80-217",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.135Z",
+      "crawledAt": "2026-12-24T10:33:34.453Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4222,22 +4222,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:50:17.561Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:19:33.135Z",
+      "validThrough": "2027-03-18T10:33:34.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4271,7 +4271,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-ressources-humaines-a-50-60-214",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.132Z",
+      "crawledAt": "2026-12-24T10:33:34.451Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4333,22 +4333,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T05:36:31.590Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:19:33.132Z",
+      "validThrough": "2027-03-15T10:33:34.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4382,7 +4382,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-neurologie-de-50-a-100-213",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.129Z",
+      "crawledAt": "2026-12-24T10:33:34.449Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4440,22 +4440,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T05:36:31.560Z",
-      "salaryMin": 56800,
-      "salaryMax": 86000,
+      "salaryMin": 55200,
+      "salaryMax": 80800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 56800,
-          "maxValue": 86000,
+          "minValue": 55200,
+          "maxValue": 80800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:19:33.129Z",
+      "validThrough": "2027-03-15T10:33:34.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4490,7 +4490,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-a-80-216",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.126Z",
+      "crawledAt": "2026-12-24T10:33:34.447Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4524,22 +4524,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:50:17.502Z",
-      "salaryMin": 34600,
-      "salaryMax": 48200,
+      "salaryMin": 34000,
+      "salaryMax": 48400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 34600,
-          "maxValue": 48200,
+          "minValue": 34000,
+          "maxValue": 48400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:19:33.126Z",
+      "validThrough": "2027-03-18T10:33:34.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4574,7 +4574,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-pour-le-service-des-chirurgie-de-60-a-100-218",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.123Z",
+      "crawledAt": "2026-12-24T10:33:34.444Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -4608,22 +4608,22 @@
         ]
       },
       "firstSeenAt": "2026-12-22T10:52:27.093Z",
-      "salaryMin": 34300,
-      "salaryMax": 52000,
+      "salaryMin": 35300,
+      "salaryMax": 52800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 34300,
-          "maxValue": 52000,
+          "minValue": 35300,
+          "maxValue": 52800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:19:33.123Z",
+      "validThrough": "2027-03-23T10:33:34.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4658,7 +4658,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-soignant-e-de-80-a-100-220",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.121Z",
+      "crawledAt": "2026-12-24T10:33:34.443Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4692,22 +4692,22 @@
         ]
       },
       "firstSeenAt": "2026-12-22T10:52:27.090Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:19:33.121Z",
+      "validThrough": "2027-03-23T10:33:34.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4742,7 +4742,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/coordinateur.trice-systeme-qualite-et-gestion-des-risques-a-50-221",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:33.098Z",
+      "crawledAt": "2026-12-24T10:33:34.425Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4776,22 +4776,22 @@
         ]
       },
       "firstSeenAt": "2026-12-22T10:52:27.050Z",
-      "salaryMin": 36300,
-      "salaryMax": 54900,
+      "salaryMin": 36600,
+      "salaryMax": 54600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 36300,
-          "maxValue": 54900,
+          "minValue": 36600,
+          "maxValue": 54600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:19:33.098Z",
+      "validThrough": "2027-03-23T10:33:34.425Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,31 +1,29 @@
 {
   "key": "clinique-cic",
   "label": "Clinique CIC (Saxon & Clarens)",
-  "generatedAt": "2026-12-23T23:20:06.128Z",
-  "total": 5,
+  "generatedAt": "2026-12-24T10:34:19.344Z",
+  "total": 4,
   "discovered": null,
   "parsed": 4,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 5,
+  "written": 4,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 5,
-  "durationMs": 6658,
-  "avgDurationMs": 6658,
+  "updatedCount": 4,
+  "removedCount": 1,
+  "unchangedCount": 0,
+  "durationMs": 7081,
+  "avgDurationMs": 7081,
   "durationHistory": [
-    6658
+    7081
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "clinique-cic-8152519953b2",
       "slug": "manager-qualita-sicurezza-dei-pazienti-hpci-anq-m-f-100-clinique-cic-saxon-clarens-clarens",
@@ -39,7 +37,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/bb52bd53-dd6f-442f-b0e3-214ad46703fb/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:20:02.012Z",
+      "crawledAt": "2026-12-24T10:34:14.467Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -61,11 +59,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.jobup.ch/fr/application/create/bb52bd53-dd6f-442f-b0e3-214ad46703fb?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "firstSeenAt": "2026-11-28T21:31:49.226Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:20:02.012Z",
+      "validThrough": "2027-02-23T10:34:14.467Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -88,7 +86,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/f7f6f27d-f1d9-43b2-9e80-c454de4fe77b/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:20:01.520Z",
+      "crawledAt": "2026-12-24T10:34:13.981Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -110,11 +108,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.jobup.ch/fr/application/create/f7f6f27d-f1d9-43b2-9e80-c454de4fe77b?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "firstSeenAt": "2026-11-28T21:31:47.490Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 115500,
+      "salaryMax": 164000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:20:01.520Z",
+      "validThrough": "2027-02-23T10:34:13.981Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -136,7 +134,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/e009b67c-d3c5-4bb1-ba8b-323b2d3125a2/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:20:01.085Z",
+      "crawledAt": "2026-12-24T10:34:13.516Z",
       "addressLocality": "Saxon",
       "addressRegion": "VS",
       "streetAddress": "Saxon",
@@ -158,11 +156,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.jobup.ch/fr/application/create/e009b67c-d3c5-4bb1-ba8b-323b2d3125a2?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "firstSeenAt": "2026-12-02T15:01:07.318Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:20:01.085Z",
+      "validThrough": "2027-02-28T10:34:13.516Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -184,7 +182,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/d040cfb3-b169-49e6-8da9-9893161e4bc5/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:20:00.658Z",
+      "crawledAt": "2026-12-24T10:34:13.081Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -206,11 +204,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.jobup.ch/fr/application/create/d040cfb3-b169-49e6-8da9-9893161e4bc5?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "firstSeenAt": "2026-07-10T10:50:11.262Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T23:20:00.658Z",
+      "validThrough": "2027-03-11T10:34:13.081Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -219,7 +217,9 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [
     {
       "id": "clinique-cic-75c5d5bcfec6",
       "slug": "infermiera-clinique-cic-saxon-clarens-clarens",
@@ -271,5 +271,6 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

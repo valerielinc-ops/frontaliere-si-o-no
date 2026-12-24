@@ -5,6 +5,7 @@ import { losslessSlugTitle, slugDropsSourceWords } from './job-title-identity.mj
 import { jobSlugsUnpublished, mayReplacePublishedSlug, slugWasServed } from './published-slug-stability.mjs';
 import { activeJobEmittedRouteSlugsForLocale } from './active-job-route-slug.mjs';
 import { stripEntityArtifactTokens } from './entity-artifact-slug.mjs';
+import { textHasPlaceholderArtifact, stripPlaceholderArtifacts, slugHasPlaceholderArtifact, titleFromPostingUrl } from './placeholder-artifact.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { decode as decodeHTML } from 'html-entities';
 import { createHash } from 'node:crypto';
@@ -72,6 +73,7 @@ import {
   trailingDigitRunFromLeaf,
 } from './job-url-key.mjs';
 import { recordSlugMutation, capSlugArray } from './slug-history-journal.mjs';
+import { SLUG_REGISTRY_CORRECTIONS } from './slug-registry-corrections.mjs';
 import {
   isAcceptableTranslation,
   hasConcatenatedWords,
@@ -6308,7 +6310,14 @@ function textFragmentIdentity(fragment = '') {
   return normalizeSpace(text).toLowerCase();
 }
 
-export function extractJobIdentityFromUrl(rawUrl = '') {
+const OPAQUE_PATH_ID_RE = /\/(?:jobs\/view|job|jobs|positions|vacanc(?:y|ies))\/(\d+[a-z][a-z0-9]*|[0-9a-f]{32})(?=[/?#]|$)/i;
+
+/**
+ * @param {string} rawUrl
+ * @param {{wholeOpaqueIds?: boolean}} [opts] `false` reproduces the identity of
+ *   before opaque ids were read whole; only `legacyFingerprintJob` passes it.
+ */
+export function extractJobIdentityFromUrl(rawUrl = '', { wholeOpaqueIds = true } = {}) {
   let u;
   try {
     u = new URL(rawUrl);
@@ -6433,6 +6442,16 @@ export function extractJobIdentityFromUrl(rawUrl = '') {
   if (LOOSE_UUID_LEAF_RE.test(leafSeg)) {
     return `${registrableDomain(host)}|${leafSeg.toLowerCase()}`;
   }
+
+  // An opaque id is read WHOLE. The numeric rules below have no right boundary,
+  // so `/job/1af8bea8…` gave `1` and `/job/8XR39963` gave `8`: ads of different
+  // employers on one job board shared a fingerprint, hence one slug-registry
+  // entry, and the merge dropped all of them but one. A 32-hex hash starting
+  // with a letter fell to the title segment after it, which is no more an id.
+  // Only a whole segment counts: `7887338-projektleiter` and `17627-fr` keep
+  // their number.
+  const opaqueMatch = wholeOpaqueIds ? full.match(OPAQUE_PATH_ID_RE) : null;
+  if (opaqueMatch) return `${registrableDomain(host)}|${opaqueMatch[1]}`;
 
   // NOTE: no unanchored `/(?:offene-stellen|posti-vacanti)/…` fallback here —
   // that shape is handled exclusively by the anchored `coopPathMatch` above.
@@ -6567,7 +6586,7 @@ export function isLowQualityLocalizedSlug(value = '', opts = {}) {
 
 // ── Job fingerprinting & deduplication ───────────────────────
 
-export function fingerprintJob(job) {
+export function fingerprintJob(job, { wholeOpaqueIds = true } = {}) {
   // The fingerprint is the stable requisition identity. ETA role separation
   // is added only by collision-aware merge contexts below; putting a mutable
   // role stem here would make ordinary title/slug rewrites lose registry and
@@ -6580,7 +6599,7 @@ export function fingerprintJob(job) {
     return `id|${eta[1]}|${eta[2]}`;
   }
 
-  const identity = extractJobIdentityFromUrl(job.url || '');
+  const identity = extractJobIdentityFromUrl(job.url || '', { wholeOpaqueIds });
   if (identity) return `id|${identity}`;
 
   // Keep the existing slug registry fingerprint across the KSML host migration.
@@ -6592,6 +6611,17 @@ export function fingerprintJob(job) {
   const domain = registrableDomain(hostOf(job.url || '')) || normalizeSpace(job.company).toLowerCase();
   const key = `${normalizeSpace(job.title).toLowerCase()}|${normalizeSpace(job.location).toLowerCase()}|${domain}`;
   return `tl|${key.replace(/\s+/g, ' ')}`;
+}
+
+/**
+ * The fingerprint as it was while opaque ids were cut at their first letter.
+ *
+ * Two readers need it: the registry fallback in `getRegisteredSlug`, and
+ * `stableSlugHash`, a suffix of published URLs, which must not move. Not an
+ * identity: do not merge or deduplicate on it.
+ */
+export function legacyFingerprintJob(job) {
+  return fingerprintJob(job, { wholeOpaqueIds: false });
 }
 
 const EOC_UMANTIS_HOST = 'recruitingapp-2761.umantis.com';
@@ -6685,11 +6715,46 @@ function resolveSlugRegistryPath() {
   return override ? path.resolve(override) : SLUG_REGISTRY_PATH;
 }
 
+const CORRECTION_LOCALE_ORDER = ['it', 'en', 'de', 'fr'];
+const isCorrectionTarget = (slug, slot) => Boolean(slot) && [slot.from].flat().includes(slug);
+
+/**
+ * Apply the explicit slug corrections (slug-registry-corrections.mjs) to a
+ * loaded registry, in place. Idempotent: a value that is no longer `from` is not
+ * touched. It changes pins only: the job records keep the outgoing slug through
+ * captureLostSlugs on the next merge.
+ *
+ * @param {Record<string, any>} registry parsed data/slug-registry.json
+ * @param {readonly import('./slug-registry-corrections.mjs').SlugRegistryCorrection[]} [corrections]
+ * @returns {number} slots changed (canonicalSlug counts as one)
+ */
+export function applySlugRegistryCorrections(registry, corrections = SLUG_REGISTRY_CORRECTIONS) {
+  let changed = 0;
+  for (const { key, locales } of corrections) {
+    const entry = registry?.[key];
+    if (!entry || typeof entry !== 'object') continue;
+    const canonicalLocale = CORRECTION_LOCALE_ORDER.find((l) => isCorrectionTarget(entry.canonicalSlug, locales[l]));
+    if (canonicalLocale) {
+      // The canonical slug is the Italian route: take the Italian replacement when there is one.
+      entry.canonicalSlug = (locales.it || locales[canonicalLocale]).to;
+      changed += 1;
+    }
+    for (const [locale, slot] of Object.entries(locales)) {
+      if (!isCorrectionTarget(entry.slugByLocale?.[locale], slot)) continue;
+      entry.slugByLocale[locale] = slot.to;
+      changed += 1;
+    }
+  }
+  return changed;
+}
+
 export function loadSlugRegistry() {
   try {
     const registryPath = resolveSlugRegistryPath();
     if (fs.existsSync(registryPath)) {
-      return JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+      const registry = JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+      applySlugRegistryCorrections(registry);
+      return registry;
     }
   } catch { /* ignore malformed file */ }
   return {};
@@ -6823,11 +6888,37 @@ function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
   return entry;
 }
 
+/**
+ * Copy to `fp` the entry filed under the truncated id, if it is this job's.
+ *
+ * The truncated key was shared by unrelated ads, so the entry is taken only
+ * when it carries a slug the job serves NOW (`previousSlugs` do not count: a
+ * cross-pinned sibling has the other ad's slug there). Otherwise the job is
+ * registered afresh with its own current slugs. The old entry stays, for the
+ * sibling that owns it and for its old routes.
+ */
+function migrateTruncatedIdRegistryEntry(job, fp, registry) {
+  const legacy = legacyFingerprintJob(job);
+  if (legacy === fp) return null;
+  const entry = registry[legacy];
+  if (!entry || typeof entry !== 'object') return null;
+  const served = new Set();
+  addSlugEvidence(served, job.slug);
+  for (const value of Object.values(job.slugByLocale || {})) addSlugEvidence(served, value);
+  const owned = new Set();
+  addSlugEvidence(owned, entry.canonicalSlug);
+  for (const value of Object.values(entry.slugByLocale || {})) addSlugEvidence(owned, value);
+  if (![...served].some((slug) => owned.has(slug))) return null;
+  registry[fp] = structuredClone(entry);
+  return registry[fp];
+}
+
 export function getRegisteredSlug(job, registry) {
   const fp = fingerprintJob(job);
   if (!fp) return null;
   if (registry[fp]) return registry[fp];
-  return migrateLegacySozjobsRegistryEntry(job, fp, registry);
+  return migrateTruncatedIdRegistryEntry(job, fp, registry)
+    || migrateLegacySozjobsRegistryEntry(job, fp, registry);
 }
 
 /**
@@ -6980,6 +7071,9 @@ function acceptedRegistryPin(registered, locale, sourceLang, opts = {}) {
   if (!regLoc) return null;
   const src = sourceLang || null;
   if (registryEntryIsForAnotherVacancy(registered, src, opts)) return null;
+  // A pin frozen with `undefined` / `object-object` in place of a word is not a
+  // published name to defend (lib/placeholder-artifact.mjs).
+  if (slugHasPlaceholderArtifact(regLoc, { title: opts.sourceTitle, company: opts.company, location: opts.location })) return null;
   // offensive_repair exception (K7): the immutable registry must not re-pin a
   // slug whose translated title carries a term the employer's title lacks. The
   // source locale is never judged: it spells the employer's own words.
@@ -7306,7 +7400,7 @@ export function registerJobSlug(job, registry) {
   const fp = fingerprintJob(job);
   if (!fp || fp.startsWith('tl|')) return;
   const slug = String(job.slug || '').trim();
-  if (!slug) return;
+  if (!slug || slugHasPlaceholderArtifact(slug, job)) return;
   if (registry[fp]) return; // Never overwrite — immutable
   // Persist canton at registration time so downstream consumers (and the
   // cathedral-slug-registry-canton-backfill test gate) don't see new
@@ -7328,7 +7422,7 @@ export function registerJobSlug(job, registry) {
   const slugByLocale = {};
   for (const [locale, value] of Object.entries(rawByLocale)) {
     const cur = normalizeSpace(String(value || ''));
-    if (!cur) continue;
+    if (!cur || slugHasPlaceholderArtifact(cur, job)) continue;
     if (src && locale !== src && srcSlug && cur === srcSlug) continue; // untranslated copy — let it settle first
     if (!src) {
       // Source locale unknown: a value identical to another locale's value is a
@@ -7420,7 +7514,8 @@ export function ensureJobSlug(job) {
 }
 
 export function stableSlugHash(job) {
-  const fp = fingerprintJob(job);
+  // Legacy on purpose: the hash is part of published slugs.
+  const fp = legacyFingerprintJob(job);
   if (!fp || fp.startsWith('tl|')) return null;
   let hash = 0;
   for (const c of fp) hash = ((hash << 5) - hash + c.charCodeAt(0)) | 0;
@@ -7451,6 +7546,9 @@ export function appendSlugDisambiguator(slug, disambiguator, maxLen = MAX_SLUG_L
 }
 
 export function buildStableId(job) {
+  // The CURRENT fingerprint: the id is a key downstream, and two ads the merge
+  // now keeps apart must not get the same one. A stored id wins over this
+  // (`raw.id`, `prev.id`), and no stored record hashed a truncated key (24-12).
   const s = fingerprintJob(job);
   let hash = 0;
   for (let i = 0; i < s.length; i += 1) {
@@ -8555,6 +8653,33 @@ function carryLocaleTextFromSameSourceTitle(fresh, previous) {
 }
 
 /**
+ * Whether the crawl merge keeps the stored slug of a job the registry does not
+ * pin, instead of the one its parser proposes on every crawl.
+ *
+ * A parser derives the source slug its own way (`<title>-<city>-<crawler>-ch`,
+ * `<title>-<requisition>`); the deploy serves `<title>-<company>-<city>`, and
+ * regenerate-slugs-by-locale.mjs stores that served URL (FU-007). isSlugStable
+ * compares the two by text, called them different jobs, and the parser's slug
+ * came back at every crawl, to be replaced again at every regeneration: 509 of
+ * the 575 German returns of 2026-12-23/24. The parser proposes a slug for a NEW
+ * job; an existing one follows the published-slug rule of every other writer
+ * (scripts/lib/published-slug-stability.mjs).
+ *
+ * A posting whose source title drifted beyond recognition is another vacancy on
+ * a reused requisition (#4569): its predecessor's slug is not carried over.
+ */
+function crawlKeepsStoredSlug(old, fresh, locale, storedSlug, titleSrcLang) {
+  const titleOf = (job) => slugify(String(job?.titleByLocale?.[titleSrcLang] || job?.title || ''));
+  const oldTitle = titleOf(old);
+  const freshTitle = titleOf(fresh);
+  if (oldTitle && freshTitle && slugJaccard(oldTitle, freshTitle) < SOURCE_DRIFT_JACCARD_FLOOR) return false;
+  return !mayReplacePublishedSlug(storedSlug, {
+    company: fresh.company || old.company || '',
+    location: fresh.addressLocality || fresh.location || old.addressLocality || old.location || '',
+  }, { job: { ...old, ...fresh, slug: old.slug }, locale });
+}
+
+/**
  * Merge freshly-parsed jobs with existing jobs, preserving locale translations,
  * slugs, previousSlugs, and stable IDs. Used by dedicated crawlers that build
  * fresh job objects on each run and would otherwise lose existing translations.
@@ -8759,10 +8884,10 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
           // keeping it would undo the repair on the next crawl.
           const stable = !disambiguatorChanged
             && !slugIsOffensiveForJob(oldSlug, locale, fresh)
-            && isSlugStable(oldSlug, newSlug, {
+            && (isSlugStable(oldSlug, newSlug, {
               existingLocation: old.addressLocality || old.location || '',
               newLocation: fresh.addressLocality || fresh.location || '',
-            });
+            }) || crawlKeepsStoredSlug(old, fresh, locale, oldSlug, titleSrcLang));
           if (stable) {
             fresh.slugByLocale[locale] = oldSlug;
           } else {
@@ -8820,10 +8945,10 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
       // A newly persisted disambiguator deliberately changes the active route;
       // capture the old base slug below even when its tokens are contained in
       // the suffixed replacement.
-      const stable = !disambiguatorChanged && isSlugStable(old.slug, fresh.slug, {
+      const stable = !disambiguatorChanged && (isSlugStable(old.slug, fresh.slug, {
         existingLocation: old.addressLocality || old.location || '',
         newLocation: fresh.addressLocality || fresh.location || '',
-      });
+      }) || crawlKeepsStoredSlug(old, fresh, 'it', old.slug, titleSrcLang));
       if (stable) {
         fresh.slug = old.slug;
       } else {
@@ -9228,6 +9353,135 @@ export function repairOffensiveJobLocales(job, { sourceLang, claims, count = tru
     }
   }
   return result;
+}
+
+/**
+ * The shared guard against `[object Object]`, `undefined` and `NaN` printed
+ * where a word should be (lib/placeholder-artifact.mjs), applied to what a
+ * crawler slice is about to persist. A broken text takes the previous good
+ * value of the same field, else loses the artifact (a description made of
+ * nothing else becomes empty); a broken slug is replaced and stays in
+ * previousSlugs (301). A title made of nothing else takes another name the
+ * record already has; with none, the posting is left out of this write, or
+ * stays as it is online when the previous run already had it.
+ *
+ * @param {object[]} jobs repaired (and, for a nameless posting, spliced) in place
+ * @param {object[]} [previousJobs] the previous run's rows, matched by id or url
+ * @returns {{ fields: number, slugs: number, withheld: number }}
+ */
+export function repairPlaceholderArtifactsInPlace(jobs, previousJobs = []) {
+  const total = { fields: 0, slugs: 0, withheld: 0 };
+  if (!Array.isArray(jobs)) return total;
+  const previousByKey = new Map();
+  for (const row of Array.isArray(previousJobs) ? previousJobs : []) {
+    for (const key of [row?.url, row?.id]) if (key) previousByKey.set(key, row);
+  }
+  let claims = null;
+  const previousFor = (job) => previousByKey.get(job?.id) || previousByKey.get(job?.url) || null;
+  const nameless = new Set();
+  // A title must still name something: «(m/w/d)» or «80%» left behind does not.
+  const isName = (title) => typeof title === 'string' && /\p{L}{3}/u.test(title)
+    && !textHasPlaceholderArtifact(title);
+
+  for (const job of jobs) {
+    if (!job || typeof job !== 'object') continue;
+    const previous = previousFor(job);
+    const fix = (holder, key, fallback, prose = false) => {
+      const value = holder?.[key];
+      if (!textHasPlaceholderArtifact(value, { prose })) return;
+      const usable = typeof fallback === 'string' && fallback && !textHasPlaceholderArtifact(fallback, { prose });
+      let next = usable ? fallback : stripPlaceholderArtifacts(value, { prose });
+      if (!/[\p{L}\p{N}]/u.test(next)) next = '';
+      if (next === value) return;
+      holder[key] = next;
+      total.fields += 1;
+    };
+    if (textHasPlaceholderArtifact(job.title)) {
+      const title = [
+        previous?.title,
+        stripPlaceholderArtifacts(job.title),
+        job.titleByLocale?.[job.sourceLang],
+        previous?.titleByLocale?.[job.sourceLang],
+        ...DEFAULT_LOCALES.map((locale) => job.titleByLocale?.[locale]),
+        job.sourceTitle,
+        titleFromPostingUrl(job.url),
+      ].find(isName);
+      if (!title) {
+        nameless.add(job);
+        continue;
+      }
+      job.title = title;
+      total.fields += 1;
+    }
+    fix(job, 'location', previous?.location);
+    fix(job, 'addressLocality', previous?.addressLocality);
+    fix(job, 'description', previous?.description, true);
+    for (const locale of DEFAULT_LOCALES) {
+      const localized = job.titleByLocale?.[locale];
+      if (textHasPlaceholderArtifact(localized)) {
+        const next = [previous?.titleByLocale?.[locale], stripPlaceholderArtifacts(localized)].find(isName)
+          || (locale === job.sourceLang ? job.title : '');
+        // Without one the translation step fills the locale again.
+        if (next) job.titleByLocale[locale] = next;
+        else delete job.titleByLocale[locale];
+        total.fields += 1;
+      }
+      fix(job.descriptionByLocale, locale, previous?.descriptionByLocale?.[locale], true);
+    }
+
+    const slugs = job.slugByLocale && typeof job.slugByLocale === 'object' ? job.slugByLocale : {};
+    const broken = DEFAULT_LOCALES.filter((locale) => slugHasPlaceholderArtifact(slugs[locale], job));
+    const masterBroken = slugHasPlaceholderArtifact(job.slug, job);
+    if (broken.length === 0 && !masterBroken) continue;
+
+    claims ||= buildLocaleSlugClaims(jobs);
+    const owner = String(job.id || job.slug || '');
+    const replacement = (locale, fallback) => {
+      if (fallback && !slugHasPlaceholderArtifact(fallback, job)
+        && !claimedByAnotherJob(claims, locale, fallback, owner)) return fallback;
+      const base = slugifyLocalizedLabel(
+        [job.titleByLocale?.[locale] || job.title, job.company, job.addressLocality || job.location]
+          .map((part) => stripPlaceholderArtifacts(part)).filter(Boolean).join(' '),
+      );
+      const disambiguator = String(job.slugDisambiguator || '').trim();
+      const next = disambiguator ? appendSlugDisambiguator(truncateSlugAtWordBoundary(base, 120), disambiguator) : base;
+      if (!next || slugHasPlaceholderArtifact(next, job)) return '';
+      return claimedByAnotherJob(claims, locale, next, owner) ? firstFreeLocaleSlug(claims, locale, next, owner) : next;
+    };
+    const master = String(job.slug || '');
+    for (const locale of broken) {
+      const old = slugs[locale];
+      const next = replacement(locale, previous?.slugByLocale?.[locale]);
+      if (!next) continue;
+      addPreviousSlugForLocale(job, locale, old, DEFAULT_PREV_SLUG_CAP, 'placeholder_artifact');
+      slugs[locale] = next;
+      if (locale === 'it' && master === old) job.slug = next;
+      total.slugs += 1;
+    }
+    if (slugHasPlaceholderArtifact(job.slug, job)) {
+      const next = slugs.it && !slugHasPlaceholderArtifact(slugs.it, job) ? slugs.it : replacement('it', previous?.slug);
+      if (next) {
+        addPreviousSlugForLocale(job, 'it', job.slug, DEFAULT_PREV_SLUG_CAP, 'placeholder_artifact');
+        job.slug = next;
+        total.slugs += 1;
+      }
+    }
+    cleanPreviousSlugsPerLocale(job);
+  }
+
+  for (let index = jobs.length - 1; index >= 0; index -= 1) {
+    const job = jobs[index];
+    if (!nameless.has(job)) continue;
+    const online = previousFor(job);
+    if (online) jobs[index] = online;
+    else jobs.splice(index, 1);
+    total.withheld += 1;
+    console.warn(
+      `  🚫 no usable title, only a program value: ${online ? 'kept as already online' : 'not published this run'} `
+        + `(${job.url || job.id})`,
+    );
+  }
+  return total;
 }
 
 /**

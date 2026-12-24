@@ -1,7 +1,7 @@
 {
   "key": "edmond-de-rothschild",
   "label": "Edmond de Rothschild",
-  "generatedAt": "2026-12-23T22:42:04.632Z",
+  "generatedAt": "2026-12-24T10:30:40.799Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 4,
   "removedCount": 0,
-  "unchangedCount": 4,
-  "durationMs": 4793,
-  "avgDurationMs": 4793,
+  "unchangedCount": 0,
+  "durationMs": 5324,
+  "avgDurationMs": 5324,
   "durationHistory": [
-    4793
+    5324
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "edmond-de-rothschild-ce0d8d776e8a",
       "slug": "test-manager-h-f-edmond-de-rothschild-ch",
@@ -38,7 +36,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3038",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:42:01.181Z",
+      "crawledAt": "2026-12-24T10:30:37.055Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -58,11 +56,11 @@
       "applyUrl": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3038",
       "jobReqId": "3038",
       "firstSeenAt": "2026-11-04T21:29:34.374Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:42:01.181Z",
+      "validThrough": "2027-02-02T10:30:37.055Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,7 +82,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3131",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:42:00.762Z",
+      "crawledAt": "2026-12-24T10:30:36.637Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -104,11 +102,11 @@
       "applyUrl": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3131",
       "jobReqId": "3131",
       "firstSeenAt": "2026-12-18T01:28:25.069Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:42:00.762Z",
+      "validThrough": "2027-03-09T10:30:36.637Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -130,7 +128,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3147",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:00.358Z",
+      "crawledAt": "2026-12-24T10:30:36.201Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -150,11 +148,11 @@
       "applyUrl": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3147",
       "jobReqId": "3147",
       "firstSeenAt": "2026-12-18T01:28:24.556Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:42:00.358Z",
+      "validThrough": "2027-03-10T10:30:36.201Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -177,7 +175,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3165",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:41:59.930Z",
+      "crawledAt": "2026-12-24T10:30:35.770Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -197,11 +195,11 @@
       "applyUrl": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3165",
       "jobReqId": "3165",
       "firstSeenAt": "2026-12-18T01:28:22.701Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:41:59.930Z",
+      "validThrough": "2027-03-16T10:30:35.770Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -212,5 +210,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

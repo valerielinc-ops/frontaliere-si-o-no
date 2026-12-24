@@ -1,7 +1,7 @@
 {
   "crawlerKey": "paraplegie",
-  "assembledAt": "2026-12-23T21:41:18.792Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:10:25.489Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "paraplegie-4c0d4348b0f9",
@@ -34,7 +34,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/unterassistent-in-allgemeine-innere-medizin/31451f22-9085-42b1-9607-dd5fd73007fa",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.675Z",
+      "crawledAt": "2026-12-24T11:10:10.091Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -89,21 +89,21 @@
         "medecin-assistant-en-medecine-interne-generale-schweizer-paraplegiker-zentrum-spz-nottwil"
       ],
       "firstSeenAt": "2026-06-14T19:08:44.195Z",
-      "salaryMin": 77500,
-      "salaryMax": 108000,
+      "salaryMin": 74500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 108000,
+          "minValue": 74500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.675Z",
+      "validThrough": "2027-01-23T11:10:10.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -138,7 +138,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/praktikum-pflege/8c812c9b-8723-4901-b57d-e89975acdd98",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.673Z",
+      "crawledAt": "2026-12-24T11:10:10.088Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -216,7 +216,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.673Z",
+      "validThrough": "2027-01-23T11:10:10.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -251,7 +251,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/studierende-r-fuer-die-ausbildung-zur-dipl-pflegefachfrau-mann-hf/1fb55198-50a6-4520-b5f5-8274e0b59bb2",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.671Z",
+      "crawledAt": "2026-12-24T11:10:10.085Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -310,21 +310,21 @@
         ]
       },
       "firstSeenAt": "2026-06-14T19:08:44.191Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.671Z",
+      "validThrough": "2027-01-23T11:10:10.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -358,7 +358,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/lehrstelle-assistent-in-gesundheit-und-soziales-eba/a5de51a2-ad27-4516-8de3-14d123b908d1",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.669Z",
+      "crawledAt": "2026-12-24T11:10:10.082Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -445,7 +445,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.669Z",
+      "validThrough": "2027-01-23T11:10:10.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -480,7 +480,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh/6ad02783-cde4-46be-bc4a-86e0b32dd5ca",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.667Z",
+      "crawledAt": "2026-12-24T11:10:10.078Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -564,21 +564,21 @@
         "dipl-pflegefachfrau-mann-hf-fh-interventionelle-medizin-schweizer-paraplegiker-zentrum-spz-nottwil"
       ],
       "firstSeenAt": "2026-07-07T12:15:56.848Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.667Z",
+      "validThrough": "2027-01-23T11:10:10.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -613,7 +613,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-als-nachtfalter/6eff8d8e-ebd6-4b07-a05b-71985a4d3609",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.665Z",
+      "crawledAt": "2026-12-24T11:10:10.075Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -661,21 +661,21 @@
         "dipl-pflegefachfrau-mann-hf-fh-als-nachtfalter-spz-nottwil"
       ],
       "firstSeenAt": "2026-07-07T22:22:43.874Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.665Z",
+      "validThrough": "2027-01-23T11:10:10.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -709,7 +709,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/flex-pool-pflege/304deb99-0ef8-4811-9e96-c8b7beaad034",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.663Z",
+      "crawledAt": "2026-12-24T11:10:10.070Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -778,21 +778,21 @@
         "flex-pool-pflege-spz-nottwil"
       ],
       "firstSeenAt": "2026-07-07T22:22:43.849Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.663Z",
+      "validThrough": "2027-01-23T11:10:10.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,7 +827,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/dipl-expert-in-intensivpflege-nds-hf/70a50490-c8bd-41ad-8a96-4e1497094831",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.661Z",
+      "crawledAt": "2026-12-24T11:10:10.066Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -889,21 +889,21 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:38:03.154Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.661Z",
+      "validThrough": "2027-01-23T11:10:10.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -937,7 +937,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/assistenzarzt-aerztin-neurochirurgie-orthopaedie/f84e5638-0e8a-40ec-ba26-3eaed9652aee",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.659Z",
+      "crawledAt": "2026-12-24T11:10:10.063Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -991,21 +991,21 @@
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:09.306Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.659Z",
+      "validThrough": "2027-01-23T11:10:10.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1040,7 +1040,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/praktikant-in-sporttherapie/f5295dd3-db09-4d0d-9544-bdd5ffb7312d",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.656Z",
+      "crawledAt": "2026-12-24T11:10:10.059Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1091,7 +1091,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:41:13.656Z",
+      "validThrough": "2027-03-24T11:10:10.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1126,7 +1126,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-auf-der-intensivstation/12b21a05-7d9c-4e5c-8b54-f952d12b2031",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.654Z",
+      "crawledAt": "2026-12-24T11:10:10.055Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1166,21 +1166,21 @@
         "infermiere-a-diplomato-a-hf-fh-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-10-28T09:13:36.498Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:41:13.654Z",
+      "validThrough": "2027-01-26T11:10:10.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1215,7 +1215,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/co-stationsleiter-in-pflege/c69dfed2-b76c-4052-a0cf-9e70e3616855",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.652Z",
+      "crawledAt": "2026-12-24T11:10:10.049Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1253,21 +1253,21 @@
         "co-stationsleiter-in-pflege-paraplegie-nottwil"
       ],
       "firstSeenAt": "2026-11-28T09:18:38.619Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T21:41:13.652Z",
+      "validThrough": "2027-02-26T11:10:10.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1302,7 +1302,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/mitarbeiter-in-unterhalt-lueftungsanlagen/ebdfebda-7f82-49c3-9e1c-e6fd3028c752",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.648Z",
+      "crawledAt": "2026-12-24T11:10:10.045Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1345,21 +1345,21 @@
         "mitarbeiter-in-unterhalt-luftungsanlagen-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-12-02T14:58:16.857Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:13.648Z",
+      "validThrough": "2027-03-03T11:10:10.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1394,7 +1394,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/fachfrau-mann-gesundheit-ips/a9fb4aea-5cd7-4c0e-9e19-eca1cbcc04cf",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.646Z",
+      "crawledAt": "2026-12-24T11:10:10.042Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1434,21 +1434,21 @@
         "fachfrau-mann-gesundheit-ips-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-11-21T21:32:20.306Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-19T21:41:13.646Z",
+      "validThrough": "2027-02-20T11:10:10.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1482,7 +1482,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/pflegeexpert-in-apn-clinical-nurse-specialist/97235363-b90b-474e-a76b-c513b75a31be",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.644Z",
+      "crawledAt": "2026-12-24T11:10:10.039Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1522,21 +1522,21 @@
         "esperto-a-in-cure-infermieristiche-apn-specialista-clinico-a-in-cure-infermieristiche-schweizer-paraplegiker-gruppe"
       ],
       "firstSeenAt": "2026-11-05T09:19:28.379Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T21:41:13.644Z",
+      "validThrough": "2027-02-03T11:10:10.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1570,7 +1570,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/aushilfe-patisserie-befristet-vom-01-01-2027-bis-31-03-2027/0586f677-36bc-4a72-bb25-9200e888d9a2",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.641Z",
+      "crawledAt": "2026-12-24T11:10:10.035Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1611,21 +1611,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:08:19.471Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:41:13.641Z",
+      "validThrough": "2027-03-18T11:10:10.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1659,7 +1659,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/gruppenleiter-in-mechanik-service-reparatur/fe326681-4c4f-45ee-a7ef-6baa068221a2",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.639Z",
+      "crawledAt": "2026-12-24T11:10:10.032Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1697,21 +1697,21 @@
         "gruppenleiter-in-mechanik-service-reparatur-paraplegie-nottwil"
       ],
       "firstSeenAt": "2026-12-18T02:08:19.461Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:41:13.639Z",
+      "validThrough": "2027-03-18T11:10:10.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1746,7 +1746,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/dipl-architekt-in-fh-oder-eth/63c77605-9f43-43b0-9304-9c7ff646e08e",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.637Z",
+      "crawledAt": "2026-12-24T11:10:10.028Z",
       "addressLocality": "Muhen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1787,21 +1787,21 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:26:57.961Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:41:13.637Z",
+      "validThrough": "2027-02-09T11:10:10.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1836,7 +1836,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/fachverantwortliche-r-pflege/72d86b36-49a5-4c92-b772-358d5ef2f801",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.636Z",
+      "crawledAt": "2026-12-24T11:10:10.026Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1876,21 +1876,21 @@
         "responsabile-del-settore-infermieristico-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-11-11T21:23:31.742Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:41:13.636Z",
+      "validThrough": "2027-02-10T11:10:10.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1925,7 +1925,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/wiedereinsteiger-innen-pflege/397c3287-360a-46c0-9989-f1f688b490e0",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.634Z",
+      "crawledAt": "2026-12-24T11:10:10.023Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1965,21 +1965,21 @@
         "rientro-nel-settore-dell-assistenza-infermieristica-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-11-11T21:23:31.736Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:41:13.634Z",
+      "validThrough": "2027-02-10T11:10:10.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2014,7 +2014,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/vor-praktikant-in-arbeitsagogik-ifa-bei-parawork/b47d3e60-451f-4c45-bc52-bbd530b0504e",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.631Z",
+      "crawledAt": "2026-12-24T11:10:10.019Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2068,7 +2068,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:41:13.631Z",
+      "validThrough": "2027-02-12T11:10:10.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2103,7 +2103,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/sozialpaedagog-in-als-wohncoach-in-in-der-parawg-zuerich/c63700d8-014d-48e3-83d1-f349ac08e05b",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.628Z",
+      "crawledAt": "2026-12-24T11:10:10.015Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2142,7 +2142,7 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:22:21.487Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2150,13 +2150,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:41:13.628Z",
+      "validThrough": "2027-01-23T11:10:10.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2191,7 +2191,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/lehrstelle-gaertner-in-eba/e90eaff8-85d0-4873-b4bc-eb431d824ea7",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.612Z",
+      "crawledAt": "2026-12-24T11:10:09.989Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2246,7 +2246,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.612Z",
+      "validThrough": "2027-01-23T11:10:09.989Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2281,7 +2281,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/studierende-r-expert-in-in-anaesthesiepflege-nds-hf/8081b9b3-b9ac-4319-8ae0-4cc20590010a",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.610Z",
+      "crawledAt": "2026-12-24T11:10:09.985Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2320,21 +2320,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:06.473Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:41:13.610Z",
+      "validThrough": "2027-01-23T11:10:09.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2369,7 +2369,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/leiter-in-psychologie/b85eb77f-4c04-4e13-9b27-d7306ea96d39",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.606Z",
+      "crawledAt": "2026-12-24T11:10:09.982Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2409,21 +2409,21 @@
         "responsabile-di-psicologia-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-12-03T21:16:56.495Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:41:13.606Z",
+      "validThrough": "2027-03-04T11:10:09.982Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2458,7 +2458,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/architecte-dipl-hes-ou-epf/e4ad460d-1bdc-4d5e-8eb3-29e0e985d693",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:41:13.602Z",
+      "crawledAt": "2026-12-24T11:10:09.978Z",
       "addressLocality": "Muhen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2498,21 +2498,21 @@
         "architect-dipl-hes-o-fps-schweizer-paraplegiker-gruppe-muhen"
       ],
       "firstSeenAt": "2026-11-17T21:26:42.886Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:41:13.602Z",
+      "validThrough": "2027-02-16T11:10:09.978Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2547,7 +2547,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/arztsekretaer-in-wirbelsaeulenchirurgie/287bd42c-eca4-4418-9e22-0f1e6312a527",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.600Z",
+      "crawledAt": "2026-12-24T11:10:09.976Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2587,21 +2587,21 @@
         "segretario-a-medico-a-di-chirurgia-vertebrale-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-12-03T09:20:45.835Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:13.600Z",
+      "validThrough": "2027-03-03T11:10:09.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2636,7 +2636,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/ernaehrungstherapeut-in/6583f2e2-817a-48bc-9454-0a66df09cf3f",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.597Z",
+      "crawledAt": "2026-12-24T11:10:09.972Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2678,21 +2678,21 @@
         "ernahrungstherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-12-18T02:08:19.224Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:41:13.597Z",
+      "validThrough": "2027-03-18T11:10:09.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2727,7 +2727,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/mitarbeiter-in-gastronomie-abenddienst/de014e04-9008-4ccd-89ae-5c08af249b4f",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.594Z",
+      "crawledAt": "2026-12-24T11:10:09.968Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2770,7 +2770,7 @@
         "mitarbeiter-in-gastronomie-abenddienst-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-12-18T02:08:19.211Z",
-      "salaryMin": 69000,
+      "salaryMin": 69500,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2778,13 +2778,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69000,
+          "minValue": 69500,
           "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:41:13.594Z",
+      "validThrough": "2027-03-18T11:10:09.968Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2818,7 +2818,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/mitarbeiter-in-hotelservice/ffdc863c-d645-4eb9-ac9e-17c179cdf0e6",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.592Z",
+      "crawledAt": "2026-12-24T11:10:09.965Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2857,21 +2857,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:06.459Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:41:13.592Z",
+      "validThrough": "2027-01-23T11:10:09.965Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2880,7 +2880,7 @@
       "slugByLocale": {
         "it": "consulente-per-l-integrazione-schweizer-paraplegiker-gruppe-nottwil-4fbeb913e1",
         "en": "integration-counselor-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "eingliederungsberater-in-schweizer-paraplegiker-gruppe-nottwil",
+        "de": "eingliederungsberater-in-paraplegie-nottwil",
         "fr": "conseiller-ere-en-reinsertion-professionnelle-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2906,7 +2906,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/eingliederungsberater-in/3a8989f6-b5a0-4e3a-b5b3-95467a995492",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.590Z",
+      "crawledAt": "2026-12-24T11:10:09.955Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2928,7 +2928,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "eingliederungsberater-in-paraplegie-nottwil"
+          "eingliederungsberater-in-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "it": [
           "eingliederungsberater-in-paraplegie-nottwil",
@@ -2943,24 +2943,25 @@
       },
       "previousSlugs": [
         "eingliederungsberater-in-paraplegie-nottwil",
-        "consulente-per-l-integrazione-schweizer-paraplegiker-gruppe-nottwil"
+        "consulente-per-l-integrazione-schweizer-paraplegiker-gruppe-nottwil",
+        "eingliederungsberater-in-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "firstSeenAt": "2026-11-26T09:22:35.262Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:41:13.590Z",
+      "validThrough": "2027-02-24T11:10:09.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2995,7 +2996,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/pflegeexpertin-apn-atmung-beatmung-weaning/6bf86a74-ed8e-4a86-8f80-75aaab0e545b",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.588Z",
+      "crawledAt": "2026-12-24T11:10:09.951Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3033,21 +3034,21 @@
         "pflegeexpertin-apn-atmung-beatmung-weaning-paraplegie-nottwil"
       ],
       "firstSeenAt": "2026-12-19T00:12:16.316Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T21:41:13.588Z",
+      "validThrough": "2027-03-19T11:10:09.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3081,7 +3082,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/assistenzarzt-aerztin-allgemeine-innere-medizin/80921e6c-23fa-4c87-b65e-9d9af73aa8e9",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.585Z",
+      "crawledAt": "2026-12-24T11:10:09.948Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3119,21 +3120,21 @@
         "assistenzarzt-arztin-allgemeine-innere-medizin-paraplegie-nottwil"
       ],
       "firstSeenAt": "2026-12-21T10:27:28.455Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:41:13.585Z",
+      "validThrough": "2027-03-21T11:10:09.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3168,7 +3169,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/ict-system-engineer-workplace/2610d01e-ebb1-430d-b4fa-e4087a75c8ab",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.583Z",
+      "crawledAt": "2026-12-24T11:10:09.944Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3206,21 +3207,21 @@
         "ict-system-engineer-workplace-paraplegie-nottwil"
       ],
       "firstSeenAt": "2026-12-21T23:17:47.808Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:41:13.583Z",
+      "validThrough": "2027-03-22T11:10:09.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3255,7 +3256,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/ict-controller-in/215de386-04b7-4bb5-a531-bf8e49ae9fd7",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.577Z",
+      "crawledAt": "2026-12-24T11:10:09.939Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3293,21 +3294,21 @@
         "ict-controller-in-paraplegie-nottwil"
       ],
       "firstSeenAt": "2026-12-21T23:17:47.786Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:41:13.577Z",
+      "validThrough": "2027-03-22T11:10:09.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3341,7 +3342,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/applikationsmanager-in-erp/87f88cfc-c681-4d94-b98a-7dfd010a5419",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.573Z",
+      "crawledAt": "2026-12-24T11:10:09.934Z",
       "addressLocality": "Steinhausen und Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3381,21 +3382,21 @@
         ]
       },
       "firstSeenAt": "2026-12-22T22:03:49.281Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:41:13.573Z",
+      "validThrough": "2027-03-23T11:10:09.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3404,7 +3405,7 @@
       "slugByLocale": {
         "it": "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil-2067180b3e",
         "en": "team-leader-for-intensive-care-nursing-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil",
+        "de": "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "chef-fe-de-groupe-en-soins-de-medecine-intensive-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3430,7 +3431,7 @@
       "url": "https://jobs.paraplegie.ch/offene-stellen/gruppenleiter-in-intensivmedizin-pflege/087daad2-e2b2-426e-8565-ed666582a070",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:13.564Z",
+      "crawledAt": "2026-12-24T11:10:09.927Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3464,7 +3465,8 @@
           "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil"
         ],
         "de": [
-          "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil"
+          "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil",
+          "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil"
         ],
         "fr": [
           "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil",
@@ -3472,56 +3474,55 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:15:57.753Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:41:13.564Z",
+      "validThrough": "2027-02-22T11:10:09.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "paraplegie-cd8e74b5ee6f",
-      "slug": "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil-29b6be133f",
+      "id": "paraplegie-7c0087b07928",
+      "slug": "fisioterapista-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
-        "it": "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil-29b6be133f",
-        "en": "team-leader-for-intensive-care-nursing-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil",
-        "fr": "chef-fe-de-groupe-en-soins-de-medecine-intensive-schweizer-paraplegiker-gruppe-nottwil"
+        "de": "schmerz-physiotherapeut-in-paraplegie-nottwil",
+        "it": "fisioterapista-schweizer-paraplegiker-gruppe-nottwil",
+        "en": "pain-physiotherapist-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "douleur-physiotherapeute-dans-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
       "companyDomain": "paraplegie.ch",
-      "title": "Gruppenleiter*in Intensivmedizin Pflege",
+      "title": "Schmerz-Physiotherapeut*in",
       "titleByLocale": {
-        "it": "Responsabile del gruppo di assistenza infermieristica in terapia intensiva",
-        "en": "Team Leader for Intensive Care Nursing",
-        "de": "Gruppenleiter*in Intensivmedizin Pflege",
-        "fr": "Chef·fe de groupe en soins de médecine intensive"
+        "de": "Schmerz-Physiotherapeut*in",
+        "it": "Fisioterapista*",
+        "en": "Pain Physiotherapist",
+        "fr": "Douleur Physiothérapeute* dans"
       },
-      "description": "<p>Werde Teil von etwas Grösserem. Arbeite mit über 2000 Spezialistinnen und Spezialisten aus mehr als 100 Berufen zusammen und ermögliche querschnittgelähmten Menschen ein selbstbestimmtes Leben. Auf dem modernen Campus in Nottwil erwartet dich eine inspirierende Atmosphäre und interdisziplinäre Zusammenarbeit auf Augenhöhe.</p><p>Unsere Intensivpflegestation mit einer Kapazität von bis zu 10 Betten bietet moderne Technik und Infrastruktur für eine anspruchsvolle und spezialisierte Intensivpflege. Wir behandeln, pflegen, betreuen und beraten unsere Patient*innen nach dem aktuellen Stand des Wissens. Dabei beziehen wir das persönliche Umfeld und die individuelle Lebensgeschichte in die Betreuung mit ein.</p><p>Als Gruppenleitung verbindest du Leadership mit direkter Intensivpflege. Du übernimmst Führungsverantwortung, begleitest Mitarbeitende in ihrer Entwicklung und gestaltest gemeinsam mit uns die Zukunft unserer Intensivstation.</p>\n\nAufgaben:\n• Du investierst rund 20 % deines Pensums in Führungsaufgaben. Dabei führst, förderst und entwickelst du eine Gruppe von sechs bis zwölf Mitarbeitenden.\n\n• Du übernimmst eine Vorbildfunktion in der direkten Patientenpflege und unterstützt das Team in komplexen Pflegesituationen\n\n• Du übernimmst auf Delegation der Leitung definierte Führungsaufgaben und vertrittst sie bei Abwesenheit im operativen Tagesgeschäft\n\n• Du koordinierst das Tagesgeschäft und sorgst für einen bedarfsgerechten Einsatz der personellen Ressourcen\n\n• Du stellst eine offene Kommunikation, hohe Pflegequalität und evidenzbasierte Pflegepraxis sicher\n\n• Du gestaltest die Intensivstation aktiv mit und engagierst dich in Projekten, Konzepten und Verbesserungsprozessen\n\nAnforderungen:\n• Du verfügst über einen Abschluss als Dipl. Expert*in Intensivpflege NDS HF und bringst Erfahrung in der Intensivpflege mit\n\n• Du hast Freude daran, Leadership und direkte Patientenpflege miteinander zu verbinden\n\n• Du möchtest Führungsverantwortung übernehmen, Mitarbeitende fördern und in ihrer Entwicklung begleiten.\n\n• Du überzeugst durch Organisationsstärke, klare Kommunikation und eine wertschätzende Haltung\n\n• Du setzt dich für hohe Pflegequalität und eine evidenzbasierte Pflegepraxis ein.\n\n• Du hast den Mut, Bestehendes zu hinterfragen, neue Ideen einzubringen und Veränderungen aktiv mitzugestalten\n\n• Du interessierst dich für unser besonderes Patientenspektrum und die Möglichkeiten unserer Spezialklinik\n\nWir bieten:\nDich erwarten nicht nur attraktive Anstellungsbedingungen, sondern auch zahlreiche weitere Vorteile. Freu dich auf eine sinnstiftende Arbeit in einem modernen Arbeitsumfeld, flexible Arbeitszeiten und vielfältige Weiterbildungsmöglichkeiten. Komm zu uns und erlebe unseren einzigartigen Spirit.\nWeitere Infos auf parplegie.ch/vorteile.\n\nDas Schweizer Paraplegiker-Zentrum in Nottwil ist eine private, national und international anerkannte Spezialklinik für Querschnitt-, Rücken- und Beatmungsmedizin. Als Akut- und Rehabilitationsklinik bietet das Zentrum seinen Patientinnen und Patienten eine umfassende Betreuung und unterstützt sie ein Leben lang. Die Klinik gehört zur Schweizer Paraplegiker-Gruppe, die ein weltweit einzigartiges Leistungsnetz für die ganzheitliche Rehabilitation von Menschen mit Querschnittlähmung bereitstellt.",
+      "description": "<p>Werde Teil von etwas Grösserem. Arbeite mit über 2000 Spezialistinnen und Spezialisten aus mehr als 100 Berufen zusammen und ermögliche querschnittgelähmten Menschen ein selbstbestimmtes Leben. Auf dem modernen Campus in Nottwil erwartet dich eine inspirierende Atmosphäre und interdisziplinäre Zusammenarbeit auf Augenhöhe.</p><p>Wir suchen für unser Zentrum für Schmerzmedizin (ZSM) eine*n<em> </em>Physiotherapeut*in mit Interesse an der spezialisierten Behandlung von Patient*innen mit chronischen Schmerzen. Dein Einsatz erfolgt im ambulanten Bereich des Zentrums für Schmerzmedizin. Unser vielfältiges Patientenspektrum umfasst sowohl Menschen mit als auch ohne Querschnittlähmung, wobei ein grosser Teil unserer Patient*innen Fussgänger*innen sind. Die schmerzphysiotherapeutische Behandlung basiert auf einem biopsychosozialen Schmerzverständnis und erfolgt im Rahmen multimodaler Therapiekonzepte in enger Zusammenarbeit mit den verschiedenen Fachbereichen unseres interdisziplinären Teams.</p>\n\nAufgaben:\n• Durchführung schmerzphysiotherapeutischer Standortbestimmungen bei Patient*innen mit chronischen Schmerzen\n\n• Entwicklung und Umsetzung individueller, ziel- und funktionsorientierter Therapiekonzepte auf Basis des biopsychosozialen Modells\n\n• Patientenedukation zu Schmerzmechanismen, zum Umgang mit chronischen Schmerzen und zur graduierten Belastungssteigerung\n\n• Förderung des Selbstmanagements und Erarbeitung individueller Heimprogramme\n\n• Durchführung schmerzphysiotherapeutischer Einzeltherapien\n\n• Verlaufskontrollen bei intern und extern betreuten Patient*innen inklusive Dokumentation\n\n• Konzeption und Durchführung von Gruppentherapien in enger Zusammenarbeit mit dem interdisziplinären Team\n\n• Aktive Mitgestaltung der interdisziplinären Behandlungsplanung und regelmässiger fachlicher Austausch mit den beteiligten Fachbereichen\n\nAnforderungen:\n• Abgeschlossene, anerkannte Ausbildung als Physiotherapeut*in\n\n• Biopsychosoziales Schmerzverständnis und Interesse an evidenzbasierten Therapieansätzen\n\n• Freude an interdisziplinärer Zusammenarbeit in einem Team aus zehn Fachbereichen\n\n• Empathische, selbständige, flexible und teamorientierte Persönlichkeit\n\n• Erfahrung sowie Weiterbildungen in der Schmerzphysiotherapie und Fremdsprachenkenntnisse in Französisch oder Italienisch sind von Vorteil\n\nWir bieten:\nDich erwarten nicht nur attraktive Anstellungsbedingungen, sondern auch zahlreiche weitere Vorteile. Freu dich auf eine sinnstiftende Arbeit in einem modernen Arbeitsumfeld, flexible Arbeitszeiten und vielfältige Weiterbildungsmöglichkeiten. Komm zu uns und erlebe unseren einzigartigen Spirit.\nWeitere Infos auf parplegie.ch/vorteile.\n\nDas Schweizer Paraplegiker-Zentrum in Nottwil ist eine private, national und international anerkannte Spezialklinik für Querschnitt-, Rücken- und Beatmungsmedizin. Als Akut- und Rehabilitationsklinik bietet das Zentrum seinen Patientinnen und Patienten eine umfassende Betreuung und unterstützt sie ein Leben lang. Die Klinik gehört zur Schweizer Paraplegiker-Gruppe, die ein weltweit einzigartiges Leistungsnetz für die ganzheitliche Rehabilitation von Menschen mit Querschnittlähmung bereitstellt.",
       "descriptionByLocale": {
-        "it": "<p> Diventa parte di qualcosa di più grande. Lavorare con più di 2000 specialisti di oltre 100 professioni e permettere alle persone paraplegiche di vivere una vita autodeterminata. Nel campus moderno di Nottwil, vi aspetta un'atmosfera stimolante e una cooperazione interdisciplinare a livello degli occhi. La nostra unità di assistenza intensiva con una capacità fino a 10 posti letto offre una moderna tecnologia e infrastrutture per una cura intensiva esigente e specializzata. Trattiamo, curiamo, curiamo e consigliamo i nostri pazienti secondo lo stato attuale della conoscenza. Includiamo l'ambiente personale e la storia della vita individuale nella cura. Si assume la responsabilità di leadership, accompagna i dipendenti nel loro sviluppo e modella il futuro della nostra unità di assistenza intensiva insieme a noi.\n\nCompiti:\n• Investi circa il 20% del tuo investimento in ruoli di leadership. Si guida, promuovere e sviluppare un gruppo di sei a dodici dipendenti.\n\n• Si assume un ruolo esemplare nella cura diretta del paziente e supporta il team in situazioni di cura complesse\n\n• Voi assumete compiti di gestione definiti sulla delegazione della direzione e li rappresentate in assenza di operazioni giornaliere\n\n• Coordinate gli affari di giorno in giorno e assicurate che le risorse umane siano utilizzate come necessario\n\n• Assicura la comunicazione aperta, l'alta qualità della cura e la pratica di allattamento basata sulle prove\n\n• Formate attivamente l'unità di cura intensiva e partecipate a progetti, concetti e processi di miglioramento\n\nRequisiti\n• Hai una laurea in dipl. Esperto* in terapia intensiva NDS HF e porta esperienza in terapia intensiva\n\n• Ti piace combinare la leadership e la cura diretta del paziente\n\n• Si desidera assumere la responsabilità di leadership, promuovere i dipendenti e accompagnarli nel loro sviluppo.\n\n• Convinci attraverso la forza organizzativa, la comunicazione chiara e un atteggiamento apprezzabile\n\n• Si è impegnati a cure di alta qualità e una pratica di allattamento basata su prove.\n\n• Hai il coraggio di mettere in discussione l'esistente, di contribuire nuove idee e di modellare attivamente i cambiamenti\n\n• Sei interessato alla nostra speciale gamma di pazienti e alle possibilità della nostra clinica speciale\n\nOffriamo:\nNon solo si aspettano condizioni di lavoro attraenti, ma anche numerosi altri vantaggi. Attendere un lavoro significativo in un ambiente di lavoro moderno, orari di lavoro flessibili e una vasta gamma di ulteriori opportunità di istruzione. Venite a vivere il nostro spirito unico.\nMaggiori informazioni su parplegie.ch/benefits.\n\nIl Centro svizzero per paraplegici di Nottwil è una clinica privata, riconosciuta a livello nazionale e internazionale per la medicina trasversale, posteriore e respiratoria. Come clinica acuta e riabilitativa, il centro offre ai suoi pazienti una cura completa e li sostiene per tutta la vita. La clinica fa parte del Gruppo svizzero Paraplegic, che fornisce una rete di servizi unica a livello mondiale per la riabilitazione olistica delle persone con paraplegia.",
-        "en": "<p>Become part of something bigger. Work with more than 2000 specialists from more than 100 professions and enable paraplegic people to live a self-determined life. On the modern campus in Nottwil, an inspiring atmosphere and interdisciplinary cooperation at eye level awaits you. </p><p>Our intensive care unit with a capacity of up to 10 beds offers modern technology and infrastructure for demanding and specialized intensive care. We treat, care for, care for and advise our patients according to the current state of knowledge. We include the personal environment and the individual life story in the care.</p><p>As group management, you combine leadership with direct intensive care. You take on leadership responsibility, accompany employees in their development and shape the future of our intensive care unit together with us. </p>\n\nTasks:\n• You invest around 20% of your investment in leadership roles. You lead, promote and develop a group of six to twelve employees.\n\n• You take on an exemplary role in direct patient care and support the team in complex care situations\n\n• You take on defined management tasks on delegation from the management and represent them in the absence in day-to-day operations\n\n• You coordinate day-to-day business and ensure that human resources are used as needed\n\n• You ensure open communication, high quality of care and evidence-based nursing practice\n\n• You actively shape the intensive care unit and get involved in projects, concepts and improvement processes\n\nRequirements\n• You have a degree as a dipl. Expert*in intensive care NDS HF and brings experience in intensive care\n\n• You enjoy combining leadership and direct patient care\n\n• You want to take on leadership responsibility, promote employees and accompany them in their development.\n\n• You convince through organizational strength, clear communication and an appreciative attitude\n\n• You are committed to high quality care and an evidence-based nursing practice.\n\n• You have the courage to question the existing, to contribute new ideas and to actively shape changes\n\n• You are interested in our special range of patients and the possibilities of our special clinic\n\nWe offer:\nYou not only expect attractive employment conditions, but also numerous other advantages. Look forward to meaningful work in a modern working environment, flexible working hours and a wide range of further education opportunities. Come and experience our unique spirit.\nMore information on parplegie.ch/benefits.\n\nThe Swiss Paraplegic Centre in Nottwil is a private, nationally and internationally recognized specialist clinic for cross-sectional, back and respiratory medicine. As an acute and rehabilitation clinic, the centre offers its patients comprehensive care and supports them throughout their lives. The clinic is part of the Swiss Paraplegic Group, which provides a globally unique service network for the holistic rehabilitation of people with paraplegia.",
-        "de": "<p>Werde Teil von etwas Grösserem. Arbeite mit über 2000 Spezialistinnen und Spezialisten aus mehr als 100 Berufen zusammen und ermögliche querschnittgelähmten Menschen ein selbstbestimmtes Leben. Auf dem modernen Campus in Nottwil erwartet dich eine inspirierende Atmosphäre und interdisziplinäre Zusammenarbeit auf Augenhöhe.</p><p>Unsere Intensivpflegestation mit einer Kapazität von bis zu 10 Betten bietet moderne Technik und Infrastruktur für eine anspruchsvolle und spezialisierte Intensivpflege. Wir behandeln, pflegen, betreuen und beraten unsere Patient*innen nach dem aktuellen Stand des Wissens. Dabei beziehen wir das persönliche Umfeld und die individuelle Lebensgeschichte in die Betreuung mit ein.</p><p>Als Gruppenleitung verbindest du Leadership mit direkter Intensivpflege. Du übernimmst Führungsverantwortung, begleitest Mitarbeitende in ihrer Entwicklung und gestaltest gemeinsam mit uns die Zukunft unserer Intensivstation.</p>\n\nAufgaben:\n• Du investierst rund 20 % deines Pensums in Führungsaufgaben. Dabei führst, förderst und entwickelst du eine Gruppe von sechs bis zwölf Mitarbeitenden.\n\n• Du übernimmst eine Vorbildfunktion in der direkten Patientenpflege und unterstützt das Team in komplexen Pflegesituationen\n\n• Du übernimmst auf Delegation der Leitung definierte Führungsaufgaben und vertrittst sie bei Abwesenheit im operativen Tagesgeschäft\n\n• Du koordinierst das Tagesgeschäft und sorgst für einen bedarfsgerechten Einsatz der personellen Ressourcen\n\n• Du stellst eine offene Kommunikation, hohe Pflegequalität und evidenzbasierte Pflegepraxis sicher\n\n• Du gestaltest die Intensivstation aktiv mit und engagierst dich in Projekten, Konzepten und Verbesserungsprozessen\n\nAnforderungen:\n• Du verfügst über einen Abschluss als Dipl. Expert*in Intensivpflege NDS HF und bringst Erfahrung in der Intensivpflege mit\n\n• Du hast Freude daran, Leadership und direkte Patientenpflege miteinander zu verbinden\n\n• Du möchtest Führungsverantwortung übernehmen, Mitarbeitende fördern und in ihrer Entwicklung begleiten.\n\n• Du überzeugst durch Organisationsstärke, klare Kommunikation und eine wertschätzende Haltung\n\n• Du setzt dich für hohe Pflegequalität und eine evidenzbasierte Pflegepraxis ein.\n\n• Du hast den Mut, Bestehendes zu hinterfragen, neue Ideen einzubringen und Veränderungen aktiv mitzugestalten\n\n• Du interessierst dich für unser besonderes Patientenspektrum und die Möglichkeiten unserer Spezialklinik\n\nWir bieten:\nDich erwarten nicht nur attraktive Anstellungsbedingungen, sondern auch zahlreiche weitere Vorteile. Freu dich auf eine sinnstiftende Arbeit in einem modernen Arbeitsumfeld, flexible Arbeitszeiten und vielfältige Weiterbildungsmöglichkeiten. Komm zu uns und erlebe unseren einzigartigen Spirit.\nWeitere Infos auf parplegie.ch/vorteile.\n\nDas Schweizer Paraplegiker-Zentrum in Nottwil ist eine private, national und international anerkannte Spezialklinik für Querschnitt-, Rücken- und Beatmungsmedizin. Als Akut- und Rehabilitationsklinik bietet das Zentrum seinen Patientinnen und Patienten eine umfassende Betreuung und unterstützt sie ein Leben lang. Die Klinik gehört zur Schweizer Paraplegiker-Gruppe, die ein weltweit einzigartiges Leistungsnetz für die ganzheitliche Rehabilitation von Menschen mit Querschnittlähmung bereitstellt.",
-        "fr": "<p>Devenez partie de quelque chose de plus grand. Travailler avec plus de 2000 spécialistes de plus de 100 professions et permettre aux personnes paraplégiques de vivre une vie autonome. Sur le campus moderne de Nottwil, une atmosphère inspirante et une coopération interdisciplinaire au niveau des yeux vous attendent. </p><p> Notre unité de soins intensifs pouvant accueillir jusqu'à 10 lits offre une technologie et une infrastructure modernes pour des soins intensifs exigeants et spécialisés. Nous traitons, prenons soin, prenons soin et conseillons nos patients selon l'état actuel des connaissances. Nous incluons le milieu personnel et l'histoire de la vie individuelle dans les soins.</p><p>En tant que gestion de groupe, vous combinez leadership et soins intensifs directs. Vous assumez la responsabilité du leadership, accompagnez les employés dans leur développement et façonnez l'avenir de notre unité de soins intensifs avec nous. </p>\n\nTâches :\n• Vous investissez environ 20 % de votre investissement dans des rôles de leadership. Vous dirigez, promeutz et développez un groupe de six à douze employés.\n\n• Vous assumez un rôle exemplaire dans les soins directs aux patients et aidez l'équipe dans des situations de soins complexes\n\n• Vous assumez des tâches de gestion définies sur la délégation de la direction et les représentez en l'absence dans les opérations quotidiennes\n\n• Vous coordonnez les activités quotidiennes et vous assurez que les ressources humaines sont utilisées au besoin.\n\n• Vous assurez une communication ouverte, des soins de haute qualité et une pratique infirmière fondée sur des données probantes\n\n• Vous façonnez activement l'unité de soins intensifs et participez à des projets, des concepts et des processus d'amélioration\n\nExigences\n• Vous avez un diplôme de dipl. Expert*en soins intensifs NDS HF et apporte une expérience en soins intensifs\n\n• Vous aimez combiner leadership et soins directs aux patients\n\n• Vous voulez assumer la responsabilité du leadership, promouvoir les employés et les accompagner dans leur développement.\n\n• Vous convainquez par la force de l'organisation, une communication claire et une attitude reconnaissante\n\n• Vous êtes engagé dans des soins de haute qualité et une pratique infirmière fondée sur des données probantes.\n\n• Vous avez le courage de remettre en question l'existant, d'apporter de nouvelles idées et de façonner activement les changements\n\n• Vous êtes intéressé par notre gamme spéciale de patients et les possibilités de notre clinique spéciale\n\nNous offrons:\nVous attendez non seulement des conditions d'emploi attrayantes, mais aussi de nombreux autres avantages. Nous attendons avec intérêt un travail significatif dans un environnement de travail moderne, des horaires de travail flexibles et un large éventail de possibilités de formation continue. Venez vivre notre esprit unique.\nPlus d'informations sur parplegie.ch/bénéfices.\n\nLe Centre suisse des paraplégiques de Nottwil est une clinique spécialisée privée, reconnue au niveau national et international pour la médecine transversale, du dos et respiratoire. En tant que clinique d'urgence et de réadaptation, le centre offre à ses patients des soins complets et les soutient tout au long de leur vie. La clinique fait partie du Groupe suisse des paraplégiques, qui fournit un réseau de services unique à l'échelle mondiale pour la réadaptation holistique des personnes atteintes de paraplégie."
+        "de": "<p>Werde Teil von etwas Grösserem. Arbeite mit über 2000 Spezialistinnen und Spezialisten aus mehr als 100 Berufen zusammen und ermögliche querschnittgelähmten Menschen ein selbstbestimmtes Leben. Auf dem modernen Campus in Nottwil erwartet dich eine inspirierende Atmosphäre und interdisziplinäre Zusammenarbeit auf Augenhöhe.</p><p>Wir suchen für unser Zentrum für Schmerzmedizin (ZSM) eine*n<em> </em>Physiotherapeut*in mit Interesse an der spezialisierten Behandlung von Patient*innen mit chronischen Schmerzen. Dein Einsatz erfolgt im ambulanten Bereich des Zentrums für Schmerzmedizin. Unser vielfältiges Patientenspektrum umfasst sowohl Menschen mit als auch ohne Querschnittlähmung, wobei ein grosser Teil unserer Patient*innen Fussgänger*innen sind. Die schmerzphysiotherapeutische Behandlung basiert auf einem biopsychosozialen Schmerzverständnis und erfolgt im Rahmen multimodaler Therapiekonzepte in enger Zusammenarbeit mit den verschiedenen Fachbereichen unseres interdisziplinären Teams.</p>\n\nAufgaben:\n• Durchführung schmerzphysiotherapeutischer Standortbestimmungen bei Patient*innen mit chronischen Schmerzen\n\n• Entwicklung und Umsetzung individueller, ziel- und funktionsorientierter Therapiekonzepte auf Basis des biopsychosozialen Modells\n\n• Patientenedukation zu Schmerzmechanismen, zum Umgang mit chronischen Schmerzen und zur graduierten Belastungssteigerung\n\n• Förderung des Selbstmanagements und Erarbeitung individueller Heimprogramme\n\n• Durchführung schmerzphysiotherapeutischer Einzeltherapien\n\n• Verlaufskontrollen bei intern und extern betreuten Patient*innen inklusive Dokumentation\n\n• Konzeption und Durchführung von Gruppentherapien in enger Zusammenarbeit mit dem interdisziplinären Team\n\n• Aktive Mitgestaltung der interdisziplinären Behandlungsplanung und regelmässiger fachlicher Austausch mit den beteiligten Fachbereichen\n\nAnforderungen:\n• Abgeschlossene, anerkannte Ausbildung als Physiotherapeut*in\n\n• Biopsychosoziales Schmerzverständnis und Interesse an evidenzbasierten Therapieansätzen\n\n• Freude an interdisziplinärer Zusammenarbeit in einem Team aus zehn Fachbereichen\n\n• Empathische, selbständige, flexible und teamorientierte Persönlichkeit\n\n• Erfahrung sowie Weiterbildungen in der Schmerzphysiotherapie und Fremdsprachenkenntnisse in Französisch oder Italienisch sind von Vorteil\n\nWir bieten:\nDich erwarten nicht nur attraktive Anstellungsbedingungen, sondern auch zahlreiche weitere Vorteile. Freu dich auf eine sinnstiftende Arbeit in einem modernen Arbeitsumfeld, flexible Arbeitszeiten und vielfältige Weiterbildungsmöglichkeiten. Komm zu uns und erlebe unseren einzigartigen Spirit.\nWeitere Infos auf parplegie.ch/vorteile.\n\nDas Schweizer Paraplegiker-Zentrum in Nottwil ist eine private, national und international anerkannte Spezialklinik für Querschnitt-, Rücken- und Beatmungsmedizin. Als Akut- und Rehabilitationsklinik bietet das Zentrum seinen Patientinnen und Patienten eine umfassende Betreuung und unterstützt sie ein Leben lang. Die Klinik gehört zur Schweizer Paraplegiker-Gruppe, die ein weltweit einzigartiges Leistungsnetz für die ganzheitliche Rehabilitation von Menschen mit Querschnittlähmung bereitstellt.",
+        "it": "<p> Diventa parte di qualcosa di più grande. Lavorare con più di 2000 specialisti di oltre 100 professioni e permettere alle persone paraplegiche di vivere una vita autodeterminata. Nel campus moderno di Nottwil, vi aspetta un'atmosfera stimolante e una cooperazione interdisciplinare a livello degli occhi. </em>physiotherapist per il nostro Centro di Medicina del Dolore (ZSM) con un interesse nel trattamento specializzato dei pazienti con dolore cronico. Il vostro lavoro si svolge nella zona ambulatorio del Centro di Medicina del Dolore. La nostra vasta gamma di pazienti comprende sia persone con e senza paraplegia, con una gran parte dei nostri pazienti che sono pedoni. Il trattamento fisioterapeutico del dolore si basa su una comprensione biopsicosociale del dolore e si svolge nel quadro dei concetti di terapia multimodale in stretta collaborazione con i vari reparti del nostro team interdisciplinare.\n\nCompiti:\n• Attuazione delle determinazioni della posizione fisioterapeutica del dolore nei pazienti con dolore cronico\n\n• Sviluppo e attuazione di concetti terapeutici individuali, orientati agli obiettivi e funzionali basati sul modello biopsicosociale\n\n• Istruzione paziente su meccanismi di dolore, gestione del dolore cronico e aumento di stress graduato\n\n• Promuovere l'autogestione e lo sviluppo di singoli programmi domestici\n\n• Performance delle terapie individuali fisioterapiche del dolore\n\n• Controlli di processo per i pazienti curati internamente ed esternamente, compresa la documentazione\n\n• Concezione e attuazione di terapie di gruppo in stretta collaborazione con il team interdisciplinare\n\n• Partecipazione attiva alla pianificazione del trattamento interdisciplinare e regolare scambio professionale con le facoltà partecipanti\n\nRequisiti\n• Formazione completa e riconosciuta come fisioterapista*\n\n• La comprensione biopsicosociale del dolore e dell'interesse nei metodi di terapia basati sulle prove\n\n• Godere di cooperazione interdisciplinare in un team di dieci aree specializzate\n\n• personalità empatica, indipendente, flessibile e orientata al team\n\n• Esperienza e formazione ulteriore nella fisioterapia del dolore e competenze linguistiche straniere in francese o italiano sono utili\n\nOffriamo:\nNon solo si aspettano condizioni di lavoro attraenti, ma anche numerosi altri vantaggi. Attendere un lavoro significativo in un ambiente di lavoro moderno, orari di lavoro flessibili e una vasta gamma di ulteriori opportunità di istruzione. Venite a vivere il nostro spirito unico.\nMaggiori informazioni su parplegie.ch/benefits.\n\nIl Centro svizzero per paraplegici di Nottwil è una clinica privata, riconosciuta a livello nazionale e internazionale per la medicina trasversale, posteriore e respiratoria. Come clinica acuta e riabilitativa, il centro offre ai suoi pazienti una cura completa e li sostiene per tutta la vita. La clinica fa parte del Gruppo svizzero Paraplegic, che fornisce una rete di servizi unica a livello mondiale per la riabilitazione olistica delle persone con paraplegia.",
+        "en": "<p>Become part of something bigger. Work with more than 2000 specialists from more than 100 professions and enable paraplegic people to live a self-determined life. On the modern campus in Nottwil, an inspiring atmosphere and interdisciplinary cooperation at eye level awaits you. </p><p>We are looking for a *n<em> </em>physiotherapist for our Centre for Pain Medicine (ZSM) with an interest in the specialised treatment of patients with chronic pain. Your work takes place in the outpatient area of the Centre for Pain Medicine. Our diverse range of patients includes both people with and without paraplegia, with a large proportion of our patients being pedestrians. Pain physiotherapeutic treatment is based on a biopsychosocial understanding of pain and takes place within the framework of multimodal therapy concepts in close cooperation with the various departments of our interdisciplinary team. </p>\n\nTasks:\n• Implementation of pain physiotherapeutic location determinations in patients with chronic pain\n\n• Development and implementation of individual, goal-oriented and functional therapy concepts based on the biopsychosocial model\n\n• Patient education on pain mechanisms, chronic pain management and graduated stress increase\n\n• Promoting self-management and developing individual home programs\n\n• Performance of pain physiotherapeutic individual therapies\n\n• Process controls for internally and externally cared patients including documentation\n\n• Conception and implementation of group therapies in close cooperation with the interdisciplinary team\n\n• Active participation in interdisciplinary treatment planning and regular professional exchange with the participating faculties\n\nRequirements\n• Completed, recognized training as a physiotherapist*\n\n• Biopsychosocial understanding of pain and interest in evidence-based therapy approaches\n\n• Enjoying interdisciplinary cooperation in a team of ten specialist areas\n\n• Empathetic, independent, flexible and team-oriented personality\n\n• Experience and further training in pain physiotherapy and foreign language skills in French or Italian are beneficial\n\nWe offer:\nYou not only expect attractive employment conditions, but also numerous other advantages. Look forward to meaningful work in a modern working environment, flexible working hours and a wide range of further education opportunities. Come and experience our unique spirit.\nMore information on parplegie.ch/benefits.\n\nThe Swiss Paraplegic Centre in Nottwil is a private, nationally and internationally recognized specialist clinic for cross-sectional, back and respiratory medicine. As an acute and rehabilitation clinic, the centre offers its patients comprehensive care and supports them throughout their lives. The clinic is part of the Swiss Paraplegic Group, which provides a globally unique service network for the holistic rehabilitation of people with paraplegia.",
+        "fr": "<p>Devenez partie de quelque chose de plus grand. Travailler avec plus de 2000 spécialistes de plus de 100 professions et permettre aux personnes paraplégiques de vivre une vie autonome. Sur le campus moderne de Nottwil, une atmosphère inspirante et une coopération interdisciplinaire au niveau des yeux vous attendent. </em>physiothérapiste pour notre Centre de Médecine de la Douleur (ZSM) qui s'intéresse au traitement spécialisé des patients souffrant de douleur chronique. Votre travail se déroule dans la zone externe du Centre de médecine de la douleur. Notre gamme variée de patients comprend à la fois des personnes avec et sans paraplégie, avec une grande proportion de nos patients étant piétons. Le traitement physiothérapeutique de la douleur est basé sur une compréhension biopsychosociale de la douleur et se déroule dans le cadre de concepts de thérapie multimodale en étroite collaboration avec les différents départements de notre équipe interdisciplinaire. </p>\n\nTâches :\n• Mise en œuvre des déterminations de localisation physiothérapeutique de la douleur chez les patients souffrant de douleur chronique\n\n• Développement et mise en œuvre de concepts individuels, orientés vers l'objectif et fonctionnels basés sur le modèle biopsychosocial\n\n• Éducation des patients aux mécanismes de douleur, prise en charge de la douleur chronique et augmentation progressive du stress\n\n• Promouvoir l'autogestion et développer des programmes individuels à domicile\n\n• Performance des thérapies individuelles physiothérapeutiques de la douleur\n\n• Contrôles des processus pour les patients soignés à l'interne et à l'externe, y compris documentation\n\n• Conception et mise en œuvre de thérapies de groupe en étroite collaboration avec l'équipe interdisciplinaire\n\n• Participation active à la planification interdisciplinaire des traitements et échanges professionnels réguliers avec les facultés participantes\n\nExigences\n• Achevé, formation reconnue comme physiothérapeute*\n\n• Compréhension biopsychosociale de la douleur et de l'intérêt pour les approches thérapeutiques fondées sur des preuves\n\n• Profitez de la coopération interdisciplinaire dans une équipe de dix domaines spécialisés\n\n• Personnalité empathique, indépendante, flexible et axée sur l'équipe\n\n• L'expérience et la formation continue en physiothérapie de la douleur et en langues étrangères en français ou en italien sont bénéfiques\n\nNous offrons:\nVous attendez non seulement des conditions d'emploi attrayantes, mais aussi de nombreux autres avantages. Nous attendons avec intérêt un travail significatif dans un environnement de travail moderne, des horaires de travail flexibles et un large éventail de possibilités d'éducation. Venez vivre notre esprit unique.\nPlus d'informations sur parplegie.ch/bénéfices.\n\nLe Centre suisse des paraplégiques de Nottwil est une clinique spécialisée privée, reconnue au niveau national et international pour la médecine transversale, du dos et respiratoire. En tant que clinique d'urgence et de réadaptation, le centre offre à ses patients des soins complets et les soutient tout au long de leur vie. La clinique fait partie du Groupe suisse des paraplégiques, qui offre un réseau de services unique au monde pour la réadaptation holistique des personnes atteintes de paraplégie."
       },
-      "needsRetranslation": false,
       "location": "Nottwil",
       "canton": "LU",
-      "url": "https://jobs.paraplegie.ch/offene-stellen/gruppenleiter-in-intensivmedizin-pflege/576b653a-1ed5-4de3-b76f-2b28878eea3d",
+      "url": "https://jobs.paraplegie.ch/offene-stellen/schmerz-physiotherapeut-in/05744b1d-a056-4081-a9f1-d727e997f7a4",
       "source": "Schweizer Paraplegiker-Gruppe Dedicated Parser (Prospective medium 1001777)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:49.541Z",
+      "crawledAt": "2026-12-24T11:10:09.914Z",
       "addressLocality": "Nottwil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3538,54 +3539,49 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.paraplegie.ch/offene-stellen/gruppenleiter-in-intensivmedizin-pflege/576b653a-1ed5-4de3-b76f-2b28878eea3d",
+      "applyUrl": "https://jobs.paraplegie.ch/offene-stellen/schmerz-physiotherapeut-in/05744b1d-a056-4081-a9f1-d727e997f7a4",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil",
-        "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil",
-        "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil"
-      ],
+      "requirementsByLocale": {
+        "de": []
+      },
       "previousSlugsByLocale": {
         "it": [
-          "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil",
-          "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil",
-          "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil"
+          "schmerz-physiotherapeut-in-paraplegie-nottwil",
+          "schmerz-physiotherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "en": [
-          "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil",
-          "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil",
-          "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil"
-        ],
-        "de": [
-          "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil",
-          "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil"
+          "schmerz-physiotherapeut-in-paraplegie-nottwil",
+          "schmerz-physiotherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "fr": [
-          "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil",
-          "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil",
-          "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil"
+          "schmerz-physiotherapeut-in-paraplegie-nottwil",
+          "schmerz-physiotherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "de": [
+          "schmerz-physiotherapeut-in-schweizer-paraplegiker-gruppe-nottwil"
         ]
       },
-      "firstSeenAt": "2026-11-23T21:15:57.753Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "previousSlugs": [
+        "schmerz-physiotherapeut-in-schweizer-paraplegiker-gruppe-nottwil",
+        "schmerz-physiotherapeut-in-paraplegie-nottwil"
+      ],
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:03:49.541Z",
+      "validThrough": "2027-03-24T11:10:09.914Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T09:06:16.071Z"
+      "firstSeenAt": "2026-12-24T11:10:09.914Z"
     }
   ]
 }

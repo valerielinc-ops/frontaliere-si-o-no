@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sygnum",
-  "assembledAt": "2026-12-23T13:42:29.375Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:07:45.690Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "sygnum-f11752de2e9d",
@@ -34,7 +34,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN309",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:42:21.774Z",
+      "crawledAt": "2026-12-24T11:07:40.920Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -71,7 +71,7 @@
       },
       "firstSeenAt": "2026-12-03T09:21:06.424Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -79,12 +79,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T13:42:21.774Z",
+      "validThrough": "2027-02-01T11:07:40.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN288",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:42:19.815Z",
+      "crawledAt": "2026-12-24T11:07:39.073Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -151,21 +151,21 @@
         ]
       },
       "firstSeenAt": "2026-10-01T21:25:22.819Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:42:19.815Z",
+      "validThrough": "2027-01-23T11:07:39.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN305",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:42:19.347Z",
+      "crawledAt": "2026-12-24T11:07:38.798Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -235,21 +235,21 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:32:29.058Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T13:42:19.347Z",
+      "validThrough": "2027-01-28T11:07:38.798Z",
       "validThroughSource": "last-observed-window"
     }
   ]

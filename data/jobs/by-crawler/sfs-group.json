@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sfs-group",
-  "assembledAt": "2026-12-23T22:28:42.575Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:34:52.103Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "sfs-group-f0d4e07ab393",
@@ -34,7 +34,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/verkaufsberater-in-im-innendienst-bau-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.805Z",
+      "crawledAt": "2026-12-24T10:34:48.119Z",
       "addressLocality": "Buchs ZH",
       "addressRegion": "ZH",
       "streetAddress": "Buchs ZH",
@@ -73,21 +73,21 @@
         ]
       },
       "firstSeenAt": "2026-10-12T09:23:50.955Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:28:38.805Z",
+      "validThrough": "2027-01-23T10:34:48.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/verkaufsberater-in-im-handwerkercenter-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.782Z",
+      "crawledAt": "2026-12-24T10:34:48.091Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Winterthur",
@@ -161,21 +161,21 @@
         "verkaufsberater-in-im-handwerkercenter-m-f-d-sfs-group-winterthur"
       ],
       "firstSeenAt": "2026-09-01T14:25:28.882Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:28:38.782Z",
+      "validThrough": "2027-01-23T10:34:48.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/steuerungstechniker-in-anlagentechniker-in-support-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.759Z",
+      "crawledAt": "2026-12-24T10:34:48.070Z",
       "addressLocality": "Hallau",
       "addressRegion": "SH",
       "streetAddress": "Hallau",
@@ -248,21 +248,21 @@
         ]
       },
       "firstSeenAt": "2026-09-26T14:11:50.513Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:28:38.759Z",
+      "validThrough": "2027-01-23T10:34:48.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +296,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/specialist-learning-development-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.733Z",
+      "crawledAt": "2026-12-24T10:34:48.045Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -359,21 +359,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T10:56:20.134Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:28:38.733Z",
+      "validThrough": "2027-03-16T10:34:48.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -407,7 +407,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/senior-site-reliability-engineer-(sre)-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.707Z",
+      "crawledAt": "2026-12-24T10:34:48.023Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -431,21 +431,21 @@
       "requirementsByLocale": {},
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-23T13:05:33.338Z",
-      "salaryMin": 92000,
-      "salaryMax": 140000,
+      "salaryMin": 113000,
+      "salaryMax": 165500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 140000,
+          "minValue": 113000,
+          "maxValue": 165500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:28:38.707Z",
+      "validThrough": "2027-03-24T10:34:48.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -479,7 +479,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/sap-modulbetreuer-pp-qm-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.683Z",
+      "crawledAt": "2026-12-24T10:34:47.998Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -516,21 +516,21 @@
         ]
       },
       "firstSeenAt": "2026-10-13T21:29:01.235Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 63000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 63000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:28:38.683Z",
+      "validThrough": "2027-01-23T10:34:47.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -564,7 +564,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/sachbearbeiter-debitorenbuchhaltung-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.654Z",
+      "crawledAt": "2026-12-24T10:34:47.971Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -601,21 +601,21 @@
         ]
       },
       "firstSeenAt": "2026-11-06T09:44:30.600Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:28:38.654Z",
+      "validThrough": "2027-02-04T10:34:47.971Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -649,7 +649,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/projektleiter-in-research-development-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.630Z",
+      "crawledAt": "2026-12-24T10:34:47.944Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -680,21 +680,21 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:36:42.041Z",
-      "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 156500,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:28:38.630Z",
+      "validThrough": "2027-02-26T10:34:47.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -728,7 +728,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/project-manager-building-components-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.605Z",
+      "crawledAt": "2026-12-24T10:34:47.917Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -791,21 +791,21 @@
         ]
       },
       "firstSeenAt": "2026-09-01T14:25:28.644Z",
-      "salaryMin": 92000,
-      "salaryMax": 140000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 140000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:28:38.605Z",
+      "validThrough": "2027-01-23T10:34:47.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -839,7 +839,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/product-manager-rainscreen-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.581Z",
+      "crawledAt": "2026-12-24T10:34:47.895Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -897,21 +897,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:53:57.705Z",
-      "salaryMin": 92000,
-      "salaryMax": 140000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 140000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:28:38.581Z",
+      "validThrough": "2027-01-23T10:34:47.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -945,7 +945,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/mechaniker-in-walzen-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.555Z",
+      "crawledAt": "2026-12-24T10:34:47.872Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -982,21 +982,21 @@
         ]
       },
       "firstSeenAt": "2026-10-05T21:36:44.768Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:28:38.555Z",
+      "validThrough": "2027-01-23T10:34:47.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1030,7 +1030,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/mechaniker-in-schleiftechnik-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.532Z",
+      "crawledAt": "2026-12-24T10:34:47.850Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1067,21 +1067,21 @@
         ]
       },
       "firstSeenAt": "2026-11-18T21:51:16.224Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:28:38.532Z",
+      "validThrough": "2027-02-17T10:34:47.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1115,7 +1115,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/koordinator-in-spritzgiessen-prozessoptimierung-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.503Z",
+      "crawledAt": "2026-12-24T10:34:47.827Z",
       "addressLocality": "Altstätten",
       "addressRegion": "SG",
       "streetAddress": "Altstätten",
@@ -1163,21 +1163,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T10:56:19.945Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:28:38.503Z",
+      "validThrough": "2027-03-16T10:34:47.827Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1211,7 +1211,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/konstrukteur-in-umformwerkzeuge-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.479Z",
+      "crawledAt": "2026-12-24T10:34:47.804Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1248,21 +1248,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:14:43.766Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:28:38.479Z",
+      "validThrough": "2027-03-03T10:34:47.804Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1296,7 +1296,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/hr-vocational-training-manager-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.455Z",
+      "crawledAt": "2026-12-24T10:34:47.776Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1340,21 +1340,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T10:56:19.903Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:28:38.455Z",
+      "validThrough": "2027-03-16T10:34:47.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1388,7 +1388,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/hr-business-partner-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:28:38.428Z",
+      "crawledAt": "2026-12-24T10:34:47.753Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1411,21 +1411,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-03T22:09:03.049Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T22:28:38.428Z",
+      "validThrough": "2027-02-02T10:34:47.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1459,7 +1459,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/head-of-approval-and-testing-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.403Z",
+      "crawledAt": "2026-12-24T10:34:47.727Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1482,21 +1482,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-21T21:32:08.305Z",
-      "salaryMin": 92000,
-      "salaryMax": 140000,
+      "salaryMin": 113000,
+      "salaryMax": 165500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 140000,
+          "minValue": 113000,
+          "maxValue": 165500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-19T22:28:38.403Z",
+      "validThrough": "2027-02-20T10:34:47.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1530,7 +1530,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/gebietsverkaufsleiter-in-befestigungstechnik-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.375Z",
+      "crawledAt": "2026-12-24T10:34:47.701Z",
       "addressLocality": "Rotkreuz",
       "addressRegion": "SG",
       "streetAddress": "Rotkreuz",
@@ -1567,21 +1567,21 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:42:28.029Z",
-      "salaryMin": 96000,
-      "salaryMax": 147500,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 147500,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:28:38.375Z",
+      "validThrough": "2027-02-24T10:34:47.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1615,7 +1615,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/filialleiter-in-handwerkstadt-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.350Z",
+      "crawledAt": "2026-12-24T10:34:47.675Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bern",
@@ -1646,21 +1646,21 @@
         "filialleiter-in-handwerkstadt-m-f-d-sfs-group-bern"
       ],
       "firstSeenAt": "2026-11-24T09:35:29.420Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:28:38.350Z",
+      "validThrough": "2027-02-22T10:34:47.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1694,7 +1694,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/fachverkäufer-in-handwerkstadt-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.325Z",
+      "crawledAt": "2026-12-24T10:34:47.651Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "streetAddress": "Volketswil",
@@ -1745,21 +1745,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T10:56:19.792Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:28:38.325Z",
+      "validThrough": "2027-03-16T10:34:47.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1793,7 +1793,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/business-management-system-specialist-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.297Z",
+      "crawledAt": "2026-12-24T10:34:47.627Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1824,21 +1824,21 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:47:57.665Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:28:38.297Z",
+      "validThrough": "2027-03-08T10:34:47.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1872,7 +1872,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-schichtmodell-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.271Z",
+      "crawledAt": "2026-12-24T10:34:47.600Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1909,21 +1909,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T12:18:31.291Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:28:38.271Z",
+      "validThrough": "2027-01-23T10:34:47.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1957,7 +1957,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-oder-betriebselektriker-in-–-instandhaltung-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.230Z",
+      "crawledAt": "2026-12-24T10:34:47.573Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1996,21 +1996,21 @@
         ]
       },
       "firstSeenAt": "2026-09-21T16:12:43.194Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:28:38.230Z",
+      "validThrough": "2027-01-23T10:34:47.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2044,7 +2044,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-instandhaltung-im-schichtmodell-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.201Z",
+      "crawledAt": "2026-12-24T10:34:47.545Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -2081,21 +2081,21 @@
         ]
       },
       "firstSeenAt": "2026-09-29T09:26:21.420Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:28:38.201Z",
+      "validThrough": "2027-01-23T10:34:47.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2129,7 +2129,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-inbetriebsetzungstechniker-in-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.173Z",
+      "crawledAt": "2026-12-24T10:34:47.521Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -2166,21 +2166,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:38:43.368Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T22:28:38.173Z",
+      "validThrough": "2027-02-03T10:34:47.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2214,7 +2214,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/anwendungstechniker-in-zerspanen-und-spannen-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:28:38.122Z",
+      "crawledAt": "2026-12-24T10:34:47.476Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -2253,21 +2253,21 @@
         ]
       },
       "firstSeenAt": "2026-10-28T20:51:47.149Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T22:28:38.122Z",
+      "validThrough": "2027-01-27T10:34:47.476Z",
       "validThroughSource": "last-observed-window"
     }
   ]

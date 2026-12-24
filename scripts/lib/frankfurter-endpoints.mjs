@@ -1,5 +1,6 @@
 /**
- * Frankfurter API base endpoints (free ECB reference rates, no key).
+ * Frankfurter API base endpoints (free, no key). Without `providers=` the v2
+ * rates combine several central banks: they are not the ECB reference rates.
  *
  * ONE definition shared by scripts/update-exchange-history.mjs (Firestore
  * history cron) and scripts/snapshot-exchange-history.mjs (committed SSG

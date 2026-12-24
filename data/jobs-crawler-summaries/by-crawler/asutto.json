@@ -1,7 +1,7 @@
 {
   "key": "asutto",
   "label": "A. Sutto",
-  "generatedAt": "2026-12-23T22:49:06.900Z",
+  "generatedAt": "2026-12-24T10:44:23.689Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 4471,
-  "avgDurationMs": 4471,
+  "unchangedCount": 0,
+  "durationMs": 4403,
+  "avgDurationMs": 4403,
   "durationHistory": [
-    4471
+    4403
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "asutto-3f40a45632f319a0",
       "slug": "elettromeccanico-a-sutto-lumino",
@@ -42,16 +40,16 @@
       "applyUrl": "https://asutto.com/it-it/lavora-con-noi?job_id=1",
       "source": "asutto-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T22:49:04.454Z",
+      "crawledAt": "2026-12-24T10:44:21.293Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:49:04.454Z",
+      "validThrough": "2027-03-20T10:44:21.293Z",
       "firstSeenAt": "2026-12-20T09:29:31.615Z",
       "category": "engineering",
       "experienceLevel": "junior",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -69,5 +67,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

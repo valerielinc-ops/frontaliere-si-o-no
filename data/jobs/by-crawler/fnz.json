@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fnz",
-  "assembledAt": "2026-12-23T14:29:56.862Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:42:04.809Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "url": "https://fnz.wd3.myworkdayjobs.com/en/fnz_careers/job/Chiasso---Switzerland/Senior-Business-Analyst_REQ-17841",
@@ -65,9 +65,9 @@
         ]
       },
       "firstSeenAt": "2026-12-19T00:05:39.531Z",
-      "crawledAt": "2026-12-23T14:29:56.492Z",
-      "salaryMin": 68000,
-      "salaryMax": 103000,
+      "crawledAt": "2026-12-24T10:42:04.594Z",
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -75,15 +75,15 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 103000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6830",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T14:29:56.492Z",
+      "validThrough": "2027-03-02T10:42:04.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,12 +134,19 @@
       "jobReqId": "REQ-16005",
       "id": "fnz-addd1ea2604e",
       "previousSlugs": [
-        "solution-consultant-crm-fnz"
+        "solution-consultant-crm-fnz",
+        "consulente-soluzioni-crm-fnz-switzerland-ag-chiasso",
+        "solution-consultant-crm-fnz-switzerland-ag-chiasso-6k20bx",
+        "solution-berater-crm-fnz-switzerland-ag-chiasso-6k20bx"
       ],
       "previousSlugsByLocale": {
         "it": [
           "solution-consultant-crm-fnz",
           "consulente-soluzioni-crm-fnz-switzerland-ag-chiasso",
+          "solution-consultant-crm-fnz-switzerland-ag-chiasso-6k20bx",
+          "solution-berater-crm-fnz-switzerland-ag-chiasso-6k20bx"
+        ],
+        "en": [
           "solution-consultant-crm-fnz-switzerland-ag-chiasso-6k20bx",
           "solution-berater-crm-fnz-switzerland-ag-chiasso-6k20bx"
         ],
@@ -152,16 +159,12 @@
           "solution-consultant-crm-fnz",
           "solution-consultant-crm-fnz-switzerland-ag-chiasso-6k20bx",
           "solution-berater-crm-fnz-switzerland-ag-chiasso-6k20bx"
-        ],
-        "en": [
-          "solution-consultant-crm-fnz-switzerland-ag-chiasso-6k20bx",
-          "solution-berater-crm-fnz-switzerland-ag-chiasso-6k20bx"
         ]
       },
       "firstSeenAt": "2026-09-04T13:28:24.249Z",
-      "crawledAt": "2026-12-23T14:29:56.492Z",
-      "salaryMin": 61000,
-      "salaryMax": 97000,
+      "crawledAt": "2026-12-24T10:42:04.594Z",
+      "salaryMin": 63000,
+      "salaryMax": 100000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -169,15 +172,15 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 97000,
+          "minValue": 63000,
+          "maxValue": 100000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6830",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:29:56.492Z",
+      "validThrough": "2027-01-23T10:42:04.594Z",
       "validThroughSource": "last-observed-window"
     }
   ]

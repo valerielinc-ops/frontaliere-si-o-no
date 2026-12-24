@@ -1,21 +1,19 @@
 {
   "key": "casale",
   "label": "Casale SA",
-  "generatedAt": "2026-12-23T23:20:19.318Z",
+  "generatedAt": "2026-12-24T10:34:25.782Z",
   "total": 2,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 10355,
-  "avgDurationMs": 10355,
+  "unchangedCount": 0,
+  "durationMs": 9928,
+  "avgDurationMs": 9928,
   "durationHistory": [
-    10355
+    9928
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "url": "https://recruit.casale.ch/o/process-engineer-recently-graduated",
       "applyUrl": "https://recruit.casale.ch/o/process-engineer-recently-graduated/c/new",
@@ -45,13 +43,13 @@
         "location": "Lugano"
       },
       "firstSeenAt": "2026-11-11T21:15:11.220Z",
-      "crawledAt": "2026-12-23T23:20:18.788Z",
+      "crawledAt": "2026-12-24T10:34:25.405Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T23:20:18.788Z",
+      "validThrough": "2027-02-10T10:34:25.405Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "_qualityScore": 94,
@@ -91,13 +89,13 @@
         "location": "Lugano"
       },
       "firstSeenAt": "2026-10-09T09:16:20.980Z",
-      "crawledAt": "2026-12-23T23:20:18.788Z",
+      "crawledAt": "2026-12-24T10:34:25.405Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:20:18.788Z",
+      "validThrough": "2027-01-23T10:34:25.405Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 79500,
-      "salaryMax": 120500,
+      "salaryMin": 97500,
+      "salaryMax": 143000,
       "currency": "CHF",
       "salarySource": "estimated",
       "_qualityScore": 94,
@@ -109,5 +107,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

@@ -1,21 +1,19 @@
 {
   "key": "dxt-commodities",
   "label": "DXT Commodities",
-  "generatedAt": "2026-12-23T21:11:29.218Z",
+  "generatedAt": "2026-12-24T09:52:52.594Z",
   "total": 1,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3362,
-  "avgDurationMs": 3362,
+  "unchangedCount": 0,
+  "durationMs": 3597,
+  "avgDurationMs": 3597,
   "durationHistory": [
-    3362
+    3597
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "url": "https://dxt.com/careers/?panel=24059_1#offset_24059_1",
       "applyUrl": "https://dxt.com/careers/",
@@ -30,7 +28,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T21:11:28.653Z",
+      "crawledAt": "2026-12-24T09:52:52.078Z",
       "source": "dxt-careers-crawler",
       "sourceLang": "en",
       "employmentType": "FULL_TIME",
@@ -42,8 +40,8 @@
       },
       "id": "dxt-commodities-55092e9679c6",
       "firstSeenAt": "2026-12-02T14:52:15.106Z",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddress": "Corso Elvezia 14",
@@ -51,7 +49,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:11:28.653Z",
+      "validThrough": "2027-03-03T09:52:52.078Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 88,
       "_qualityBreakdown": {
@@ -62,5 +60,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

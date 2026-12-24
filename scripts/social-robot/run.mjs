@@ -92,6 +92,7 @@ import { DEFAULT_TIKTOK_USERNAME, FLOWS, aiLabelOptions, INSTAGRAM_HOME, capture
 import { SITE_REPO, downloadEntryFiles, ghConfirmDispatcher, gitMainReader, runRobot } from './lib/robot.mjs';
 import { withSingleFlightLockAsync } from '../lib/single-flight-lock.mjs';
 import { collectTikTokStudioSnapshots } from './lib/tiktok-studio-insights.mjs';
+import { resolveThreadsWebMode, runThreadsWeb } from './lib/threads-web.mjs';
 import { configureSocialRobotRuntime } from './lib/runtime.mjs';
 import { renewLinkedInMember } from './lib/oauth-reauth.mjs';
 
@@ -501,6 +502,26 @@ async function main() {
       } catch (error) {
         console.warn(`⚠️  social robot delivery telemetry could not be persisted (${error.name || 'error'})`);
       }
+      // Threads non ha una coda propria: riusa il video explainer in coda per Instagram o TikTok, al più uno al
+      // giorno. Come la storia, un suo errore non cambia l'esito degli altri canali.
+      let threadsWeb = null;
+      const threadsMode = resolveThreadsWebMode();
+      if (threadsMode !== 'off' && publishingMode !== 'off' && requestedPlatforms.includes('instagram')) {
+        threadsWeb = await runThreadsWeb({
+          mode: opts.mode === 'publish' && publishingMode === 'live' ? threadsMode : 'dry',
+          stateDir,
+          readQueue: (channel) => reader.readQueue(channel),
+          openPage: page,
+          reportIssue: ({ title, description, labels }) => {
+            process.env.GH_REPO ||= SITE_REPO;
+            return createGithubIssue({ title, description, priority: 2, labels, workflow: 'social-robot (Mac host)' });
+          },
+          resolveIssue: ({ title }) => {
+            process.env.GH_REPO ||= SITE_REPO;
+            return resolveGithubIssue(title, { workflow: 'social-robot (Mac host)', exactTitle: true });
+          },
+        });
+      }
       let community = null;
       let insights = null;
       if (requestedPlatforms.includes('instagram') && rcMode !== 'off') {
@@ -580,7 +601,7 @@ async function main() {
           tiktokStudioInsights = { status: 'page-error' };
         }
       }
-      console.log(JSON.stringify({ results, community, insights, tiktokStudioInsights, deliveryTelemetry }));
+      console.log(JSON.stringify({ results, threadsWeb, community, insights, tiktokStudioInsights, deliveryTelemetry }));
       return !reauthOk || runHasErrors({ results, confirmationRetries, community, insights, tiktokStudioInsights, deliveryTelemetry }) ? 1 : 0;
     } finally {
       if (context) await context.close().catch(() => {});

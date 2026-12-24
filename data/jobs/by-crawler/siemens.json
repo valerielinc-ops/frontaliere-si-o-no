@@ -1,7 +1,7 @@
 {
   "crawlerKey": "siemens",
-  "assembledAt": "2026-12-23T23:19:27.035Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:33:29.338Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "siemens-05eecf023002",
@@ -34,7 +34,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/399122",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:19:13.480Z",
+      "crawledAt": "2026-12-24T10:33:25.230Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Zug",
@@ -71,21 +71,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T11:52:56.475Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:13.480Z",
+      "validThrough": "2027-01-23T10:33:25.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/522590",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:19:09.947Z",
+      "crawledAt": "2026-12-24T10:33:21.580Z",
       "addressLocality": "Plan",
       "addressRegion": "GE",
       "streetAddress": "Plan",
@@ -156,21 +156,21 @@
         ]
       },
       "firstSeenAt": "2026-09-16T23:39:03.384Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:09.947Z",
+      "validThrough": "2027-01-23T10:33:21.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,7 +204,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/522464",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:19:04.735Z",
+      "crawledAt": "2026-12-24T10:33:16.193Z",
       "addressLocality": "Gossau",
       "addressRegion": "SG",
       "streetAddress": "Gossau",
@@ -251,21 +251,21 @@
         "internal-sales-fur-digitale-services-und-nachhaltigkeit-80-100-siemens-gossau"
       ],
       "firstSeenAt": "2026-09-26T13:51:33.637Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:04.735Z",
+      "validThrough": "2027-01-23T10:33:16.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/524192",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:19:02.908Z",
+      "crawledAt": "2026-12-24T10:33:14.353Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -352,21 +352,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:18:09.928Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:02.908Z",
+      "validThrough": "2027-01-23T10:33:14.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -400,7 +400,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/523745",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:19:01.120Z",
+      "crawledAt": "2026-12-24T10:33:12.362Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "streetAddress": "Reinach",
@@ -437,21 +437,21 @@
         ]
       },
       "firstSeenAt": "2026-10-02T21:11:00.514Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:19:01.120Z",
+      "validThrough": "2027-01-23T10:33:12.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -485,7 +485,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/526305",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:59.382Z",
+      "crawledAt": "2026-12-24T10:33:10.420Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Zug",
@@ -529,21 +529,21 @@
         "elektroingenieur-in-elektronik-produktion-fokus-testsysteme-support-80-100-siemens-zug"
       ],
       "firstSeenAt": "2026-10-19T21:13:36.303Z",
-      "salaryMin": 72000,
-      "salaryMax": 97000,
+      "salaryMin": 74000,
+      "salaryMax": 101500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 97000,
+          "minValue": 74000,
+          "maxValue": 101500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:18:59.382Z",
+      "validThrough": "2027-01-23T10:33:10.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -577,7 +577,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527580",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:54.090Z",
+      "crawledAt": "2026-12-24T10:33:04.913Z",
       "addressLocality": "Ostermundigen",
       "addressRegion": "BE",
       "streetAddress": "Ostermundigen",
@@ -622,7 +622,7 @@
       ],
       "firstSeenAt": "2026-11-03T09:15:29.441Z",
       "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMax": 141000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -630,12 +630,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 94500,
-          "maxValue": 143000,
+          "maxValue": 141000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:18:54.090Z",
+      "validThrough": "2027-02-01T10:33:04.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -669,7 +669,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/528192",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:52.174Z",
+      "crawledAt": "2026-12-24T10:33:02.971Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -692,21 +692,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-03T21:26:17.848Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:18:52.174Z",
+      "validThrough": "2027-02-01T10:33:02.971Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -740,7 +740,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/528580",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:50.274Z",
+      "crawledAt": "2026-12-24T10:33:01.034Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -777,21 +777,21 @@
         ]
       },
       "firstSeenAt": "2026-11-06T21:27:34.786Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:18:50.274Z",
+      "validThrough": "2027-02-04T10:33:01.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -825,7 +825,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/529299",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:18:44.621Z",
+      "crawledAt": "2026-12-24T10:32:55.492Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Zug",
@@ -859,21 +859,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:17:07.576Z",
-      "salaryMin": 107000,
-      "salaryMax": 162500,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 162500,
+          "minValue": 75000,
+          "maxValue": 109500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:18:44.621Z",
+      "validThrough": "2027-02-15T10:32:55.492Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -907,7 +907,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/529031",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:42.749Z",
+      "crawledAt": "2026-12-24T10:32:53.589Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -946,21 +946,21 @@
         ]
       },
       "firstSeenAt": "2026-11-19T10:17:08.531Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:18:42.749Z",
+      "validThrough": "2027-02-17T10:32:53.589Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -994,7 +994,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/529995",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:40.980Z",
+      "crawledAt": "2026-12-24T10:32:51.678Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -1035,21 +1035,21 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:14:54.258Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:18:40.980Z",
+      "validThrough": "2027-02-17T10:32:51.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1083,7 +1083,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/529888",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:39.211Z",
+      "crawledAt": "2026-12-24T10:32:49.782Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -1120,21 +1120,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:16:10.872Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:18:39.211Z",
+      "validThrough": "2027-02-18T10:32:49.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1152,14 +1152,14 @@
       "title": "SAP EWM/WM Consultant 80-100%",
       "titleByLocale": {
         "it": "Consulente SAP EWM/WM 80-100%",
-        "en": "SAP EWM/WM Consultant 80–100%",
+        "en": "SAP EWM/WM-Banana 80-100%",
         "de": "SAP EWM/WM Consultant 80-100%",
         "fr": "Consultant SAP EWM/WM 80-100%"
       },
       "description": "Gemeinsam mit unseren Kund:innen verbinden wir die reale und die digitale Welt. Als eines der führenden Technologieunternehmen beschäftigt Siemens in der Schweiz rund 6000 Mitarbeitende. Mit unseren wegweisenden Lösungen in den Bereichen Gebäudetechnik, Energie, Mobilität, Gesundheit und Industrie gestalten wir die Zukunft. Wir suchen einen sehr erfahrenen und motivierten Senior SAP WM (Warehouse Management)) & EWM (Extended Warehouse Management) Consultant, um unserem Team zu ergänzen. Dies ist eine spannende Gelegenheit für jemanden, der in komplexen Implementierungsprojekten aufblüht und leidenschaftlich daran interessiert ist, SAP-Lösungen zu nutzen, um operative Exzellenz zu erreichen. Wenn du eine nachweisliche Erfolgsbilanz erfolgreicher End-to-End-Implementierungen und ein tiefes Verständnis von Fertigungs- und Logistikprozessen hast, möchten wir dich kennenlernen! Deine neue Rolle\n• SAP-EWM-Implementierungen, vom Business Blueprint bis zum Support nach dem Live-Go-Live, basierend auf bestehenden, tiefgehenden WM-Wissen\n• Stakeholder Anforderungen sammeln und analysieren\n• Skalierbare SAP WM/EWM-Lösungen entwickeln\n• SAP WM/EWM-Module konfigurieren\n• WM/EWM und die zugehörigen SAP-Module MM, PP, SD und QM integrieren\n• Funktionale Spezifikationen, Konfigurationsdokumente und Benutzerhandbücher erstellen\n• Testpläne entwickeln und Ausführen von Schulungen an Endanwender\n• Projektstatus, Risiken und Lösungen an die Stakeholder kommunizieren\n• Endnutzer unterstützen, komplexe Probleme lösen und Prozesse optimieren Deine Talente und Erfahrungen\n• Bachelor Abschluss in Informatik, Informationssystemen, Ingenieurwesen, Betriebswirtschaft oder einem verwandten Fachgebiet\n• Mehrere Jahre projektbezogene SAP WM/EWM-Beratungserfahrung\n• Erfahrung in 2–3 vollständigen SAP-Implementierungsprojekten über Support-Rollen hinaus\n• Fähigkeit, Geschäftsanforderungen in technische Lösungen umzusetzen\n• Expertise in der Konfiguration von SAP WM/EWM, einschliesslich eingehender und ausgehender Verarbeitung, Lagerprozesse, physischem Inventar und RF/mobiler Dateneingabe\n• MFS/Automatisierungsintegration ist ein Plus\n• Erfahrung als modulübergreifender Consultant in MM, PP, SD und QM\n• Erfahrung mit 3PL-Integration ist ein Pluspunkt\n• Fliessend in Deutsch und Englisch (geschrieben und gesprochen) ist ein Muss Technische Fähigkeiten:\n• Tiefes Wissen über die SAP-Module WM/EWM, einschliesslich Cross-module Integration in MM, PP, SD und QM\n• Starkes Wissen über Lagerhaltung, Fertigung und logistische End-to-End-Prozesse\n• Erfahrung in der Gestaltung von End-to-End-Prozess- und Dokumentenabläufen\n• S/4 HANA-Erfahrung ist ein grosses Plus Wer bist du:\n• Starke analytische und kommunikative Fähigkeiten sowie Freude an der Zusammenarbeit in globalen Teams\n• Proaktive und lösungsorientierte Arbeitsweise, kombiniert mit einem Growth Mindset und Offenheit für Veränderungen Deine Vorteile\n• 2–3 Tage/Woche mobiles Arbeiten ist Standard\n• Mobilitätspauschale\n• Vielfältige Weiterbildungsmöglichkeiten\n• Zugang zu Aktienplänen für Mitarbeitende\n• Alle Vorteile findest du hier Unsere Unternehmenskultur - dein neues Arbeitsumfeld Die Kultur bei Siemens Schweiz ist mehr als nur ein Arbeitsumfeld – sie ist das Herzstück unseres täglichen Miteinanders und der Schlüssel zu unserem Erfolg. Siemens Schweiz bietet ein zukunftsorientiertes Arbeitsumfeld, das von Innovation, Nachhaltigkeit und persönlicher Entfaltung geprägt ist. Wir zeichnen uns durch Eigenverantwortung, Chancengerechtigkeit und Vielfalt aus, in der sich jede:r Mitarbeitende authentisch einbringen kann. Flexible Arbeitsmodelle und mobiles Arbeiten sind bei uns gelebte Realität und ermöglichen unseren Mitarbeitenden eine ausgewogene Work-Life-Balance. Erfahre mehr und entdecke mit unserem Kulturquiz , ob du zu Siemens passt! News und Stories Verschaffe dir selbst einen Eindruck davon, wie innovativ Technologie unsere Gegenwart verändern kann. Wenn du mehr dazu erfahren willst, was für Projekte mittels Siemens Technologie umgesetzt werden können, findest du hier einige aktuelle Beispiele . Häufig gestellte Fragen und deine Ansprechperson Hier findest du eine Sammlung häufig gestellter Fragen sowie die Möglichkeit, uns direkt zu kontaktieren. Ich freue mich auf deine Bewerbung. Nathalie Talent Acquisition Partner Dein Weg zu Siemens - How we hire Information für Personalvermittlungen: Siemens Schweiz nimmt für diese Position keine Bewerbungen von Personalvermittlungen entgegen. Vielen Dank für das Verständnis.",
       "descriptionByLocale": {
         "it": "Insieme ai nostri clienti, connettiamo il mondo reale e digitale. Come una delle principali aziende tecnologiche, Siemens impiega circa 6.000 persone in Svizzera. Con le nostre soluzioni pionieristiche nei settori della tecnologia dell'edilizia, dell'energia, della mobilità, della salute e dell'industria, stiamo plasmando il futuro. Stiamo cercando un consulente senior SAP WM (Warehouse Management) & EWM (Extended Warehouse Management) altamente esperto e motivato per integrare il nostro team. Questa è un'opportunità entusiasmante per qualcuno che prospera in progetti di implementazione complessi e appassionato di utilizzare soluzioni SAP per raggiungere l'eccellenza operativa. Se avete una comprovata traccia di implementazioni end-to-end di successo e una profonda comprensione dei processi produttivi e logistici, vogliamo conoscervi! Il tuo nuovo ruolo\n• implementazioni SAP EWM, dal business blueprint al supporto live-go-live, basato sulle conoscenze esistenti e approfondite della Coppa del Mondo\n• Raccogliere e analizzare i requisiti delle parti interessate\n• Sviluppare soluzioni SAP WM/EWM scalabili\n• Configurare i moduli SAP WM/EWM\n• Integra WM/EWM e i moduli SAP associati MM, PP, SD e QM\n• Creare specifiche funzionali, documenti di configurazione e manuali utente\n• Sviluppo e esecuzione dei piani di formazione degli utenti finali\n• Comunicare lo stato del progetto, i rischi e le soluzioni alle parti interessate\n• Supporto utenti finali, risolvere problemi complessi e ottimizzare processi e talenti\n• Laurea in Informatica, Sistemi Informativi, Ingegneria, Business Administration o un campo Correlato\n• Diversi anni di esperienza di consulenza SAP WM/EWM relativa ai progetti\n• Esperienza in 2–3 progetti completi di implementazione SAP oltre i ruoli di supporto\n• Capacità di tradurre i requisiti aziendali in soluzioni tecniche\n• Competenza nella configurazione di SAP WM/EWM, tra cui elaborazione in entrata e in uscita, processi di magazzino, inventario fisico e ingresso dati RF/mobile\n• L'integrazione MFS/Automation è un plus\n• Esperienza come consulente trasversale in MM, PP, SD e QM\n• Esperienza con integrazione 3PL è un plus\n• Fluente in tedesco e inglese (scritto e parlato) è un'abilità tecnica indispensabile:\n• Conoscenza approfondita dei moduli SAP WM/EWM, compresa l'integrazione tra moduli in MM, PP, SD e QM\n• Forte conoscenza dei processi end-to-end di stoccaggio, produzione e logistica\n• Esperienza nella progettazione di flussi di processo e documenti end-to-end\n• S/4 HANA esperienza è un grande plus Chi sei:\n• Forti competenze analitiche e di comunicazione, nonché godere di lavorare insieme in team globali\n• Modo di lavoro proattivo e orientato alla soluzione, combinato con una mentalità di crescita e apertura al cambiamento\n• 2–3 giorni / settimana lavoro mobile è standard\n• Tassa di mobilità\n• Diverse opportunità di formazione\n• Accesso ai piani azionari dei dipendenti\n• Tutti i vantaggi possono essere trovati qui La nostra cultura aziendale - il tuo nuovo ambiente di lavoro La cultura della Siemens Svizzera è più che un semplice ambiente di lavoro: è al centro della nostra cooperazione quotidiana e della chiave del nostro successo. Siemens Svizzera offre un ambiente di lavoro orientato al futuro caratterizzato da innovazione, sostenibilità e sviluppo personale. Siamo caratterizzati da responsabilità personale, pari opportunità e diversità, in cui ogni dipendente può contribuire in modo autentico. I modelli di lavoro flessibili e il lavoro mobile sono una realtà per noi e permettono ai nostri dipendenti di raggiungere un equilibrio equilibrato della vita lavorativa. Scoprite di più e scoprite con il nostro quiz culturale se siete adatti per Siemens! Notizie e Storie Scopri come la tecnologia innovativa può cambiare il nostro presente. Se volete saperne di più su quali progetti possono essere implementati utilizzando la tecnologia Siemens, ecco alcuni esempi attuali. Domande frequenti e la persona di contatto Qui troverete una raccolta di domande frequenti e la possibilità di contattarci direttamente. Non vedo l'ora della sua candidatura. Nathalie Talent Acquisizione Partner La tua strada per Siemens\n- Come assumeremo Informazioni per agenzie di reclutamento: Siemens Svizzera non accetta richieste da agenzie di reclutamento per questa posizione. Grazie per la vostra comprensione.",
-        "en": "Together with our customers, we connect the real and the digital world. As one of the leading technology companies, Siemens employs around 6,000 people in Switzerland. With our pioneering solutions in the areas of building technology, energy, mobility, health and industry, we are shaping the future. We are looking for a highly experienced and motivated Senior SAP WM (Warehouse Management) & EWM (Extended Warehouse Management) Consultant to complement our team. This is an exciting opportunity for someone who is thriving in complex implementation projects and passionate about using SAP solutions to achieve operational excellence. If you have a proven track record of successful end-to-end implementations and a deep understanding of manufacturing and logistics processes, we want to get to know you! Your new role\n• SAP EWM implementations, from business blueprint to live-go-live support, based on existing, in-depth World Cup knowledge\n• Collecting and analysing stakeholder requirements\n• Develop scalable SAP WM/EWM solutions\n• Configure SAP WM/EWM modules\n• Integrate WM/EWM and the associated SAP modules MM, PP, SD and QM\n• Create functional specifications, configuration documents and user manuals\n• Developing and executing end-user training plans\n• Communicating project status, risks and solutions to stakeholders\n• Support end users, solve complex problems and optimize processes and talents\n• Bachelor Degree in Computer Science, Information Systems, Engineering, Business Administration or a Related Field\n• Several years of project-related SAP WM/EWM consulting experience\n• Experience in 2–3 full SAP implementation projects beyond support roles\n• Ability to translate business requirements into technical solutions\n• Expertise in the configuration of SAP WM/EWM, including incoming and outgoing processing, warehouse processes, physical inventory and RF/mobile data entry\n• MFS/Automation integration is a plus\n• Experience as a cross-module consultant in MM, PP, SD and QM\n• Experience with 3PL integration is a plus\n• Fluent in German and English (written and spoken) is a must technical skills:\n• In-depth knowledge of SAP modules WM/EWM, including cross-module integration in MM, PP, SD and QM\n• Strong knowledge of warehousing, manufacturing and logistics end-to-end processes\n• Experience in designing end-to-end process and document flows\n• S/4 HANA experience is a big plus Who are you:\n• Strong analytical and communication skills as well as enjoy working together in global teams\n• Proactive and solution-oriented way of working, combined with a growth mindset and openness to change\n• 2–3 days/week mobile work is standard\n• Mobility fee\n• Diverse training opportunities\n• Access to employee stock plans\n• All the advantages can be found here Our corporate culture - your new working environment The culture at Siemens Switzerland is more than just a working environment – it is at the heart of our daily cooperation and the key to our success. Siemens Switzerland offers a future-oriented working environment characterized by innovation, sustainability and personal development. We are characterized by personal responsibility, equal opportunities and diversity, in which every employee can contribute authentically. Flexible working models and mobile working are a reality for us and enable our employees to achieve a balanced work-life balance. Learn more and discover with our cultural quiz whether you are a fit for Siemens! News and Stories Get a sense of how innovative technology can change our present. If you want to learn more about what projects can be implemented using Siemens technology, here are some current examples. Frequently Asked Questions and your contact person Here you will find a collection of frequently asked questions as well as the opportunity to contact us directly. I look forward to your application. Nathalie Talent Acquisition Partner Your way to Siemens\n- How we hire Information for recruitment agencies: Siemens Switzerland does not accept applications from recruitment agencies for this position. Thank you for your understanding.",
+        "en": "Together with our customers, we connect the real and the digital world. As one of the leading technology companies, Siemens employs around 6,000 people in Switzerland. With our groundbreaking solutions in the areas of building technology, energy, mobility, health and industry, we are shaping the future. We are looking for a highly experienced and motivated Senior SAP WM (Warehouse Management) & EWM (Extended Warehouse Management) Consultant to complement our team. This is an exciting opportunity for someone who is thriving in complex implementation projects and passionate about using SAP solutions to achieve operational excellence. If you have a proven track record of successful end-to-end implementations and a deep understanding of manufacturing and logistics processes, we want to get to know you! Your new role\n• SAP EWM implementations, from business blueprint to live-go-live support, based on existing, in-depth World Cup knowledge\n• Collecting and analysing stakeholder requirements\n• Develop scalable SAP WM/EWM solutions\n• Configure SAP WM/EWM modules\n• Integrate WM/EWM and the associated SAP modules MM, PP, SD and QM\n• Create functional specifications, configuration documents and user manuals\n• Developing and executing training plans for end users\n• Communicating project status, risks and solutions to stakeholders\n• Support end users, solve complex problems and optimize processes and talents\n• Bachelor Degree in Computer Science, Information Systems, Engineering, Business Administration or a Related Field\n• Several years of project-related SAP WM/EWM consulting experience\n• Experience in 2–3 full SAP implementation projects beyond support roles\n• Ability to translate business requirements into technical solutions\n• Expertise in the configuration of SAP WM/EWM, including incoming and outgoing processing, warehouse processes, physical inventory and RF/mobile data entry\n• MFS/Automation integration is a plus\n• Experience as a cross-module consultant in MM, PP, SD and QM\n• Experience with 3PL integration is a plus\n• Fluent in German and English (written and spoken) is a must technical skills:\n• In-depth knowledge of SAP modules WM/EWM, including cross-module integration in MM, PP, SD and QM\n• Strong knowledge of warehousing, manufacturing and logistics end-to-end processes\n• Experience in designing end-to-end process and document flows\n• S/4 HANA experience is a big plus Who are you:\n• Strong analytical and communication skills as well as enjoy working together in global teams\n• Proactive and solution-oriented way of working, combined with a growth mindset and openness to change\n• 2–3 days/week mobile work is standard\n• Mobility fee\n• Diverse training opportunities\n• Access to employee stock plans\n• You can find all the advantages here Our corporate culture - your new working environment The culture at Siemens Switzerland is more than just a working environment – it is at the heart of our daily cooperation and the key to our success. Siemens Switzerland offers a future-oriented working environment characterized by innovation, sustainability and personal development. We are characterized by personal responsibility, equal opportunities and diversity, in which every employee can contribute authentically. Flexible working models and mobile working are a reality for us and enable our employees to achieve a balanced work-life balance. Learn more and discover with our cultural quiz whether you are a fit for Siemens! News and Stories Get a sense of how innovative technology can change our present. If you want to learn more about what projects can be implemented using Siemens technology, here are some current examples. Frequently Asked Questions and your contact person Here you will find a collection of frequently asked questions as well as the opportunity to contact us directly. I look forward to your application. Nathalie Talent Acquisition Partner Your way to Siemens\n- How we hire Information for recruitment agencies: Siemens Switzerland does not accept applications from recruitment agencies for this position. Thank you for your understanding.",
         "de": "Gemeinsam mit unseren Kund:innen verbinden wir die reale und die digitale Welt. Als eines der führenden Technologieunternehmen beschäftigt Siemens in der Schweiz rund 6000 Mitarbeitende. Mit unseren wegweisenden Lösungen in den Bereichen Gebäudetechnik, Energie, Mobilität, Gesundheit und Industrie gestalten wir die Zukunft. Wir suchen einen sehr erfahrenen und motivierten Senior SAP WM (Warehouse Management)) & EWM (Extended Warehouse Management) Consultant, um unserem Team zu ergänzen. Dies ist eine spannende Gelegenheit für jemanden, der in komplexen Implementierungsprojekten aufblüht und leidenschaftlich daran interessiert ist, SAP-Lösungen zu nutzen, um operative Exzellenz zu erreichen. Wenn du eine nachweisliche Erfolgsbilanz erfolgreicher End-to-End-Implementierungen und ein tiefes Verständnis von Fertigungs- und Logistikprozessen hast, möchten wir dich kennenlernen! Deine neue Rolle\n• SAP-EWM-Implementierungen, vom Business Blueprint bis zum Support nach dem Live-Go-Live, basierend auf bestehenden, tiefgehenden WM-Wissen\n• Stakeholder Anforderungen sammeln und analysieren\n• Skalierbare SAP WM/EWM-Lösungen entwickeln\n• SAP WM/EWM-Module konfigurieren\n• WM/EWM und die zugehörigen SAP-Module MM, PP, SD und QM integrieren\n• Funktionale Spezifikationen, Konfigurationsdokumente und Benutzerhandbücher erstellen\n• Testpläne entwickeln und Ausführen von Schulungen an Endanwender\n• Projektstatus, Risiken und Lösungen an die Stakeholder kommunizieren\n• Endnutzer unterstützen, komplexe Probleme lösen und Prozesse optimieren Deine Talente und Erfahrungen\n• Bachelor Abschluss in Informatik, Informationssystemen, Ingenieurwesen, Betriebswirtschaft oder einem verwandten Fachgebiet\n• Mehrere Jahre projektbezogene SAP WM/EWM-Beratungserfahrung\n• Erfahrung in 2–3 vollständigen SAP-Implementierungsprojekten über Support-Rollen hinaus\n• Fähigkeit, Geschäftsanforderungen in technische Lösungen umzusetzen\n• Expertise in der Konfiguration von SAP WM/EWM, einschliesslich eingehender und ausgehender Verarbeitung, Lagerprozesse, physischem Inventar und RF/mobiler Dateneingabe\n• MFS/Automatisierungsintegration ist ein Plus\n• Erfahrung als modulübergreifender Consultant in MM, PP, SD und QM\n• Erfahrung mit 3PL-Integration ist ein Pluspunkt\n• Fliessend in Deutsch und Englisch (geschrieben und gesprochen) ist ein Muss Technische Fähigkeiten:\n• Tiefes Wissen über die SAP-Module WM/EWM, einschliesslich Cross-module Integration in MM, PP, SD und QM\n• Starkes Wissen über Lagerhaltung, Fertigung und logistische End-to-End-Prozesse\n• Erfahrung in der Gestaltung von End-to-End-Prozess- und Dokumentenabläufen\n• S/4 HANA-Erfahrung ist ein grosses Plus Wer bist du:\n• Starke analytische und kommunikative Fähigkeiten sowie Freude an der Zusammenarbeit in globalen Teams\n• Proaktive und lösungsorientierte Arbeitsweise, kombiniert mit einem Growth Mindset und Offenheit für Veränderungen Deine Vorteile\n• 2–3 Tage/Woche mobiles Arbeiten ist Standard\n• Mobilitätspauschale\n• Vielfältige Weiterbildungsmöglichkeiten\n• Zugang zu Aktienplänen für Mitarbeitende\n• Alle Vorteile findest du hier Unsere Unternehmenskultur - dein neues Arbeitsumfeld Die Kultur bei Siemens Schweiz ist mehr als nur ein Arbeitsumfeld – sie ist das Herzstück unseres täglichen Miteinanders und der Schlüssel zu unserem Erfolg. Siemens Schweiz bietet ein zukunftsorientiertes Arbeitsumfeld, das von Innovation, Nachhaltigkeit und persönlicher Entfaltung geprägt ist. Wir zeichnen uns durch Eigenverantwortung, Chancengerechtigkeit und Vielfalt aus, in der sich jede:r Mitarbeitende authentisch einbringen kann. Flexible Arbeitsmodelle und mobiles Arbeiten sind bei uns gelebte Realität und ermöglichen unseren Mitarbeitenden eine ausgewogene Work-Life-Balance. Erfahre mehr und entdecke mit unserem Kulturquiz , ob du zu Siemens passt! News und Stories Verschaffe dir selbst einen Eindruck davon, wie innovativ Technologie unsere Gegenwart verändern kann. Wenn du mehr dazu erfahren willst, was für Projekte mittels Siemens Technologie umgesetzt werden können, findest du hier einige aktuelle Beispiele . Häufig gestellte Fragen und deine Ansprechperson Hier findest du eine Sammlung häufig gestellter Fragen sowie die Möglichkeit, uns direkt zu kontaktieren. Ich freue mich auf deine Bewerbung. Nathalie Talent Acquisition Partner Dein Weg zu Siemens - How we hire Information für Personalvermittlungen: Siemens Schweiz nimmt für diese Position keine Bewerbungen von Personalvermittlungen entgegen. Vielen Dank für das Verständnis.",
         "fr": "Avec nos clients, nous connectons le monde réel et numérique. En tant que l'une des principales entreprises technologiques, Siemens emploie environ 6 000 personnes en Suisse. Avec nos solutions pionnières dans les domaines de la technologie du bâtiment, de l'énergie, de la mobilité, de la santé et de l'industrie, nous façonnons l'avenir. Nous recherchons un consultant senior SAP WM (Warehouse Management) et EWM (Extended Warehouse Management) hautement expérimenté et motivé pour compléter notre équipe. C'est une occasion passionnante pour quelqu'un qui prospère dans des projets de mise en œuvre complexes et passionné d'utiliser les solutions SAP pour atteindre l'excellence opérationnelle. Si vous avez une expérience éprouvée d'implémentations réussies de bout en bout et une compréhension profonde des processus de fabrication et de logistique, nous voulons apprendre à vous connaître! Votre nouveau rôle\n• Mise en œuvre de SAP EWM, du plan d'affaires au soutien en direct, basé sur les connaissances existantes et approfondies de la Coupe du monde\n• Collecte et analyse des besoins des parties prenantes\n• Développer des solutions SAP WM/EWM évolutives\n• Configurer les modules SAP WM/EWM\n• Intégrer WM/EWM et les modules SAP associés MM, PP, SD et QM\n• Créer des spécifications fonctionnelles, des documents de configuration et des manuels d'utilisation\n• Élaboration et exécution de plans de formation des utilisateurs finals\n• Communiquer l'état du projet, les risques et les solutions aux parties prenantes\n• Soutenir les utilisateurs finaux, résoudre des problèmes complexes et optimiser les processus et les talents\n• Baccalauréat en informatique, systèmes d'information, génie, administration des affaires ou un domaine connexe\n• Plusieurs années d'expérience de conseil SAP WM/EWM\n• Expérience de 2 à 3 projets complets de mise en œuvre du SAP au-delà des rôles de soutien\n• Capacité de traduire les exigences opérationnelles en solutions techniques\n• Expertise dans la configuration de SAP WM/EWM, y compris le traitement entrant et sortant, les processus d'entrepôt, l'inventaire physique et la saisie de données RF/mobile\n• L'intégration MFS/Automation est un plus\n• Expérience en tant que consultant multimodule en MM, PP, DD et QM\n• Expérience avec l'intégration 3PL est un plus\n• La maîtrise de l'allemand et de l'anglais (écrit et parlé) est une compétence technique incontournable :\n• Connaissance approfondie des modules SAP WM/EWM, y compris l'intégration intermodules en MM, PP, SD et QM\n• Forte connaissance des procédés d'entreposage, de fabrication et de logistique de bout en bout\n• Expérience dans la conception des processus de bout en bout et des flux de documents\n• S/4 HANA expérience est un grand plus Qui êtes-vous:\n• Fortes compétences en matière d'analyse et de communication ainsi qu'un bon travail en équipe mondiale\n• Un mode de travail proactif et axé sur la solution, combiné avec une mentalité de croissance et une ouverture au changement\n• 2–3 jours/semaine de travail mobile standard\n• Frais de mobilité\n• Différentes possibilités de formation\n• Accès aux plans d'actions des employés\n• Tous les avantages peuvent être trouvés ici Notre culture d'entreprise - votre nouvel environnement de travail La culture de Siemens Suisse est plus qu'un simple environnement de travail – elle est au cœur de notre coopération quotidienne et la clé de notre succès. Siemens Suisse offre un environnement de travail orienté vers l'avenir caractérisé par l'innovation, la durabilité et le développement personnel. Nous sommes caractérisés par la responsabilité personnelle, l'égalité des chances et la diversité, dans laquelle chaque employé peut contribuer de manière authentique. Des modèles de travail flexibles et mobiles sont une réalité pour nous et permettent à nos employés d'atteindre un équilibre entre le travail et la vie personnelle. En savoir plus et découvrez avec notre quiz culturel si vous êtes un bon pour Siemens! Nouvelles et histoires Découvrez comment une technologie innovante peut changer notre présent. Si vous voulez en savoir plus sur les projets qui peuvent être mis en œuvre à l'aide de la technologie Siemens, voici quelques exemples actuels. Foire aux questions et votre personne-ressource Vous trouverez ici une collection de questions fréquemment posées ainsi que la possibilité de nous contacter directement. J'attends avec impatience votre candidature. Nathalie Talent Acquisition Partenaire Votre chemin vers Siemens\n- Comment embaucher Informations pour les agences de recrutement: Siemens Suisse n'accepte pas les candidatures des agences de recrutement pour ce poste. Merci de votre compréhension."
       },
@@ -1168,7 +1168,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/530583",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:35.496Z",
+      "crawledAt": "2026-12-24T10:32:45.773Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Zug",
@@ -1221,23 +1221,22 @@
           "Intégrer WM/EWM et les modules SAP associés MM, PP, SD et QM"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-11-24T21:14:21.193Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:18:35.496Z",
+      "validThrough": "2027-02-22T10:32:45.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1271,7 +1270,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/530448",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:33.633Z",
+      "crawledAt": "2026-12-24T10:32:43.594Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -1302,21 +1301,21 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:17:41.466Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:18:33.633Z",
+      "validThrough": "2027-02-24T10:32:43.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1350,7 +1349,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/530943",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:18:29.905Z",
+      "crawledAt": "2026-12-24T10:32:39.595Z",
       "addressLocality": "Cernier",
       "addressRegion": "NE",
       "streetAddress": "Cernier",
@@ -1387,21 +1386,21 @@
         ]
       },
       "firstSeenAt": "2026-11-27T09:14:17.964Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T23:18:29.905Z",
+      "validThrough": "2027-02-25T10:32:39.595Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1435,7 +1434,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/530277",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:26.374Z",
+      "crawledAt": "2026-12-24T10:32:35.831Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bern",
@@ -1472,21 +1471,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:04.358Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:18:26.374Z",
+      "validThrough": "2027-03-01T10:32:35.831Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1520,7 +1519,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/531060",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:23.430Z",
+      "crawledAt": "2026-12-24T10:32:33.851Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -1559,21 +1558,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:01.088Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:18:23.430Z",
+      "validThrough": "2027-03-01T10:32:33.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1607,7 +1606,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/527481",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:18:21.568Z",
+      "crawledAt": "2026-12-24T10:32:31.926Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Zug",
@@ -1649,21 +1648,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T21:12:56.444Z",
-      "salaryMin": 107000,
-      "salaryMax": 162500,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 162500,
+          "minValue": 75000,
+          "maxValue": 109500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:18:21.568Z",
+      "validThrough": "2027-01-27T10:32:31.926Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1697,7 +1696,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/531536",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:19.796Z",
+      "crawledAt": "2026-12-24T10:32:29.803Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "St. Gallen",
@@ -1734,21 +1733,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:13:06.306Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:18:19.796Z",
+      "validThrough": "2027-03-03T10:32:29.803Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1782,7 +1781,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/515676",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:18:14.563Z",
+      "crawledAt": "2026-12-24T10:32:23.649Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Zug",
@@ -1819,21 +1818,21 @@
         ]
       },
       "firstSeenAt": "2026-07-28T11:26:26.233Z",
-      "salaryMin": 110500,
-      "salaryMax": 169500,
+      "salaryMin": 112000,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 169500,
+          "minValue": 112000,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:18:14.563Z",
+      "validThrough": "2027-03-07T10:32:23.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1851,14 +1850,14 @@
       "title": "Pre-Sales Manager DACH Strategic Markets / ALPS (m/w/d)",
       "titleByLocale": {
         "it": "Responsabile pre-vendita DACH Mercati strategici / ALPS (m/f/d)",
-        "en": "Pre-Sales Manager DACH Strategic Markets / ALPS (m/f/d)",
+        "en": "Pre‑Sales Manager DACH Strategic Markets / ALPS (m/f/d)",
         "de": "Pre-Sales Manager DACH Strategic Markets / ALPS (m/w/d)",
         "fr": "Responsable Avant-Vente Marchés Stratégiques DACH / ALPS (h/f/d)"
       },
       "description": "Wir suchen Menschen, die gemeinsam mit uns die digitale Welt von morgen gestalten wollen. Denn — wir ermöglichen digitale Transformation! Willkommen bei Siemens Digital Industries Software. Wir sind ein dynamisches, modernes und stetig wachsendes Softwareunternehmen, das unseren Kunden schon heute die Technologien und Innovationen von morgen liefert. Mit der Stärke eines Unternehmens wie Siemens eröffnen sich vielfältige Möglichkeiten — Möglichkeiten, die wir gemeinsam mit Dir entdecken möchten. Wir sind die Software-Säule von Siemens. Wir übernehmen Verantwortung, unterstützen und begleiten unsere Kunden in allen Fragen rund um Software — mit Fokus auf unterschiedliche Branchen und mit dem weltweit umfassendsten Portfolio im Bereich Industrie-Software. Deine Rolle: \"Lead the team. Develop our strategic customers. Shape the business.\" Als PreSales Manager DACH DSM ALPS übernimmst du die Verantwortung für unsere PreSales-Organisation in der Schweiz und Österreich und führst ein erfahrenes Team aus Technical Account Managern (TAMs) und PreSales Consultants . Gemeinsam mit dem regionalen Sales Management entwickelst du unsere wichtigsten Kunden, erschließt neue Geschäftspotenziale und gestaltest die Wachstumsstrategie für unsere Core Industries in beiden Ländern. Dabei verbindest du Leadership, Business Development und Technologieverständnis : Du entwickelst dein Team, schaffst die Voraussetzungen für erfolgreiche strategische Kundenarbeit und stellst sicher, dass wir unsere Kunden mit überzeugenden Lösungen in den Bereichen CAD, PLM, MOM und ALM bei ihrer digitalen Transformation unterstützen. Du agierst dabei nicht nur als Führungskraft, sondern als strategischer Partner für Sales und unsere Kunden . Deine Aufgaben Leadership & Team Development\n• Du führst und entwickelst ein länderübergreifendes PreSales-Team in der Schweiz und Österreich .\n• Du schaffst ein Umfeld, in dem Technical Account Manager und PreSales Consultants Verantwortung übernehmen, ihre Expertise weiterentwickeln und gemeinsam erfolgreich sind.\n• Du entwickelst Kompetenzen und Verantwortlichkeiten im Team entsprechend unserer Markt-, Portfolio- und Kundenstrategie weiter.\n• Du förderst den Austausch von Best Practices und stellst einen wirkungsvollen Wissenstransfer zwischen den Ländern, Industrien und Solution Domains sicher.\n• Du identifizierst zukünftige Kompetenzanforderungen und entwickelst das Team im Hinblick auf neue Technologien und Geschäftsmodelle weiter. Strategic Account Development & Business Development Gemeinsam mit dem Sales Management und unseren TAMs trägst du Verantwortung für die strategische Entwicklung unserer Großkunden in der Region. Dazu gehören:\n• Entwicklung und Umsetzung langfristiger Account- und Growth-Strategien gemeinsam mit Sales,\n• Identifikation und Qualifikation strategischer Geschäftspotenziale,\n• Unterstützung bei der Entwicklung komplexer Enterprise Opportunities,\n• Aufbau und Pflege von Beziehungen zu technischen und geschäftlichen Entscheidern bis auf Executive- und C-Level ,\n• Entwicklung überzeugender Value Propositions und Business Cases ,\n• Priorisierung von PreSales-Ressourcen auf die strategisch wichtigsten Opportunities und Accounts sowie\n• aktive Mitwirkung an Account Reviews, Pipeline-, Forecast- und Business-Planning-Aktivitäten. Dabei stellst du sicher, dass technische Exzellenz und geschäftlicher Mehrwert konsequent miteinander verbunden werden. Industry Development Du arbeitest eng mit dem Sales Leader für die Region Schweiz und Österreich zusammen und gestaltest mit ihm bzw. ihr die Entwicklung unserer Core Industries:\n• Machinery & Industrial Equipment\n• Aerospace & Defense\n• Electronics & Semiconductor\n• Automotive & Transportation\n• Consumer Products & Retail / CPG\n• Process Industries Du analysierst gemeinsam mit Sales und deinem Team Marktveränderungen, Investitionsfelder und technologische Trends und leitest daraus konkrete Go-to-Market-, Account- und Business-Development-Initiativen ab. Dabei bringst du ein gutes Verständnis dafür mit, wie Themen wie Digital Twin, Digital Thread, Software-defined Products, Industrial AI, Cloud/SaaS und die zunehmende Verbindung von Engineering, Manufacturing und IT die Investitionsentscheidungen unserer Kunden verändern. Solution & PreSales Excellence Du verantwortest die technische PreSales-Aufstellung für unsere strategischen Lösungen und koordinierst die entsprechenden Kompetenzen innerhalb deines Teams. Im Fokus stehen insbesondere:\n• CAD und Engineering\n• Product Lifecycle Management (PLM)\n• Manufacturing Operations Management (MOM)\n• Application Lifecycle Management (ALM)\n• Digital Thread und Digital Twin\n• Cloud-, SaaS- und Hybrid-SaaS-Szenarien\n• Integration von Engineering-, Manufacturing- und Enterprise-IT-Landschaften Du unterstützt dein Team bei strategisch relevanten Workshops, Executive Meetings, RFPs, Benchmarks, Lösungsarchitekturen und komplexen Angebotsprozessen und stellst sicher, dass für wichtige Opportunities die richtigen Experten und Ressourcen zusammengebracht werden. Das bringst du mit Wir suchen eine erfahrene Führungspersönlichkeit, die Menschen, Technologie und Geschäftsentwicklung miteinander verbinden kann. Idealerweise bringst du Folgendes mit:\n• Mehrjährige Erfahrung im PreSales, Solution Consulting, Technical Sales, Consulting oder Business Development für komplexe Enterprise-Software- oder Digitalisierungslösungen.\n• Führungserfahrung oder nachweisbare Erfahrung in der fachlichen Führung und Entwicklung von technischen Teams.\n• Erfahrung in der strategischen Entwicklung von Großkunden und Enterprise Accounts .\n• Sehr gutes Verständnis industrieller Geschäfts-, Engineering- und Manufacturing-Prozesse.\n• Erfahrung mit mindestens einem der Themenfelder CAD, PLM, MOM, ALM, Digital Thread oder Digital Twin .\n• Verständnis moderner Enterprise-IT-Architekturen sowie von Cloud-, SaaS- und hybriden Betriebsmodellen .\n• Fähigkeit, mit Stakeholdern aus Engineering, Manufacturing, IT und Business ebenso souverän zu arbeiten wie mit Executive- und C-Level-Entscheidern .\n• Erfahrung in der Zusammenarbeit mit Sales-Organisationen und ein gutes Verständnis für Pipeline Management, Opportunity Development, Account Planning und Value Selling .\n• Ausgeprägte Leadership-, Kommunikations-, Moderations- und Präsentationsfähigkeiten.\n• Ein abgeschlossenes Studium in Maschinenbau, Wirtschaftsingenieurwesen, Elektrotechnik, Informatik, Wirtschaftsinformatik oder einer vergleichbaren Fachrichtung ist von Vorteil.\n• Sehr gute Deutsch- und Englischkenntnisse .\n• Bereitschaft zur regelmäßigen Zusammenarbeit mit Kunden und Teams in der Schweiz und Österreich . Dein Leadership-Verständnis Für diese Position suchen wir keine Führungskraft, die PreSales ausschließlich über Ressourcenplanung und Opportunity-Support steuert. Du verstehst PreSales als strategischen Wachstumspartner des Vertriebs . Du gibst deinem Team Orientierung und gleichzeitig Raum für Eigenverantwortung. Du entwickelst Menschen, verbindest unterschiedliche technische Kompetenzen und sorgst dafür, dass aus individueller Expertise eine gemeinsame Stärke entsteht. Gleichzeitig bist du nah genug am Markt und an unseren wichtigsten Kunden, um selbst Impulse zu setzen, komplexe Situationen zu strukturieren und gemeinsam mit Sales neue Geschäftschancen zu entwickeln. Was diese Rolle besonders macht Die Industrie in der Schweiz und Österreich befindet sich in einer Phase tiefgreifender Veränderung. AI, Software-defined Products, steigende Produktkomplexität, Cloud-Technologien und kürzere Innovationszyklen verändern die Art, wie Unternehmen ihre Produkte entwickeln, produzieren und über deren gesamten Lebenszyklus betreiben. Als PreSales Manager DACH DSM ALPS hast du die Möglichkeit, diese Transformation aktiv mitzugestalten. Du verbindest drei Perspektiven: People. Du entwickelst ein leistungsfähiges Team aus TAMs und PreSales Consultants. Customers. Du entwickelst gemeinsam mit Sales unsere strategischen Großkunden und baust langfristige Beziehungen auf. Business. Du gestaltest die Entwicklung unserer Kernindustrien und hilfst dabei, aus technologischer Innovation messbaren Mehrwert für unsere Kunden zu schaffen. Damit ist die Position weit mehr als eine klassische PreSales-Management-Rolle. Sie bietet die Möglichkeit, Team, Kundenstrategie und Wachstum in zwei wichtigen europäischen Industriemärkten aktiv zu gestalten. Wir schätzen Deine einzigartige Identität und Perspektive und erkennen an, dass unsere Stärke aus der Vielfalt der Hintergründe, Erfahrungen und Denkweisen in unserem Team entsteht. Wir setzen uns dafür ein, faire Chancen zu bieten und ein Arbeitsumfeld zu schaffen, das die Vielfalt unserer Gesellschaft widerspiegelt. Wir unterstützen Dich zudem auf Deinem persönlichen und beruflichen Weg mit Ressourcen, die Dir helfen, Dich weiterzuentwickeln. Bring Dein authentisches Selbst ein und gestalte mit uns den Alltag von morgen. Pay Transparency Die Gesamtvergütung für diese Position liegt im Bereich von CHF 124.600 bis CHF 250.700 / 98.700 EUR bis 187.600 EUR für Österreich, wobei 30% davon aus einem jährlichen Anreizziel (100% Erreichung) bestehen. Die tatsächlich angebotene Vergütung basiert auf den jobspezifischen Fähigkeiten, der Erfahrung und der relevanten Ausbildung/Schulung des erfolgreichen Kandidaten. Siemens bietet Gesundheits- und Wellnessleistungen für Mitarbeiter an; Sie können auf die in Ihrem Land verfügbaren Leistungen über den folgenden Link zugreifen: https://jobs.sw.siemens.com/benefits/",
       "descriptionByLocale": {
         "it": "Stiamo cercando persone che vogliono plasmare il mondo digitale di domani insieme a noi. Perché – permettiamo la trasformazione digitale! Benvenuti al software Siemens Digital Industries. Siamo una società di software dinamica, moderna e in costante crescita che già oggi offre le tecnologie e le innovazioni di domani ai nostri clienti. La forza di una società come Siemens apre molte possibilità – possibilità che vorremmo scoprire insieme a voi. Siamo il pilastro software di Siemens. Ci assumiamo la responsabilità, il supporto e l’accompagnamento dei nostri clienti in tutti gli aspetti del software – con un focus sulle diverse industrie e con il portafoglio più completo al mondo nel campo del software industriale. Il tuo ruolo: \"Guida alla squadra\". Sviluppa i nostri clienti strategici. Forma il business. In qualità di PreSales Manager DACH DSM ALPS, si assume la responsabilità della nostra organizzazione PreSales in Svizzera e in Austria e di guidare un team esperto di responsabili del conto tecnico (TAM) e Consulenti PreSales. Insieme alla gestione regionale delle vendite, svilupperai i nostri clienti più importanti, sbloccherai nuovi potenziali aziendali e formerai la strategia di crescita per le nostre industrie principali in entrambi i paesi. Unisci leadership, sviluppo aziendale e comprensione della tecnologia: Sviluppi il tuo team, crei le condizioni per il successo del lavoro strategico del cliente e garantisci che supportiamo i nostri clienti nella loro trasformazione digitale con soluzioni convincenti nei settori CAD, PLM, MOM e ALM. Si agisce non solo come leader, ma come partner strategico per le vendite e i nostri clienti. I vostri compiti Leadership & Team Development\n• Condurrai e svilupperai un team transnazionale di PreSales in Svizzera e Austria.\n• L'utente crea un ambiente in cui i Technical Account Manager e i Consulenti PreSales si assumono la responsabilità, sviluppano le proprie competenze e hanno successo insieme.\n• svilupperai competenze e responsabilità nel team in base alla nostra strategia di mercato, portafoglio e clienti.\n• Promuovi lo scambio di buone pratiche e garantisci un efficace trasferimento di conoscenze tra paesi, industrie e domini di soluzione.\n• Identificherai i futuri requisiti di competenza e svilupperai il team per quanto riguarda le nuove tecnologie e i modelli di business. Insieme a Sales Management e ai nostri TAM, siete responsabili dello sviluppo strategico dei nostri principali clienti nella regione. Questi includono:\n• Sviluppo e implementazione di strategie di conto e crescita a lungo termine insieme alle vendite,\n• Identificazione e qualificazione del potenziale di business strategico,\n• Sostegno allo sviluppo di complesse opportunità aziendali,\n• stabilire e mantenere relazioni con i decisori tecnici e aziendali fino a livello esecutivo e C,\n• Sviluppare proposizioni di valore convincenti e casi di business,\n• Priorizzare le risorse pre-vendita sulle opportunità e i conti più strategici e importanti\n• Partecipazione attiva alle attività di contabilità, pipeline, previsione e pianificazione aziendale. Assicurarsi che l'eccellenza tecnica e il valore aziendale sono costantemente combinati. Lavorate a stretto contatto con il Leader delle vendite per la regione Svizzera e Austria e formate con lui lo sviluppo delle nostre industrie principali:\n• Macchine e attrezzature industriali\n• Aerospaziale e Difesa\n• Elettronica e semiconduttore\n• Automotive & Trasporti\n• Prodotti e vendita al dettaglio / CPG\n• Insieme a Sales e al tuo team, analizzerai i cambiamenti di mercato, i campi di investimento e le tendenze tecnologiche e porterà concrete iniziative di go-to-market, account e sviluppo aziendale. Avrai una buona comprensione di come argomenti come Digital Twin, Digital Thread, Software-defined Products, Industrial AI, Cloud/SaaS e la crescente connessione tra Ingegneria, Produzione e IT stanno cambiando le decisioni di investimento dei nostri clienti. Soluzione & PreSales Excellence Sarete responsabili della configurazione tecnica PreSales per le nostre soluzioni strategiche e per coordinare le competenze rilevanti all'interno del vostro team. Il focus è in particolare su:\n• CAD e Ingegneria\n• Gestione del ciclo di vita del prodotto (PLM)\n• Gestione delle operazioni di produzione (MOM)\n• Gestione del ciclo di vita di applicazione (ALM)\n• Filo digitale e Digital Twin\n• Scenari cloud, SaaS e Hybrid SaaS\n• Integrando i paesaggi IT di ingegneria, produzione e impresa, supporti il tuo team in workshop strategicamente rilevanti, riunioni esecutive, RFP, benchmark, architetture di soluzione e processi di offerta complessi, assicurando che i giusti esperti e risorse siano uniti per opportunità chiave. Stiamo cercando un leader esperto in grado di collegare persone, tecnologia e sviluppo aziendale. Idealmente, si porterà i seguenti:\n• Diversi anni di esperienza in pre-vendita, consulenza di soluzioni, vendita tecnica, consulenza o sviluppo aziendale per soluzioni complesse di software aziendale o digitalizzazione.\n• Esperienza di leadership o comprovata esperienza nella leadership professionale e nello sviluppo di team tecnici.\n• Esperienza nello sviluppo strategico dei principali clienti e account aziendali.\n• Ottima comprensione dei processi industriali, ingegneristici e produttivi.\n• Esperienza con almeno uno degli argomenti CAD, PLM, MOM, ALM, Digital Thread o Digital Twin.\n• Comprendere architetture IT aziendali moderne e modelli operativi cloud, SaaS e ibrido.\n• Capacità di lavorare con le parti interessate da ingegneria, produzione, IT e business come sovranamente come con i decisori di livello esecutivo e C.\n• Esperienza di lavoro con le organizzazioni di vendita e una buona comprensione della gestione delle pipeline, sviluppo delle opportunità, pianificazione del conto e vendita di valore.\n• Forte capacità di leadership, comunicazione, moderazione e presentazione.\n• Una laurea completa in ingegneria meccanica, ingegneria industriale, ingegneria elettrica, informatica, informatica aziendale o una disciplina comparabile è vantaggioso.\n• Ottima conoscenza del tedesco e dell'inglese.\n• Volontà di collaborare regolarmente con clienti e team in Svizzera e Austria. Per questa posizione, non stiamo cercando un leader che guida PreSales esclusivamente attraverso la pianificazione delle risorse e il supporto alle opportunità. Si vede PreSales come partner strategico di crescita per le vendite. Si dà il vostro orientamento di squadra e allo stesso tempo spazio per la responsabilità personale. Sviluppi le persone, unisci diverse competenze tecniche e assicurati che le competenze individuali creino una forza comune. Allo stesso tempo, sei abbastanza vicino al mercato e ai nostri clienti più importanti per impostare impulsi, strutturare situazioni complesse e sviluppare nuove opportunità di business insieme a Vendite. Cosa rende speciale questo ruolo L'industria in Svizzera e in Austria è in una fase di profondo cambiamento. AI, prodotti software-definiti, aumento della complessità del prodotto, tecnologie cloud e cicli di innovazione più brevi stanno cambiando il modo in cui le aziende sviluppano, producono e operano i loro prodotti durante il loro ciclo di vita. Come PreSales Manager DACH DSM ALPS, hai la possibilità di modellare attivamente questa trasformazione. Si collegano tre prospettive: persone. Si svilupperà un team efficiente di consulenti TAM e PreSales. Clienti. Insieme alle vendite, svilupperai i nostri clienti principali strategici e costruirai relazioni a lungo termine. Affari. Forma lo sviluppo delle nostre industrie principali e contribuisce a creare un valore aggiunto misurabile per i nostri clienti dall'innovazione tecnologica. Questo rende la posizione molto più di un classico ruolo di gestione pre-vendita. Offre l'opportunità di plasmare attivamente team, strategia clienti e crescita in due importanti mercati industriali europei. Apprezziamo la vostra identità e la vostra prospettiva unica e riconosciamo che la nostra forza proviene dalla diversità di sfondi, esperienze e mentalità all'interno del nostro team. Ci impegniamo a fornire opportunità eque e a creare un ambiente di lavoro che rifletta la diversità della nostra società. Ti supportiamo anche sul tuo percorso personale e professionale con risorse che ti aiutano a sviluppare ulteriormente. Portate con noi il vostro sé autentico e plasmate la vita quotidiana di domani. Il compenso totale per questa posizione è nell'intervallo da CHF 124,600 a CHF 250,700 / 98,700 EUR a 187,600 EUR per l'Austria, il 30% dei quali è costituito da un obiettivo annuale di incentivazione (100% di realizzazione). Il compenso effettivamente offerto si basa sulle competenze specifiche del lavoro, l'esperienza e l'istruzione / formazione rilevanti del candidato di successo. Siemens offre servizi di salute e benessere per i dipendenti; Potete accedere ai servizi disponibili nel vostro paese tramite il seguente link: https://jobs.sw.siemens.com/benefits/",
-        "en": "We are looking for people who want to shape the digital world of tomorrow together with us. Because – we enable digital transformation! Welcome to Siemens Digital Industries Software. We are a dynamic, modern and constantly growing software company that already today delivers the technologies and innovations of tomorrow to our customers. The strength of a company like Siemens opens up many possibilities – possibilities that we would like to discover together with you. We are the software pillar of Siemens. We take responsibility, support and accompany our customers in all aspects of software – with a focus on different industries and with the world’s most comprehensive portfolio in the field of industrial software. Your role: \"Lead the team\". Develop our strategic customers. Shape the business. As PreSales Manager DACH DSM ALPS, you take responsibility for our PreSales organization in Switzerland and Austria and lead an experienced team of Technical Account Managers (TAMs) and PreSales Consultants. Together with regional sales management, you will develop our most important customers, unlock new business potential and shape the growth strategy for our core industries in both countries. You combine leadership, business development and technology understanding: You develop your team, create the conditions for successful strategic customer work and ensure that we support our customers in their digital transformation with convincing solutions in the areas of CAD, PLM, MOM and ALM. You act not only as a leader, but as a strategic partner for sales and our customers. Your tasks Leadership & Team Development\n• You will lead and develop a transnational PreSales team in Switzerland and Austria.\n• You create an environment in which Technical Account Managers and PreSales Consultants take responsibility, develop their expertise and are successful together.\n• You will develop competencies and responsibilities in the team according to our market, portfolio and customer strategy.\n• You promote the exchange of best practices and ensure an effective knowledge transfer between countries, industries and solution domains.\n• You will identify future competence requirements and develop the team with regard to new technologies and business models. Together with Sales Management and our TAMs, you are responsible for the strategic development of our major customers in the region. These include:\n• Development and implementation of long-term account and growth strategies together with sales,\n• Identification and qualification of strategic business potential,\n• Support for the development of complex enterprise opportunities,\n• establishing and maintaining relationships with technical and business decision-makers up to executive and C-level,\n• Developing convincing value propositions and business cases,\n• Prioritize pre-sales resources on the most strategically important opportunities and accounts as well as\n• Active participation in account reviews, pipeline, forecasting and business planning activities. You ensure that technical excellence and business value are consistently combined. You work closely with the Sales Leader for the region Switzerland and Austria and shape the development of our core industries with him or her:\n• Machinery and Industrial Equipment\n• Aerospace and Defense\n• Electronics & Semiconductor\n• Automotive & Transportation\n• Consumer Products & Retail / CPG\n• Together with Sales and your team, you will analyze market changes, investment fields and technological trends and derive concrete go-to-market, account and business development initiatives. You will have a good understanding of how topics such as Digital Twin, Digital Thread, Software-defined Products, Industrial AI, Cloud/SaaS and the increasing connection between Engineering, Manufacturing and IT are changing our customers’ investment decisions. Solution & PreSales Excellence You will be responsible for the technical PreSales setup for our strategic solutions and coordinate the relevant competencies within your team. The focus is in particular on:\n• CAD and Engineering\n• Product Lifecycle Management (PLM)\n• Manufacturing Operations Management (MOM)\n• Application Lifecycle Management (ALM)\n• Digital Thread and Digital Twin\n• Cloud, SaaS and Hybrid SaaS Scenarios\n• Integrating engineering, manufacturing and enterprise IT landscapes, you support your team in strategically relevant workshops, executive meetings, RFPs, benchmarks, solution architectures and complex bid processes, ensuring that the right experts and resources are brought together for key opportunities. We are looking for an experienced leader who can connect people, technology and business development. Ideally, you will bring the following:\n• Several years of experience in pre-sales, solution consulting, technical sales, consulting or business development for complex enterprise software or digitalization solutions.\n• Leadership experience or proven experience in the professional leadership and development of technical teams.\n• Experience in the strategic development of major customers and enterprise accounts.\n• Very good understanding of industrial business, engineering and manufacturing processes.\n• Experience with at least one of the topics CAD, PLM, MOM, ALM, Digital Thread or Digital Twin.\n• Understanding modern enterprise IT architectures as well as cloud, SaaS and hybrid operating models.\n• Ability to work with stakeholders from engineering, manufacturing, IT and business as sovereignly as with executive and C-level decision makers.\n• Experience working with sales organizations and a good understanding of pipeline management, opportunity development, account planning and value selling.\n• Strong leadership, communication, moderation and presentation skills.\n• A completed degree in mechanical engineering, industrial engineering, electrical engineering, computer science, business informatics or a comparable discipline is advantageous.\n• Very good knowledge of German and English.\n• Willingness to cooperate regularly with customers and teams in Switzerland and Austria. For this position, we are not looking for a leader who steers PreSales exclusively through resource planning and opportunity support. You see PreSales as a strategic growth partner for sales. You give your team orientation and at the same time space for personal responsibility. You develop people, combine different technical competencies and ensure that individual expertise creates a common strength. At the same time, you are close enough to the market and to our most important customers to set impulses, structure complex situations and develop new business opportunities together with Sales. What makes this role special The industry in Switzerland and Austria is in a phase of profound change. AI, software-defined products, increasing product complexity, cloud technologies and shorter innovation cycles are changing the way companies develop, produce and operate their products throughout their lifecycle. As PreSales Manager DACH DSM ALPS, you have the opportunity to actively shape this transformation. You connect three perspectives: People. You will develop an efficient team of TAMs and PreSales Consultants. Customers. Together with Sales, you will develop our strategic major customers and build long-term relationships. Business. You shape the development of our core industries and help create measurable added value for our customers from technological innovation. This makes the position far more than a classic pre-sales management role. It offers the opportunity to actively shape team, customer strategy and growth in two important European industrial markets. We value your unique identity and perspective and recognize that our strength comes from the diversity of backgrounds, experiences and mindsets within our team. We are committed to providing fair opportunities and creating a working environment that reflects the diversity of our society. We also support you on your personal and professional path with resources that help you to develop further. Bring in your authentic self and shape the everyday life of tomorrow with us. The total compensation for this position is in the range of CHF 124,600 to CHF 250,700 / 98,700 EUR to 187,600 EUR for Austria, 30% of which consists of an annual incentive target (100% achievement). The compensation actually offered is based on the job-specific skills, experience and relevant education/training of the successful candidate. Siemens offers health and wellness services for employees; You can access the services available in your country via the following link: https://jobs.sw.siemens.com/benefits/",
+        "en": "We are looking for people who want to shape the digital world of tomorrow together with us. Because — we enable digital transformation! Welcome to Siemens Digital Industries Software. We are a dynamic, modern and continuously growing software company that already delivers the technologies and innovations of tomorrow to our customers today. With the strength of a company like Siemens, a variety of opportunities arise — opportunities that we want to discover together with you. We are the software pillar of Siemens. We take responsibility, support and accompany our customers in all software-related matters — focusing on different industries and offering the most comprehensive portfolio worldwide in the field of industrial software.\n\nYour role: “Lead the team. Develop our strategic customers. Shape the business.” As PreSales Manager DACH DSM ALPS you will take responsibility for our PreSales organization in Switzerland and Austria and lead an experienced team of Technical Account Managers (TAMs) and PreSales Consultants. Together with the regional sales management you will develop our most important customers, unlock new business potential and shape the growth strategy for our core industries in both countries. In doing so you combine leadership, business development and technology understanding: you develop your team, create the conditions for successful strategic customer work and ensure that we support our customers with compelling solutions in CAD, PLM, MOM and ALM in their digital transformation. You act not only as a manager but also as a strategic partner for sales and our customers.\n\nYour responsibilities\n\nLeadership & Team Development\n• You lead and develop a cross‑country PreSales team in Switzerland and Austria.\n• You create an environment in which Technical Account Managers and PreSales Consultants take responsibility, further develop their expertise and succeed together.\n• You advance competencies and responsibilities in the team in line with our market, portfolio and customer strategy.\n• You promote the exchange of best practices and ensure effective knowledge transfer between countries, industries and solution domains.\n• You identify future competency requirements and develop the team with regard to new technologies and business models.\n\nStrategic Account Development & Business Development\nTogether with sales management and our TAMs you are responsible for the strategic development of our large customers in the region. This includes:\n• Developing and implementing long‑term account and growth strategies together with sales,\n• Identifying and qualifying strategic business opportunities,\n• Supporting the development of complex enterprise opportunities,\n• Building and maintaining relationships with technical and business decision makers up to executive and C‑level,\n• Developing compelling value propositions and business cases,\n• Prioritizing PreSales resources for the most strategically important opportunities and accounts, and\n• Actively participating in account reviews, pipeline, forecast and business‑planning activities.\nIn doing so you ensure that technical excellence and business value are consistently linked.\n\nIndustry Development\nYou work closely with the sales leader for the Switzerland and Austria region and shape with him/her the development of our core industries:\n• Machinery & Industrial Equipment\n• Aerospace & Defense\n• Electronics & Semiconductor\n• Automotive & Transportation\n• Consumer Products & Retail / CPG\n• Process Industries\nTogether with sales and your team you analyze market changes, investment fields and technological trends and derive concrete go‑to‑market, account and business‑development initiatives. You bring a solid understanding of how topics such as Digital Twin, Digital Thread, software‑defined products, Industrial AI, Cloud/SaaS and the increasing convergence of engineering, manufacturing and IT are changing our customers’ investment decisions.\n\nSolution & PreSales Excellence\nYou are responsible for the technical PreSales positioning of our strategic solutions and coordinate the relevant competencies within your team. The focus is especially on:\n• CAD and Engineering\n• Product Lifecycle Management (PLM)\n• Manufacturing Operations Management (MOM)\n• Application Lifecycle Management (ALM)\n• Digital Thread and Digital Twin\n• Cloud, SaaS and hybrid‑SaaS scenarios\n• Integration of engineering, manufacturing and enterprise‑IT landscapes\nYou support your team in strategically relevant workshops, executive meetings, RFPs, benchmarks, solution architectures and complex proposal processes and ensure that the right experts and resources are brought together for important opportunities.\n\nWhat you bring\nWe are looking for an experienced leader who can connect people, technology and business development. Ideally you have:\n• Several years of experience in PreSales, solution consulting, technical sales, consulting or business development for complex enterprise software or digitalisation solutions.\n• Leadership experience or proven experience in the professional leadership and development of technical teams.\n• Experience in the strategic development of large customers and enterprise accounts.\n• Very good understanding of industrial business, engineering and manufacturing processes.\n• Experience with at least one of the topics CAD, PLM, MOM, ALM, Digital Thread or Digital Twin.\n• Understanding of modern enterprise‑IT architectures as well as cloud, SaaS and hybrid operating models.\n• Ability to work confidently with stakeholders from engineering, manufacturing, IT and business as well as with executive and C‑level decision makers.\n• Experience collaborating with sales organizations and a solid grasp of pipeline management, opportunity development, account planning and value selling.\n• Strong leadership, communication, facilitation and presentation skills.\n• A university degree in mechanical engineering, industrial engineering, electrical engineering, computer science, business informatics or a comparable field is a plus.\n• Excellent German and English language skills.\n• Willingness to work regularly with customers and teams in Switzerland and Austria.\n\nYour leadership understanding\nFor this position we are not looking for a manager who controls PreSales solely through resource planning and opportunity support. You see PreSales as a strategic growth partner of sales. You give your team direction while also providing space for autonomy. You develop people, connect different technical competencies and ensure that individual expertise becomes a collective strength. At the same time you stay close enough to the market and our most important customers to set impulses yourself, structure complex situations and develop new business opportunities together with sales.\n\nWhat makes this role special\nThe industry in Switzerland and Austria is undergoing profound change. AI, software‑defined products, increasing product complexity, cloud technologies and shorter innovation cycles are changing how companies develop, produce and operate their products throughout the entire lifecycle. As PreSales Manager DACH DSM ALPS you have the opportunity to actively shape this transformation. You combine three perspectives:\nPeople – you build a high‑performing team of TAMs and PreSales Consultants.\nCustomers – you develop our strategic large customers together with sales and build long‑term relationships.\nBusiness – you shape the development of our core industries and help turn technological innovation into measurable value for our customers.\nThus the position is far more than a classic PreSales‑management role. It offers the chance to actively shape team, customer strategy and growth in two important European industrial markets. We value your unique identity and perspective and recognise that our strength comes from the diversity of backgrounds, experiences and ways of thinking in our team. We are committed to providing fair opportunities and creating a work environment that reflects the diversity of our society. We also support you on your personal and professional path with resources that help you develop further. Bring your authentic self and help us shape the everyday of tomorrow.\n\nPay Transparency\nThe total compensation for this position ranges from CHF 124,600 to CHF 250,700 / € 98,700 to € 187,600 for Austria, with 30 % of it consisting of an annual incentive target (100 % achievement). The actual offered compensation is based on the job‑specific skills, experience and relevant education/training of the successful candidate. Siemens offers health and wellness benefits for employees; you can access the benefits available in your country via the following link: https://jobs.sw.siemens.com/benefits/",
         "de": "Wir suchen Menschen, die gemeinsam mit uns die digitale Welt von morgen gestalten wollen. Denn — wir ermöglichen digitale Transformation! Willkommen bei Siemens Digital Industries Software. Wir sind ein dynamisches, modernes und stetig wachsendes Softwareunternehmen, das unseren Kunden schon heute die Technologien und Innovationen von morgen liefert. Mit der Stärke eines Unternehmens wie Siemens eröffnen sich vielfältige Möglichkeiten — Möglichkeiten, die wir gemeinsam mit Dir entdecken möchten. Wir sind die Software-Säule von Siemens. Wir übernehmen Verantwortung, unterstützen und begleiten unsere Kunden in allen Fragen rund um Software — mit Fokus auf unterschiedliche Branchen und mit dem weltweit umfassendsten Portfolio im Bereich Industrie-Software. Deine Rolle: \"Lead the team. Develop our strategic customers. Shape the business.\" Als PreSales Manager DACH DSM ALPS übernimmst du die Verantwortung für unsere PreSales-Organisation in der Schweiz und Österreich und führst ein erfahrenes Team aus Technical Account Managern (TAMs) und PreSales Consultants . Gemeinsam mit dem regionalen Sales Management entwickelst du unsere wichtigsten Kunden, erschließt neue Geschäftspotenziale und gestaltest die Wachstumsstrategie für unsere Core Industries in beiden Ländern. Dabei verbindest du Leadership, Business Development und Technologieverständnis : Du entwickelst dein Team, schaffst die Voraussetzungen für erfolgreiche strategische Kundenarbeit und stellst sicher, dass wir unsere Kunden mit überzeugenden Lösungen in den Bereichen CAD, PLM, MOM und ALM bei ihrer digitalen Transformation unterstützen. Du agierst dabei nicht nur als Führungskraft, sondern als strategischer Partner für Sales und unsere Kunden . Deine Aufgaben Leadership & Team Development\n• Du führst und entwickelst ein länderübergreifendes PreSales-Team in der Schweiz und Österreich .\n• Du schaffst ein Umfeld, in dem Technical Account Manager und PreSales Consultants Verantwortung übernehmen, ihre Expertise weiterentwickeln und gemeinsam erfolgreich sind.\n• Du entwickelst Kompetenzen und Verantwortlichkeiten im Team entsprechend unserer Markt-, Portfolio- und Kundenstrategie weiter.\n• Du förderst den Austausch von Best Practices und stellst einen wirkungsvollen Wissenstransfer zwischen den Ländern, Industrien und Solution Domains sicher.\n• Du identifizierst zukünftige Kompetenzanforderungen und entwickelst das Team im Hinblick auf neue Technologien und Geschäftsmodelle weiter. Strategic Account Development & Business Development Gemeinsam mit dem Sales Management und unseren TAMs trägst du Verantwortung für die strategische Entwicklung unserer Großkunden in der Region. Dazu gehören:\n• Entwicklung und Umsetzung langfristiger Account- und Growth-Strategien gemeinsam mit Sales,\n• Identifikation und Qualifikation strategischer Geschäftspotenziale,\n• Unterstützung bei der Entwicklung komplexer Enterprise Opportunities,\n• Aufbau und Pflege von Beziehungen zu technischen und geschäftlichen Entscheidern bis auf Executive- und C-Level ,\n• Entwicklung überzeugender Value Propositions und Business Cases ,\n• Priorisierung von PreSales-Ressourcen auf die strategisch wichtigsten Opportunities und Accounts sowie\n• aktive Mitwirkung an Account Reviews, Pipeline-, Forecast- und Business-Planning-Aktivitäten. Dabei stellst du sicher, dass technische Exzellenz und geschäftlicher Mehrwert konsequent miteinander verbunden werden. Industry Development Du arbeitest eng mit dem Sales Leader für die Region Schweiz und Österreich zusammen und gestaltest mit ihm bzw. ihr die Entwicklung unserer Core Industries:\n• Machinery & Industrial Equipment\n• Aerospace & Defense\n• Electronics & Semiconductor\n• Automotive & Transportation\n• Consumer Products & Retail / CPG\n• Process Industries Du analysierst gemeinsam mit Sales und deinem Team Marktveränderungen, Investitionsfelder und technologische Trends und leitest daraus konkrete Go-to-Market-, Account- und Business-Development-Initiativen ab. Dabei bringst du ein gutes Verständnis dafür mit, wie Themen wie Digital Twin, Digital Thread, Software-defined Products, Industrial AI, Cloud/SaaS und die zunehmende Verbindung von Engineering, Manufacturing und IT die Investitionsentscheidungen unserer Kunden verändern. Solution & PreSales Excellence Du verantwortest die technische PreSales-Aufstellung für unsere strategischen Lösungen und koordinierst die entsprechenden Kompetenzen innerhalb deines Teams. Im Fokus stehen insbesondere:\n• CAD und Engineering\n• Product Lifecycle Management (PLM)\n• Manufacturing Operations Management (MOM)\n• Application Lifecycle Management (ALM)\n• Digital Thread und Digital Twin\n• Cloud-, SaaS- und Hybrid-SaaS-Szenarien\n• Integration von Engineering-, Manufacturing- und Enterprise-IT-Landschaften Du unterstützt dein Team bei strategisch relevanten Workshops, Executive Meetings, RFPs, Benchmarks, Lösungsarchitekturen und komplexen Angebotsprozessen und stellst sicher, dass für wichtige Opportunities die richtigen Experten und Ressourcen zusammengebracht werden. Das bringst du mit Wir suchen eine erfahrene Führungspersönlichkeit, die Menschen, Technologie und Geschäftsentwicklung miteinander verbinden kann. Idealerweise bringst du Folgendes mit:\n• Mehrjährige Erfahrung im PreSales, Solution Consulting, Technical Sales, Consulting oder Business Development für komplexe Enterprise-Software- oder Digitalisierungslösungen.\n• Führungserfahrung oder nachweisbare Erfahrung in der fachlichen Führung und Entwicklung von technischen Teams.\n• Erfahrung in der strategischen Entwicklung von Großkunden und Enterprise Accounts .\n• Sehr gutes Verständnis industrieller Geschäfts-, Engineering- und Manufacturing-Prozesse.\n• Erfahrung mit mindestens einem der Themenfelder CAD, PLM, MOM, ALM, Digital Thread oder Digital Twin .\n• Verständnis moderner Enterprise-IT-Architekturen sowie von Cloud-, SaaS- und hybriden Betriebsmodellen .\n• Fähigkeit, mit Stakeholdern aus Engineering, Manufacturing, IT und Business ebenso souverän zu arbeiten wie mit Executive- und C-Level-Entscheidern .\n• Erfahrung in der Zusammenarbeit mit Sales-Organisationen und ein gutes Verständnis für Pipeline Management, Opportunity Development, Account Planning und Value Selling .\n• Ausgeprägte Leadership-, Kommunikations-, Moderations- und Präsentationsfähigkeiten.\n• Ein abgeschlossenes Studium in Maschinenbau, Wirtschaftsingenieurwesen, Elektrotechnik, Informatik, Wirtschaftsinformatik oder einer vergleichbaren Fachrichtung ist von Vorteil.\n• Sehr gute Deutsch- und Englischkenntnisse .\n• Bereitschaft zur regelmäßigen Zusammenarbeit mit Kunden und Teams in der Schweiz und Österreich . Dein Leadership-Verständnis Für diese Position suchen wir keine Führungskraft, die PreSales ausschließlich über Ressourcenplanung und Opportunity-Support steuert. Du verstehst PreSales als strategischen Wachstumspartner des Vertriebs . Du gibst deinem Team Orientierung und gleichzeitig Raum für Eigenverantwortung. Du entwickelst Menschen, verbindest unterschiedliche technische Kompetenzen und sorgst dafür, dass aus individueller Expertise eine gemeinsame Stärke entsteht. Gleichzeitig bist du nah genug am Markt und an unseren wichtigsten Kunden, um selbst Impulse zu setzen, komplexe Situationen zu strukturieren und gemeinsam mit Sales neue Geschäftschancen zu entwickeln. Was diese Rolle besonders macht Die Industrie in der Schweiz und Österreich befindet sich in einer Phase tiefgreifender Veränderung. AI, Software-defined Products, steigende Produktkomplexität, Cloud-Technologien und kürzere Innovationszyklen verändern die Art, wie Unternehmen ihre Produkte entwickeln, produzieren und über deren gesamten Lebenszyklus betreiben. Als PreSales Manager DACH DSM ALPS hast du die Möglichkeit, diese Transformation aktiv mitzugestalten. Du verbindest drei Perspektiven: People. Du entwickelst ein leistungsfähiges Team aus TAMs und PreSales Consultants. Customers. Du entwickelst gemeinsam mit Sales unsere strategischen Großkunden und baust langfristige Beziehungen auf. Business. Du gestaltest die Entwicklung unserer Kernindustrien und hilfst dabei, aus technologischer Innovation messbaren Mehrwert für unsere Kunden zu schaffen. Damit ist die Position weit mehr als eine klassische PreSales-Management-Rolle. Sie bietet die Möglichkeit, Team, Kundenstrategie und Wachstum in zwei wichtigen europäischen Industriemärkten aktiv zu gestalten. Wir schätzen Deine einzigartige Identität und Perspektive und erkennen an, dass unsere Stärke aus der Vielfalt der Hintergründe, Erfahrungen und Denkweisen in unserem Team entsteht. Wir setzen uns dafür ein, faire Chancen zu bieten und ein Arbeitsumfeld zu schaffen, das die Vielfalt unserer Gesellschaft widerspiegelt. Wir unterstützen Dich zudem auf Deinem persönlichen und beruflichen Weg mit Ressourcen, die Dir helfen, Dich weiterzuentwickeln. Bring Dein authentisches Selbst ein und gestalte mit uns den Alltag von morgen. Pay Transparency Die Gesamtvergütung für diese Position liegt im Bereich von CHF 124.600 bis CHF 250.700 / 98.700 EUR bis 187.600 EUR für Österreich, wobei 30% davon aus einem jährlichen Anreizziel (100% Erreichung) bestehen. Die tatsächlich angebotene Vergütung basiert auf den jobspezifischen Fähigkeiten, der Erfahrung und der relevanten Ausbildung/Schulung des erfolgreichen Kandidaten. Siemens bietet Gesundheits- und Wellnessleistungen für Mitarbeiter an; Sie können auf die in Ihrem Land verfügbaren Leistungen über den folgenden Link zugreifen: https://jobs.sw.siemens.com/benefits/",
         "fr": "Nous cherchons des gens qui veulent façonner le monde numérique de demain avec nous. Parce que – nous permettons la transformation numérique! Bienvenue dans Siemens Digital Industries Software. Nous sommes une entreprise de logiciel dynamique, moderne et en constante croissance qui livre déjà aujourd'hui les technologies et les innovations de demain à nos clients. La force d'une entreprise comme Siemens ouvre de nombreuses possibilités que nous aimerions découvrir avec vous. Nous sommes le pilier logiciel de Siemens. Nous prenons en charge, soutenons et accompagnons nos clients dans tous les aspects du logiciel – en mettant l'accent sur différentes industries et avec le monde le portefeuille le plus complet dans le domaine du logiciel industriel. Votre rôle : \"Laissez l'équipe\". Développer nos clients stratégiques. Formez l'entreprise. En tant que responsable de PreSales DACH DSM ALPS, vous assumez la responsabilité de notre organisation PreSales en Suisse et en Autriche et dirigez une équipe expérimentée de responsables de comptes techniques (TAM) et de consultants PreSales. Avec la gestion régionale des ventes, vous développerez nos clients les plus importants, libérerez un nouveau potentiel d'affaires et façonnerez la stratégie de croissance de nos industries centrales dans les deux pays. Vous combinez leadership, développement des affaires et compréhension technologique : Vous développez votre équipe, créez les conditions d'un travail client stratégique réussi et assurez-vous que nous accompagnons nos clients dans leur transformation numérique avec des solutions convaincantes dans les domaines de la CAO, PLM, MOM et ALM. Vous agissez non seulement en tant que leader, mais en tant que partenaire stratégique pour les ventes et nos clients. Vos tâches Leadership & Développement d'équipe\n• Vous dirigerez et développerez une équipe transnationale PreSales en Suisse et en Autriche.\n• Vous créez un environnement dans lequel les gestionnaires de comptes techniques et les consultants préventes assument leurs responsabilités, développent leur expertise et réussissent ensemble.\n• Vous développerez des compétences et des responsabilités dans l'équipe selon notre stratégie de marché, de portefeuille et de client.\n• Vous encouragez l'échange des meilleures pratiques et vous assurez un transfert de connaissances efficace entre les pays, les industries et les domaines de solutions.\n• Vous identifierez les besoins futurs en compétences et développerez l'équipe en ce qui concerne les nouvelles technologies et les modèles d'affaires. Avec Sales Management et nos TAM, vous êtes responsable du développement stratégique de nos principaux clients dans la région. Il s'agit notamment :\n• l'élaboration et la mise en œuvre de stratégies de compte et de croissance à long terme,\n• Identification et qualification du potentiel stratégique des entreprises,\n• Appui au développement de possibilités d'entreprise complexes,\n• établir et maintenir des relations avec les décideurs techniques et commerciaux jusqu'au niveau exécutif et au niveau C;\n• Développer des propositions de valeur convaincantes et des analyses de rentabilisation,\n• Privilégier les ressources avant la vente sur les possibilités et les comptes les plus stratégiques\n• Participation active aux examens des comptes, aux activités de pipeline, de prévision et de planification des activités. Vous veillez à ce que l'excellence technique et la valeur commerciale soient constamment combinées. Vous travaillez en étroite collaboration avec le leader des ventes de la région Suisse et Autriche et façonnez avec lui le développement de nos industries principales :\n• Machines et équipements industriels\n• Aéronautique et défense\n• Électronique et semi-conducteur\n• Automobile & Transport\n• Produits de consommation et vente au détail / CPG\n• En collaboration avec Sales et votre équipe, vous analyserez les changements de marché, les domaines d'investissement et les tendances technologiques ainsi que les initiatives concrètes de mise en marché, de compte et de développement commercial. Vous aurez une bonne compréhension de la façon dont des sujets tels que Digital Twin, Digital Thread, Software-defined Products, Industrial AI, Cloud/SaaS et la connexion croissante entre l'ingénierie, la fabrication et l'informatique changent nos décisions d'investissement clients. Solution et excellence prévente Vous serez responsable de la configuration technique de PreSales pour nos solutions stratégiques et coordonnerz les compétences pertinentes au sein de votre équipe. L'accent est mis en particulier sur:\n• CAO et génie\n• Gestion du cycle de vie des produits\n• Gestion des opérations manufacturières\n• Application Gestion du cycle de vie (ALM)\n• Fil numérique et Twin numérique\n• Scénarios Cloud, SaaS et SaaS hybride\n• Intégrant l'ingénierie, la fabrication et les technologies de l'information d'entreprise, vous soutenez votre équipe dans des ateliers, des réunions de direction, des demandes de propositions, des points de repère, des architectures de solutions et des processus d'appel d'offres complexes, en veillant à ce que les bons experts et les bonnes ressources soient réunis pour des occasions clés. Nous sommes à la recherche d'un leader expérimenté capable de relier les gens, la technologie et le développement des affaires. Idéalement, vous apporterez ce qui suit:\n• Plusieurs années d'expérience en prévente, conseil en solutions, vente technique, conseil ou développement d'entreprise pour des logiciels d'entreprise complexes ou des solutions de numérisation.\n• Expérience de leadership ou expérience prouvée dans le leadership professionnel et le développement d'équipes techniques.\n• Expérience dans le développement stratégique des principaux clients et comptes d'entreprise.\n• Très bonne compréhension des processus industriels, d'ingénierie et de fabrication.\n• Expérience avec au moins un des sujets CAO, PLM, MOM, ALM, Digital Thread ou Digital Twin.\n• Comprendre les architectures informatiques d'entreprise modernes ainsi que les modèles d'exploitation cloud, SaaS et hybrides.\n• Capacité de travailler avec les intervenants de l'ingénierie, de la fabrication, de l'informatique et des affaires aussi souverainement qu'avec les décideurs exécutifs et de niveau C.\n• Expérience de travail avec les organisations de vente et une bonne compréhension de la gestion des pipelines, le développement des possibilités, la planification des comptes et la vente de valeur.\n• Fort leadership, communication, modération et présentation.\n• Un diplôme en génie mécanique, en génie industriel, en génie électrique, en informatique, en informatique commerciale ou dans une discipline comparable est avantageux.\n• Très bonne connaissance de l'allemand et de l'anglais.\n• Volonté de coopérer régulièrement avec les clients et les équipes en Suisse et en Autriche. Pour ce poste, nous ne cherchons pas un leader qui dirige PreSales exclusivement grâce à la planification des ressources et au soutien des possibilités. Vous voyez PreSales comme un partenaire de croissance stratégique pour les ventes. Vous donnez à votre équipe une orientation et en même temps un espace de responsabilité personnelle. Vous développez des personnes, combinez différentes compétences techniques et vous assurez que l'expertise individuelle crée une force commune. En même temps, vous êtes assez proche du marché et de nos clients les plus importants pour mettre en place des impulsions, structurer des situations complexes et développer de nouvelles opportunités commerciales avec les ventes. Ce qui rend ce rôle spécial L'industrie suisse et autrichienne est en pleine mutation. L'IA, les produits définis par les logiciels, la complexité croissante des produits, les technologies cloud et les cycles d'innovation plus courts modifient la façon dont les entreprises développent, produisent et exploitent leurs produits tout au long de leur cycle de vie. En tant que responsable de PreSales DACH DSM ALPS, vous avez la possibilité de façonner activement cette transformation. Vous reliez trois perspectives : Les gens. Vous développerez une équipe efficace de TAMs et PreSales Consultants. Des clients. Avec Sales, vous développerez nos grands clients stratégiques et établirez des relations à long terme. Les affaires. Vous façonnez le développement de nos industries centrales et contribuez à créer une valeur ajoutée mesurable pour nos clients grâce à l'innovation technologique. Cela rend la position bien plus qu'un rôle de gestion pré-vente classique. Il offre la possibilité de façonner activement l'équipe, la stratégie client et la croissance sur deux marchés industriels européens importants. Nous apprécions votre identité et votre perspective uniques et reconnaissons que notre force provient de la diversité des milieux, des expériences et des mentalités au sein de notre équipe. Nous sommes déterminés à offrir des possibilités équitables et à créer un environnement de travail qui reflète la diversité de notre société. Nous vous accompagnons également sur votre parcours personnel et professionnel avec des ressources qui vous aident à développer davantage. Apportez votre soi authentique et façonnez la vie quotidienne de demain avec nous. La rémunération totale pour ce poste est comprise entre 124 600 et 250 700 francs suisses, 98 700 euros et 187 600 euros pour l'Autriche, dont 30 % d'un objectif d'incitation annuel (100 % d'atteinte). La rémunération effectivement offerte est fondée sur les compétences, l'expérience et la formation pertinentes du candidat reçu. Siemens offre des services de santé et de bien-être aux employés; Vous pouvez accéder aux services disponibles dans votre pays via le lien suivant: https://jobs.sw.siemens.com/bénéfices/"
       },
@@ -1867,7 +1866,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/514937",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:12.683Z",
+      "crawledAt": "2026-12-24T10:32:21.602Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -1902,21 +1901,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-15T05:36:45.576Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:18:12.683Z",
+      "validThrough": "2027-03-10T10:32:21.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1950,7 +1949,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/532369",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:10.932Z",
+      "crawledAt": "2026-12-24T10:32:19.665Z",
       "addressLocality": "Ostermundigen",
       "addressRegion": "BE",
       "streetAddress": "Ostermundigen",
@@ -2002,21 +2001,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T05:36:40.769Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T23:18:10.932Z",
+      "validThrough": "2027-03-11T10:32:19.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2050,7 +2049,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/532757",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:18:09.030Z",
+      "crawledAt": "2026-12-24T10:32:17.793Z",
       "addressLocality": "Renens",
       "addressRegion": "VD",
       "streetAddress": "Renens",
@@ -2092,21 +2091,21 @@
           "technicien-de-service-en-detection-incendie-80-100-f-h-d-siemens-renens"
         ]
       },
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:18:09.030Z",
+      "validThrough": "2027-03-14T10:32:17.793Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2140,7 +2139,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/532756",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:18:07.262Z",
+      "crawledAt": "2026-12-24T10:32:15.843Z",
       "addressLocality": "Renens",
       "addressRegion": "VD",
       "streetAddress": "Renens",
@@ -2193,21 +2192,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T05:36:37.219Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:18:07.262Z",
+      "validThrough": "2027-03-14T10:32:15.843Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2241,7 +2240,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/532606",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:18:05.436Z",
+      "crawledAt": "2026-12-24T10:32:13.990Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Zug",
@@ -2264,21 +2263,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-18T01:48:20.877Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:18:05.436Z",
+      "validThrough": "2027-03-15T10:32:13.990Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2312,7 +2311,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/533000",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:18:03.575Z",
+      "crawledAt": "2026-12-24T10:32:11.911Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Zug",
@@ -2349,21 +2348,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:48:19.122Z",
-      "salaryMin": 107000,
-      "salaryMax": 162500,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 162500,
+          "minValue": 75000,
+          "maxValue": 109500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:18:03.575Z",
+      "validThrough": "2027-03-16T10:32:11.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2397,7 +2396,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/530571",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:01.788Z",
+      "crawledAt": "2026-12-24T10:32:09.783Z",
       "addressLocality": "Root",
       "addressRegion": "LU",
       "streetAddress": "Root",
@@ -2436,21 +2435,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:48:15.262Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
+          "minValue": 75000,
+          "maxValue": 109500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:18:01.788Z",
+      "validThrough": "2027-03-17T10:32:09.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2484,7 +2483,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/533340",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:59.966Z",
+      "crawledAt": "2026-12-24T10:32:07.787Z",
       "addressLocality": "Ostermundigen",
       "addressRegion": "BE",
       "streetAddress": "Ostermundigen",
@@ -2520,21 +2519,21 @@
           "systemtechniker-in-gebaudeleitsysteme-80-100-siemens-ostermundigen"
         ]
       },
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:17:59.966Z",
+      "validThrough": "2027-03-17T10:32:07.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2568,7 +2567,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/533519",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:58.122Z",
+      "crawledAt": "2026-12-24T10:32:05.888Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Zug",
@@ -2619,7 +2618,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:17:58.122Z",
+      "validThrough": "2027-03-18T10:32:05.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2653,7 +2652,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/533565",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:56.323Z",
+      "crawledAt": "2026-12-24T10:32:04.017Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -2706,7 +2705,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:17:56.323Z",
+      "validThrough": "2027-03-18T10:32:04.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2740,7 +2739,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/533568",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:54.548Z",
+      "crawledAt": "2026-12-24T10:32:02.049Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -2791,7 +2790,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:17:54.548Z",
+      "validThrough": "2027-03-18T10:32:02.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2825,7 +2824,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/532204",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:52.836Z",
+      "crawledAt": "2026-12-24T10:32:00.202Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -2848,21 +2847,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-19T01:02:23.921Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:17:52.836Z",
+      "validThrough": "2027-03-19T10:32:00.202Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2896,7 +2895,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/533556",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:50.983Z",
+      "crawledAt": "2026-12-24T10:31:58.296Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -2935,21 +2934,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T10:00:03.564Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:17:50.983Z",
+      "validThrough": "2027-03-21T10:31:58.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2983,7 +2982,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/519890",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:49.184Z",
+      "crawledAt": "2026-12-24T10:31:56.425Z",
       "addressLocality": "Gossau",
       "addressRegion": "SG",
       "streetAddress": "Gossau",
@@ -3027,14 +3026,14 @@
           "ingenieur-systeme-systemes-d-extinction-80-100-siemens-gossau",
           "system-engineer-loschsysteme-80-100-siemens-gossau"
         ],
-        "fr": [
-          "fachplaner-in-loschsysteme-80-100-siemens-gossau",
+        "de": [
           "sistemi-di-estinzione-dell-ingegnere-di-sistema-80-100-siemens-gossau",
           "system-engineer-extinguishing-systems-80-100-siemens-gossau",
           "ingenieur-systeme-systemes-d-extinction-80-100-siemens-gossau",
           "system-engineer-loschsysteme-80-100-siemens-gossau"
         ],
-        "de": [
+        "fr": [
+          "fachplaner-in-loschsysteme-80-100-siemens-gossau",
           "sistemi-di-estinzione-dell-ingegnere-di-sistema-80-100-siemens-gossau",
           "system-engineer-extinguishing-systems-80-100-siemens-gossau",
           "ingenieur-systeme-systemes-d-extinction-80-100-siemens-gossau",
@@ -3042,21 +3041,21 @@
         ]
       },
       "firstSeenAt": "2026-08-27T19:48:57.069Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:17:49.184Z",
+      "validThrough": "2027-01-23T10:31:56.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3090,7 +3089,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/524996",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:47.359Z",
+      "crawledAt": "2026-12-24T10:31:54.576Z",
       "addressLocality": "Gossau",
       "addressRegion": "SG",
       "streetAddress": "Gossau",
@@ -3134,21 +3133,21 @@
         "cad-zeichner-in-gebaudetechnik-80-100-siemens-gossau"
       ],
       "firstSeenAt": "2026-10-07T21:12:34.408Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:17:47.359Z",
+      "validThrough": "2027-01-23T10:31:54.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3182,7 +3181,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/529842",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:45.544Z",
+      "crawledAt": "2026-12-24T10:31:52.654Z",
       "addressLocality": "Gossau",
       "addressRegion": "SG",
       "streetAddress": "Gossau",
@@ -3221,21 +3220,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T11:50:26.475Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:17:45.544Z",
+      "validThrough": "2027-02-28T10:31:52.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3269,7 +3268,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/531204",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:43.713Z",
+      "crawledAt": "2026-12-24T10:31:50.609Z",
       "addressLocality": "Zuerich",
       "addressRegion": "ZH",
       "streetAddress": "Zuerich",
@@ -3293,21 +3292,21 @@
       "requirementsByLocale": {},
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T10:48:59.315Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 119000,
+      "salaryMax": 185500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 119000,
+          "maxValue": 185500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:17:43.713Z",
+      "validThrough": "2027-03-22T10:31:50.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3341,7 +3340,7 @@
       "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/533949",
       "source": "Siemens Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:41.832Z",
+      "crawledAt": "2026-12-24T10:31:48.698Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -3363,6 +3362,9 @@
       "hiringOrganizationName": "Siemens Mobility AG",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "solution-engineer-infrastruktur-netzwerk-80-100-siemens-wallisellen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "solution-engineer-infrastruktur-netzwerk-80-100-siemens-wallisellen"
@@ -3374,113 +3376,23 @@
           "solution-engineer-infrastruktur-netzwerk-80-100-siemens-wallisellen"
         ]
       },
-      "previousSlugs": [
-        "solution-engineer-infrastruktur-netzwerk-80-100-siemens-wallisellen"
-      ],
       "firstSeenAt": "2026-12-23T13:43:02.848Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T23:17:41.832Z",
+      "validThrough": "2027-03-23T10:31:48.698Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "siemens-0f13102c09dc",
-      "slug": "studente-di-lavoro-cybersecurity-governance-ot-it-40-60-siemens-zug",
-      "slugByLocale": {
-        "it": "studente-di-lavoro-cybersecurity-governance-ot-it-40-60-siemens-zug",
-        "en": "working-student-cybersecurity-governance-ot-it-40-60-siemens-zug",
-        "de": "arbeitsstudenten-cybersecurity-governance-ot-it-40-60-siemens-zug",
-        "fr": "etudiants-en-activite-cybersecurite-governance-ot-it-40-60-siemens-zug"
-      },
-      "company": "Siemens",
-      "companyKey": "siemens",
-      "companyDomain": "siemens.com",
-      "title": "Working Student - Cybersecurity Governance (OT/IT) 40–60%",
-      "titleByLocale": {
-        "it": "Studente di lavoro - Cybersecurity Governance (OT/IT) 40–60%",
-        "en": "Working Student - Cybersecurity Governance (OT/IT) 40–60%",
-        "de": "Arbeitsstudenten - Cybersecurity Governance (OT/IT) 40–60%",
-        "fr": "Étudiants en activité - Cybersécurité Governance (OT/IT) 40-60%"
-      },
-      "description": "Together with our customers, we combine the real and digital worlds With technology, software and services for smart buildings, we transform the everyday for everyone. By combining the real and digital worlds, we empower our customers to reach their decarbonization goals, lower their operating costs and create world-class occupant experiences for their people. It’s not just about improving buildings – it’s about creating efficient, safe, adaptable and sustainable environments, which improve the way the world lives and works. The digital transformation of buildings is a fast-changing, dynamic sector, and it needs more than just great technology - it needs great people, too. We know a business only thrives if its people are thriving, so at Siemens we put our people first. Within our buildings business, our diverse global team will support you through your career and challenge you to grow in new and exciting ways, as we transform the world’s infrastructure. Our shared journey could take you anywhere…where would you like to go? As a student trainee, intern or trainee, you are an important part of #TeamSiemens. Would you also like to play an active role in influencing current trends and developments and make a positive impact on the lives of millions of people in Switzerland? Then you’ve come to the right place! Apply today for the position of Working Student - Cybersecurity Governance (OT/IT) 40–60% and start as soon as possible – your team is looking forward to meeting you! Your new responsibilities\n• Support risk assessments of production-critical systems based on internal standards aligned with ISO/IEC 27001, NIST CSF 2.0 and IEC 62443\n• Support security assessments of critical suppliers, review security requirements and contracts, and help establish incident escalation paths and SLAs\n• Contribute to disaster recovery and business continuity planning\n• Foster collaboration between IT, OT, production and global cybersecurity teams\n• Develop and improve vulnerability management processes\n• Ensure the accuracy and completeness of our application and asset inventory\n• Create audit-ready factory IT manuals, processes and documentation Your talents and experience\n• Enrolled in at least the 4th semester of a bachelor's programme in the area of policy and compliance, science, or technology at a Swiss university\n• Basic knowledge of information security concepts (risk management, CIA triad)\n• Ability to communicate technical requirements to non-technical stakeholders\n• Structured, analytical working style\n• Full professional fluency in German, with the ability to communicate comfortably in English\n• Nice to have: knowledge of ISO/IEC 27001, NIST CSF, IEC 62443 or OT environments Employee benefits\n• Mobile working from anywhere within Switzerland\n• Opportunity to develop an international professional network\n• Gain experience at one of the largest tech employers in Switzerland\n• Membership in the Siemens Students Association comprising 200 members Our corporate culture – your new working environment The culture at Siemens Switzerland is more than just a working environment – it is at the heart of our day-to-day interactions and the key to our success. Siemens Switzerland offers a future-oriented working environment characterized by innovation, sustainability and personal development. We are characterized by personal responsibility, equal opportunities and diversity, to which every employee can contribute authentically. Flexible working models and remote working are a reality for us and enable our employees to achieve a good work-life balance. Learn more and find out if you are a good match with Siemens by taking our culture quiz ! “ The position as a student trainee at Siemens is ideal for me because I can combine work and study very well. ” (Working Student) Frequently asked questions and contact information Here you will find a collection of frequently asked questions and a way to contact us directly. I look forward to receiving your application. Corinne Talent Acquisition Partner Your way to Siemens - How we hire Information for recruitment agencies: Siemens is not accepting applications from recruitment agencies for this position. Thank you for your understanding.",
-      "descriptionByLocale": {
-        "it": "Insieme ai nostri clienti, uniamo i mondi reali e digitali Con tecnologia, software e servizi per edifici intelligenti, trasformiamo il quotidiano per tutti. Combinando i mondi reali e digitali, possiamo permettere ai nostri clienti di raggiungere i loro obiettivi di decarbonizzazione, abbassare i costi operativi e creare esperienze occupanti di livello mondiale per la loro gente. Non si tratta solo di migliorare gli edifici – si tratta di creare ambienti efficienti, sicuri, adattabili e sostenibili, che migliorano il modo in cui il mondo vive e lavora. La trasformazione digitale degli edifici è un settore dinamico in rapida evoluzione, e ha bisogno di più di una semplice grande tecnologia - ha bisogno anche di grandi persone. Sappiamo che un'impresa prospera solo se la sua gente sta prosperando, quindi a Siemens mettiamo la nostra gente prima. All'interno del nostro business di edifici, il nostro team globale diversificato vi sosterrà attraverso la vostra carriera e vi sfiderà a crescere in modi nuovi ed eccitanti, come trasformiamo l'infrastruttura del mondo. Il nostro viaggio condiviso potrebbe portarti da qualche parte... dove vorresti andare? Come studente tirocinante, tirocinante o tirocinante, sei una parte importante di #TeamSiemens. Vorresti anche svolgere un ruolo attivo nell'influenzare le tendenze e gli sviluppi attuali e avere un impatto positivo sulla vita di milioni di persone in Svizzera? Allora siete venuti nel posto giusto! Applicare oggi per la posizione di Working Student - Cybersecurity Governance (OT/IT) 40–60% e iniziare il prima possibile – il vostro team è impaziente di incontrarvi! Le nuove responsabilità\n• Sostenere le valutazioni dei rischi dei sistemi critici di produzione basati su standard interni allineati con ISO/IEC 27001, NIST CSF 2.0 e IEC 62443\n• Sostenere le valutazioni di sicurezza dei fornitori critici, rivedere i requisiti di sicurezza e i contratti, e contribuire a stabilire percorsi di escalation incidente e SLAs\n• Contribuire al recupero disastri e alla pianificazione della continuità aziendale\n• Promuovere la collaborazione tra team IT, OT, produzione e sicurezza informatica globale\n• Sviluppare e migliorare i processi di gestione delle vulnerabilità\n• Assicurare l'accuratezza e la completezza della nostra applicazione e dell'inventario degli asset\n• Creare manuali, processi e documentazione IT della fabbrica di audit-ready\n• Iscritti in almeno il 4 ° semestre di un programma di laurea nel settore della politica e della conformità, della scienza o della tecnologia in un'università svizzera\n• Conoscenza di base dei concetti di sicurezza delle informazioni (gestione dei rischi, triade della CIA)\n• Capacità di comunicare i requisiti tecnici agli stakeholder non tecnici\n• Strutturato, stile di lavoro analitico\n• Fluenza professionale completa in tedesco, con la capacità di comunicare comodamente in inglese\n• Buono da avere: conoscenza degli ambienti ISO/IEC 27001, NIST CSF, IEC 62443 o OT\n• Mobile da qualsiasi parte della Svizzera\n• Possibilità di sviluppare una rete professionale internazionale\n• Ottieni esperienza in uno dei maggiori datori di lavoro tecnologici in Svizzera\n• Iscrizione alla Siemens Students Association che comprende 200 membri La nostra cultura aziendale – il tuo nuovo ambiente di lavoro La cultura della Siemens Svizzera è più che un semplice ambiente di lavoro: è al centro delle nostre interazioni quotidiane e della chiave del nostro successo. Siemens Svizzera offre un ambiente di lavoro orientato al futuro caratterizzato da innovazione, sostenibilità e sviluppo personale. Siamo caratterizzati da responsabilità personale, pari opportunità e diversità, a cui ogni dipendente può contribuire in modo autentico. Modelli di lavoro flessibili e lavoro a distanza sono una realtà per noi e permettono ai nostri dipendenti di raggiungere un buon equilibrio di vita lavorativa. Scopri di più e scopri se sei un buon compagno con Siemens prendendo il nostro quiz culturale! “ La posizione di tirocinante studentesco a Siemens è l'ideale per me perché posso combinare il lavoro e studiare molto bene. ” (Studente di lavoro) Domande frequenti e informazioni di contatto Qui troverete una raccolta di domande frequenti e un modo per contattarci direttamente. Non vedo l'ora di ricevere la sua candidatura. Corinne Talent Acquisizione Partner La tua strada per Siemens - Come assumere Informazioni per le agenzie di reclutamento: Siemens non accetta richieste da agenzie di reclutamento per questa posizione. Grazie per la vostra comprensione.",
-        "en": "Together with our customers, we combine the real and digital worlds With technology, software and services for smart buildings, we transform the everyday for everyone. By combining the real and digital worlds, we empower our customers to reach their decarbonization goals, lower their operating costs and create world-class occupant experiences for their people. It’s not just about improving buildings – it’s about creating efficient, safe, adaptable and sustainable environments, which improve the way the world lives and works. The digital transformation of buildings is a fast-changing, dynamic sector, and it needs more than just great technology - it needs great people, too. We know a business only thrives if its people are thriving, so at Siemens we put our people first. Within our buildings business, our diverse global team will support you through your career and challenge you to grow in new and exciting ways, as we transform the world’s infrastructure. Our shared journey could take you anywhere…where would you like to go? As a student trainee, intern or trainee, you are an important part of #TeamSiemens. Would you also like to play an active role in influencing current trends and developments and make a positive impact on the lives of millions of people in Switzerland? Then you’ve come to the right place! Apply today for the position of Working Student - Cybersecurity Governance (OT/IT) 40–60% and start as soon as possible – your team is looking forward to meeting you! Your new responsibilities\n• Support risk assessments of production-critical systems based on internal standards aligned with ISO/IEC 27001, NIST CSF 2.0 and IEC 62443\n• Support security assessments of critical suppliers, review security requirements and contracts, and help establish incident escalation paths and SLAs\n• Contribute to disaster recovery and business continuity planning\n• Foster collaboration between IT, OT, production and global cybersecurity teams\n• Develop and improve vulnerability management processes\n• Ensure the accuracy and completeness of our application and asset inventory\n• Create audit-ready factory IT manuals, processes and documentation Your talents and experience\n• Enrolled in at least the 4th semester of a bachelor's programme in the area of policy and compliance, science, or technology at a Swiss university\n• Basic knowledge of information security concepts (risk management, CIA triad)\n• Ability to communicate technical requirements to non-technical stakeholders\n• Structured, analytical working style\n• Full professional fluency in German, with the ability to communicate comfortably in English\n• Nice to have: knowledge of ISO/IEC 27001, NIST CSF, IEC 62443 or OT environments Employee benefits\n• Mobile working from anywhere within Switzerland\n• Opportunity to develop an international professional network\n• Gain experience at one of the largest tech employers in Switzerland\n• Membership in the Siemens Students Association comprising 200 members Our corporate culture – your new working environment The culture at Siemens Switzerland is more than just a working environment – it is at the heart of our day-to-day interactions and the key to our success. Siemens Switzerland offers a future-oriented working environment characterized by innovation, sustainability and personal development. We are characterized by personal responsibility, equal opportunities and diversity, to which every employee can contribute authentically. Flexible working models and remote working are a reality for us and enable our employees to achieve a good work-life balance. Learn more and find out if you are a good match with Siemens by taking our culture quiz ! “ The position as a student trainee at Siemens is ideal for me because I can combine work and study very well. ” (Working Student) Frequently asked questions and contact information Here you will find a collection of frequently asked questions and a way to contact us directly. I look forward to receiving your application. Corinne Talent Acquisition Partner Your way to Siemens - How we hire Information for recruitment agencies: Siemens is not accepting applications from recruitment agencies for this position. Thank you for your understanding.",
-        "de": "Gemeinsam mit unseren Kunden verbinden wir die reale und digitale Welt Mit Technologie, Software und Services für intelligente Gebäude verwandeln wir den Alltag für alle. Durch die Kombination der realen und digitalen Welten befähigen wir unsere Kunden, ihre Dekarbonisierungsziele zu erreichen, ihre Betriebskosten zu senken und erstklassige Insassenerlebnisse für ihre Mitarbeiter zu schaffen. Es geht nicht nur darum, Gebäude zu verbessern – es geht darum, effiziente, sichere, anpassungsfähige und nachhaltige Umgebungen zu schaffen, die die Art und Weise verbessern, wie die Welt lebt und arbeitet. Die digitale Transformation von Gebäuden ist ein sich schnell verändernder, dynamischer Sektor, und er braucht mehr als nur großartige Technologie - er braucht auch großartige Menschen. Wir wissen, dass ein Unternehmen nur dann gedeiht, wenn seine Mitarbeiter florieren, daher stehen wir bei Siemens an erster Stelle. In unserem Gebäudegeschäft wird unser vielfältiges globales Team Sie während Ihrer Karriere unterstützen und Sie herausfordern, auf neue und aufregende Weise zu wachsen, während wir die Infrastruktur der Welt verändern. Unsere gemeinsame Reise könnte dich überall hinbringen ... wohin würdest du gerne gehen? Als studentischer Trainee, Praktikant oder Trainee bist du ein wichtiger Teil von #TeamSiemens. Möchten Sie auch aktiv Einfluss auf aktuelle Trends und Entwicklungen nehmen und das Leben von Millionen Menschen in der Schweiz positiv beeinflussen? Dann bist du an der richtigen Stelle! Bewerben Sie sich noch heute für die Position Working Student - Cybersecurity Governance (OT/IT) 40–60% und starten Sie so schnell wie möglich – Ihr Team freut sich auf Sie! Ihre neuen Aufgaben\n• Unterstützung von Risikobewertungen produktionskritischer Systeme basierend auf internen Standards, die mit ISO/IEC 27001, NIST CSF 2.0 und IEC 62443 in Einklang stehen\n• Unterstützung von Sicherheitsbewertungen kritischer Lieferanten, Überprüfung von Sicherheitsanforderungen und Verträgen sowie Unterstützung bei der Festlegung von Eskalationspfaden und SLAs für Vorfälle\n• Beitrag zur Disaster Recovery und Business Continuity Planung\n• Förderung der Zusammenarbeit zwischen IT, OT, Produktion und globalen Cybersicherheitsteams\n• Entwicklung und Verbesserung von Vulnerability Management Prozessen\n• Sicherstellen der Genauigkeit und Vollständigkeit unserer Anwendung und Asset Inventar\n• Erstellen Sie auditbereite Factory IT Handbücher, Prozesse und Dokumentation Ihre Talente und Erfahrungen\n• Eingeschrieben im mindestens 4. Semester eines Bachelor-Studiengangs im Bereich Policy & Compliance, Wissenschaft oder Technologie an einer Schweizer Universität\n• Grundkenntnisse zu Informationssicherheitskonzepten (Risikomanagement, CIA-Triade)\n• Fähigkeit, technische Anforderungen an nichttechnische Interessengruppen zu kommunizieren\n• Strukturierter, analytischer Arbeitsstil\n• Volle professionelle Sprachkenntnisse in Deutsch, mit der Fähigkeit, bequem auf Englisch zu kommunizieren\n• Schön zu haben: Kenntnisse der ISO / IEC 27001, NIST CSF, IEC 62443 oder OT-Umgebungen Mitarbeitervorteile\n• Mobiles Arbeiten von überall in der Schweiz\n• Möglichkeit, ein internationales professionelles Netzwerk zu entwickeln\n• Sammeln Sie Erfahrungen bei einem der größten Tech-Arbeitgeber der Schweiz\n• Mitgliedschaft in der Siemens Students Association mit 200 Mitgliedern Unsere Unternehmenskultur – Ihr neues Arbeitsumfeld Die Kultur bei Siemens Schweiz ist mehr als nur ein Arbeitsumfeld – sie steht im Mittelpunkt unserer täglichen Interaktionen und ist der Schlüssel zu unserem Erfolg. Siemens Schweiz bietet ein zukunftsorientiertes Arbeitsumfeld, das sich durch Innovation, Nachhaltigkeit und persönliche Entwicklung auszeichnet. Wir zeichnen uns durch Eigenverantwortung, Chancengleichheit und Vielfalt aus, zu der jeder Mitarbeiter authentisch beitragen kann. Flexible Arbeitsmodelle und Remote Working sind für uns Realität und ermöglichen unseren Mitarbeitern eine gute Work-Life-Balance. Erfahren Sie mehr und finden Sie heraus, ob Sie gut zu Siemens passen, indem Sie an unserem Kulturquiz teilnehmen! Die Stelle als studentischer Trainee bei Siemens ist für mich ideal, weil ich Arbeit und Studium sehr gut verbinden kann. ” (Arbeitender Student) Häufig gestellte Fragen und Kontaktinformationen Hier finden Sie eine Sammlung von häufig gestellten Fragen und eine Möglichkeit, uns direkt zu kontaktieren. Ich freue mich auf Ihre Bewerbung. Corinne Talent Akquisitionspartner Ihr Weg zu Siemens - Wie wir Informationen für Personalvermittler einstellen: Siemens nimmt keine Bewerbungen von Personalvermittlern für diese Position an. Vielen Dank für Ihr Verständnis.",
-        "fr": "Avec nos clients, nous combinons les mondes réel et numérique Avec la technologie, les logiciels et les services pour les bâtiments intelligents, nous transformons le quotidien pour tous. En combinant les mondes réel et numérique, nous donnons à nos clients les moyens d'atteindre leurs objectifs de décarbonisation, de réduire leurs coûts d'exploitation et de créer des expériences d'occupants de classe mondiale pour leur peuple. Il ne s'agit pas seulement d'améliorer les bâtiments – il s'agit de créer des environnements efficaces, sûrs, adaptables et durables, qui améliorent la façon dont le monde vit et fonctionne. La transformation numérique des bâtiments est un secteur dynamique et en évolution rapide, qui a besoin de plus que d'une grande technologie. Nous savons qu'une entreprise ne prospère que si ses gens prospèrent, donc chez Siemens nous mettons nos gens en premier. Au sein de notre entreprise immobilière, notre équipe mondiale diversifiée vous accompagnera dans votre carrière et vous mettra au défi de croître de nouvelles façons passionnantes, alors que nous transformons l'infrastructure mondiale. Notre voyage partagé pourrait vous emmener n'importe où... où aimeriez-vous aller ? En tant que stagiaire étudiant, stagiaire ou stagiaire, vous êtes une partie importante de #TeamSiemens. Aimeriez-vous également jouer un rôle actif dans l'influence des tendances et des développements actuels et avoir un impact positif sur la vie de millions de personnes en Suisse? Alors vous êtes au bon endroit ! Postulez dès aujourd'hui au poste de Working Student - Cybersecurity Governance (OT/IT) 40 à 60 % et commencez dès que possible – votre équipe est impatiente de vous rencontrer! Vos nouvelles responsabilités\n• Soutenir l'évaluation des risques des systèmes critiques de production sur la base de normes internes alignées sur les normes ISO/IEC 27001, NIST CSF 2.0 et CEI 62443\n• Appuyer les évaluations de la sécurité des fournisseurs essentiels, examiner les exigences en matière de sécurité et les contrats, et aider à établir des voies d'escalade des incidents et des ALS\n• Contribuer à la planification de la reprise après sinistre et de la continuité des opérations\n• Favoriser la collaboration entre les équipes IT, OT, production et cybersécurité mondiale\n• Élaborer et améliorer les processus de gestion de la vulnérabilité\n• Assurer l'exactitude et l'exhaustivité de notre application et de notre inventaire d'actifs\n• Créez des manuels, des processus et des documents informatiques d'usine prêts à l'audit Vos talents et votre expérience\n• Engagé dans au moins le 4ème semestre d'un programme de baccalauréat dans le domaine de la politique et de la conformité, de la science ou de la technologie dans une université suisse\n• Connaissance de base des concepts de sécurité de l'information (gestion des risques, triade de la CIA)\n• Capacité de communiquer les exigences techniques aux intervenants non techniques\n• Style de travail structuré et analytique\n• Pleine maîtrise professionnelle en allemand, avec la capacité de communiquer confortablement en anglais\n• Bonne d'avoir: connaissance de ISO/IEC 27001, NIST CSF, IEC 62443 ou OT environnements Avantages sociaux\n• Mobile travaillant partout en Suisse\n• Possibilité de développer un réseau professionnel international\n• Acquérir de l'expérience chez l'un des plus grands employeurs technologiques de Suisse\n• Membre de l'Association des étudiants Siemens comprenant 200 membres Notre culture d'entreprise – votre nouvel environnement de travail La culture de Siemens Suisse est plus qu'un simple environnement de travail – elle est au cœur de nos interactions quotidiennes et la clé de notre succès. Siemens Suisse offre un environnement de travail orienté vers l'avenir caractérisé par l'innovation, la durabilité et le développement personnel. Nous sommes caractérisés par la responsabilité personnelle, l'égalité des chances et la diversité, auxquelles chaque employé peut contribuer de façon authentique. Des modèles de travail flexibles et du travail à distance sont une réalité pour nous et permettent à nos employés d'atteindre un bon équilibre entre le travail et la vie personnelle. En savoir plus et savoir si vous êtes un bon match avec Siemens en prenant notre quiz de culture ! Le poste de stagiaire étudiant chez Siemens est idéal pour moi parce que je peux combiner le travail et étudier très bien. (Étudiante qui travaille) Foire aux questions et coordonnées Vous trouverez ici une collection de questions fréquemment posées et un moyen de nous contacter directement. J'ai hâte de recevoir votre candidature. Corinne Talent Acquisition Associée Votre chemin vers Siemens - Comment nous embauchons Informations pour les agences de recrutement: Siemens n'accepte pas les candidatures des agences de recrutement pour ce poste. Merci de votre compréhension."
-      },
-      "location": "Zug",
-      "canton": "ZG",
-      "url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/528707",
-      "source": "Siemens Dedicated Parser (Avature)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:52.663Z",
-      "addressLocality": "Zug",
-      "addressRegion": "ZG",
-      "streetAddress": "Zug",
-      "postalCode": "6300",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "intern",
-      "sector": "Industria e tecnologia (automazione, energia, infrastrutture digitali)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-06",
-      "postedDate": "2026-11-06",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/528707",
-      "jobReqId": "528707",
-      "hiringOrganizationName": "Siemens Schweiz AG, Smart Infrastructure, Global Headquarters",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "working-student-cybersecurity-governance-ot-it-40-60-siemens-zug"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "working-student-cybersecurity-governance-ot-it-40-60-siemens-zug"
-        ],
-        "de": [
-          "working-student-cybersecurity-governance-ot-it-40-60-siemens-zug"
-        ],
-        "fr": [
-          "working-student-cybersecurity-governance-ot-it-40-60-siemens-zug"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T21:27:32.342Z",
-      "salaryMin": 20700,
-      "salaryMax": 28900,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 20700,
-          "maxValue": 28900,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:29:52.663Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T13:44:57.093Z"
     }
   ]
 }

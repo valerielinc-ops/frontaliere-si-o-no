@@ -236,3 +236,70 @@ describe('minimum-wage landings — render smoke', () => {
     expect(over).toEqual([]);
   });
 });
+
+// The hub said only five cantons set a legal minimum and left the answer out of
+// the opening paragraph; the CCL page printed German-Swiss cleaning rates, no
+// Ticino temporary-work rates and a construction class that does not exist.
+describe('minimum-wage landings — city minimums and sector rates', () => {
+  const render = (locale: (typeof MINWAGE_LOCALES)[number], kind: 'hub' | 'ccl') =>
+    __renderMinWagePageForTest({ locale, page: { kind }, dateStamp: '2026-12-24' }).html;
+
+  it('the hub lists the three city minimum wages in every locale', () => {
+    for (const locale of MINWAGE_LOCALES) {
+      const html = render(locale, 'hub');
+      for (const rate of ['CHF 23.00/h', 'CHF 23.90/h', 'CHF 24.70/h', 'CHF 22.75/h']) {
+        expect(html, `${locale} misses ${rate}`).toContain(rate);
+      }
+    }
+  });
+
+  it('the opening paragraph answers with the rate of each canton', () => {
+    for (const locale of MINWAGE_LOCALES) {
+      const lede = render(locale, 'hub').match(/<h1[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+      for (const rate of ['24.73', '22.50', '21.52', '21.40', '20.50–21.00']) {
+        expect(lede, `${locale} lede misses ${rate}`).toContain(rate);
+      }
+    }
+  });
+
+  it('the German hub title and heading match «Mindestlohn Schweiz / Kanton»', () => {
+    const html = render('de', 'hub');
+    expect(html).toMatch(/<title[^>]*>[^<]*Mindestlohn Schweiz[^<]*Kanton/);
+    expect(html).toMatch(/<h1[^>]*>[^<]*Mindestlohn[^<]*Kanton/);
+  });
+
+  it('prints the Ticino sector rates and real construction classes', () => {
+    for (const locale of MINWAGE_LOCALES) {
+      const html = render(locale, 'ccl');
+      for (const rate of ['18.50', '21.20', '19.39', '24.18', '5’830']) {
+        expect(html, `${locale} misses ${rate}`).toContain(`CHF ${rate}/`);
+      }
+      expect(html).not.toContain('CHF 20–24/');
+      expect(html).not.toContain('5’187');
+    }
+  });
+
+  it('links the document behind last year’s Ticino and Neuchâtel rates', () => {
+    for (const locale of MINWAGE_LOCALES) {
+      const html = render(locale, 'hub');
+      expect(html).toContain('pdfatto/atto/11921');
+      expect(html).toContain('SEMP_salaireminimum_archives_1.pdf');
+    }
+  });
+
+  it('cites the construction appendix that places Ticino in its wage zone', () => {
+    const construction = DATASET.ccls.find((c) => c.id === 'edilizia')!;
+    expect(construction.sourceUrl).toContain('documentid=69437');
+    for (const locale of MINWAGE_LOCALES) {
+      expect(construction.note[locale]).toContain('2026');
+      expect(construction.note[locale]).toContain('30.25');
+    }
+  });
+
+  it('says the 2026 court ruling covers Zurich and Winterthur, not the three cities', () => {
+    for (const locale of MINWAGE_LOCALES) {
+      const html = render(locale, 'hub');
+      expect(html).toMatch(/12 maggio 2026|12 May 2026|12\. Mai 2026|12 mai 2026/);
+    }
+  });
+});

@@ -1,7 +1,7 @@
 {
   "key": "sensibile",
   "label": "Centro Sensibile",
-  "generatedAt": "2026-12-23T21:57:14.298Z",
+  "generatedAt": "2026-12-24T09:15:17.151Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3499,
-  "avgDurationMs": 3499,
+  "unchangedCount": 0,
+  "durationMs": 3567,
+  "avgDurationMs": 3567,
   "durationHistory": [
-    3499
+    3567
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "sensibile-ea0fdb4b1f472fc9",
       "slug": "ergoterapista-centro-sensibile-biasca",
@@ -42,15 +40,15 @@
       "applyUrl": "https://www.sensibile.ch/lavora-con-noi?jobid=4b4b6b597c9f63f5#:~:text=Ergoterapista",
       "source": "sensibile-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:57:11.586Z",
+      "crawledAt": "2026-12-24T09:15:14.332Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:57:11.586Z",
+      "validThrough": "2027-03-21T09:15:14.332Z",
       "firstSeenAt": "2026-12-20T09:23:07.037Z",
       "category": "health",
-      "salaryMin": 70500,
-      "salaryMax": 98500,
+      "salaryMin": 69500,
+      "salaryMax": 99000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -68,5 +66,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

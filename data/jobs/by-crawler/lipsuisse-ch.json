@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lipsuisse-ch",
-  "assembledAt": "2026-12-23T23:33:49.069Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:07:47.119Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "lipsuisse-ch-357db36f25f3",
@@ -10,7 +10,7 @@
         "it": "carpenter-in-legno-lip-suisse-geneve-fe746ab0bd",
         "en": "wood-carpenter-lip-suisse-geneve",
         "de": "holztischler-lip-suisse-geneve",
-        "fr": "charpentier-bois-geneve-1227-lipsuisse-ch-ch"
+        "fr": "charpentier-bois-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -34,7 +34,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/charpentier-bois-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.625Z",
+      "crawledAt": "2026-12-24T11:07:41.632Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -56,10 +56,10 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "charpentier-bois-lip-suisse-geneve",
           "carpenter-in-legno-lip-suisse-geneve-1227",
           "wood-carpenter-lip-suisse-geneve-1227",
-          "holztischler-lip-suisse-geneve-1227"
+          "holztischler-lip-suisse-geneve-1227",
+          "charpentier-bois-geneve-1227-lipsuisse-ch-ch"
         ],
         "it": [
           "charpentier-bois-geneve-1227-lipsuisse-ch-ch",
@@ -84,24 +84,26 @@
       "previousSlugs": [
         "charpentier-bois-geneve-1227-lipsuisse-ch-ch",
         "carpenter-in-legno-lip-suisse-geneve",
-        "charpentier-bois-lip-suisse-geneve"
+        "carpenter-in-legno-lip-suisse-geneve-1227",
+        "wood-carpenter-lip-suisse-geneve-1227",
+        "holztischler-lip-suisse-geneve-1227"
       ],
       "firstSeenAt": "2026-11-14T16:44:54.925Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.625Z",
+      "validThrough": "2027-03-18T11:07:41.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -111,7 +113,7 @@
         "it": "carpenter-di-installazione-lip-suisse-geneve",
         "en": "installation-carpenter-lip-suisse-geneve",
         "de": "installation-zimmermann-lip-suisse-geneve",
-        "fr": "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch"
+        "fr": "menuisier-poseur-d-agencement-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -135,7 +137,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/menuisier-poseur-dagencement-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.624Z",
+      "crawledAt": "2026-12-24T11:07:41.631Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -157,7 +159,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "menuisier-poseur-d-agencement-lip-suisse-geneve"
+          "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch"
         ],
         "it": [
           "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch"
@@ -170,25 +172,24 @@
         ]
       },
       "previousSlugs": [
-        "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch",
-        "menuisier-poseur-d-agencement-lip-suisse-geneve"
+        "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch"
       ],
       "firstSeenAt": "2026-11-14T16:44:54.922Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.624Z",
+      "validThrough": "2027-03-18T11:07:41.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +199,7 @@
         "it": "carpenter-del-laboratorio-lip-suisse-geneve",
         "en": "workshop-carpenter-lip-suisse-geneve",
         "de": "werkstattzimmermann-lip-suisse-geneve",
-        "fr": "menuisier-atelier-geneve-lipsuisse-ch-ch"
+        "fr": "menuisier-atelier-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -222,7 +223,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/menuisier-atelier-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.624Z",
+      "crawledAt": "2026-12-24T11:07:41.631Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -244,7 +245,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "menuisier-atelier-lip-suisse-geneve"
+          "menuisier-atelier-geneve-lipsuisse-ch-ch"
         ],
         "it": [
           "menuisier-atelier-geneve-lipsuisse-ch-ch"
@@ -257,25 +258,24 @@
         ]
       },
       "previousSlugs": [
-        "menuisier-atelier-geneve-lipsuisse-ch-ch",
-        "menuisier-atelier-lip-suisse-geneve"
+        "menuisier-atelier-geneve-lipsuisse-ch-ch"
       ],
       "firstSeenAt": "2026-11-14T16:44:54.924Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.624Z",
+      "validThrough": "2027-03-18T11:07:41.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-metallique-atelier-et-pose-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.623Z",
+      "crawledAt": "2026-12-24T11:07:41.630Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -348,21 +348,21 @@
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.928Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.623Z",
+      "validThrough": "2027-03-18T11:07:41.630Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -372,7 +372,7 @@
         "it": "carriera-lip-suisse-geneve-588a2c1137",
         "en": "carrier-lip-suisse-geneve",
         "de": "beforderer-lip-suisse-geneve",
-        "fr": "carreleur-geneve-1200-lipsuisse-ch-ch"
+        "fr": "carreleur-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -396,7 +396,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/carreleur-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.623Z",
+      "crawledAt": "2026-12-24T11:07:41.630Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -418,7 +418,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "carreleur-lip-suisse-geneve"
+          "carreleur-geneve-1200-lipsuisse-ch-ch"
         ],
         "it": [
           "carreleur-geneve-1200-lipsuisse-ch-ch",
@@ -433,25 +433,197 @@
       },
       "previousSlugs": [
         "carreleur-geneve-1200-lipsuisse-ch-ch",
-        "carriera-lip-suisse-geneve",
-        "carreleur-lip-suisse-geneve"
+        "carriera-lip-suisse-geneve"
       ],
       "firstSeenAt": "2026-11-04T21:49:56.499Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.623Z",
+      "validThrough": "2027-03-18T11:07:41.630Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "lipsuisse-ch-10398a7fc064",
+      "slug": "installatore-sanitario-m-f-lip-suisse-geneve",
+      "slugByLocale": {
+        "it": "installatore-sanitario-m-f-lip-suisse-geneve",
+        "en": "m-f-sanitary-installer-lip-suisse-geneve",
+        "de": "sanitarinstallateur-m-w-lip-suisse-geneve",
+        "fr": "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
+      },
+      "company": "LIP Suisse",
+      "companyKey": "lipsuisse-ch",
+      "companyDomain": "lipsuisse.ch",
+      "title": "Installateur sanitaire H/F",
+      "titleByLocale": {
+        "it": "Installatore sanitario M/F",
+        "en": "M/F sanitary installer",
+        "de": "Sanitärinstallateur M/W",
+        "fr": "Installateur sanitaire H/F"
+      },
+      "description": "Résumé\n- Expérience 3 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients des installateurs sanitaires H/F.\nVotre mission :\n- Installation complète d’équipements sanitaires sur chantiers neufs et en rénovation\n- Lecture et interprétation de plans techniques\n- Pose et raccordement de réseaux d’eau, d’évacuation et d’appareils sanitaires\n- Travaux de sertissage, soudure et mise en service\n- Intervention en totale autonomie sur les chantiers\n- Respect des normes de qualité et de sécurité en vigueur\nVotre profil :\n- CFC d’installateur sanitaire ou formation jugée équivalente\n- Expérience confirmée sur des chantiers en Suisse\n- Excellente maîtrise des techniques d’installation sanitaire\n- Capacité à travailler de manière autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+      "descriptionByLocale": {
+        "it": "Sintesi esecutiva\n- Esperienza 3 anni\nDescrizione del post\nLIP SUISSE SA è alla ricerca di uno dei suoi clienti di installatore sanitario M/F.\nLa vostra missione:\n- Installazione completa di attrezzature sanitarie su nuovi cantieri e ristrutturazioni\n- Lettura e interpretazione dei piani tecnici\n- Installazione e connessione di sistemi idrici, di drenaggio e di sanificazione\n- Saldatura, saldatura e messa in servizio\n- Intervento totale autonomo sui cantieri\n- Rispetto degli standard di qualità e sicurezza esistenti\nIl tuo profilo:\n- Installatore di salute CFC o formazione equivalente\n- Esperienza confermata sui cantieri in Svizzera\n- Eccellente padronanza delle tecniche di installazione sanitaria\n- Capacità di lavorare in modo indipendente\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
+        "en": "Executive summary\n- Experience 3 years\nDescription of post\nYour LIP SUISSE SA agency is looking for one of its M/F sanitary installer customers.\nYour mission:\n- Complete installation of sanitary equipment on new construction sites and renovations\n- Reading and interpreting technical plans\n- Installation and connection of water, drainage and sanitation systems\n- Welding, welding and commissioning\n- Totally autonomous intervention on construction sites\n- Compliance with existing quality and safety standards\nYour profile:\n- CFC health installer or equivalent training\n- Experience confirmed on construction sites in Switzerland\n- Excellent mastery of sanitary installation techniques\n- Ability to work independently\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
+        "de": "Zusammenfassung\n- Erfahrung 3 Jahre\nBeschreibung der Post\nIhre Agentur LIP SUISSE SA sucht einen Kunden ihrer Sanitärinstallateure M/W.\nIhre Mission:\n- Komplette Installation von Sanitäranlagen auf neuen Baustellen und Renovierungen\n- Lesen und Dolmetschen von technischen Plänen\n- Installation und Anschluss von Wasser-, Entwässerungs- und Sanitärsystemen\n- Schweißen, Schweißen und Inbetriebnahme\n- Völlig autonomes Eingreifen auf Baustellen\n- Einhaltung bestehender Qualitäts- und Sicherheitsstandards\nIhr Profil:\n- CFC-Gesundheitsinstallateur oder gleichwertige Schulung\n- Erfahrung bestätigt auf Baustellen in der Schweiz\n- Hervorragende Beherrschung von Sanitärinstallationstechniken\n- Fähigkeit, selbstständig zu arbeiten\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
+        "fr": "Résumé\n- Expérience 3 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients des installateurs sanitaires H/F.\nVotre mission :\n- Installation complète d’équipements sanitaires sur chantiers neufs et en rénovation\n- Lecture et interprétation de plans techniques\n- Pose et raccordement de réseaux d’eau, d’évacuation et d’appareils sanitaires\n- Travaux de sertissage, soudure et mise en service\n- Intervention en totale autonomie sur les chantiers\n- Respect des normes de qualité et de sécurité en vigueur\nVotre profil :\n- CFC d’installateur sanitaire ou formation jugée équivalente\n- Expérience confirmée sur des chantiers en Suisse\n- Excellente maîtrise des techniques d’installation sanitaire\n- Capacité à travailler de manière autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
+      },
+      "location": "Genève",
+      "canton": "GE",
+      "url": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
+      "source": "LIP Suisse Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T11:07:41.629Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "streetAddress": "Genève",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch",
+        "installateur-sanitaire-h-f-lip-suisse-geneve"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "installateur-sanitaire-h-f-lip-suisse-geneve"
+        ]
+      },
+      "firstSeenAt": "2026-11-14T16:44:54.927Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T11:07:41.629Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "lipsuisse-ch-200c80ee34d2",
+      "slug": "aiuto-facilita-sanitaria-lip-suisse-geneve",
+      "slugByLocale": {
+        "it": "aiuto-facilita-sanitaria-lip-suisse-geneve",
+        "en": "help-sanitary-facility-lip-suisse-geneve",
+        "de": "hilfe-sanitareinrichtung-lip-suisse-geneve",
+        "fr": "aide-installateur-sanitaire-lip-suisse-geneve"
+      },
+      "company": "LIP Suisse",
+      "companyKey": "lipsuisse-ch",
+      "companyDomain": "lipsuisse.ch",
+      "title": "Aide Installateur Sanitaire",
+      "titleByLocale": {
+        "it": "Aiuto Facilità Sanitaria",
+        "en": "Help Sanitary Facility",
+        "de": "Hilfe Sanitäreinrichtung",
+        "fr": "Aide Installateur Sanitaire"
+      },
+      "description": "Résumé\n- Expérience 2 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de nos clients spécialisé en sanitaire un aide.\nLa mission se déroulera à l’atelier et vous aurez comme principales tâches :\n– Lecture de plans\n– Prise de côtes\n– Soudure au GEBERIT\nVotre profil :\n– Vous justifiez d’au moins 2 ans d’expérience en soudure GEBERIT\nHoraires : 7h-16h30 du lundi au jeudi et 7h-12h le vendredi\nLongue mission temporaire voire embauche.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+      "descriptionByLocale": {
+        "it": "Sintesi esecutiva\n- Esperienza 2 anni\nDescrizione del post\nLa vostra agenzia LIP SWISSE SA sta cercando uno dei nostri clienti specializzati in assistenza sanitaria.\nLa missione si svolgerà presso il workshop e si avrà come compiti principali:\n– Piani di lettura\n– Costante\n– saldatura a GEBERIT\nIl tuo profilo:\n– Lei giustifica almeno 2 anni di esperienza di saldatura GEBERIT\nOrario: 7h-16h30 dal lunedì al giovedì e 7h-12h il venerdì\nAssegnazione temporanea lunga o anche l'assunzione.\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
+        "en": "Executive summary\n- Experience 2 years\nDescription of post\nYour agency LIP SWISSE SA is looking for one of our customers specialized in health care.\nThe mission will take place at the workshop and you will have as main tasks:\n– Reading plans\n– Coasting\n– Welding to GEBERIT\nYour profile:\n– You justify at least 2 years of GEBERIT welding experience\nHours: 7h-16h30 from Monday to Thursday and 7h-12h on Friday\nLong temporary assignment or even hiring.\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
+        "de": "Zusammenfassung\n- Erfahrung 2 Jahre\nBeschreibung der Post\nIhre Agentur LIP SWISSE SA sucht einen unserer auf das Gesundheitswesen spezialisierten Kunden.\nDie Mission wird im Workshop stattfinden und Sie haben als Hauptaufgaben:\n– Lesepläne\n– Coasting\nSchweißen mit GEBERIT\nIhr Profil:\n– Sie rechtfertigen mindestens 2 Jahre GEBERIT Schweißerfahrung\nStunden: 7h-16h30 von Montag bis Donnerstag und 7h-12h am Freitag\nLange temporäre Zuordnung oder sogar Einstellung.\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
+        "fr": "Résumé\n- Expérience 2 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de nos clients spécialisé en sanitaire un aide.\nLa mission se déroulera à l’atelier et vous aurez comme principales tâches :\n– Lecture de plans\n– Prise de côtes\n– Soudure au GEBERIT\nVotre profil :\n– Vous justifiez d’au moins 2 ans d’expérience en soudure GEBERIT\nHoraires : 7h-16h30 du lundi au jeudi et 7h-12h le vendredi\nLongue mission temporaire voire embauche.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
+      },
+      "location": "Genève",
+      "canton": "GE",
+      "url": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
+      "source": "LIP Suisse Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T11:07:41.628Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "streetAddress": "Genève",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "fr": [
+          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+        ],
+        "it": [
+          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+      ],
+      "firstSeenAt": "2026-11-14T16:44:54.925Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T11:07:41.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -485,7 +657,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/monteur-depanneur-electricien-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.622Z",
+      "crawledAt": "2026-12-24T11:07:41.628Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -526,108 +698,21 @@
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.926Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.622Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lipsuisse-ch-10398a7fc064",
-      "slug": "installatore-sanitario-m-f-lip-suisse-geneve",
-      "slugByLocale": {
-        "it": "installatore-sanitario-m-f-lip-suisse-geneve",
-        "en": "m-f-sanitary-installer-lip-suisse-geneve",
-        "de": "sanitarinstallateur-m-w-lip-suisse-geneve",
-        "fr": "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
-      },
-      "company": "LIP Suisse",
-      "companyKey": "lipsuisse-ch",
-      "companyDomain": "lipsuisse.ch",
-      "title": "Installateur sanitaire H/F",
-      "titleByLocale": {
-        "it": "Installatore sanitario M/F",
-        "en": "M/F sanitary installer",
-        "de": "Sanitärinstallateur M/W",
-        "fr": "Installateur sanitaire H/F"
-      },
-      "description": "Résumé\n- Expérience 3 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients des installateurs sanitaires H/F.\nVotre mission :\n- Installation complète d’équipements sanitaires sur chantiers neufs et en rénovation\n- Lecture et interprétation de plans techniques\n- Pose et raccordement de réseaux d’eau, d’évacuation et d’appareils sanitaires\n- Travaux de sertissage, soudure et mise en service\n- Intervention en totale autonomie sur les chantiers\n- Respect des normes de qualité et de sécurité en vigueur\nVotre profil :\n- CFC d’installateur sanitaire ou formation jugée équivalente\n- Expérience confirmée sur des chantiers en Suisse\n- Excellente maîtrise des techniques d’installation sanitaire\n- Capacité à travailler de manière autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
-      "descriptionByLocale": {
-        "it": "Sintesi esecutiva\n- Esperienza 3 anni\nDescrizione del post\nLIP SUISSE SA è alla ricerca di uno dei suoi clienti di installatore sanitario M/F.\nLa vostra missione:\n- Installazione completa di attrezzature sanitarie su nuovi cantieri e ristrutturazioni\n- Lettura e interpretazione dei piani tecnici\n- Installazione e connessione di sistemi idrici, di drenaggio e di sanificazione\n- Saldatura, saldatura e messa in servizio\n- Intervento totale autonomo sui cantieri\n- Rispetto degli standard di qualità e sicurezza esistenti\nIl tuo profilo:\n- Installatore di salute CFC o formazione equivalente\n- Esperienza confermata sui cantieri in Svizzera\n- Eccellente padronanza delle tecniche di installazione sanitaria\n- Capacità di lavorare in modo indipendente\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
-        "en": "Executive summary\n- Experience 3 years\nDescription of post\nYour LIP SUISSE SA agency is looking for one of its M/F sanitary installer customers.\nYour mission:\n- Complete installation of sanitary equipment on new construction sites and renovations\n- Reading and interpreting technical plans\n- Installation and connection of water, drainage and sanitation systems\n- Welding, welding and commissioning\n- Totally autonomous intervention on construction sites\n- Compliance with existing quality and safety standards\nYour profile:\n- CFC health installer or equivalent training\n- Experience confirmed on construction sites in Switzerland\n- Excellent mastery of sanitary installation techniques\n- Ability to work independently\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
-        "de": "Zusammenfassung\n- Erfahrung 3 Jahre\nBeschreibung der Post\nIhre Agentur LIP SUISSE SA sucht einen Kunden ihrer Sanitärinstallateure M/W.\nIhre Mission:\n- Komplette Installation von Sanitäranlagen auf neuen Baustellen und Renovierungen\n- Lesen und Dolmetschen von technischen Plänen\n- Installation und Anschluss von Wasser-, Entwässerungs- und Sanitärsystemen\n- Schweißen, Schweißen und Inbetriebnahme\n- Völlig autonomes Eingreifen auf Baustellen\n- Einhaltung bestehender Qualitäts- und Sicherheitsstandards\nIhr Profil:\n- CFC-Gesundheitsinstallateur oder gleichwertige Schulung\n- Erfahrung bestätigt auf Baustellen in der Schweiz\n- Hervorragende Beherrschung von Sanitärinstallationstechniken\n- Fähigkeit, selbstständig zu arbeiten\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
-        "fr": "Résumé\n- Expérience 3 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients des installateurs sanitaires H/F.\nVotre mission :\n- Installation complète d’équipements sanitaires sur chantiers neufs et en rénovation\n- Lecture et interprétation de plans techniques\n- Pose et raccordement de réseaux d’eau, d’évacuation et d’appareils sanitaires\n- Travaux de sertissage, soudure et mise en service\n- Intervention en totale autonomie sur les chantiers\n- Respect des normes de qualité et de sécurité en vigueur\nVotre profil :\n- CFC d’installateur sanitaire ou formation jugée équivalente\n- Expérience confirmée sur des chantiers en Suisse\n- Excellente maîtrise des techniques d’installation sanitaire\n- Capacité à travailler de manière autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
-      },
-      "location": "Genève",
-      "canton": "GE",
-      "url": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
-      "source": "LIP Suisse Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.622Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1201",
-      "streetAddress": "Genève",
-      "category": "Tecnica",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch",
-        "installateur-sanitaire-h-f-lip-suisse-geneve"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
-        ],
-        "en": [
-          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
-        ],
-        "de": [
-          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "installateur-sanitaire-h-f-lip-suisse-geneve"
-        ]
-      },
-      "firstSeenAt": "2026-11-14T16:44:54.927Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.622Z",
+      "validThrough": "2027-03-18T11:07:41.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -637,7 +722,7 @@
         "it": "driver-lip-suisse-nyon",
         "en": "driver-lip-suisse-nyon",
         "de": "fahrer-lip-suisse-nyon",
-        "fr": "chauffagiste-nyon-lipsuisse-ch-ch"
+        "fr": "chauffagiste-lip-suisse-nyon"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -661,7 +746,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chauffagiste",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.621Z",
+      "crawledAt": "2026-12-24T11:07:41.625Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -683,7 +768,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "chauffagiste-lip-suisse-nyon"
+          "chauffagiste-nyon-lipsuisse-ch-ch"
         ],
         "it": [
           "chauffagiste-nyon-lipsuisse-ch-ch"
@@ -696,112 +781,24 @@
         ]
       },
       "previousSlugs": [
-        "chauffagiste-nyon-lipsuisse-ch-ch",
-        "chauffagiste-lip-suisse-nyon"
+        "chauffagiste-nyon-lipsuisse-ch-ch"
       ],
       "firstSeenAt": "2026-11-14T16:44:54.935Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.621Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lipsuisse-ch-200c80ee34d2",
-      "slug": "aiuto-facilita-sanitaria-lip-suisse-geneve",
-      "slugByLocale": {
-        "it": "aiuto-facilita-sanitaria-lip-suisse-geneve",
-        "en": "help-sanitary-facility-lip-suisse-geneve",
-        "de": "hilfe-sanitareinrichtung-lip-suisse-geneve",
-        "fr": "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
-      },
-      "company": "LIP Suisse",
-      "companyKey": "lipsuisse-ch",
-      "companyDomain": "lipsuisse.ch",
-      "title": "Aide Installateur Sanitaire",
-      "titleByLocale": {
-        "it": "Aiuto Facilità Sanitaria",
-        "en": "Help Sanitary Facility",
-        "de": "Hilfe Sanitäreinrichtung",
-        "fr": "Aide Installateur Sanitaire"
-      },
-      "description": "Résumé\n- Expérience 2 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de nos clients spécialisé en sanitaire un aide.\nLa mission se déroulera à l’atelier et vous aurez comme principales tâches :\n– Lecture de plans\n– Prise de côtes\n– Soudure au GEBERIT\nVotre profil :\n– Vous justifiez d’au moins 2 ans d’expérience en soudure GEBERIT\nHoraires : 7h-16h30 du lundi au jeudi et 7h-12h le vendredi\nLongue mission temporaire voire embauche.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
-      "descriptionByLocale": {
-        "it": "Sintesi esecutiva\n- Esperienza 2 anni\nDescrizione del post\nLa vostra agenzia LIP SWISSE SA sta cercando uno dei nostri clienti specializzati in assistenza sanitaria.\nLa missione si svolgerà presso il workshop e si avrà come compiti principali:\n– Piani di lettura\n– Costante\n– saldatura a GEBERIT\nIl tuo profilo:\n– Lei giustifica almeno 2 anni di esperienza di saldatura GEBERIT\nOrario: 7h-16h30 dal lunedì al giovedì e 7h-12h il venerdì\nAssegnazione temporanea lunga o anche l'assunzione.\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
-        "en": "Executive summary\n- Experience 2 years\nDescription of post\nYour agency LIP SWISSE SA is looking for one of our customers specialized in health care.\nThe mission will take place at the workshop and you will have as main tasks:\n– Reading plans\n– Coasting\n– Welding to GEBERIT\nYour profile:\n– You justify at least 2 years of GEBERIT welding experience\nHours: 7h-16h30 from Monday to Thursday and 7h-12h on Friday\nLong temporary assignment or even hiring.\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
-        "de": "Zusammenfassung\n- Erfahrung 2 Jahre\nBeschreibung der Post\nIhre Agentur LIP SWISSE SA sucht einen unserer auf das Gesundheitswesen spezialisierten Kunden.\nDie Mission wird im Workshop stattfinden und Sie haben als Hauptaufgaben:\n– Lesepläne\n– Coasting\nSchweißen mit GEBERIT\nIhr Profil:\n– Sie rechtfertigen mindestens 2 Jahre GEBERIT Schweißerfahrung\nStunden: 7h-16h30 von Montag bis Donnerstag und 7h-12h am Freitag\nLange temporäre Zuordnung oder sogar Einstellung.\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
-        "fr": "Résumé\n- Expérience 2 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de nos clients spécialisé en sanitaire un aide.\nLa mission se déroulera à l’atelier et vous aurez comme principales tâches :\n– Lecture de plans\n– Prise de côtes\n– Soudure au GEBERIT\nVotre profil :\n– Vous justifiez d’au moins 2 ans d’expérience en soudure GEBERIT\nHoraires : 7h-16h30 du lundi au jeudi et 7h-12h le vendredi\nLongue mission temporaire voire embauche.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
-      },
-      "location": "Genève",
-      "canton": "GE",
-      "url": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
-      "source": "LIP Suisse Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.621Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1201",
-      "streetAddress": "Genève",
-      "category": "Tecnica",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "fr": [
-          "aide-installateur-sanitaire-lip-suisse-geneve"
-        ],
-        "it": [
-          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
-        ],
-        "en": [
-          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
-        ],
-        "de": [
-          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch",
-        "aide-installateur-sanitaire-lip-suisse-geneve"
-      ],
-      "firstSeenAt": "2026-11-14T16:44:54.925Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.621Z",
+      "validThrough": "2027-03-18T11:07:41.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +832,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/parqueteur-h-f-lausanne-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.620Z",
+      "crawledAt": "2026-12-24T11:07:41.624Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -874,108 +871,21 @@
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.934Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.620Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lipsuisse-ch-9e189d897436",
-      "slug": "direttore-pubblicitario-pittore-in-lettere-lip-suisse-lonay",
-      "slugByLocale": {
-        "it": "direttore-pubblicitario-pittore-in-lettere-lip-suisse-lonay",
-        "en": "advertising-director-painter-in-letters-lip-suisse-lonay",
-        "de": "werbedirektor-maler-in-briefen-lip-suisse-lonay",
-        "fr": "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
-      },
-      "company": "LIP Suisse",
-      "companyKey": "lipsuisse-ch",
-      "companyDomain": "lipsuisse.ch",
-      "title": "Réalisateur publicitaire / Peintre en lettres",
-      "titleByLocale": {
-        "it": "Direttore pubblicitario / Pittore in Lettere",
-        "en": "Advertising Director / Painter in Letters",
-        "de": "Werbedirektor / Maler in Briefen",
-        "fr": "Réalisateur publicitaire / Peintre en lettres"
-      },
-      "description": "Description du poste\n• Votre agence LIP SUISSE SA recherche pour l’un de ses clients un réalisateur publicitaire H/F.\n• Vos principales missions :\n• – Concevoir et réaliser des supports de communication visuelle\n• – Coller des adhésifs sur des supports en reliefs\n• – Coller des textes\n• – Customisation de meubles, de podiums\n• Votre profil :\n• Vous justifiez d’au moins 2 ans d’expérience dans le domaine.\n• Manuel, vous êtes débrouillard en peinture et bricolage",
-      "descriptionByLocale": {
-        "it": "Descrizione del post\n• LIP SUISSE SA è alla ricerca di un direttore pubblicitario M/F per uno dei suoi clienti.\n• Le vostre missioni principali:\n• – Progettazione e creazione di supporti di comunicazione visiva\n• – Colla adesivi su supporti di rilievo\n• – Testi di pasta\n• – Personalizzazione dei mobili, podi\n• Il tuo profilo:\n• Si giustificano almeno 2 anni di esperienza nel campo.\n• Manuel, sei pieno di risorse nella pittura e fai da te",
-        "en": "Description of post\n• Your LIP SUISSE SA agency is looking for a M/F advertising director for one of its customers.\n• Your main missions:\n• – Design and create visual communication media\n• – Glue adhesives on relief supports\n• – Paste texts\n• – Customisation of furniture, podiums\n• Your profile:\n• You justify at least 2 years of experience in the field.\n• Manuel, you are resourceful in painting and DIY",
-        "de": "Beschreibung der Post\n• Ihre LIP SUISSE SA Agentur sucht einen M/W Werbedirektor für einen ihrer Kunden.\n• Ihre wichtigsten Missionen:\n• – Design und Erstellung visueller Kommunikationsmedien\n• Klebstoffe auf Reliefträgern\n• – Einfügen von Texten\n• – Individualisierung von Möbeln, Podiumsplätzen\n• Ihr Profil:\n• Sie rechtfertigen mindestens 2 Jahre Erfahrung auf dem Gebiet.\n• Manuel, du bist einfallsreich in Malerei und DIY",
-        "fr": "Description du poste\n• Votre agence LIP SUISSE SA recherche pour l’un de ses clients un réalisateur publicitaire H/F.\n• Vos principales missions :\n• – Concevoir et réaliser des supports de communication visuelle\n• – Coller des adhésifs sur des supports en reliefs\n• – Coller des textes\n• – Customisation de meubles, de podiums\n• Votre profil :\n• Vous justifiez d’au moins 2 ans d’expérience dans le domaine.\n• Manuel, vous êtes débrouillard en peinture et bricolage"
-      },
-      "location": "Lonay",
-      "canton": "VD",
-      "url": "https://www.lipsuisse.ch/offres-emploi/realisateur-publicitaire-peintre-en-lettres-2",
-      "source": "LIP Suisse Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.619Z",
-      "addressLocality": "Lonay",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1027",
-      "streetAddress": "Lonay",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/realisateur-publicitaire-peintre-en-lettres-2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "fr": [
-          "realisateur-publicitaire-peintre-en-lettres-lip-suisse-lonay"
-        ],
-        "it": [
-          "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
-        ],
-        "en": [
-          "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
-        ],
-        "de": [
-          "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch",
-        "realisateur-publicitaire-peintre-en-lettres-lip-suisse-lonay"
-      ],
-      "firstSeenAt": "2026-11-14T16:44:54.933Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.619Z",
+      "validThrough": "2027-03-18T11:07:41.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -985,7 +895,7 @@
         "it": "macchinista-m2-lip-suisse-geneve",
         "en": "machinist-m2-lip-suisse-geneve",
         "de": "maschinist-m2-lip-suisse-geneve",
-        "fr": "machiniste-m2-geneve-lipsuisse-ch-ch"
+        "fr": "machiniste-m2-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1009,7 +919,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/machiniste-m2-3",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.619Z",
+      "crawledAt": "2026-12-24T11:07:41.623Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1031,7 +941,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "machiniste-m2-lip-suisse-geneve"
+          "machiniste-m2-geneve-lipsuisse-ch-ch"
         ],
         "it": [
           "machiniste-m2-geneve-lipsuisse-ch-ch"
@@ -1044,25 +954,24 @@
         ]
       },
       "previousSlugs": [
-        "machiniste-m2-geneve-lipsuisse-ch-ch",
-        "machiniste-m2-lip-suisse-geneve"
+        "machiniste-m2-geneve-lipsuisse-ch-ch"
       ],
       "firstSeenAt": "2026-11-14T16:44:54.934Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.619Z",
+      "validThrough": "2027-03-18T11:07:41.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1096,7 +1005,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-electricite-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.617Z",
+      "crawledAt": "2026-12-24T11:07:41.622Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1135,21 +1044,107 @@
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.932Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.617Z",
+      "validThrough": "2027-03-18T11:07:41.622Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "lipsuisse-ch-9e189d897436",
+      "slug": "direttore-pubblicitario-pittore-in-lettere-lip-suisse-lonay",
+      "slugByLocale": {
+        "it": "direttore-pubblicitario-pittore-in-lettere-lip-suisse-lonay",
+        "en": "advertising-director-painter-in-letters-lip-suisse-lonay",
+        "de": "werbedirektor-maler-in-briefen-lip-suisse-lonay",
+        "fr": "realisateur-publicitaire-peintre-en-lettres-lip-suisse-lonay"
+      },
+      "company": "LIP Suisse",
+      "companyKey": "lipsuisse-ch",
+      "companyDomain": "lipsuisse.ch",
+      "title": "Réalisateur publicitaire / Peintre en lettres",
+      "titleByLocale": {
+        "it": "Direttore pubblicitario / Pittore in Lettere",
+        "en": "Advertising Director / Painter in Letters",
+        "de": "Werbedirektor / Maler in Briefen",
+        "fr": "Réalisateur publicitaire / Peintre en lettres"
+      },
+      "description": "Description du poste\n• Votre agence LIP SUISSE SA recherche pour l’un de ses clients un réalisateur publicitaire H/F.\n• Vos principales missions :\n• – Concevoir et réaliser des supports de communication visuelle\n• – Coller des adhésifs sur des supports en reliefs\n• – Coller des textes\n• – Customisation de meubles, de podiums\n• Votre profil :\n• Vous justifiez d’au moins 2 ans d’expérience dans le domaine.\n• Manuel, vous êtes débrouillard en peinture et bricolage",
+      "descriptionByLocale": {
+        "it": "Descrizione del post\n• LIP SUISSE SA è alla ricerca di un direttore pubblicitario M/F per uno dei suoi clienti.\n• Le vostre missioni principali:\n• – Progettazione e creazione di supporti di comunicazione visiva\n• – Colla adesivi su supporti di rilievo\n• – Testi di pasta\n• – Personalizzazione dei mobili, podi\n• Il tuo profilo:\n• Si giustificano almeno 2 anni di esperienza nel campo.\n• Manuel, sei pieno di risorse nella pittura e fai da te",
+        "en": "Description of post\n• Your LIP SUISSE SA agency is looking for a M/F advertising director for one of its customers.\n• Your main missions:\n• – Design and create visual communication media\n• – Glue adhesives on relief supports\n• – Paste texts\n• – Customisation of furniture, podiums\n• Your profile:\n• You justify at least 2 years of experience in the field.\n• Manuel, you are resourceful in painting and DIY",
+        "de": "Beschreibung der Post\n• Ihre LIP SUISSE SA Agentur sucht einen M/W Werbedirektor für einen ihrer Kunden.\n• Ihre wichtigsten Missionen:\n• – Design und Erstellung visueller Kommunikationsmedien\n• Klebstoffe auf Reliefträgern\n• – Einfügen von Texten\n• – Individualisierung von Möbeln, Podiumsplätzen\n• Ihr Profil:\n• Sie rechtfertigen mindestens 2 Jahre Erfahrung auf dem Gebiet.\n• Manuel, du bist einfallsreich in Malerei und DIY",
+        "fr": "Description du poste\n• Votre agence LIP SUISSE SA recherche pour l’un de ses clients un réalisateur publicitaire H/F.\n• Vos principales missions :\n• – Concevoir et réaliser des supports de communication visuelle\n• – Coller des adhésifs sur des supports en reliefs\n• – Coller des textes\n• – Customisation de meubles, de podiums\n• Votre profil :\n• Vous justifiez d’au moins 2 ans d’expérience dans le domaine.\n• Manuel, vous êtes débrouillard en peinture et bricolage"
+      },
+      "location": "Lonay",
+      "canton": "VD",
+      "url": "https://www.lipsuisse.ch/offres-emploi/realisateur-publicitaire-peintre-en-lettres-2",
+      "source": "LIP Suisse Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T11:07:41.622Z",
+      "addressLocality": "Lonay",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1027",
+      "streetAddress": "Lonay",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/realisateur-publicitaire-peintre-en-lettres-2",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "fr": [
+          "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
+        ],
+        "it": [
+          "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
+      ],
+      "firstSeenAt": "2026-11-14T16:44:54.933Z",
+      "salaryMin": 81500,
+      "salaryMax": 122000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 122000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T11:07:41.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1183,7 +1178,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/planificateur-electricien-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.616Z",
+      "crawledAt": "2026-12-24T11:07:41.621Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1222,21 +1217,21 @@
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.931Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.616Z",
+      "validThrough": "2027-03-18T11:07:41.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1270,7 +1265,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/depanneur-serrurier-polyvalent-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.614Z",
+      "crawledAt": "2026-12-24T11:07:41.619Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1309,21 +1304,21 @@
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.930Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.614Z",
+      "validThrough": "2027-03-18T11:07:41.619Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1357,7 +1352,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-aluminium-experimente-h-f",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.613Z",
+      "crawledAt": "2026-12-24T11:07:41.618Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1396,21 +1391,21 @@
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.929Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.613Z",
+      "validThrough": "2027-03-18T11:07:41.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1420,7 +1415,7 @@
         "it": "fibra-ottica-supporto-lip-suisse-geneve-8c3fa3defb",
         "en": "fiber-optic-mount-aid-lip-suisse-geneve",
         "de": "faseroptische-montagehilfe-lip-suisse-geneve",
-        "fr": "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch"
+        "fr": "aide-monteur-fibre-optique-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1444,7 +1439,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/aide-monteur-fibre-optique-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.612Z",
+      "crawledAt": "2026-12-24T11:07:41.614Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1466,7 +1461,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "aide-monteur-fibre-optique-lip-suisse-geneve"
+          "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch"
         ],
         "it": [
           "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch",
@@ -1481,25 +1476,24 @@
       },
       "previousSlugs": [
         "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch",
-        "fibra-ottica-supporto-lip-suisse-geneve",
-        "aide-monteur-fibre-optique-lip-suisse-geneve"
+        "fibra-ottica-supporto-lip-suisse-geneve"
       ],
       "firstSeenAt": "2026-11-24T21:47:46.572Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.612Z",
+      "validThrough": "2027-03-18T11:07:41.614Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1509,7 +1503,7 @@
         "it": "interruttore-apertura-della-porta-lip-suisse-geneve-0667c035f9",
         "en": "experienced-locker-door-opening-lip-suisse-geneve",
         "de": "erfahrenes-schlie-fach-turoffnung-lip-suisse-geneve",
-        "fr": "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch"
+        "fr": "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1533,7 +1527,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/serrurier-experimente-ouverture-de-portes-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.611Z",
+      "crawledAt": "2026-12-24T11:07:41.613Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1555,7 +1549,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
+          "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch"
         ],
         "it": [
           "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
@@ -1570,25 +1564,24 @@
       },
       "previousSlugs": [
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
-        "interruttore-apertura-della-porta-lip-suisse-geneve",
-        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
+        "interruttore-apertura-della-porta-lip-suisse-geneve"
       ],
       "firstSeenAt": "2026-11-19T21:46:09.665Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.611Z",
+      "validThrough": "2027-03-18T11:07:41.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1598,7 +1591,7 @@
         "it": "chiusura-saldante-lip-suisse-geneve-7039685576",
         "en": "welder-lock-lip-suisse-geneve",
         "de": "schwei-schloss-lip-suisse-geneve",
-        "fr": "serrurier-soudeur-geneve-lipsuisse-ch-ch"
+        "fr": "serrurier-soudeur-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1622,7 +1615,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/serrurier-soudeur-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.611Z",
+      "crawledAt": "2026-12-24T11:07:41.613Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1644,7 +1637,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "serrurier-soudeur-lip-suisse-geneve"
+          "serrurier-soudeur-geneve-lipsuisse-ch-ch"
         ],
         "it": [
           "serrurier-soudeur-geneve-lipsuisse-ch-ch",
@@ -1659,25 +1652,24 @@
       },
       "previousSlugs": [
         "serrurier-soudeur-geneve-lipsuisse-ch-ch",
-        "chiusura-saldante-lip-suisse-geneve",
-        "serrurier-soudeur-lip-suisse-geneve"
+        "chiusura-saldante-lip-suisse-geneve"
       ],
       "firstSeenAt": "2026-11-24T09:45:17.671Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.611Z",
+      "validThrough": "2027-03-18T11:07:41.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1711,7 +1703,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/assistant-de-direction-batiment-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.610Z",
+      "crawledAt": "2026-12-24T11:07:41.612Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1752,21 +1744,21 @@
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.939Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 81500,
+      "salaryMax": 122000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 81500,
+          "maxValue": 122000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.610Z",
+      "validThrough": "2027-03-18T11:07:41.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1776,7 +1768,7 @@
         "it": "progettista-progetto-manager-nella-costruzione-di-metalli-lip-suisse-geneve-aab22e42ff",
         "en": "drafter-project-manager-in-metal-construction-lip-suisse-geneve",
         "de": "zeichner-projektleiter-im-metallbau-lip-suisse-geneve",
-        "fr": "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch"
+        "fr": "dessinateur-chef-de-projet-en-construction-metallique-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1800,7 +1792,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/dessinateur-chef-de-projet-en-construction-metallique",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.609Z",
+      "crawledAt": "2026-12-24T11:07:41.611Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1822,7 +1814,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "dessinateur-chef-de-projet-en-construction-metallique-lip-suisse-geneve"
+          "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch"
         ],
         "it": [
           "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch",
@@ -1837,25 +1829,24 @@
       },
       "previousSlugs": [
         "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch",
-        "progettista-progetto-manager-nella-costruzione-di-metalli-lip-suisse-geneve",
-        "dessinateur-chef-de-projet-en-construction-metallique-lip-suisse-geneve"
+        "progettista-progetto-manager-nella-costruzione-di-metalli-lip-suisse-geneve"
       ],
       "firstSeenAt": "2026-11-14T16:44:54.936Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.609Z",
+      "validThrough": "2027-03-18T11:07:41.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1889,7 +1880,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-cvc-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.608Z",
+      "crawledAt": "2026-12-24T11:07:41.609Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1928,21 +1919,21 @@
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.936Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 119500,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 119500,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:33:44.608Z",
+      "validThrough": "2027-03-18T11:07:41.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1952,7 +1943,7 @@
         "it": "tecnico-di-manutenzione-industriale-elettromeccanico-lip-suisse-geneve",
         "en": "industrial-electromechanical-maintenance-technician-lip-suisse-geneve",
         "de": "techniker-fur-industrielle-elektromechanische-instandhaltung-lip-suisse-geneve",
-        "fr": "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch"
+        "fr": "technicien-de-maintenance-industrielle-electromecanique-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1976,7 +1967,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/technicien-de-maintenance-industrielle-electromecanique",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:33:44.606Z",
+      "crawledAt": "2026-12-24T11:07:41.607Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1998,7 +1989,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "technicien-de-maintenance-industrielle-electromecanique-lip-suisse-geneve"
+          "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch"
         ],
         "it": [
           "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch",
@@ -2018,21 +2009,21 @@
         "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch"
       ],
       "firstSeenAt": "2026-12-22T11:31:44.273Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:33:44.606Z",
+      "validThrough": "2027-03-22T11:07:41.607Z",
       "validThroughSource": "last-observed-window"
     }
   ]

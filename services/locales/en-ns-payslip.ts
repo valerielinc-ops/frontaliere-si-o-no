@@ -36,7 +36,7 @@ const enNsPayslip: Record<string, string> = {
  'payslip.netAnnual': 'Annual Net',
  'payslip.disclaimer': 'Indicative simulation: tax at source from the {year} Ticino tariff, {parametersYear} Swiss contributions. Actual deductions may vary by employer and pension fund.',
  'payslip.dataPrivacy': 'Your data stays in your browser. No data is sent to external servers.',
- 'payslip.anniFiglio': 'Family allowances not included (vary by canton: ~200-300 CHF/month per child)',
+ 'payslip.anniFiglio': 'Family allowances not included (vary by canton: at least CHF 215 a month per child, 268 if in training)',
  'payslip.exportPdf': 'Export PDF',
  'payslip.lppAgeRates': 'LPP rate by age: 25-34 (3.5%), 35-44 (5%), 45-54 (7.5%), 55-65 (9%)',
  'payslip.howto.title': 'How to simulate the payslip of a new cross-border worker',
@@ -69,7 +69,7 @@ const enNsPayslip: Record<string, string> = {
  'payslip.faq.q6.q': 'Can I use the simulator even with a B permit?',
  'payslip.faq.q6.a': 'Yes. The payslip simulator computes social deductions (AVS, AD, AINF, IJM, LPP) and Ticino withholding tax: these are the same items on the payslip of a B-permit resident working in Ticino. However, with a B permit the special cross-border tax regime (Italian tax credit) does not apply: the CHF net is your actual net. For a G vs B tax comparison, use the dedicated comparator.',
  'payslip.faq.q7.q': 'Is the tax at source final or can I ask for a recalculation?',
- 'payslip.faq.q7.a': 'As a rule it is final: cross-border workers under the Agreement cannot request subsequent ordinary assessment. In Ticino, however, they can ask online, by 31 March of the following year, for a recalculation that takes account of pillar 3a payments (at most CHF 7,258 in 2026 with a second pillar) and second-pillar buy-ins, if at least 90% of their income is taxable in Switzerland. A saving is not guaranteed: the rate is based on all income, including income in Italy.',
+ 'payslip.faq.q7.a': 'As a rule it is final: cross-border workers under the Agreement cannot request subsequent ordinary assessment. In Ticino, however, they can ask online, by 31 March of the following year, for a recalculation that takes account of pillar 3a payments (at most CHF 7,258 in 2026 and CHF 7,373 from 2027 with a second pillar) and second-pillar buy-ins, if at least 90% of their income is taxable in Switzerland. A saving is not guaranteed: the rate is based on all income, including income in Italy. Source: Canton Ticino, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'payslip.faq.q8.q': 'Does the simulator include the 13th month and family allowances?',
  'payslip.faq.q8.a': 'The annual gross salary you enter already includes the 13th month (it is divided by 13 to get the monthly gross). Family allowances are not included: in Ticino, in 2026, they are CHF 215 a month per child and CHF 268 for a child in training. No social contributions are due on them, but they count for tax at source.',
 };

@@ -1,7 +1,7 @@
 {
   "key": "visionapartments",
   "label": "VISIONAPARTMENTS",
-  "generatedAt": "2026-12-23T23:25:40.718Z",
+  "generatedAt": "2026-12-24T11:10:00.073Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 3868,
-  "avgDurationMs": 3868,
+  "durationMs": 5203,
+  "avgDurationMs": 5203,
   "durationHistory": [
-    3868
+    5203
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -37,7 +37,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/199d0138-9f34-4bdc-b003-758d4a180feb/",
       "source": "VISIONAPARTMENTS Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:37.899Z",
+      "crawledAt": "2026-12-24T11:09:55.741Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -56,11 +56,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.jobs.ch/de/stellenangebote/detail/199d0138-9f34-4bdc-b003-758d4a180feb/",
       "firstSeenAt": "2026-11-27T09:56:37.788Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:25:37.899Z",
+      "validThrough": "2027-02-25T11:09:55.741Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -73,5 +73,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

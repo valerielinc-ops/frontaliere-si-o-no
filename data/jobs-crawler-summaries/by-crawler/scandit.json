@@ -1,7 +1,7 @@
 {
   "key": "scandit",
   "label": "Scandit AG",
-  "generatedAt": "2026-12-23T21:46:49.903Z",
+  "generatedAt": "2026-12-24T09:02:03.158Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3313,
-  "avgDurationMs": 3313,
+  "unchangedCount": 0,
+  "durationMs": 3087,
+  "avgDurationMs": 3087,
   "durationHistory": [
-    3313
+    3087
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "scandit-1ff3bd6dc0de",
       "slug": "senior-backend-engineer-python-piattaforma-di-visione-artificiale-scandit-ag-zurich",
@@ -38,7 +36,7 @@
       "url": "https://www.scandit.com/careers/job-description/?gh_jid=8437374",
       "source": "Scandit AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:46:46.171Z",
+      "crawledAt": "2026-12-24T09:01:59.705Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -54,14 +52,14 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.scandit.com/careers/job-description/?gh_jid=8437374",
       "firstSeenAt": "2026-12-02T15:30:14.961Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "postalCode": "8001",
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:46:46.171Z",
+      "validThrough": "2027-03-03T09:01:59.705Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -72,5 +70,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

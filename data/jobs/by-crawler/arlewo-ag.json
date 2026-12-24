@@ -1,7 +1,7 @@
 {
   "crawlerKey": "arlewo-ag",
-  "assembledAt": "2026-12-22T23:59:11.132Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-24T11:09:02.378Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "arlewo-ag-4c865059f4b3",
@@ -34,7 +34,7 @@
       "url": "https://arlewo-ag.jobs.personio.com/job/2883026",
       "source": "Arlewo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:59:06.348Z",
+      "crawledAt": "2026-12-24T11:08:58.692Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -70,7 +70,7 @@
       },
       "firstSeenAt": "2026-12-16T21:25:01.546Z",
       "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMax": 143500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -78,12 +78,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 96000,
-          "maxValue": 146000,
+          "maxValue": 143500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T23:59:06.348Z",
+      "validThrough": "2027-02-14T11:08:58.692Z",
       "validThroughSource": "last-observed-window"
     }
   ]

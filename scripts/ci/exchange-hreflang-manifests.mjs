@@ -61,9 +61,11 @@ import { buildLocaleFromJobName } from './lib/deploy-job-failure-signature.mjs';
 const execFileAsync = promisify(execFile);
 
 // Minutes after the job start by which the slowest leg must have published. The
-// rest of the 360-minute job covers the longest post-barrier work (76 minutes on
-// the it leg in run 41119148516) and the download budget below.
-export const BARRIER_JOB_ELAPSED_MS = 260 * 60_000;
+// rest of the 360-minute job covers the download budget below and the it leg's
+// post-barrier work (7 minutes in run 51521584965, 26 at most over 16 runs since
+// publishing moved to deploy-publish). At 260 the en manifest of that run landed
+// at minute 244: a slower runner would have failed the whole deploy.
+export const BARRIER_JOB_ELAPSED_MS = 300 * 60_000;
 // A leg can wait for hours here, so the poll stays gentle on the shared token
 // quota. A manifest seen 30 s late costs nothing next to the wait itself.
 export const DEFAULT_POLL_MS = 30_000;

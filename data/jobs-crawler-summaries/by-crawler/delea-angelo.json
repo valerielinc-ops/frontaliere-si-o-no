@@ -1,7 +1,7 @@
 {
   "key": "delea-angelo",
   "label": "Delea Angelo",
-  "generatedAt": "2026-12-23T21:12:26.849Z",
+  "generatedAt": "2026-12-24T09:10:05.587Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 6010,
-  "avgDurationMs": 6010,
+  "unchangedCount": 0,
+  "durationMs": 6084,
+  "avgDurationMs": 6084,
   "durationHistory": [
-    6010
+    6084
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "delea-angelo-10cd97ad1d9ec882",
       "slug": "autista-tuttofare-tecnico-meccanica-ed-elettricita-delea-angelo-losone",
@@ -42,15 +40,15 @@
       "applyUrl": "https://www.delea.ch/a/careers/autista-tuttofare-tecnico-meccanica-ed-elettricit",
       "source": "delea-angelo-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:12:23.191Z",
+      "crawledAt": "2026-12-24T09:10:01.825Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T21:12:23.191Z",
+      "validThrough": "2027-03-20T09:10:01.825Z",
       "firstSeenAt": "2026-12-19T09:15:24.888Z",
       "category": "engineering",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -83,16 +81,16 @@
       "applyUrl": "https://www.delea.ch/a/careers/addetto-a-visite-eventi-in-cantina-su-chiamata-ad-ore",
       "source": "delea-angelo-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:12:22.264Z",
+      "crawledAt": "2026-12-24T09:10:01.034Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T21:12:22.264Z",
+      "validThrough": "2027-03-20T09:10:01.034Z",
       "firstSeenAt": "2026-12-19T09:15:23.986Z",
       "category": "hospitality",
       "experienceLevel": "junior",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -110,5 +108,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

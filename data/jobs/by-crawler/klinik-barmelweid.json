@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-barmelweid",
-  "assembledAt": "2026-12-23T21:40:58.439Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:09:45.431Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "klinik-barmelweid-aa2e3ab827d4",
@@ -34,7 +34,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e80de5ccf01814e033043117e",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:46.763Z",
+      "crawledAt": "2026-12-24T11:09:27.871Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -96,22 +96,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:18.932Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:46.763Z",
+      "validThrough": "2027-01-23T11:09:27.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -146,7 +146,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e90eb89660191556c2b5368a4",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:45.750Z",
+      "crawledAt": "2026-12-24T11:09:26.733Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -228,7 +228,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:45.750Z",
+      "validThrough": "2027-01-23T11:09:26.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -262,7 +262,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39dbbb177019dddf6c8d6176e",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:44.769Z",
+      "crawledAt": "2026-12-24T11:09:25.772Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -324,22 +324,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:05.623Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:44.769Z",
+      "validThrough": "2027-01-23T11:09:25.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +374,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39d8964ea019d9bb31dec69ee",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:43.766Z",
+      "crawledAt": "2026-12-24T11:09:24.798Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -449,22 +449,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:08.899Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:43.766Z",
+      "validThrough": "2027-01-23T11:09:24.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -499,7 +499,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e90eb896601919e19edb47961",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:42.761Z",
+      "crawledAt": "2026-12-24T11:09:23.777Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -556,7 +556,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:42.761Z",
+      "validThrough": "2027-01-23T11:09:23.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -591,7 +591,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39d2bb2d5019d6c6daa583d5c",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:41.735Z",
+      "crawledAt": "2026-12-24T11:09:22.596Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -675,7 +675,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:41.735Z",
+      "validThrough": "2027-01-23T11:09:22.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -709,7 +709,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8908887f018968e9bbe138e6",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:40.719Z",
+      "crawledAt": "2026-12-24T11:09:21.573Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -743,22 +743,22 @@
         ]
       },
       "firstSeenAt": "2026-06-24T11:34:43.067Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:40.719Z",
+      "validThrough": "2027-01-23T11:09:21.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -793,7 +793,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab1a26a538778016a53a0004200a8",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:39.651Z",
+      "crawledAt": "2026-12-24T11:09:20.544Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -830,22 +830,22 @@
       "classifierHints": {
         "crossBorder": "unfit"
       },
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:39.651Z",
+      "validThrough": "2027-01-23T11:09:20.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -879,7 +879,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab1a249cf10d2014a395e97a634cc",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:38.644Z",
+      "crawledAt": "2026-12-24T11:09:19.548Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -946,22 +946,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.133Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:38.644Z",
+      "validThrough": "2027-01-23T11:09:19.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -995,7 +995,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3983dcc2b01989e2395da6cca",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:37.629Z",
+      "crawledAt": "2026-12-24T11:09:18.572Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1060,22 +1060,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:36.180Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:37.629Z",
+      "validThrough": "2027-01-23T11:09:18.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1110,7 +1110,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a0d74abb01a0f2edc82c6b81",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:36.543Z",
+      "crawledAt": "2026-12-24T11:09:17.571Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1146,22 +1146,22 @@
         ]
       },
       "firstSeenAt": "2026-10-01T21:19:45.305Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:36.543Z",
+      "validThrough": "2027-01-23T11:09:17.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1196,7 +1196,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8998ab9d018a03555e2f5cac",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:35.535Z",
+      "crawledAt": "2026-12-24T11:09:16.565Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1245,7 +1245,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:35.535Z",
+      "validThrough": "2027-01-23T11:09:16.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1279,7 +1279,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39e6fddb5019ef8b0d4462241",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:34.513Z",
+      "crawledAt": "2026-12-24T11:09:15.578Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1313,22 +1313,22 @@
         ]
       },
       "firstSeenAt": "2026-06-24T22:17:33.802Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:34.513Z",
+      "validThrough": "2027-01-23T11:09:15.578Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1363,7 +1363,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a044812101a086e9acea2b9d",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:33.509Z",
+      "crawledAt": "2026-12-24T11:09:14.576Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1414,7 +1414,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:33.509Z",
+      "validThrough": "2027-01-23T11:09:14.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1449,7 +1449,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a18d574e397b55",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:32.421Z",
+      "crawledAt": "2026-12-24T11:09:13.612Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1493,22 +1493,22 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:29:38.424Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:40:32.421Z",
+      "validThrough": "2027-02-20T11:09:13.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1543,7 +1543,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a0d74abb01a187f50eb514f9",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:31.394Z",
+      "crawledAt": "2026-12-24T11:09:12.636Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1580,7 +1580,7 @@
       },
       "firstSeenAt": "2026-10-29T16:16:34.975Z",
       "salaryMin": 99500,
-      "salaryMax": 169500,
+      "salaryMax": 172000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1588,13 +1588,13 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 99500,
-          "maxValue": 169500,
+          "maxValue": 172000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:40:31.394Z",
+      "validThrough": "2027-01-28T11:09:12.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1629,7 +1629,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e93e07a3e01944608c4da6c68",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:30.404Z",
+      "crawledAt": "2026-12-24T11:09:11.637Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1657,22 +1657,22 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:29:36.329Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:40:30.404Z",
+      "validThrough": "2027-02-20T11:09:11.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1707,7 +1707,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8191efe30181ed9d439b6b2c",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:29.382Z",
+      "crawledAt": "2026-12-24T11:09:10.625Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1783,7 +1783,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:29.382Z",
+      "validThrough": "2027-01-23T11:09:10.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1818,7 +1818,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8191efe30181eddd0b376d64",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:28.369Z",
+      "crawledAt": "2026-12-24T11:09:09.632Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1882,22 +1882,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:31.909Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:28.369Z",
+      "validThrough": "2027-01-23T11:09:09.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1932,7 +1932,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e90eb8966019173f53b8f4a57",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:27.341Z",
+      "crawledAt": "2026-12-24T11:09:08.643Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2001,22 +2001,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:30.835Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:27.341Z",
+      "validThrough": "2027-01-23T11:09:08.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2050,7 +2050,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1c106ed825555",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:26.311Z",
+      "crawledAt": "2026-12-24T11:09:07.643Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2084,22 +2084,22 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:18:36.477Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:40:26.311Z",
+      "validThrough": "2027-02-08T11:09:07.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2134,7 +2134,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1c64fd40b5c63",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:25.329Z",
+      "crawledAt": "2026-12-24T11:09:06.643Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2168,22 +2168,22 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:19:41.273Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:40:25.329Z",
+      "validThrough": "2027-02-09T11:09:06.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2217,7 +2217,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39d2bb2d5019d8584679f0503",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:24.316Z",
+      "crawledAt": "2026-12-24T11:09:05.625Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2245,22 +2245,22 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:33:18.057Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:40:24.316Z",
+      "validThrough": "2027-02-16T11:09:05.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2295,7 +2295,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1b18fbf93603d",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:23.247Z",
+      "crawledAt": "2026-12-24T11:09:04.451Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2331,22 +2331,22 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:33:16.062Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:40:23.247Z",
+      "validThrough": "2027-02-16T11:09:04.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2381,7 +2381,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39dbbb177019e3a161c9620da",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:21.464Z",
+      "crawledAt": "2026-12-24T11:09:03.221Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2442,7 +2442,7 @@
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:21.464Z",
+      "validThrough": "2027-01-23T11:09:03.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2477,7 +2477,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a217431d144841",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:20.440Z",
+      "crawledAt": "2026-12-24T11:09:02.191Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2511,22 +2511,22 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:25:56.310Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:40:20.440Z",
+      "validThrough": "2027-02-25T11:09:02.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2561,7 +2561,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1f4196b255753",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:19.434Z",
+      "crawledAt": "2026-12-24T11:09:00.960Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2597,22 +2597,22 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:18:49.819Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:40:19.434Z",
+      "validThrough": "2027-03-04T11:09:00.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2647,7 +2647,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a237b940aa781e",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:18.462Z",
+      "crawledAt": "2026-12-24T11:08:59.760Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2683,22 +2683,22 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:18:48.752Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:40:18.462Z",
+      "validThrough": "2027-03-04T11:08:59.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2733,7 +2733,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b396a617590196aa10b8fa64a2",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:17.441Z",
+      "crawledAt": "2026-12-24T11:08:58.573Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2810,22 +2810,22 @@
         "berufsbildern-in-als-dipl-pflegefachfrau-dipl-pflegefachmann-a-internistische-und"
       ],
       "firstSeenAt": "2026-05-19T12:21:22.125Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:17.441Z",
+      "validThrough": "2027-01-23T11:08:58.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2859,7 +2859,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e8b6d55b6018b95e3f8f65ed6",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:16.454Z",
+      "crawledAt": "2026-12-24T11:08:57.376Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2903,22 +2903,22 @@
         "berufsbildner-in-als-fachfrau-fachmann-gesundheit-efz-a-interdisziplinare-rehabilitation"
       ],
       "firstSeenAt": "2026-08-20T21:33:55.106Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:16.454Z",
+      "validThrough": "2027-01-23T11:08:57.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2953,7 +2953,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a044812101a056d1d8c74f37",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:15.449Z",
+      "crawledAt": "2026-12-24T11:08:56.212Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2996,22 +2996,22 @@
         "berufsbildnerin-als-dipl-pflegefachfrau-dipl-pflegefachmann-in-innerer-medizin-klinik"
       ],
       "firstSeenAt": "2026-08-31T17:07:05.175Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:15.449Z",
+      "validThrough": "2027-01-23T11:08:56.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3046,7 +3046,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a23c92221876f9",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:14.412Z",
+      "crawledAt": "2026-12-24T11:08:54.977Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3081,7 +3081,7 @@
       },
       "firstSeenAt": "2026-12-04T21:21:27.690Z",
       "salaryMin": 99500,
-      "salaryMax": 169500,
+      "salaryMax": 172000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -3089,13 +3089,13 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 99500,
-          "maxValue": 169500,
+          "maxValue": 172000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:40:14.412Z",
+      "validThrough": "2027-03-05T11:08:54.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3130,7 +3130,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a189324601a1c55e33c75371",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:13.333Z",
+      "crawledAt": "2026-12-24T11:08:53.969Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3164,22 +3164,22 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:28:24.626Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:40:13.333Z",
+      "validThrough": "2027-02-09T11:08:53.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3214,7 +3214,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8ab14e7dc4d4d4017e4d88c4d72a28",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:12.305Z",
+      "crawledAt": "2026-12-24T11:08:52.923Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3247,22 +3247,22 @@
           "mitarbeiterin-mitarbeiter-patientenhotellerie-a-klinik-barmelweid-barmelweid"
         ]
       },
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:40:12.305Z",
+      "validThrough": "2027-03-24T11:08:52.923Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3296,7 +3296,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b39e6fddb5019ed0e0a7507901",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:11.287Z",
+      "crawledAt": "2026-12-24T11:08:51.915Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3332,22 +3332,22 @@
         ]
       },
       "firstSeenAt": "2026-06-17T22:52:00.468Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:11.287Z",
+      "validThrough": "2027-01-23T11:08:51.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3381,7 +3381,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a2401c359f6edd",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:10.219Z",
+      "crawledAt": "2026-12-24T11:08:50.894Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3415,22 +3415,22 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:21:26.608Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:40:10.219Z",
+      "validThrough": "2027-03-05T11:08:50.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3464,7 +3464,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a25627f1506454",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:09.127Z",
+      "crawledAt": "2026-12-24T11:08:49.898Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3523,22 +3523,22 @@
         ]
       },
       "firstSeenAt": "2026-08-13T10:19:12.460Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:09.127Z",
+      "validThrough": "2027-01-23T11:08:49.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3573,7 +3573,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a259c5c1ef6047",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:08.094Z",
+      "crawledAt": "2026-12-24T11:08:48.903Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3631,22 +3631,22 @@
         ]
       },
       "firstSeenAt": "2026-09-21T15:59:33.842Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:08.094Z",
+      "validThrough": "2027-01-23T11:08:48.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3680,7 +3680,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a27f3d221a2718",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:07.014Z",
+      "crawledAt": "2026-12-24T11:08:46.887Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3716,22 +3716,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:04:18.848Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:40:07.014Z",
+      "validThrough": "2027-03-18T11:08:46.887Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3766,7 +3766,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a284a939492f4b",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:05.869Z",
+      "crawledAt": "2026-12-24T11:08:45.896Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3807,22 +3807,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T23:14:14.781Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:40:05.869Z",
+      "validThrough": "2027-03-22T11:08:45.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3857,7 +3857,7 @@
       "url": "https://jobs.barmelweid.ch/offene-stellen/stellenangebot/8a8b95b3a219684f01a23af1e6636f76",
       "source": "Klinik Barmelweid Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:04.825Z",
+      "crawledAt": "2026-12-24T11:08:44.869Z",
       "addressLocality": "Barmelweid",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3891,22 +3891,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T23:14:13.816Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Barmelweid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:40:04.825Z",
+      "validThrough": "2027-03-22T11:08:44.869Z",
       "validThroughSource": "last-observed-window"
     }
   ]

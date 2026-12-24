@@ -1,7 +1,7 @@
 {
   "crawlerKey": "schulthess-klinik",
-  "assembledAt": "2026-12-23T23:01:52.733Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:50:27.700Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "schulthess-klinik-06b4cf38c426",
@@ -35,7 +35,7 @@
       "url": "https://job.schulthess-klinik.ch/job-vacancies/director-of-research/cb21f8f4-78f5-4eb2-bd59-fb63262a7b67",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:01:42.491Z",
+      "crawledAt": "2026-12-24T10:50:16.639Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       },
       "firstSeenAt": "2026-10-29T14:32:37.528Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -96,12 +96,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T23:01:42.491Z",
+      "validThrough": "2027-01-28T10:50:16.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/mitarbeiterin-mitarbeiter-room-service/cb300619-f117-472e-8e8d-335c4f038eb6",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:42.488Z",
+      "crawledAt": "2026-12-24T10:50:16.635Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,21 +172,21 @@
         ]
       },
       "firstSeenAt": "2026-10-30T09:47:36.966Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:01:42.488Z",
+      "validThrough": "2027-01-28T10:50:16.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +221,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/mitarbeiterin-mitarbeiter-reinigung/7d85d010-0c0a-40a4-93b1-10283e169b11",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:42.486Z",
+      "crawledAt": "2026-12-24T10:50:16.632Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -258,21 +258,21 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:18:57.392Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:01:42.486Z",
+      "validThrough": "2027-02-02T10:50:16.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -306,7 +306,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/arztsekretaerin-arztsekretaer-fusschirurgie/8ba193d3-1b92-42ed-80b5-928b89316a62",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:42.484Z",
+      "crawledAt": "2026-12-24T10:50:16.628Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -341,7 +341,7 @@
         ]
       },
       "firstSeenAt": "2026-12-04T09:18:06.199Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -349,13 +349,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:01:42.484Z",
+      "validThrough": "2027-03-04T10:50:16.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -390,7 +390,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/mitarbeiterin-mitarbeiter-op-und-bettendisposition/6f3b26ac-8b78-43f9-b858-1bf6fef3998c",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:42.481Z",
+      "crawledAt": "2026-12-24T10:50:16.625Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -429,21 +429,21 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:32:46.593Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:01:42.481Z",
+      "validThrough": "2027-01-23T10:50:16.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -478,7 +478,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/stv-abteilungsleitung-room-service/2e811fc0-bab9-4c2b-b761-a8b380edc609",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:42.479Z",
+      "crawledAt": "2026-12-24T10:50:16.621Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -541,21 +541,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:35:31.104Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:01:42.479Z",
+      "validThrough": "2027-03-16T10:50:16.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -590,7 +590,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/pflegefachperson-hf-fh-im-bereich-intermediate-care-imc/d9d8c1f7-ee38-416b-a598-9af75af4337a",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:42.477Z",
+      "crawledAt": "2026-12-24T10:50:16.616Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -643,7 +643,7 @@
         ]
       },
       "firstSeenAt": "2026-09-17T23:31:54.446Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -651,13 +651,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:01:42.477Z",
+      "validThrough": "2027-01-23T10:50:16.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +692,7 @@
       "url": "https://job.schulthess-klinik.ch/offene-stellen/pflegefachperson-hf-fh-fuer-die-bettenstationen/42e9bd45-980a-4207-a839-215c8029bd9b",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:42.474Z",
+      "crawledAt": "2026-12-24T10:50:16.613Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -727,7 +727,7 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:19:58.728Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -735,22 +735,22 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:01:42.474Z",
+      "validThrough": "2027-02-03T10:50:16.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "schulthess-klinik-e154a244d709",
-      "slug": "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich",
+      "slug": "segretaria-medica-segretario-medico-chirurgia-della-spalla-e-del-gomito-schulthess-klinik-zurich",
       "slugByLocale": {
-        "de": "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich",
-        "it": "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich",
+        "it": "segretaria-medica-segretario-medico-chirurgia-della-spalla-e-del-gomito-schulthess-klinik-zurich",
         "en": "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich",
+        "de": "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich",
         "fr": "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich"
       },
       "company": "Schulthess Klinik",
@@ -758,25 +758,25 @@
       "companyDomain": "schulthess-klinik.ch",
       "title": "Arztsekretärin / Arztsekretär Schulter- und Ellbogenchirurgie",
       "titleByLocale": {
-        "de": "Arztsekretärin / Arztsekretär Schulter- und Ellbogenchirurgie",
         "it": "Segretaria medica / Segretario medico Chirurgia della spalla e del gomito",
         "en": "Medical Secretary / Medical Secretary Shoulder and Elbow Surgery",
+        "de": "Arztsekretärin / Arztsekretär Schulter- und Ellbogenchirurgie",
         "fr": "Secrétaire médical / Secrétaire médical Chirurgie des épaules et des elbows"
       },
       "description": "Aufgaben:\n• Organisation, Koordination und Vorbereitung der Sprechstunden\n\n• Willkommen heissen unserer Patienten am Empfang\n\n• Bestellung fehlender Röntgenbilder und Akten der aufzubietenden Patienten\n\n• Schreiben von Konsultations-, Austritts-, Operations- und Versicherungsberichten ab Diktaphon und Erfassung der Daten im System\n\n• Erledigung der eingehenden Post und der telefonischen Anfragen\n\n• Enge Zusammenarbeit mit dem Ärzteteam und Ansprechpartner/in für ihre Patienten\n\nAnforderungen:\n• Ausbildung als MPA und/oder Zusatzausbildung als Spital- und Arztsekretär/in mit Berufserfahrung in einer vergleichbaren Position\n\n• Freude am Schreiben und sichere Anwendung der medizinischen Terminologie\n\n• Dienstleistungsorientiert und Freude am direkten Patientenkontakt\n\n• Vertrauensvolle, selbständige, belastbare und kommunikative Persönlichkeit\n\n• Flexible und teamorientierte Arbeitsweise\n\n• Sehr gute und stilsichere Deutschkenntnisse, Kenntnisse in Englisch, Italienisch oder Französisch von Vorteil\n\nWir bieten:\n40 Stundenwoche\nAttraktive Sozialleistungen und zahlreiche Benefits\nTeamspirit\nGünstige Verpflegung im Personalrestaurant\nZVV-BonusPass / ZVV-BonusPass Flex\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
       "descriptionByLocale": {
-        "de": "Aufgaben:\n• Organisation, Koordination und Vorbereitung der Sprechstunden\n\n• Willkommen heissen unserer Patienten am Empfang\n\n• Bestellung fehlender Röntgenbilder und Akten der aufzubietenden Patienten\n\n• Schreiben von Konsultations-, Austritts-, Operations- und Versicherungsberichten ab Diktaphon und Erfassung der Daten im System\n\n• Erledigung der eingehenden Post und der telefonischen Anfragen\n\n• Enge Zusammenarbeit mit dem Ärzteteam und Ansprechpartner/in für ihre Patienten\n\nAnforderungen:\n• Ausbildung als MPA und/oder Zusatzausbildung als Spital- und Arztsekretär/in mit Berufserfahrung in einer vergleichbaren Position\n\n• Freude am Schreiben und sichere Anwendung der medizinischen Terminologie\n\n• Dienstleistungsorientiert und Freude am direkten Patientenkontakt\n\n• Vertrauensvolle, selbständige, belastbare und kommunikative Persönlichkeit\n\n• Flexible und teamorientierte Arbeitsweise\n\n• Sehr gute und stilsichere Deutschkenntnisse, Kenntnisse in Englisch, Italienisch oder Französisch von Vorteil\n\nWir bieten:\n40 Stundenwoche\nAttraktive Sozialleistungen und zahlreiche Benefits\nTeamspirit\nGünstige Verpflegung im Personalrestaurant\nZVV-BonusPass / ZVV-BonusPass Flex\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
         "it": "Compiti:\n• Organizzazione, coordinamento e preparazione delle ore di consultazione\n\n• Benvenuti i nostri pazienti alla reception\n\n• Ordinare immagini e file mancanti di raggi X dei pazienti da chiedere\n\n• Scrivere consultazioni, uscite, operazioni e rapporti assicurativi da Diktaphon e registrare i dati nel sistema\n\n• Completamento delle richieste di posta e di telefono in entrata\n\n• stretta collaborazione con il team medico e la persona di contatto per i loro pazienti\n\nRequisiti\n• Formazione come MPA e/o formazione supplementare come assistente ospedaliero e medico con esperienza professionale in una posizione paragonabile\n\n• Gioia di scrittura e applicazione sicura della terminologia medica\n\n• Servizio orientato e godimento del contatto diretto del paziente\n\n• Personalità affidabile, indipendente, resiliente e comunicativa\n\n• Flusso di lavoro flessibile e orientato al team\n\n• Conoscenza molto buona ed elegante del tedesco, la conoscenza in inglese, italiano o francese è vantaggioso\n\nOffriamo:\n40 settimana oraria\nPrestazioni sociali interessanti e numerosi vantaggi\nSpirito di squadra\nCibo economico nel ristorante del personale\nZVV BonusPass / ZVV BonusPass Flex\n\nLa clinica Schulthess di Zurigo è una delle principali cliniche ortopediche in Europa con oltre 1.100 dipendenti. La nostra preoccupazione centrale è quella di liberare le persone dal loro dolore e ripristinare la loro mobilità. Come clinica specializzata, ci concentriamo su ortopedia chirurgica, neurologia, reumatologia e medicina sportiva. La clinica Schulthess è il centro medico olimpico svizzero.",
         "en": "Tasks:\n• Organisation, coordination and preparation of consultation hours\n\n• Welcome our patients to the reception\n\n• Ordering missing X-ray images and files of the patients to be asked\n\n• Writing consultation, exit, operation and insurance reports from Diktaphon and recording the data in the system\n\n• Completion of incoming mail and telephone requests\n\n• Close cooperation with the medical team and contact person for their patients\n\nRequirements\n• Training as MPA and/or additional training as hospital and medical secretary with professional experience in a comparable position\n\n• Joy of writing and safe application of medical terminology\n\n• Service-oriented and enjoyment of direct patient contact\n\n• Trustworthy, independent, resilient and communicative personality\n\n• Flexible and team-oriented workflow\n\n• Very good and stylish knowledge of German, knowledge in English, Italian or French is advantageous\n\nWe offer:\n40 hourly week\nAttractive social benefits and numerous benefits\nTeam spirit\nCheap food in the staff restaurant\nZVV BonusPass / ZVV BonusPass Flex\n\nThe Schulthess Clinic in Zurich is one of the leading orthopaedic clinics in Europe with over 1,100 employees. Our central concern is to free people from their pain and restore their mobility. As a specialist clinic, we focus on surgical orthopedics, neurology, rheumatology and sports medicine. Schulthess Clinic is Swiss Olympic Medical Center.",
+        "de": "Aufgaben:\n• Organisation, Koordination und Vorbereitung der Sprechstunden\n\n• Willkommen heissen unserer Patienten am Empfang\n\n• Bestellung fehlender Röntgenbilder und Akten der aufzubietenden Patienten\n\n• Schreiben von Konsultations-, Austritts-, Operations- und Versicherungsberichten ab Diktaphon und Erfassung der Daten im System\n\n• Erledigung der eingehenden Post und der telefonischen Anfragen\n\n• Enge Zusammenarbeit mit dem Ärzteteam und Ansprechpartner/in für ihre Patienten\n\nAnforderungen:\n• Ausbildung als MPA und/oder Zusatzausbildung als Spital- und Arztsekretär/in mit Berufserfahrung in einer vergleichbaren Position\n\n• Freude am Schreiben und sichere Anwendung der medizinischen Terminologie\n\n• Dienstleistungsorientiert und Freude am direkten Patientenkontakt\n\n• Vertrauensvolle, selbständige, belastbare und kommunikative Persönlichkeit\n\n• Flexible und teamorientierte Arbeitsweise\n\n• Sehr gute und stilsichere Deutschkenntnisse, Kenntnisse in Englisch, Italienisch oder Französisch von Vorteil\n\nWir bieten:\n40 Stundenwoche\nAttraktive Sozialleistungen und zahlreiche Benefits\nTeamspirit\nGünstige Verpflegung im Personalrestaurant\nZVV-BonusPass / ZVV-BonusPass Flex\n\nDie Schulthess Klinik in Zürich ist eine der führenden orthopädischen Kliniken Europas mit über 1'100 Mitarbeitenden. Unser zentrales Anliegen ist es, Menschen von ihren Schmerzen zu befreien und ihre Mobilität wiederherzustellen. Als Spezialklinik konzentrieren wir uns auf chirurgische Orthopädie, Neurologie, Rheumatologie und Sportmedizin. Die Schulthess Klinik ist Swiss Olympic Medical Center.",
         "fr": "Tâches :\n• Organisation, coordination et préparation des heures de consultation\n\n• Bienvenue à la réception\n\n• Commande des images et des fichiers radio manquants des patients à demander\n\n• Rédaction des rapports de consultation, de sortie, d'exploitation et d'assurance de Diktaphon et enregistrement des données dans le système\n\n• Traitement des demandes de courrier et de téléphone reçues\n\n• Coopération étroite avec l'équipe médicale et la personne de contact pour leurs patients\n\nExigences\n• Formation en tant que député et/ou formation supplémentaire en tant que secrétaire hospitalier et médical ayant une expérience professionnelle dans un poste comparable\n\n• Joy de rédaction et d'application sûre de la terminologie médicale\n\n• Orientation vers le service et jouissance des contacts directs avec le patient\n\n• Personnalité fiable, indépendante, résiliente et communicative\n\n• Déroulement flexible et axé sur l'équipe\n\n• Très bonne et élégante connaissance de l'allemand, connaissance en anglais, italien ou français est avantageux\n\nNous offrons:\n40 semaines horaires\nPrestations sociales attractives et nombreuses prestations\nEsprit d'équipe\nNourriture bon marché dans le restaurant du personnel\nZVV BonusPass / ZVV BonusPass Flex\n\nLa clinique Schulthess de Zurich est l'une des principales cliniques orthopédiques en Europe avec plus de 1 100 employés. Notre principale préoccupation est de libérer les gens de leur douleur et de rétablir leur mobilité. En tant que clinique spécialisée, nous nous concentrons sur l'orthopédie chirurgicale, la neurologie, la rhumatologie et la médecine sportive. La clinique Schulthess est le centre médical olympique suisse."
       },
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://job.schulthess-klinik.ch/offene-stellen/arztsekretaerin-arztsekretaer-schulter-und-ellbogenchirurgie/c1396c3a-542a-4ee7-afa8-ed2d3c876d17",
       "source": "Schulthess Klinik Dedicated Parser (Prospective medium 1007262)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:01:42.445Z",
+      "crawledAt": "2026-12-24T10:50:16.580Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -795,18 +795,32 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://job.schulthess-klinik.ch/successfactors/EMEA_ROT/SchulthessK/de/apply?id=1917",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich",
+        "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich",
+        "medical-secretary-medical-secretary-shoulder-and-elbow-surgery-schulthess-klinik-zurich",
+        "secretaire-medical-secretaire-medical-chirurgie-des-epaules-et-des-elbows-schulthess-klinik-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
-          "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich"
+          "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich",
+          "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich",
+          "medical-secretary-medical-secretary-shoulder-and-elbow-surgery-schulthess-klinik-zurich"
+        ],
+        "de": [
+          "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich",
+          "secretaire-medical-secretaire-medical-chirurgie-des-epaules-et-des-elbows-schulthess-klinik-zurich"
         ]
       },
-      "previousSlugs": [
-        "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich"
-      ],
-      "salaryMin": 91500,
+      "firstSeenAt": "2026-09-28T21:12:44.587Z",
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -814,15 +828,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:01:42.445Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:12:44.587Z"
+      "validThrough": "2027-01-23T10:50:16.580Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "schulthess-klinik-0064503a9a03",
@@ -891,7 +904,7 @@
         ]
       },
       "firstSeenAt": "2026-11-24T09:20:14.222Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -899,7 +912,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }

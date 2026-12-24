@@ -36,7 +36,7 @@ const deNsPayslip: Record<string, string> = {
  'payslip.netAnnual': 'Netto jährlich',
  'payslip.disclaimer': 'Indikative Simulation: Quellensteuer nach dem Tessiner Tarif {year}, Schweizer Beiträge {parametersYear}. Die tatsächlichen Abzüge können je nach Arbeitgeber und Pensionskasse variieren.',
  'payslip.dataPrivacy': 'Ihre Daten bleiben in Ihrem Browser. Keine Daten werden an externe Server gesendet.',
- 'payslip.anniFiglio': 'Kinderzulagen nicht enthalten (variieren nach Kanton: ~200-300 CHF/Monat pro Kind)',
+ 'payslip.anniFiglio': 'Kinderzulagen nicht enthalten (variieren nach Kanton: mindestens 215 CHF pro Monat und Kind, 268 in Ausbildung)',
  'payslip.exportPdf': 'PDF exportieren',
  'payslip.lppAgeRates': 'BVG-Satz nach Alter: 25-34 (3,5%), 35-44 (5%), 45-54 (7,5%), 55-65 (9%)',
  'payslip.howto.title': 'So simulieren Sie die Lohnabrechnung eines neuen Grenzgängers',
@@ -69,7 +69,7 @@ const deNsPayslip: Record<string, string> = {
  'payslip.faq.q6.q': 'Kann ich den Simulator auch mit B-Ausweis nutzen?',
  'payslip.faq.q6.a': 'Ja. Der Lohnabrechnungs-Simulator berechnet die Sozialabzüge (AHV, ALV, UVG, IJM, BVG) und die Tessiner Quellensteuer: Dies sind die gleichen Positionen wie auf der Lohnabrechnung eines B-Ausweis-Inhabers, der im Tessin arbeitet. Mit B-Ausweis gilt jedoch nicht das Sonderregime für Grenzgänger (italienische Steuergutschrift): Das CHF-Netto ist Ihr tatsächliches Netto. Für einen G-vs-B-Vergleich verwenden Sie den speziellen Rechner.',
  'payslip.faq.q7.q': 'Ist die Quellensteuer endgültig oder kann ich eine Neuberechnung verlangen?',
- 'payslip.faq.q7.a': 'In der Regel ist sie endgültig: Grenzgänger im Sinne des Abkommens können keine nachträgliche ordentliche Veranlagung beantragen. Im Tessin können sie aber bis zum 31. März des Folgejahres online eine Neuberechnung für Einzahlungen in die Säule 3a (2026 höchstens 7258 Franken mit zweiter Säule) und Einkäufe in die zweite Säule verlangen, wenn mindestens 90 % ihrer Einkünfte in der Schweiz steuerbar sind. Eine Ersparnis ist nicht garantiert: Der Steuersatz richtet sich nach allen Einkünften, auch nach den italienischen.',
+ 'payslip.faq.q7.a': 'In der Regel ist sie endgültig: Grenzgänger im Sinne des Abkommens können keine nachträgliche ordentliche Veranlagung beantragen. Im Tessin können sie aber bis zum 31. März des Folgejahres online eine Neuberechnung für Einzahlungen in die Säule 3a (2026 höchstens 7258 und ab 2027 7373 Franken mit zweiter Säule) und Einkäufe in die zweite Säule verlangen, wenn mindestens 90 % ihrer Einkünfte in der Schweiz steuerbar sind. Eine Ersparnis ist nicht garantiert: Der Steuersatz richtet sich nach allen Einkünften, auch nach den italienischen. Quelle: Kanton Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'payslip.faq.q8.q': 'Beinhaltet der Simulator den 13. Monatslohn und die Familienzulagen?',
  'payslip.faq.q8.a': 'Der eingegebene Bruttojahreslohn enthält bereits den 13. Monatslohn (für das Monatsbrutto wird durch 13 geteilt). Die Familienzulagen sind nicht enthalten: Im Tessin betragen sie 2026 215 Franken pro Monat und Kind und 268 Franken für ein Kind in Ausbildung. Darauf sind keine Sozialabgaben geschuldet, sie zählen aber für die Quellensteuer.',
 };

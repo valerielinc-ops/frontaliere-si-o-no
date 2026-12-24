@@ -46,7 +46,7 @@ test.describe('FR salaire-net landing template B — mobile above-the-fold contr
     // Stat-tile labels must render exactly once each.
     const frontaliersLabel = page.locator('text=/Frontaliers FR/').first();
     const medianLabel = page.locator('text=/Salaire médian brut/').first();
-    const savingLabel = page.locator('text=/Économie net vs FR/').first();
+    const savingLabel = page.locator('text=/Cantons imposés en France/').first();
     await expect(frontaliersLabel).toBeVisible();
     await expect(medianLabel).toBeVisible();
     await expect(savingLabel).toBeVisible();
@@ -56,7 +56,7 @@ test.describe('FR salaire-net landing template B — mobile above-the-fold contr
       'text=/Frontaliers FR/',
     ))!;
     const medianTop = (await topOfElement(page, 'text=/Salaire médian brut/'))!;
-    const savingTop = (await topOfElement(page, 'text=/Économie net vs FR/'))!;
+    const savingTop = (await topOfElement(page, 'text=/Cantons imposés en France/'))!;
     // Tiles wrap to 2-3 rows on mobile; require the headline metrics inside
     // the first viewport and tolerate up to 1.5× the fold for the third tile.
     expect(frontaliersTop).toBeLessThan(FOLD_PX);

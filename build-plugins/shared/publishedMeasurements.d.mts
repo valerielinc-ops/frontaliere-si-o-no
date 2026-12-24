@@ -8,5 +8,5 @@ export interface ArticleCountMeasurement {
 export declare function countItalianFrontaliereArticleDetails(values: readonly string[]): number;
 export declare function articleCountMeasurement(values: readonly string[], now?: Date): ArticleCountMeasurement;
 export declare function formatArticleCountEvidence(count: number, date: string, locale?: MeasurementLocale): string;
-export declare function formatExchangeRateAttribution(date: string, locale?: MeasurementLocale): string;
-export declare function formatExchangeRateEvidence(rate: number, date: string, locale?: MeasurementLocale): string;
+export declare function formatExchangeRateAttribution(date: string, locale?: MeasurementLocale, source?: string): string;
+export declare function formatExchangeRateEvidence(rate: number, date: string, locale?: MeasurementLocale, source?: string): string;

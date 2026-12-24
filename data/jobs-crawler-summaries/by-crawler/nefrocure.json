@@ -1,7 +1,7 @@
 {
   "key": "nefrocure",
   "label": "Centro Dialisi Nefrocure",
-  "generatedAt": "2026-12-23T23:04:03.185Z",
+  "generatedAt": "2026-12-24T10:52:27.108Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3556,
-  "avgDurationMs": 3556,
+  "unchangedCount": 0,
+  "durationMs": 3597,
+  "avgDurationMs": 3597,
   "durationHistory": [
-    3556
+    3597
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "nefrocure-45fc36d894caedc1",
       "slug": "medico-specializzato-in-nefrologia-con-numero-rcc-nefrocure-lugano",
@@ -42,16 +40,16 @@
       "applyUrl": "https://nefrocure.ch/it/LAVORA%20CON%20NOI?jobid=46bbe33918cdb100#:~:text=Medico%20specializzato%20in%20Nefrologia%20(con%20numero%20RCC)",
       "source": "nefrocure-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T23:04:00.798Z",
+      "crawledAt": "2026-12-24T10:52:24.673Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T23:04:00.798Z",
+      "validThrough": "2027-03-20T10:52:24.673Z",
       "firstSeenAt": "2026-12-20T09:31:25.389Z",
       "category": "health",
       "experienceLevel": "mid",
-      "salaryMin": 70500,
-      "salaryMax": 98500,
+      "salaryMin": 69500,
+      "salaryMax": 99000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -69,5 +67,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

@@ -199,12 +199,12 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         title: 'Fisco frontalieri Italia-Svizzera: novità e guide',
         h1: 'Fisco frontalieri Italia-Svizzera',
         description:
-          'Ultime novità fiscali per i frontalieri Italia-Svizzera: nuovo accordo 2026, ristorni, IRPEF, dichiarazione dei redditi, CU e tasse comunali.',
+          'Ultime novità fiscali per i frontalieri Italia-Svizzera: nuovo accordo fiscale, ristorni, IRPEF, dichiarazione dei redditi, CU e tasse comunali.',
         lede:
           'Tutto ciò che un frontaliere deve sapere sulle tasse italiane e svizzere: nuovo accordo, ristorni, dichiarazione dei redditi e novità del fisco aggiornate.',
         context:
           "Le tasse sono il capitolo più sensibile per chi lavora in Svizzera ma vive in Italia. " +
-          "Dal 2026 il nuovo Accordo fiscale Italia-Svizzera ha cambiato le regole su imposta alla fonte, ristorni e tassazione dei nuovi frontalieri. " +
+          "Dal 2024 il nuovo Accordo fiscale Italia-Svizzera ha cambiato le regole su imposta alla fonte, ristorni e tassazione dei nuovi frontalieri. " +
           "In questa sezione raccogliamo gli articoli che spiegano gli effetti pratici sulla busta paga, gli adempimenti dichiarativi (CU, modello redditi PF, quadro RW) e i conflitti politici tra Ticino, Berna e Roma sui ristorni. " +
           "Ogni articolo è scritto pensando al frontaliere reale: con esempi numerici, scadenze e link al simulatore fiscale di Frontaliere Ticino. " +
           "Aggiorniamo la sezione ogni volta che cambia una norma, una circolare dell’Agenzia delle Entrate o un’ordinanza del Cantone Ticino.",
@@ -213,12 +213,12 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         title: 'Cross-border tax (Italy-Switzerland): news and guides',
         h1: 'Italy–Switzerland cross-border taxation',
         description:
-          'Latest tax news for Italy–Switzerland cross-border workers: 2026 agreement, tax restitutions, IRPEF, annual return, CU form and municipal taxes.',
+          'Latest tax news for Italy–Switzerland cross-border workers: new tax agreement, tax restitutions, IRPEF, annual return, CU form and municipal taxes.',
         lede:
           'Everything a cross-border worker needs to know about Italian and Swiss taxes: the new agreement, restitutions, annual return and tax news, updated regularly.',
         context:
           'Taxation is the most sensitive chapter for workers commuting from Italy to Switzerland. ' +
-          'Since 2026 the new bilateral agreement has reshaped withholding tax, restitutions and the taxation of new cross-border workers. ' +
+          'Since 2024 the new bilateral agreement has reshaped withholding tax, restitutions and the taxation of new cross-border workers. ' +
           'This section gathers the articles that explain the real impact on take-home pay, filing duties (CU form, Italian tax return, RW form) and the political tug-of-war between Ticino, Bern and Rome over restitutions. ' +
           'Every article is written for a real frontaliere: with worked numerical examples, deadlines and links back to the Frontaliere Ticino fiscal simulator. ' +
           'We refresh this section every time a tax rule, an Agenzia delle Entrate circular or a Cantone Ticino ordinance changes.',
@@ -227,12 +227,12 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         title: 'Steuern Grenzgänger Italien-Schweiz: News und Ratgeber',
         h1: 'Steuern für Grenzgänger Italien–Schweiz',
         description:
-          'Aktuelle Steuer-News für Grenzgänger Italien-Schweiz: Abkommen 2026, Steuerrückerstattungen, IRPEF, Steuererklärung, CU-Formular und Gemeindesteuern.',
+          'Aktuelle Steuer-News für Grenzgänger Italien-Schweiz: neues Steuerabkommen, Steuerrückerstattungen, IRPEF, Steuererklärung, CU-Formular und Gemeindesteuern.',
         lede:
           'Alles, was Grenzgänger über italienische und Schweizer Steuern wissen müssen: das neue Abkommen, Rückerstattungen, Steuererklärung und aktuelle Neuigkeiten.',
         context:
           'Steuern sind das heikelste Kapitel für alle, die in der Schweiz arbeiten und in Italien wohnen. ' +
-          'Seit 2026 hat das neue Abkommen Italien–Schweiz die Quellensteuer, die Rückerstattungen und die Besteuerung neuer Grenzgänger neu geregelt. ' +
+          'Seit 2024 hat das neue Abkommen Italien–Schweiz die Quellensteuer, die Rückerstattungen und die Besteuerung neuer Grenzgänger neu geregelt. ' +
           'In dieser Rubrik bündeln wir Artikel, die die konkreten Auswirkungen auf den Lohnzettel, die Steuerpflichten (CU, italienische Steuererklärung, RW) und die politischen Auseinandersetzungen zwischen Tessin, Bern und Rom über die Rückerstattungen erklären. ' +
           'Jeder Artikel ist für reale Grenzgänger geschrieben: mit Rechenbeispielen, Fristen und Links zum Steuersimulator von Frontaliere Ticino. ' +
           'Wir aktualisieren diese Rubrik bei jeder Änderung einer Norm, eines Rundschreibens der Agenzia delle Entrate oder einer Tessiner Verordnung.',
@@ -241,12 +241,12 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         title: 'Fiscalité frontaliers Italie-Suisse : actualités et guides',
         h1: 'Fiscalité des frontaliers Italie–Suisse',
         description:
-          'Dernières actualités fiscales pour les frontaliers Italie-Suisse : accord 2026, ristournes, IRPEF, déclaration de revenus, CU et taxes communales.',
+          'Dernières actualités fiscales pour les frontaliers Italie-Suisse : nouvel accord fiscal, ristournes, IRPEF, déclaration de revenus, CU et taxes communales.',
         lede:
           'Tout ce qu’un frontalier doit savoir sur les impôts italiens et suisses : nouvel accord, ristournes, déclaration et actualités fiscales mises à jour.',
         context:
           'La fiscalité est le chapitre le plus sensible pour ceux qui travaillent en Suisse et vivent en Italie. ' +
-          'Depuis 2026, le nouvel accord Italie–Suisse a redéfini la retenue à la source, les ristournes et la fiscalité des nouveaux frontaliers. ' +
+          'Depuis 2024, le nouvel accord Italie–Suisse a redéfini la retenue à la source, les ristournes et la fiscalité des nouveaux frontaliers. ' +
           'Cette rubrique rassemble les articles qui expliquent l’impact réel sur le salaire net, les obligations déclaratives (CU, déclaration de revenus, cadre RW) et le bras de fer politique entre le Tessin, Berne et Rome sur les ristournes. ' +
           'Chaque article est écrit pour un frontalier réel : avec des exemples chiffrés, des échéances et des liens vers le simulateur fiscal de Frontaliere Ticino. ' +
           'Nous mettons cette rubrique à jour à chaque évolution réglementaire, circulaire de l’Agenzia delle Entrate ou ordonnance du Canton du Tessin.',

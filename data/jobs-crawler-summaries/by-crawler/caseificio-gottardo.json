@@ -1,19 +1,21 @@
 {
   "key": "caseificio-gottardo",
   "label": "Caseificio del Gottardo",
-  "generatedAt": "2026-12-23T23:03:24.489Z",
+  "generatedAt": "2026-12-24T10:52:06.055Z",
   "total": 1,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 3222,
-  "avgDurationMs": 3222,
+  "unchangedCount": 1,
+  "durationMs": 3775,
+  "avgDurationMs": 3775,
   "durationHistory": [
-    3222
+    3775
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Apprendisti per la formazione di Tecnologo/a del latte (AFC)",
       "company": "Caseificio dimostrativo del Gottardo SA",
@@ -33,7 +35,7 @@
         "canton": "TI",
         "location": "Airolo"
       },
-      "crawledAt": "2026-12-23T23:03:24.305Z",
+      "crawledAt": "2026-12-24T10:52:05.852Z",
       "slug": "apprendisti-per-la-formazione-di-tecnologo-a-del-latte-afc-caseificio-gottardo",
       "sourceLang": "it",
       "salaryMin": 9600,
@@ -51,7 +53,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:03:24.305Z",
+      "validThrough": "2027-01-23T10:52:05.852Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 88,
       "_qualityBreakdown": {
@@ -62,7 +64,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

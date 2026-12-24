@@ -1,7 +1,7 @@
 {
   "crawlerKey": "therapiezentrum-meggen",
-  "assembledAt": "2026-12-23T14:28:10.807Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:41:36.394Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "therapiezentrum-meggen-psychotherapie-stellenausschreibung-erfahren-mit-z-7c520020f93c",
@@ -36,7 +36,7 @@
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:05.337Z",
+      "crawledAt": "2026-12-24T10:41:32.928Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -104,22 +104,22 @@
         ]
       },
       "firstSeenAt": "2026-05-20T05:41:04.793Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:28:05.337Z",
+      "validThrough": "2027-01-23T10:41:32.928Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -155,7 +155,7 @@
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:28:05.202Z",
+      "crawledAt": "2026-12-24T10:41:32.815Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -188,22 +188,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T00:04:27.704Z",
-      "salaryMin": 59600,
-      "salaryMax": 101600,
+      "salaryMin": 71200,
+      "salaryMax": 122800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59600,
-          "maxValue": 101600,
+          "minValue": 71200,
+          "maxValue": 122800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T14:28:05.202Z",
+      "validThrough": "2027-03-19T10:41:32.815Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -307,7 +307,7 @@ Most frontalieri earn in CHF but have living expenses in EUR. The CHF/EUR exchan
 
 **How to compare now**: Request quotes for the same CHF amount and compare the final EUR received, including fixed fees, subscription limits and execution time. The illustrative table is not a current provider ranking.
 
-### 9.3 Compare live rates: https://frontaliereticino.ch/compara-servizi/cambio-franco-euro/
+### 9.3 Compare current rates: https://frontaliereticino.ch/compara-servizi/cambio-franco-euro/
 
 ---
 
@@ -494,12 +494,12 @@ The source directory below identifies relevant authorities. It is not a claim th
 | UFSP/BAG | Swiss Federal Office of Public Health (Bundesamt für Gesundheit) | Swiss Government | LAMal health insurance premiums (Prämienvergleich), insurer comparison data, coverage regulations | Annual (October for next year) |
 | UFAS/BSV | Swiss Federal Social Insurance Office (Bundesamt für Sozialversicherungen) | Swiss Government | AVS/AHV pension rates, LPP/BVG contribution rates, 3rd pillar (3a) contribution limits, coordination deduction | Annual (January) |
 | SECO | State Secretariat for Economic Affairs (Staatssekretariat für Wirtschaft) | Swiss Government | Unemployment statistics, labor market data, EU Reg. 883/2004 implementation for frontalieri | Monthly |
-| BNS/SNB | Swiss National Bank (Schweizerische Nationalbank) | Swiss Government | CHF/EUR daily reference exchange rates, monetary policy data | Daily |
+| Frankfurter | Frankfurter exchange-rate API | Data Aggregator | Historical CHF/EUR series, blended from central banks and other official sources | Daily |
 | INPS | Istituto Nazionale della Previdenza Sociale | Italian Government | NASpI unemployment benefits (calculation rules, duration), pension totalisation (EU Reg. 883/2004) | As legislated |
 | SEM | State Secretariat for Migration (Staatssekretariat für Migration) | Swiss Government | Permit G/B/C/L regulations, border worker requirements, cantonal migration procedures | As legislated |
 | ISTAT | Italian National Institute of Statistics (Istituto Nazionale di Statistica) | Italian Government | Municipal demographic data, consumer price indices, cost of living data | Annual / Quarterly |
 | Swiss Federal Council | Bundesrat | Swiss Government | BVG minimum interest rate decrees, parameter updates (coordination deduction, entry threshold) | Annual |
-| TwelveData API | TwelveData Inc. | Market Data Provider | Real-time mid-market CHF/EUR exchange rates | Real-time |
+| TwelveData API | TwelveData Inc. | Market Data Provider | Mid-market CHF/EUR rate of the on-site currency tools | On demand, cached for 10 minutes |
 | Italy-Switzerland Bilateral Agreement | Protocol of December 23, 2020 | International Treaty | Frontaliere taxation rules (old/new regime), ristorni provisions, transition timeline | As ratified |
 | Italian Parliament | Law No. 83/2023 | Italian Legislature | Ratification of new bilateral agreement, old/new frontaliere classification rules | As enacted |
 
@@ -507,9 +507,10 @@ The source directory below identifies relevant authorities. It is not a claim th
 - **Tax calculations** use the official Canton Ticino withholding tax tables and Italian IRPEF brackets, applied programmatically with the Frontaliere Ticino fiscal simulation engine.
 - **Salary statistics** are sourced from the BFS Schweizerische Lohnstrukturerhebung (LSE), the most comprehensive Swiss salary survey.
 - **Health insurance premiums** are sourced from the UFSP/BAG official premium comparison database (priminfo.admin.ch).
-- **Exchange rates** use TwelveData API mid-market rates, updated in real-time. Historical comparisons use BNS/SNB published reference rates.
+- **Exchange rates** in the on-site currency tools are TwelveData API mid-market rates, cached for 10 minutes. The historical CHF/EUR series comes from Frankfurter (rates blended across its providers), or from the ECB if Frankfurter does not respond.
 - **Cost of living** comparisons use ISTAT consumer price indices for Italian cities and BFS Household Budget Survey data for Swiss cities.
-- All data is updated at least annually; many data points (exchange rates, border traffic) update in real-time.
+- All data is updated at least annually; border traffic updates in real-time.
+- The exchange rate of the currency tools is refreshed every 10 minutes at most.
 
 ### Disclaimer
 This document and the Frontaliere Ticino application are for informational purposes only and do not constitute fiscal, legal, or financial advice. Users should verify information with qualified professionals (commercialisti, Steuerberater, fiduciari). Frontaliere Ticino is an independent, ad-supported informational tool, NOT affiliated with any government agency, insurance company, bank, or tax advisor.

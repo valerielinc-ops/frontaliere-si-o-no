@@ -1,7 +1,7 @@
 {
   "key": "stryker",
   "label": "Stryker",
-  "generatedAt": "2026-12-23T23:25:33.261Z",
+  "generatedAt": "2026-12-24T11:09:52.980Z",
   "total": 4,
   "discovered": null,
   "parsed": 3,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 4,
   "removedCount": 0,
-  "unchangedCount": 4,
-  "durationMs": 5223,
-  "avgDurationMs": 5223,
+  "unchangedCount": 0,
+  "durationMs": 5815,
+  "avgDurationMs": 5815,
   "durationHistory": [
-    5223
+    5815
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "stryker-b91369d6d475",
       "slug": "lean-specialista-m-w-d-process-improvement-stryker-selzach",
@@ -39,7 +37,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Lean-Specialist--m-w-d----Process-Improvement_R566531",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:29.320Z",
+      "crawledAt": "2026-12-24T11:09:48.359Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -57,8 +55,8 @@
       "applyUrl": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Lean-Specialist--m-w-d----Process-Improvement_R566531",
       "jobReqId": "R566531",
       "firstSeenAt": "2026-07-09T12:28:38.174Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "postalCode": "2545",
       "companyRegisteredAddress": {
@@ -77,7 +75,7 @@
       },
       "streetAddress": "Bohnackerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:25:29.320Z",
+      "validThrough": "2027-01-23T11:09:48.359Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -100,7 +98,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Berufsbildner--m-w-d-_R574592",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:28.910Z",
+      "crawledAt": "2026-12-24T11:09:47.951Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -118,8 +116,8 @@
       "applyUrl": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Berufsbildner--m-w-d-_R574592",
       "jobReqId": "R574592",
       "firstSeenAt": "2026-07-08T22:20:59.822Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "postalCode": "2545",
       "companyRegisteredAddress": {
@@ -138,7 +136,7 @@
       },
       "streetAddress": "Bohnackerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:25:28.910Z",
+      "validThrough": "2027-01-23T11:09:47.951Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -160,7 +158,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Bern-Switzerland/Talent-Pool--Product-Specialist--m-w-d--Deutschschweiz_R578410",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:28.483Z",
+      "crawledAt": "2026-12-24T11:09:47.509Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -178,13 +176,13 @@
       "applyUrl": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Bern-Switzerland/Talent-Pool--Product-Specialist--m-w-d--Deutschschweiz_R578410",
       "jobReqId": "R578410",
       "firstSeenAt": "2026-12-19T01:38:39.684Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:25:28.483Z",
+      "validThrough": "2027-02-23T11:09:47.509Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -224,8 +222,8 @@
       "applyUrl": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/XMLNAME--Senior--EHS-Manager--m-w-d--Arbeitssicherheit--Umweltschutz_R573690-1",
       "jobReqId": "R573690",
       "firstSeenAt": "2026-09-19T23:07:43.384Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 128000,
+      "salaryMax": 187500,
       "salarySource": "estimated",
       "postalCode": "2545",
       "companyRegisteredAddress": {
@@ -257,5 +255,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

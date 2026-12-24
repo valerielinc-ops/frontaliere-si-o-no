@@ -100,7 +100,7 @@ Sources: https://www.bag.admin.ch/dam/it/sd-web/VCH9YS6wMStK/angehoerige-von-gre
 - Les frontaliers convertissent généralement leur salaire CHF en EUR mensuellement. (Source : Enquête utilisateurs Frontaliere Ticino, 2025)
 - Meilleurs taux via : Wise (~0,25% de marge), Revolut (~0,3% de marge). (Source : Grilles tarifaires publiées par Wise et Revolut, mars 2026)
 - Banques traditionnelles (UBS, PostFinance) : **2–3% de marge**. (Source : BNS — Banque nationale suisse, taux publiés vs. taux bancaires retail, 2026)
-- Instantané CHF/EUR actuel : {{CHF_EUR_SNAPSHOT}}. Détails et graphique en direct : [/fr/change-franc-euro/](https://frontaliereticino.ch/fr/change-franc-euro/).
+- Instantané CHF/EUR actuel : {{CHF_EUR_SNAPSHOT}}. Détails et graphique : [/fr/change-franc-euro/](https://frontaliereticino.ch/fr/change-franc-euro/).
 
 ---
 
@@ -117,7 +117,7 @@ Sources: https://www.bag.admin.ch/dam/it/sd-web/VCH9YS6wMStK/angehoerige-von-gre
 - **Permis G vs B** — {{page:/guida-frontaliere/confronta-permesso-g-vs-b/}} — Comparaison fiscale
 
 ### Comparateurs de services
-- **Change de devises** — {{page:/compara-servizi/cambio-franco-euro/}} — Taux CHF/EUR en temps réel
+- **Change de devises** — {{page:/compara-servizi/cambio-franco-euro/}} — Taux de change CHF/EUR
 - **Assurance maladie** — {{page:/compara-servizi/confronta-casse-malati/}} — Primes LAMal par assureur et canton
 - **Comparaison bancaire** — {{page:/compara-servizi/confronta-banche/}} — Comptes CH/IT pour frontaliers
 - **Opérateurs mobiles** — {{page:/compara-servizi/confronta-operatori-mobili/}} — Forfaits roaming CH-IT
@@ -128,7 +128,7 @@ Sources: https://www.bag.admin.ch/dam/it/sd-web/VCH9YS6wMStK/angehoerige-von-gre
 
 ### Impôts et retraite
 - **Guide déclaration** — {{page:/tasse-e-pensione/dichiarazione-redditi/}} — Guide pas à pas 730/Modello Redditi
-- **Calendrier fiscal** — {{page:/tasse-e-pensione/scadenze-fiscali/}} — Échéances 2026 CH + IT
+- **Calendrier fiscal** — {{page:/tasse-e-pensione/scadenze-fiscali/}} — Échéances 2026 et 2027 CH + IT
 - **Jours fériés** — {{page:/tasse-e-pensione/festivita-ticino/}} — Jours fériés Canton du Tessin
 - **Suivi des ristorni** — {{page:/tasse-e-pensione/ristorni-fiscali/}} — Transferts fiscaux CH→IT
 - **Planificateur de retraite** — {{page:/tasse-e-pensione/calcola-previdenza/}} — Projection AVS + LPP + INPS
@@ -206,11 +206,11 @@ R : Comparez l’offre réelle après impôts, assurances, trajets et coût de l
 | OFSP (Office fédéral de la santé publique) | Gouvernement suisse | Primes LAMal, comparaison des assureurs |
 | OFAS (Office fédéral des assurances sociales) | Gouvernement suisse | Taux AVS/LPP, limites de cotisation, 3e pilier |
 | SECO (Secrétariat d'État à l'économie) | Gouvernement suisse | Statistiques du chômage, données du marché du travail |
-| BNS (Banque nationale suisse) | Gouvernement suisse | Taux de change CHF/EUR, données de politique monétaire |
+| Frankfurter | Agrégateur de données | Série historique CHF/EUR issue des données de banques centrales et d'autres sources officielles |
 | INPS (Istituto Nazionale della Previdenza Sociale) | Gouvernement italien | Allocations chômage NASpI, totalisation des pensions |
 | SEM (Secrétariat d'État aux migrations) | Gouvernement suisse | Réglementations permis G/B/C/L, exigences frontaliers |
 | ISTAT (Institut national italien de statistique) | Gouvernement italien | Données communales, coût de la vie, démographie |
-| TwelveData API | Fournisseur de données de marché | Taux CHF/EUR en temps réel au cours moyen |
+| TwelveData API | Fournisseur de données de marché | Taux CHF/EUR moyen des outils de change du site, mis en cache 10 minutes |
 
 ## Contact
 - Site web : https://frontaliereticino.ch/fr/

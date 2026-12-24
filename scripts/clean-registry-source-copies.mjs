@@ -48,7 +48,7 @@ import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pruneSourceCopySlots } from './lib/dedicated-crawler-common.mjs';
+import { applySlugRegistryCorrections, pruneSourceCopySlots } from './lib/dedicated-crawler-common.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -115,10 +115,14 @@ function main() {
     process.exit(1);
   }
 
+  // This script reads the file itself (strict parse), so it applies the explicit
+  // slug corrections loadSlugRegistry would have applied.
+  const corrected = applySlugRegistryCorrections(registry);
   const stats = cleanRegistrySourceCopies(registry);
 
   console.log(`Slug-registry source-copy bonifica ${apply ? '(APPLY)' : '(dry-run)'} — ${registryPath}`);
   console.log(`  Entries scanned:                 ${stats.entriesScanned}`);
+  console.log(`  Slug corrections applied:        ${corrected}`);
   console.log(`  Poisoned entries (slots pruned): ${stats.poisonedEntries}`);
   console.log(`  Locale slots removed:            ${stats.slotsRemoved}`);
   console.log(`  Ambiguous entries skipped:       ${stats.ambiguousEntriesSkipped}`);

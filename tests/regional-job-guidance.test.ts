@@ -229,7 +229,11 @@ describe('regional canton job guidance', () => {
       expect(html).toContain('data-canton-context-prose');
       expect(html).toContain('data-canton-editorial');
       expect(html).toContain('href="');
-      expect(html).not.toMatch(/permesso G|permis G|CHF\s?\d|stipendio medio|revenu moyen|salary estimate|imposta alla fonte|Quellensteuer/i);
+      // The one figure allowed here is the sourced salary question (BFS median of the
+      // Grossregion, marked data-canton-salary-faq); the rest of the copy stays neutral.
+      const neutral = html.replace(/<p class="s-F2hp6o" data-canton-salary-faq>[\s\S]*?<\/p>/, '');
+      expect(neutral).not.toBe(html);
+      expect(neutral).not.toMatch(/permesso G|permis G|CHF\s?\d|stipendio medio|revenu moyen|salary estimate|imposta alla fonte|Quellensteuer/i);
       if (locale === 'fr') {
         expect(html).not.toMatch(/Offerte di lavoro|Ticino|permesso|annunci raccolti/);
       }

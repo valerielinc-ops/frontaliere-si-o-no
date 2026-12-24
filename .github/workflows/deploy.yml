@@ -488,13 +488,12 @@ jobs:
           BUILD_PROFILE: '1'
           SEQUENTIAL_PROFILE: '1'
           RELATED_SEARCH_CLUSTERS_NO_CACHE: '1'
-          # prep is not the memory-bound build: this process peaks at ~3.6 GB
-          # of heap on a 16 GB runner, so the four per-locale postings workers
-          # run at once instead of one after another (350 s serial in deploy
-          # 39917633944). Results are seeded in locale order either way, so
-          # the summary is byte-identical — proved on the bench with
-          # prep_compare (see the PR). The build legs keep 1: there the same
-          # workers would stack on a ~10 GB build heap.
+          # One process per locale, each peaking at ~3.6 GB on this 16 GB runner
+          # without swap: two at a time (four lost the runner in five deploys in
+          # a row on 2026-12-24). Each process has one locale, so the postings
+          # concurrency below only matters for the sequential path. The summary
+          # is byte-identical whatever the number of processes.
+          RELATED_SEARCH_SUMMARY_PROCESSES: '2'
           RELATED_SEARCH_PREPASS_CONCURRENCY: '4'
           # Same repository-variable rollout as the build legs below.
           RELATED_SEARCH_POSTINGS_SPARSE: ${{ vars.RELATED_SEARCH_POSTINGS_SPARSE == '1' && '1' || '' }}
@@ -2000,7 +1999,9 @@ jobs:
       # workflow. The barrier remains fail-closed and checks the same run/attempt.
       - name: Hreflang index manifest (pre-barrier, no rewrite)
         id: hreflang-index-manifest-pre
-        timeout-minutes: 30
+        # The parallel scan falls back to the single-threaded one when a worker
+        # fails, so the step must have room for both.
+        timeout-minutes: 45
         env:
           UV_THREADPOOL_SIZE: '16'
           NODE_OPTIONS: --max-old-space-size=6144
@@ -2063,13 +2064,13 @@ jobs:
       # One step for the barrier and the download. The script retries transient
       # errors and validates each manifest, so a missing, truncated, or foreign
       # manifest cannot be interpreted as an unknown member and let one shard
-      # publish a different graph. The barrier ends 260 minutes after the job
+      # publish a different graph. The barrier ends 300 minutes after the job
       # start, not after a fixed wait: how far apart the legs arrive depends on
       # their cache hits. Then 20 minutes of downloads at most.
       - name: Exchange same-run hreflang manifests
         if: matrix.locale == 'it'
         id: exchange-hreflang-index-manifests
-        timeout-minutes: 285
+        timeout-minutes: 340
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

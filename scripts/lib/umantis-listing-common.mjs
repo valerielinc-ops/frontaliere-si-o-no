@@ -45,6 +45,8 @@ import { isSpontaneousApplicationTitle } from './spontaneous-application.mjs';
 import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { dropFabricatedDescription } from './drop-fabricated-description.mjs';
 import { dropTranslationsOfFabricatedSource } from './source-locale-description.mjs';
+import { deferDetailBody } from './deferred-detail-body.mjs';
+import { isTransientFetchError } from './transient-fetch.mjs';
 
 const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
   || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
@@ -701,9 +703,11 @@ export function isDetailPageForTitle(html, content, title) {
  *
  * @param {string} detailUrl
  * @param {string} [title]
- * @returns {Promise<{ content: string, deadDetail: boolean }>}
+ * @returns {Promise<{ content: string, deadDetail: boolean, temporary?: boolean }>}
  *   `content`    — validated detail body, or '' (SPA/chrome/error).
  *   `deadDetail` — true only on a cross-host redirect (source migrated away).
+ *   `temporary`  — the page could not be read this time (429, 5xx, timeout):
+ *                  it says nothing about the vacancy.
  */
 async function fetchUmantisDetail(detailUrl, title = '') {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
@@ -729,24 +733,27 @@ async function fetchUmantisDetail(detailUrl, title = '') {
           headers: { Accept: 'text/html,application/xhtml+xml', 'User-Agent': USER_AGENT },
           redirect: 'follow',
         });
-        if (!res2.ok) return { content: '', deadDetail: false };
+        if (!res2.ok) return { content: '', deadDetail: false, temporary: isTemporaryDetailStatus(res2.status) };
         const html2 = await res2.text();
         const content2 = extractUmantisDetailContent(html2);
         return { content: isDetailPageForTitle(html2, content2, title) ? content2 : '', deadDetail: false };
-      } catch {
-        return { content: '', deadDetail: false };
+      } catch (error) {
+        return { content: '', deadDetail: false, temporary: isTransientFetchError(error) };
       }
     }
 
-    if (!res.ok) return { content: '', deadDetail: false };
+    if (!res.ok) return { content: '', deadDetail: false, temporary: isTemporaryDetailStatus(res.status) };
     const html = await res.text();
     const content = extractUmantisDetailContent(html);
     return { content: isDetailPageForTitle(html, content, title) ? content : '', deadDetail: false };
-  } catch {
+  } catch (error) {
     clearTimeout(timer);
-    return { content: '', deadDetail: false };
+    return { content: '', deadDetail: false, temporary: isTransientFetchError(error) };
   }
 }
+
+// A rate limit or a server error: the page may well be there on the next run.
+const isTemporaryDetailStatus = (status) => status === 429 || status >= 500;
 
 /* ── Factory ─────────────────────────────────────────────── */
 
@@ -897,7 +904,7 @@ export function createUmantisListingParser(config) {
       // Fetch detail page for rich description content. Pass the title so the
       // detail-validity check can reject content that doesn't belong to this
       // job (chrome leak from Cloudflare-walled tenants or careers homepage).
-      const { content: detailContent, deadDetail } = await fetchUmantisDetail(detailUrl, title);
+      const { content: detailContent, deadDetail, temporary } = await fetchUmantisDetail(detailUrl, title);
       await new Promise((r) => setTimeout(r, 200));
 
       // Dead detail URL (issue #1245): the tenant deprecated
@@ -936,7 +943,7 @@ export function createUmantisListingParser(config) {
       const publication = sourcePostingDateFields(parseSwissDate(entry.datum));
       const employmentType = detectEmploymentType(entry.art, title);
 
-      jobs.push({
+      const job = {
         id: `${companyKey}-${urlHash}`,
         slug: jobSlug,
         slugByLocale: { [sourceLang]: jobSlug },
@@ -981,7 +988,16 @@ export function createUmantisListingParser(config) {
         applyUrl,
         requirements: [],
         requirementsByLocale: { [sourceLang]: [] },
-      });
+      };
+      // Page temporarily unreadable: the teaser (or nothing) above must not
+      // replace the full text stored from an earlier read. The runner restores
+      // it before the merge (lib/deferred-detail-body.mjs).
+      if (temporary) {
+        deferDetailBody(job, (storedBody) => (
+          isDetailContentValid(storedBody, '') && storedBody.length >= description.length
+        ));
+      }
+      jobs.push(job);
     }
 
     if (skippedCivilService > 0) {

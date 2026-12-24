@@ -1,7 +1,7 @@
 {
   "crawlerKey": "imerys",
-  "assembledAt": "2026-12-23T23:23:33.464Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:08:36.785Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "imerys-b9f350d1bf61",
@@ -35,7 +35,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bodio-Switzerland/MECHANICAL-MAINTENANCE-SUPERVISOR_REQ-11824",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T23:23:30.093Z",
+      "crawledAt": "2026-12-24T11:08:32.249Z",
       "addressLocality": "Bodio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -63,23 +63,23 @@
         ]
       },
       "firstSeenAt": "2026-10-03T21:22:44.358Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6743",
       "streetAddress": "Bodio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:23:30.093Z",
+      "validThrough": "2027-01-23T11:08:32.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bodio-Switzerland/Manutentore-trice-Elettrico_REQ-11020",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T23:23:29.728Z",
+      "crawledAt": "2026-12-24T11:08:31.858Z",
       "addressLocality": "Bodio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -134,23 +134,23 @@
       "requirementsByLocale": {},
       "jobReqId": "REQ - 11020",
       "firstSeenAt": "2026-10-20T09:28:58.387Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6743",
       "streetAddress": "Bodio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:23:29.728Z",
+      "validThrough": "2027-01-23T11:08:31.858Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -185,7 +185,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/Events---Communication-Specialist--Fixed-Term---Maternity-Leave-Replacement-_REQ-12291",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:23:29.357Z",
+      "crawledAt": "2026-12-24T11:08:31.472Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -220,7 +220,7 @@
       },
       "firstSeenAt": "2026-12-19T01:38:24.059Z",
       "salaryMin": 59000,
-      "salaryMax": 90500,
+      "salaryMax": 92500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -228,14 +228,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 59000,
-          "maxValue": 90500,
+          "maxValue": 92500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:23:29.357Z",
+      "validThrough": "2027-02-22T11:08:31.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -243,7 +243,7 @@
       "slug": "assistente-alla-gestione-imerys-bironico",
       "slugByLocale": {
         "it": "assistente-alla-gestione-imerys-bironico",
-        "en": "management-assistant-imerys-ch",
+        "en": "management-assistant-imerys-bironico",
         "de": "management-assistent-imerys-bironico",
         "fr": "assistant-de-direction-imerys-bironico"
       },
@@ -270,7 +270,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/Management-Assistant_REQ-12292",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:23:28.987Z",
+      "crawledAt": "2026-12-24T11:08:31.082Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -291,7 +291,7 @@
       "jobReqId": "REQ - 12292",
       "previousSlugsByLocale": {
         "en": [
-          "management-assistant-imerys-bironico"
+          "management-assistant-imerys-ch"
         ],
         "it": [
           "management-assistant-imerys-ch"
@@ -304,12 +304,11 @@
         ]
       },
       "previousSlugs": [
-        "management-assistant-imerys-ch",
-        "management-assistant-imerys-bironico"
+        "management-assistant-imerys-ch"
       ],
       "firstSeenAt": "2026-12-19T01:38:23.549Z",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -317,14 +316,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 49500,
-          "maxValue": 75000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:23:28.987Z",
+      "validThrough": "2027-02-22T11:08:31.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -359,7 +358,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/R-D-Applications-Development-Assistant_REQ-12373",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:23:28.610Z",
+      "crawledAt": "2026-12-24T11:08:30.700Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -393,23 +392,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:38:23.029Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:23:28.610Z",
+      "validThrough": "2027-03-14T11:08:30.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -443,7 +442,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/Junior-Business-Analyst_REQ-12374",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:23:28.232Z",
+      "crawledAt": "2026-12-24T11:08:30.318Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -474,7 +473,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:38:22.544Z",
-      "salaryMin": 46500,
+      "salaryMin": 46000,
       "salaryMax": 71500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -482,7 +481,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46500,
+          "minValue": 46000,
           "maxValue": 71500,
           "unitText": "YEAR"
         }
@@ -490,7 +489,7 @@
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:23:28.232Z",
+      "validThrough": "2027-03-14T11:08:30.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -566,16 +565,16 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:48:42.725Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },

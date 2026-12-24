@@ -1,7 +1,7 @@
 {
   "crawlerKey": "asutto",
-  "assembledAt": "2026-12-23T14:33:14.175Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:44:23.541Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "asutto-3f40a45632f319a0",
@@ -38,11 +38,11 @@
       "applyUrl": "https://asutto.com/it-it/lavora-con-noi?job_id=1",
       "source": "asutto-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T14:33:10.320Z",
+      "crawledAt": "2026-12-24T10:44:21.293Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T14:33:10.320Z",
+      "validThrough": "2027-03-20T10:44:21.293Z",
       "previousSlugsByLocale": {
         "it": [
           "elettromeccanico-asutto-lumino"
@@ -63,8 +63,8 @@
       "firstSeenAt": "2026-12-20T09:29:31.615Z",
       "category": "engineering",
       "experienceLevel": "junior",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -72,8 +72,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },

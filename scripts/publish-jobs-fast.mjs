@@ -102,8 +102,14 @@ import { readAttr, scanMarkupStartTags } from "./lib/html-attr.mjs";
 
 const BASE_URL = "https://frontaliereticino.ch";
 const LOCALES = ACTIVE_JOB_PAGE_LOCALES;
+// These two limits decide which shards a batch opens: every shard costs a lease,
+// a push and a Pages build. Offers on the shards already open cost only their
+// pages, so they fill the batch up to MAX_FILLED_PAGES_PER_RUN.
 const MAX_PAGES_PER_RUN = 200;
 const MAX_OFFERS_PER_RUN = 50;
+// About 190 offers. A crawl wave adds 100-150 in the time of one run; at 50 per
+// run, 71% of the evening wave of 2026-12-23 was in no sitemap 8 hours later.
+export const MAX_FILLED_PAGES_PER_RUN = 800;
 // One offer out of every five in a batch comes from the backlog (at least 20%).
 const BACKLOG_SHARE_DIVISOR = 5;
 const REQUEST_TIMEOUT_MS = 15_000;
@@ -1764,11 +1770,16 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
   const selected = [];
   const skippedShards = new Set();
   const heldShards = new Set();
+  // Shards of the detail pages selected so far, and whether others may still join.
+  const openShards = new Set();
+  let filling = false;
+  let filledOffers = 0;
   let skippedOffers = 0;
   let heldOffers = 0;
   let dailyRetries = 0;
   for (const candidate of fastBatchQueue(candidates, selected)) {
-    if (selected.length >= MAX_OFFERS_PER_RUN) break;
+    if (selected.length >= MAX_OFFERS_PER_RUN) filling = true;
+    if (filling && openShards.size === 0) break;
     if (candidate.dailyRetry && dailyRetries >= MAX_DAILY_RETRIES_PER_RUN) continue;
     const candidatePageCount = pageCountForId(candidate.id);
     const sitemapOnlyOwnershipChange =
@@ -1779,10 +1790,13 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
     // A zero-page ownership loss still needs a batch slot: the renderer updates
     // its affected hubs. Its old sitemap entries wait for the full deploy.
     if (candidatePageCount < 1 && !sitemapOnlyOwnershipChange) continue;
+    let shards = [];
+    const onOpenShards = () => shards.length > 0 && shards.every((key) => openShards.has(key));
     if (history) {
       const routes = history.routesForCandidate(candidate);
-      const held = routes.map((route) => scopeKey(history.scopeForRoute(route)))
-        .filter((key) => history.heldScopes?.has(key));
+      shards = routes.map((route) => scopeKey(history.scopeForRoute(route)));
+      if (filling && !onOpenShards()) continue;
+      const held = shards.filter((key) => history.heldScopes?.has(key));
       if (held.length > 0) {
         heldOffers++;
         for (const shard of held) heldShards.add(shard);
@@ -1801,8 +1815,14 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
     // The estimate includes the fixed retry hubs. Never admit an oversized
     // first candidate: the renderer can shrink active jobs, but cannot shrink
     // that retry set without dropping durable work from this publish.
-    if (expectedPageCount > MAX_PAGES_PER_RUN) break;
+    if (expectedPageCount > MAX_PAGES_PER_RUN) filling = true;
+    if (filling) {
+      if (!onOpenShards()) continue;
+      if (expectedPageCount > MAX_FILLED_PAGES_PER_RUN) break;
+      filledOffers++;
+    }
     selected.push(candidate);
+    for (const key of shards) openShards.add(key);
     if (candidate.dailyRetry) {
       dailyRetries++;
       console.log(`[jobs-fast] daily retry of defective offer id=${candidate.id}`);
@@ -1819,7 +1839,7 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
   const queued = fastBatchSplit(candidates);
   const split = fastBatchSplit(selected);
   const share = selected.length ? Math.round((split.backlog / selected.length) * 100) : 0;
-  console.log(`[jobs-fast] batch-split offers=${selected.length} recent_new=${split.recentNew} backlog=${split.backlog} backlog_share_pct=${share} queued_recent_new=${queued.recentNew} queued_backlog=${queued.backlog}`);
+  console.log(`[jobs-fast] batch-split offers=${selected.length} recent_new=${split.recentNew} backlog=${split.backlog} backlog_share_pct=${share} filled_on_open_shards=${filledOffers} queued_recent_new=${queued.recentNew} queued_backlog=${queued.backlog}`);
   return selected;
 }
 
@@ -1846,10 +1866,10 @@ export async function renderFastBatchWithinCap(candidates, render, paritySampleI
     batch = rendered.batch;
     const { receipt } = rendered;
     const pageCount = receipt.pages.length + (receipt.hubUpdates || []).length;
-    if (pageCount <= MAX_PAGES_PER_RUN) return { batch, receipt, pageCount };
+    if (pageCount <= MAX_FILLED_PAGES_PER_RUN) return { batch, receipt, pageCount };
     if (batch.length <= 1) {
       throw new Error(
-        `[jobs-fast] output page cap exceeded (${pageCount} > ${MAX_PAGES_PER_RUN})`,
+        `[jobs-fast] output page cap exceeded (${pageCount} > ${MAX_FILLED_PAGES_PER_RUN})`,
       );
     }
     const nextSize = Math.floor(batch.length / 2);
@@ -2496,7 +2516,7 @@ export async function runJobsFastPublish({
         : detailPagesForId(id);
       while (candidates.length > 0 && estimateFastBatchPages(
         [...candidates, sample], pageCountWithSample, plannedHubs,
-      ) > MAX_PAGES_PER_RUN) {
+      ) > MAX_FILLED_PAGES_PER_RUN) {
         candidates.pop();
       }
       candidates.push(sample);
@@ -2518,6 +2538,7 @@ export async function runJobsFastPublish({
 
   const selectedById = new Map(candidates.map((candidate) => [candidate.id, candidate]));
   const defects = createOfferDefects({
+    batchSize: candidates.length,
     employerForId: (id) => {
       const job = selectedById.get(id)?.job;
       return String(job?.companyKey || job?.company || id).trim().toLowerCase();

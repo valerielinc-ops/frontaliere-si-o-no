@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-la-source",
-  "assembledAt": "2026-12-23T14:47:50.046Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:51:13.158Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "clinique-la-source-71b89c53db19",
@@ -34,7 +34,7 @@
       "url": "https://emploi.lasource.ch/?page=advertisement_display&id=762",
       "source": "Clinique de La Source Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:45:27.218Z",
+      "crawledAt": "2026-12-24T10:51:03.873Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -73,22 +73,22 @@
         ]
       },
       "firstSeenAt": "2026-05-21T11:32:20.962Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:45:27.218Z",
+      "validThrough": "2027-01-23T10:51:03.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://emploi.lasource.ch/?page=advertisement_display&id=783",
       "source": "Clinique de La Source Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:45:26.751Z",
+      "crawledAt": "2026-12-24T10:51:03.442Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -158,22 +158,22 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:06:21.320Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:45:26.751Z",
+      "validThrough": "2027-01-23T10:51:03.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://emploi.lasource.ch/?page=advertisement_display&id=798",
       "source": "Clinique de La Source Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:45:26.283Z",
+      "crawledAt": "2026-12-24T10:51:03.017Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -243,22 +243,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T11:37:54.712Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:45:26.283Z",
+      "validThrough": "2027-01-23T10:51:03.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +292,7 @@
       "url": "https://emploi.lasource.ch/?page=advertisement_display&id=797",
       "source": "Clinique de La Source Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:45:25.734Z",
+      "crawledAt": "2026-12-24T10:51:02.594Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -325,22 +325,22 @@
         ]
       },
       "firstSeenAt": "2026-07-16T22:07:55.390Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:45:25.734Z",
+      "validThrough": "2027-01-23T10:51:02.594Z",
       "validThroughSource": "last-observed-window"
     }
   ]

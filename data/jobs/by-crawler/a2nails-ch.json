@@ -1,16 +1,16 @@
 {
   "crawlerKey": "a2nails-ch",
-  "assembledAt": "2026-12-23T15:07:40.545Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:08:29.238Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "a2nails-ch-c9d676be7428",
       "slug": "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon-vaud",
       "slugByLocale": {
-        "fr": "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch",
         "it": "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon-vaud",
         "en": "specialist-in-manicure-and-pedicure-a2-nails-nyon-nyon-vaud",
-        "de": "spezialist-fur-manikure-und-pedikure-a2-nails-nyon-nyon-vaud"
+        "de": "spezialist-fur-manikure-und-pedikure-a2-nails-nyon-nyon-vaud",
+        "fr": "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch"
       },
       "company": "A2 Nails Nyon",
       "companyKey": "a2nails-ch",
@@ -34,7 +34,7 @@
       "url": "https://a2nails.ch/jobs/?lang=ru&utm_source=a2nails_site&utm_medium=organic_site&utm_campaign=hr_site_recruitment_202605&utm_content=ru_home_join_team",
       "source": "A2 Nails Nyon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:06:36.609Z",
+      "crawledAt": "2026-12-24T11:08:25.413Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -80,23 +80,23 @@
           "specialiste-en-manucure-et-pedicure-a2-nails-nyon-nyon"
         ]
       },
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "firstSeenAt": "2026-11-07T09:48:11.755Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T15:06:36.609Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-07T09:48:11.755Z"
+      "validThrough": "2027-01-23T11:08:25.413Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

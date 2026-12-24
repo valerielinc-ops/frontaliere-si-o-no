@@ -118,7 +118,7 @@ Source for cross-border insurance: https://www.bag.admin.ch/dam/en/sd-web/eW3bxV
 - Cross-border workers typically convert CHF salary to EUR monthly. (Source: Frontaliere Ticino user survey data, 2025)
 - Historical comparison assumptions: Wise (~0.25% markup), Revolut (~0.3% markup); these are not current quotes or a cheapest-provider ranking. (Source: Wise and Revolut published fee schedules, March 2026)
 - Traditional banks (UBS, PostFinance): **2–3% markup**. (Source: BNS/SNB — Swiss National Bank, published exchange rate vs. retail bank rates, 2026)
-- Current CHF/EUR snapshot: {{CHF_EUR_SNAPSHOT}}. Details and live chart: [/cambio-franco-euro/](https://frontaliereticino.ch/cambio-franco-euro/).
+- Current CHF/EUR snapshot: {{CHF_EUR_SNAPSHOT}}. Details and chart: [/cambio-franco-euro/](https://frontaliereticino.ch/cambio-franco-euro/).
 
 ### Unemployment for Frontalieri
 - Frontalieri who lose their job receive unemployment benefits in **Italy** (NASpI), not in Switzerland. (Source: SECO — State Secretariat for Economic Affairs, EU Reg. 883/2004 implementation)
@@ -148,7 +148,7 @@ All URLs below are canonical (`https://frontaliereticino.ch`), trailing-slash-te
 - **Permit G vs B** — [/guida-frontaliere/confronta-permesso-g-vs-b/](https://frontaliereticino.ch/guida-frontaliere/confronta-permesso-g-vs-b/) — Fiscal comparison between permits
 
 ### Service Comparators
-- **Currency Exchange** — [/compara-servizi/cambio-franco-euro/](https://frontaliereticino.ch/compara-servizi/cambio-franco-euro/) — Live CHF/EUR rates across providers
+- **Currency Exchange** — [/compara-servizi/cambio-franco-euro/](https://frontaliereticino.ch/compara-servizi/cambio-franco-euro/) — CHF/EUR rates across providers
 - **Health Insurance** — [/compara-servizi/confronta-casse-malati/](https://frontaliereticino.ch/compara-servizi/confronta-casse-malati/) — LAMal premiums by insurer and canton
 - **Bank Comparison** — [/compara-servizi/confronta-banche/](https://frontaliereticino.ch/compara-servizi/confronta-banche/) — CH/IT bank accounts for frontalieri
 - **Mobile Operators** — [/compara-servizi/confronta-operatori-mobili/](https://frontaliereticino.ch/compara-servizi/confronta-operatori-mobili/) — Plans with CH-IT roaming
@@ -159,7 +159,7 @@ All URLs below are canonical (`https://frontaliereticino.ch`), trailing-slash-te
 
 ### Tax & Pension
 - **Tax Return Guide** — [/tasse-e-pensione/dichiarazione-redditi/](https://frontaliereticino.ch/tasse-e-pensione/dichiarazione-redditi/) — Step-by-step 730/Modello Redditi guide
-- **Fiscal Calendar** — [/tasse-e-pensione/scadenze-fiscali/](https://frontaliereticino.ch/tasse-e-pensione/scadenze-fiscali/) — 2026 tax deadlines CH + IT
+- **Fiscal Calendar** — [/tasse-e-pensione/scadenze-fiscali/](https://frontaliereticino.ch/tasse-e-pensione/scadenze-fiscali/) — 2026 and 2027 tax deadlines CH + IT
 - **Holidays** — [/tasse-e-pensione/festivita-ticino/](https://frontaliereticino.ch/tasse-e-pensione/festivita-ticino/) — Public holidays Canton Ticino
 - **Ristorni Tracker** — [/tasse-e-pensione/ristorni-fiscali/](https://frontaliereticino.ch/tasse-e-pensione/ristorni-fiscali/) — Swiss-to-Italian fiscal transfers
 - **Pension Planner** — [/tasse-e-pensione/calcola-previdenza/](https://frontaliereticino.ch/tasse-e-pensione/calcola-previdenza/) — AVS + LPP + INPS projection
@@ -281,11 +281,11 @@ Sources include the following authorities and data providers; individual pages i
 | UFSP/BAG (Swiss Federal Office of Public Health) | Swiss Government | LAMal health insurance premiums, insurer comparison data |
 | UFAS/BSV (Swiss Federal Social Insurance Office) | Swiss Government | AVS/LPP pension rates, contribution limits, 3rd pillar caps |
 | SECO (State Secretariat for Economic Affairs) | Swiss Government | Unemployment statistics, labor market data |
-| BNS/SNB (Swiss National Bank) | Swiss Government | CHF/EUR exchange rates, monetary policy data |
+| Frankfurter | Data Aggregator | Historical CHF/EUR series, blended from central banks and other official sources |
 | INPS (Istituto Nazionale della Previdenza Sociale) | Italian Government | NASpI unemployment benefits, pension totalisation |
 | SEM (State Secretariat for Migration) | Swiss Government | Permit G/B/C/L regulations, border worker requirements |
 | ISTAT (Italian National Institute of Statistics) | Italian Government | Municipal data, cost of living, demographic data |
-| TwelveData API | Market Data Provider | Real-time mid-market CHF/EUR exchange rates |
+| TwelveData API | Market Data Provider | Mid-market CHF/EUR rate of the on-site currency tools, cached for 10 minutes |
 
 ## Contact
 - Website: https://frontaliereticino.ch

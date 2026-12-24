@@ -1,7 +1,7 @@
 {
   "crawlerKey": "visionapartments",
-  "assembledAt": "2026-12-23T23:25:40.619Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:09:59.923Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "visionapartments-0f19e6b85eb7",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "risorse-umane-payroll-specialista-schweiz-100-vision-management-services-gmbh-zurich",
         "en": "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich",
-        "de": "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
+        "de": "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich",
         "fr": "ressources-humaines-payroll-specialiste-schweiz-100-vision-management-services-gmbh-zurich"
       },
       "company": "Vision Management Services GmbH",
@@ -35,7 +35,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/199d0138-9f34-4bdc-b003-758d4a180feb/",
       "source": "VISIONAPARTMENTS Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:37.899Z",
+      "crawledAt": "2026-12-24T11:09:55.741Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -57,7 +57,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
+          "hr-payroll-specialist-schweiz-100-visionapartments-zurich"
         ],
         "it": [
           "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
@@ -76,21 +76,21 @@
         "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
       ],
       "firstSeenAt": "2026-11-27T09:56:37.788Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:25:37.899Z",
+      "validThrough": "2027-02-25T11:09:55.741Z",
       "validThroughSource": "last-observed-window"
     }
   ]

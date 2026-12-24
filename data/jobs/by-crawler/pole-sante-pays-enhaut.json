@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pole-sante-pays-enhaut",
-  "assembledAt": "2026-12-23T21:56:21.573Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:14:02.056Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "pole-sante-pays-enhaut-ec569f7a006c",
@@ -35,7 +35,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/8b6c8406-d026-4dee-9862-f04b9777db16/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:56:17.515Z",
+      "crawledAt": "2026-12-24T09:13:58.207Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -69,22 +69,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:48:35.526Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:56:17.515Z",
+      "validThrough": "2027-03-16T09:13:58.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/91a9a32a-a73c-40b5-bb4a-650b7054db03/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:56:16.795Z",
+      "crawledAt": "2026-12-24T09:13:57.708Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -202,22 +202,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:27.739Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:56:16.795Z",
+      "validThrough": "2027-01-23T09:13:57.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -252,7 +252,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/8cf9226e-3c18-4da7-9a61-2d5b7119d893/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:56:16.175Z",
+      "crawledAt": "2026-12-24T09:13:57.195Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -288,22 +288,22 @@
         ]
       },
       "firstSeenAt": "2026-10-26T21:29:17.333Z",
-      "salaryMin": 60500,
-      "salaryMax": 84400,
+      "salaryMin": 59500,
+      "salaryMax": 84700,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 84400,
+          "minValue": 59500,
+          "maxValue": 84700,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:56:16.175Z",
+      "validThrough": "2027-02-24T09:13:57.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -337,7 +337,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/ac7b5558-fca7-48c2-a2af-cb0d1ea891fd/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:56:15.631Z",
+      "crawledAt": "2026-12-24T09:13:56.676Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -373,22 +373,22 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:26:58.881Z",
-      "salaryMin": 51900,
-      "salaryMax": 72300,
+      "salaryMin": 51000,
+      "salaryMax": 72600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51900,
-          "maxValue": 72300,
+          "minValue": 51000,
+          "maxValue": 72600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:56:15.631Z",
+      "validThrough": "2027-02-24T09:13:56.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -422,7 +422,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/6dc2a84f-938b-4f98-a097-b20dd3f00b3e/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:56:14.997Z",
+      "crawledAt": "2026-12-24T09:13:56.141Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -461,22 +461,22 @@
         ]
       },
       "firstSeenAt": "2026-10-26T21:29:15.753Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:56:14.997Z",
+      "validThrough": "2027-02-24T09:13:56.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -510,7 +510,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/993acf85-a6b6-449f-941c-1814859c961f/",
       "source": "Pôle Santé Pays-d'Enhaut Dedicated Parser (jobup.ch feed hpe)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:56:14.136Z",
+      "crawledAt": "2026-12-24T09:13:55.625Z",
       "addressLocality": "Château d'Oex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -555,22 +555,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T09:25:07.057Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Château d'Oex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:56:14.136Z",
+      "validThrough": "2027-03-12T09:13:55.625Z",
       "validThroughSource": "last-observed-window"
     },
     {

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "heineken-ch",
-  "assembledAt": "2026-12-23T21:48:42.902Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:03:49.531Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "heineken-ch-3fa21e66e8a3",
@@ -51,7 +51,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=164139&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:48:32.985Z",
+      "crawledAt": "2026-12-24T09:03:45.405Z",
       "previousSlugsByLocale": {
         "de": [
           "chauffeur-kat-c1-c-wintersaison-2026-27-chur-arosa-heineken-ch-arosa"
@@ -70,8 +70,8 @@
         "chauffeur-kat-c1-c-wintersaison-2026-27-chur-arosa-heineken-ch-arosa"
       ],
       "firstSeenAt": "2026-11-09T09:49:59.139Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -79,13 +79,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:48:32.985Z",
+      "validThrough": "2027-02-08T09:03:45.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -136,7 +136,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169100&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:48:24.803Z",
+      "crawledAt": "2026-12-24T09:03:37.330Z",
       "requirementsByLocale": {},
       "previousSlugs": [
         "brand-management-intern-schweizer-biermarken-m-w-d-heineken-ch-luzern",
@@ -175,7 +175,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:48:24.803Z",
+      "validThrough": "2027-02-20T09:03:37.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +226,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169210&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:48:16.947Z",
+      "crawledAt": "2026-12-24T09:03:29.461Z",
       "requirementsByLocale": {
         "it": [
           "La conoscenza di SAP e degli strumenti di dati di mercato e dei clienti come AC Nielsen è un vantaggio.",
@@ -259,8 +259,8 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-25T21:51:54.329Z",
-      "salaryMin": 62000,
-      "salaryMax": 95500,
+      "salaryMin": 61000,
+      "salaryMax": 95000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -268,13 +268,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 95500,
+          "minValue": 61000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:48:16.947Z",
+      "validThrough": "2027-02-24T09:03:29.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -325,7 +325,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169299&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:48:08.876Z",
+      "crawledAt": "2026-12-24T09:03:21.483Z",
       "previousSlugs": [
         "manager-corporate-affairs-w-m-d-switzerland-heineken-ch-luzern"
       ],
@@ -335,8 +335,8 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:51:46.795Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -344,13 +344,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:48:08.876Z",
+      "validThrough": "2027-02-24T09:03:21.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -401,7 +401,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170211&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:48:01.524Z",
+      "crawledAt": "2026-12-24T09:03:13.558Z",
       "requirementsByLocale": {
         "it": [
           "formazione completa come Logista AFC/EBA o esperienza pluriennale nella Logistica di magazzino."
@@ -426,8 +426,8 @@
         ]
       },
       "firstSeenAt": "2026-12-15T15:18:06.298Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -435,13 +435,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:48:01.524Z",
+      "validThrough": "2027-03-16T09:03:13.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -492,7 +492,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170422&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:53.010Z",
+      "crawledAt": "2026-12-24T09:03:05.217Z",
       "previousSlugs": [
         "teamleader-planner-trading-articles-m-w-d-heineken-ch-luzern"
       ],
@@ -505,8 +505,8 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:02:39.049Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -514,13 +514,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:47:53.010Z",
+      "validThrough": "2027-03-19T09:03:05.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -571,7 +571,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170421&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:44.912Z",
+      "crawledAt": "2026-12-24T09:02:57.357Z",
       "previousSlugs": [
         "demand-planerin-m-w-d-heineken-ch-luzern"
       ],
@@ -587,8 +587,8 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:02:30.430Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -596,13 +596,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:47:44.912Z",
+      "validThrough": "2027-03-19T09:02:57.357Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -653,11 +653,12 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170486&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:36.921Z",
+      "crawledAt": "2026-12-24T09:02:49.548Z",
+      "previousSlugs": [
+        "logistikerin-m-w-d-heineken-ch-luzern",
+        "logistikerin-m-w-d-heineken-switzerland-luzern"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "logistikerin-m-w-d-heineken-switzerland-luzern"
-        ],
         "it": [
           "logistikerin-m-w-d-heineken-ch-luzern",
           "logistikerin-m-w-d-heineken-switzerland-luzern"
@@ -666,18 +667,17 @@
           "logistikerin-m-w-d-heineken-switzerland-luzern",
           "logistikerin-m-w-d-heineken-ch-luzern"
         ],
+        "de": [
+          "logistikerin-m-w-d-heineken-switzerland-luzern"
+        ],
         "fr": [
           "logistikerin-m-w-d-heineken-switzerland-luzern",
           "logistikerin-m-w-d-heineken-ch-luzern"
         ]
       },
-      "previousSlugs": [
-        "logistikerin-m-w-d-heineken-ch-luzern",
-        "logistikerin-m-w-d-heineken-switzerland-luzern"
-      ],
       "firstSeenAt": "2026-12-18T23:02:23.049Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -685,13 +685,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:47:36.921Z",
+      "validThrough": "2027-03-19T09:02:49.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -742,28 +742,28 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170146&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:29.054Z",
+      "crawledAt": "2026-12-24T09:02:41.267Z",
+      "previousSlugs": [
+        "chauffeurin-m-w-d-heineken-ch-chur",
+        "chauffeurin-m-w-d-heineken-switzerland-chur"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "chauffeurin-m-w-d-heineken-switzerland-chur"
-        ],
         "it": [
           "chauffeurin-m-w-d-heineken-ch-chur"
         ],
         "en": [
           "chauffeurin-m-w-d-heineken-ch-chur"
         ],
+        "de": [
+          "chauffeurin-m-w-d-heineken-switzerland-chur"
+        ],
         "fr": [
           "chauffeurin-m-w-d-heineken-ch-chur"
         ]
       },
-      "previousSlugs": [
-        "chauffeurin-m-w-d-heineken-ch-chur",
-        "chauffeurin-m-w-d-heineken-switzerland-chur"
-      ],
       "firstSeenAt": "2026-12-18T23:02:15.938Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -771,40 +771,40 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:47:29.054Z",
+      "validThrough": "2027-03-19T09:02:41.267Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "heineken-ch-e2627027b7b1",
       "jobReqId": "170632",
-      "slug": "spezialist-in-arbeitssicherheit-w-m-d-heineken-ch-luzern",
+      "slug": "specialista-in-sicurezza-sul-lavoro-m-f-d-heineken-switzerland-luzern",
       "slugByLocale": {
+        "it": "specialista-in-sicurezza-sul-lavoro-m-f-d-heineken-switzerland-luzern",
+        "en": "occupational-safety-specialist-m-f-d-heineken-switzerland-luzern",
         "de": "spezialist-in-arbeitssicherheit-w-m-d-heineken-ch-luzern",
-        "it": "spezialist-in-arbeitssicherheit-w-m-d-heineken-ch-luzern",
-        "en": "spezialist-in-arbeitssicherheit-w-m-d-heineken-ch-luzern",
-        "fr": "spezialist-in-arbeitssicherheit-w-m-d-heineken-ch-luzern"
+        "fr": "specialiste-en-securite-au-travail-h-f-d-heineken-switzerland-luzern"
       },
       "company": "Heineken Switzerland",
       "companyKey": "heineken-ch",
       "companyDomain": "theheinekencompany.com",
       "title": "Spezialist*in Arbeitssicherheit (w/m/d)",
       "titleByLocale": {
-        "de": "Spezialist*in Arbeitssicherheit (w/m/d)",
         "it": "Specialista in sicurezza sul lavoro (m/f/d)",
         "en": "Occupational Safety Specialist (m/f/d)",
+        "de": "Spezialist*in Arbeitssicherheit (w/m/d)",
         "fr": "Spécialiste en sécurité au travail (h/f/d)"
       },
       "description": "Arbeitsort: Chur oder Luzern mit Einsatz von 2-3 Tagen in Chur, Einsatzgebiet Logistik gesamte Schweiz Vertragsart: Unbefristet Arbeitspensum: Vollzeit Respekt, Genuss und Qualität aus Leidenschaft gehören zu unseren Kernwerten. Als Bierproduzent mit Brauereistandorten in Chur und Luzern sind wir ein Unternehmen von nationaler Bedeutung. Wir setzen auf einen Mix aus Tradition, Innovation und Kundennähe. Mit unseren Markenbieren tragen wir zur vielfältigen Schweizer Bierkultur bei. Du willst Arbeitssicherheit nicht nur planen, sondern aktiv gestalten und umsetzen? Bei HEINEKEN Switzerland übernimmst du eine vielseitige Hands-on-Funktion. Du entwickelst Sicherheitsstandards weiter, schaffst klare Strukturen und sorgst dafür, dass gesetzliche Vorgaben nicht nur auf dem Papier stehen, sondern im Arbeitsalltag gelebt werden. Was dich erwartet: Gesetzliche und interne Sicherheitsstandards aufbauen, implementieren und deren Einhaltung sicherstellen Bestehende Dokumentationen, Prozesse und Sicherheitskonzepte aufarbeiten und weiterentwickeln Sicherheitsbegehungen und Risikoanalysen direkt am Shopfloor durchführen sowie Verbesserungsmassnahmen umsetzen Führungskräfte und Mitarbeitende beraten, schulen und für Arbeitssicherheit sensibilisieren Sicherheits- und Notfallorganisation weiterentwickeln Sicherheitsprojekte und Verbesserungsinitiativen eigenständig vorantreiben Was du mitbringst: Spezialist/in ASGS mit eidg. Fachausweis oder gleichwertige Ausbildung Erfahrung in der Arbeitssicherheit, idealerweise im industriellen Umfeld Technisches Verständnis im Maschinen- und Anlagenbau sowie Erfahrung mit Risikoanalysen Kenntnisse im Explosionsschutz (ATEX) von Vorteil Hands-on-Mentalität, Eigeninitiative und eine strukturierte, pragmatische Arbeitsweise Sehr gute Deutsch- und gute Englischkenntnisse Reisebereitschaft innerhalb der Schweiz und Führerausweis Kat. B Was wir dir bieten: Flexibilität & Work-Life-Balance: Flexible Arbeitszeiten und hybrides Arbeiten Lernen & Entwicklung: Interne und externe Weiterbildungsangebote, z. B. Sprachtrainings oder unsere Beer Academy Teamspirit & Kultur: Regelmässige Mitarbeitendenanlässe, monatliche Firmenapéros und gemeinsame Feiern Vergünstigungen & Extras: Attraktive Vergünstigungen, z. B. in unserem Getränkeshop oder bei ausgewählten Freizeit- und Kulturangeboten Events & Erlebnisse: Regelmässige Verlosungen von Tickets für Festivals, Konzerte und weitere Events Gesundheit & Wohlbefinden: Gesundheits- und Unterstützungsangebote für verschiedene Lebenssituationen Bei uns zählt nicht nur das Konzept, sondern vor allem die Umsetzung! Interessiert? Dann bewirb dich noch heute.",
       "descriptionByLocale": {
-        "de": "Arbeitsort: Chur oder Luzern mit Einsatz von 2-3 Tagen in Chur, Einsatzgebiet Logistik gesamte Schweiz Vertragsart: Unbefristet Arbeitspensum: Vollzeit Respekt, Genuss und Qualität aus Leidenschaft gehören zu unseren Kernwerten. Als Bierproduzent mit Brauereistandorten in Chur und Luzern sind wir ein Unternehmen von nationaler Bedeutung. Wir setzen auf einen Mix aus Tradition, Innovation und Kundennähe. Mit unseren Markenbieren tragen wir zur vielfältigen Schweizer Bierkultur bei. Du willst Arbeitssicherheit nicht nur planen, sondern aktiv gestalten und umsetzen? Bei HEINEKEN Switzerland übernimmst du eine vielseitige Hands-on-Funktion. Du entwickelst Sicherheitsstandards weiter, schaffst klare Strukturen und sorgst dafür, dass gesetzliche Vorgaben nicht nur auf dem Papier stehen, sondern im Arbeitsalltag gelebt werden. Was dich erwartet: Gesetzliche und interne Sicherheitsstandards aufbauen, implementieren und deren Einhaltung sicherstellen Bestehende Dokumentationen, Prozesse und Sicherheitskonzepte aufarbeiten und weiterentwickeln Sicherheitsbegehungen und Risikoanalysen direkt am Shopfloor durchführen sowie Verbesserungsmassnahmen umsetzen Führungskräfte und Mitarbeitende beraten, schulen und für Arbeitssicherheit sensibilisieren Sicherheits- und Notfallorganisation weiterentwickeln Sicherheitsprojekte und Verbesserungsinitiativen eigenständig vorantreiben Was du mitbringst: Spezialist/in ASGS mit eidg. Fachausweis oder gleichwertige Ausbildung Erfahrung in der Arbeitssicherheit, idealerweise im industriellen Umfeld Technisches Verständnis im Maschinen- und Anlagenbau sowie Erfahrung mit Risikoanalysen Kenntnisse im Explosionsschutz (ATEX) von Vorteil Hands-on-Mentalität, Eigeninitiative und eine strukturierte, pragmatische Arbeitsweise Sehr gute Deutsch- und gute Englischkenntnisse Reisebereitschaft innerhalb der Schweiz und Führerausweis Kat. B Was wir dir bieten: Flexibilität & Work-Life-Balance: Flexible Arbeitszeiten und hybrides Arbeiten Lernen & Entwicklung: Interne und externe Weiterbildungsangebote, z. B. Sprachtrainings oder unsere Beer Academy Teamspirit & Kultur: Regelmässige Mitarbeitendenanlässe, monatliche Firmenapéros und gemeinsame Feiern Vergünstigungen & Extras: Attraktive Vergünstigungen, z. B. in unserem Getränkeshop oder bei ausgewählten Freizeit- und Kulturangeboten Events & Erlebnisse: Regelmässige Verlosungen von Tickets für Festivals, Konzerte und weitere Events Gesundheit & Wohlbefinden: Gesundheits- und Unterstützungsangebote für verschiedene Lebenssituationen Bei uns zählt nicht nur das Konzept, sondern vor allem die Umsetzung! Interessiert? Dann bewirb dich noch heute.",
         "it": "Posizione: Chur o Lucerna con l'uso di 2-3 giorni a Chur, campo di applicazione Logistica in tutta la Svizzera Tipo di contratto: carico di lavoro permanente: rispetto a tempo pieno, godimento e qualità basati sulla passione sono tra i nostri valori fondamentali. Come produttore di birra con sedi di birreria a Chur e Lucerna, siamo una società di importanza nazionale. Ci affidiamo a un mix di tradizione, innovazione e prossimità del cliente. Con le nostre birre di marca, contribuiamo alla diversificata cultura della birra svizzera. Non solo vuoi pianificare la sicurezza del lavoro, ma progettare e implementarla attivamente? A HEINEKEN Svizzera, si assume una versatile funzione hands-on. Sviluppi ulteriormente gli standard di sicurezza, crei strutture chiare e assicuri che i requisiti legali non siano solo su carta, ma siano vissuti nel lavoro quotidiano. Cosa aspettarsi: Costruire, implementare e garantire il rispetto degli standard di sicurezza legali e interni – rivedere e sviluppare ulteriormente i concetti di documentazione, processi e sicurezza esistenti – effettuare ispezioni di sicurezza e analisi dei rischi direttamente sul piano del negozio e implementare misure di miglioramento – consigliare, formare e sensibilizzare i manager e i dipendenti – sviluppare l'organizzazione di sicurezza e di emergenza – avanzare progetti di sicurezza e iniziative di miglioramento indipendentemente Cosa portate: specialista / in ASGS con governo federale. Certificato professionale o formazione equivalente Esperienza nella sicurezza del lavoro, idealmente nell'ambiente industriale Competenza tecnica nell'ingegneria meccanica e degli impianti, nonché esperienza con l'analisi del rischio Conoscenza nella protezione contro le esplosioni (ATEX) di vantaggio Hands-on-mentality, iniziativa e un metodo di lavoro strutturato e pragmatico Molto buona volontà tedesca e inglese di viaggiare all'interno della Svizzera e patente di guida Cat. B Cosa ti offriamo: Flessibilità & Work-Life-Balance: Ore lavorative flessibili e lavoro ibrido Learning & Development: Offerte di formazione interna ed esterna, ad esempio formazione linguistica o il nostro Beer Academy Team Spirit & Culture: Eventi dipendenti regolari, apos aziendali mensili e celebrazioni congiunte Sconti & Extra: Sconti attraenti, ad esempio nel nostro negozio di bevande o in offerte culturali selezionate Eventi & Esperienze: Tartufi regolari di biglietti per festival, concerti e altri eventi Salute e benessere: Salute e supporto offerte per diverse situazioni di vita conta non solo il concetto, ma soprattutto l'implementazione! Interessante? Quindi applicare oggi.",
-        "en": "Location: Chur or Lucerne with use of 2-3 days in Chur, field of application Logistics throughout Switzerland Contract type: Permanent workload: full-time respect, enjoyment and quality based on passion are among our core values. As a beer producer with brewery locations in Chur and Lucerne, we are a company of national importance. We rely on a mix of tradition, innovation and customer proximity. With our brand beers, we contribute to the diverse Swiss beer culture. Do you not only want to plan occupational safety, but actively design and implement it? At HEINEKEN Switzerland, you take on a versatile hands-on function. You develop safety standards further, create clear structures and ensure that legal requirements are not only on paper, but are lived in everyday work. What to expect: Build up, implement and ensure compliance with legal and internal safety standards – review and further develop existing documentation, processes and safety concepts – carry out safety inspections and risk analyses directly on the shop floor as well as implement improvement measures – advise, train and sensitize managers and employees – develop safety and emergency organization – advance safety projects and improvement initiatives independently What you bring: specialist / in ASGS with federal government. Professional certificate or equivalent training Experience in occupational safety, ideally in the industrial environment Technical understanding in mechanical and plant engineering as well as experience with risk analysis Knowledge in explosion protection (ATEX) of advantage Hands-on-mentality, initiative and a structured, pragmatic working method Very good German and good English willingness to travel within Switzerland and driving licence Cat. B What we offer you: Flexibility & Work-Life-Balance: Flexible working hours and hybrid working Learning & Development: Internal and external training offers, e.g. language training or our Beer Academy Team Spirit & Culture: Regular employee events, monthly company apos and joint celebrations Discounts & Extras: Attractive discounts, e.g. in our drink shop or in selected leisure and cultural offers Events & Experiences: Regular raffles of tickets for festivals, concerts and other events Health & well-being: Health and support offers for different life situations counts not only the concept, but above all the implementation! Interested? Then apply today.",
+        "en": "Location: Chur or Lucerne with use of 2-3 days in Chur, field of application Logistics throughout Switzerland Contract type: Permanent workload: full-time respect, enjoyment and quality based on passion are among our core values. As a beer producer with brewery locations in Chur and Lucerne, we are a company of national importance. We rely on a mix of tradition, innovation and customer proximity. With our brand beers, we contribute to the diverse Swiss beer culture. Do you not only want to plan occupational safety, but actively design and implement it? At HEINEKEN Switzerland, you take on a versatile hands-on function. You develop safety standards further, create clear structures and ensure that legal requirements are not only on paper, but are lived in everyday work. What to expect: Build up, implement and ensure compliance with legal and internal safety standards – review and further develop existing documentation, processes and safety concepts – carry out safety inspections and risk analyses directly on the shop floor as well as implement improvement measures – advise, train and sensitize managers and employees – develop safety and emergency organization – advance safety projects and improvement initiatives independently \n• What you bring: specialist / in ASGS with federal government. Professional certificate or equivalent training Experience in occupational safety, ideally in the industrial environment Technical understanding in mechanical and plant engineering as well as experience with risk analysis Knowledge in explosion protection (ATEX) of advantage Hands-on-mentality, initiative and a structured, pragmatic working method Very good German and good English willingness to travel within Switzerland and driving licence Cat. B \n• What we offer you: Flexibility & Work-Life-Balance: Flexible working hours and hybrid working Learning & Development: Internal and external training offers, e.g. language training or our Beer Academy Team Spirit & Culture: Regular employee events, monthly company apos and joint celebrations Discounts & Extras: Attractive discounts, e.g. in our drink shop or in selected leisure and cultural offers Events & Experiences: Regular raffles of tickets for festivals, concerts and other events Health & well-being: Health and support offers for different life situations counts not only the concept, but above all the implementation! Interested? Then apply today.",
+        "de": "Arbeitsort: Chur oder Luzern mit Einsatz von 2-3 Tagen in Chur, Einsatzgebiet Logistik gesamte Schweiz Vertragsart: Unbefristet Arbeitspensum: Vollzeit Respekt, Genuss und Qualität aus Leidenschaft gehören zu unseren Kernwerten. Als Bierproduzent mit Brauereistandorten in Chur und Luzern sind wir ein Unternehmen von nationaler Bedeutung. Wir setzen auf einen Mix aus Tradition, Innovation und Kundennähe. Mit unseren Markenbieren tragen wir zur vielfältigen Schweizer Bierkultur bei. Du willst Arbeitssicherheit nicht nur planen, sondern aktiv gestalten und umsetzen? Bei HEINEKEN Switzerland übernimmst du eine vielseitige Hands-on-Funktion. Du entwickelst Sicherheitsstandards weiter, schaffst klare Strukturen und sorgst dafür, dass gesetzliche Vorgaben nicht nur auf dem Papier stehen, sondern im Arbeitsalltag gelebt werden. Was dich erwartet: Gesetzliche und interne Sicherheitsstandards aufbauen, implementieren und deren Einhaltung sicherstellen Bestehende Dokumentationen, Prozesse und Sicherheitskonzepte aufarbeiten und weiterentwickeln Sicherheitsbegehungen und Risikoanalysen direkt am Shopfloor durchführen sowie Verbesserungsmassnahmen umsetzen Führungskräfte und Mitarbeitende beraten, schulen und für Arbeitssicherheit sensibilisieren Sicherheits- und Notfallorganisation weiterentwickeln Sicherheitsprojekte und Verbesserungsinitiativen eigenständig vorantreiben Was du mitbringst: Spezialist/in ASGS mit eidg. Fachausweis oder gleichwertige Ausbildung Erfahrung in der Arbeitssicherheit, idealerweise im industriellen Umfeld Technisches Verständnis im Maschinen- und Anlagenbau sowie Erfahrung mit Risikoanalysen Kenntnisse im Explosionsschutz (ATEX) von Vorteil Hands-on-Mentalität, Eigeninitiative und eine strukturierte, pragmatische Arbeitsweise Sehr gute Deutsch- und gute Englischkenntnisse Reisebereitschaft innerhalb der Schweiz und Führerausweis Kat. B Was wir dir bieten: Flexibilität & Work-Life-Balance: Flexible Arbeitszeiten und hybrides Arbeiten Lernen & Entwicklung: Interne und externe Weiterbildungsangebote, z. B. Sprachtrainings oder unsere Beer Academy Teamspirit & Kultur: Regelmässige Mitarbeitendenanlässe, monatliche Firmenapéros und gemeinsame Feiern Vergünstigungen & Extras: Attraktive Vergünstigungen, z. B. in unserem Getränkeshop oder bei ausgewählten Freizeit- und Kulturangeboten Events & Erlebnisse: Regelmässige Verlosungen von Tickets für Festivals, Konzerte und weitere Events Gesundheit & Wohlbefinden: Gesundheits- und Unterstützungsangebote für verschiedene Lebenssituationen Bei uns zählt nicht nur das Konzept, sondern vor allem die Umsetzung! Interessiert? Dann bewirb dich noch heute.",
         "fr": "Lieu: Chur ou Lucerne avec utilisation de 2-3 jours à Chur, domaine d'application Logistique en Suisse Type de contrat: Charge de travail permanente: respect à temps plein, plaisir et qualité basés sur la passion sont parmi nos valeurs fondamentales. En tant que producteur de bière avec des sites de brasserie à Chur et Lucerne, nous sommes une entreprise d'importance nationale. Nous comptons sur un mélange de tradition, d'innovation et de proximité client. Avec nos bières de marque, nous contribuons à la diversité de la culture de la bière suisse. Voulez-vous non seulement planifier la sécurité au travail, mais aussi la concevoir et la mettre en œuvre activement? Chez HEINEKEN Suisse, vous prenez une fonction pratique polyvalente. Vous développez davantage les normes de sécurité, créez des structures claires et assurez que les exigences légales ne sont pas seulement sur papier, mais sont vécues dans le travail quotidien. À quoi s'attendre : Élaborer, mettre en œuvre et assurer le respect des normes de sécurité légales et internes – examiner et développer la documentation, les processus et les concepts de sécurité existants – effectuer des inspections de sécurité et des analyses de risques directement sur le marché ainsi que mettre en œuvre des mesures d'amélioration – conseiller, former et sensibiliser les gestionnaires et les employés – développer l'organisation de sécurité et d'urgence – faire avancer les projets de sécurité et les initiatives d'amélioration de façon indépendante Ce que vous apportez: spécialiste / dans ASGS avec le gouvernement fédéral. Certificat professionnel ou formation équivalente Expérience en matière de sécurité au travail, idéalement dans l'environnement industriel Compréhension technique en mécanique et en génie végétal ainsi qu'expérience en analyse des risques Connaissance en matière de protection contre les explosions (ATEX) d'avantage Hands-on-mentality, initiative et une méthode de travail structurée et pragmatique Très bonne volonté allemande et anglaise de voyager en Suisse et permis de conduire Cat. B Ce que nous vous offrons: Flexibilité & Work-Life-Balance: Flexibilité des horaires de travail et de travail hybride Apprentissage & Développement: Offres de formation interne et externe, par exemple la formation linguistique ou notre Beer Academy Team Spirit & Culture: événements réguliers pour les employés, apos mensuels de l'entreprise et célébrations conjointes Réductions & Extras: Réductions attractives, par exemple dans notre magasin de boissons ou dans certaines offres de loisirs et culturelles Evénements & Expériences: Raffles régulières de billets pour les festivals, concerts et autres événements Santé et bien-être : La santé et les offres de soutien pour différentes situations de vie comptent non seulement le concept, mais surtout l'implémentation ! Intéressé ? Faites votre demande aujourd'hui."
       },
       "location": "Luzern",
@@ -828,10 +828,24 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170632&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:21.007Z",
-      "needsRetranslation": true,
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "crawledAt": "2026-12-24T09:02:33.390Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-arbeitssicherheit-w-m-d-heineken-ch-luzern"
+        ],
+        "en": [
+          "spezialist-in-arbeitssicherheit-w-m-d-heineken-ch-luzern"
+        ],
+        "fr": [
+          "spezialist-in-arbeitssicherheit-w-m-d-heineken-ch-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "spezialist-in-arbeitssicherheit-w-m-d-heineken-ch-luzern"
+      ],
+      "firstSeenAt": "2026-12-23T21:47:21.007Z",
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -839,15 +853,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:47:21.007Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:47:21.007Z"
+      "validThrough": "2027-03-24T09:02:33.390Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "heineken-ch-3ed8481a3b74",
@@ -971,8 +984,8 @@
       ],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-09-10T23:22:07.997Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -980,8 +993,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },

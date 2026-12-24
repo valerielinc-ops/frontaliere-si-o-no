@@ -1,5 +1,30 @@
 import type { FaqHubEntry } from './types';
 import { BORDER_WAIT_CADENCE } from '../../scripts/lib/border-wait-cadence.mjs';
+import {
+  ARCOBALENO_ANNUAL_FROM_COMO_CHF as FROM_COMO,
+  ARCOBALENO_ANNUAL_SOURCE_URL,
+  ARCOBALENO_ANNUAL_ZONES_CHF as ZONES,
+  ARCOBALENO_COMPANY_PASS as COMPANY,
+  ARCOBALENO_COMPANY_SOURCE_URL,
+  ARCOBALENO_FARES_VALID_FROM,
+  ARCOBALENO_LUGANO_COMO,
+  ARCOBALENO_ZONES_SOURCE_URL,
+} from '../../services/arcobalenoFares';
+import { formatInteger, type SimulationFaqLocale } from '../../services/seo/simulationFaq';
+
+const FARES_FROM = ARCOBALENO_FARES_VALID_FROM.split('-').reverse().join('.');
+
+/** Cifre del listino Arcobaleno nel formato della lingua. */
+const fares = (locale: SimulationFaqLocale) => ({
+  oneZone: formatInteger(ZONES.adult.one, locale),
+  twoZones: formatInteger(ZONES.adult.two, locale),
+  network: formatInteger(ZONES.adult.allFromEight, locale),
+  youthOneZone: formatInteger(ZONES.youth.one, locale),
+  youthNetwork: formatInteger(ZONES.youth.allFromEight, locale),
+  comoChiasso: formatInteger(FROM_COMO.chiassoOrMendrisio, locale),
+  comoLugano: formatInteger(ARCOBALENO_LUGANO_COMO.annualCHF, locale),
+});
+const FARES = { it: fares('it'), en: fares('en'), de: fares('de'), fr: fares('fr') };
 
 /**
  * FAQ hub — category "trasporti" (AE-5, 10/100).
@@ -90,16 +115,17 @@ export const FAQ_trasporti: ReadonlyArray<FaqHubEntry> = [
     },
     answer: {
       it:
-        "L'AG (Generalabonnement) costa CHF 3.995 in 2ª classe adulto nel 2025 (comprese FFS, treni regionali, battelli, autopostali) [fonte: FFS, tariffe 2025]. Per un frontaliere Chiasso-Lugano il biglietto singolo costa CHF 13,80, quindi AG conviene oltre 289 tratte/anno (circa 145 giorni). L'alternativa più economica è l'abbonamento di tratta (Punto-a-Punto, CHF 1.850/anno Chiasso-Lugano) o lo «Step» multitratta. L'abbonamento metà-prezzo (CHF 190/anno) dimezza i biglietti singoli e conviene per viaggi occasionali. Per frontalieri italiani esiste il biglietto Ticino Ticket gratuito solo per turisti in albergo. Il datore di lavoro può rimborsare parzialmente l'abbonamento come indennità trasporto (esentasse se non supera il costo documentato).",
+        "L'AG (Generalabonnement, abbonamento generale) per adulti in 2ª classe costa CHF 4.095 all'anno con pagamento annuale, prezzi validi dal 13 dicembre 2026 (vale su FFS, treni regionali, battelli, autopostali) [fonte: FFS, sbb.ch, letto il 24 dicembre 2026]. Chi fa solo la tratta di lavoro confronti prima il prezzo con l'abbonamento di percorso (Punto-a-Punto) o multitratta («Step») per il proprio tragitto. L'abbonamento metà-prezzo (CHF 195 al primo acquisto, CHF 175 al rinnovo senza interruzione, per chi ha almeno 25 anni) dimezza i biglietti singoli e conviene per viaggi occasionali. Per frontalieri italiani esiste il biglietto Ticino Ticket gratuito solo per turisti in albergo. Il datore di lavoro può rimborsare parzialmente l'abbonamento come indennità trasporto (esentasse se non supera il costo documentato).",
       en:
-        "The GA (Generalabonnement) costs CHF 3,995 in 2nd class adult in 2025 (SBB, regional trains, boats, PostBus) [source: SBB 2025 fares]. For a Chiasso-Lugano commuter a single ticket is CHF 13.80, so the GA pays off beyond 289 trips/year (about 145 days). Cheaper alternatives: the Punto-a-Punto route pass (CHF 1,850/year Chiasso-Lugano) or the Step multi-route pass. The half-fare card (CHF 190/year) halves single tickets — good for occasional travel. The free Ticino Ticket is for hotel tourists only. The employer may partially reimburse the pass as a transport allowance (tax-free if documented).",
+        "The GA (Generalabonnement) costs CHF 4,095 per year in 2nd class for adults with annual payment, prices valid from 13 December 2026 (SBB, regional trains, boats, PostBus) [source: SBB, sbb.ch, read on 24 December 2026]. If you only travel your commute, first compare it with a point-to-point or Step multi-route pass for your own route. The half-fare card (CHF 195 on first purchase, CHF 175 on uninterrupted renewal, age 25 and over) halves single tickets — good for occasional travel. The free Ticino Ticket is for hotel tourists only. The employer may partially reimburse the pass as a transport allowance (tax-free if documented).",
       de:
-        "Das GA (Generalabonnement) kostet 2025 CHF 3'995 in der 2. Klasse Erwachsene (SBB, Regionalbahnen, Schiffe, Postauto) [Quelle: SBB Tarife 2025]. Pendler Chiasso-Lugano: Einzelticket CHF 13,80, GA rentiert ab 289 Fahrten/Jahr (ca. 145 Tagen). Günstigere Alternativen: Streckenabonnement (Punto-a-Punto, CHF 1'850/Jahr Chiasso-Lugano) oder Step. Halbtax-Abo (CHF 190/Jahr) halbiert Einzelbillette — gut für Gelegenheitsreisen. Das kostenlose Ticino Ticket ist nur für Hotelgäste. Der Arbeitgeber kann Teil erstatten (steuerfrei wenn belegt).",
+        "Das GA (Generalabonnement) kostet für Erwachsene in der 2. Klasse CHF 4'095 pro Jahr bei jährlicher Zahlung, Preise gültig ab 13. Dezember 2026 (SBB, Regionalbahnen, Schiffe, Postauto) [Quelle: SBB, sbb.ch, gelesen am 24. Dezember 2026]. Wer nur den Arbeitsweg fährt, vergleicht zuerst mit dem Streckenabonnement (Punto-a-Punto) oder Step für die eigene Strecke. Das Halbtax (CHF 195 beim ersten Kauf, CHF 175 bei Erneuerung ohne Unterbruch, ab 25 Jahren) halbiert Einzelbillette — gut für Gelegenheitsreisen. Das kostenlose Ticino Ticket ist nur für Hotelgäste. Der Arbeitgeber kann Teil erstatten (steuerfrei wenn belegt).",
       fr:
-        "L'AG (abonnement général) coûte CHF 3 995 en 2e classe adulte en 2025 (CFF, trains régionaux, bateaux, CarPostal) [source : CFF tarifs 2025]. Pour un pendulaire Chiasso-Lugano, billet simple CHF 13,80, l'AG est rentable au-delà de 289 trajets/an (~145 jours). Alternatives : abonnement de parcours (Punto-a-Punto, CHF 1 850/an Chiasso-Lugano) ou Step multi-parcours. L'AG demi-tarif (CHF 190/an) divise par deux les billets simples. Le Ticino Ticket gratuit est réservé aux touristes hôtels. L'employeur peut rembourser en partie (hors taxe si justifié).",
+        "L'AG (abonnement général) coûte CHF 4 095 par an en 2e classe pour les adultes avec paiement annuel, prix valables dès le 13 décembre 2026 (CFF, trains régionaux, bateaux, CarPostal) [source : CFF, sbb.ch, consulté le 24 décembre 2026]. Pour le seul trajet domicile-travail, comparez d'abord avec l'abonnement de parcours (Punto-a-Punto) ou Step pour votre propre trajet. L'abonnement demi-tarif (CHF 195 au premier achat, CHF 175 au renouvellement sans interruption, dès 25 ans) divise par deux les billets simples. Le Ticino Ticket gratuit est réservé aux touristes hôtels. L'employeur peut rembourser en partie (hors taxe si justifié).",
     },
     sources: [
-      'https://company.sbb.ch/it/',
+      'https://www.sbb.ch/en/offers/ga-travelcard-adults',
+      'https://www.sbb.ch/en/offers/half-fare-travelcard',
     ],
   },
   {
@@ -116,16 +142,17 @@ export const FAQ_trasporti: ReadonlyArray<FaqHubEntry> = [
     },
     answer: {
       it:
-        "Sì. La Rete dei parcheggi scambiatori (park&rail/park&ride) del Canton Ticino offre 12 strutture principali a Mendrisio, Chiasso, Balerna, Bellinzona, Lugano [fonte: TI.ch, mobilità]. Abbonamento annuale CHF 480 a Mendrisio FFS, CHF 720 a Lugano Cornaredo. Per carpooling la piattaforma ufficiale è Hitchhiker.ch (gratuita) e BlaBlaCar usata da frontalieri su tratte Como-Lugano, Varese-Lugano. Il datore di lavoro può organizzare navette aziendali (es. CSCS Manno, AlpTransit Bodio) e beneficiare di incentivi fiscali cantonali per la «mobilità aziendale». Dal 2026 il Cantone Ticino ha introdotto la «Tessera Mobilità Frontalieri» che dà sconti del 30% sugli abbonamenti Arcobaleno se l'orario di lavoro è compatibile con la riduzione del traffico di confine (piano Mobilità 2030).",
+        `Sì. La Rete dei parcheggi scambiatori (park&rail/park&ride) del Canton Ticino offre 12 strutture principali a Mendrisio, Chiasso, Balerna, Bellinzona, Lugano [fonte: TI.ch, mobilità]. Abbonamento annuale CHF 480 a Mendrisio FFS, CHF 720 a Lugano Cornaredo. Per carpooling la piattaforma ufficiale è Hitchhiker.ch (gratuita) e BlaBlaCar usata da frontalieri su tratte Como-Lugano, Varese-Lugano. Il datore di lavoro può organizzare navette aziendali (es. CSCS Manno, AlpTransit Bodio) e beneficiare di incentivi fiscali cantonali per la «mobilità aziendale». Per il trasporto pubblico esiste l'abbonamento Arcobaleno aziendale: se l'azienda ne ordina almeno ${COMPANY.minPasses} all'anno e paga almeno il ${COMPANY.employerMinPercent}% del prezzo, la comunità tariffale aggiunge un altro ${COMPANY.networkPercent}%.`,
       en:
-        "Yes. The Ticino cantonal park-and-ride network offers 12 main hubs in Mendrisio, Chiasso, Balerna, Bellinzona and Lugano [source: TI.ch, mobility]. Annual subscription CHF 480 at Mendrisio SBB, CHF 720 at Lugano Cornaredo. Official carpooling platform: Hitchhiker.ch (free) and BlaBlaCar on Como-Lugano and Varese-Lugano. The employer may run shuttles (e.g. CSCS Manno, AlpTransit Bodio) and benefit from cantonal tax incentives for corporate mobility. From 2026 Ticino introduced the «Cross-border Mobility Card» giving 30% off Arcobaleno subscriptions when work schedule matches border-traffic reduction goals (Mobility 2030 plan).",
+        `Yes. The Ticino cantonal park-and-ride network offers 12 main hubs in Mendrisio, Chiasso, Balerna, Bellinzona and Lugano [source: TI.ch, mobility]. Annual subscription CHF 480 at Mendrisio SBB, CHF 720 at Lugano Cornaredo. Official carpooling platform: Hitchhiker.ch (free) and BlaBlaCar on Como-Lugano and Varese-Lugano. The employer may run shuttles (e.g. CSCS Manno, AlpTransit Bodio) and benefit from cantonal tax incentives for corporate mobility. For public transport there is the Arcobaleno company pass: if the company orders at least ${COMPANY.minPasses} a year and pays at least ${COMPANY.employerMinPercent}% of the price, the fare network adds another ${COMPANY.networkPercent}%.`,
       de:
-        "Ja. Das Tessiner P&R-Netz bietet 12 Hauptstandorte in Mendrisio, Chiasso, Balerna, Bellinzona und Lugano [Quelle: TI.ch Mobilität]. Jahresabo CHF 480 in Mendrisio SBB, CHF 720 in Lugano Cornaredo. Offizielle Fahrgemeinschaftsplattform: Hitchhiker.ch (gratis) und BlaBlaCar auf Como-Lugano und Varese-Lugano. Arbeitgeber können Pendelbusse einsetzen (CSCS Manno, AlpTransit Bodio) und kantonale Steueranreize nutzen. Ab 2026 «Grenzgänger-Mobilitätskarte» mit 30 % Rabatt auf Arcobaleno-Abos bei Grenzverkehrsentlastung (Plan Mobilität 2030).",
+        `Ja. Das Tessiner P&R-Netz bietet 12 Hauptstandorte in Mendrisio, Chiasso, Balerna, Bellinzona und Lugano [Quelle: TI.ch Mobilität]. Jahresabo CHF 480 in Mendrisio SBB, CHF 720 in Lugano Cornaredo. Offizielle Fahrgemeinschaftsplattform: Hitchhiker.ch (gratis) und BlaBlaCar auf Como-Lugano und Varese-Lugano. Arbeitgeber können Pendelbusse einsetzen (CSCS Manno, AlpTransit Bodio) und kantonale Steueranreize nutzen. Für den öffentlichen Verkehr gibt es das Arcobaleno-Firmenabo: Bestellt der Betrieb mindestens ${COMPANY.minPasses} Abos im Jahr und zahlt mindestens ${COMPANY.employerMinPercent} % des Preises, übernimmt der Tarifverbund weitere ${COMPANY.networkPercent} %.`,
       fr:
-        "Oui. Le réseau tessinois de parcs-relais offre 12 sites principaux à Mendrisio, Chiasso, Balerna, Bellinzone et Lugano [source : TI.ch mobilité]. Abonnement annuel CHF 480 à Mendrisio CFF, CHF 720 à Lugano Cornaredo. Plateforme officielle de covoiturage : Hitchhiker.ch (gratuit) et BlaBlaCar sur Como-Lugano et Varese-Lugano. L'employeur peut organiser des navettes (CSCS Manno, AlpTransit Bodio) et bénéficier d'incitations fiscales cantonales. Dès 2026 la « Carte mobilité frontalière » offre 30 % de rabais sur les abonnements Arcobaleno (plan Mobilité 2030).",
+        `Oui. Le réseau tessinois de parcs-relais offre 12 sites principaux à Mendrisio, Chiasso, Balerna, Bellinzone et Lugano [source : TI.ch mobilité]. Abonnement annuel CHF 480 à Mendrisio CFF, CHF 720 à Lugano Cornaredo. Plateforme officielle de covoiturage : Hitchhiker.ch (gratuit) et BlaBlaCar sur Como-Lugano et Varese-Lugano. L'employeur peut organiser des navettes (CSCS Manno, AlpTransit Bodio) et bénéficier d'incitations fiscales cantonales. Pour les transports publics, il existe l'abonnement Arcobaleno d'entreprise : si l'entreprise en commande au moins ${COMPANY.minPasses} par an et paie au moins ${COMPANY.employerMinPercent} % du prix, la communauté tarifaire ajoute ${COMPANY.networkPercent} %.`,
     },
     sources: [
       'https://www4.ti.ch/dt/dstm/divisione',
+      ARCOBALENO_COMPANY_SOURCE_URL,
     ],
   },
   {
@@ -191,16 +218,19 @@ export const FAQ_trasporti: ReadonlyArray<FaqHubEntry> = [
     },
     answer: {
       it:
-        "Arcobaleno è la comunità tariffale integrata del Cantone Ticino e Moesano (Grigioni italiano) [fonte: arcobaleno.ch, comunicato tariffe 2025]. Permette di viaggiare su treni, bus, funicolari e battelli con un unico biglietto suddiviso in zone. Nel 2025 l'abbonamento annuale costa CHF 800 per 1 zona (es. Lugano città), CHF 1.370 per 2 zone, CHF 2.545 per la rete intera (Tutto Ticino). Per i frontalieri che arrivano in treno a Chiasso/Mendrisio e proseguono in zona Arcobaleno, l'abbonamento copre la tratta svizzera. Per giovani sotto i 26 anni esiste Binario 7 (CHF 490/anno tutta la rete). Il datore di lavoro può contribuire come indennità trasporto esentasse se giustificato. Arcobaleno è compatibile con AG e metà-prezzo FFS.",
+        `Arcobaleno è la comunità tariffale del Ticino e del Moesano: un solo abbonamento vale su tutti i mezzi che ne fanno parte, nelle zone che scegli [fonte: arcobaleno.ch, listino valido dal ${FARES_FROM}]. L'abbonamento annuale per adulti in 2a classe costa CHF ${FARES.it.oneZone} per 1 zona, CHF ${FARES.it.twoZones} per 2 zone e CHF ${FARES.it.network} da 8 zone in su, cioè per tutta la rete. Dai 6 ai 25 anni non compiuti costa CHF ${FARES.it.youthOneZone} per 1 zona e CHF ${FARES.it.youthNetwork} per tutta la rete. Questi prezzi valgono solo per la parte svizzera. Chi parte dall'Italia può prendere l'abbonamento transfrontaliero, valido anche sui treni regionali e suburbani di Trenord: da Como via Chiasso, per adulti in 2a classe, costa CHF ${FARES.it.comoChiasso} all'anno fino a Chiasso o Mendrisio e CHF ${FARES.it.comoLugano} fino a Lugano. Se la tua azienda aderisce all'abbonamento aziendale, paga almeno il ${COMPANY.employerMinPercent}% e la comunità tariffale aggiunge un altro ${COMPANY.networkPercent}%.`,
       en:
-        "Arcobaleno is the integrated tariff community of Canton Ticino and Moesano (Italian Grigioni) [source: arcobaleno.ch, 2025 tariffs]. It allows one ticket across trains, buses, funiculars and boats divided into zones. In 2025 the annual pass is CHF 800 for 1 zone (e.g. Lugano city), CHF 1,370 for 2 zones, CHF 2,545 for the full network (All Ticino). Cross-border workers arriving by train at Chiasso/Mendrisio and continuing in Arcobaleno can use it on the Swiss leg. Young people under 26 get Binario 7 (CHF 490/year entire network). The employer can reimburse as tax-free transport allowance if justified. Compatible with SBB GA and half-fare.",
+        `Arcobaleno is the fare network of Ticino and Moesano: a single pass covers all the services that belong to it, in the zones you choose [source: arcobaleno.ch, fares valid from ${FARES_FROM}]. The annual adult pass in 2nd class costs CHF ${FARES.en.oneZone} for 1 zone, CHF ${FARES.en.twoZones} for 2 zones and CHF ${FARES.en.network} from 8 zones up, which means the whole network. From age 6 until your 25th birthday it costs CHF ${FARES.en.youthOneZone} for 1 zone and CHF ${FARES.en.youthNetwork} for the whole network. These prices cover the Swiss part only. If you travel from Italy you can buy the cross-border pass, also valid on Trenord regional and suburban trains: from Como via Chiasso, for adults in 2nd class, it costs CHF ${FARES.en.comoChiasso} a year to Chiasso or Mendrisio and CHF ${FARES.en.comoLugano} to Lugano. If your company has joined the company pass scheme, it pays at least ${COMPANY.employerMinPercent}% and the fare network adds another ${COMPANY.networkPercent}%.`,
       de:
-        "Arcobaleno ist der integrierte Tarifverbund Tessin und Moesano (italienischsprachiges Graubünden) [Quelle: arcobaleno.ch Tarife 2025]. Ein Ticket für Bahn, Bus, Seilbahnen und Schiffe nach Zonen. 2025: Jahresabo CHF 800 für 1 Zone (z. B. Lugano Stadt), CHF 1'370 für 2 Zonen, CHF 2'545 Gesamtnetz (Tutto Ticino). Für Grenzgänger mit Zug bis Chiasso/Mendrisio und Weiterfahrt in der Zone Arcobaleno deckt das Abo die Schweizer Strecke. Jugendliche unter 26: Binario 7 (CHF 490/Jahr Gesamtnetz). Arbeitgeberbeitrag steuerfrei wenn belegt. Mit GA und Halbtax kombinierbar.",
+        `Arcobaleno ist der Tarifverbund des Tessins und des Moesano: Ein einziges Abo gilt in allen angeschlossenen Verkehrsmitteln in den gewählten Zonen [Quelle: arcobaleno.ch, Tarife gültig ab ${FARES_FROM}]. Das Jahresabo für Erwachsene in der 2. Klasse kostet CHF ${FARES.de.oneZone} für 1 Zone, CHF ${FARES.de.twoZones} für 2 Zonen und CHF ${FARES.de.network} ab 8 Zonen, also für das ganze Netz. Ab 6 Jahren und bis zum 25. Geburtstag kostet es CHF ${FARES.de.youthOneZone} für 1 Zone und CHF ${FARES.de.youthNetwork} für das ganze Netz. Diese Preise gelten nur für die Schweizer Strecke. Wer aus Italien anreist, kann das grenzüberschreitende Abo nehmen, das auch in den Regional- und S-Bahn-Zügen von Trenord gilt: Ab Como über Chiasso kostet es für Erwachsene in der 2. Klasse CHF ${FARES.de.comoChiasso} im Jahr bis Chiasso oder Mendrisio und CHF ${FARES.de.comoLugano} bis Lugano. Macht Ihr Betrieb beim Firmenabo mit, zahlt er mindestens ${COMPANY.employerMinPercent} % und der Tarifverbund weitere ${COMPANY.networkPercent} %.`,
       fr:
-        "Arcobaleno est la communauté tarifaire intégrée du Tessin et du Moesano (Grisons italophones) [source : arcobaleno.ch tarifs 2025]. Un seul billet pour trains, bus, funiculaires et bateaux par zones. En 2025 abonnement annuel CHF 800 pour 1 zone (Lugano ville), CHF 1 370 pour 2 zones, CHF 2 545 pour tout le réseau. Pour les frontaliers arrivant en train à Chiasso/Mendrisio puis zone Arcobaleno, l'abo couvre la partie suisse. Jeunes <26 ans : Binario 7 (CHF 490/an, tout le réseau). Contribution employeur exonérée si justifiée. Compatible AG et demi-tarif CFF.",
+        `Arcobaleno est la communauté tarifaire du Tessin et du Moesano : un seul abonnement est valable dans tous les transports qui en font partie, dans les zones choisies [source : arcobaleno.ch, tarifs valables dès le ${FARES_FROM}]. L'abonnement annuel adulte en 2e classe coûte CHF ${FARES.fr.oneZone} pour 1 zone, CHF ${FARES.fr.twoZones} pour 2 zones et CHF ${FARES.fr.network} dès 8 zones, c'est-à-dire pour tout le réseau. De 6 ans jusqu'à la veille des 25 ans, il coûte CHF ${FARES.fr.youthOneZone} pour 1 zone et CHF ${FARES.fr.youthNetwork} pour tout le réseau. Ces prix ne couvrent que la partie suisse. Au départ de l'Italie, il existe l'abonnement transfrontalier, valable aussi dans les trains régionaux et suburbains de Trenord : de Côme via Chiasso, pour un adulte en 2e classe, il coûte CHF ${FARES.fr.comoChiasso} par an jusqu'à Chiasso ou Mendrisio et CHF ${FARES.fr.comoLugano} jusqu'à Lugano. Si votre entreprise a adhéré à l'abonnement d'entreprise, elle paie au moins ${COMPANY.employerMinPercent} % et la communauté tarifaire ajoute ${COMPANY.networkPercent} %.`,
     },
+    sourcesCheckedAt: '2026-12-24',
     sources: [
-      'https://arcobaleno.ch/home',
+      ARCOBALENO_ZONES_SOURCE_URL,
+      ARCOBALENO_ANNUAL_SOURCE_URL,
+      ARCOBALENO_COMPANY_SOURCE_URL,
     ],
   },
   {

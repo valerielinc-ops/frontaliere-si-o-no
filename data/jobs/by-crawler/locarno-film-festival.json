@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "locarno-film-festival-b44815fefdda",
-      "slug": "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
+      "slug": "f-b-and-events-intern-locarno-locarno-film-festival-ch",
       "slugByLocale": {
-        "it": "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
-        "en": "f-object-object-b-and-internal-events-locarno-film-festival-locarno",
-        "de": "f-object-object-b-and-events-praktikant-locarno-film-festival-locarno",
-        "fr": "f-object-object-b-and-events-stagiaire-locarno-film-festival-locarno"
+        "it": "f-b-and-events-intern-locarno-locarno-film-festival-ch",
+        "en": "f-b-and-internal-events-locarno-film-festival-locarno",
+        "de": "f-b-and-events-praktikant-locarno-film-festival-locarno",
+        "fr": "f-b-and-events-stagiaire-locarno-film-festival-locarno"
       },
       "company": "Locarno Film Festival",
       "companyKey": "locarno-film-festival",
@@ -74,27 +74,36 @@
       "firstSeenAt": "2026-12-23T15:09:10.963Z",
       "previousSlugsByLocale": {
         "en": [
-          "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch"
+          "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
+          "f-object-object-b-and-internal-events-locarno-film-festival-locarno"
         ],
         "de": [
-          "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch"
+          "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
+          "f-object-object-b-and-events-praktikant-locarno-film-festival-locarno"
         ],
         "fr": [
+          "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
+          "f-object-object-b-and-events-stagiaire-locarno-film-festival-locarno"
+        ],
+        "it": [
           "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch"
         ]
       },
       "previousSlugs": [
-        "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch"
+        "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
+        "f-object-object-b-and-internal-events-locarno-film-festival-locarno",
+        "f-object-object-b-and-events-praktikant-locarno-film-festival-locarno",
+        "f-object-object-b-and-events-stagiaire-locarno-film-festival-locarno"
       ]
     },
     {
       "id": "locarno-film-festival-2df352dcdd03",
-      "slug": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
+      "slug": "website-digital-platforms-assistant-locarno-film-festival-locarno",
       "slugByLocale": {
-        "it": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
-        "en": "ob-ob-locarno-film-festival-locarno",
-        "de": "website-object-object-digital-platforms-assistent-locarno-film-festival-locarno",
-        "fr": "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno"
+        "it": "website-digital-platforms-assistant-locarno-film-festival-locarno",
+        "en": "website-digital-platforms-assistant-locarno-film-festival-locarno",
+        "de": "website-digital-platforms-assistent-locarno-film-festival-locarno",
+        "fr": "site-web-assistant-plateformes-numeriques-locarno-film-festival-locarno"
       },
       "company": "Locarno Film Festival",
       "companyKey": "locarno-film-festival",
@@ -161,30 +170,39 @@
       "previousSlugsByLocale": {
         "en": [
           "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
-          "ob-ob-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da-remoto"
+          "ob-ob-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da-remoto",
+          "ob-ob-locarno-film-festival-locarno"
         ],
         "fr": [
           "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
-          "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da"
+          "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da",
+          "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno"
         ],
         "de": [
+          "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
+          "website-object-object-digital-platforms-assistent-locarno-film-festival-locarno"
+        ],
+        "it": [
           "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro"
         ]
       },
       "previousSlugs": [
         "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
         "ob-ob-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da-remoto",
-        "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da"
+        "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da",
+        "ob-ob-locarno-film-festival-locarno",
+        "website-object-object-digital-platforms-assistent-locarno-film-festival-locarno",
+        "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno"
       ]
     },
     {
       "id": "locarno-film-festival-fffde5263eb5",
-      "slug": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno",
+      "slug": "public-affairs-coordinator-locarno-film-festival-locarno",
       "slugByLocale": {
-        "it": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno",
+        "it": "public-affairs-coordinator-locarno-film-festival-locarno",
         "en": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno",
-        "de": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno",
-        "fr": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno"
+        "de": "public-affairs-koordinator-locarno-film-festival-locarno",
+        "fr": "public-affairs-coordinateur-locarno-film-festival-locarno"
       },
       "company": "Locarno Film Festival",
       "companyKey": "locarno-film-festival",
@@ -247,7 +265,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T23:40:16.476Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T23:40:16.476Z"
+      "firstSeenAt": "2026-12-23T23:40:16.476Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno"
+        ],
+        "de": [
+          "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno"
+        ],
+        "fr": [
+          "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno"
+        ]
+      }
     }
   ]
 }

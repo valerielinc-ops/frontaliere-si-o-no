@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fhgr",
-  "assembledAt": "2026-12-23T23:15:12.839Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:18:40.027Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "fhgr-b96495651fa4",
@@ -34,7 +34,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/749/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:07.714Z",
+      "crawledAt": "2026-12-24T11:18:29.888Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -103,16 +103,16 @@
         "bauingenieur-in-fhgr-ch"
       ],
       "firstSeenAt": "2026-04-13T10:32:26.327Z",
-      "salaryMin": 48500,
-      "salaryMax": 89500,
+      "salaryMin": 51500,
+      "salaryMax": 83000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48500,
-          "maxValue": 89500,
+          "minValue": 51500,
+          "maxValue": 83000,
           "unitText": "YEAR"
         }
       },
@@ -130,7 +130,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:15:07.714Z",
+      "validThrough": "2027-01-23T11:18:29.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -139,7 +139,7 @@
       "slugByLocale": {
         "it": "responsabile-scientifico-a-di-progetto-tecnica-e-pratica-dei-media-fachhochschule-graubunden-chur",
         "en": "research-project-leader-technology-and-media-practice-fachhochschule-graubunden-chur",
-        "de": "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch",
+        "de": "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur",
         "fr": "chef-fe-de-projet-scientifique-technique-et-pratique-des-medias-fachhochschule-graubunden-chur"
       },
       "company": "Fachhochschule Graubünden",
@@ -164,7 +164,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/805/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:06.958Z",
+      "crawledAt": "2026-12-24T11:18:29.111Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -186,7 +186,7 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "de": [
-          "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur"
+          "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch"
         ],
         "it": [
           "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch",
@@ -207,16 +207,16 @@
         "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur"
       ],
       "firstSeenAt": "2026-11-03T09:52:12.722Z",
-      "salaryMin": 73000,
-      "salaryMax": 135000,
+      "salaryMin": 51500,
+      "salaryMax": 83000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 135000,
+          "minValue": 51500,
+          "maxValue": 83000,
           "unitText": "YEAR"
         }
       },
@@ -234,7 +234,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T23:15:06.958Z",
+      "validThrough": "2027-02-01T11:18:29.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -243,7 +243,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-scientifico-a-di-progetto-fachhochschule-graubunden-zurich",
         "en": "research-project-associate-fachhochschule-graubunden-zurich",
-        "de": "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch",
+        "de": "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
         "fr": "collaborateur-trice-scientifique-de-projet-fachhochschule-graubunden-zurich"
       },
       "company": "Fachhochschule Graubünden",
@@ -268,7 +268,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/831/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:06.180Z",
+      "crawledAt": "2026-12-24T11:18:28.351Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressCountry": "CH",
@@ -290,7 +290,7 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "de": [
-          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich"
+          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
         ],
         "it": [
           "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch-2",
@@ -311,23 +311,23 @@
         "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
         "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
       ],
-      "salaryMin": 63000,
-      "salaryMax": 116500,
+      "salaryMin": 65500,
+      "salaryMax": 106000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 116500,
+          "minValue": 65500,
+          "maxValue": 106000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T23:15:06.180Z",
+      "validThrough": "2027-03-24T11:18:28.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -336,7 +336,7 @@
       "slugByLocale": {
         "it": "docente-di-gestione-della-catena-di-approvvigionamento-e-gestione-dei-progetti-fachhochschule-graubunden-chur",
         "en": "lecturer-in-supply-chain-management-and-project-management-fachhochschule-graubunden-chur",
-        "de": "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch",
+        "de": "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur",
         "fr": "charge-e-de-cours-en-gestion-de-la-chaine-d-approvisionnement-et-en-gestion-de-projet-fachhochschule-graubunden-chur"
       },
       "company": "Fachhochschule Graubünden",
@@ -361,7 +361,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/823/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:05.369Z",
+      "crawledAt": "2026-12-24T11:18:27.560Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -383,7 +383,7 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "de": [
-          "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur"
+          "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch"
         ],
         "it": [
           "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch",
@@ -404,16 +404,16 @@
         "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur"
       ],
       "firstSeenAt": "2026-12-08T21:29:44.898Z",
-      "salaryMin": 48500,
-      "salaryMax": 89500,
+      "salaryMin": 51500,
+      "salaryMax": 83000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48500,
-          "maxValue": 89500,
+          "minValue": 51500,
+          "maxValue": 83000,
           "unitText": "YEAR"
         }
       },
@@ -431,7 +431,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T23:15:05.369Z",
+      "validThrough": "2027-03-09T11:18:27.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -440,7 +440,7 @@
       "slugByLocale": {
         "it": "assistente-organizzativo-a-formazione-continua-fachhochschule-graubunden-chur",
         "en": "organizational-assistant-continuing-education-fachhochschule-graubunden-chur",
-        "de": "organisationsassistenten-in-weiterbildung-fhgr-ch",
+        "de": "organisationsassistenten-in-weiterbildung-fachhochschule-graubunden-chur",
         "fr": "assistant-e-en-organisation-formation-continue-fachhochschule-graubunden-chur"
       },
       "company": "Fachhochschule Graubünden",
@@ -465,7 +465,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/824/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:04.537Z",
+      "crawledAt": "2026-12-24T11:18:27.051Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -509,7 +509,7 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "de": [
-          "organisationsassistenten-in-weiterbildung-fachhochschule-graubunden-chur"
+          "organisationsassistenten-in-weiterbildung-fhgr-ch"
         ],
         "it": [
           "organisationsassistenten-in-weiterbildung-fhgr-ch"
@@ -522,20 +522,19 @@
         ]
       },
       "previousSlugs": [
-        "organisationsassistenten-in-weiterbildung-fhgr-ch",
-        "organisationsassistenten-in-weiterbildung-fachhochschule-graubunden-chur"
+        "organisationsassistenten-in-weiterbildung-fhgr-ch"
       ],
       "firstSeenAt": "2026-12-15T10:06:03.159Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
@@ -553,7 +552,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T23:15:04.537Z",
+      "validThrough": "2027-03-15T11:18:27.051Z",
       "validThroughSource": "last-observed-window"
     }
   ]

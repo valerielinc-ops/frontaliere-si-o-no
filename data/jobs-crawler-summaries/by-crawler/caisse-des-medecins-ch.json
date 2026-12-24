@@ -1,7 +1,7 @@
 {
   "key": "caisse-des-medecins-ch",
   "label": "Caisse des médecins",
-  "generatedAt": "2026-12-23T23:34:06.286Z",
+  "generatedAt": "2026-12-24T11:08:05.576Z",
   "total": 1,
   "discovered": 2,
   "parsed": 1,
@@ -63,18 +63,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 14550,
-  "avgDurationMs": 14550,
+  "unchangedCount": 0,
+  "durationMs": 15423,
+  "avgDurationMs": 15423,
   "durationHistory": [
-    14550
+    15423
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "caisse-des-medecins-ch-04bfdad46a12",
       "slug": "senior-software-ingegnere-m-w-100-caisse-des-medecins-thonex",
@@ -87,7 +85,7 @@
       "url": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:34:03.496Z",
+      "crawledAt": "2026-12-24T11:08:01.999Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -104,13 +102,13 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/",
       "firstSeenAt": "2026-11-04T21:50:27.573Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 119500,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T23:34:03.496Z",
+      "validThrough": "2027-02-03T11:08:01.999Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -121,5 +119,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

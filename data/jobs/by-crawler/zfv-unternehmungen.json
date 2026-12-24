@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zfv-unternehmungen",
-  "assembledAt": "2026-12-23T22:40:48.757Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:29:18.375Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "zfv-unternehmungen-25fc15134bcb",
@@ -34,7 +34,7 @@
       "url": "https://jobs.zfv.ch/Junior-Kuechenchefin-de-j4824.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:34.907Z",
+      "crawledAt": "2026-12-24T10:29:00.585Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -70,7 +70,7 @@
       },
       "firstSeenAt": "2026-12-02T15:01:28.045Z",
       "salaryMin": 58000,
-      "salaryMax": 73000,
+      "salaryMax": 72000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -78,12 +78,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 58000,
-          "maxValue": 73000,
+          "maxValue": 72000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-27T22:40:34.907Z",
+      "validThrough": "2027-02-27T10:29:00.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://jobs.zfv.ch/Anlassleiterin-Stv-Chef-de-Service-de-j4825.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:34.781Z",
+      "crawledAt": "2026-12-24T10:29:00.462Z",
       "needsRetranslation": true,
       "addressLocality": "Luzern",
       "postalCode": "6003",
@@ -152,21 +152,21 @@
         ]
       },
       "firstSeenAt": "2026-12-05T09:32:24.177Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 104500,
+      "salaryMax": 168500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 104500,
+          "maxValue": 168500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-05T22:40:34.781Z",
+      "validThrough": "2027-03-05T10:29:00.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://jobs.zfv.ch/Apprentissage-2027-Cuisinire-Cuisinier-CFC-de-j4593.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:40:34.392Z",
+      "crawledAt": "2026-12-24T10:29:00.068Z",
       "addressLocality": "Renens",
       "postalCode": "1020",
       "streetAddress": "Rue de la Gare de triage 7",
@@ -250,7 +250,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:34.392Z",
+      "validThrough": "2027-01-23T10:29:00.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -284,7 +284,7 @@
       "url": "https://jobs.zfv.ch/Arbeitsversuch-Wiedereinstieg-ins-Berufsleben-de-j4756.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:33.983Z",
+      "crawledAt": "2026-12-24T10:28:59.658Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -319,7 +319,7 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:22:17.806Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -327,13 +327,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:40:33.983Z",
+      "validThrough": "2027-02-21T10:28:59.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -367,7 +367,7 @@
       "url": "https://jobs.zfv.ch/Bankett-und-Seminarleiterin-de-j4813.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:33.602Z",
+      "crawledAt": "2026-12-24T10:28:59.281Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -402,21 +402,21 @@
         ]
       },
       "firstSeenAt": "2026-11-25T09:19:57.284Z",
-      "salaryMin": 97500,
-      "salaryMax": 122500,
+      "salaryMin": 73500,
+      "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 122500,
+          "minValue": 73500,
+          "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:40:33.602Z",
+      "validThrough": "2027-02-23T10:28:59.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +450,7 @@
       "url": "https://jobs.zfv.ch/Bar-Mitarbeiterin-Studentische-Aushilfe-de-j4871.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:33.218Z",
+      "crawledAt": "2026-12-24T10:28:58.874Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -481,21 +481,21 @@
           "bar-mitarbeiter-in-studentische-aushilfe-zfv-unternehmungen-zurich"
         ]
       },
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:40:33.218Z",
+      "validThrough": "2027-03-18T10:28:58.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://jobs.zfv.ch/Betriebsassistentin-20-Administration-de-j4867.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:32.838Z",
+      "crawledAt": "2026-12-24T10:28:58.108Z",
       "needsRetranslation": true,
       "addressLocality": "Cham",
       "postalCode": "6330",
@@ -564,21 +564,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:25:05.542Z",
-      "salaryMin": 13900,
-      "salaryMax": 21200,
+      "salaryMin": 14400,
+      "salaryMax": 21500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 13900,
-          "maxValue": 21200,
+          "minValue": 14400,
+          "maxValue": 21500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:40:32.838Z",
+      "validThrough": "2027-03-17T10:28:58.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -612,7 +612,7 @@
       "url": "https://jobs.zfv.ch/Betriebsassistentin-60-80-de-j4771.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:32.462Z",
+      "crawledAt": "2026-12-24T10:28:57.718Z",
       "needsRetranslation": false,
       "addressLocality": "Murten",
       "postalCode": "3280",
@@ -654,7 +654,7 @@
         ]
       },
       "firstSeenAt": "2026-10-19T21:24:58.362Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -662,13 +662,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:32.462Z",
+      "validThrough": "2027-01-23T10:28:57.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -702,7 +702,7 @@
       "url": "https://jobs.zfv.ch/Betriebstournante-30-40-de-j4853.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:32.076Z",
+      "crawledAt": "2026-12-24T10:28:57.296Z",
       "needsRetranslation": true,
       "addressLocality": "Allschwil",
       "postalCode": "4123",
@@ -737,21 +737,21 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:33:15.029Z",
-      "salaryMin": 27000,
-      "salaryMax": 33800,
+      "salaryMin": 27400,
+      "salaryMax": 34200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 27000,
-          "maxValue": 33800,
+          "minValue": 27400,
+          "maxValue": 34200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:40:32.076Z",
+      "validThrough": "2027-03-15T10:28:57.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -785,7 +785,7 @@
       "url": "https://jobs.zfv.ch/Betriebstournante-50-de-j4852.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:31.699Z",
+      "crawledAt": "2026-12-24T10:28:56.912Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -822,7 +822,7 @@
         ]
       },
       "firstSeenAt": "2026-10-08T09:19:40.110Z",
-      "salaryMin": 36500,
+      "salaryMin": 36800,
       "salaryMax": 45800,
       "salarySource": "estimated",
       "baseSalary": {
@@ -830,13 +830,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 36500,
+          "minValue": 36800,
           "maxValue": 45800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:40:31.699Z",
+      "validThrough": "2027-03-15T10:28:56.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -870,7 +870,7 @@
       "url": "https://jobs.zfv.ch/Buffet-Mitarbeiterin-30-40-de-j4760.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:31.314Z",
+      "crawledAt": "2026-12-24T10:28:56.529Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Monbijoustrasse 74",
@@ -904,21 +904,21 @@
         ]
       },
       "firstSeenAt": "2026-10-23T09:20:40.953Z",
-      "salaryMin": 27400,
-      "salaryMax": 41600,
+      "salaryMin": 30000,
+      "salaryMax": 48200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 27400,
-          "maxValue": 41600,
+          "minValue": 30000,
+          "maxValue": 48200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:31.314Z",
+      "validThrough": "2027-01-23T10:28:56.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -952,7 +952,7 @@
       "url": "https://jobs.zfv.ch/Buffet-Mitarbeiterin-40-de-j4839.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:30.920Z",
+      "crawledAt": "2026-12-24T10:28:56.124Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Waldeggstrasse 51",
@@ -986,21 +986,21 @@
         ]
       },
       "firstSeenAt": "2026-11-12T21:33:36.579Z",
-      "salaryMin": 27400,
-      "salaryMax": 41600,
+      "salaryMin": 30000,
+      "salaryMax": 48200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 27400,
-          "maxValue": 41600,
+          "minValue": 30000,
+          "maxValue": 48200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:40:30.920Z",
+      "validThrough": "2027-02-10T10:28:56.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1068,22 +1068,24 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:11:16.339Z",
-      "salaryMin": 36800,
-      "salaryMax": 55800,
+      "salaryMin": 40300,
+      "salaryMax": 64800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 36800,
-          "maxValue": 55800,
+          "minValue": 40300,
+          "maxValue": 64800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-13T22:40:30.169Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T10:29:00.605Z"
     },
     {
       "id": "zfv-unternehmungen-b0bfa10064c9",
@@ -1116,7 +1118,7 @@
       "url": "https://jobs.zfv.ch/Catering-Mitarbeiterin-mit-Stv-Funktion-de-j4803.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:29.789Z",
+      "crawledAt": "2026-12-24T10:28:55.344Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -1153,21 +1155,21 @@
         ]
       },
       "firstSeenAt": "2026-11-19T09:49:05.677Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T22:40:29.789Z",
+      "validThrough": "2027-02-17T10:28:55.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1201,7 +1203,7 @@
       "url": "https://jobs.zfv.ch/Chef-de-Rang-50-60-de-j3840.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:29.409Z",
+      "crawledAt": "2026-12-24T10:28:54.954Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1249,21 +1251,21 @@
       "localeMismatchSuppressedLen": 2643,
       "retranslationAttempts": 4,
       "firstSeenAt": "2026-07-04T12:43:49.063Z",
-      "salaryMin": 58500,
-      "salaryMax": 73500,
+      "salaryMin": 44100,
+      "salaryMax": 54900,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58500,
-          "maxValue": 73500,
+          "minValue": 44100,
+          "maxValue": 54900,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:29.409Z",
+      "validThrough": "2027-01-23T10:28:54.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1297,7 +1299,7 @@
       "url": "https://jobs.zfv.ch/Chef-de-Rang-80-100-de-j4845.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:29.021Z",
+      "crawledAt": "2026-12-24T10:28:54.575Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1329,7 +1331,7 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:33:10.762Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1337,13 +1339,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T22:40:29.021Z",
+      "validThrough": "2027-03-13T10:28:54.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1377,7 +1379,7 @@
       "url": "https://jobs.zfv.ch/Chef-de-Service-de-j4600.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:28.641Z",
+      "crawledAt": "2026-12-24T10:28:54.195Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Orellistrasse 21",
@@ -1410,21 +1412,21 @@
           "chef-de-service-zfv-unternehmungen-zurich"
         ]
       },
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 110500,
+      "salaryMax": 178000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 110500,
+          "maxValue": 178000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:40:28.641Z",
+      "validThrough": "2027-02-09T10:28:54.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1458,7 +1460,7 @@
       "url": "https://jobs.zfv.ch/Cuisinier-re-fr-j4850.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:40:28.263Z",
+      "crawledAt": "2026-12-24T10:28:53.809Z",
       "needsRetranslation": false,
       "addressLocality": "Lausanne, Ecublens",
       "postalCode": "1003",
@@ -1495,21 +1497,21 @@
         ]
       },
       "firstSeenAt": "2026-10-13T09:25:14.531Z",
-      "salaryMin": 65500,
-      "salaryMax": 82500,
+      "salaryMin": 67500,
+      "salaryMax": 83500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 65500,
-          "maxValue": 82500,
+          "minValue": 67500,
+          "maxValue": 83500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-12T22:40:28.263Z",
+      "validThrough": "2027-03-12T10:28:53.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1543,7 +1545,7 @@
       "url": "https://jobs.zfv.ch/Digital-Platform-Managerin-de-j4858.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:27.846Z",
+      "crawledAt": "2026-12-24T10:28:53.396Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1575,21 +1577,21 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:33:09.595Z",
-      "salaryMin": 97500,
-      "salaryMax": 122500,
+      "salaryMin": 73500,
+      "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 122500,
+          "minValue": 73500,
+          "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:40:27.846Z",
+      "validThrough": "2027-03-10T10:28:53.396Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1623,7 +1625,7 @@
       "url": "https://jobs.zfv.ch/Director-Revenue-Distribution-de-j4854.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:27.458Z",
+      "crawledAt": "2026-12-24T10:28:53.000Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1644,21 +1646,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-16T23:33:09.203Z",
-      "salaryMin": 97500,
-      "salaryMax": 122500,
+      "salaryMin": 92000,
+      "salaryMax": 114000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 122500,
+          "minValue": 92000,
+          "maxValue": 114000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:40:27.458Z",
+      "validThrough": "2027-03-10T10:28:53.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1692,7 +1694,7 @@
       "url": "https://jobs.zfv.ch/Fachfraumann-Hotellerie-Hauswirtschaft-EFZ-Lehrstelle-2027-de-j4528.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:27.082Z",
+      "crawledAt": "2026-12-24T10:28:52.614Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Laupenstrasse 15",
@@ -1740,7 +1742,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:27.082Z",
+      "validThrough": "2027-01-23T10:28:52.614Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1764,18 +1766,17 @@
       },
       "description": "Dieser Arbeitsort umfasst ein öffentliches Selbstbedienungsrestaurant mit Free-Flow-Bereich und eine Cafeteria. Der Begegnungsort in Zürich schafft einen einladenden Treffpunkt für Mitarbeitende und externe Gäste. Unser Team begeistert hier jeden Tag durchschnittlich bis zu 600 Gäste mit einem vielseitigen Angebot – von täglich wechselnden Menüs über Snacks bis hin zu einem Brunch à discrétion am Wochenende. Bist du unser neues Teammitglied, welches uns als Hilfsköchin / Hilfskoch: per 01. Februar 2027 oder nach Vereinbarung unterstützt? Du arbeitest von Montag bis Sonntag im Schichtbetrieb. Die Arbeitszeiten variieren je nach Dienst: Frühdienst von 05:30 Uhr bis 14:30 Uhr, Mitteldienst von 10:00 Uhr bis 19:00 Uhr und Spätdienst von 13:00 Uhr bis 22:00 Uhr. Dein Aufgabenmenü:\n• Zubereitung diverser Sandwiches\n• Produktion der diversen Salate sowie die Betreuung des Salatbuffets\n• Mitarbeit in der kalten Küche\n• Mitarbeit bei der Zubereitung der warmen Speisen\n• Erstellung der Mise en place\n• Erledigung allgemeiner Aufräum- und Reinigungsaufgaben\n• Umsetzung der ZFV-Qualitäts- und Dienstleistungsstandards\n• Einhaltung sowie Umsetzung der Hygiene- und Arbeitssicherheitsrichtlinien Dein Erfolgsrezept:\n• Du bringst Erfahrung in der Produktion von warmen und kalten Speisen\n• Du arbeitest sauber, zuverlässig und sorgfältig und hast ein gutes Verständnis für Hygiene und Qualität\n• Du packst gerne mit an und arbeitest selbstständig sowie strukturiert\n• Du bist ein Teamplayer und unterstützt deine Kolleg:innen im Küchenalltag\n• Du bist flexibel, belastbar und behältst auch in hektischen Situationen den Überblick\n• Du verfügst über gute Deutschkenntnisse, um Arbeitsabläufe und Anweisungen sicher zu verstehen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 52'000 und CHF 55'900 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
       "descriptionByLocale": {
-        "it": "Dieser Arbeitsort umfasst ein öffentliches Selbstbedienungsrestaurant mit Free-Flow-Bereich und eine Cafeteria. Der Begegnungsort in Zürich schafft einen einladenden Treffpunkt für Mitarbeitende und externe Gäste. Unser Team begeistert hier jeden Tag durchschnittlich bis zu 600 Gäste mit einem vielseitigen Angebot – von täglich wechselnden Menüs über Snacks bis hin zu einem Brunch à discrétion am Wochenende. Bist du unser neues Teammitglied, welches uns als Hilfsköchin / Hilfskoch: per 01. Februar 2027 oder nach Vereinbarung unterstützt? Du arbeitest von Montag bis Sonntag im Schichtbetrieb. Die Arbeitszeiten variieren je nach Dienst: Frühdienst von 05:30 Uhr bis 14:30 Uhr, Mitteldienst von 10:00 Uhr bis 19:00 Uhr und Spätdienst von 13:00 Uhr bis 22:00 Uhr. Dein Aufgabenmenü:\n• Zubereitung diverser Sandwiches\n• Produktion der diversen Salate sowie die Betreuung des Salatbuffets\n• Mitarbeit in der kalten Küche\n• Mitarbeit bei der Zubereitung der warmen Speisen\n• Erstellung der Mise en place\n• Erledigung allgemeiner Aufräum- und Reinigungsaufgaben\n• Umsetzung der ZFV-Qualitäts- und Dienstleistungsstandards\n• Einhaltung sowie Umsetzung der Hygiene- und Arbeitssicherheitsrichtlinien Dein Erfolgsrezept:\n• Du bringst Erfahrung in der Produktion von warmen und kalten Speisen\n• Du arbeitest sauber, zuverlässig und sorgfältig und hast ein gutes Verständnis für Hygiene und Qualität\n• Du packst gerne mit an und arbeitest selbstständig sowie strukturiert\n• Du bist ein Teamplayer und unterstützt deine Kolleg:innen im Küchenalltag\n• Du bist flexibel, belastbar und behältst auch in hektischen Situationen den Überblick\n• Du verfügst über gute Deutschkenntnisse, um Arbeitsabläufe und Anweisungen sicher zu verstehen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 52'000 und CHF 55'900 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
-        "en": "Dieser Arbeitsort umfasst ein öffentliches Selbstbedienungsrestaurant mit Free-Flow-Bereich und eine Cafeteria. Der Begegnungsort in Zürich schafft einen einladenden Treffpunkt für Mitarbeitende und externe Gäste. Unser Team begeistert hier jeden Tag durchschnittlich bis zu 600 Gäste mit einem vielseitigen Angebot – von täglich wechselnden Menüs über Snacks bis hin zu einem Brunch à discrétion am Wochenende. Bist du unser neues Teammitglied, welches uns als Hilfsköchin / Hilfskoch: per 01. Februar 2027 oder nach Vereinbarung unterstützt? Du arbeitest von Montag bis Sonntag im Schichtbetrieb. Die Arbeitszeiten variieren je nach Dienst: Frühdienst von 05:30 Uhr bis 14:30 Uhr, Mitteldienst von 10:00 Uhr bis 19:00 Uhr und Spätdienst von 13:00 Uhr bis 22:00 Uhr. Dein Aufgabenmenü:\n• Zubereitung diverser Sandwiches\n• Produktion der diversen Salate sowie die Betreuung des Salatbuffets\n• Mitarbeit in der kalten Küche\n• Mitarbeit bei der Zubereitung der warmen Speisen\n• Erstellung der Mise en place\n• Erledigung allgemeiner Aufräum- und Reinigungsaufgaben\n• Umsetzung der ZFV-Qualitäts- und Dienstleistungsstandards\n• Einhaltung sowie Umsetzung der Hygiene- und Arbeitssicherheitsrichtlinien Dein Erfolgsrezept:\n• Du bringst Erfahrung in der Produktion von warmen und kalten Speisen\n• Du arbeitest sauber, zuverlässig und sorgfältig und hast ein gutes Verständnis für Hygiene und Qualität\n• Du packst gerne mit an und arbeitest selbstständig sowie strukturiert\n• Du bist ein Teamplayer und unterstützt deine Kolleg:innen im Küchenalltag\n• Du bist flexibel, belastbar und behältst auch in hektischen Situationen den Überblick\n• Du verfügst über gute Deutschkenntnisse, um Arbeitsabläufe und Anweisungen sicher zu verstehen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 52'000 und CHF 55'900 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
+        "it": "Questa sede di lavoro comprende un ristorante self-service pubblico con area free-flow e una caffetteria. Il luogo di incontro a Zurigo costituisce un punto di ritrovo accogliente per i collaboratori e gli ospiti esterni. Ogni giorno il nostro team delizia in media fino a 600 ospiti con un'offerta variegata, che spazia da menù che cambiano quotidianamente a snack, fino a un brunch à discrétion nei fine settimana. Sei tu il nostro nuovo membro del team che ci darà una mano come aiuto cuoca / aiuto cuoco: a partire dal 1° febbraio 2027 o secondo accordo? Lavorerai su turni dal lunedì alla domenica. Gli orari di lavoro variano a seconda del turno: turno mattutino dalle 05:30 alle 14:30, turno intermedio dalle 10:00 alle 19:00 e turno serale dalle 13:00 alle 22:00. Il tuo menù di mansioni:\n• Preparazione di vari panini\n• Preparazione delle diverse insalate e gestione del buffet delle insalate\n• Collaborazione nella cucina fredda\n• Collaborazione nella preparazione dei piatti caldi\n• Preparazione della mise en place\n• Svolgimento di mansioni generali di riordino e pulizia\n• Implementazione degli standard di qualità e di servizio ZFV\n• Rispetto e attuazione delle direttive in materia di igiene e sicurezza sul lavoro La tua ricetta per il successo:\n• Hai esperienza nella preparazione di piatti caldi e freddi\n• Lavori in modo pulito, affidabile e scrupoloso e hai una buona comprensione dell'igiene e della qualità\n• Ti piace rimboccarti le maniche e lavori in modo autonomo e strutturato\n• Sei un team player e supporti i tuoi colleghi nella quotidianità in cucina\n• Sei flessibile, resistente e mantieni una visione d'insieme anche in situazioni frenetiche\n• Hai una buona conoscenza del tedesco per comprendere con sicurezza le procedure di lavoro e le istruzioni Cosa ti offriamo: Creiamo team che si sostengono a vicenda e in cui tu ricevi sostegno. Lavoriamo insieme e puntiamo su tutto ciò che fa bene. Tra le altre cose, attribuiamo grande importanza alla trasparenza salariale e alla parità salariale. Per questa posizione, a seconda della tua esperienza e delle tue qualifiche, offriamo uno stipendio annuo compreso tra CHF 52'000 e CHF 55'900 (incl. 13. Salario mensile). Se desideri condividere con noi la tua passione per la gastronomia, saremo lieti di ricevere la tua candidatura online completa.",
+        "en": "This workplace includes a public self-service restaurant with a free-flow area and a cafeteria. The meeting place in Zurich provides an inviting spot for employees and external guests to gather. Every day, our team delights an average of up to 600 guests here with a diverse range of offerings – from menus that change daily to snacks and an all-you-can-eat brunch at the weekend. Are you our new team member who will support us as an assistant chef from 1st February 2027 or by arrangement? You will work shifts from Monday to Sunday. Working hours vary depending on the shift: early shift from 05:30 to 14:30, middle shift from 10:00 to 19:00 and late shift from 13:00 to 22:00. Your list of responsibilities:\n• Preparation of various sandwiches\n• Preparation of the various salads and management of the salad bar\n• Working in the cold kitchen\n• Assisting with the preparation of hot dishes\n• Preparing the mise en place\n• Carrying out general tidying and cleaning tasks\n• Implementation of ZFV quality and service standards\n• Compliance with and implementation of hygiene and occupational safety guidelines Your recipe for success:\n• You have experience in the production of hot and cold dishes\n• You work in a clean, reliable and careful manner and have a good understanding of hygiene and quality\n• You like to get stuck in and work independently and in a structured way\n• You are a team player and support your colleagues in their day-to-day work in the kitchen\n• You are flexible, resilient and keep an overview even in hectic situations\n• You have a good command of German, enabling you to confidently understand work processes and instructions. What we offer you: We create teams that support each other and in which you will be nurtured. We work together and focus on everything that is beneficial. Among other things, we attach great importance to pay transparency and equal pay. For this position, we offer an annual salary of between CHF 52,000 and CHF 55,900 (incl. 13th month's salary) for a full-time role, depending on your experience and qualifications. 13. Monthly salary). If you would like to share your passion for the catering industry with us, we look forward to receiving your complete online application.",
         "de": "Dieser Arbeitsort umfasst ein öffentliches Selbstbedienungsrestaurant mit Free-Flow-Bereich und eine Cafeteria. Der Begegnungsort in Zürich schafft einen einladenden Treffpunkt für Mitarbeitende und externe Gäste. Unser Team begeistert hier jeden Tag durchschnittlich bis zu 600 Gäste mit einem vielseitigen Angebot – von täglich wechselnden Menüs über Snacks bis hin zu einem Brunch à discrétion am Wochenende. Bist du unser neues Teammitglied, welches uns als Hilfsköchin / Hilfskoch: per 01. Februar 2027 oder nach Vereinbarung unterstützt? Du arbeitest von Montag bis Sonntag im Schichtbetrieb. Die Arbeitszeiten variieren je nach Dienst: Frühdienst von 05:30 Uhr bis 14:30 Uhr, Mitteldienst von 10:00 Uhr bis 19:00 Uhr und Spätdienst von 13:00 Uhr bis 22:00 Uhr. Dein Aufgabenmenü:\n• Zubereitung diverser Sandwiches\n• Produktion der diversen Salate sowie die Betreuung des Salatbuffets\n• Mitarbeit in der kalten Küche\n• Mitarbeit bei der Zubereitung der warmen Speisen\n• Erstellung der Mise en place\n• Erledigung allgemeiner Aufräum- und Reinigungsaufgaben\n• Umsetzung der ZFV-Qualitäts- und Dienstleistungsstandards\n• Einhaltung sowie Umsetzung der Hygiene- und Arbeitssicherheitsrichtlinien Dein Erfolgsrezept:\n• Du bringst Erfahrung in der Produktion von warmen und kalten Speisen\n• Du arbeitest sauber, zuverlässig und sorgfältig und hast ein gutes Verständnis für Hygiene und Qualität\n• Du packst gerne mit an und arbeitest selbstständig sowie strukturiert\n• Du bist ein Teamplayer und unterstützt deine Kolleg:innen im Küchenalltag\n• Du bist flexibel, belastbar und behältst auch in hektischen Situationen den Überblick\n• Du verfügst über gute Deutschkenntnisse, um Arbeitsabläufe und Anweisungen sicher zu verstehen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 52'000 und CHF 55'900 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
-        "fr": "Dieser Arbeitsort umfasst ein öffentliches Selbstbedienungsrestaurant mit Free-Flow-Bereich und eine Cafeteria. Der Begegnungsort in Zürich schafft einen einladenden Treffpunkt für Mitarbeitende und externe Gäste. Unser Team begeistert hier jeden Tag durchschnittlich bis zu 600 Gäste mit einem vielseitigen Angebot – von täglich wechselnden Menüs über Snacks bis hin zu einem Brunch à discrétion am Wochenende. Bist du unser neues Teammitglied, welches uns als Hilfsköchin / Hilfskoch: per 01. Februar 2027 oder nach Vereinbarung unterstützt? Du arbeitest von Montag bis Sonntag im Schichtbetrieb. Die Arbeitszeiten variieren je nach Dienst: Frühdienst von 05:30 Uhr bis 14:30 Uhr, Mitteldienst von 10:00 Uhr bis 19:00 Uhr und Spätdienst von 13:00 Uhr bis 22:00 Uhr. Dein Aufgabenmenü:\n• Zubereitung diverser Sandwiches\n• Produktion der diversen Salate sowie die Betreuung des Salatbuffets\n• Mitarbeit in der kalten Küche\n• Mitarbeit bei der Zubereitung der warmen Speisen\n• Erstellung der Mise en place\n• Erledigung allgemeiner Aufräum- und Reinigungsaufgaben\n• Umsetzung der ZFV-Qualitäts- und Dienstleistungsstandards\n• Einhaltung sowie Umsetzung der Hygiene- und Arbeitssicherheitsrichtlinien Dein Erfolgsrezept:\n• Du bringst Erfahrung in der Produktion von warmen und kalten Speisen\n• Du arbeitest sauber, zuverlässig und sorgfältig und hast ein gutes Verständnis für Hygiene und Qualität\n• Du packst gerne mit an und arbeitest selbstständig sowie strukturiert\n• Du bist ein Teamplayer und unterstützt deine Kolleg:innen im Küchenalltag\n• Du bist flexibel, belastbar und behältst auch in hektischen Situationen den Überblick\n• Du verfügst über gute Deutschkenntnisse, um Arbeitsabläufe und Anweisungen sicher zu verstehen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 52'000 und CHF 55'900 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung."
+        "fr": "Ce lieu de travail comprend un restaurant self-service public avec un espace free-flow et une cafétéria. Le lieu de rencontre à Zurich offre un espace accueillant où les collaborateurs et les invités externes peuvent se réunir. Chaque jour, notre équipe enchante en moyenne jusqu’à 600 clients avec une offre variée : des menus qui changent tous les jours aux en-cas, en passant par un brunch à discrétion le week-end. Es-tu notre nouveau membre de l’équipe qui nous assistera en tant qu’aide-cuisinier/aide-cuisinière : à partir du 1er février 2027 ou à une date à convenir ? Tu travailleras du lundi au dimanche en travail posté. Les horaires de travail varient en fonction du service : service du matin de 5 h 30 à 14 h 30, service de milieu de journée de 10 h 00 à 19 h 00 et service du soir de 13 h 00 à 22 h 00. Ton menu de tâches :\n• Préparation de divers sandwichs\n• Préparation des différentes salades et gestion du buffet de salades\n• Collaboration en cuisine froide\n• Participation à la préparation des plats chauds\n• Préparation de la mise en place\n• Exécution des tâches générales de rangement et de nettoyage\n• Mise en œuvre des normes de qualité et de service de ZFV\n• Respect et mise en œuvre des directives en matière d’hygiène et de sécurité au travail Ta recette du succès :\n• Tu as de l’expérience dans la préparation de plats chauds et froids\n• Tu travailles de manière propre, fiable et soignée et tu as une bonne compréhension de l’hygiène et de la qualité\n• Tu aimes te retrousser les manches et travailler de manière autonome et structurée\n• Tu as l’esprit d’équipe et tu aides tes collègues dans leur travail quotidien en cuisine\n• Tu es flexible, résistant(e) et tu gardes une vue d’ensemble même dans des situations mouvementées\n• Tu as de bonnes connaissances de l’allemand pour bien comprendre les processus de travail et les instructions Ce que nous t’offrons : Nous constituons des équipes qui se soutiennent mutuellement et au sein desquelles tu seras encouragé(e). Nous travaillons ensemble et misons sur tout ce qui est positif. Entre autres, nous attachons une grande importance à la transparence salariale et à l’égalité salariale. Pour ce poste, nous proposons, pour un taux d’occupation de 100 %, un salaire annuel compris entre 52 000 CHF et 55 900 CHF (y compris. 13. Salaire mensuel). Si tu souhaites partager ta passion pour la gastronomie avec nous, nous attendons avec impatience ta candidature complète en ligne."
       },
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://jobs.zfv.ch/Hilfskoechin-Hilfskoch-de-j4849.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:26.676Z",
-      "needsRetranslation": true,
+      "crawledAt": "2026-12-24T10:28:52.197Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Museumstrasse 1 / 3. Stock",
@@ -1809,7 +1810,7 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:33:08.391Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1817,13 +1818,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T22:40:26.676Z",
+      "validThrough": "2027-03-13T10:28:52.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1857,7 +1858,7 @@
       "url": "https://jobs.zfv.ch/Hilfskoechin-Hilfskoch-80-100-4-Tage-pro-Woche-de-j4837.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:26.300Z",
+      "crawledAt": "2026-12-24T10:28:51.809Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -1892,7 +1893,7 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:33:07.997Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1900,13 +1901,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:40:26.300Z",
+      "validThrough": "2027-03-09T10:28:51.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1940,7 +1941,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-de-j4847.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:25.918Z",
+      "crawledAt": "2026-12-24T10:28:51.426Z",
       "needsRetranslation": true,
       "addressLocality": "Winterthur",
       "postalCode": "8400",
@@ -1974,7 +1975,7 @@
           "kochin-koch-zfv-unternehmungen-winterthur"
         ]
       },
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1982,13 +1983,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T22:40:25.918Z",
+      "validThrough": "2027-03-13T10:28:51.426Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2022,7 +2023,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-de-j4848.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:25.168Z",
+      "crawledAt": "2026-12-24T10:28:50.655Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2063,7 +2064,7 @@
         ]
       },
       "firstSeenAt": "2026-07-30T22:12:46.008Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2071,13 +2072,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:40:25.168Z",
+      "validThrough": "2027-02-09T10:28:50.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2111,7 +2112,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-de-j4821.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:24.780Z",
+      "crawledAt": "2026-12-24T10:28:50.259Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -2146,7 +2147,7 @@
         ]
       },
       "firstSeenAt": "2026-11-19T09:48:57.969Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2154,13 +2155,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T22:40:24.780Z",
+      "validThrough": "2027-02-17T10:28:50.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2187,7 +2188,7 @@
         "it": "Il ristorante Generali di Adliswil comprende il ristorante 'Al Leone' e una mensa con un totale di oltre 400 posti a sedere. Oltre 450 ospiti vengono serviti ogni giorno nel ristorante. Inoltre, su richiesta viene fornita anche un catering individuale. Fedele alla filosofia ZFV, il cibo fresco viene cucinato in loco utilizzando prodotti regionali e ecologicamente ragionevoli e commercializzati equamente. Sei il nostro nuovo membro del team che ci supporta come chef: immediatamente o su accordo? Con noi non c'è orario di stanza né detrazione del pasto. La tua area di responsabilità:\n• Creazione della Mise en Place sull'elemento assegnato\n• Produzione di cibo all'oggetto assegnato (Entremetier, Gardemanger, Saucier, ecc.)\n• Garantire il rifornimento nelle linee del menu\n• Rigenerazione / impiattamento dei menù durante il servizio a pranzo\n• Contribuendo a catering, aperitivi e occasioni speciali\n• Ricevere merci e gestire il magazzino\n• Contribuire con idee per il design del menu\n• Garantire pulizia e ordine all'articolo assegnato\n• Completamento dei compiti generali di pulizia e pulizia\n• Implementazione degli standard di qualità e di servizio ZFV I tuoi punti di forza:\n• Una formazione professionale completata come chef: EFZ\n• 2-4 anni di esperienza professionale in cucina\n• Gioia in cucina e un alto livello di qualità e presentazione\n• Spirito di squadra e un modo di lavorare affidabile e indipendente\n• Orientamento al cliente e disponibilità ad adattarsi a nuove situazioni\n• Apertura a nuove idee e gioia nello sviluppare le proprie competenze professionali\n• Buone competenze orali e scritte in tedesco Con noi scoprirai: creiamo team che si sostengono a vicenda e nei quali vieni promosso. Lavoriamo insieme e ci concentriamo su tutto ciò che fa del bene. Tra le altre cose, attribuiamo grande importanza alla trasparenza salariale e alla parità salariale. Per questa posizione, con un carico di lavoro del 100%, a seconda della tua esperienza e delle tue qualifiche, offriamo uno stipendio annuo compreso tra CHF 56.000 e CHF 60.000 (incl. 13. Stipendio mensile). Se desideri condividere con noi la tua passione per la gastronomia, non vediamo l'ora di ricevere la tua candidatura online completa.",
         "en": "The Generali Restaurant in Adliswil consists of the restaurant 'Al Leone' as well as a cafeteria with a total of over 400 seats. Over 450 guests are served daily in the restaurant. In addition, individual catering is also provided upon request. True to the ZFV philosophy, fresh food is cooked on site using regional as well as ecologically sensibly produced and fairly traded food. Are you our new team member who supports us as a chef: immediately or by arrangement? With us, there is no room hour and no meal deduction. Your area of responsibility:\n• Creation of the Mise en Place on the assigned item\n• Production of food at the assigned item (Entremetier, Gardemanger, Saucier, etc.)\n• Ensuring replenishment at the menu lines\n• Regeneration / plating of menus during lunch service\n• Contributing to catering, aperitifs, and special occasions\n• Receiving goods and managing the warehouse\n• Contributing ideas for menu design\n• Ensuring cleanliness and order at the assigned item\n• Completion of general tidying and cleaning tasks\n• Implementation of ZFV quality and service standards Your strengths:\n• A completed vocational training as a chef: EFZ\n• 2-4 years of professional experience in the kitchen\n• Joy in cooking and a high standard of quality and presentation\n• Team spirit and a reliable, independent way of working\n• Customer orientation and willingness to adapt to new situations\n• Openness to new ideas and joy in developing your professional skills\n• Good oral and written German skills With us, you will find: We create teams that support each other and in which you are promoted. We work together and focus on everything that does good. Among other things, we place great importance on pay transparency and equal pay. For this position, with a 100% workload, depending on your experience and qualifications, we offer an annual salary between CHF 56,000 and CHF 60,000 (incl. 13. Monthly salary). If you would like to share your passion for gastronomy with us, we look forward to receiving your complete online application.",
         "de": "Das Generali Restaurant in Adliswil besteht aus dem Restaurant «Al Leone» sowie aus einer Cafeteria mit insgesamt über 400 Sitzplätzen. Täglich werden im Restaurant über 450 Gäste verpflegt. Zudem werden auf Anfrage auch individuelle Caterings durchgeführt. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Köchin / Koch: per sofort oder nach Vereinbarung unterstützt? Bei uns gibt es keine Zimmerstunde und auch keinen Verpflegungsabzug. Dein Wirkungsbereich:\n• Erstellung der Mise en Place auf dem zugeteilten Posten\n• Produktion der Speisen auf dem zugeteilten Posten (Entremetier, Gardemanger, Saucier etc.)\n• Sicherstellung des Nachschubs an den Menülinien\n• Regenerierung / Anrichten der Menüs während dem Mittagsservice\n• Mitarbeiten bei Caterings, Apéros und Spezialanlässen\n• Warenannahme und Bewirtschaften des Lagers\n• Einbringen von Ideen für die Menügestaltung\n• Sicherstellung der Sauberkeit und Ordnung auf zugeteiltem Posten\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung der ZFV-Qualitäts- und Dienstleistungsstandards Deine Stärken:\n• Eine abgeschlossene Berufsausbildung als Köchin / Koch: EFZ\n• 2-4 Jahre Berufserfahrung in der Küche\n• Freude am Kochen und einen hohen Anspruch an Qualität und Präsentation\n• Teamgeist und eine zuverlässige, selbstständige Arbeitsweise\n• Kundenorientierung und die Bereitschaft, dich auf neue Situationen einzustellen\n• Offenheit für neue Ideen und Freude daran, dich fachlich weiterzuentwickeln\n• Gute mündliche und schriftliche Deutschkenntnisse Bei uns findest du: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 56'000 und CHF 60'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Passion für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
-        "fr": "Das Generali Restaurant in Adliswil besteht aus dem Restaurant «Al Leone» sowie aus einer Cafeteria mit insgesamt über 400 Sitzplätzen. Täglich werden im Restaurant über 450 Gäste verpflegt. Zudem werden auf Anfrage auch individuelle Caterings durchgeführt. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Köchin / Koch: per sofort oder nach Vereinbarung unterstützt? Bei uns gibt es keine Zimmerstunde und auch keinen Verpflegungsabzug. Dein Wirkungsbereich:\n• Erstellung der Mise en Place auf dem zugeteilten Posten\n• Produktion der Speisen auf dem zugeteilten Posten (Entremetier, Gardemanger, Saucier etc.)\n• Sicherstellung des Nachschubs an den Menülinien\n• Regenerierung / Anrichten der Menüs während dem Mittagsservice\n• Mitarbeiten bei Caterings, Apéros und Spezialanlässen\n• Warenannahme und Bewirtschaften des Lagers\n• Einbringen von Ideen für die Menügestaltung\n• Sicherstellung der Sauberkeit und Ordnung auf zugeteiltem Posten\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung der ZFV-Qualitäts- und Dienstleistungsstandards Deine Stärken:\n• Eine abgeschlossene Berufsausbildung als Köchin / Koch: EFZ\n• 2-4 Jahre Berufserfahrung in der Küche\n• Freude am Kochen und einen hohen Anspruch an Qualität und Präsentation\n• Teamgeist und eine zuverlässige, selbstständige Arbeitsweise\n• Kundenorientierung und die Bereitschaft, dich auf neue Situationen einzustellen\n• Offenheit für neue Ideen und Freude daran, dich fachlich weiterzuentwickeln\n• Gute mündliche und schriftliche Deutschkenntnisse Bei uns findest du: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 56'000 und CHF 60'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Passion für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung."
+        "fr": "Le restaurant Generali à Adliswil se compose du restaurant « Al Leone » ainsi que d’une cafétéria comptant au total plus de 400 places assises. Plus de 450 clients sont servis chaque jour au restaurant. De plus, des services de traiteur individuels sont également proposés sur demande. Fidèle à la philosophie de ZFV, les plats sont préparés sur place avec des produits régionaux, issus d’une production respectueuse de l’environnement et du commerce équitable. Es-tu notre nouveau membre d’équipe qui nous assistera en tant que cuisinière/cuisinier : dès maintenant ou selon entente ? Chez nous, il n’y a pas d’heure de chambre ni de retenue pour les repas. Ton domaine d’activité :\n• Préparation de la mise en place au poste attribué\n• Préparation des plats au poste attribué (entremetier, garde-manger, saucier, etc.)\n• Assurer l’approvisionnement des lignes de menu\n• Régénération / dressage des menus pendant le service du midi\n• Participer à des services de traiteur, des apéritifs et des événements spéciaux\n• Réception des marchandises et gestion de l’entrepôt\n• Apport d’idées pour la conception des menus\n• Assurer la propreté et l’ordre sur le poste attribué\n• Exécution des travaux généraux de rangement et de nettoyage\n• Mise en œuvre des normes de qualité et de service de ZFV Tes points forts :\n• Une formation professionnelle complète de cuisinière/cuisinier : CFC\n• 2 à 4 ans d’expérience professionnelle en cuisine\n• Plaisir de cuisiner et exigences élevées en matière de qualité et de présentation\n• Esprit d’équipe et méthode de travail fiable et autonome\n• Orientation client et volonté de t’adapter à de nouvelles situations\n• Ouverture aux nouvelles idées et plaisir à se perfectionner professionnellement\n• Bonnes connaissances orales et écrites de l’allemand Chez nous, tu trouveras : Nous constituons des équipes qui se soutiennent mutuellement et au sein desquelles tu seras encouragé(e). Nous travaillons ensemble et misons sur tout ce qui est positif. Entre autres choses, nous attachons une grande importance à la transparence salariale et à l’égalité salariale. Pour ce poste, nous proposons, pour un taux d’occupation de 100 %, un salaire annuel compris entre 56 000 CHF et 60 000 CHF (y compris. 13. Salaire mensuel). Si tu souhaites partager ta passion pour la gastronomie avec nous, nous nous réjouissons de recevoir ta candidature complète en ligne."
       },
       "location": "Adliswil",
       "canton": "ZH",
@@ -2195,7 +2196,6 @@
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
       "crawledAt": "2026-12-23T22:40:24.401Z",
-      "needsRetranslation": true,
       "addressLocality": "Adliswil",
       "postalCode": "8134",
       "streetAddress": "Soodmattenstrasse 2 / 4 / 10",
@@ -2229,7 +2229,7 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:33:05.270Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2237,14 +2237,16 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-13T22:40:24.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T10:29:00.605Z"
     },
     {
       "id": "zfv-unternehmungen-e94702d1946b",
@@ -2277,7 +2279,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Chef-de-Partie-80-de-j4828.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:24.018Z",
+      "crawledAt": "2026-12-24T10:28:49.883Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2312,21 +2314,21 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:33:04.869Z",
-      "salaryMin": 78000,
-      "salaryMax": 98000,
+      "salaryMin": 73600,
+      "salaryMax": 91200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 78000,
-          "maxValue": 98000,
+          "minValue": 73600,
+          "maxValue": 91200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:40:24.018Z",
+      "validThrough": "2027-03-17T10:28:49.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2360,7 +2362,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-100-4-Tage-pro-Woche-de-j4827.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:23.641Z",
+      "crawledAt": "2026-12-24T10:28:49.479Z",
       "needsRetranslation": false,
       "addressLocality": "Baden",
       "postalCode": "5400",
@@ -2395,21 +2397,21 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:21:13.440Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T22:40:23.641Z",
+      "validThrough": "2027-03-08T10:28:49.479Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2443,7 +2445,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-100-befristet-de-j4823.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:23.258Z",
+      "crawledAt": "2026-12-24T10:28:49.101Z",
       "needsRetranslation": true,
       "addressLocality": "Baden",
       "postalCode": "5400",
@@ -2478,21 +2480,21 @@
         ]
       },
       "firstSeenAt": "2026-12-04T09:29:00.400Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:40:23.258Z",
+      "validThrough": "2027-03-04T10:28:49.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2526,7 +2528,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-60-de-j4730.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:22.865Z",
+      "crawledAt": "2026-12-24T10:28:48.704Z",
       "needsRetranslation": false,
       "addressLocality": "Baden",
       "postalCode": "5400",
@@ -2572,28 +2574,28 @@
         ]
       },
       "firstSeenAt": "2026-09-22T00:05:09.436Z",
-      "salaryMin": 40500,
-      "salaryMax": 50700,
+      "salaryMin": 41100,
+      "salaryMax": 51300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 40500,
-          "maxValue": 50700,
+          "minValue": 41100,
+          "maxValue": 51300,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:22.865Z",
+      "validThrough": "2027-01-23T10:28:48.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "zfv-unternehmungen-722dc90d5489",
-      "slug": "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
+      "slug": "cucinare-cucinare-80-100-zfv-unternehmungen-bern-1e6ffb1b14",
       "slugByLocale": {
-        "it": "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
+        "it": "cucinare-cucinare-80-100-zfv-unternehmungen-bern-1e6ffb1b14",
         "en": "cook-cook-80-100-zfv-unternehmungen-bern",
         "de": "kochin-koch-80-100-zfv-unternehmungen-bern",
         "fr": "cuisiniere-80-100-zfv-unternehmungen-bern"
@@ -2641,21 +2643,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "kochin-koch-80-100-zfv-unternehmungen-bern"
+        "kochin-koch-80-100-zfv-unternehmungen-bern",
+        "cucinare-cucinare-80-100-zfv-unternehmungen-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "kochin-koch-80-100-zfv-unternehmungen-bern"
+          "kochin-koch-80-100-zfv-unternehmungen-bern",
+          "cucinare-cucinare-80-100-zfv-unternehmungen-bern"
         ],
         "en": [
+          "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
           "kochin-koch-80-100-zfv-unternehmungen-bern"
         ],
         "fr": [
+          "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
           "kochin-koch-80-100-zfv-unternehmungen-bern"
+        ],
+        "de": [
+          "cucinare-cucinare-80-100-zfv-unternehmungen-bern"
         ]
       },
       "firstSeenAt": "2026-12-16T23:33:02.557Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2663,14 +2672,16 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T22:40:22.480Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T10:29:00.605Z"
     },
     {
       "id": "zfv-unternehmungen-7c1b9b755dd9",
@@ -2703,7 +2714,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-80-100-4-Tage-pro-Woche-de-j4836.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:21.724Z",
+      "crawledAt": "2026-12-24T10:28:47.906Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -2738,7 +2749,7 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:33:01.361Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2746,13 +2757,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:40:21.724Z",
+      "validThrough": "2027-03-09T10:28:47.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2786,7 +2797,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Chef-de-Partie-de-j4863.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:21.352Z",
+      "crawledAt": "2026-12-24T10:28:47.528Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2807,7 +2818,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-22T10:49:55.851Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2815,13 +2826,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:40:21.352Z",
+      "validThrough": "2027-03-22T10:28:47.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2855,7 +2866,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Chef-de-Partie-de-j4814.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:20.964Z",
+      "crawledAt": "2026-12-24T10:28:47.143Z",
       "needsRetranslation": false,
       "addressLocality": "Luzern",
       "postalCode": "6003",
@@ -2876,7 +2887,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-07-04T12:43:58.994Z",
-      "salaryMin": 69000,
+      "salaryMin": 69500,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2884,13 +2895,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69000,
+          "minValue": 69500,
           "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:20.964Z",
+      "validThrough": "2027-01-23T10:28:47.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2924,7 +2935,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Chef-de-Partie-de-j4795.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:20.354Z",
+      "crawledAt": "2026-12-24T10:28:46.763Z",
       "needsRetranslation": false,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -2945,7 +2956,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-12T21:33:23.972Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2953,13 +2964,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:40:20.354Z",
+      "validThrough": "2027-02-10T10:28:46.763Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2993,7 +3004,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Pizzaiola-Pizzaiolo-80-de-j4817.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:19.589Z",
+      "crawledAt": "2026-12-24T10:28:45.811Z",
       "needsRetranslation": true,
       "addressLocality": "Cham",
       "postalCode": "6330",
@@ -3028,7 +3039,7 @@
         ]
       },
       "firstSeenAt": "2026-11-27T09:20:48.253Z",
-      "salaryMin": 55200,
+      "salaryMin": 55600,
       "salaryMax": 69200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3036,13 +3047,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55200,
+          "minValue": 55600,
           "maxValue": 69200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:40:19.589Z",
+      "validThrough": "2027-02-25T10:28:45.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3076,7 +3087,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4735.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:19.214Z",
+      "crawledAt": "2026-12-24T10:28:45.424Z",
       "addressLocality": "Murten",
       "postalCode": "3280",
       "streetAddress": "Löwenberg 45B",
@@ -3124,7 +3135,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:19.214Z",
+      "validThrough": "2027-01-23T10:28:45.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3158,7 +3169,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4674.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:18.821Z",
+      "crawledAt": "2026-12-24T10:28:45.031Z",
       "addressLocality": "Luzern",
       "postalCode": "6003",
       "streetAddress": "Frohburgstrasse 3",
@@ -3206,7 +3217,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:18.821Z",
+      "validThrough": "2027-01-23T10:28:45.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3240,7 +3251,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4563.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:18.424Z",
+      "crawledAt": "2026-12-24T10:28:44.624Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Klingelbergstrasse 48",
@@ -3288,7 +3299,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:18.424Z",
+      "validThrough": "2027-01-23T10:28:44.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3322,7 +3333,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4560.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:18.018Z",
+      "crawledAt": "2026-12-24T10:28:44.229Z",
       "addressLocality": "Allschwil",
       "postalCode": "4123",
       "streetAddress": "Hegenheimermattweg 91",
@@ -3370,7 +3381,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:18.018Z",
+      "validThrough": "2027-01-23T10:28:44.229Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3404,7 +3415,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4559.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:17.627Z",
+      "crawledAt": "2026-12-24T10:28:43.836Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Wölflistrasse 5",
@@ -3454,7 +3465,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:17.627Z",
+      "validThrough": "2027-01-23T10:28:43.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3488,7 +3499,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4552.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:16.841Z",
+      "crawledAt": "2026-12-24T10:28:43.030Z",
       "addressLocality": "Rotkreuz",
       "postalCode": "6343",
       "streetAddress": "Suurstoffi 1",
@@ -3536,7 +3547,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:16.841Z",
+      "validThrough": "2027-01-23T10:28:43.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3570,7 +3581,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4547.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:16.011Z",
+      "crawledAt": "2026-12-24T10:28:42.205Z",
       "addressLocality": "Horw",
       "postalCode": "6048",
       "streetAddress": "Technikumstrasse 21",
@@ -3618,7 +3629,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:16.011Z",
+      "validThrough": "2027-01-23T10:28:42.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3652,7 +3663,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4542.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:15.615Z",
+      "crawledAt": "2026-12-24T10:28:41.791Z",
       "addressLocality": "Winterthur",
       "postalCode": "8400",
       "streetAddress": "Pionierstrasse 3",
@@ -3700,7 +3711,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:15.615Z",
+      "validThrough": "2027-01-23T10:28:41.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3734,7 +3745,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4541.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:15.189Z",
+      "crawledAt": "2026-12-24T10:28:41.385Z",
       "addressLocality": "Adliswil",
       "postalCode": "8134",
       "streetAddress": "Soodmattenstrasse 2 / 4 / 10",
@@ -3782,7 +3793,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:15.189Z",
+      "validThrough": "2027-01-23T10:28:41.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3816,7 +3827,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4531.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:14.761Z",
+      "crawledAt": "2026-12-24T10:28:40.947Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Zürichstrasse 94 / 96",
@@ -3868,7 +3879,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:14.761Z",
+      "validThrough": "2027-01-23T10:28:40.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3902,7 +3913,7 @@
       "url": "https://jobs.zfv.ch/Kuechenangestellter-EBA-Lehrstelle-2027-de-j4699.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:14.360Z",
+      "crawledAt": "2026-12-24T10:28:40.527Z",
       "needsRetranslation": false,
       "addressLocality": "Luzern",
       "postalCode": "6003",
@@ -3953,7 +3964,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:14.360Z",
+      "validThrough": "2027-01-23T10:28:40.527Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3987,7 +3998,7 @@
       "url": "https://jobs.zfv.ch/Kuechenchefin-de-j4860.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:13.953Z",
+      "crawledAt": "2026-12-24T10:28:40.110Z",
       "needsRetranslation": true,
       "addressLocality": "Winterthur",
       "postalCode": "8400",
@@ -4022,21 +4033,21 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:32:53.771Z",
-      "salaryMin": 97500,
-      "salaryMax": 122500,
+      "salaryMin": 92000,
+      "salaryMax": 114000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 122500,
+          "minValue": 92000,
+          "maxValue": 114000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:40:13.953Z",
+      "validThrough": "2027-03-10T10:28:40.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4070,7 +4081,7 @@
       "url": "https://jobs.zfv.ch/Kuechenchefin-de-j4692.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:13.557Z",
+      "crawledAt": "2026-12-24T10:28:39.729Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4127,21 +4138,21 @@
         ]
       },
       "firstSeenAt": "2026-08-21T21:34:33.188Z",
-      "salaryMin": 97500,
-      "salaryMax": 122500,
+      "salaryMin": 92000,
+      "salaryMax": 114000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 122500,
+          "minValue": 92000,
+          "maxValue": 114000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:13.557Z",
+      "validThrough": "2027-01-23T10:28:39.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4175,7 +4186,7 @@
       "url": "https://jobs.zfv.ch/Management-Praktikantin-de-j4862.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:13.173Z",
+      "crawledAt": "2026-12-24T10:28:39.353Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4226,7 +4237,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:40:13.173Z",
+      "validThrough": "2027-03-14T10:28:39.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4260,7 +4271,7 @@
       "url": "https://jobs.zfv.ch/Mitarbeiterin-Hauswirtschaft-de-j4724.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:12.767Z",
+      "crawledAt": "2026-12-24T10:28:38.934Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4295,7 +4306,7 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:53.510Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4303,13 +4314,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:12.767Z",
+      "validThrough": "2027-01-23T10:28:38.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4343,7 +4354,7 @@
       "url": "https://jobs.zfv.ch/Mitarbeiterin-Hauswirtschaft-80-de-j4829.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:12.391Z",
+      "crawledAt": "2026-12-24T10:28:38.553Z",
       "needsRetranslation": true,
       "addressLocality": "Bad Ragaz",
       "postalCode": "7310",
@@ -4384,21 +4395,21 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:32:52.178Z",
-      "salaryMin": 49600,
-      "salaryMax": 62400,
+      "salaryMin": 50800,
+      "salaryMax": 63200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49600,
-          "maxValue": 62400,
+          "minValue": 50800,
+          "maxValue": 63200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:40:12.391Z",
+      "validThrough": "2027-03-09T10:28:38.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4432,7 +4443,7 @@
       "url": "https://jobs.zfv.ch/Mitarbeiterin-Hauswirtschaft-80-100-de-j4838.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:12.017Z",
+      "crawledAt": "2026-12-24T10:28:38.136Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4471,7 +4482,7 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:32:51.794Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4479,13 +4490,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:40:12.017Z",
+      "validThrough": "2027-03-09T10:28:38.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4519,7 +4530,7 @@
       "url": "https://jobs.zfv.ch/Mitarbeiterin-Hauswirtschaft-Aushilfe-de-j3970.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:11.639Z",
+      "crawledAt": "2026-12-24T10:28:37.739Z",
       "needsRetranslation": false,
       "addressLocality": "Rapperswil",
       "postalCode": "8640",
@@ -4554,21 +4565,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T12:43:52.619Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:11.639Z",
+      "validThrough": "2027-01-23T10:28:37.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4602,7 +4613,7 @@
       "url": "https://jobs.zfv.ch/Office-Mitarbeiterin-de-j4815.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:11.236Z",
+      "crawledAt": "2026-12-24T10:28:37.318Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Orellistrasse 21",
@@ -4636,21 +4647,21 @@
         ]
       },
       "firstSeenAt": "2026-08-14T10:17:13.930Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:40:11.236Z",
+      "validThrough": "2027-02-10T10:28:37.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4718,22 +4729,24 @@
         ]
       },
       "firstSeenAt": "2026-11-08T09:23:56.457Z",
-      "salaryMin": 29400,
-      "salaryMax": 44600,
+      "salaryMin": 30400,
+      "salaryMax": 45400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 29400,
-          "maxValue": 44600,
+          "minValue": 30400,
+          "maxValue": 45400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-06T22:40:10.865Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T10:29:00.605Z"
     },
     {
       "id": "zfv-unternehmungen-e7530d1ee9f5",
@@ -4766,7 +4779,7 @@
       "url": "https://jobs.zfv.ch/Office-Mitarbeiterin-30-40-de-j4757.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:10.487Z",
+      "crawledAt": "2026-12-24T10:28:36.892Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Bruggerstrasse 72",
@@ -4800,21 +4813,21 @@
         ]
       },
       "firstSeenAt": "2026-10-25T09:30:40.924Z",
-      "salaryMin": 24800,
-      "salaryMax": 37600,
+      "salaryMin": 25000,
+      "salaryMax": 37400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 24800,
-          "maxValue": 37600,
+          "minValue": 25000,
+          "maxValue": 37400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:40:10.487Z",
+      "validThrough": "2027-03-16T10:28:36.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4838,18 +4851,17 @@
       },
       "description": "Die neue Gastronomie im Businesspark Liebefeld eröffnete ihre Türen im Frühjahr 2024. Im Gebäudekomplex sind verschiedene Unternehmen mit insgesamt bis zu 850 Mitarbeitenden sowie ein Gymnasium von bis zu 1’600 Personen eingemietet. In der EG-Lounge mit verschiedenen 24H Automaten für Snacks, Getränke, Frischprodukte sowie Kaffee trifft sich Business und Schule in einem angenehmen Ambiente. Das Selbstbedienungsrestaurant im Obergeschoss, in welchem täglich bis zu 350 Gäste verwöhnt werden, bietet für jeden Geschmack das Passende, sei es ein Snack, eines der Menüs oder etwas vom Buffet. Zudem werden verschiedene interne und externe Caterings, Apéros sowie Sonderanlässe durchgeführt. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen, saisonalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmittel gekocht. Bist du unser neues Teammitglied, welches uns als Office-Mitarbeiter:in (60-100%) per sofort oder nach Vereinbarung unterstützt? Wir suchen insgesamt 2 Personen, jeweils in einem 60-100% Pensum. Du arbeitest an 5 Tagen pro Woche zwischen Montag und Sonntag. Dein Aufgabenmenü:\n• Abwasch von Geschirr, Besteck sowie sämtlichen Küchenutensilien\n• Bedienung der Abwaschmaschine\n• Entsorgung und Abfalltrennung\n• Unterhalt sowie Pflege der Maschinen in der Abwaschküche\n• Unterstützung beim Transport der Speisen\n• Sicherstellung der Sauberkeit und Ordnung im Arbeitsumfeld\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung und Sicherstellung der Qualitätsstandards und ZFV-Richtlinien (Hygiene- und Arbeitssicherheit, Dienstleistung etc.) Dein Erfolgsrezept:\n• Kenntnisse in der Gastronomie / Hotellerie\n• Erfahrung in der Abwaschküche von Vorteil\n• Mündliche Deutschkenntnisse\n• Führerausweis Klasse B erforderlich\n• Du packst gerne mit an und behältst auch bei hohem Arbeitsaufkommen den Überblick\n• Du bist teamfähig, hilfsbereit und offen dafür, Neues zu lernen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn von rund CHF 52'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
       "descriptionByLocale": {
-        "it": "Die neue Gastronomie im Businesspark Liebefeld eröffnete ihre Türen im Frühjahr 2024. Im Gebäudekomplex sind verschiedene Unternehmen mit insgesamt bis zu 850 Mitarbeitenden sowie ein Gymnasium von bis zu 1’600 Personen eingemietet. In der EG-Lounge mit verschiedenen 24H Automaten für Snacks, Getränke, Frischprodukte sowie Kaffee trifft sich Business und Schule in einem angenehmen Ambiente. Das Selbstbedienungsrestaurant im Obergeschoss, in welchem täglich bis zu 350 Gäste verwöhnt werden, bietet für jeden Geschmack das Passende, sei es ein Snack, eines der Menüs oder etwas vom Buffet. Zudem werden verschiedene interne und externe Caterings, Apéros sowie Sonderanlässe durchgeführt. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen, saisonalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmittel gekocht. Bist du unser neues Teammitglied, welches uns als Office-Mitarbeiter:in (60-100%) per sofort oder nach Vereinbarung unterstützt? Wir suchen insgesamt 2 Personen, jeweils in einem 60-100% Pensum. Du arbeitest an 5 Tagen pro Woche zwischen Montag und Sonntag. Dein Aufgabenmenü:\n• Abwasch von Geschirr, Besteck sowie sämtlichen Küchenutensilien\n• Bedienung der Abwaschmaschine\n• Entsorgung und Abfalltrennung\n• Unterhalt sowie Pflege der Maschinen in der Abwaschküche\n• Unterstützung beim Transport der Speisen\n• Sicherstellung der Sauberkeit und Ordnung im Arbeitsumfeld\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung und Sicherstellung der Qualitätsstandards und ZFV-Richtlinien (Hygiene- und Arbeitssicherheit, Dienstleistung etc.) Dein Erfolgsrezept:\n• Kenntnisse in der Gastronomie / Hotellerie\n• Erfahrung in der Abwaschküche von Vorteil\n• Mündliche Deutschkenntnisse\n• Führerausweis Klasse B erforderlich\n• Du packst gerne mit an und behältst auch bei hohem Arbeitsaufkommen den Überblick\n• Du bist teamfähig, hilfsbereit und offen dafür, Neues zu lernen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn von rund CHF 52'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
-        "en": "Die neue Gastronomie im Businesspark Liebefeld eröffnete ihre Türen im Frühjahr 2024. Im Gebäudekomplex sind verschiedene Unternehmen mit insgesamt bis zu 850 Mitarbeitenden sowie ein Gymnasium von bis zu 1’600 Personen eingemietet. In der EG-Lounge mit verschiedenen 24H Automaten für Snacks, Getränke, Frischprodukte sowie Kaffee trifft sich Business und Schule in einem angenehmen Ambiente. Das Selbstbedienungsrestaurant im Obergeschoss, in welchem täglich bis zu 350 Gäste verwöhnt werden, bietet für jeden Geschmack das Passende, sei es ein Snack, eines der Menüs oder etwas vom Buffet. Zudem werden verschiedene interne und externe Caterings, Apéros sowie Sonderanlässe durchgeführt. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen, saisonalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmittel gekocht. Bist du unser neues Teammitglied, welches uns als Office-Mitarbeiter:in (60-100%) per sofort oder nach Vereinbarung unterstützt? Wir suchen insgesamt 2 Personen, jeweils in einem 60-100% Pensum. Du arbeitest an 5 Tagen pro Woche zwischen Montag und Sonntag. Dein Aufgabenmenü:\n• Abwasch von Geschirr, Besteck sowie sämtlichen Küchenutensilien\n• Bedienung der Abwaschmaschine\n• Entsorgung und Abfalltrennung\n• Unterhalt sowie Pflege der Maschinen in der Abwaschküche\n• Unterstützung beim Transport der Speisen\n• Sicherstellung der Sauberkeit und Ordnung im Arbeitsumfeld\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung und Sicherstellung der Qualitätsstandards und ZFV-Richtlinien (Hygiene- und Arbeitssicherheit, Dienstleistung etc.) Dein Erfolgsrezept:\n• Kenntnisse in der Gastronomie / Hotellerie\n• Erfahrung in der Abwaschküche von Vorteil\n• Mündliche Deutschkenntnisse\n• Führerausweis Klasse B erforderlich\n• Du packst gerne mit an und behältst auch bei hohem Arbeitsaufkommen den Überblick\n• Du bist teamfähig, hilfsbereit und offen dafür, Neues zu lernen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn von rund CHF 52'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
+        "it": "Il nuovo locale di ristorazione nel Businesspark Liebefeld ha aperto i battenti nella primavera del 2024. Nel complesso edilizio hanno sede diverse aziende con un totale di fino a 850 dipendenti e un liceo con fino a 1’600 persone. Nella lounge al piano terra, dotata di diversi distributori automatici attivi 24 ore su 24 per snack, bevande, prodotti freschi e caffè, mondo degli affari e scuola si incontrano in un ambiente piacevole. Il ristorante self-service al piano superiore, che ogni giorno delizia fino a 350 ospiti, offre qualcosa per tutti i gusti, che si tratti di uno spuntino, di uno dei menu o di qualcosa dal buffet. Inoltre, vengono organizzati vari servizi di catering interni ed esterni, aperitivi ed eventi speciali. Fedeli alla filosofia ZFV, cuciniamo sul posto con prodotti freschi, regionali, di stagione, prodotti in modo ecologico e provenienti dal commercio equo e solidale. Sei il nostro nuovo membro del team che ci darà supporto come collaboratore/collaboratrice d'ufficio (60-100%) da subito o secondo accordo? Siamo alla ricerca di 2 persone in totale, ciascuna con un grado di occupazione dal 60 al 100%. Lavorerai 5 giorni alla settimana, dal lunedì alla domenica. Il tuo menù di mansioni:\n• Lavaggio di stoviglie, posate e tutti gli utensili da cucina\n• Uso della lavastoviglie\n• Smaltimento e raccolta differenziata\n• Manutenzione e cura delle macchine nel reparto lavaggio\n• Assistenza nel trasporto delle pietanze\n• Garantire la pulizia e l'ordine nell'ambiente di lavoro\n• Esecuzione di lavori generali di riordino e pulizia\n• Implementazione e garanzia degli standard di qualità e delle direttive ZFV (igiene e sicurezza sul lavoro, servizi, ecc.) La tua ricetta per il successo:\n• Conoscenze nel settore della ristorazione / alberghiero\n• Esperienza nel reparto lavastoviglie costituisce titolo preferenziale\n• Conoscenza orale della lingua tedesca\n• È richiesta la patente di guida di categoria B\n• Ti piace dare una mano e mantenere una visione d'insieme anche quando il carico di lavoro è elevato\n• Hai spirito di squadra, sei disponibile e aperto/a ad apprendere cose nuove Ecco cosa ti offriamo: creiamo team che si sostengono a vicenda e in cui riceverai supporto. Lavoriamo insieme e puntiamo su tutto ciò che fa bene. Tra le altre cose, attribuiamo grande importanza alla trasparenza salariale e alla parità salariale. Per questa posizione, a seconda della tua esperienza e delle tue qualifiche, offriamo uno stipendio annuo di circa CHF 52'000 (incl. 13. Salario mensile). Se desideri condividere con noi la tua passione per la gastronomia, saremo lieti di ricevere la tua candidatura online completa.",
+        "en": "The new eatery in the Liebefeld Business Park opened its doors in spring 2024. Various companies with a total of up to 850 employees, as well as a grammar school with up to 1,600 people, are tenants in the building complex. In the ground floor lounge, with various 24-hour vending machines for snacks, drinks, fresh produce and coffee, business and school come together in a pleasant atmosphere. The self-service restaurant on the upper floor, which serves up to 350 guests every day, offers something to suit every taste, whether it's a snack, one of the set menus or something from the buffet. In addition, various internal and external catering services, aperitifs and special events are held. True to the ZFV philosophy, food is cooked fresh on site using regional, seasonal, ecologically sound and fair-trade ingredients. Are you our new team member who will support us as an Office Assistant (60–100%) with immediate effect or by arrangement? We are looking for a total of 2 people, each working 60–100% of full-time. You will work 5 days a week between Monday and Sunday. Your list of responsibilities:\n• Washing up dishes, cutlery and all kitchen utensils\n• Operating the dishwasher\n• Waste disposal and separation\n• Maintenance and care of the machines in the dishwashing area\n• Assistance with transporting food\n• Ensuring cleanliness and order in the working environment\n• Carrying out general tidying and cleaning work\n• Implementation and assurance of quality standards and ZFV guidelines (hygiene and occupational safety, services, etc.) Your recipe for success:\n• Knowledge of the catering/hotel industry\n• Experience in the dishwashing area is an advantage\n• Spoken German skills\n• Category B driving licence required\n• You like to get stuck in and keep track of things even when the workload is high\n• You are a team player, helpful and open to learning new things. What we offer you: We create teams that support each other and in which you will be nurtured. We work together and focus on everything that is beneficial. Among other things, we attach great importance to pay transparency and equal pay. For this position, we offer an annual salary of around CHF 52,000 (incl. 13th month's salary) for a full-time role, depending on your experience and qualifications. 13. Monthly salary). If you would like to share your passion for the catering industry with us, we look forward to receiving your complete online application.",
         "de": "Die neue Gastronomie im Businesspark Liebefeld eröffnete ihre Türen im Frühjahr 2024. Im Gebäudekomplex sind verschiedene Unternehmen mit insgesamt bis zu 850 Mitarbeitenden sowie ein Gymnasium von bis zu 1’600 Personen eingemietet. In der EG-Lounge mit verschiedenen 24H Automaten für Snacks, Getränke, Frischprodukte sowie Kaffee trifft sich Business und Schule in einem angenehmen Ambiente. Das Selbstbedienungsrestaurant im Obergeschoss, in welchem täglich bis zu 350 Gäste verwöhnt werden, bietet für jeden Geschmack das Passende, sei es ein Snack, eines der Menüs oder etwas vom Buffet. Zudem werden verschiedene interne und externe Caterings, Apéros sowie Sonderanlässe durchgeführt. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen, saisonalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmittel gekocht. Bist du unser neues Teammitglied, welches uns als Office-Mitarbeiter:in (60-100%) per sofort oder nach Vereinbarung unterstützt? Wir suchen insgesamt 2 Personen, jeweils in einem 60-100% Pensum. Du arbeitest an 5 Tagen pro Woche zwischen Montag und Sonntag. Dein Aufgabenmenü:\n• Abwasch von Geschirr, Besteck sowie sämtlichen Küchenutensilien\n• Bedienung der Abwaschmaschine\n• Entsorgung und Abfalltrennung\n• Unterhalt sowie Pflege der Maschinen in der Abwaschküche\n• Unterstützung beim Transport der Speisen\n• Sicherstellung der Sauberkeit und Ordnung im Arbeitsumfeld\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung und Sicherstellung der Qualitätsstandards und ZFV-Richtlinien (Hygiene- und Arbeitssicherheit, Dienstleistung etc.) Dein Erfolgsrezept:\n• Kenntnisse in der Gastronomie / Hotellerie\n• Erfahrung in der Abwaschküche von Vorteil\n• Mündliche Deutschkenntnisse\n• Führerausweis Klasse B erforderlich\n• Du packst gerne mit an und behältst auch bei hohem Arbeitsaufkommen den Überblick\n• Du bist teamfähig, hilfsbereit und offen dafür, Neues zu lernen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn von rund CHF 52'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
-        "fr": "Die neue Gastronomie im Businesspark Liebefeld eröffnete ihre Türen im Frühjahr 2024. Im Gebäudekomplex sind verschiedene Unternehmen mit insgesamt bis zu 850 Mitarbeitenden sowie ein Gymnasium von bis zu 1’600 Personen eingemietet. In der EG-Lounge mit verschiedenen 24H Automaten für Snacks, Getränke, Frischprodukte sowie Kaffee trifft sich Business und Schule in einem angenehmen Ambiente. Das Selbstbedienungsrestaurant im Obergeschoss, in welchem täglich bis zu 350 Gäste verwöhnt werden, bietet für jeden Geschmack das Passende, sei es ein Snack, eines der Menüs oder etwas vom Buffet. Zudem werden verschiedene interne und externe Caterings, Apéros sowie Sonderanlässe durchgeführt. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen, saisonalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmittel gekocht. Bist du unser neues Teammitglied, welches uns als Office-Mitarbeiter:in (60-100%) per sofort oder nach Vereinbarung unterstützt? Wir suchen insgesamt 2 Personen, jeweils in einem 60-100% Pensum. Du arbeitest an 5 Tagen pro Woche zwischen Montag und Sonntag. Dein Aufgabenmenü:\n• Abwasch von Geschirr, Besteck sowie sämtlichen Küchenutensilien\n• Bedienung der Abwaschmaschine\n• Entsorgung und Abfalltrennung\n• Unterhalt sowie Pflege der Maschinen in der Abwaschküche\n• Unterstützung beim Transport der Speisen\n• Sicherstellung der Sauberkeit und Ordnung im Arbeitsumfeld\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung und Sicherstellung der Qualitätsstandards und ZFV-Richtlinien (Hygiene- und Arbeitssicherheit, Dienstleistung etc.) Dein Erfolgsrezept:\n• Kenntnisse in der Gastronomie / Hotellerie\n• Erfahrung in der Abwaschküche von Vorteil\n• Mündliche Deutschkenntnisse\n• Führerausweis Klasse B erforderlich\n• Du packst gerne mit an und behältst auch bei hohem Arbeitsaufkommen den Überblick\n• Du bist teamfähig, hilfsbereit und offen dafür, Neues zu lernen Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn von rund CHF 52'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung."
+        "fr": "Le nouveau restaurant du parc d’activités de Liebefeld a ouvert ses portes au printemps 2024. Le complexe immobilier abrite différentes entreprises comptant au total jusqu’à 850 collaborateurs, ainsi qu’un lycée accueillant jusqu’à 1 600 personnes. Dans le salon du rez-de-chaussée, doté de différents distributeurs automatiques ouverts 24 h/24 pour les en-cas, les boissons, les produits frais et le café, le monde des affaires et celui de l’école se rencontrent dans une ambiance agréable. Le restaurant en libre-service situé à l’étage supérieur, qui accueille chaque jour jusqu’à 350 clients, propose quelque chose pour tous les goûts, qu’il s’agisse d’un en-cas, d’un des menus ou d’un plat du buffet. En outre, divers services de restauration internes et externes, des apéritifs ainsi que des événements spéciaux y sont organisés. Fidèle à la philosophie de ZFV, la cuisine est préparée fraîchement sur place avec des produits régionaux, de saison, issus d’une production respectueuse de l’environnement et du commerce équitable. Es-tu notre nouveau membre d’équipe qui nous assistera en tant qu’employé(e) de bureau (60-100 %) dès maintenant ou à convenir ? Nous recherchons au total 2 personnes, chacune à un taux d’occupation de 60 à 100 %. Tu travailleras 5 jours par semaine, du lundi au dimanche. Tes tâches :\n• Lavage de la vaisselle, des couverts et de tous les ustensiles de cuisine\n• Utilisation du lave-vaisselle\n• Élimination et tri des déchets\n• Entretien et maintenance des machines dans la plonge\n• Assistance pour le transport des plats\n• Assurer la propreté et l’ordre dans l’environnement de travail\n• Exécution des travaux généraux de rangement et de nettoyage\n• Mise en œuvre et garantie des normes de qualité et des directives ZFV (hygiène et sécurité au travail, prestations, etc.) Ta recette du succès :\n• Connaissances dans le domaine de la restauration/de l’hôtellerie\n• Expérience dans la plonge souhaitée\n• Compétences orales en allemand\n• Permis de conduire de catégorie B requis\n• Tu aimes mettre la main à la pâte et garder une vue d’ensemble, même lorsque la charge de travail est élevée\n• Tu as l’esprit d’équipe, tu es serviable et ouvert à l’apprentissage de nouvelles choses Ce que nous t’offrons : nous constituons des équipes qui se soutiennent mutuellement et au sein desquelles tu seras encouragé(e). Nous travaillons ensemble et misons sur tout ce qui est positif. Entre autres choses, nous attachons une grande importance à la transparence salariale et à l’égalité salariale. Pour ce poste, nous proposons, pour un taux d’occupation de 100 %, en fonction de ton expérience et de tes qualifications, un salaire annuel d’environ 52 000 CHF (y compris. 13. Salaire mensuel). Si tu souhaites partager ta passion pour la gastronomie avec nous, nous attendons avec impatience ta candidature complète en ligne."
       },
       "location": "Bern",
       "canton": "BE",
       "url": "https://jobs.zfv.ch/Office-Mitarbeiterin-60-100-de-j4831.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:10.112Z",
-      "needsRetranslation": true,
+      "crawledAt": "2026-12-24T10:28:36.503Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Waldeggstrasse 51",
@@ -4880,21 +4892,21 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:32:50.289Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:40:10.112Z",
+      "validThrough": "2027-03-09T10:28:36.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4963,22 +4975,24 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:00:52.732Z",
-      "salaryMin": 54800,
-      "salaryMax": 83200,
+      "salaryMin": 56400,
+      "salaryMax": 84400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54800,
-          "maxValue": 83200,
+          "minValue": 56400,
+          "maxValue": 84400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-27T22:40:09.739Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T10:29:00.605Z"
     },
     {
       "id": "zfv-unternehmungen-b5b610759512",
@@ -5045,22 +5059,24 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:11:16.339Z",
-      "salaryMin": 66200,
-      "salaryMax": 100400,
+      "salaryMin": 68400,
+      "salaryMax": 102200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 66200,
-          "maxValue": 100400,
+          "minValue": 68400,
+          "maxValue": 102200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:40:09.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T10:29:00.605Z"
     },
     {
       "id": "zfv-unternehmungen-be1a7ca86ca6",
@@ -5093,7 +5109,7 @@
       "url": "https://jobs.zfv.ch/Pool-dtudiants-fr-j4729.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:40:08.970Z",
+      "crawledAt": "2026-12-24T10:28:36.109Z",
       "needsRetranslation": false,
       "addressLocality": "Lausanne",
       "postalCode": "1003",
@@ -5128,21 +5144,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:49.231Z",
-      "salaryMin": 65500,
-      "salaryMax": 82500,
+      "salaryMin": 67500,
+      "salaryMax": 83500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 65500,
-          "maxValue": 82500,
+          "minValue": 67500,
+          "maxValue": 83500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:08.970Z",
+      "validThrough": "2027-01-23T10:28:36.109Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5176,7 +5192,7 @@
       "url": "https://jobs.zfv.ch/Rceptionistin-de-j4841.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:08.562Z",
+      "crawledAt": "2026-12-24T10:28:35.670Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -5208,7 +5224,7 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:47.469Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -5216,13 +5232,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T22:40:08.562Z",
+      "validThrough": "2027-03-13T10:28:35.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5256,7 +5272,7 @@
       "url": "https://jobs.zfv.ch/Service-Mitarbeiterin-20-de-j3955.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:08.181Z",
+      "crawledAt": "2026-12-24T10:28:35.279Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Fabrikstrasse 8",
@@ -5302,21 +5318,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T12:43:47.610Z",
-      "salaryMin": 13700,
-      "salaryMax": 20800,
+      "salaryMin": 15000,
+      "salaryMax": 24100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 13700,
-          "maxValue": 20800,
+          "minValue": 15000,
+          "maxValue": 24100,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:08.181Z",
+      "validThrough": "2027-01-23T10:28:35.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5350,7 +5366,7 @@
       "url": "https://jobs.zfv.ch/Service-Mitarbeiterin-Aushilfe-de-j4778.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:07.807Z",
+      "crawledAt": "2026-12-24T10:28:34.882Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -5421,21 +5437,21 @@
         ]
       },
       "firstSeenAt": "2026-09-11T23:12:58.751Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:07.807Z",
+      "validThrough": "2027-01-23T10:28:34.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5469,7 +5485,7 @@
       "url": "https://jobs.zfv.ch/Service-Mitarbeiterin-Fruehstueck-80-de-j4868.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:07.432Z",
+      "crawledAt": "2026-12-24T10:28:34.496Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -5504,21 +5520,21 @@
         ]
       },
       "firstSeenAt": "2026-11-19T09:48:20.002Z",
-      "salaryMin": 58800,
-      "salaryMax": 89200,
+      "salaryMin": 64400,
+      "salaryMax": 103600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58800,
-          "maxValue": 89200,
+          "minValue": 64400,
+          "maxValue": 103600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:40:07.432Z",
+      "validThrough": "2027-03-18T10:28:34.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5552,7 +5568,7 @@
       "url": "https://jobs.zfv.ch/Sous-chef-fr-j4877.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:40:07.066Z",
+      "crawledAt": "2026-12-24T10:28:34.102Z",
       "needsRetranslation": false,
       "addressLocality": "Lausanne, Ecublens",
       "postalCode": "1003",
@@ -5589,21 +5605,21 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:19:39.454Z",
-      "salaryMin": 88000,
-      "salaryMax": 110500,
+      "salaryMin": 84000,
+      "salaryMax": 104500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 110500,
+          "minValue": 84000,
+          "maxValue": 104500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:40:07.066Z",
+      "validThrough": "2027-03-21T10:28:34.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5637,7 +5653,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-de-j4874.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:06.660Z",
+      "crawledAt": "2026-12-24T10:28:33.682Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -5670,7 +5686,7 @@
         ]
       },
       "firstSeenAt": "2026-08-14T21:30:56.904Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -5678,13 +5694,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T22:40:06.660Z",
+      "validThrough": "2027-02-17T10:28:33.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5718,7 +5734,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-de-j4820.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:06.280Z",
+      "crawledAt": "2026-12-24T10:28:33.287Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -5739,7 +5755,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-27T09:20:21.673Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -5747,13 +5763,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:40:06.280Z",
+      "validThrough": "2027-02-21T10:28:33.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5787,7 +5803,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-de-j4770.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:05.903Z",
+      "crawledAt": "2026-12-24T10:28:32.878Z",
       "needsRetranslation": false,
       "addressLocality": "Murten",
       "postalCode": "3280",
@@ -5825,7 +5841,7 @@
         ]
       },
       "firstSeenAt": "2026-10-19T09:23:18.358Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -5833,13 +5849,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:05.903Z",
+      "validThrough": "2027-01-23T10:28:32.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5873,7 +5889,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-80-100--de-j4880.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:05.145Z",
+      "crawledAt": "2026-12-24T10:28:32.075Z",
       "needsRetranslation": true,
       "addressLocality": "Luzern",
       "postalCode": "6003",
@@ -5894,7 +5910,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-22T21:03:05.230Z",
-      "salaryMin": 69000,
+      "salaryMin": 69500,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -5902,13 +5918,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69000,
+          "minValue": 69500,
           "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:40:05.145Z",
+      "validThrough": "2027-03-22T10:28:32.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5942,7 +5958,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-80-100-de-j4835.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:04.764Z",
+      "crawledAt": "2026-12-24T10:28:31.689Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -5971,7 +5987,7 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:00:42.685Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -5979,13 +5995,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:40:04.764Z",
+      "validThrough": "2027-03-01T10:28:31.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6019,7 +6035,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-90-100-de-j4788.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:04.008Z",
+      "crawledAt": "2026-12-24T10:28:30.909Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -6040,7 +6056,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-08T21:20:44.906Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -6048,13 +6064,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:40:04.008Z",
+      "validThrough": "2027-01-31T10:28:30.909Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6088,7 +6104,7 @@
       "url": "https://jobs.zfv.ch/Spezialistin-Unternehmenssekretariat-80-100--de-j4840.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:03.624Z",
+      "crawledAt": "2026-12-24T10:28:30.510Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -6123,7 +6139,7 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:32:43.252Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -6131,13 +6147,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:40:03.624Z",
+      "validThrough": "2027-03-10T10:28:30.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6171,7 +6187,7 @@
       "url": "https://jobs.zfv.ch/Stv-Betriebsleiterin-90-100-de-j4844.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:03.245Z",
+      "crawledAt": "2026-12-24T10:28:30.095Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -6212,21 +6228,21 @@
         ]
       },
       "firstSeenAt": "2026-12-04T09:28:24.928Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:40:03.245Z",
+      "validThrough": "2027-03-04T10:28:30.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6260,7 +6276,7 @@
       "url": "https://jobs.zfv.ch/Supporterin-POS-Systeme-de-j4859.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:02.846Z",
+      "crawledAt": "2026-12-24T10:28:29.704Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -6292,7 +6308,7 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:32:42.479Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -6300,13 +6316,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:40:02.846Z",
+      "validThrough": "2027-03-10T10:28:29.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6340,7 +6356,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4571.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:02.465Z",
+      "crawledAt": "2026-12-24T10:28:29.301Z",
       "addressLocality": "Winterthur",
       "postalCode": "8400",
       "streetAddress": "Technoramastrasse 1",
@@ -6388,7 +6404,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:02.465Z",
+      "validThrough": "2027-01-23T10:28:29.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6422,7 +6438,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4568.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:02.052Z",
+      "crawledAt": "2026-12-24T10:28:28.832Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Zürichstrasse 130",
@@ -6470,7 +6486,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:02.052Z",
+      "validThrough": "2027-01-23T10:28:28.832Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6504,7 +6520,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4564.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:01.644Z",
+      "crawledAt": "2026-12-24T10:28:28.418Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Klingelbergstrasse 48",
@@ -6552,7 +6568,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:01.644Z",
+      "validThrough": "2027-01-23T10:28:28.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6586,7 +6602,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4562.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:01.194Z",
+      "crawledAt": "2026-12-24T10:28:27.960Z",
       "addressLocality": "Allschwil",
       "postalCode": "4123",
       "streetAddress": "Hegenheimermattweg 91",
@@ -6634,7 +6650,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:01.194Z",
+      "validThrough": "2027-01-23T10:28:27.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6668,7 +6684,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4554.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:00.785Z",
+      "crawledAt": "2026-12-24T10:28:27.518Z",
       "addressLocality": "Rotkreuz",
       "postalCode": "6343",
       "streetAddress": "Suurstoffi 1",
@@ -6716,7 +6732,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:00.785Z",
+      "validThrough": "2027-01-23T10:28:27.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6750,7 +6766,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4550.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:40:00.363Z",
+      "crawledAt": "2026-12-24T10:28:27.026Z",
       "addressLocality": "Luzern",
       "postalCode": "6003",
       "streetAddress": "Walter-von-Moos-Promenade 2",
@@ -6798,7 +6814,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:40:00.363Z",
+      "validThrough": "2027-01-23T10:28:27.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6832,7 +6848,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4548.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:59.956Z",
+      "crawledAt": "2026-12-24T10:28:26.611Z",
       "addressLocality": "Horw",
       "postalCode": "6048",
       "streetAddress": "Technikumstrasse 21",
@@ -6880,7 +6896,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:39:59.956Z",
+      "validThrough": "2027-01-23T10:28:26.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6914,7 +6930,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4543.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:59.551Z",
+      "crawledAt": "2026-12-24T10:28:26.136Z",
       "needsRetranslation": false,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -6965,7 +6981,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:39:59.551Z",
+      "validThrough": "2027-01-23T10:28:26.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6999,7 +7015,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4540.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:59.172Z",
+      "crawledAt": "2026-12-24T10:28:25.731Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Europastrasse 1",
@@ -7047,7 +7063,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:39:59.172Z",
+      "validThrough": "2027-01-23T10:28:25.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7081,7 +7097,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4537.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:58.777Z",
+      "crawledAt": "2026-12-24T10:28:25.324Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -7130,7 +7146,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:39:58.777Z",
+      "validThrough": "2027-01-23T10:28:25.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7164,7 +7180,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiepraktikerin-EBA-Lehrstelle-2027-de-j4575.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:58.385Z",
+      "crawledAt": "2026-12-24T10:28:24.911Z",
       "needsRetranslation": false,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -7213,7 +7229,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:39:58.385Z",
+      "validThrough": "2027-01-23T10:28:24.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7247,7 +7263,7 @@
       "url": "https://jobs.zfv.ch/Vakanzpool-Koechin-Koch-Zuerich-de-j4740.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:57.976Z",
+      "crawledAt": "2026-12-24T10:28:24.497Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Flüelastrasse 51",
@@ -7281,7 +7297,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:24:26.976Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -7289,103 +7305,186 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:39:57.976Z",
+      "validThrough": "2027-03-17T10:28:24.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "zfv-unternehmungen-739bfca59c81",
-      "slug": "cucinare-cucinare-zfv-unternehmungen-basel-39bb96",
+      "id": "zfv-unternehmungen-1011157ba1f1",
+      "slug": "assistente-alle-operazioni-zfv-unternehmungen-zurich",
       "slugByLocale": {
-        "it": "cucinare-cucinare-zfv-unternehmungen-basel-39bb96",
-        "en": "kochin-koch-65-zfv-unternehmungen-basel",
-        "de": "kochin-koch-zfv-unternehmungen-basel-i8lq6g",
-        "fr": "cuisiniere-cuisiniere-zfv-unternehmungen-basel-39bb96"
+        "de": "betriebsassistent-in-zfv-unternehmungen-zurich",
+        "it": "assistente-alle-operazioni-zfv-unternehmungen-zurich",
+        "en": "operations-assistant-zfv-unternehmungen-zurich",
+        "fr": "assistant-aux-operations-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
       "companyDomain": "zfv.ch",
-      "title": "Köchin / Koch: (65%)",
+      "title": "Betriebsassistent:in",
       "titleByLocale": {
-        "it": "Cucinare / cucinare: (65%)",
-        "en": "Cook / cook: (65%)",
-        "de": "Köchin / Koch: (65%)",
-        "fr": "Cuisinière: (65%)"
+        "de": "Betriebsassistent:in",
+        "it": "Assistente alle operazioni",
+        "en": "Operations assistant",
+        "fr": "Assistant aux opérations"
       },
-      "description": "Am neuen Standort der ETH Gastronomie in Basel stehen erlebbare Frische, saisonale Highlights und umweltfreundliche und ausgewogene Ernährung im Zentrum für unsere Gäste. Mit dem Bistro Flavour Kitchen und der Science Lounge im 5.OG bereichern wir das architektonisch spannende Gebäude BSS mit unserer Gastronomie und Gastfreundschaft. Das Bistro Flavour Kitchen mit Thekenkonzept, Takeaway-Shop, Barista- & Apéro Bar und toller Terrasse richtet sich an interne und externe Gäste. Wir begeistern mit Live-Cooking und täglich wechselnden Bowl- und Pastagerichten sowie einem attraktiven vegetarischen und veganen Angebot. In der Science Lounge im 5. OG überzeugen wir mit Barista-Kaffee, Snacks und einer vielseitigen Menu-Auswahl über Mittag. Im unbedienten Aufenthaltsbereich im 5. OG finden die Gäste rund um die Uhr feinen Kaffee, gekühlte Getränke und frische Speisen aus dem intelligenten Kühlschrank «Nelli’s». Das breite Catering-Angebot rundet die Gastronomie im Haus ab und lässt keine Wünsche offen. Bist du unser neues Teammitglied, welches uns als Köchin / Koch: per sofort oder nach Vereinbarung in einem Pensum von ca. 65 % im Jahresdurchschnitt unterstützt? Du arbeitest gerne selbständig, schätzt Abwechslung und findest dich schnell in neuen Situationen zurecht? Als Springer:in unterstützt du unsere ZFV-Betriebe in der Region Basel und Allschwil bei Ferienabwesenheiten und saisonalen Spitzen. Dabei übernimmst du selbständig einen Küchenposten und bringst deine Erfahrung flexibel in unterschiedliche Betriebe ein. Das Pensum kann über einzelne Wochen und Monate variieren. Viele Einsätze sind durch geplante Ferienvertretungen frühzeitig bekannt und gut planbar. Du arbeitest hauptsächlich Montag bis Freitag; Abend- oder Wochenendeinsätze sind möglich, aber die Ausnahme. Dein Wirkungsbereich:\n• Einsatz als Springer:in in verschiedenen ZFV-Betrieben der Region Basel und Allschwil\n• Selbständige Übernahme eines Küchenpostens während Ferienvertretungen, saisonalen Spitzen und geplanten Abwesenheiten\n• Eigenständige Organisation der Mise en Place und Produktion\n• Sicherstellung eines reibungslosen Ablaufs während des Mittagsservices\n• Mitarbeit bei Caterings, Apéros und Spezialanlässen\n• Unterstützung bei Warenannahme und Lagerbewirtschaftung\n• Einbringen der eigenen Erfahrung in die unterschiedlichen Teams\n• Umsetzung unserer Qualitäts-, Hygiene-, Sicherheits- und Nachhaltigkeitsstandards Deine Stärken:\n• Abgeschlossene Grundausbildung als Köchin / Koch: EFZ\n• Mehrjährige Berufserfahrung und die fachliche Sicherheit, einen Küchenposten selbständig zu übernehmen\n• Hohe Selbständigkeit und rasche Auffassungsgabe in unterschiedlichen Betrieben und Abläufen\n• Hohe zeitliche und örtliche Flexibilität\n• Führerausweis Kat. B zwingend erforderlich\n• Strukturierte, zuverlässige und effiziente Arbeitsweise\n• Teamfähigkeit und Qualitätsbewusstsein\n• Gute Deutschkenntnisse\n• Begeisterte:r «Foodie» und Geniesser:in\n• Passion für den Kochberuf und Freude am Gästekontakt Bei uns findest du:\n• En guete Job\n• Dynamisches Arbeitsumfeld\n• Freiraum für Ideen und Kreativität\n• Entwicklungsspielraum\n• Unternehmenskultur geprägt von Verantwortungsbewusstsein und Vertrauen Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn um 60'000 CHF (inkl. 13. Monatslohn). Weitere Informationen zu unseren Anstellungsbedingungen findest du hier: ZFV - Employer of Choice",
+      "description": "Die Gastronomie im Toni-Areal gehört zu der Zürcher Hochschule für Angewandte Wissenschaften sowie der Zürcher Hochschule der Künste im Campus Toni-Areal. Die Gastronomie besteht aus der Mensa Molki, dem Bistro Chez Toni, einer Cafeteria sowie der Kaskadengastronomie. Im Weiteren werden zahlreiche interne und externe Caterings durchgeführt. Täglich werden rund 800 Mittagessen zubereitet. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Betriebsassistent:in per 01. April 2027 oder nach Vereinbarung unterstützt? Du arbeitest in der Regel von Montag bis Freitag von 07:00 Uhr bis 16:00 Uhr oder von 08:00 Uhr bis 17:00 Uhr. Du agierst dabei als Berufsbildner für 3 Lernende (Systemgastronomiefachfrau:mann). Dein Aufgabenmenü:\n• Unterstützung der Betriebsleitung in der Führung, Organisation und Weiterentwicklung des Gastronomiebetriebs sowie eigenständige Verantwortung für das Outlet Mensa\n• Sicherstellung eines reibungslosen Serviceablaufs und aktive Mitarbeit an der Front\n• Entgegennahme und Umsetzung von Gästebedürfnissen sowie Sicherstellung einer hohen Gästezufriedenheit\n• Planung, Führung, Schulung und Weiterentwicklung der Mitarbeitenden sowie Förderung einer positiven Teamkultur\n• Organisation und Begleitung von Spezialanlässen und Veranstaltungen\n• Übernahme administrativer Aufgaben wie Tages- und Monatsabschlüsse, Abrechnungen und Offerten\n• Mitverantwortung für Umsatz, Prime Costs und betriebswirtschaftliche Kennzahlen\n• Stellvertretung der Betriebsleitung bei deren Abwesenheit\n• Sicherstellung der ZFV-Qualitäts- und Dienstleistungsstandards sowie der Hygiene- und Arbeitssicherheitsrichtlinien\n• Verantwortung für die Ausbildung und Betreuung der Lernenden\n• Wahrnehmung der Aufgaben als KOPAS sowie im Bereich Brandschutz Dein Erfolgsrezept:\n• Abgeschlossene Ausbildung in der Gastronomie oder Hotellerie\n• Weiterbildung Gastro formation oder Hotelfachschule\n• Berufsbildnerkurs\n• Berufserfahrung in einer vergleichbaren Funktion oder mehrjährige Erfahrung in einer Führungsposition\n• Ausgeprägte Gastgeberpersönlichkeit mit hoher Dienstleistungsorientierung\n• Führungskompetenz und Freude daran, Mitarbeitende zu fördern und weiterzuentwickeln\n• Betriebswirtschaftliches Verständnis und Erfahrung im Umgang mit Kennzahlen\n• Organisationsgeschick sowie eine strukturierte und selbstständige Arbeitsweise\n• Freude an administrativen Aufgaben und gute MS-Office-Kenntnisse\n• Hohe Flexibilität und Bereitschaft, auch bei Spezialanlässen präsent zu sein\n• Sehr gute Schweizerdeutschkenntnisse, jede weitere Sprache von Vorteil Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 71'500 und CHF 78'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
       "descriptionByLocale": {
-        "it": "Nella nuova posizione della ETH Gastronomy di Basilea, i nostri ospiti possono sperimentare freschezza, momenti salienti stagionali e nutrizione ecologica ed equilibrata. Con la Bistro Flavour Kitchen e la Science Lounge al 5 ° piano, arricchiamo l'edificio BSS architettonicamente emozionante con la nostra gastronomia e ospitalità. Il Bistro Flavour Kitchen con concetto di contatore, takeaway shop, barista & apéro bar e grande terrazza è rivolto a ospiti interni ed esterni. Ispiriamo con la cucina dal vivo e cambiando ogni giorno ciotola e pasticceria, nonché un'offerta vegetariana e vegana attraente. Nella Science Lounge al 5 ° piano conviviamo con caffè barista, snack e una variegata selezione di menu a pranzo. Nella zona lounge non utilizzata al 5 ° piano, gli ospiti troveranno caffè raffinato, bevande refrigerate e cibo fresco dal frigorifero intelligente \"Nelli\" intorno all'orologio. L'ampia offerta di catering completa la gastronomia in casa e non lascia nulla a desiderare. Sei il nostro nuovo membro del team che ci sostiene come cuoco: immediatamente o d'accordo in un carico di lavoro di circa il 65% in media ogni anno? Ti piace lavorare in modo indipendente, apprezzare la varietà e trovare rapidamente la strada intorno a nuove situazioni? Come saltatore, supporti le nostre aziende ZFV nella regione di Basilea e Allschwil con assenze di vacanza e picchi stagionali. Si prende indipendentemente un posto cucina e portare la vostra esperienza in modo flessibile a diverse aziende. L'importo può variare in settimane e mesi individuali. Molti incarichi sono conosciuti presto da rappresentanti di vacanza pianificati e possono essere pianificati bene. Lavori principalmente da lunedì a venerdì; Le assegnazioni serali o weekend sono possibili, ma l'eccezione. La tua area di attività:\n• Utilizzare come saltatore: in varie operazioni ZFV nella regione di Basilea e Allschwil\n• Assunzione indipendente di un posto di cucina durante le rappresentazioni di vacanza, picchi stagionali e assenze previste\n• Organizzazione indipendente del Mise en Place e produzione\n• Assicurare un funzionamento regolare durante il pranzo\n• Collaborazione a catering, apero ed eventi speciali\n• Accettazione e assistenza di soccorso\n• Portare la propria esperienza alle diverse squadre\n• Attuazione dei nostri standard di qualità, igiene, sicurezza e sostenibilità I tuoi punti di forza:\n• Allenamento base completo come cuoco: EFZ\n• Diversi anni di esperienza professionale e la sicurezza professionale per assumere un posto cucina indipendentemente\n• Alta indipendenza e rapida comprensione in diverse aziende e processi\n• Alto tempo e flessibilità locale\n• Cat B patente di guida obbligatoria\n• Metodi di lavoro strutturati, affidabili ed efficienti\n• Lavoro di squadra e consapevolezza della qualità\n• Buona conoscenza del tedesco\n• Enthusiastic:r “Foodie” e genio:in\n• Passione per la professione di cucina e il godimento del contatto ospite Con noi troverete:\n• E il lavoro degli ospiti\n• Ambiente di lavoro dinamico\n• Spazio libero per idee e creatività\n• Margine di sviluppo\n• Cultura aziendale caratterizzata da un senso di responsabilità e fiducia Se si desidera condividere la vostra passione per la gastronomia con noi, non vediamo l'ora di vostra completa applicazione online. Se volete condividere la vostra passione per la gastronomia con noi, non vediamo l'ora di vostra completa applicazione online.",
-        "en": "At the new location of ETH Gastronomy in Basel, our guests can experience freshness, seasonal highlights and environmentally friendly and balanced nutrition. With the Bistro Flavour Kitchen and the Science Lounge on the 5th floor, we enrich the architecturally exciting BSS building with our gastronomy and hospitality. The Bistro Flavour Kitchen with counter concept, takeaway shop, barista & apéro bar and great terrace is aimed at internal and external guests. We inspire with live cooking and daily changing bowl and pastage dishes as well as an attractive vegetarian and vegan offer. In the Science Lounge on the 5th floor we convince with barista coffee, snacks and a varied menu selection over lunch. In the unused lounge area on the 5th floor, guests will find fine coffee, chilled drinks and fresh food from the intelligent “Nelli’s” refrigerator around the clock. The wide catering offer rounds off the gastronomy in the house and leaves nothing to be desired. Are you our new team member who supports us as a cook: immediately or by agreement in a workload of about 65% on average annually? You like to work independently, appreciate variety and quickly find your way around new situations? As a jumper, you support our ZFV companies in the Basel and Allschwil region with holiday absences and seasonal peaks. You independently take on a kitchen post and bring your experience flexibly to different companies. The amount can vary over individual weeks and months. Many assignments are known early on by planned holiday representatives and can be planned well. You mainly work Monday to Friday; Evening or weekend assignments are possible, but the exception. Your area of activity:\n• Use as a jumper: in various ZFV operations in the Basel and Allschwil region\n• Independent assumption of a kitchen post during holiday representations, seasonal peaks and planned absences\n• Independent organisation of the Mise en Place and production\n• Ensuring a smooth operation during the lunch service\n• Collaboration at caterings, aperos and special events\n• Acceptance and warehousing assistance\n• Bringing your own experience to the different teams\n• Implementation of our quality, hygiene, safety and sustainability standards Your strengths:\n• Completed basic training as a cook: EFZ\n• Several years of professional experience and the professional security to take on a kitchen post independently\n• High independence and rapid understanding in different companies and processes\n• High time and local flexibility\n• Cat B driving licence mandatory\n• Structured, reliable and efficient working methods\n• Teamwork and quality awareness\n• Good knowledge of German\n• Enthusiastic:r “Foodie” and genius:in\n• Passion for the cooking profession and enjoyment of guest contact With us you will find:\n• And Guest Job\n• Dynamic working environment\n• Free space for ideas and creativity\n• Development margin\n• Corporate culture characterized by a sense of responsibility and trust If you want to share your passion for gastronomy with us, we look forward to your complete online application. If you would like to share your passion for gastronomy with us, we look forward to your complete online application.",
-        "de": "Am neuen Standort der ETH Gastronomie in Basel stehen erlebbare Frische, saisonale Highlights und umweltfreundliche und ausgewogene Ernährung im Zentrum für unsere Gäste. Mit dem Bistro Flavour Kitchen und der Science Lounge im 5.OG bereichern wir das architektonisch spannende Gebäude BSS mit unserer Gastronomie und Gastfreundschaft. Das Bistro Flavour Kitchen mit Thekenkonzept, Takeaway-Shop, Barista- & Apéro Bar und toller Terrasse richtet sich an interne und externe Gäste. Wir begeistern mit Live-Cooking und täglich wechselnden Bowl- und Pastagerichten sowie einem attraktiven vegetarischen und veganen Angebot. In der Science Lounge im 5. OG überzeugen wir mit Barista-Kaffee, Snacks und einer vielseitigen Menu-Auswahl über Mittag. Im unbedienten Aufenthaltsbereich im 5. OG finden die Gäste rund um die Uhr feinen Kaffee, gekühlte Getränke und frische Speisen aus dem intelligenten Kühlschrank «Nelli’s». Das breite Catering-Angebot rundet die Gastronomie im Haus ab und lässt keine Wünsche offen. Bist du unser neues Teammitglied, welches uns als Köchin / Koch: per sofort oder nach Vereinbarung in einem Pensum von ca. 65 % im Jahresdurchschnitt unterstützt? Du arbeitest gerne selbständig, schätzt Abwechslung und findest dich schnell in neuen Situationen zurecht? Als Springer:in unterstützt du unsere ZFV-Betriebe in der Region Basel und Allschwil bei Ferienabwesenheiten und saisonalen Spitzen. Dabei übernimmst du selbständig einen Küchenposten und bringst deine Erfahrung flexibel in unterschiedliche Betriebe ein. Das Pensum kann über einzelne Wochen und Monate variieren. Viele Einsätze sind durch geplante Ferienvertretungen frühzeitig bekannt und gut planbar. Du arbeitest hauptsächlich Montag bis Freitag; Abend- oder Wochenendeinsätze sind möglich, aber die Ausnahme. Dein Wirkungsbereich:\n• Einsatz als Springer:in in verschiedenen ZFV-Betrieben der Region Basel und Allschwil\n• Selbständige Übernahme eines Küchenpostens während Ferienvertretungen, saisonalen Spitzen und geplanten Abwesenheiten\n• Eigenständige Organisation der Mise en Place und Produktion\n• Sicherstellung eines reibungslosen Ablaufs während des Mittagsservices\n• Mitarbeit bei Caterings, Apéros und Spezialanlässen\n• Unterstützung bei Warenannahme und Lagerbewirtschaftung\n• Einbringen der eigenen Erfahrung in die unterschiedlichen Teams\n• Umsetzung unserer Qualitäts-, Hygiene-, Sicherheits- und Nachhaltigkeitsstandards Deine Stärken:\n• Abgeschlossene Grundausbildung als Köchin / Koch: EFZ\n• Mehrjährige Berufserfahrung und die fachliche Sicherheit, einen Küchenposten selbständig zu übernehmen\n• Hohe Selbständigkeit und rasche Auffassungsgabe in unterschiedlichen Betrieben und Abläufen\n• Hohe zeitliche und örtliche Flexibilität\n• Führerausweis Kat. B zwingend erforderlich\n• Strukturierte, zuverlässige und effiziente Arbeitsweise\n• Teamfähigkeit und Qualitätsbewusstsein\n• Gute Deutschkenntnisse\n• Begeisterte:r «Foodie» und Geniesser:in\n• Passion für den Kochberuf und Freude am Gästekontakt Bei uns findest du:\n• En guete Job\n• Dynamisches Arbeitsumfeld\n• Freiraum für Ideen und Kreativität\n• Entwicklungsspielraum\n• Unternehmenskultur geprägt von Verantwortungsbewusstsein und Vertrauen Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn um 60'000 CHF (inkl. 13. Monatslohn). Weitere Informationen zu unseren Anstellungsbedingungen findest du hier: ZFV - Employer of Choice",
-        "fr": "Au nouvel emplacement de l'ETH Gastronomie à Bâle, nos clients peuvent vivre de la fraîcheur, des temps forts saisonniers et une nutrition écologique et équilibrée. Avec le Bistro Flavour Kitchen et le Science Lounge au 5ème étage, nous enrichissons le bâtiment BSS avec notre gastronomie et notre hospitalité. La cuisine Bistro Flavour avec comptoir, magasin à emporter, barista & apéro et grande terrasse est destinée aux clients internes et externes. Nous nous inspirons de la cuisine vivante et des plats quotidiens changeants de bol et de pâtisserie ainsi qu'une offre attrayante végétarienne et végétalienne. Au salon Science au 5ème étage, nous convainquons avec café barista, collations et une sélection variée de menus au cours du déjeuner. Dans le salon non utilisé au 5ème étage, vous trouverez du café fin, des boissons réfrigérées et de la nourriture fraîche du réfrigérateur intelligent de Nelli. La large offre de restauration complète la gastronomie dans la maison et ne laisse rien à désirer. Êtes-vous notre nouveau membre de l'équipe qui nous soutient en tant que cuisinier : immédiatement ou d'un commun accord avec une charge de travail d'environ 65 % par année en moyenne? Vous aimez travailler indépendamment, apprécier la variété et trouver rapidement votre chemin autour de nouvelles situations? En tant que sauteur, vous soutenez nos entreprises ZFV dans la région de Bâle et d'Allschwil avec des absences de vacances et des pics saisonniers. Vous prenez indépendamment un poteau de cuisine et apportez votre expérience avec souplesse à différentes entreprises. Le montant peut varier selon les semaines et les mois. De nombreuses missions sont connues tôt par les représentants des jours fériés prévus et peuvent être bien planifiées. Vous travaillez principalement du lundi au vendredi; les affectations de soirée ou de week-end sont possibles, mais l'exception. Votre domaine d'activité:\n• Utiliser comme sauteur: dans diverses opérations ZFV dans la région de Bâle et d'Allschwil\n• Prise en charge indépendante d'un poste de cuisine pendant les représentations de vacances, les pics saisonniers et les absences prévues\n• Organisation indépendante de la mise en place et de la production\n• Assurer un bon fonctionnement pendant le service de déjeuner\n• Collaboration dans les restaurations, aperos et événements spéciaux\n• Aide à l ' acceptation et à l ' entreposage\n• Apporter votre propre expérience aux différentes équipes\n• Mise en œuvre de nos normes de qualité, d'hygiène, de sécurité et de durabilité Vos forces :\n• Formation de base terminée en tant que cuisinier: EFZ\n• Plusieurs années d'expérience professionnelle et la sécurité professionnelle pour prendre un poste de cuisine indépendamment\n• Haute indépendance et compréhension rapide dans différentes entreprises et processus\n• Haute durée et flexibilité locale\n• Permis de conduire de catégorie B obligatoire\n• Méthodes de travail structurées, fiables et efficaces\n• Travail d'équipe et sensibilisation à la qualité\n• Bonne connaissance de l'allemand\n• Enthousiastique:r -Foodie et génie:in\n• Passion pour la profession de cuisinier et le plaisir du contact avec l'invité Vous trouverez avec nous:\n• Et le travail invité\n• Environnement de travail dynamique\n• Espace libre pour les idées et la créativité\n• Marge de développement\n• Culture d'entreprise caractérisée par un sentiment de responsabilité et de confiance Si vous voulez partager votre passion pour la gastronomie avec nous, nous attendons avec impatience votre candidature complète en ligne. Si vous souhaitez partager votre passion pour la gastronomie avec nous, nous nous réjouissons de votre candidature en ligne complète."
+        "de": "Die Gastronomie im Toni-Areal gehört zu der Zürcher Hochschule für Angewandte Wissenschaften sowie der Zürcher Hochschule der Künste im Campus Toni-Areal. Die Gastronomie besteht aus der Mensa Molki, dem Bistro Chez Toni, einer Cafeteria sowie der Kaskadengastronomie. Im Weiteren werden zahlreiche interne und externe Caterings durchgeführt. Täglich werden rund 800 Mittagessen zubereitet. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Betriebsassistent:in per 01. April 2027 oder nach Vereinbarung unterstützt? Du arbeitest in der Regel von Montag bis Freitag von 07:00 Uhr bis 16:00 Uhr oder von 08:00 Uhr bis 17:00 Uhr. Du agierst dabei als Berufsbildner für 3 Lernende (Systemgastronomiefachfrau:mann). Dein Aufgabenmenü:\n• Unterstützung der Betriebsleitung in der Führung, Organisation und Weiterentwicklung des Gastronomiebetriebs sowie eigenständige Verantwortung für das Outlet Mensa\n• Sicherstellung eines reibungslosen Serviceablaufs und aktive Mitarbeit an der Front\n• Entgegennahme und Umsetzung von Gästebedürfnissen sowie Sicherstellung einer hohen Gästezufriedenheit\n• Planung, Führung, Schulung und Weiterentwicklung der Mitarbeitenden sowie Förderung einer positiven Teamkultur\n• Organisation und Begleitung von Spezialanlässen und Veranstaltungen\n• Übernahme administrativer Aufgaben wie Tages- und Monatsabschlüsse, Abrechnungen und Offerten\n• Mitverantwortung für Umsatz, Prime Costs und betriebswirtschaftliche Kennzahlen\n• Stellvertretung der Betriebsleitung bei deren Abwesenheit\n• Sicherstellung der ZFV-Qualitäts- und Dienstleistungsstandards sowie der Hygiene- und Arbeitssicherheitsrichtlinien\n• Verantwortung für die Ausbildung und Betreuung der Lernenden\n• Wahrnehmung der Aufgaben als KOPAS sowie im Bereich Brandschutz Dein Erfolgsrezept:\n• Abgeschlossene Ausbildung in der Gastronomie oder Hotellerie\n• Weiterbildung Gastro formation oder Hotelfachschule\n• Berufsbildnerkurs\n• Berufserfahrung in einer vergleichbaren Funktion oder mehrjährige Erfahrung in einer Führungsposition\n• Ausgeprägte Gastgeberpersönlichkeit mit hoher Dienstleistungsorientierung\n• Führungskompetenz und Freude daran, Mitarbeitende zu fördern und weiterzuentwickeln\n• Betriebswirtschaftliches Verständnis und Erfahrung im Umgang mit Kennzahlen\n• Organisationsgeschick sowie eine strukturierte und selbstständige Arbeitsweise\n• Freude an administrativen Aufgaben und gute MS-Office-Kenntnisse\n• Hohe Flexibilität und Bereitschaft, auch bei Spezialanlässen präsent zu sein\n• Sehr gute Schweizerdeutschkenntnisse, jede weitere Sprache von Vorteil Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 71'500 und CHF 78'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
+        "it": "Die Gastronomie im Toni-Areal gehört zu der Zürcher Hochschule für Angewandte Wissenschaften sowie der Zürcher Hochschule der Künste im Campus Toni-Areal. Die Gastronomie besteht aus der Mensa Molki, dem Bistro Chez Toni, einer Cafeteria sowie der Kaskadengastronomie. Im Weiteren werden zahlreiche interne und externe Caterings durchgeführt. Täglich werden rund 800 Mittagessen zubereitet. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Betriebsassistent:in per 01. April 2027 oder nach Vereinbarung unterstützt? Du arbeitest in der Regel von Montag bis Freitag von 07:00 Uhr bis 16:00 Uhr oder von 08:00 Uhr bis 17:00 Uhr. Du agierst dabei als Berufsbildner für 3 Lernende (Systemgastronomiefachfrau:mann). Dein Aufgabenmenü:\n• Unterstützung der Betriebsleitung in der Führung, Organisation und Weiterentwicklung des Gastronomiebetriebs sowie eigenständige Verantwortung für das Outlet Mensa\n• Sicherstellung eines reibungslosen Serviceablaufs und aktive Mitarbeit an der Front\n• Entgegennahme und Umsetzung von Gästebedürfnissen sowie Sicherstellung einer hohen Gästezufriedenheit\n• Planung, Führung, Schulung und Weiterentwicklung der Mitarbeitenden sowie Förderung einer positiven Teamkultur\n• Organisation und Begleitung von Spezialanlässen und Veranstaltungen\n• Übernahme administrativer Aufgaben wie Tages- und Monatsabschlüsse, Abrechnungen und Offerten\n• Mitverantwortung für Umsatz, Prime Costs und betriebswirtschaftliche Kennzahlen\n• Stellvertretung der Betriebsleitung bei deren Abwesenheit\n• Sicherstellung der ZFV-Qualitäts- und Dienstleistungsstandards sowie der Hygiene- und Arbeitssicherheitsrichtlinien\n• Verantwortung für die Ausbildung und Betreuung der Lernenden\n• Wahrnehmung der Aufgaben als KOPAS sowie im Bereich Brandschutz Dein Erfolgsrezept:\n• Abgeschlossene Ausbildung in der Gastronomie oder Hotellerie\n• Weiterbildung Gastro formation oder Hotelfachschule\n• Berufsbildnerkurs\n• Berufserfahrung in einer vergleichbaren Funktion oder mehrjährige Erfahrung in einer Führungsposition\n• Ausgeprägte Gastgeberpersönlichkeit mit hoher Dienstleistungsorientierung\n• Führungskompetenz und Freude daran, Mitarbeitende zu fördern und weiterzuentwickeln\n• Betriebswirtschaftliches Verständnis und Erfahrung im Umgang mit Kennzahlen\n• Organisationsgeschick sowie eine strukturierte und selbstständige Arbeitsweise\n• Freude an administrativen Aufgaben und gute MS-Office-Kenntnisse\n• Hohe Flexibilität und Bereitschaft, auch bei Spezialanlässen präsent zu sein\n• Sehr gute Schweizerdeutschkenntnisse, jede weitere Sprache von Vorteil Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 71'500 und CHF 78'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
+        "en": "Die Gastronomie im Toni-Areal gehört zu der Zürcher Hochschule für Angewandte Wissenschaften sowie der Zürcher Hochschule der Künste im Campus Toni-Areal. Die Gastronomie besteht aus der Mensa Molki, dem Bistro Chez Toni, einer Cafeteria sowie der Kaskadengastronomie. Im Weiteren werden zahlreiche interne und externe Caterings durchgeführt. Täglich werden rund 800 Mittagessen zubereitet. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Betriebsassistent:in per 01. April 2027 oder nach Vereinbarung unterstützt? Du arbeitest in der Regel von Montag bis Freitag von 07:00 Uhr bis 16:00 Uhr oder von 08:00 Uhr bis 17:00 Uhr. Du agierst dabei als Berufsbildner für 3 Lernende (Systemgastronomiefachfrau:mann). Dein Aufgabenmenü:\n• Unterstützung der Betriebsleitung in der Führung, Organisation und Weiterentwicklung des Gastronomiebetriebs sowie eigenständige Verantwortung für das Outlet Mensa\n• Sicherstellung eines reibungslosen Serviceablaufs und aktive Mitarbeit an der Front\n• Entgegennahme und Umsetzung von Gästebedürfnissen sowie Sicherstellung einer hohen Gästezufriedenheit\n• Planung, Führung, Schulung und Weiterentwicklung der Mitarbeitenden sowie Förderung einer positiven Teamkultur\n• Organisation und Begleitung von Spezialanlässen und Veranstaltungen\n• Übernahme administrativer Aufgaben wie Tages- und Monatsabschlüsse, Abrechnungen und Offerten\n• Mitverantwortung für Umsatz, Prime Costs und betriebswirtschaftliche Kennzahlen\n• Stellvertretung der Betriebsleitung bei deren Abwesenheit\n• Sicherstellung der ZFV-Qualitäts- und Dienstleistungsstandards sowie der Hygiene- und Arbeitssicherheitsrichtlinien\n• Verantwortung für die Ausbildung und Betreuung der Lernenden\n• Wahrnehmung der Aufgaben als KOPAS sowie im Bereich Brandschutz Dein Erfolgsrezept:\n• Abgeschlossene Ausbildung in der Gastronomie oder Hotellerie\n• Weiterbildung Gastro formation oder Hotelfachschule\n• Berufsbildnerkurs\n• Berufserfahrung in einer vergleichbaren Funktion oder mehrjährige Erfahrung in einer Führungsposition\n• Ausgeprägte Gastgeberpersönlichkeit mit hoher Dienstleistungsorientierung\n• Führungskompetenz und Freude daran, Mitarbeitende zu fördern und weiterzuentwickeln\n• Betriebswirtschaftliches Verständnis und Erfahrung im Umgang mit Kennzahlen\n• Organisationsgeschick sowie eine strukturierte und selbstständige Arbeitsweise\n• Freude an administrativen Aufgaben und gute MS-Office-Kenntnisse\n• Hohe Flexibilität und Bereitschaft, auch bei Spezialanlässen präsent zu sein\n• Sehr gute Schweizerdeutschkenntnisse, jede weitere Sprache von Vorteil Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 71'500 und CHF 78'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
+        "fr": "Die Gastronomie im Toni-Areal gehört zu der Zürcher Hochschule für Angewandte Wissenschaften sowie der Zürcher Hochschule der Künste im Campus Toni-Areal. Die Gastronomie besteht aus der Mensa Molki, dem Bistro Chez Toni, einer Cafeteria sowie der Kaskadengastronomie. Im Weiteren werden zahlreiche interne und externe Caterings durchgeführt. Täglich werden rund 800 Mittagessen zubereitet. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Betriebsassistent:in per 01. April 2027 oder nach Vereinbarung unterstützt? Du arbeitest in der Regel von Montag bis Freitag von 07:00 Uhr bis 16:00 Uhr oder von 08:00 Uhr bis 17:00 Uhr. Du agierst dabei als Berufsbildner für 3 Lernende (Systemgastronomiefachfrau:mann). Dein Aufgabenmenü:\n• Unterstützung der Betriebsleitung in der Führung, Organisation und Weiterentwicklung des Gastronomiebetriebs sowie eigenständige Verantwortung für das Outlet Mensa\n• Sicherstellung eines reibungslosen Serviceablaufs und aktive Mitarbeit an der Front\n• Entgegennahme und Umsetzung von Gästebedürfnissen sowie Sicherstellung einer hohen Gästezufriedenheit\n• Planung, Führung, Schulung und Weiterentwicklung der Mitarbeitenden sowie Förderung einer positiven Teamkultur\n• Organisation und Begleitung von Spezialanlässen und Veranstaltungen\n• Übernahme administrativer Aufgaben wie Tages- und Monatsabschlüsse, Abrechnungen und Offerten\n• Mitverantwortung für Umsatz, Prime Costs und betriebswirtschaftliche Kennzahlen\n• Stellvertretung der Betriebsleitung bei deren Abwesenheit\n• Sicherstellung der ZFV-Qualitäts- und Dienstleistungsstandards sowie der Hygiene- und Arbeitssicherheitsrichtlinien\n• Verantwortung für die Ausbildung und Betreuung der Lernenden\n• Wahrnehmung der Aufgaben als KOPAS sowie im Bereich Brandschutz Dein Erfolgsrezept:\n• Abgeschlossene Ausbildung in der Gastronomie oder Hotellerie\n• Weiterbildung Gastro formation oder Hotelfachschule\n• Berufsbildnerkurs\n• Berufserfahrung in einer vergleichbaren Funktion oder mehrjährige Erfahrung in einer Führungsposition\n• Ausgeprägte Gastgeberpersönlichkeit mit hoher Dienstleistungsorientierung\n• Führungskompetenz und Freude daran, Mitarbeitende zu fördern und weiterzuentwickeln\n• Betriebswirtschaftliches Verständnis und Erfahrung im Umgang mit Kennzahlen\n• Organisationsgeschick sowie eine strukturierte und selbstständige Arbeitsweise\n• Freude an administrativen Aufgaben und gute MS-Office-Kenntnisse\n• Hohe Flexibilität und Bereitschaft, auch bei Spezialanlässen präsent zu sein\n• Sehr gute Schweizerdeutschkenntnisse, jede weitere Sprache von Vorteil Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 71'500 und CHF 78'000 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung."
       },
-      "location": "Basel",
-      "canton": "BS",
-      "url": "https://jobs.zfv.ch/Koechin-Koch-65-de-j4496.html",
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.zfv.ch/Betriebsassistentin-de-j4864.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:03:23.592Z",
+      "crawledAt": "2026-12-24T10:28:58.487Z",
       "needsRetranslation": true,
-      "addressLocality": "Basel",
-      "postalCode": "4001",
-      "streetAddress": "Klingelbergstrasse 48",
-      "addressRegion": "BS",
+      "addressLocality": "Zürich",
+      "postalCode": "8001",
+      "streetAddress": "Pfingstweidstrasse 96",
+      "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Cucina",
-      "employmentType": "PART_TIME",
+      "category": "Ospitalità / Ristorazione",
+      "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
       "sector": "Ospitalità / Ristorazione",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-13",
-      "postedDate": "2026-11-13",
+      "datePosted": "2026-12-24",
+      "postedDate": "2026-12-24",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.zfv.ch/Koechin-Koch-65-de-j4496.html",
+      "applyUrl": "https://jobs.zfv.ch/Betriebsassistentin-de-j4864.html",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "kochin-koch-65-zfv-unternehmungen-basel",
-        "cook-65-zfv-unternehmungen-basel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "kochin-koch-65-zfv-unternehmungen-basel"
-        ],
-        "en": [
-          "cook-65-zfv-unternehmungen-basel"
-        ],
-        "de": [
-          "kochin-koch-65-zfv-unternehmungen-basel"
-        ],
-        "fr": [
-          "kochin-koch-65-zfv-unternehmungen-basel"
-        ]
+      "requirementsByLocale": {
+        "de": []
       },
-      "firstSeenAt": "2026-07-04T12:44:04.046Z",
-      "salaryMin": 43900,
-      "salaryMax": 54900,
+      "salaryMin": 73500,
+      "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 43900,
-          "maxValue": 54900,
+          "minValue": 73500,
+          "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:03:23.592Z",
+      "validThrough": "2027-03-24T10:28:58.487Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T13:06:03.341Z"
+      "firstSeenAt": "2026-12-24T10:28:58.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsassistent-in-zfv-unternehmungen-zurich"
+        ],
+        "en": [
+          "betriebsassistent-in-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "betriebsassistent-in-zfv-unternehmungen-zurich"
+        ]
+      }
+    },
+    {
+      "id": "zfv-unternehmungen-0fa90c18202f",
+      "slug": "cucinare-cucinare-80-100-zfv-unternehmungen-bern-5bf2d84fa3",
+      "slugByLocale": {
+        "de": "kochin-koch-80-100-zfv-unternehmungen-bern",
+        "it": "cucinare-cucinare-80-100-zfv-unternehmungen-bern-5bf2d84fa3",
+        "en": "cook-cook-80-100-zfv-unternehmungen-bern",
+        "fr": "cuisiniere-80-100-zfv-unternehmungen-bern"
+      },
+      "company": "ZFV-Unternehmungen",
+      "companyKey": "zfv-unternehmungen",
+      "companyDomain": "zfv.ch",
+      "title": "Köchin / Koch: (80-100%)",
+      "titleByLocale": {
+        "it": "Cucinare / cucinare: (80-100%)",
+        "en": "Cook / cook: (80-100%)",
+        "de": "Köchin / Koch: (80-100%)",
+        "fr": "Cuisinière: (80-100%)"
+      },
+      "description": "Die neue Gastronomie im Businesspark Liebefeld eröffnete ihre Türen im Frühjahr 2024. Im Gebäudekomplex sind verschiedene Unternehmen mit insgesamt bis zu 850 Mitarbeitenden sowie ein Gymnasium von bis zu 1’600 Personen eingemietet. In der EG-Lounge mit verschiedenen 24H Automaten für Snacks, Getränke, Frischprodukte sowie Kaffee trifft sich Business und Schule in einem angenehmen Ambiente. Das Selbstbedienungsrestaurant im Obergeschoss, in welchem täglich bis zu 350 Gäste verwöhnt werden, bietet für jeden Geschmack das Passende, sei es ein Snack, eines der Menüs oder etwas vom Buffet. Zudem werden verschiedene interne und externe Caterings, Apéros sowie Sonderanlässe durchgeführt. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen, saisonalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmittel gekocht. Bist du unser neues Teammitglied, welches uns als Köchin / Koch: (80-100%) per sofort oder nach Vereinbarung unterstützt? Du arbeitest von Montag bis Freitag von 07:30 Uhr bis 16:00 Uhr in einem 80-100% Pensum. Im Rahmen eines neuen Mandats unterstützt du zudem ein weiteres Küchenteam unter der Leitung des Küchenchefs und eines zweiten Sous-Chefs. Dieses ist für die Produktion und Auslieferung der Mahlzeiten an die Asylzentren in Bern verantwortlich. Dein Aufgabenmenü:\n• Erstellung der Mise en Place auf dem zugeteilten Posten\n• Produktion der Speisen auf dem zugeteilten Posten (Entremetier, Gardemanger, Saucier etc.)\n• Produzieren von grossen Mengen für Auslieferbetriebe\n• Sicherstellung des Nachschubs an den Menülinien\n• Regenerierung / Anrichten der Menüs während dem Mittagsservice\n• Mitarbeiten bei Caterings, Apéros und Spezialanlässen\n• Warenannahme und Bewirtschaften des Lagers\n• Einbringen von Ideen für die Menügestaltung\n• Sicherstellung der Sauberkeit und Ordnung auf zugeteiltem Posten\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung der ZFV-Qualitäts- und Dienstleistungsstandards\n• Einhaltung sowie Umsetzung der Hygiene- und Arbeitssicherheitsrichtlinien Dein Erfolgsrezept:\n• Eine abgeschlossene Berufsausbildung als Köchin / Koch: EFZ\n• 2-4 Jahre Berufserfahrung in der Küche\n• Freude am Kochen und einen hohen Anspruch an Qualität und Präsentation\n• Teamgeist und eine zuverlässige, selbstständige Arbeitsweise\n• Kundenorientierung und die Bereitschaft, dich auf neue Situationen einzustellen\n• Offenheit für neue Ideen und Freude daran, dich fachlich weiterzuentwickeln\n• Gute mündliche und schriftliche Deutschkenntnisse\n• Führerausweis Katergorie B (bis 3.5T) zwingend Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 56'000 und CHF 62'400 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
+      "descriptionByLocale": {
+        "it": "Im Restaurant Mobilcity werden täglich bis zu 300 Personen verpflegt. Das Restaurant verfügt über 260 Sitzplätze sowie weitere 70 Plätze im Innenhof und auf der Terrasse. Der Gast geniesst im Bistro entweder einen bedienten Businesslunch, eine gesellige Tavolata oder holt sich sein Essen direkt in Selbstbedienung am Counter. Das Restaurant Mobilcity mit seinem vielfältigen Angebot eignet sich zudem ideal für Events, Caterings und Anlässe. Insbesondere der Bereich Event soll ausgebaut werden. Gleichzeitig nehmen wir unsere soziale Verantwortung als Kulinarik Partner von Nanas Lunchbox wahr. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Köchin / Koch: (80-100%) per sofort oder nach Vereinbarung unterstützt? Du arbeitest zwischen Montag und Samstag in einem 80-100% Pensum, in der Regel von 06:30 Uhr bis 15:30 Uhr oder von 13:00 Uhr bis 22:00 Uhr. Dein Aufgabenmenü:\n• Führung und Organisation des zugeteilten Postens in der warmen und kalten Küche\n• Zubereitung der Speisen\n• Sicherstellung einer konstant hohen Qualität der Speisen\n• Sicherstellung des Nachschubs an den Menülinien\n• Regenerierung / Anrichten der Menüs während dem Mittagsservice\n• Mitarbeiten bei Caterings, Apéros und Spezialanlässen\n• Mitarbeit bei der Warenannahme und Bewirtschaftung des Lagers\n• Einbringung von Ideen zur Weiterentwicklung einer inspirierenden sowie einer innovativen Angebotsplanung\n• Sicherstellung der Sauberkeit und Ordnung im Arbeitsumfeld\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung und Sicherstellung der Qualitätsstandards und ZFV-Richtlinien (Hygiene- und Arbeitssicherheit, Dienstleistung etc.) Dein Erfolgsrezept:\n• Eine abgeschlossene Berufsausbildung als Köchin / Koch: EFZ\n• 2-4 Jahre Berufserfahrung in der Küche\n• Freude am Kochen und einen hohen Anspruch an Qualität und Präsentation\n• Teamgeist und eine zuverlässige, selbstständige Arbeitsweise\n• Kundenorientierung und die Bereitschaft, dich auf neue Situationen einzustellen\n• Offenheit für neue Ideen und Freude daran, dich fachlich weiterzuentwickeln\n• Gute mündliche und schriftliche Deutschkenntnisse Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 56'000 und CHF 62'400 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
+        "en": "Im Restaurant Mobilcity werden täglich bis zu 300 Personen verpflegt. Das Restaurant verfügt über 260 Sitzplätze sowie weitere 70 Plätze im Innenhof und auf der Terrasse. Der Gast geniesst im Bistro entweder einen bedienten Businesslunch, eine gesellige Tavolata oder holt sich sein Essen direkt in Selbstbedienung am Counter. Das Restaurant Mobilcity mit seinem vielfältigen Angebot eignet sich zudem ideal für Events, Caterings und Anlässe. Insbesondere der Bereich Event soll ausgebaut werden. Gleichzeitig nehmen wir unsere soziale Verantwortung als Kulinarik Partner von Nanas Lunchbox wahr. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Köchin / Koch: (80-100%) per sofort oder nach Vereinbarung unterstützt? Du arbeitest zwischen Montag und Samstag in einem 80-100% Pensum, in der Regel von 06:30 Uhr bis 15:30 Uhr oder von 13:00 Uhr bis 22:00 Uhr. Dein Aufgabenmenü:\n• Führung und Organisation des zugeteilten Postens in der warmen und kalten Küche\n• Zubereitung der Speisen\n• Sicherstellung einer konstant hohen Qualität der Speisen\n• Sicherstellung des Nachschubs an den Menülinien\n• Regenerierung / Anrichten der Menüs während dem Mittagsservice\n• Mitarbeiten bei Caterings, Apéros und Spezialanlässen\n• Mitarbeit bei der Warenannahme und Bewirtschaftung des Lagers\n• Einbringung von Ideen zur Weiterentwicklung einer inspirierenden sowie einer innovativen Angebotsplanung\n• Sicherstellung der Sauberkeit und Ordnung im Arbeitsumfeld\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung und Sicherstellung der Qualitätsstandards und ZFV-Richtlinien (Hygiene- und Arbeitssicherheit, Dienstleistung etc.) Dein Erfolgsrezept:\n• Eine abgeschlossene Berufsausbildung als Köchin / Koch: EFZ\n• 2-4 Jahre Berufserfahrung in der Küche\n• Freude am Kochen und einen hohen Anspruch an Qualität und Präsentation\n• Teamgeist und eine zuverlässige, selbstständige Arbeitsweise\n• Kundenorientierung und die Bereitschaft, dich auf neue Situationen einzustellen\n• Offenheit für neue Ideen und Freude daran, dich fachlich weiterzuentwickeln\n• Gute mündliche und schriftliche Deutschkenntnisse Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 56'000 und CHF 62'400 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
+        "de": "Die neue Gastronomie im Businesspark Liebefeld eröffnete ihre Türen im Frühjahr 2024. Im Gebäudekomplex sind verschiedene Unternehmen mit insgesamt bis zu 850 Mitarbeitenden sowie ein Gymnasium von bis zu 1’600 Personen eingemietet. In der EG-Lounge mit verschiedenen 24H Automaten für Snacks, Getränke, Frischprodukte sowie Kaffee trifft sich Business und Schule in einem angenehmen Ambiente. Das Selbstbedienungsrestaurant im Obergeschoss, in welchem täglich bis zu 350 Gäste verwöhnt werden, bietet für jeden Geschmack das Passende, sei es ein Snack, eines der Menüs oder etwas vom Buffet. Zudem werden verschiedene interne und externe Caterings, Apéros sowie Sonderanlässe durchgeführt. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen, saisonalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmittel gekocht. Bist du unser neues Teammitglied, welches uns als Köchin / Koch: (80-100%) per sofort oder nach Vereinbarung unterstützt? Du arbeitest von Montag bis Freitag von 07:30 Uhr bis 16:00 Uhr in einem 80-100% Pensum. Im Rahmen eines neuen Mandats unterstützt du zudem ein weiteres Küchenteam unter der Leitung des Küchenchefs und eines zweiten Sous-Chefs. Dieses ist für die Produktion und Auslieferung der Mahlzeiten an die Asylzentren in Bern verantwortlich. Dein Aufgabenmenü:\n• Erstellung der Mise en Place auf dem zugeteilten Posten\n• Produktion der Speisen auf dem zugeteilten Posten (Entremetier, Gardemanger, Saucier etc.)\n• Produzieren von grossen Mengen für Auslieferbetriebe\n• Sicherstellung des Nachschubs an den Menülinien\n• Regenerierung / Anrichten der Menüs während dem Mittagsservice\n• Mitarbeiten bei Caterings, Apéros und Spezialanlässen\n• Warenannahme und Bewirtschaften des Lagers\n• Einbringen von Ideen für die Menügestaltung\n• Sicherstellung der Sauberkeit und Ordnung auf zugeteiltem Posten\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung der ZFV-Qualitäts- und Dienstleistungsstandards\n• Einhaltung sowie Umsetzung der Hygiene- und Arbeitssicherheitsrichtlinien Dein Erfolgsrezept:\n• Eine abgeschlossene Berufsausbildung als Köchin / Koch: EFZ\n• 2-4 Jahre Berufserfahrung in der Küche\n• Freude am Kochen und einen hohen Anspruch an Qualität und Präsentation\n• Teamgeist und eine zuverlässige, selbstständige Arbeitsweise\n• Kundenorientierung und die Bereitschaft, dich auf neue Situationen einzustellen\n• Offenheit für neue Ideen und Freude daran, dich fachlich weiterzuentwickeln\n• Gute mündliche und schriftliche Deutschkenntnisse\n• Führerausweis Katergorie B (bis 3.5T) zwingend Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 56'000 und CHF 62'400 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung.",
+        "fr": "Im Restaurant Mobilcity werden täglich bis zu 300 Personen verpflegt. Das Restaurant verfügt über 260 Sitzplätze sowie weitere 70 Plätze im Innenhof und auf der Terrasse. Der Gast geniesst im Bistro entweder einen bedienten Businesslunch, eine gesellige Tavolata oder holt sich sein Essen direkt in Selbstbedienung am Counter. Das Restaurant Mobilcity mit seinem vielfältigen Angebot eignet sich zudem ideal für Events, Caterings und Anlässe. Insbesondere der Bereich Event soll ausgebaut werden. Gleichzeitig nehmen wir unsere soziale Verantwortung als Kulinarik Partner von Nanas Lunchbox wahr. Getreu der ZFV-Philosophie wird frisch vor Ort mit regionalen sowie ökologisch sinnvoll produzierten und fair gehandelten Lebensmitteln gekocht. Bist du unser neues Teammitglied, welches uns als Köchin / Koch: (80-100%) per sofort oder nach Vereinbarung unterstützt? Du arbeitest zwischen Montag und Samstag in einem 80-100% Pensum, in der Regel von 06:30 Uhr bis 15:30 Uhr oder von 13:00 Uhr bis 22:00 Uhr. Dein Aufgabenmenü:\n• Führung und Organisation des zugeteilten Postens in der warmen und kalten Küche\n• Zubereitung der Speisen\n• Sicherstellung einer konstant hohen Qualität der Speisen\n• Sicherstellung des Nachschubs an den Menülinien\n• Regenerierung / Anrichten der Menüs während dem Mittagsservice\n• Mitarbeiten bei Caterings, Apéros und Spezialanlässen\n• Mitarbeit bei der Warenannahme und Bewirtschaftung des Lagers\n• Einbringung von Ideen zur Weiterentwicklung einer inspirierenden sowie einer innovativen Angebotsplanung\n• Sicherstellung der Sauberkeit und Ordnung im Arbeitsumfeld\n• Erledigung von allgemeinen Aufräum- und Reinigungsarbeiten\n• Umsetzung und Sicherstellung der Qualitätsstandards und ZFV-Richtlinien (Hygiene- und Arbeitssicherheit, Dienstleistung etc.) Dein Erfolgsrezept:\n• Eine abgeschlossene Berufsausbildung als Köchin / Koch: EFZ\n• 2-4 Jahre Berufserfahrung in der Küche\n• Freude am Kochen und einen hohen Anspruch an Qualität und Präsentation\n• Teamgeist und eine zuverlässige, selbstständige Arbeitsweise\n• Kundenorientierung und die Bereitschaft, dich auf neue Situationen einzustellen\n• Offenheit für neue Ideen und Freude daran, dich fachlich weiterzuentwickeln\n• Gute mündliche und schriftliche Deutschkenntnisse Das bieten wir dir: Wir schaffen Teams, die sich gegenseitig unterstützen und in denen du gefördert wirst. Wir wirken gemeinsam und setzen auf alles, was gut tut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 56'000 und CHF 62'400 (inkl. 13. Monatslohn). Wenn du mit uns deine Leidenschaft für die Gastronomie teilen möchtest, freuen wir uns auf deine komplette Online-Bewerbung."
+      },
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.zfv.ch/Koechin-Koch-80-100-de-j4832.html",
+      "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:28:48.292Z",
+      "needsRetranslation": true,
+      "addressLocality": "Bern",
+      "postalCode": "3004",
+      "streetAddress": "Waldeggstrasse 51",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Cucina",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Ospitalità / Ristorazione",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-09",
+      "postedDate": "2026-12-09",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.zfv.ch/Koechin-Koch-80-100-de-j4832.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-80-100-zfv-unternehmungen-bern",
+          "cucinare-cucinare-80-100-zfv-unternehmungen-bern"
+        ],
+        "en": [
+          "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
+          "kochin-koch-80-100-zfv-unternehmungen-bern"
+        ],
+        "fr": [
+          "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
+          "kochin-koch-80-100-zfv-unternehmungen-bern"
+        ],
+        "de": [
+          "cucinare-cucinare-80-100-zfv-unternehmungen-bern"
+        ]
+      },
+      "previousSlugs": [
+        "kochin-koch-80-100-zfv-unternehmungen-bern",
+        "cucinare-cucinare-80-100-zfv-unternehmungen-bern"
+      ],
+      "salaryMin": 68500,
+      "salaryMax": 84500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 84500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-09T10:28:48.292Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-16T23:33:02.557Z"
     }
   ]
 }

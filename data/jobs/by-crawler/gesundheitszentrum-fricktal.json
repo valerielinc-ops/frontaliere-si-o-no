@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gesundheitszentrum-fricktal",
-  "assembledAt": "2026-12-23T22:48:59.733Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:43:24.908Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "gesundheitszentrum-fricktal-b5c0a92280ad",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/857/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:55.918Z",
+      "crawledAt": "2026-12-24T10:43:21.045Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -68,16 +68,16 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:18:40.525Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -94,7 +94,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:55.918Z",
+      "validThrough": "2027-01-23T10:43:21.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -129,7 +129,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2222/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:53.807Z",
+      "crawledAt": "2026-12-24T10:43:19.046Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -163,16 +163,16 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:18:32.522Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -189,7 +189,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:53.807Z",
+      "validThrough": "2027-01-23T10:43:19.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -224,7 +224,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/1790/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:51.828Z",
+      "crawledAt": "2026-12-24T10:43:17.043Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -267,16 +267,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:26:10.302Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -293,7 +293,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:48:51.828Z",
+      "validThrough": "2027-02-20T10:43:17.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -328,7 +328,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2291/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:49.832Z",
+      "crawledAt": "2026-12-24T10:43:15.054Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -421,16 +421,16 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:36:29.491Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -447,7 +447,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:49.832Z",
+      "validThrough": "2027-01-23T10:43:15.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -482,7 +482,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2073/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:47.827Z",
+      "crawledAt": "2026-12-24T10:43:13.026Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -506,7 +506,8 @@
         "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden",
         "dipl-professionista-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
         "dipl-care-professional-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
-        "dipl-professionnel-de-soins-h-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3"
+        "dipl-professionnel-de-soins-h-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
+        "infirmiere-diplomee-f-m-d-gesundheitszentrum-fricktal-rheinfelden"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -519,26 +520,26 @@
           "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden",
           "infirmiere-diplomee-f-m-d-gesundheitszentrum-fricktal-rheinfelden"
         ],
+        "de": [
+          "infirmiere-diplomee-f-m-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
         "fr": [
           "dipl-professionnel-de-soins-h-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
           "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden",
           "infirmiere-diplomee-f-m-d-gesundheitszentrum-fricktal-rheinfelden"
-        ],
-        "de": [
-          "infirmiere-diplomee-f-m-d-gesundheitszentrum-fricktal-rheinfelden"
         ]
       },
       "firstSeenAt": "2026-09-29T21:18:21.536Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -555,7 +556,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:47.827Z",
+      "validThrough": "2027-01-23T10:43:13.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -590,7 +591,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2341/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:45.830Z",
+      "crawledAt": "2026-12-24T10:43:11.045Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -633,16 +634,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:26:02.280Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -659,7 +660,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:48:45.830Z",
+      "validThrough": "2027-02-20T10:43:11.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -694,7 +695,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2134/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:43.809Z",
+      "crawledAt": "2026-12-24T10:43:09.043Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -736,16 +737,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:25:58.342Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -762,7 +763,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:48:43.809Z",
+      "validThrough": "2027-02-20T10:43:09.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -796,7 +797,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2329/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:41.801Z",
+      "crawledAt": "2026-12-24T10:43:07.037Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -856,7 +857,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:41.801Z",
+      "validThrough": "2027-01-23T10:43:07.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +892,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2247/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:40.830Z",
+      "crawledAt": "2026-12-24T10:43:06.044Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -934,16 +935,16 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:18:24.537Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -960,7 +961,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:40.830Z",
+      "validThrough": "2027-01-23T10:43:06.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -995,7 +996,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2418/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:38.811Z",
+      "crawledAt": "2026-12-24T10:43:04.049Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1076,16 +1077,16 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:40:56.813Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1102,7 +1103,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:38.811Z",
+      "validThrough": "2027-01-23T10:43:04.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1137,7 +1138,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2278/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:36.813Z",
+      "crawledAt": "2026-12-24T10:43:02.056Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1193,16 +1194,16 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:05:35.604Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1219,7 +1220,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:36.813Z",
+      "validThrough": "2027-01-23T10:43:02.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1253,7 +1254,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2393/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:34.843Z",
+      "crawledAt": "2026-12-24T10:43:00.044Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1292,16 +1293,16 @@
         ]
       },
       "firstSeenAt": "2026-09-04T13:28:18.309Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1318,7 +1319,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:34.843Z",
+      "validThrough": "2027-01-23T10:43:00.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1353,7 +1354,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/1861/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:32.829Z",
+      "crawledAt": "2026-12-24T10:42:58.046Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1388,16 +1389,16 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:18:34.526Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1414,7 +1415,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:32.829Z",
+      "validThrough": "2027-01-23T10:42:58.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1449,7 +1450,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2148/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:30.828Z",
+      "crawledAt": "2026-12-24T10:42:56.046Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1487,16 +1488,16 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:40:56.813Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1513,7 +1514,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:30.828Z",
+      "validThrough": "2027-01-23T10:42:56.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1548,7 +1549,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2446/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:28.830Z",
+      "crawledAt": "2026-12-24T10:42:54.044Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1589,16 +1590,16 @@
         ]
       },
       "firstSeenAt": "2026-10-28T20:12:18.030Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1615,7 +1616,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T22:48:28.830Z",
+      "validThrough": "2027-01-27T10:42:54.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1650,7 +1651,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2193/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:26.823Z",
+      "crawledAt": "2026-12-24T10:42:52.043Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1684,16 +1685,16 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:05:35.604Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1710,7 +1711,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:26.823Z",
+      "validThrough": "2027-01-23T10:42:52.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1744,7 +1745,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2457/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:24.827Z",
+      "crawledAt": "2026-12-24T10:42:50.050Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1778,16 +1779,16 @@
         ]
       },
       "firstSeenAt": "2026-10-23T09:24:36.308Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1804,7 +1805,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:24.827Z",
+      "validThrough": "2027-01-23T10:42:50.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1838,7 +1839,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2444/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:22.816Z",
+      "crawledAt": "2026-12-24T10:42:48.143Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1872,16 +1873,16 @@
         ]
       },
       "firstSeenAt": "2026-10-13T21:17:19.114Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1898,7 +1899,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:22.816Z",
+      "validThrough": "2027-01-23T10:42:48.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1933,7 +1934,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2394/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:20.829Z",
+      "crawledAt": "2026-12-24T10:42:46.050Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1970,16 +1971,16 @@
         ]
       },
       "firstSeenAt": "2026-10-14T09:18:34.319Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1996,7 +1997,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:20.829Z",
+      "validThrough": "2027-01-23T10:42:46.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2031,7 +2032,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2478/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:18.830Z",
+      "crawledAt": "2026-12-24T10:42:44.028Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2066,16 +2067,16 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:18:21.536Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -2092,7 +2093,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:18.830Z",
+      "validThrough": "2027-01-23T10:42:44.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2127,7 +2128,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2489/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:16.829Z",
+      "crawledAt": "2026-12-24T10:42:42.051Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2161,16 +2162,16 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:20:48.573Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -2187,7 +2188,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T22:48:16.829Z",
+      "validThrough": "2027-02-24T10:42:42.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2222,7 +2223,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2392/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:14.830Z",
+      "crawledAt": "2026-12-24T10:42:40.045Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2261,16 +2262,16 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:36:29.491Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -2287,7 +2288,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:48:14.830Z",
+      "validThrough": "2027-01-23T10:42:40.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2322,7 +2323,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2219/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:12.832Z",
+      "crawledAt": "2026-12-24T10:42:38.151Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2356,16 +2357,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:26:00.282Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -2382,7 +2383,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:48:12.832Z",
+      "validThrough": "2027-02-20T10:42:38.151Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2417,7 +2418,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2480/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:10.813Z",
+      "crawledAt": "2026-12-24T10:42:36.047Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2453,16 +2454,16 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:16:49.297Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -2479,7 +2480,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-07T22:48:10.813Z",
+      "validThrough": "2027-02-08T10:42:36.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2513,7 +2514,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2483/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:06.925Z",
+      "crawledAt": "2026-12-24T10:42:34.044Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2547,16 +2548,16 @@
         ]
       },
       "firstSeenAt": "2026-10-29T15:01:08.845Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -2573,7 +2574,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T22:48:06.925Z",
+      "validThrough": "2027-01-28T10:42:34.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2608,7 +2609,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2518/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:02.831Z",
+      "crawledAt": "2026-12-24T10:42:32.046Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2642,16 +2643,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:17:29.414Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -2668,7 +2669,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T22:48:02.831Z",
+      "validThrough": "2027-03-03T10:42:32.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2702,7 +2703,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2120/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:58.823Z",
+      "crawledAt": "2026-12-24T10:42:30.049Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2744,16 +2745,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:25:56.302Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -2770,7 +2771,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:47:58.823Z",
+      "validThrough": "2027-02-20T10:42:30.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2804,7 +2805,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2529/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:54.825Z",
+      "crawledAt": "2026-12-24T10:42:28.044Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2839,16 +2840,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:17:26.046Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -2865,7 +2866,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T22:47:54.825Z",
+      "validThrough": "2027-03-03T10:42:28.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2900,7 +2901,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2458/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:50.833Z",
+      "crawledAt": "2026-12-24T10:42:26.052Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2935,16 +2936,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:17:25.082Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -2961,7 +2962,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T22:47:50.833Z",
+      "validThrough": "2027-03-03T10:42:26.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2996,7 +2997,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2513/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:46.829Z",
+      "crawledAt": "2026-12-24T10:42:24.044Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3030,16 +3031,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:17:24.072Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -3056,7 +3057,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T22:47:46.829Z",
+      "validThrough": "2027-03-03T10:42:24.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3090,7 +3091,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2539/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:42.829Z",
+      "crawledAt": "2026-12-24T10:42:22.046Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3124,16 +3125,16 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:17:04.680Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -3150,7 +3151,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T22:47:42.829Z",
+      "validThrough": "2027-03-05T10:42:22.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3185,7 +3186,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2495/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:37.826Z",
+      "crawledAt": "2026-12-24T10:42:20.044Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3223,16 +3224,16 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:36:29.491Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -3249,7 +3250,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:47:37.826Z",
+      "validThrough": "2027-01-23T10:42:20.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3284,7 +3285,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2525/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:31.832Z",
+      "crawledAt": "2026-12-24T10:42:18.046Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3318,16 +3319,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:24:29.923Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -3344,7 +3345,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T22:47:31.832Z",
+      "validThrough": "2027-03-08T10:42:18.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3379,7 +3380,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2491/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:25.826Z",
+      "crawledAt": "2026-12-24T10:42:16.053Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3413,16 +3414,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:24:29.204Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -3439,7 +3440,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T22:47:25.826Z",
+      "validThrough": "2027-03-08T10:42:16.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3474,7 +3475,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2543/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:19.821Z",
+      "crawledAt": "2026-12-24T10:42:14.045Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3508,16 +3509,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:59.118Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -3534,7 +3535,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T22:47:19.821Z",
+      "validThrough": "2027-03-09T10:42:14.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3569,7 +3570,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2523/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:13.825Z",
+      "crawledAt": "2026-12-24T10:42:13.054Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3597,16 +3598,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:59.968Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -3623,7 +3624,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T22:47:13.825Z",
+      "validThrough": "2027-03-09T10:42:13.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3657,7 +3658,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2548/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:07.827Z",
+      "crawledAt": "2026-12-24T10:42:12.708Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3691,16 +3692,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:21:02.687Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -3717,7 +3718,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T22:47:07.827Z",
+      "validThrough": "2027-03-09T10:42:12.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3752,7 +3753,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2554/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:01.829Z",
+      "crawledAt": "2026-12-24T10:42:12.363Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3798,16 +3799,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T06:29:50.062Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -3824,7 +3825,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T22:47:01.829Z",
+      "validThrough": "2027-03-15T10:42:12.363Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3858,7 +3859,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2564/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:55.827Z",
+      "crawledAt": "2026-12-24T10:42:11.983Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3921,16 +3922,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T06:29:49.693Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -3947,7 +3948,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T22:46:55.827Z",
+      "validThrough": "2027-03-15T10:42:11.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3981,7 +3982,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2515/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:50.008Z",
+      "crawledAt": "2026-12-24T10:42:11.598Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4015,16 +4016,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:24:28.478Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
@@ -4041,7 +4042,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T22:46:50.008Z",
+      "validThrough": "2027-03-08T10:42:11.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4076,7 +4077,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2522/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:45.844Z",
+      "crawledAt": "2026-12-24T10:42:11.216Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4110,16 +4111,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:21:00.804Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -4136,7 +4137,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T22:46:45.844Z",
+      "validThrough": "2027-03-09T10:42:11.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4170,7 +4171,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2558/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:41.861Z",
+      "crawledAt": "2026-12-24T10:42:10.858Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4204,16 +4205,16 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:01:33.518Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -4230,7 +4231,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T22:46:41.861Z",
+      "validThrough": "2027-03-18T10:42:10.858Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4265,7 +4266,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2472/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:37.822Z",
+      "crawledAt": "2026-12-24T10:42:10.498Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4301,16 +4302,16 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:40:56.813Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -4327,8 +4328,96 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:46:37.822Z",
+      "validThrough": "2027-01-23T10:42:10.498Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gesundheitszentrum-fricktal-269a997a3bfc",
+      "slug": "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slugByLocale": {
+        "de": "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "it": "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "partenaire-d-acquisition-de-talents-en-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
+      },
+      "company": "Gesundheitszentrum Fricktal",
+      "companyKey": "gesundheitszentrum-fricktal",
+      "companyDomain": "gzf.ch",
+      "title": "Talent Acquisition Partner:in (m/w/d)",
+      "titleByLocale": {
+        "de": "Talent Acquisition Partner:in (m/w/d)",
+        "it": "Talent Acquisition Partner:in (m/w/d)",
+        "en": "Talent Acquisition Partner:in (m/w/d)",
+        "fr": "Partenaire d'acquisition de talents: en (h/f/d)"
+      },
+      "description": "Gesundheitszentrum Fricktal AG | online seit : 24.12.2026\n\n• Du verantwortest den gesamten Recruitingprozess deines Betreuungsbereichs – von der gemeinsamen Bedarfsklärung mit den Führungskräften bis zur erfolgreichen Stellenbesetzung\n• Du identifizierst, kontaktierst und begeisterst aktiv geeignete Talente, insbesondere aus der Ärzteschaft, der Pflege und weiteren medizinischen sowie nichtmedizinischen Berufsgruppen\n• Du entwickelst zielgruppenspezifische Suchstrategien, verstehst, wo sich deine Zielgruppen bewegen, und erschliesst kontinuierlich neue Rekrutierungskanäle\n• Du baust durch Active Sourcing, Networking und professionelles Talent Relationship Management nachhaltige Talentpools auf und pflegst diese aktiv\n• Du überzeugst sowohl bei anspruchsvollen Spezialistenrekrutierungen als auch bei der Volumenrekrutierung mit effizienten und kreativen Lösungsansätzen\n• Du führst professionelle Interviews, begleitest Auswahlentscheidungen und bist kompetente:r Sparringspartner:in für unsere Führungskräfte\n• Du gestaltest eine positive Candidate Experience und bleibst auch über den eigentlichen Bewerbungsprozess hinaus mit interessanten Persönlichkeiten in Kontakt\n• Du nutzt unser Bewerbungsmanagementsystem ABACUS Umantis zielgerichtet und entwickelst unsere digitalen Recruitingprozesse kontinuierlich weiter\n• Du beobachtest den Arbeitsmarkt, analysierst relevante Recruitingkennzahlen und leitest daraus konkrete Massnahmen ab\n• Du bringst dich aktiv in die Weiterentwicklung unseres Employer Brandings, in Berufsmessen, Netzwerkveranstaltungen und innovative Recruitingformate ein\n\n• Eine abgeschlossene Ausbildung mit Weiterbildung im HR, Recruiting oder einer vergleichbaren Fachrichtung\n• Mehrjährige operative Recruiting-Erfahrung, idealerweise im Gesundheitswesen oder in einem vergleichbar anspruchsvollen Arbeitsmarkt\n• Freude an der Direktansprache und nachweisbare Erfolge im Active Sourcing\n• Erfahrung mit ABACUS und Umantis sowie eine hohe Affinität zu digitalen Recruitingtools, Social Media und modernen Sourcing-Technologien\n• Ein gutes Verständnis für unterschiedliche Berufsgruppen, deren Bedürfnisse und die Herausforderungen bei der Gewinnung qualifizierter Fachkräfte\n• Kommunikationsstärke, Überzeugungskraft, Fingerspitzengefühl und die Fähigkeit, Menschen nachhaltig für eine gemeinsame Perspektive zu begeistern\n• Eine ausgeprägte Dienstleistungsorientierung, Eigeninitiative und den Anspruch, Verantwortung für deine Ergebnisse zu übernehmen\n• Eine strukturierte, lösungsorientierte Arbeitsweise und einen kühlen Kopf, auch wenn mehrere anspruchsvolle Vakanzen gleichzeitig deine Aufmerksamkeit erfordern\n• Stilsicheres Deutsch in Wort und Schrift sowie Freude an der Zusammenarbeit auf Augenhöhe\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Gesundheitszentrum Fricktal AG | online seit : 24.12.2026\n\n• Du verantwortest den gesamten Recruitingprozess deines Betreuungsbereichs – von der gemeinsamen Bedarfsklärung mit den Führungskräften bis zur erfolgreichen Stellenbesetzung\n• Du identifizierst, kontaktierst und begeisterst aktiv geeignete Talente, insbesondere aus der Ärzteschaft, der Pflege und weiteren medizinischen sowie nichtmedizinischen Berufsgruppen\n• Du entwickelst zielgruppenspezifische Suchstrategien, verstehst, wo sich deine Zielgruppen bewegen, und erschliesst kontinuierlich neue Rekrutierungskanäle\n• Du baust durch Active Sourcing, Networking und professionelles Talent Relationship Management nachhaltige Talentpools auf und pflegst diese aktiv\n• Du überzeugst sowohl bei anspruchsvollen Spezialistenrekrutierungen als auch bei der Volumenrekrutierung mit effizienten und kreativen Lösungsansätzen\n• Du führst professionelle Interviews, begleitest Auswahlentscheidungen und bist kompetente:r Sparringspartner:in für unsere Führungskräfte\n• Du gestaltest eine positive Candidate Experience und bleibst auch über den eigentlichen Bewerbungsprozess hinaus mit interessanten Persönlichkeiten in Kontakt\n• Du nutzt unser Bewerbungsmanagementsystem ABACUS Umantis zielgerichtet und entwickelst unsere digitalen Recruitingprozesse kontinuierlich weiter\n• Du beobachtest den Arbeitsmarkt, analysierst relevante Recruitingkennzahlen und leitest daraus konkrete Massnahmen ab\n• Du bringst dich aktiv in die Weiterentwicklung unseres Employer Brandings, in Berufsmessen, Netzwerkveranstaltungen und innovative Recruitingformate ein\n\n• Eine abgeschlossene Ausbildung mit Weiterbildung im HR, Recruiting oder einer vergleichbaren Fachrichtung\n• Mehrjährige operative Recruiting-Erfahrung, idealerweise im Gesundheitswesen oder in einem vergleichbar anspruchsvollen Arbeitsmarkt\n• Freude an der Direktansprache und nachweisbare Erfolge im Active Sourcing\n• Erfahrung mit ABACUS und Umantis sowie eine hohe Affinität zu digitalen Recruitingtools, Social Media und modernen Sourcing-Technologien\n• Ein gutes Verständnis für unterschiedliche Berufsgruppen, deren Bedürfnisse und die Herausforderungen bei der Gewinnung qualifizierter Fachkräfte\n• Kommunikationsstärke, Überzeugungskraft, Fingerspitzengefühl und die Fähigkeit, Menschen nachhaltig für eine gemeinsame Perspektive zu begeistern\n• Eine ausgeprägte Dienstleistungsorientierung, Eigeninitiative und den Anspruch, Verantwortung für deine Ergebnisse zu übernehmen\n• Eine strukturierte, lösungsorientierte Arbeitsweise und einen kühlen Kopf, auch wenn mehrere anspruchsvolle Vakanzen gleichzeitig deine Aufmerksamkeit erfordern\n• Stilsicheres Deutsch in Wort und Schrift sowie Freude an der Zusammenarbeit auf Augenhöhe\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Centro sanitario Fricktal AG | online dal: 24.12.2026\n\n• Sei responsabile dell'intero processo di reclutamento della tua area di supporto – dalle necessità congiunte di chiarimento con i manager alle nomine di successo.\n• Identifichi, contatti e ispirisci attivamente i talenti adatti, soprattutto dalla professione medica, infermieristica e altri gruppi professionali medici e non medici\n• Sviluppare strategie di ricerca specifiche per gruppi target, capire dove sono i vostri gruppi target, e toccare continuamente nuovi canali di reclutamento\n• Costruisci pool di talenti sostenibili attraverso il supporto attivo, il networking e la gestione del rapporto di talento professionale.\n• Convinci sia nelle richieste di reclutamento specialistico che nel reclutamento di volume con soluzioni efficienti e creative\n• Conduci interviste professionali, accompagna le decisioni di selezione e sei un partner competente:r risparmiando:in per i nostri manager\n• Si crea un'esperienza positiva del candidato e rimanere in contatto con personalità interessanti oltre il processo di applicazione reale\n• Si utilizza il nostro sistema di gestione delle applicazioni ABACUS Umantis in modo mirato e sviluppare continuamente i nostri processi di reclutamento digitale\n• Osservate il mercato del lavoro, analizzate gli indicatori di reclutamento rilevanti e ricavate misure concrete da loro\n• Sei attivamente coinvolto nell'ulteriore sviluppo del nostro marchio datore di lavoro, nelle fiere, eventi di networking e formati di reclutamento innovativi\n\n• Formazione completa con ulteriore formazione nelle risorse umane, reclutamento o area tematica comparabile\n• Diversi anni di esperienza operativa di reclutamento, idealmente nel settore sanitario o in un mercato del lavoro comparabile\n• Divertimento dell'approccio diretto e del successo dimostrabile nell'approvvigionamento attivo\n• Esperienza con ABACUS e Umantis e un'alta affinità per strumenti di reclutamento digitale, social media e moderne tecnologie di approvvigionamento\n• Una buona comprensione di diversi gruppi professionali, le loro esigenze e le sfide di attrarre professionisti qualificati\n• Forza di comunicazione, persuasione, tatto e la capacità di ispirare le persone per una prospettiva condivisa\n• L'orientamento, l'iniziativa e l'aspirazione di assumere la responsabilità dei risultati\n• Un modo di lavorare strutturato e orientato alla soluzione e una testa fresca, anche se diverse vacanzie impegnative richiedono allo stesso tempo la vostra attenzione\n• Tedesco stilistico in parola e scrittura così come il godimento della cooperazione a livello degli occhi\n\nhttp://www.gzf.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
+        "en": "Health Centre Fricktal AG | online since : 24.12.2026\n\n• You are responsible for the entire recruitment process of your support area – from joint needs clarification with the managers to successful appointments.\n• You identify, contact and actively inspire suitable talents, especially from the medical profession, nursing and other medical and non-medical professional groups\n• Develop target-group-specific search strategies, understand where your target groups are, and continuously tap into new recruitment channels\n• You build sustainable talent pools through active sourcing, networking and professional talent relationship management.\n• You convince both in demanding specialist recruitments and in volume recruitment with efficient and creative solutions\n• You conduct professional interviews, accompany selection decisions and are a competent:r sparring partner:in for our managers\n• You create a positive candidate experience and stay in touch with interesting personalities beyond the actual application process\n• You use our application management system ABACUS Umantis in a targeted manner and continuously develop our digital recruiting processes\n• You observe the labour market, analyze relevant recruiting indicators and derive concrete measures from them\n• You are actively involved in the further development of our employer branding, in trade fairs, networking events and innovative recruiting formats\n\n• Completed training with further training in HR, recruiting or a comparable subject area\n• Several years of operational recruiting experience, ideally in the healthcare sector or in a comparable demanding job market\n• Enjoyment of direct approach and demonstrable success in active sourcing\n• Experience with ABACUS and Umantis as well as a high affinity for digital recruiting tools, social media and modern sourcing technologies\n• A good understanding of different professional groups, their needs and the challenges of attracting qualified professionals\n• Communication strength, persuasion, tact and the ability to inspire people for a shared perspective\n• A pronounced service orientation, initiative and the aspiration to take responsibility for your results\n• A structured, solution-oriented way of working and a cool head, even if several challenging vacancies at the same time require your attention\n• Stylistic German in word and writing as well as enjoyment of cooperation at eye level\n\nhttp://www.gzf.ch\n\nI am interested and would like to apply\n\nBack",
+        "fr": "Centre de santé Fricktal AG en ligne depuis : 24.12.2026\n\n• Vous êtes responsable de tout le processus de recrutement de votre secteur de soutien – de la clarification des besoins communs avec les gestionnaires aux nominations réussies.\n• Vous identifiez, contactez et inspirez activement des talents appropriés, en particulier de la profession médicale, des soins infirmiers et d'autres groupes professionnels médicaux et non médicaux\n• Élaborer des stratégies de recherche propres à un groupe cible, comprendre où se trouvent vos groupes cibles et exploiter continuellement de nouveaux canaux de recrutement\n• Vous créez des bassins de talents durables grâce à l'approvisionnement actif, au réseautage et à la gestion des relations professionnelles.\n• Vous convainquez à la fois en exigeant des recrutements spécialisés et en recrutement en volume avec des solutions efficaces et créatives\n• Vous effectuez des entretiens professionnels, accompagnez les décisions de sélection et êtes un partenaire compétent:r sparring:in pour nos managers\n• Vous créez une expérience candidate positive et restez en contact avec des personnalités intéressantes au-delà du processus de candidature réel\n• Vous utilisez notre système de gestion des applications ABACUS Umantis de manière ciblée et développez continuellement nos processus de recrutement numérique\n• Vous observez le marché du travail, analysez les indicateurs de recrutement pertinents et en tirez des mesures concrètes.\n• Vous participez activement au développement de l'image de marque de notre employeur, aux salons professionnels, aux événements de réseautage et aux formats de recrutement innovants\n\n• Formation complétée avec perfectionnement en RH, recrutement ou dans un domaine comparable\n• Plusieurs années d'expérience en recrutement opérationnel, idéalement dans le secteur de la santé ou sur un marché du travail exigeant comparable\n• Bénéficier d'une approche directe et d'un succès manifeste dans l'approvisionnement actif\n• Expérience avec ABACUS et Umantis ainsi qu'une grande affinité pour les outils de recrutement numérique, les médias sociaux et les technologies d'approvisionnement modernes\n• Une bonne compréhension des différents groupes professionnels, de leurs besoins et des défis à relever pour attirer des professionnels qualifiés\n• La force de communication, la persuasion, le tact et la capacité d'inspirer les gens à une perspective partagée\n• Une orientation, une initiative et l'aspiration à assumer la responsabilité de vos résultats\n• Une façon de travailler structurée et orientée vers la solution et une tête cool, même si plusieurs postes vacants difficiles en même temps nécessitent votre attention\n• L'allemand styliste dans la parole et l'écriture ainsi que la jouissance de la coopération au niveau des yeux\n\nhttp://www.gzf.ch\n\nJe suis intéressé et je voudrais m'inscrire\n\nPrécédent"
+      },
+      "needsRetranslation": true,
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2594/Description/1",
+      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:42:10.118Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Risorse Umane",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2594/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 62500,
+      "salaryMax": 93500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62500,
+          "maxValue": 93500,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Gesundheitszentrum Fricktal",
+        "streetAddress": "Riburgerstrasse 12",
+        "postalCode": "4310",
+        "addressLocality": "Rheinfelden",
+        "addressRegion": "AG",
+        "checkedAt": "2026-10-31T20:48:52.002Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Riburgerstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-24T10:42:10.118Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T10:42:10.118Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "talent-acquisition-partner-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      }
     }
   ]
 }

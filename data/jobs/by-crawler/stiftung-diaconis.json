@@ -1,7 +1,7 @@
 {
   "crawlerKey": "stiftung-diaconis",
-  "assembledAt": "2026-12-23T22:45:23.651Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:41:06.606Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "stiftung-diaconis-5df1a11d-6416-2f55-5201-fc2cd80bf0f2",
@@ -35,7 +35,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/5df1a11d-6416-2f55-5201-fc2cd80bf0f2",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:19.767Z",
+      "crawledAt": "2026-12-24T10:41:01.662Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -71,7 +71,7 @@
         ]
       },
       "firstSeenAt": "2026-05-21T00:23:57.078Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -79,14 +79,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:45:19.767Z",
+      "validThrough": "2027-01-26T10:41:01.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/99bcf736-66b9-39b4-93cf-97eb700871e7",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:19.766Z",
+      "crawledAt": "2026-12-24T10:41:01.661Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -162,7 +162,7 @@
         ]
       },
       "firstSeenAt": "2026-07-17T10:54:02.086Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -170,14 +170,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:45:19.766Z",
+      "validThrough": "2027-01-25T10:41:01.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +212,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/35465e64-b5bf-69f9-625e-bd98e9e83736",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:19.765Z",
+      "crawledAt": "2026-12-24T10:41:01.660Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -248,7 +248,7 @@
         ]
       },
       "firstSeenAt": "2026-07-17T21:54:41.719Z",
-      "salaryMin": 76500,
+      "salaryMin": 75600,
       "salaryMax": 107100,
       "salarySource": "estimated",
       "baseSalary": {
@@ -256,14 +256,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76500,
+          "minValue": 75600,
           "maxValue": 107100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:19.765Z",
+      "validThrough": "2027-01-23T10:41:01.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -298,7 +298,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/1af4080c-9269-2f38-98ff-d775a02775b2",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:19.763Z",
+      "crawledAt": "2026-12-24T10:41:01.660Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -334,7 +334,7 @@
         ]
       },
       "firstSeenAt": "2026-06-02T14:54:14.850Z",
-      "salaryMin": 51000,
+      "salaryMin": 50400,
       "salaryMax": 71400,
       "salarySource": "estimated",
       "baseSalary": {
@@ -342,14 +342,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
+          "minValue": 50400,
           "maxValue": 71400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:19.763Z",
+      "validThrough": "2027-01-23T10:41:01.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -383,7 +383,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/97a99c14-3bba-3aa8-8038-a8905699bc0e",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:19.762Z",
+      "crawledAt": "2026-12-24T10:41:01.659Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -448,7 +448,7 @@
         ]
       },
       "firstSeenAt": "2026-07-16T11:07:24.244Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -456,14 +456,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:19.762Z",
+      "validThrough": "2027-01-23T10:41:01.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -498,7 +498,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/c825bf7d-ff72-3449-8620-323c21dcb535",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:19.761Z",
+      "crawledAt": "2026-12-24T10:41:01.658Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -554,22 +554,22 @@
         ]
       },
       "firstSeenAt": "2026-07-16T11:07:24.717Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 84000,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 84000,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:19.761Z",
+      "validThrough": "2027-01-23T10:41:01.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -604,7 +604,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/c59fe3c8-b92c-9b47-43e3-c0bf719e8356",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:19.759Z",
+      "crawledAt": "2026-12-24T10:41:01.657Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -674,7 +674,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:19.759Z",
+      "validThrough": "2027-01-23T10:41:01.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -708,7 +708,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/88f1a745-1e9a-5f04-2641-d68ada70c361",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:19.758Z",
+      "crawledAt": "2026-12-24T10:41:01.656Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -766,7 +766,7 @@
         ]
       },
       "firstSeenAt": "2026-05-21T00:23:56.609Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -774,14 +774,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:19.758Z",
+      "validThrough": "2027-01-23T10:41:01.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -816,7 +816,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/9a8d846a-315e-39d7-faf3-a33ba76da13d",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:19.756Z",
+      "crawledAt": "2026-12-24T10:41:01.654Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -850,7 +850,7 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:16:21.007Z",
-      "salaryMin": 68000,
+      "salaryMin": 67200,
       "salaryMax": 95200,
       "salarySource": "estimated",
       "baseSalary": {
@@ -858,14 +858,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68000,
+          "minValue": 67200,
           "maxValue": 95200,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:45:19.756Z",
+      "validThrough": "2027-03-01T10:41:01.654Z",
       "validThroughSource": "last-observed-window"
     }
   ]

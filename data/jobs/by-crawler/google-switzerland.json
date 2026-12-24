@@ -1,7 +1,7 @@
 {
   "crawlerKey": "google-switzerland",
-  "assembledAt": "2026-12-23T21:47:18.404Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:02:48.716Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "google-switzerland-b8637a5f17a0",
@@ -34,7 +34,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/124361935872238278-data-cloud-sales-specialist-dach",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:13.729Z",
+      "crawledAt": "2026-12-24T09:02:44.525Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -69,21 +69,21 @@
         ]
       },
       "firstSeenAt": "2026-11-18T09:22:24.242Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T21:47:13.729Z",
+      "validThrough": "2027-02-17T09:02:44.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/105458081579573958-software-engineer-iii-aiml-dsphtp-optimisation",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:12.899Z",
+      "crawledAt": "2026-12-24T09:02:43.833Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -148,21 +148,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T11:16:03.055Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:47:12.899Z",
+      "validThrough": "2027-01-23T09:02:43.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +196,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/128322866381759174-software-engineer-iii-cloud-security",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:11.988Z",
+      "crawledAt": "2026-12-24T09:02:43.116Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -227,22 +227,113 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:18:23.669Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:47:11.988Z",
+      "validThrough": "2027-02-25T09:02:43.116Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "google-switzerland-32b310901c84",
+      "slug": "staff-security-ingegnere-security-ricerca-google-switzerland-zurich",
+      "slugByLocale": {
+        "en": "staff-security-engineer-security-research-google-switzerland-zurich",
+        "it": "staff-security-ingegnere-security-ricerca-google-switzerland-zurich",
+        "de": "staff-security-engineer-security-research-google-switzerland-zurich",
+        "fr": "staff-security-engineer-security-research-google-switzerland-zurich"
+      },
+      "company": "Google Switzerland",
+      "companyKey": "google-switzerland",
+      "companyDomain": "google.com",
+      "title": "Staff Security Engineer, Security Research",
+      "titleByLocale": {
+        "en": "Staff Security Engineer, Security Research",
+        "it": "Staff Security Ingegnere, Security Ricerca",
+        "de": "Staff Security Ingenieur, Security Forschung",
+        "fr": "Staff Security Ingénieur, Security Recherche"
+      },
+      "description": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Bachelor's degree or equivalent practical experience.\n\n• 8 years of experience with security engineering, computer and network security and security protocols.\n\n• 8 years of experience with security assessments or security design reviews or threat modeling.\n\n• 8 years of coding experience in one or more general purpose languages.\n\n• Experience in cyber threat engineering (e.g., vulnerability research, exploit development, reverse engineering, malware analysis, threat modeling, code-level security auditing).\n\n• Experience with the technical iOS platform.\n\nPreferred qualifications:\n\n• Experience in one or more vulnerability research security fields.\n\n• Experience publishing security research.\n\n• Experience communicating technical security concepts to multiple audiences.\n\n• Experience in offensive security (e.g., Red Teaming, Penetration Testing, Adversary Simulation).\n\n• Experience in identifying emerging threats and vulnerabilities.\n\nAbout the job\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. Security Engineers work with network equipment and actively monitor our systems for attacks and intrusions. In this role, you will also work with software engineers to proactively identify and fix security flaws and vulnerabilities.\n\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. We build tooling to scale security research, and create new methodologies for discovering high impact security vulnerabilities. We also use in-house exploit development to provide relevant and actionable guidance for long-term defenses and mitigations, and engage in non-technical work such as driving improvements to industry security processes and best practices.\n\nAs a Security Engineer, you will help protect network boundaries, keep computer systems and network devices hardened against attacks and provide security services to protect highly sensitive data like passwords and customer information. You will work directly with network equipment and actively monitor our systems for attacks and intrusions. You will also work with software engineers to proactively identify and fix security flaws and vulnerabilities. You will use your industry experience to own and drive the resolution of complex security incidents, policy questions and technical security issues.\n\nResponsibilities\n\n• Conduct vulnerability research and exploit development, specifically in iOS, MacOS and XNU.\n\n• Work with other security engineers on the analysis of, and response to vulnerabilities reported by other parties.\n\n• Create tools and infrastructure that enables the team to scale up our research efforts.\n\n• Engage the wider defensive community by publishing your results.\n\n• Identify security issues and implement and design security controls, tools, and services to improve security systems and processes.",
+      "descriptionByLocale": {
+        "en": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Bachelor's degree or equivalent practical experience.\n\n• 8 years of experience with security engineering, computer and network security and security protocols.\n\n• 8 years of experience with security assessments or security design reviews or threat modeling.\n\n• 8 years of coding experience in one or more general purpose languages.\n\n• Experience in cyber threat engineering (e.g., vulnerability research, exploit development, reverse engineering, malware analysis, threat modeling, code-level security auditing).\n\n• Experience with the technical iOS platform.\n\nPreferred qualifications:\n\n• Experience in one or more vulnerability research security fields.\n\n• Experience publishing security research.\n\n• Experience communicating technical security concepts to multiple audiences.\n\n• Experience in offensive security (e.g., Red Teaming, Penetration Testing, Adversary Simulation).\n\n• Experience in identifying emerging threats and vulnerabilities.\n\nAbout the job\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. Security Engineers work with network equipment and actively monitor our systems for attacks and intrusions. In this role, you will also work with software engineers to proactively identify and fix security flaws and vulnerabilities.\n\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. We build tooling to scale security research, and create new methodologies for discovering high impact security vulnerabilities. We also use in-house exploit development to provide relevant and actionable guidance for long-term defenses and mitigations, and engage in non-technical work such as driving improvements to industry security processes and best practices.\n\nAs a Security Engineer, you will help protect network boundaries, keep computer systems and network devices hardened against attacks and provide security services to protect highly sensitive data like passwords and customer information. You will work directly with network equipment and actively monitor our systems for attacks and intrusions. You will also work with software engineers to proactively identify and fix security flaws and vulnerabilities. You will use your industry experience to own and drive the resolution of complex security incidents, policy questions and technical security issues.\n\nResponsibilities\n\n• Conduct vulnerability research and exploit development, specifically in iOS, MacOS and XNU.\n\n• Work with other security engineers on the analysis of, and response to vulnerabilities reported by other parties.\n\n• Create tools and infrastructure that enables the team to scale up our research efforts.\n\n• Engage the wider defensive community by publishing your results.\n\n• Identify security issues and implement and design security controls, tools, and services to improve security systems and processes.",
+        "it": "Nella maggior parte dei casi, questa posizione richiede interviste in persona come parte del processo di assunzione.\n\nTitolo minimo:\n\n• Corso di laurea o esperienza pratica equivalente.\n\n• 8 anni di esperienza con i protocolli di sicurezza, sicurezza informatica e di rete e sicurezza.\n\n• 8 anni di esperienza con le valutazioni di sicurezza o le recensioni di progettazione di sicurezza o la modellazione di minacce.\n\n• 8 anni di esperienza di codifica in una o più lingue di scopo generale.\n\n• Esperienza in ingegneria delle minacce informatiche (ad esempio, ricerca di vulnerabilità, sviluppo di exploit, reverse engineering, analisi malware, modellazione di minacce, controllo di sicurezza di livello di codice).\n\n• Esperienza con la piattaforma tecnica iOS.\n\nQualifiche preferenziali:\n\n• Esperienza in uno o più settori di sicurezza della ricerca di vulnerabilità.\n\n• Sperimentare la ricerca sulla sicurezza.\n\n• Prova a comunicare concetti di sicurezza tecnica a più pubblico.\n\n• Esperienza nella sicurezza offensiva (ad esempio, Red Teaming, Penetration Testing, Simulazione avversaria).\n\n• Esperienza nell'identificazione di minacce e vulnerabilità emergenti.\n\nRiguardo al lavoro\nIl nostro team di sicurezza lavora per creare e mantenere l'ambiente operativo più sicuro per gli utenti e gli sviluppatori di Google. Gli ingegneri di sicurezza lavorano con apparecchiature di rete e monitorano attivamente i nostri sistemi per attacchi e intrusioni. In questo ruolo, lavorerai anche con gli ingegneri del software per identificare proattivamente e correggere i difetti di sicurezza e le vulnerabilità.\n\nIl nostro team di sicurezza lavora per creare e mantenere l'ambiente operativo più sicuro per gli utenti e gli sviluppatori di Google. Costruiamo lo strumento per scalare la ricerca di sicurezza e creare nuove metodologie per scoprire vulnerabilità di sicurezza ad alto impatto. Utilizziamo anche lo sviluppo di exploit in-house per fornire una guida rilevante e fattibile per le difese e le mitigazioni a lungo termine, e impegnarsi in lavori non tecnici come la guida di miglioramenti ai processi di sicurezza del settore e le migliori pratiche.\n\nCome Ingegnere di Sicurezza, aiuterete a proteggere i confini della rete, mantenere i sistemi informatici e i dispositivi di rete induriti dagli attacchi e fornire servizi di sicurezza per proteggere i dati altamente sensibili come password e informazioni dei clienti. Potrai lavorare direttamente con le apparecchiature di rete e monitorare attivamente i nostri sistemi per attacchi e intrusioni. Potrai anche lavorare con gli ingegneri del software per identificare proattivamente e correggere i difetti di sicurezza e le vulnerabilità. Userai la tua esperienza nel settore per possedere e guidare la risoluzione di complessi incidenti di sicurezza, questioni politiche e problemi di sicurezza tecnica.\n\nresponsabilità\n\n• Condurre la ricerca di vulnerabilità e lo sviluppo di exploit, specificamente in iOS, MacOS e XNU.\n\n• Lavorare con altri ingegneri di sicurezza sull'analisi e sulla risposta alle vulnerabilità segnalate da altre parti.\n\n• Crea strumenti e infrastrutture che permettono al team di ampliare i nostri sforzi di ricerca.\n\n• Coinvolgi la più ampia comunità difensiva pubblicando i tuoi risultati.\n\n• Identificare problemi di sicurezza e implementare e progettare controlli di sicurezza, strumenti e servizi per migliorare sistemi e processi di sicurezza.",
+        "de": "In den meisten Fällen erfordert diese Position persönliche Interviews als Teil des Einstellungsprozesses.\n\nMindestqualifikationen:\n\n• Bachelor-Abschluss oder gleichwertige praktische Erfahrung.\n\n• 8 Jahre Erfahrung mit Security Engineering, Computer- und Netzwerksicherheit und Sicherheitsprotokollen.\n\n• 8 Jahre Erfahrung mit Security Assessments oder Security Design Reviews oder Threat Modeling.\n\n• 8 Jahre Programmiererfahrung in einer oder mehreren Allzwecksprachen.\n\n• Erfahrung im Cyber Threat Engineering (z. B. Schwachstellenforschung, Exploit-Entwicklung, Reverse Engineering, Malware-Analyse, Bedrohungsmodellierung, Code-Level Security Auditing).\n\n• Erfahrung mit der technischen iOS-Plattform.\n\nBevorzugte Qualifikationen:\n\n• Erfahrung in einem oder mehreren Sicherheitsbereichen der Vulnerabilitätsforschung.\n\n• Erfahrung mit der Veröffentlichung von Sicherheitsforschung.\n\n• Erleben Sie die Kommunikation technischer Sicherheitskonzepte für mehrere Zielgruppen.\n\n• Erfahrung in offensiver Sicherheit (z.B. Red Teaming, Penetration Testing, Adversary Simulation).\n\n• Erfahrung in der Identifizierung neuer Bedrohungen und Schwachstellen.\n\nÜber den Job\nUnser Sicherheitsteam arbeitet daran, die sicherste Betriebsumgebung für Benutzer und Entwickler von Google zu schaffen und zu pflegen. Security Engineers arbeiten mit Netzwerkausrüstung und überwachen unsere Systeme aktiv auf Angriffe und Eindringlinge. In dieser Rolle arbeiten Sie auch mit Software-Ingenieuren zusammen, um Sicherheitslücken und Schwachstellen proaktiv zu identifizieren und zu beheben.\n\nUnser Sicherheitsteam arbeitet daran, die sicherste Betriebsumgebung für Benutzer und Entwickler von Google zu schaffen und zu pflegen. Wir entwickeln Tools, um die Sicherheitsforschung zu skalieren und neue Methoden zur Erkennung von Sicherheitslücken mit hoher Auswirkung zu entwickeln. Wir verwenden auch interne Exploit-Entwicklung, um relevante und umsetzbare Leitlinien für langfristige Abwehr- und Minderungsmaßnahmen bereitzustellen, und nehmen nicht-technische Arbeiten vor, wie z. B. Verbesserungen von Sicherheitsprozessen und Best Practices in der Industrie.\n\nAls Security Engineer helfen Sie dabei, Netzwerkgrenzen zu schützen, Computersysteme und Netzwerkgeräte vor Angriffen zu schützen und Sicherheitsdienste bereitzustellen, um hochsensible Daten wie Passwörter und Kundeninformationen zu schützen. Sie arbeiten direkt mit Netzwerkgeräten und überwachen unsere Systeme aktiv auf Angriffe und Eindringlinge. Sie arbeiten auch mit Software-Ingenieuren zusammen, um Sicherheitslücken und Schwachstellen proaktiv zu identifizieren und zu beheben. Sie werden Ihre Branchenerfahrung nutzen, um komplexe Sicherheitsvorfälle, politische Fragen und technische Sicherheitsprobleme zu besitzen und zu lösen.\n\nZuständigkeiten\n\n• Führen Sie Schwachstellenforschung und Exploit-Entwicklung durch, insbesondere in iOS, MacOS und XNU.\n\n• Arbeiten Sie mit anderen Sicherheitsingenieuren an der Analyse und Reaktion auf Schwachstellen, die von anderen Parteien gemeldet werden.\n\n• Erstellen Sie Tools und Infrastrukturen, die es dem Team ermöglichen, unsere Forschungsbemühungen zu erweitern.\n\n• Engagieren Sie die breitere defensive Community, indem Sie Ihre Ergebnisse veröffentlichen.\n\n• Identifizieren Sie Sicherheitsprobleme und implementieren und entwerfen Sie Sicherheitskontrollen, Tools und Dienste, um Sicherheitssysteme und -prozesse zu verbessern.",
+        "fr": "Dans la plupart des cas, ce poste exige des entrevues en personne dans le cadre du processus d'embauche.\n\nTitres minimums:\n\n• Baccalauréat ou expérience pratique équivalente.\n\n• 8 ans d'expérience en ingénierie de sécurité, sécurité informatique et réseau et protocoles de sécurité.\n\n• 8 ans d'expérience dans les évaluations de sécurité, les examens de conception de sécurité ou la modélisation des menaces.\n\n• 8 ans d'expérience en codage dans une ou plusieurs langues générales.\n\n• Expérience en ingénierie de la cybermenace (p. ex., recherche sur la vulnérabilité, exploitation du développement, ingénierie inverse, analyse de logiciels malveillants, modélisation de la menace, vérification de sécurité au niveau du code).\n\n• Expérience avec la plateforme technique iOS.\n\nQualifications privilégiées:\n\n• Expérience dans un ou plusieurs domaines de recherche sur la sécurité.\n\n• Expérience de la recherche sur la sécurité de l'édition.\n\n• Expérience de la communication des concepts de sécurité technique à plusieurs publics.\n\n• Expérience en matière de sécurité offensive (p. ex. équipe rouge, essai de pénétration, simulation de l'adversaire).\n\n• Expérience de l'identification des menaces et des vulnérabilités émergentes.\n\nSur le travail\nNotre équipe de sécurité travaille à créer et maintenir l'environnement d'exploitation le plus sûr pour les utilisateurs et les développeurs de Google. Les ingénieurs de sécurité travaillent avec des équipements réseau et surveillent activement nos systèmes pour les attaques et les intrusions. Dans ce rôle, vous travaillerez également avec les ingénieurs logiciels pour identifier et corriger proactivement les failles et les vulnérabilités de sécurité.\n\nNotre équipe de sécurité travaille à créer et maintenir l'environnement d'exploitation le plus sûr pour les utilisateurs et les développeurs de Google. Nous construisons des outils pour élargir la recherche sur la sécurité et créer de nouvelles méthodologies pour découvrir les vulnérabilités à haut impact sur la sécurité. Nous utilisons également le développement d'exploitation interne pour fournir des conseils pertinents et réalisables pour les défenses et les mesures d'atténuation à long terme, et nous engageons dans des travaux non techniques tels que l'amélioration des processus de sécurité de l'industrie et les meilleures pratiques.\n\nEn tant qu'ingénieur en sécurité, vous aiderez à protéger les frontières du réseau, à maintenir les systèmes informatiques et les dispositifs réseau endurcis contre les attaques et à fournir des services de sécurité pour protéger les données hautement sensibles comme les mots de passe et les informations client. Vous travaillerez directement avec des équipements réseau et surveillerez activement nos systèmes pour les attaques et les intrusions. Vous travaillerez également avec les ingénieurs logiciels pour identifier et corriger les failles et les vulnérabilités de sécurité. Vous utiliserez votre expérience de l'industrie pour posséder et diriger la résolution d'incidents de sécurité complexes, de questions de politique et de questions de sécurité technique.\n\nResponsabilités\n\n• Mener des recherches sur la vulnérabilité et exploiter le développement, en particulier dans iOS, MacOS et XNU.\n\n• Collaborer avec d'autres ingénieurs de sécurité à l'analyse des vulnérabilités signalées par d'autres parties et à la réponse à ces vulnérabilités.\n\n• Créer des outils et une infrastructure qui permettent à l'équipe d'intensifier ses efforts de recherche.\n\n• Faites participer la communauté défensive en publiant vos résultats.\n\n• Identifier les problèmes de sécurité et mettre en oeuvre et concevoir des contrôles, des outils et des services de sécurité pour améliorer les systèmes et les processus de sécurité."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.google.com/about/careers/applications/jobs/results/110286485155914438-staff-security-engineer-security-research",
+      "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-24T09:02:42.413Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "Zürich",
+      "streetAddress": "Brandschenkestrasse 110",
+      "postalCode": "8001",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Tecnologia / R&D",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/110286485155914438-staff-security-engineer-security-research",
+      "jobReqId": "110286485155914438",
+      "requirements": [
+        "Bachelor's degree or equivalent practical experience.",
+        "8 years of experience with security engineering, computer and network security and security protocols.",
+        "8 years of experience with security assessments or security design reviews or threat modeling.",
+        "8 years of coding experience in one or more general purpose languages.",
+        "Experience in cyber threat engineering (e.g., vulnerability research, exploit development, reverse engineering, malware analysis, threat modeling, code-level security auditing).",
+        "Experience with the technical iOS platform."
+      ],
+      "requirementsByLocale": {
+        "en": [
+          "Bachelor's degree or equivalent practical experience.",
+          "8 years of experience with security engineering, computer and network security and security protocols.",
+          "8 years of experience with security assessments or security design reviews or threat modeling.",
+          "8 years of coding experience in one or more general purpose languages.",
+          "Experience in cyber threat engineering (e.g., vulnerability research, exploit development, reverse engineering, malware analysis, threat modeling, code-level security auditing).",
+          "Experience with the technical iOS platform."
+        ]
+      },
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-24T09:02:42.413Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T09:02:42.413Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "staff-security-engineer-security-research-google-switzerland-zurich"
+        ]
+      }
     },
     {
       "id": "google-switzerland-03a053d03b65",
@@ -275,7 +366,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/135467478980403910-software-engineer-iii-site-reliability-engineering-compute-infrastructure",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:11.276Z",
+      "crawledAt": "2026-12-24T09:02:41.689Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -319,21 +410,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:57:33.714Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:47:11.276Z",
+      "validThrough": "2027-03-03T09:02:41.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -367,7 +458,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/139353118713225926-senior-software-engineer-deepmind",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:10.549Z",
+      "crawledAt": "2026-12-24T09:02:40.961Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -399,21 +490,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:16:18.896Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:47:10.549Z",
+      "validThrough": "2027-03-04T09:02:40.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -447,7 +538,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/79120614391980742-senior-software-engineer-search-ads-in-ai-experiences",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:09.872Z",
+      "crawledAt": "2026-12-24T09:02:40.224Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -481,21 +572,21 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:21:37.458Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T21:47:09.872Z",
+      "validThrough": "2027-02-24T09:02:40.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +620,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/73859623051764422-software-engineer-iii-xla-gpu-aiml",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:09.155Z",
+      "crawledAt": "2026-12-24T09:02:39.500Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -562,21 +653,21 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:17:49.060Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:47:09.155Z",
+      "validThrough": "2027-02-26T09:02:39.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -610,7 +701,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/142582934119817926-engineering-analyst-egregious-harms",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:08.441Z",
+      "crawledAt": "2026-12-24T09:02:38.756Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -652,21 +743,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:16:16.771Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:47:08.441Z",
+      "validThrough": "2027-03-04T09:02:38.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -700,7 +791,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/93645106086585030-software-engineer-iii-lens-core-quality",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:07.729Z",
+      "crawledAt": "2026-12-24T09:02:38.015Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -742,21 +833,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:05:53.296Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:47:07.729Z",
+      "validThrough": "2027-03-18T09:02:38.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -790,7 +881,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/141613706029998790-senior-research-scientist-agentic-and-spatial-gemini-experiences-on-android-xr-devices",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:06.989Z",
+      "crawledAt": "2026-12-24T09:02:37.306Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -842,7 +933,7 @@
       },
       "firstSeenAt": "2026-12-08T21:21:46.704Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -850,12 +941,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:47:06.989Z",
+      "validThrough": "2027-03-09T09:02:37.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -889,7 +980,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/75618681668674246-senior-staff-software-engineer-full-stack-google-ads",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:06.259Z",
+      "crawledAt": "2026-12-24T09:02:36.580Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -925,21 +1016,21 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:19:12.396Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:47:06.259Z",
+      "validThrough": "2027-03-08T09:02:36.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -973,7 +1064,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/79361738150945478-technical-program-manager-gemma-deepmind",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:05.530Z",
+      "crawledAt": "2026-12-24T09:02:35.851Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1016,21 +1107,21 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:21:17.663Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:47:05.530Z",
+      "validThrough": "2027-02-10T09:02:35.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1064,7 +1155,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/116974862706057926-software-engineer-proof-and-verification-engineer",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:04.800Z",
+      "crawledAt": "2026-12-24T09:02:35.117Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1100,21 +1191,21 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:23:54.333Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T21:47:04.800Z",
+      "validThrough": "2027-02-09T09:02:35.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1148,7 +1239,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/95428694335464134-software-engineer-iii-geo-routing",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:04.054Z",
+      "crawledAt": "2026-12-24T09:02:34.391Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1177,21 +1268,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:57:22.143Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:47:04.054Z",
+      "validThrough": "2027-03-03T09:02:34.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1225,7 +1316,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/141554418301444806-software-engineer-iii-site-reliability-engineering",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:03.345Z",
+      "crawledAt": "2026-12-24T09:02:33.652Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1255,21 +1346,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:05:45.607Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:47:03.345Z",
+      "validThrough": "2027-03-18T09:02:33.652Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1303,7 +1394,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/137213078243549894-software-engineer-iii-kernel-security",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:02.587Z",
+      "crawledAt": "2026-12-24T09:02:32.946Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1334,21 +1425,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:05:44.850Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:47:02.587Z",
+      "validThrough": "2027-03-18T09:02:32.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1382,7 +1473,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/130010967843971782-software-engineer-iii-search-ads-ai-experience",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:01.859Z",
+      "crawledAt": "2026-12-24T09:02:32.235Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1413,21 +1504,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T21:41:57.548Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:47:01.859Z",
+      "validThrough": "2027-03-22T09:02:32.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1461,7 +1552,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/85200856785265350-security-engineering-manager-detection-and-response",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:01.134Z",
+      "crawledAt": "2026-12-24T09:02:31.476Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1512,21 +1603,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:05:42.676Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:47:01.134Z",
+      "validThrough": "2027-03-18T09:02:31.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1560,7 +1651,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/103264171751023302-software-engineer-iii-security-and-privacy",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:47:00.398Z",
+      "crawledAt": "2026-12-24T09:02:30.791Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1591,21 +1682,21 @@
         ]
       },
       "firstSeenAt": "2026-11-26T09:14:34.573Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:47:00.398Z",
+      "validThrough": "2027-02-25T09:02:30.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1639,7 +1730,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/86733690079453894-student-researcher-2027",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:46:59.506Z",
+      "crawledAt": "2026-12-24T09:02:30.075Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1678,21 +1769,21 @@
         ]
       },
       "firstSeenAt": "2026-10-05T21:26:41.028Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:46:59.506Z",
+      "validThrough": "2027-01-23T09:02:30.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1726,7 +1817,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/95668237546463942-software-engineer-iii-search-content-identity",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:46:58.700Z",
+      "crawledAt": "2026-12-24T09:02:29.350Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1760,21 +1851,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:05:39.805Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:46:58.700Z",
+      "validThrough": "2027-03-18T09:02:29.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1808,7 +1899,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/113799905842995910-applied-ml-graph-neural-network-research-software-engineer",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:46:57.981Z",
+      "crawledAt": "2026-12-24T09:02:28.643Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1846,21 +1937,21 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:16:12.684Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:46:57.981Z",
+      "validThrough": "2027-01-23T09:02:28.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1927,16 +2018,16 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:21:17.010Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
@@ -2010,16 +2101,16 @@
           "2 years of experience leading projects and providing technical leadership."
         ]
       },
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
@@ -2108,7 +2199,7 @@
       },
       "firstSeenAt": "2026-11-23T09:28:18.156Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2116,7 +2207,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },

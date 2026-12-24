@@ -1,7 +1,7 @@
 {
   "crawlerKey": "igroove",
-  "assembledAt": "2026-12-23T14:54:07.153Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:09:34.898Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "igroove-a5f73b004cae",
@@ -34,7 +34,7 @@
       "url": "https://igroove.jobs.personio.de/job/2902398",
       "source": "iGroove Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:53:59.570Z",
+      "crawledAt": "2026-12-24T11:09:29.958Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "streetAddress": "Churerstrasse 135",
@@ -71,7 +71,7 @@
       },
       "firstSeenAt": "2026-11-24T09:44:18.479Z",
       "salaryMin": 114500,
-      "salaryMax": 195000,
+      "salaryMax": 198000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -79,12 +79,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 114500,
-          "maxValue": 195000,
+          "maxValue": 198000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T14:53:59.570Z",
+      "validThrough": "2027-02-22T11:09:29.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://igroove.jobs.personio.de/job/2839848",
       "source": "iGroove Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:53:59.483Z",
+      "crawledAt": "2026-12-24T11:09:29.933Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "streetAddress": "Churerstrasse 135",
@@ -155,7 +155,7 @@
       },
       "firstSeenAt": "2026-10-13T09:29:28.253Z",
       "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMax": 143500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -163,12 +163,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 96000,
-          "maxValue": 146000,
+          "maxValue": 143500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:53:59.483Z",
+      "validThrough": "2027-01-23T11:09:29.933Z",
       "validThroughSource": "last-observed-window"
     }
   ]

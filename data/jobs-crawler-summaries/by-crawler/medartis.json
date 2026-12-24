@@ -1,7 +1,7 @@
 {
   "key": "medartis",
   "label": "Medartis",
-  "generatedAt": "2026-12-23T21:51:58.906Z",
+  "generatedAt": "2026-12-24T09:22:02.515Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 4510,
-  "avgDurationMs": 4510,
+  "unchangedCount": 0,
+  "durationMs": 3960,
+  "avgDurationMs": 3960,
   "durationHistory": [
-    4510
+    3960
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "medartis-c87bb31fd547",
       "slug": "responsabile-delle-apparecchiature-di-ispezione-medartis-basel",
@@ -39,7 +37,7 @@
       "url": "https://careers.medartis.com/job/Inspection-Equipment-Manager/1459759333/",
       "source": "Medartis Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:54.140Z",
+      "crawledAt": "2026-12-24T09:21:58.319Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -57,12 +55,12 @@
       "postingDateSource": "reported",
       "applyUrl": "https://careers.medartis.com/talentcommunity/apply/1459759333/?locale=de_DE",
       "firstSeenAt": "2026-11-23T21:47:11.840Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:51:54.140Z",
+      "validThrough": "2027-02-21T09:21:58.319Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -73,5 +71,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

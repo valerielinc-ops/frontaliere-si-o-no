@@ -158,6 +158,8 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
 
     expect(document.title).toContain('2027');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toMatch(/2027.*W\/X\/Y\/Z/);
+    // La regola sull'imposta sostitutiva porta la sua fonte: direttiva cantonale sul decreto Omnibus.
+    expect(document.querySelector('a[href$="Direttiva_Decreto_Omnibus__vers._1.2_-_dicembre_2026_.pdf"]')).not.toBeNull();
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       `https://frontaliereticino.ch${withholdingCodeGuideLink(locale).href}`,
     );
@@ -347,5 +349,22 @@ describe('20 km salary guide comparison', () => {
     expect(html).toContain('l’elenco ufficiale dei Comuni');
     expect(html).toContain('Non dipende dalla fascia dei 20 km');
     expect(html).toContain('https://documenti.camera.it/leg19/dossier/testi/FI0093.htm');
+  });
+});
+
+describe('salary-hub evergreen guides — riga «Verificato»', () => {
+  const codeGuide = EVERGREEN_ARTICLES.find((a) => a.id === 'tabelle-imposta-fonte-ticino')!;
+
+  it.each(LOCALES)('%s: la guida ai codici riletta porta la riga visibile e il revisore', (locale) => {
+    const html = generateArticleHtml(codeGuide, locale, EMPTY_DATA, NO_DIST);
+    expect(html).toContain('data-fiscal-review=');
+    expect(pageSchemaOf(html)?.lastReviewed).toBeDefined();
+    expect((pageSchemaOf(html)?.reviewedBy as { '@type': string })['@type']).toBe('Organization');
+  });
+
+  it('una guida non ancora riletta non dichiara alcuna revisione', () => {
+    const html = generateArticleHtml(taxHub, 'it', PROGRESSION_DATA, NO_DIST);
+    expect(html).not.toContain('data-fiscal-review=');
+    expect(pageSchemaOf(html)?.lastReviewed).toBeUndefined();
   });
 });

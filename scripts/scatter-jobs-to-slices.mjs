@@ -20,7 +20,8 @@ import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { carryForwardMarks } from './lib/job-mark-persistence.mjs';
-import { addPreviousSlugForLocale, promotePreviousSlugToLegacy, restoreLocaleSlug, DEFAULT_PREV_SLUG_CAP, LEGACY_PREV_SLUGS_CAP, LOCALES, stableSlugHash, isSelfCanonicalPreviousSlug } from './lib/dedicated-crawler-common.mjs';
+import { textHasPlaceholderArtifact, slugHasPlaceholderArtifact } from './lib/placeholder-artifact.mjs';
+import { addPreviousSlugForLocale, repairPlaceholderArtifactsInPlace, promotePreviousSlugToLegacy, restoreLocaleSlug, DEFAULT_PREV_SLUG_CAP, LEGACY_PREV_SLUGS_CAP, LOCALES, stableSlugHash, isSelfCanonicalPreviousSlug } from './lib/dedicated-crawler-common.mjs';
 import { extractStableJobId, resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { localeMapsEqual } from './lib/locale-map-diff.mjs';
 import { resolveRecoveryTarget } from './backfill-prev-slugs-from-loss-events.mjs';
@@ -1125,6 +1126,19 @@ export function applyAssembledToSliceJob(sliceJob, assembled, {
   return { job: updatedJob, changed: true };
 }
 
+/** Remove the languages whose value is a program value: the slice keeps its own. */
+function dropArtifactLocales(job) {
+  for (const [field, dirty] of [
+    ['titleByLocale', (value) => textHasPlaceholderArtifact(value)],
+    ['descriptionByLocale', (value) => textHasPlaceholderArtifact(value, { prose: true })],
+    ['slugByLocale', (value) => slugHasPlaceholderArtifact(value, job)],
+  ]) {
+    for (const [locale, value] of Object.entries(job[field] || {})) {
+      if (dirty(value)) delete job[field][locale];
+    }
+  }
+}
+
 /**
  * Project an assembled snapshot onto all active slices in memory, then run the
  * same ownership pass that the on-disk writer uses. Keeping both operations in
@@ -1150,6 +1164,13 @@ export function scatterAssembledIntoSliceEntries(assembledJobs, sliceEntries, { 
     const updatedSliceJobs = entry.slice.jobs.map((sliceJob) => {
       const assembled = matchAssembledJob(sliceJob, index);
       if (!assembled) return sliceJob;
+      // Translation output reaches the slices here. Repair the assembled row
+      // itself (parity is checked against it), with the row this match is about
+      // to update as the previous good value.
+      const previous = { ...sliceJob, id: assembled.id, url: assembled.url };
+      // No usable title anywhere: the guard leaves the row as it was, so the
+      // languages that carry a program value must not be copied over.
+      if (repairPlaceholderArtifactsInPlace([assembled], [previous]).withheld > 0) dropArtifactLocales(assembled);
 
       const preserveLocationSpecificSlugs = isSourceBackedLocationVariant(sliceJob, assembled);
       const skipBridges = preserveLocationSpecificSlugs

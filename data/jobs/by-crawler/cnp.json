@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cnp",
-  "assembledAt": "2026-12-23T22:25:11.872Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:31:07.815Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "cnp-9eb815e758d3",
@@ -34,7 +34,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/1e590793-a3c6-47ba-8698-e8e49e92b47f",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:25:01.024Z",
+      "crawledAt": "2026-12-24T10:30:55.441Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -126,7 +126,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:03:45.799Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -134,14 +134,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:25:01.024Z",
+      "validThrough": "2027-01-23T10:30:55.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -176,7 +176,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/18a3c8be-9f30-410c-9605-e85ace2d1a5d",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:25:00.366Z",
+      "crawledAt": "2026-12-24T10:30:54.769Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -241,22 +241,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:03:44.124Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:25:00.366Z",
+      "validThrough": "2027-01-23T10:30:54.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +291,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/92b0c580-9c7f-464d-b8ea-44daa4e14bc4",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:59.652Z",
+      "crawledAt": "2026-12-24T10:30:54.142Z",
       "addressLocality": "La Tène",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -399,22 +399,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:03:41.409Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "La Tène",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:59.652Z",
+      "validThrough": "2027-01-23T10:30:54.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -449,7 +449,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/169ef49e-3313-4826-9235-0bd4191de3a3",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:59.009Z",
+      "crawledAt": "2026-12-24T10:30:53.474Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -483,22 +483,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:03:39.393Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:59.009Z",
+      "validThrough": "2027-01-23T10:30:53.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -533,7 +533,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/9a95c92e-a6bf-4bf9-923e-14779738be50",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:58.133Z",
+      "crawledAt": "2026-12-24T10:30:52.791Z",
       "addressLocality": "La Tène",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -598,7 +598,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:03:38.466Z",
-      "salaryMin": 51600,
+      "salaryMin": 50700,
       "salaryMax": 72000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -606,14 +606,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51600,
+          "minValue": 50700,
           "maxValue": 72000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "La Tène",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:58.133Z",
+      "validThrough": "2027-01-23T10:30:52.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -648,7 +648,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/7fecbd7e-56c3-4e73-859b-c097ccc9ad19",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:57.558Z",
+      "crawledAt": "2026-12-24T10:30:49.879Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -669,7 +669,9 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "medecin-chef-de-clinique-cnp-marin-epagnier",
-        "medico-capo-clinica-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier"
+        "medico-capo-clinica-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
+        "chief-clinic-physician-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier",
+        "leitender-klinikarzt-centre-neuchatelois-de-psychiatrie-cnp-marin-epagnier"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -694,22 +696,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:03:35.553Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:57.558Z",
+      "validThrough": "2027-01-23T10:30:49.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -743,7 +745,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/ef0972ca-bb17-4df1-9d69-ce3ac128b71f",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:56.848Z",
+      "crawledAt": "2026-12-24T10:30:49.248Z",
       "addressLocality": "La Tène",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -763,7 +765,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "medecin-chef-de-clinique-equipe-mobile-cnp-la-tene"
+        "medecin-chef-de-clinique-equipe-mobile-cnp-la-tene",
+        "chief-clinic-physician-mobile-team-centre-neuchatelois-de-psychiatrie-cnp-la-tene",
+        "oberarzt-klinik-mobiles-team-centre-neuchatelois-de-psychiatrie-cnp-la-tene"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -787,22 +791,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:03:33.979Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "La Tène",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:56.848Z",
+      "validThrough": "2027-01-23T10:30:49.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -836,7 +840,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/e9598a12-17e9-46a9-815c-2daa636351e1",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:56.286Z",
+      "crawledAt": "2026-12-24T10:30:48.545Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -884,7 +888,7 @@
         ]
       },
       "firstSeenAt": "2026-06-12T22:10:05.902Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -892,14 +896,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:56.286Z",
+      "validThrough": "2027-01-23T10:30:48.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -933,7 +937,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/62abf0ca-ffe6-4fab-92a6-6fd127202969",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:55.648Z",
+      "crawledAt": "2026-12-24T10:30:48.011Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -967,7 +971,7 @@
         ]
       },
       "firstSeenAt": "2026-06-17T12:45:45.505Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -975,14 +979,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:55.648Z",
+      "validThrough": "2027-01-23T10:30:48.011Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1016,7 +1020,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/106403b3-c271-47fa-adbd-b44bff48f062",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:54.977Z",
+      "crawledAt": "2026-12-24T10:30:47.259Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1052,7 +1056,7 @@
         ]
       },
       "firstSeenAt": "2026-07-09T22:37:25.951Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1060,14 +1064,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:54.977Z",
+      "validThrough": "2027-01-23T10:30:47.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1101,7 +1105,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/91e830ee-eefc-434a-81d0-774c11c09834",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:54.276Z",
+      "crawledAt": "2026-12-24T10:30:46.689Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1137,7 +1141,7 @@
         ]
       },
       "firstSeenAt": "2026-07-09T22:37:25.402Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1145,14 +1149,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:54.276Z",
+      "validThrough": "2027-01-23T10:30:46.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1186,7 +1190,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/ea1b3520-3059-482b-937d-23286572b932",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:53.569Z",
+      "crawledAt": "2026-12-24T10:30:46.093Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1241,7 +1245,7 @@
         ]
       },
       "firstSeenAt": "2026-07-22T12:12:08.933Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1249,14 +1253,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:53.569Z",
+      "validThrough": "2027-01-23T10:30:46.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1291,7 +1295,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/b8d31886-b49a-442e-a4bc-80d3b1eb9b8d",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:52.991Z",
+      "crawledAt": "2026-12-24T10:30:44.791Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1327,22 +1331,22 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:10:01.198Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:52.991Z",
+      "validThrough": "2027-01-23T10:30:44.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1376,7 +1380,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/34520cde-4995-42a4-b558-c21737e73512",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:52.373Z",
+      "crawledAt": "2026-12-24T10:30:44.076Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1414,7 +1418,7 @@
         ]
       },
       "firstSeenAt": "2026-10-22T21:20:47.689Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1422,14 +1426,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:24:52.373Z",
+      "validThrough": "2027-01-23T10:30:44.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1464,7 +1468,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/31203f3c-1e2b-4fd1-af74-d657cb86feb9",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:51.706Z",
+      "crawledAt": "2026-12-24T10:30:43.522Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1498,7 +1502,7 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:28:20.684Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1506,14 +1510,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:24:51.706Z",
+      "validThrough": "2027-02-04T10:30:43.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1547,7 +1551,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/27b2bf80-571b-4858-8e38-f845f573015e",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:51.120Z",
+      "crawledAt": "2026-12-24T10:30:42.952Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1590,7 +1594,7 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:26:55.989Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1598,14 +1602,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:24:51.120Z",
+      "validThrough": "2027-02-08T10:30:42.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1640,7 +1644,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/35d2e487-ac76-4f46-9892-324068620d10",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:50.559Z",
+      "crawledAt": "2026-12-24T10:30:42.385Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1674,7 +1678,7 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:24:47.889Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1682,14 +1686,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:24:50.559Z",
+      "validThrough": "2027-02-12T10:30:42.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1724,7 +1728,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/ed11d964-a7ad-4cab-9d84-248013848565",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:49.989Z",
+      "crawledAt": "2026-12-24T10:30:41.796Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1760,22 +1764,22 @@
         ]
       },
       "firstSeenAt": "2026-11-18T21:16:37.042Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:24:49.989Z",
+      "validThrough": "2027-02-17T10:30:41.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1809,7 +1813,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/e1dd2334-a195-4237-a513-6df579d8d1be",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:49.104Z",
+      "crawledAt": "2026-12-24T10:30:41.269Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1843,7 +1847,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:42:55.604Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1851,14 +1855,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:24:49.104Z",
+      "validThrough": "2027-03-10T10:30:41.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1893,7 +1897,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/bc1e6bee-de9d-45ba-9ecd-f7e97e42ed44",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:48.448Z",
+      "crawledAt": "2026-12-24T10:30:40.703Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1927,7 +1931,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:42:54.660Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1935,14 +1939,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:24:48.448Z",
+      "validThrough": "2027-03-14T10:30:40.703Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1976,7 +1980,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/5a8f8ac2-5a33-4526-bfee-35525f0664cf",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:47.852Z",
+      "crawledAt": "2026-12-24T10:30:40.109Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2007,7 +2011,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:42:54.023Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2015,14 +2019,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:24:47.852Z",
+      "validThrough": "2027-03-15T10:30:40.109Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2056,7 +2060,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/f7a7a980-778c-4011-8e26-70710894e553",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:47.295Z",
+      "crawledAt": "2026-12-24T10:30:39.553Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2087,7 +2091,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:42:53.242Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2095,14 +2099,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:24:47.295Z",
+      "validThrough": "2027-03-15T10:30:39.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2137,7 +2141,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/48fbd366-4d6b-4088-9bff-2644117cafb9",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:46.716Z",
+      "crawledAt": "2026-12-24T10:30:39.016Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2171,22 +2175,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:42:52.576Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:24:46.716Z",
+      "validThrough": "2027-03-15T10:30:39.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2220,7 +2224,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/0204400b-1945-4e16-933c-77253e3ca8f7",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:46.049Z",
+      "crawledAt": "2026-12-24T10:30:38.312Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2251,7 +2255,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:42:51.097Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2259,14 +2263,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:24:46.049Z",
+      "validThrough": "2027-03-15T10:30:38.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2301,7 +2305,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/4499d2f5-14b6-4852-9519-ac1b39ecc4eb",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:45.418Z",
+      "crawledAt": "2026-12-24T10:30:37.708Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2350,7 +2354,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:24:45.418Z",
+      "validThrough": "2027-03-19T10:30:37.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2385,7 +2389,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/29a0c81c-e8b1-4a2f-ba02-261bd192ebc0",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:44.742Z",
+      "crawledAt": "2026-12-24T10:30:36.974Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2419,7 +2423,7 @@
         ]
       },
       "firstSeenAt": "2026-12-21T09:54:09.453Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2427,14 +2431,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:24:44.742Z",
+      "validThrough": "2027-03-21T10:30:36.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2469,7 +2473,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/7fa78a21-7b70-485d-b49c-4619b74e4a17",
       "source": "Centre Neuchâtelois de Psychiatrie (CNP) Dedicated Parser (jobup.ch feed cnp)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:24:44.057Z",
+      "crawledAt": "2026-12-24T10:30:36.274Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2503,7 +2507,7 @@
         ]
       },
       "firstSeenAt": "2026-12-22T23:42:24.933Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2511,14 +2515,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:24:44.057Z",
+      "validThrough": "2027-03-23T10:30:36.274Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "key": "filippini-partner",
   "label": "Filippini & Partner",
-  "generatedAt": "2026-12-23T21:07:29.648Z",
+  "generatedAt": "2026-12-24T10:07:11.057Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 6612,
-  "avgDurationMs": 6612,
+  "unchangedCount": 0,
+  "durationMs": 6133,
+  "avgDurationMs": 6133,
   "durationHistory": [
-    6612
+    6133
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "filippini-partner-cdca30da5162c69f",
       "slug": "specialista-in-trasformazione-digitale-filippini-partner-biasca",
@@ -42,15 +40,15 @@
       "applyUrl": "https://filippini-ing.ch/jobs/specialista-in-trasformazione-digitale/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:07:25.720Z",
+      "crawledAt": "2026-12-24T10:07:07.712Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:07:25.720Z",
+      "validThrough": "2027-03-20T10:07:07.712Z",
       "firstSeenAt": "2026-12-19T21:34:28.046Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -83,16 +81,16 @@
       "applyUrl": "https://filippini-ing.ch/jobs/ingegnere-civile/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:07:24.792Z",
+      "crawledAt": "2026-12-24T10:07:06.741Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:07:24.792Z",
+      "validThrough": "2027-03-20T10:07:06.741Z",
       "firstSeenAt": "2026-12-19T21:34:27.056Z",
       "category": "engineering",
       "experienceLevel": "junior",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -110,5 +108,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

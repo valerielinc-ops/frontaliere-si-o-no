@@ -1,7 +1,7 @@
 {
   "crawlerKey": "csd-engineers",
-  "assembledAt": "2026-12-23T21:02:10.746Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:02:49.147Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "csd-engineers-b193302f66ca",
@@ -34,7 +34,7 @@
       "url": "https://jobs.csd.ch/jobs/5761617-projektleiter-in-bauingenieur-in-hochbau-60-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:55.931Z",
+      "crawledAt": "2026-12-24T09:02:40.029Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -70,22 +70,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:20.283Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:55.931Z",
+      "validThrough": "2027-01-23T09:02:40.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://jobs.csd.ch/jobs/5761889-bauingenieur-in-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:55.250Z",
+      "crawledAt": "2026-12-24T09:02:39.634Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -153,22 +153,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:19.945Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:55.250Z",
+      "validThrough": "2027-01-23T09:02:39.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://jobs.csd.ch/jobs/5761929-teamleiter-in-bauingenieur-in-hochbau-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:54.838Z",
+      "crawledAt": "2026-12-24T09:02:39.033Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -236,22 +236,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:19.478Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:54.838Z",
+      "validThrough": "2027-01-23T09:02:39.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +285,7 @@
       "url": "https://jobs.csd.ch/jobs/5761953-zeichner-in-fachrichtung-ingenieurbau-60-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:54.431Z",
+      "crawledAt": "2026-12-24T09:02:38.416Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -319,22 +319,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:19.012Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:54.431Z",
+      "validThrough": "2027-01-23T09:02:38.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +368,7 @@
       "url": "https://jobs.csd.ch/jobs/5762077-praktikant-in-bauingenieurwesen-oder-holzbau",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:53.809Z",
+      "crawledAt": "2026-12-24T09:02:38.019Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -417,7 +417,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:53.809Z",
+      "validThrough": "2027-01-23T09:02:38.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +451,7 @@
       "url": "https://jobs.csd.ch/jobs/6563044-chef-de-projet-cvc-80-100-f-h-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:53.036Z",
+      "crawledAt": "2026-12-24T09:02:37.627Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "streetAddress": "Chem. de Montelly 78",
@@ -485,22 +485,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:15.999Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:53.036Z",
+      "validThrough": "2027-01-23T09:02:37.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -534,7 +534,7 @@
       "url": "https://jobs.csd.ch/jobs/6771563-erfahrener-geologe-teamleiter-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:52.626Z",
+      "crawledAt": "2026-12-24T09:02:37.046Z",
       "addressLocality": "Pratteln",
       "postalCode": "4133",
       "streetAddress": "Hohenrainstrasse 12C",
@@ -568,22 +568,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:13.344Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BL",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:52.626Z",
+      "validThrough": "2027-01-23T09:02:37.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -617,7 +617,7 @@
       "url": "https://jobs.csd.ch/jobs/6794096-ingenieur-en-genie-civil-chef-de-projet-80-100-f-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:52.226Z",
+      "crawledAt": "2026-12-24T09:02:36.366Z",
       "addressLocality": "Bulle",
       "postalCode": "1630",
       "streetAddress": "Chem. des Mosseires 63",
@@ -651,22 +651,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:13.006Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:52.226Z",
+      "validThrough": "2027-01-23T09:02:36.366Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -700,13 +700,13 @@
       "url": "https://jobs.csd.ch/jobs/6900060-experte-hydrogeologie-60-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:51.830Z",
+      "crawledAt": "2026-12-24T09:02:35.647Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Belpstrasse 48",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "engineering",
+      "category": "Altro",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -731,22 +731,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:12.541Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:51.830Z",
+      "validThrough": "2027-01-23T09:02:35.647Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -780,7 +780,7 @@
       "url": "https://jobs.csd.ch/jobs/7022753-diagnostiker-bauschadstoffe-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:51.428Z",
+      "crawledAt": "2026-12-24T09:02:34.937Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "Flurhofstrasse 150",
@@ -814,22 +814,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:10.920Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:51.428Z",
+      "validThrough": "2027-01-23T09:02:34.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -863,7 +863,7 @@
       "url": "https://jobs.csd.ch/jobs/7038517-chef-de-projet-infrastructures-routieres-experimente-f-h-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:51.028Z",
+      "crawledAt": "2026-12-24T09:02:34.129Z",
       "addressLocality": "Lancy",
       "postalCode": "1213",
       "streetAddress": "Chem. des Semailles 50",
@@ -897,22 +897,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:10.458Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:51.028Z",
+      "validThrough": "2027-01-23T09:02:34.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -946,7 +946,7 @@
       "url": "https://jobs.csd.ch/jobs/7678428-chef-de-departement-ouvrages-souterrains-et-travaux-speciaux-80-100-f-h-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:50.622Z",
+      "crawledAt": "2026-12-24T09:02:33.443Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "streetAddress": "Chem. de Montelly 78",
@@ -981,22 +981,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:06.774Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 119500,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 119500,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:50.622Z",
+      "validThrough": "2027-01-23T09:02:33.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1030,7 +1030,7 @@
       "url": "https://jobs.csd.ch/jobs/7705442-zeichner-fachrichtung-ingenieurbau-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:50.010Z",
+      "crawledAt": "2026-12-24T09:02:33.043Z",
       "addressLocality": "Pratteln",
       "postalCode": "4133",
       "streetAddress": "Hohenrainstrasse 12C",
@@ -1071,22 +1071,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:05.840Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BL",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:50.010Z",
+      "validThrough": "2027-01-23T09:02:33.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1120,7 +1120,7 @@
       "url": "https://jobs.csd.ch/jobs/7774786-projektleiter-geologie-60-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:49.183Z",
+      "crawledAt": "2026-12-24T09:02:32.624Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Belpstrasse 48",
@@ -1156,22 +1156,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:04.700Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:49.183Z",
+      "validThrough": "2027-01-23T09:02:32.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1205,7 +1205,7 @@
       "url": "https://jobs.csd.ch/jobs/7857380-bauleiter-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:48.777Z",
+      "crawledAt": "2026-12-24T09:02:31.949Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -1241,22 +1241,22 @@
         ]
       },
       "firstSeenAt": "2026-06-05T11:42:35.643Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:48.777Z",
+      "validThrough": "2027-01-23T09:02:31.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1290,7 +1290,7 @@
       "url": "https://jobs.csd.ch/jobs/7873607-apprenti-dessinateur-durant-4-annees-de-2027-a-2031-f-h-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:48.376Z",
+      "crawledAt": "2026-12-24T09:02:31.146Z",
       "addressLocality": "Porrentruy",
       "postalCode": "2900",
       "streetAddress": "Rte de Courgenay 18",
@@ -1346,7 +1346,7 @@
       },
       "addressRegion": "JU",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:48.376Z",
+      "validThrough": "2027-01-23T09:02:31.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1380,7 +1380,7 @@
       "url": "https://jobs.csd.ch/jobs/7879468-projektleiter-umwelt-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:47.983Z",
+      "crawledAt": "2026-12-24T09:02:30.412Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "streetAddress": "Alexanderstrasse 16",
@@ -1427,22 +1427,22 @@
         ]
       },
       "firstSeenAt": "2026-06-09T22:15:27.031Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:47.983Z",
+      "validThrough": "2027-01-23T09:02:30.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1476,7 +1476,7 @@
       "url": "https://jobs.csd.ch/jobs/8162930-projektleiter-ingenieurgeologie-und-geotechnik-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:47.580Z",
+      "crawledAt": "2026-12-24T09:02:29.821Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -1510,22 +1510,22 @@
         ]
       },
       "firstSeenAt": "2026-08-03T22:15:52.662Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:47.580Z",
+      "validThrough": "2027-01-23T09:02:29.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1559,7 +1559,7 @@
       "url": "https://jobs.csd.ch/jobs/8200130-chef-de-projet-dangers-naturels-f-h-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:46.954Z",
+      "crawledAt": "2026-12-24T09:02:29.327Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "streetAddress": "Chem. de Montelly 78",
@@ -1593,22 +1593,22 @@
         ]
       },
       "firstSeenAt": "2026-08-10T21:45:45.747Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:46.954Z",
+      "validThrough": "2027-01-23T09:02:29.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1642,7 +1642,7 @@
       "url": "https://jobs.csd.ch/jobs/8218600-stagiaire-en-amenagements-hydrauliques-et-gestion-de-l-eau-6-mois-a-partir-de-janvier-2027-f-h-d-80",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:46.539Z",
+      "crawledAt": "2026-12-24T09:02:28.584Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "streetAddress": "Chem. de Montelly 78",
@@ -1696,7 +1696,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:46.539Z",
+      "validThrough": "2027-01-23T09:02:28.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1730,7 +1730,7 @@
       "url": "https://jobs.csd.ch/jobs/8239628-projektleiter-tragwerksplanung-60-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:45.930Z",
+      "crawledAt": "2026-12-24T09:02:28.185Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Belpstrasse 48",
@@ -1764,22 +1764,22 @@
         ]
       },
       "firstSeenAt": "2026-08-19T09:49:58.674Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:45.930Z",
+      "validThrough": "2027-01-23T09:02:28.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1813,7 +1813,7 @@
       "url": "https://jobs.csd.ch/jobs/8257523-expert-senior-f-h-d-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:45.225Z",
+      "crawledAt": "2026-12-24T09:02:27.794Z",
       "addressLocality": "Lancy",
       "postalCode": "1213",
       "streetAddress": "Chem. des Semailles 50",
@@ -1844,22 +1844,22 @@
         ]
       },
       "firstSeenAt": "2026-08-24T10:01:45.166Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 81500,
+      "salaryMax": 122000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 81500,
+          "maxValue": 122000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:45.225Z",
+      "validThrough": "2027-01-23T09:02:27.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1893,7 +1893,7 @@
       "url": "https://jobs.csd.ch/jobs/8263793-projektingenieur-w-m-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:44.731Z",
+      "crawledAt": "2026-12-24T09:02:27.175Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -1927,22 +1927,22 @@
         ]
       },
       "firstSeenAt": "2026-08-25T09:45:58.182Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:44.731Z",
+      "validThrough": "2027-01-23T09:02:27.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1976,7 +1976,7 @@
       "url": "https://jobs.csd.ch/jobs/8313246-chef-de-departement-infrastructures-routieres-et-transports-durables-f-h-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:44.332Z",
+      "crawledAt": "2026-12-24T09:02:26.571Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "streetAddress": "Chem. de Montelly 78",
@@ -2010,22 +2010,22 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:33:05.873Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 119500,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 119500,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:44.332Z",
+      "validThrough": "2027-01-23T09:02:26.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2059,7 +2059,7 @@
       "url": "https://jobs.csd.ch/jobs/8318798-chef-de-projet-senior-infrastructures-routieres-et-transports-durables-f-h-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:43.924Z",
+      "crawledAt": "2026-12-24T09:02:25.983Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "streetAddress": "Chem. de Montelly 78",
@@ -2093,22 +2093,22 @@
         ]
       },
       "firstSeenAt": "2026-09-03T23:10:25.497Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 119500,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 119500,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:43.924Z",
+      "validThrough": "2027-01-23T09:02:25.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2142,7 +2142,7 @@
       "url": "https://jobs.csd.ch/jobs/8627751-projektingenieur-oder-projektleiter-tiefbau-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:43.302Z",
+      "crawledAt": "2026-12-24T09:02:25.525Z",
       "addressLocality": "Pratteln",
       "postalCode": "4133",
       "streetAddress": "Hohenrainstrasse 12C",
@@ -2178,22 +2178,22 @@
         ]
       },
       "firstSeenAt": "2026-10-28T09:39:30.080Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BL",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:01:43.302Z",
+      "validThrough": "2027-01-26T09:02:25.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2227,7 +2227,7 @@
       "url": "https://jobs.csd.ch/jobs/8644727-collaborateur-de-projet-bamo-f-h-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:42.815Z",
+      "crawledAt": "2026-12-24T09:02:24.808Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "streetAddress": "Chem. de Montelly 78",
@@ -2261,22 +2261,22 @@
         ]
       },
       "firstSeenAt": "2026-10-30T21:41:30.459Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:01:42.815Z",
+      "validThrough": "2027-01-29T09:02:24.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2310,7 +2310,7 @@
       "url": "https://jobs.csd.ch/jobs/8664983-dessinateur-projeteur-civil-3d-bim-f-h-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:42.420Z",
+      "crawledAt": "2026-12-24T09:02:24.125Z",
       "addressLocality": "Lancy",
       "postalCode": "1213",
       "streetAddress": "Chem. des Semailles 50",
@@ -2348,22 +2348,22 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:31:59.513Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T21:01:42.420Z",
+      "validThrough": "2027-02-03T09:02:24.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2397,7 +2397,7 @@
       "url": "https://jobs.csd.ch/jobs/8686922-projekt-und-bauleiter-in-der-umwelttechnik-m-w-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:42.027Z",
+      "crawledAt": "2026-12-24T09:02:23.540Z",
       "addressLocality": "Pratteln",
       "postalCode": "4133",
       "streetAddress": "Hohenrainstrasse 12C",
@@ -2433,22 +2433,22 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:37:31.055Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BL",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T21:01:42.027Z",
+      "validThrough": "2027-02-07T09:02:23.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2482,7 +2482,7 @@
       "url": "https://jobs.csd.ch/jobs/8698370-abteilungsleiter-in-geotechnik-und-wasserbau-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:41.416Z",
+      "crawledAt": "2026-12-24T09:02:23.150Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Belpstrasse 48",
@@ -2518,22 +2518,22 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:29:19.362Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 128000,
+      "salaryMax": 187500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 128000,
+          "maxValue": 187500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T21:01:41.416Z",
+      "validThrough": "2027-02-09T09:02:23.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2567,7 +2567,7 @@
       "url": "https://jobs.csd.ch/jobs/8706205-projektleiter-umwelt-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:40.686Z",
+      "crawledAt": "2026-12-24T09:02:22.752Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "Flurhofstrasse 150",
@@ -2603,22 +2603,22 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:37:29.166Z",
-      "salaryMin": 92000,
-      "salaryMax": 140000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 140000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:01:40.686Z",
+      "validThrough": "2027-02-10T09:02:22.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2652,7 +2652,7 @@
       "url": "https://jobs.csd.ch/jobs/8706600-lehrstelle-als-zeichner-in-efz-fachrichtung-ingenieurbau-per-august-2027",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:40.277Z",
+      "crawledAt": "2026-12-24T09:02:21.955Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Belpstrasse 48",
@@ -2701,7 +2701,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:01:40.277Z",
+      "validThrough": "2027-02-10T09:02:21.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2735,7 +2735,7 @@
       "url": "https://jobs.csd.ch/jobs/8748030-bauleiter-in-tiefbau-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:39.780Z",
+      "crawledAt": "2026-12-24T09:02:21.319Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Belpstrasse 48",
@@ -2771,22 +2771,22 @@
         ]
       },
       "firstSeenAt": "2026-11-18T09:48:08.659Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 128000,
+      "salaryMax": 187500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 128000,
+          "maxValue": 187500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T21:01:39.780Z",
+      "validThrough": "2027-02-15T09:02:21.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2820,7 +2820,7 @@
       "url": "https://jobs.csd.ch/jobs/8753809-bauingenieur-oder-umweltingenieur-als-projektleiter-80-100-m-w-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:39.216Z",
+      "crawledAt": "2026-12-24T09:02:20.816Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "Flurhofstrasse 150",
@@ -2856,22 +2856,22 @@
         ]
       },
       "firstSeenAt": "2026-11-18T09:48:08.320Z",
-      "salaryMin": 92000,
-      "salaryMax": 140000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 140000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T21:01:39.216Z",
+      "validThrough": "2027-02-16T09:02:20.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2905,7 +2905,7 @@
       "url": "https://jobs.csd.ch/jobs/8776393-bauingenieur-als-projektingenieur-tragwerksplanung-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:38.718Z",
+      "crawledAt": "2026-12-24T09:02:20.052Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Belpstrasse 48",
@@ -2951,22 +2951,22 @@
         ]
       },
       "firstSeenAt": "2026-06-02T23:14:17.411Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:01:38.718Z",
+      "validThrough": "2027-02-19T09:02:20.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3000,7 +3000,7 @@
       "url": "https://jobs.csd.ch/jobs/8783958-stagiaire-en-environnement-geologie-f-h-d-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:38.320Z",
+      "crawledAt": "2026-12-24T09:02:19.364Z",
       "addressLocality": "Lancy",
       "postalCode": "1213",
       "streetAddress": "Chem. des Semailles 50",
@@ -3049,7 +3049,7 @@
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:01:38.320Z",
+      "validThrough": "2027-02-22T09:02:19.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3083,7 +3083,7 @@
       "url": "https://jobs.csd.ch/jobs/8820647-projektleiter-siedlungsentwaesserung-80-100-m-w-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:37.698Z",
+      "crawledAt": "2026-12-24T09:02:18.873Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -3119,22 +3119,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:15:59.021Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:01:37.698Z",
+      "validThrough": "2027-03-02T09:02:18.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3168,7 +3168,7 @@
       "url": "https://jobs.csd.ch/jobs/8821201-apprenti-dessinateur-cfc-genie-civil-f-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:37.291Z",
+      "crawledAt": "2026-12-24T09:02:18.095Z",
       "addressLocality": "Bulle",
       "postalCode": "1630",
       "streetAddress": "Chem. des Mosseires 63",
@@ -3217,7 +3217,7 @@
       },
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:01:37.291Z",
+      "validThrough": "2027-03-02T09:02:18.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3251,7 +3251,7 @@
       "url": "https://jobs.csd.ch/jobs/8866302-stagiaire-bamo-infrastructures-5-6-mois-des-fevrier-ou-mars-2027-f-h-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:36.794Z",
+      "crawledAt": "2026-12-24T09:02:17.349Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "streetAddress": "Chem. de Montelly 78",
@@ -3300,7 +3300,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:01:36.794Z",
+      "validThrough": "2027-03-11T09:02:17.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3334,7 +3334,7 @@
       "url": "https://jobs.csd.ch/jobs/8868171-projektingenieur-siedlungsentwasserung-m-w-d-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:36.395Z",
+      "crawledAt": "2026-12-24T09:02:16.646Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -3375,22 +3375,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T19:00:44.657Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:01:36.395Z",
+      "validThrough": "2027-03-11T09:02:16.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3424,7 +3424,7 @@
       "url": "https://jobs.csd.ch/jobs/8871701-projektleiter-geologie-ingenieurgeologie-80-100-m-w-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:35.570Z",
+      "crawledAt": "2026-12-24T09:02:16.249Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -3460,22 +3460,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T19:00:44.179Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:01:35.570Z",
+      "validThrough": "2027-03-12T09:02:16.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3509,7 +3509,7 @@
       "url": "https://jobs.csd.ch/jobs/8918982-comptable-50-f-h-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:35.057Z",
+      "crawledAt": "2026-12-24T09:02:15.607Z",
       "addressLocality": "Givisiez",
       "postalCode": "1762",
       "streetAddress": "Rte Jo Siffert 4",
@@ -3543,22 +3543,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T21:02:25.345Z",
-      "salaryMin": 52800,
-      "salaryMax": 92500,
+      "salaryMin": 49300,
+      "salaryMax": 104800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52800,
-          "maxValue": 92500,
+          "minValue": 49300,
+          "maxValue": 104800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:01:35.057Z",
+      "validThrough": "2027-03-22T09:02:15.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3592,7 +3592,7 @@
       "url": "https://jobs.csd.ch/jobs/8932470-projektingenieur-in-energie-und-verfahrenstechnik-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:34.386Z",
+      "crawledAt": "2026-12-24T09:02:14.961Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -3633,22 +3633,22 @@
         ]
       },
       "firstSeenAt": "2026-12-22T09:02:27.202Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:01:34.386Z",
+      "validThrough": "2027-03-22T09:02:14.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3682,7 +3682,7 @@
       "url": "https://jobs.csd.ch/jobs/8935143-oberbauleiter-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:33.884Z",
+      "crawledAt": "2026-12-24T09:02:14.285Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Giesshübelstrasse 62",
@@ -3716,22 +3716,22 @@
         ]
       },
       "firstSeenAt": "2026-12-22T21:02:07.893Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:01:33.884Z",
+      "validThrough": "2027-03-23T09:02:14.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3765,7 +3765,7 @@
       "url": "https://jobs.csd.ch/jobs/8938942-praktikant-geologie-und-umwelt-80-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:33.486Z",
+      "crawledAt": "2026-12-24T09:02:13.586Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "streetAddress": "Alexanderstrasse 16",
@@ -3821,7 +3821,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:01:33.486Z",
+      "validThrough": "2027-03-23T09:02:13.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3855,13 +3855,13 @@
       "url": "https://jobs.csd.ch/jobs/8939057-projektmitarbeiter-geologie-60-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:33.055Z",
+      "crawledAt": "2026-12-24T09:02:12.791Z",
       "addressLocality": "Kriens",
       "postalCode": "6010",
       "streetAddress": "Langsägestrasse 2",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "engineering",
+      "category": "Altro",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -3874,6 +3874,9 @@
       "applyUrl": "https://jobs.csd.ch/jobs/8939057-projektmitarbeiter-geologie-60-100-w-m-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch"
@@ -3885,26 +3888,23 @@
           "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch"
         ]
       },
-      "previousSlugs": [
-        "projektmitarbeiter-geologie-60-100-w-m-d-csd-engineers-ch"
-      ],
       "firstSeenAt": "2026-12-23T13:03:18.877Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "LU",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:01:33.055Z",
+      "validThrough": "2027-03-24T09:02:12.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3938,7 +3938,7 @@
       "url": "https://jobs.csd.ch/jobs/8939265-projektleiter-gebaudetechnik-hlkse-80-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:32.543Z",
+      "crawledAt": "2026-12-24T09:02:12.206Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "streetAddress": "Grabenstrasse 11",
@@ -3979,22 +3979,22 @@
         ]
       },
       "firstSeenAt": "2026-12-23T13:03:18.058Z",
-      "salaryMin": 92000,
-      "salaryMax": 140000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 140000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:01:32.543Z",
+      "validThrough": "2027-03-24T09:02:12.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4028,7 +4028,7 @@
       "url": "https://jobs.csd.ch/jobs/8939523-gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:32.136Z",
+      "crawledAt": "2026-12-24T09:02:11.435Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "streetAddress": "Grabenstrasse 11",
@@ -4047,6 +4047,9 @@
       "applyUrl": "https://jobs.csd.ch/jobs/8939523-gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch"
@@ -4058,26 +4061,23 @@
           "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch"
         ]
       },
-      "previousSlugs": [
-        "gebaudetechnikplaner-sanitar-kanalisation-50-100-w-m-d-csd-engineers-ch"
-      ],
       "firstSeenAt": "2026-12-23T13:03:17.245Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:01:32.136Z",
+      "validThrough": "2027-03-24T09:02:11.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4111,7 +4111,7 @@
       "url": "https://jobs.csd.ch/jobs/8939695-gebaudetechnikplaner-heizung-kalte-50-100",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:31.638Z",
+      "crawledAt": "2026-12-24T09:02:10.699Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "streetAddress": "Grabenstrasse 11",
@@ -4130,6 +4130,9 @@
       "applyUrl": "https://jobs.csd.ch/jobs/8939695-gebaudetechnikplaner-heizung-kalte-50-100",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch"
@@ -4141,26 +4144,23 @@
           "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch"
         ]
       },
-      "previousSlugs": [
-        "gebaudetechnikplaner-heizung-kalte-50-100-csd-engineers-ch"
-      ],
       "firstSeenAt": "2026-12-23T13:03:16.517Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:01:31.638Z",
+      "validThrough": "2027-03-24T09:02:10.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4194,7 +4194,7 @@
       "url": "https://jobs.csd.ch/jobs/8939916-gebaudetechnikplaner-luftung-kalte-50-100-w-m-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:31.128Z",
+      "crawledAt": "2026-12-24T09:02:09.923Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "streetAddress": "Grabenstrasse 11",
@@ -4213,6 +4213,9 @@
       "applyUrl": "https://jobs.csd.ch/jobs/8939916-gebaudetechnikplaner-luftung-kalte-50-100-w-m-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch"
@@ -4224,26 +4227,23 @@
           "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch"
         ]
       },
-      "previousSlugs": [
-        "gebaudetechnikplaner-luftung-kalte-50-100-w-m-d-csd-engineers-ch"
-      ],
       "firstSeenAt": "2026-12-23T13:03:15.765Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:01:31.128Z",
+      "validThrough": "2027-03-24T09:02:09.923Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4277,7 +4277,7 @@
       "url": "https://jobs.csd.ch/jobs/8940593-stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d",
       "source": "CSD ENGINEERS Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:01:30.433Z",
+      "crawledAt": "2026-12-24T09:02:09.515Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Belpstrasse 48",
@@ -4296,6 +4296,9 @@
       "applyUrl": "https://jobs.csd.ch/jobs/8940593-stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch"
@@ -4307,9 +4310,6 @@
           "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch"
         ]
       },
-      "previousSlugs": [
-        "stagiaire-en-recrutement-80-100-pour-une-duree-de-4-a-6-mois-f-h-d-csd-engineers-ch"
-      ],
       "firstSeenAt": "2026-12-23T13:03:15.095Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -4326,7 +4326,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:01:30.433Z",
+      "validThrough": "2027-03-24T09:02:09.515Z",
       "validThroughSource": "last-observed-window"
     }
   ]

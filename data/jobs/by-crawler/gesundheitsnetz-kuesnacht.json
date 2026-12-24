@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gesundheitsnetz-kuesnacht",
-  "assembledAt": "2026-12-23T21:09:41.748Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:52:21.159Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "gesundheitsnetz-kuesnacht-19c9cefc10b8",
@@ -35,7 +35,7 @@
       "url": "https://apply.refline.ch/780392/0147/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:37.091Z",
+      "crawledAt": "2026-12-24T09:52:17.184Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -74,7 +74,7 @@
           "fachfrau-mann-hauswirtschaft-efz-oder-hauswirtschaftspraktiker-in-eba-gesundheitsnetz"
         ]
       },
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -82,14 +82,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:09:37.091Z",
+      "validThrough": "2027-03-18T09:52:17.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://apply.refline.ch/780392/0146/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:36.760Z",
+      "crawledAt": "2026-12-24T09:52:16.853Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -162,7 +162,7 @@
         ]
       },
       "firstSeenAt": "2026-12-17T21:13:12.018Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -170,14 +170,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:09:36.760Z",
+      "validThrough": "2027-03-17T09:52:16.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +212,7 @@
       "url": "https://apply.refline.ch/780392/0090/pub/14/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:36.433Z",
+      "crawledAt": "2026-12-24T09:52:16.526Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -260,7 +260,7 @@
         ]
       },
       "firstSeenAt": "2026-09-04T13:39:47.477Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -268,14 +268,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:36.433Z",
+      "validThrough": "2027-01-23T09:52:16.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "url": "https://apply.refline.ch/780392/0111/pub/9/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:36.102Z",
+      "crawledAt": "2026-12-24T09:52:16.195Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -355,7 +355,7 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:44:12.345Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -363,14 +363,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:36.102Z",
+      "validThrough": "2027-01-23T09:52:16.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -405,7 +405,7 @@
       "url": "https://apply.refline.ch/780392/0144/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:35.769Z",
+      "crawledAt": "2026-12-24T09:52:15.864Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -445,22 +445,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:00:15.176Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 90500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 90500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:09:35.769Z",
+      "validThrough": "2027-03-03T09:52:15.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -495,7 +495,7 @@
       "url": "https://apply.refline.ch/780392/0088/pub/13/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:35.422Z",
+      "crawledAt": "2026-12-24T09:52:15.528Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -556,7 +556,7 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:44:11.869Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -564,14 +564,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:35.422Z",
+      "validThrough": "2027-01-23T09:52:15.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -606,7 +606,7 @@
       "url": "https://apply.refline.ch/780392/0102/pub/15/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:35.089Z",
+      "crawledAt": "2026-12-24T09:52:15.197Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -669,7 +669,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:35.089Z",
+      "validThrough": "2027-01-23T09:52:15.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -704,7 +704,7 @@
       "url": "https://apply.refline.ch/780392/0143/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:34.757Z",
+      "crawledAt": "2026-12-24T09:52:14.872Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -747,22 +747,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:00:13.318Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:09:34.757Z",
+      "validThrough": "2027-02-28T09:52:14.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -796,7 +796,7 @@
       "url": "https://apply.refline.ch/780392/0142/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:34.424Z",
+      "crawledAt": "2026-12-24T09:52:14.541Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -834,7 +834,7 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:21:31.514Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -842,14 +842,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:09:34.424Z",
+      "validThrough": "2027-02-15T09:52:14.541Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -883,7 +883,7 @@
       "url": "https://apply.refline.ch/780392/0141/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:34.037Z",
+      "crawledAt": "2026-12-24T09:52:14.215Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -920,7 +920,7 @@
           "hilfskochin-hilfskoch-100-gesundheitsnetz-kuesnacht-kusnacht"
         ]
       },
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -928,14 +928,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:09:34.037Z",
+      "validThrough": "2027-02-04T09:52:14.215Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -970,7 +970,7 @@
       "url": "https://apply.refline.ch/780392/0087/pub/13/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:33.705Z",
+      "crawledAt": "2026-12-24T09:52:13.884Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1016,7 +1016,7 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:47:50.972Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1024,14 +1024,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:33.705Z",
+      "validThrough": "2027-01-23T09:52:13.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1066,7 +1066,7 @@
       "url": "https://apply.refline.ch/780392/0137/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:33.370Z",
+      "crawledAt": "2026-12-24T09:52:13.550Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1104,7 +1104,7 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:21:56.851Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1112,14 +1112,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:33.370Z",
+      "validThrough": "2027-01-23T09:52:13.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1153,7 +1153,7 @@
       "url": "https://apply.refline.ch/780392/0084/pub/15/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:33.034Z",
+      "crawledAt": "2026-12-24T09:52:13.221Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1233,7 +1233,7 @@
         ]
       },
       "firstSeenAt": "2026-07-02T21:49:34.420Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1241,14 +1241,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:33.034Z",
+      "validThrough": "2027-01-23T09:52:13.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1283,7 +1283,7 @@
       "url": "https://apply.refline.ch/780392/0130/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:32.701Z",
+      "crawledAt": "2026-12-24T09:52:12.887Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1321,7 +1321,7 @@
         ]
       },
       "firstSeenAt": "2026-09-04T13:39:46.625Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1329,14 +1329,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:32.701Z",
+      "validThrough": "2027-01-23T09:52:12.887Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1371,7 +1371,7 @@
       "url": "https://apply.refline.ch/780392/0131/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:32.367Z",
+      "crawledAt": "2026-12-24T09:52:12.551Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1409,7 +1409,7 @@
         ]
       },
       "firstSeenAt": "2026-09-04T13:39:46.199Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1417,14 +1417,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:32.367Z",
+      "validThrough": "2027-01-23T09:52:12.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1459,7 +1459,7 @@
       "url": "https://apply.refline.ch/780392/0121/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:32.033Z",
+      "crawledAt": "2026-12-24T09:52:12.219Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1497,7 +1497,7 @@
         ]
       },
       "firstSeenAt": "2026-07-02T21:49:34.903Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1505,14 +1505,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:32.033Z",
+      "validThrough": "2027-01-23T09:52:12.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1546,7 +1546,7 @@
       "url": "https://apply.refline.ch/780392/0120/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:31.699Z",
+      "crawledAt": "2026-12-24T09:52:11.889Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1601,7 +1601,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:31.699Z",
+      "validThrough": "2027-01-23T09:52:11.889Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1635,7 +1635,7 @@
       "url": "https://apply.refline.ch/780392/0119/pub/1/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:31.363Z",
+      "crawledAt": "2026-12-24T09:52:11.555Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1709,7 +1709,7 @@
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:31.363Z",
+      "validThrough": "2027-01-23T09:52:11.555Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1744,7 +1744,7 @@
       "url": "https://apply.refline.ch/780392/0093/pub/4/index.html",
       "source": "Gesundheitsnetz Küsnacht Dedicated Parser (Refline 780392)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:31.026Z",
+      "crawledAt": "2026-12-24T09:52:11.222Z",
       "addressLocality": "Küsnacht",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1782,7 +1782,7 @@
         ]
       },
       "firstSeenAt": "2026-06-10T12:06:52.083Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1790,14 +1790,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:09:31.026Z",
+      "validThrough": "2027-01-23T09:52:11.222Z",
       "validThroughSource": "last-observed-window"
     }
   ]

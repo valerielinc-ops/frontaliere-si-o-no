@@ -1,7 +1,7 @@
 {
   "crawlerKey": "protectas",
-  "assembledAt": "2026-12-23T13:20:33.759Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:38:24.847Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "protectas-9be7020d6b3f",
@@ -34,7 +34,7 @@
       "url": "https://www.protectas.com/it-ch/carriere/offerte-di-lavoro/744000168508769/",
       "source": "Protectas SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T13:18:58.208Z",
+      "crawledAt": "2026-12-24T10:38:15.772Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -84,7 +84,11 @@
           "Assicurare le aperture e chiusure di vari siti"
         ]
       },
-      "firstSeenAt": "2026-12-22T23:30:57.105Z",
+      "previousSlugs": [
+        "auxiliary-security-agent-time-contract-protectas-sa-lugano",
+        "auxiliary-security-agent-zeitvertrag-protectas-sa-lugano",
+        "agent-auxiliaire-de-securite-contrat-de-temps-protectas-sa-lugano"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "auxiliary-security-agent-time-contract-protectas-sa-lugano"
@@ -96,28 +100,24 @@
           "agent-auxiliaire-de-securite-contrat-de-temps-protectas-sa-lugano"
         ]
       },
-      "previousSlugs": [
-        "auxiliary-security-agent-time-contract-protectas-sa-lugano",
-        "auxiliary-security-agent-zeitvertrag-protectas-sa-lugano",
-        "agent-auxiliaire-de-securite-contrat-de-temps-protectas-sa-lugano"
-      ],
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "firstSeenAt": "2026-12-22T23:30:57.105Z",
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T13:18:58.208Z",
+      "validThrough": "2027-03-23T10:38:15.772Z",
       "validThroughSource": "last-observed-window"
     }
   ]

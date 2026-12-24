@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lindenhofgruppe",
-  "assembledAt": "2026-12-23T21:50:11.997Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:15:56.429Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "lindenhofgruppe-57682446f41f",
@@ -34,7 +34,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachfrau-fachmann-hotellerie-hauswirtschaft-efz-in-ausbildung-schwerpunkt-hotellerie/8727df5a-af23-4ee7-848f-e2ccdbaedb98",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.120Z",
+      "crawledAt": "2026-12-24T09:01:52.257Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.120Z",
+      "validThrough": "2027-01-23T09:01:52.257Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/e510ac1f-cdc1-42ac-ae56-d88c48b6f4e8",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.118Z",
+      "crawledAt": "2026-12-24T09:01:52.255Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         ]
       },
       "firstSeenAt": "2026-07-18T21:58:23.063Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -174,14 +174,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.118Z",
+      "validThrough": "2027-01-23T09:01:52.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -215,7 +215,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/791ceed8-d154-4785-8cfe-19f032d5baf6",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.116Z",
+      "crawledAt": "2026-12-24T09:01:52.252Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -250,7 +250,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-07-18T21:58:23.063Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -258,14 +258,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.116Z",
+      "validThrough": "2027-01-23T09:01:52.252Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/17b5a6a9-54eb-410c-902d-3729d668ac6e",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.114Z",
+      "crawledAt": "2026-12-24T09:01:52.250Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -334,7 +334,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-07-18T21:58:23.063Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -342,14 +342,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.114Z",
+      "validThrough": "2027-01-23T09:01:52.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -383,7 +383,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fachfrau-mann-gesundheit-fuer-unseren-pflegepool/3a285673-ab11-4c1b-9ae4-28fcb7c44d0f",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.112Z",
+      "crawledAt": "2026-12-24T09:01:52.247Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -432,7 +432,7 @@
         ]
       },
       "firstSeenAt": "2026-07-01T12:35:12.828Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -440,14 +440,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.112Z",
+      "validThrough": "2027-01-23T09:01:52.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -481,7 +481,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/pflegefachfrau-mann-hf-in-ausbildung-betriebsanstellung-herbst-2027/8a34afda-98fe-4d53-b4cf-f8de42c114fd",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.110Z",
+      "crawledAt": "2026-12-24T09:01:52.245Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -517,7 +517,7 @@
         ]
       },
       "firstSeenAt": "2026-07-10T12:31:49.785Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -525,14 +525,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.110Z",
+      "validThrough": "2027-01-23T09:01:52.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -566,7 +566,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/unterassistenzarzt-aerztin-medizinische-klinik/b062ead3-8ea2-4aa9-960d-b97f01f4e4df",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.108Z",
+      "crawledAt": "2026-12-24T09:01:52.243Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -608,7 +608,7 @@
         ]
       },
       "firstSeenAt": "2026-07-10T22:44:41.538Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -616,14 +616,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.108Z",
+      "validThrough": "2027-01-23T09:01:52.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -657,7 +657,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/nds-intensivpflege-weiterbildungsstelle/14584d68-0227-4b64-8de2-c908bc7e1c30",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.105Z",
+      "crawledAt": "2026-12-24T09:01:52.241Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -699,7 +699,7 @@
         ]
       },
       "firstSeenAt": "2026-07-15T22:21:40.516Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -707,14 +707,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.105Z",
+      "validThrough": "2027-01-23T09:01:52.241Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -748,7 +748,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-expertin-dipl-experte-notfallpflege/278f8287-b7c1-421b-8ba6-4f800dd90365",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.101Z",
+      "crawledAt": "2026-12-24T09:01:52.239Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -792,7 +792,7 @@
         ]
       },
       "firstSeenAt": "2026-07-29T22:31:34.545Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -800,14 +800,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.101Z",
+      "validThrough": "2027-01-23T09:01:52.239Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -841,7 +841,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/praktikant-in-pflege/03ec6256-7d80-4d3b-9cd6-d91104a9d88a",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.099Z",
+      "crawledAt": "2026-12-24T09:01:52.236Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -890,7 +890,7 @@
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.099Z",
+      "validThrough": "2027-01-23T09:01:52.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -924,7 +924,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/praktikant-in-cand-med/c1f70a97-5b77-41e2-9f90-ecbb0cbf1afb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.096Z",
+      "crawledAt": "2026-12-24T09:01:52.234Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -975,7 +975,7 @@
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.096Z",
+      "validThrough": "2027-01-23T09:01:52.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1009,7 +1009,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-expertin-dipl-experte-anaesthesiepflege-nds-hf-sonnenhofspital/a4ccec17-8b63-4976-bcc4-074ad575719a",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.093Z",
+      "crawledAt": "2026-12-24T09:01:52.232Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1054,7 +1054,7 @@
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-08-19T21:38:12.274Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1062,14 +1062,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.093Z",
+      "validThrough": "2027-01-23T09:01:52.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1103,7 +1103,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/unterassistenzarzt-aerztin-notfallzentrum/5667c3e6-6f7a-4a12-9520-76b123eb1ea1",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.091Z",
+      "crawledAt": "2026-12-24T09:01:52.228Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1137,22 +1137,22 @@
         ]
       },
       "firstSeenAt": "2026-08-31T22:19:39.651Z",
-      "salaryMin": 76000,
-      "salaryMax": 106000,
+      "salaryMin": 73000,
+      "salaryMax": 103500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 106000,
+          "minValue": 73000,
+          "maxValue": 103500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.091Z",
+      "validThrough": "2027-01-23T09:01:52.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1186,7 +1186,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/a26470cd-8f0d-4403-a2fe-cdaf7d3d4d77",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.089Z",
+      "crawledAt": "2026-12-24T09:01:52.226Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1228,7 +1228,7 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:49:06.836Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1236,14 +1236,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.089Z",
+      "validThrough": "2027-01-23T09:01:52.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1277,7 +1277,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/bachelor-of-science-in-pflege-zusatzmodul-b/0f326b16-2d04-4d60-851e-0e16e8f2b9b1",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.087Z",
+      "crawledAt": "2026-12-24T09:01:52.224Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1321,7 +1321,7 @@
         ]
       },
       "firstSeenAt": "2026-09-04T13:46:46.990Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1329,14 +1329,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.087Z",
+      "validThrough": "2027-01-23T09:01:52.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1370,7 +1370,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf-orthopaedie/21b15185-6064-449e-9f39-ad60af1e94b1",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.084Z",
+      "crawledAt": "2026-12-24T09:01:52.222Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1409,7 +1409,7 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:49:06.836Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1417,14 +1417,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.084Z",
+      "validThrough": "2027-01-23T09:01:52.222Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1458,7 +1458,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh/c2d12c5e-1b4f-4284-a4ab-0e16b8f91134",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.081Z",
+      "crawledAt": "2026-12-24T09:01:52.220Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1494,7 +1494,7 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:21:54.615Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1502,14 +1502,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.081Z",
+      "validThrough": "2027-01-23T09:01:52.220Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1543,7 +1543,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-mit-fachverantwortung-berufsbildung/267826dc-c131-4f8e-a9a6-30bd5330eafd",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.077Z",
+      "crawledAt": "2026-12-24T09:01:52.218Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1579,7 +1579,7 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:35:49.213Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1587,14 +1587,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.077Z",
+      "validThrough": "2027-01-23T09:01:52.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1628,7 +1628,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/b1a36934-ddce-4b8a-b761-f5213c1b46da",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.075Z",
+      "crawledAt": "2026-12-24T09:01:52.216Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1715,7 +1715,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-07-18T21:58:23.063Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1723,14 +1723,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.075Z",
+      "validThrough": "2027-01-23T09:01:52.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1764,7 +1764,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-expertin-dipl-experte-anaesthesiepflege-nds-hf-lindenhofspital/1dfe63bb-155b-41b4-af2e-04b519425988",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.073Z",
+      "crawledAt": "2026-12-24T09:01:52.213Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1798,7 +1798,7 @@
         ]
       },
       "firstSeenAt": "2026-10-02T21:38:44.568Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1806,14 +1806,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.073Z",
+      "validThrough": "2027-01-23T09:01:52.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1847,7 +1847,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/weiterbildungsstelle-zur-dipl-expertin-zum-dipl-experten-notfallpflege-nds-hf/636bd7d1-65de-455f-aad1-f49308f316d8",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.071Z",
+      "crawledAt": "2026-12-24T09:01:52.211Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1881,7 +1881,7 @@
         ]
       },
       "firstSeenAt": "2026-10-02T21:38:44.564Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1889,14 +1889,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.071Z",
+      "validThrough": "2027-01-23T09:01:52.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1930,7 +1930,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf-urologie/4c608fd8-5910-458c-9166-d647b2825a69",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.068Z",
+      "crawledAt": "2026-12-24T09:01:52.209Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1966,7 +1966,7 @@
         ]
       },
       "firstSeenAt": "2026-10-09T09:42:34.932Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1974,14 +1974,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.068Z",
+      "validThrough": "2027-01-23T09:01:52.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2015,7 +2015,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/pflegeassistent-in-sonnenhofspital/9905a3a0-d1a2-4b70-a0ee-fc61cb5448e5",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.066Z",
+      "crawledAt": "2026-12-24T09:01:52.207Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2051,7 +2051,7 @@
         ]
       },
       "firstSeenAt": "2026-10-22T21:42:30.373Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2059,14 +2059,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.066Z",
+      "validThrough": "2027-01-23T09:01:52.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2100,7 +2100,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/b7b72a77-5bfa-41dc-ad60-8cd7c326d22b",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.064Z",
+      "crawledAt": "2026-12-24T09:01:52.205Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2197,7 +2197,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-07-18T21:58:23.063Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2205,14 +2205,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.064Z",
+      "validThrough": "2027-01-23T09:01:52.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2246,7 +2246,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/pflegeexpertin-pflegeexperte-apn-mit-schwerpunkt-cns-urologie-und-interdisziplinaeres-fachgebiet/125cc491-745b-4db4-a064-038edb7d4551",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.062Z",
+      "crawledAt": "2026-12-24T09:01:52.203Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2282,7 +2282,7 @@
         ]
       },
       "firstSeenAt": "2026-11-09T09:48:45.215Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2290,14 +2290,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:46:28.062Z",
+      "validThrough": "2027-02-08T09:01:52.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2331,7 +2331,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-mit-mas-in-palliative-care-oder-master-of-science-in-nursing/0c3905d9-eb91-4b81-b02a-af53834b58fc",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.060Z",
+      "crawledAt": "2026-12-24T09:01:52.201Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2372,7 +2372,7 @@
         ]
       },
       "firstSeenAt": "2026-11-18T09:45:57.505Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2380,14 +2380,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:46:28.060Z",
+      "validThrough": "2027-02-17T09:01:52.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2421,7 +2421,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/medizinische-r-codierer-in/d32f2979-ad28-4e51-8cfa-b7cc7a1115af",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.057Z",
+      "crawledAt": "2026-12-24T09:01:52.198Z",
       "addressLocality": "Muristalden",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2465,7 +2465,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-08-19T21:38:12.294Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2473,14 +2473,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Muristalden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.057Z",
+      "validThrough": "2027-01-23T09:01:52.198Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2514,7 +2514,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-mit-zusatzfunktion-berufsbilder-in/32456c2d-bcc0-4859-8593-dcff8e13d958",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.054Z",
+      "crawledAt": "2026-12-24T09:01:52.196Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2550,7 +2550,7 @@
         ]
       },
       "firstSeenAt": "2026-11-26T09:36:16.391Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2558,14 +2558,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:46:28.054Z",
+      "validThrough": "2027-02-25T09:01:52.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2599,7 +2599,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/lagerungspfleger-in-lindenhofspital/f4b32b93-4d14-4f20-b6de-669deb850c7e",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.052Z",
+      "crawledAt": "2026-12-24T09:01:52.194Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2633,22 +2633,22 @@
         ]
       },
       "firstSeenAt": "2026-11-27T19:03:59.809Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:46:28.052Z",
+      "validThrough": "2027-02-26T09:01:52.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2682,7 +2682,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital/8fffe99f-28d1-43a2-be22-224385cc9366",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.050Z",
+      "crawledAt": "2026-12-24T09:01:52.191Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2719,7 +2719,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-28T09:36:33.484Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2727,14 +2727,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T21:46:28.050Z",
+      "validThrough": "2027-02-27T09:01:52.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2758,8 +2758,8 @@
       },
       "description": "## Was du bewirkst\n• Individuelle Betreuung und Begleitung von Patientinnen und Patienten in allen Phasen der onkologischen oder hämatologischen Erkrankung unter Einbezug der Angehörigen.\n• Beraten und Informieren von Patientinnen und Patienten sowie deren Angehörige im Umgang mit krankheits- und therapiebedingten Symptomen.\n• Zubereitung und Verabreichung von komplexen medikamentösen Tumortherapien nach ärztlicher Anordnung.\n• Mitverantwortung für die tägliche Abteilungsorganisation.\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Pflegefachfrau/-mann (AKP/DN II/HF/FH) und bringst vorzugsweise Erfahrung in der Onkologiepflege mit.\n• Das Wohlergehen der Patientinnen und Patienten steht im Zentrum deiner Arbeit und du begegnest Menschen mit Respekt und Wertschätzung.\n• Teamfähigkeit sowie eigenverantwortliches und qualitätsbewusstes Arbeiten zeichnet dich aus.\n• Du bist offen für zukunftsorientierte Veränderungen.\n• Gute Deutschkenntnisse runden dein Profil ab.\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nQualität und Ausbildung der Pflege haben bei der Lindenhofgruppe eine langjährige Tradition. Freue dich auf ein Umfeld, das von Offenheit, Kollegialität und wertschätzendem Umgang geprägt ist. Komm in unser Team.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nWir sind ein engagiertes Pflegeteam mit langjähriger Berufserfahrung und vertieftem Wissen in der Onkologie und der Hämatologie.\nUns ist es ein grosses Anliegen Patientinnen und Patienten eine auf ihre persönlichen Bedürfnisse abgestimmte und fachkompetente Pflege zu bieten. Nebst der Zubereitung und Verabreichung von medikamentösen Tumortherapien, beraten wir Patientinnen und Patienten sowie ihre Angehörigen bei Fragen zum Umgang mit möglichen Auswirkungen der Erkrankung oder Therapie.\nUnsere Zusammenarbeit, auch mit dem Ärzteteam von Prolindo, ist geprägt von Offenheit, Kollegialität und wertschätzendem Umgang.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofspital\nBremgartenstrasse 117\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
       "descriptionByLocale": {
-        "it": "## Was du bewirkst\n• Individuelle Betreuung und Begleitung von Patientinnen und Patienten in allen Phasen der onkologischen oder hämatologischen Erkrankung unter Einbezug der Angehörigen.\n• Beraten und Informieren von Patientinnen und Patienten sowie deren Angehörige im Umgang mit krankheits- und therapiebedingten Symptomen.\n• Zubereitung und Verabreichung von komplexen medikamentösen Tumortherapien nach ärztlicher Anordnung.\n• Mitverantwortung für die tägliche Abteilungsorganisation.\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Pflegefachfrau/-mann (AKP/DN II/HF/FH) und bringst vorzugsweise Erfahrung in der Onkologiepflege mit.\n• Das Wohlergehen der Patientinnen und Patienten steht im Zentrum deiner Arbeit und du begegnest Menschen mit Respekt und Wertschätzung.\n• Teamfähigkeit sowie eigenverantwortliches und qualitätsbewusstes Arbeiten zeichnet dich aus.\n• Du bist offen für zukunftsorientierte Veränderungen.\n• Gute Deutschkenntnisse runden dein Profil ab.\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nQualität und Ausbildung der Pflege haben bei der Lindenhofgruppe eine langjährige Tradition. Freue dich auf ein Umfeld, das von Offenheit, Kollegialität und wertschätzendem Umgang geprägt ist. Komm in unser Team.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nWir sind ein engagiertes Pflegeteam mit langjähriger Berufserfahrung und vertieftem Wissen in der Onkologie und der Hämatologie.\nUns ist es ein grosses Anliegen Patientinnen und Patienten eine auf ihre persönlichen Bedürfnisse abgestimmte und fachkompetente Pflege zu bieten. Nebst der Zubereitung und Verabreichung von medikamentösen Tumortherapien, beraten wir Patientinnen und Patienten sowie ihre Angehörigen bei Fragen zum Umgang mit möglichen Auswirkungen der Erkrankung oder Therapie.\nUnsere Zusammenarbeit, auch mit dem Ärzteteam von Prolindo, ist geprägt von Offenheit, Kollegialität und wertschätzendem Umgang.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofspital\nBremgartenstrasse 117\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
-        "en": "## Was du bewirkst\n• Individuelle Betreuung und Begleitung von Patientinnen und Patienten in allen Phasen der onkologischen oder hämatologischen Erkrankung unter Einbezug der Angehörigen.\n• Beraten und Informieren von Patientinnen und Patienten sowie deren Angehörige im Umgang mit krankheits- und therapiebedingten Symptomen.\n• Zubereitung und Verabreichung von komplexen medikamentösen Tumortherapien nach ärztlicher Anordnung.\n• Mitverantwortung für die tägliche Abteilungsorganisation.\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Pflegefachfrau/-mann (AKP/DN II/HF/FH) und bringst vorzugsweise Erfahrung in der Onkologiepflege mit.\n• Das Wohlergehen der Patientinnen und Patienten steht im Zentrum deiner Arbeit und du begegnest Menschen mit Respekt und Wertschätzung.\n• Teamfähigkeit sowie eigenverantwortliches und qualitätsbewusstes Arbeiten zeichnet dich aus.\n• Du bist offen für zukunftsorientierte Veränderungen.\n• Gute Deutschkenntnisse runden dein Profil ab.\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nQualität und Ausbildung der Pflege haben bei der Lindenhofgruppe eine langjährige Tradition. Freue dich auf ein Umfeld, das von Offenheit, Kollegialität und wertschätzendem Umgang geprägt ist. Komm in unser Team.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nWir sind ein engagiertes Pflegeteam mit langjähriger Berufserfahrung und vertieftem Wissen in der Onkologie und der Hämatologie.\nUns ist es ein grosses Anliegen Patientinnen und Patienten eine auf ihre persönlichen Bedürfnisse abgestimmte und fachkompetente Pflege zu bieten. Nebst der Zubereitung und Verabreichung von medikamentösen Tumortherapien, beraten wir Patientinnen und Patienten sowie ihre Angehörigen bei Fragen zum Umgang mit möglichen Auswirkungen der Erkrankung oder Therapie.\nUnsere Zusammenarbeit, auch mit dem Ärzteteam von Prolindo, ist geprägt von Offenheit, Kollegialität und wertschätzendem Umgang.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofspital\nBremgartenstrasse 117\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
+        "it": "## Cosa fai\n• Assistenza individuale e supporto per i pazienti in tutte le fasi della malattia oncologica o ematologica, coinvolgendo i loro parenti.\n• Consigliare e informare pazienti e i loro familiari sull'affrontare i sintomi legati alla malattia e sulla terapia.\n• Preparazione e somministrazione di terapie tumorali complesse secondo ordine medico.\n• Responsabilità condivisa per l'organizzazione quotidiana del dipartimento.\n\n## Cosa ti distingue\n• Sei un'infermiera certificata (AKP/DN II/HF/FH) e preferibilmente porti esperienza nell'infermieristica oncologica.\n• Il benessere dei pazienti è al centro del tuo lavoro, e incontri le persone con rispetto e apprezzamento.\n• Il lavoro di squadra così come il lavoro indipendente e attento alla qualità ti caratterizzano.\n• Siete aperti a cambiamenti orientati al futuro.\n• Buone competenze in tedesco completano il tuo profilo.\nVacanze e tempo libero\n• Almeno 26 giorni di ferie\n• Opzione di acquisto per le festività\n• Bonus fedeltà: giorni di riposo 5. e 7. Anno di occupazione, da 10. Anno di impiego ogni 5 anni\nGestione della Salute Occupazionale (BGM) – \"ZÄME GSUND\"\n• Misure per rafforzare la salute\n• Workshop di quadri e team con particolare attenzione alla salute\nLavoro e famiglia\n• Asilo nido – Orari di apertura basati sui bisogni\n• 16 settimane di congedo di maternità con stipendio continuativo al 100%, 15 giorni di congedo di paternità retribuito\nSconti e offerte\n• Assegni REKA con sconto del 20%\n• Pasti scontati nel ristorante del personale\n• Posti auto scontati / Abbonamenti PubliBike\n• Sconti diversificati per i dipendenti\nPrevenzione\n• Metà detrazione di coordinamento secondo la BVG\n• Generoso regime di pagamento dei salari continuati in caso di malattia e incidente (3 mesi di pagamento continuativo da parte del datore di lavoro al 100%, poi sussidi di disoccupazione al 90%)\n\n## Insieme per Berna – professionali e col cuore\nLa qualità e la formazione infermieristica hanno una tradizione di lunga data all'interno del Lindenhof Group. Aspettate con interesse un ambiente caratterizzato da apertura, collegialità e un'interazione riconoscente. Unisciti al nostro team.\nPer il benessere delle persone\nCome contribuisci\nCosa ottieni\nCosa ti distingue\n\n## Bene a sapersi\nSiamo un team infermieristico dedicato con molti anni di esperienza professionale e una conoscenza approfondita in oncologia ed ematologia.\nPer noi è molto importante fornire ai pazienti cure su misura per le loro esigenze personali e cure professionalmente competenti. Oltre a preparare e somministrare terapie per tumori medicinali, consigliamo i pazienti e i loro familiari su questioni relative all'affrontare i possibili effetti della malattia o della terapia.\nLa nostra collaborazione, compresa quella con il team medico Prolindo, è caratterizzata da apertura, collegialità e interazione rispettosa.\nPrima scelta per Berna\nPromuovere la soddisfazione e migliorare la qualità insieme\nQuali benefici godete\nThe Lindenhof Group: Miglior datore di lavoro con competenza ed empatia\nVacanze e tempo libero\nGestione della Salute Occupazionale (BGM) – \"ZÄME GSUND\"\nLavoro e famiglia\nSconti e offerte\n\n## Prevenzione\nUlteriori informazioni: Le nostre condizioni di impiego e i benefici – Lindenhofgruppe AG come datore di lavoro\nIl tuo nuovo luogo di lavoro\nDove mettere in luce le tue abilità\n\n## Ospedale Lindenhof\nBremgarten Street 117\n3012 Berna\nSvizzera\nForti insieme\n\n## Perché lavorare al Lindenhof Group\nAl Lindenhof Group, spirito di squadra, responsabilità e sincero apprezzamento vi attendono. Oltre 2.600 dipendenti della medicina, dell'infermieristica e dell'amministrazione lavorano fianco a fianco per offrire ai nostri pazienti la migliore assistenza possibile – umana, competente e orientata al futuro.\nNelle nostre sedi a Berna, combiniamo infrastrutture moderne con un'atmosfera personale che favorisce lo scambio professionale e umano.\n184.000+: pazienti all'anno\n2.600+: dipendenti dedicati\n\n## 31'000+\nTrattamenti residenziali annualmente\nDiventa parte del nostro team dedicato – insieme ci impegniamo ogni giorno alla massima qualità e al benessere dei nostri pazienti.\nNon vediamo l'ora di ricevere la tua candidatura online e di conoscerti.\nPosizioni che potrebbero interessarti: tutte le posizioni aperte",
+        "en": "## What you achieve\n• Individual care and support for patients in all phases of oncological or hematological disease, involving their relatives.\n• Advising and informing patients and their relatives on dealing with symptoms related to illness and therapy.\n• Preparation and administration of complex drug tumor therapies according to medical order.\n• Shared responsibility for the daily organization of the department.\n\n## What sets you apart\n• You are a certified nurse (AKP/DN II/HF/FH) and preferably bring experience in oncology nursing.\n• The well-being of patients is at the center of your work, and you meet people with respect and appreciation.\n• Teamwork as well as independent and quality-conscious work characterize you.\n• You are open to forward-looking changes.\n• Good German skills complete your profile.\nHolidays and Leisure\n• At least 26 vacation days\n• Holiday purchase option\n• Loyalty bonus: days off in 5. and 7. Year of employment, from 10. Year of employment every 5 years\nOccupational Health Management (BGM) – \"ZÄME GSUND\"\n• Measures to strengthen health\n• Cadre and team workshops with a focus on health\nWork and Family\n• Daycare – Needs-Based Opening Hours\n• 16 weeks of maternity leave with 100% continued pay of salary, 15 days of paid paternity leave\nDiscounts and offers\n• REKA checks with 20% discount\n• Discounted meals in the staff restaurant\n• Discounted parking spaces / PubliBike subscriptions\n• Diverse employee discounts\nPrevention\n• Half coordination deduction according to BVG\n• Generous continued wage payment scheme in case of illness and accident (3 months continued wage payment by employer at 100%, then unemployment benefits at 90%)\n\n## Together for Bern – professional and with heart\nQuality and nursing training have a long-standing tradition at the Lindenhof Group. Look forward to an environment characterized by openness, collegiality, and appreciative interaction. Join our team.\nFor the well-being of people\nHow you contribute\nWhat you achieve\nWhat sets you apart\n\n## Good to know\nWe are a dedicated nursing team with many years of professional experience and in-depth knowledge in oncology and hematology.\nIt is very important to us to provide patients with care tailored to their personal needs and professionally competent care. In addition to preparing and administering medicinal tumor therapies, we advise patients and their relatives on questions about dealing with possible effects of the disease or therapy.\nOur collaboration, including with the Prolindo medical team, is characterized by openness, collegiality, and respectful interaction.\nFirst choice for Bern\nPromoting Satisfaction and Improving Quality Together\nWhat benefits you enjoy\nThe Lindenhof Group: Top employer with expertise and empathy\nHolidays and Leisure\nOccupational Health Management (BGM) – \"ZÄME GSUND\"\nWork and Family\nDiscounts and offers\n\n## Prevention\nFurther information: Our employment conditions and benefits – Lindenhofgruppe AG as an employer\nYour new workplace\nWhere to unleash your skills\n\n## Lindenhof Hospital\nBremgarten Street 117\n3012 Berne\nSwitzerland\nStrong together\n\n## Why work at the Lindenhof Group\nAt the Lindenhof Group, team spirit, responsibility, and genuine appreciation await you. Over 2,600 employees from medicine, nursing, and administration work hand in hand to provide our patients with the best possible care – humane, competent, and future-oriented.\nAt our locations in Bern, we combine modern infrastructure with a personal atmosphere that promotes professional and human exchange.\n184,000+: Patients per year\n2,600+: dedicated employees\n\n## 31'000+\ninpatient treatments annually\nBecome part of our dedicated team – together we commit every day to the highest quality and the well-being of our patients.\nWe look forward to your online application and to getting to know you.\nPositions you might also be interested in: All open positions",
         "de": "## Was du bewirkst\n• Individuelle Betreuung und Begleitung von Patientinnen und Patienten in allen Phasen der onkologischen oder hämatologischen Erkrankung unter Einbezug der Angehörigen.\n• Beraten und Informieren von Patientinnen und Patienten sowie deren Angehörige im Umgang mit krankheits- und therapiebedingten Symptomen.\n• Zubereitung und Verabreichung von komplexen medikamentösen Tumortherapien nach ärztlicher Anordnung.\n• Mitverantwortung für die tägliche Abteilungsorganisation.\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Pflegefachfrau/-mann (AKP/DN II/HF/FH) und bringst vorzugsweise Erfahrung in der Onkologiepflege mit.\n• Das Wohlergehen der Patientinnen und Patienten steht im Zentrum deiner Arbeit und du begegnest Menschen mit Respekt und Wertschätzung.\n• Teamfähigkeit sowie eigenverantwortliches und qualitätsbewusstes Arbeiten zeichnet dich aus.\n• Du bist offen für zukunftsorientierte Veränderungen.\n• Gute Deutschkenntnisse runden dein Profil ab.\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nQualität und Ausbildung der Pflege haben bei der Lindenhofgruppe eine langjährige Tradition. Freue dich auf ein Umfeld, das von Offenheit, Kollegialität und wertschätzendem Umgang geprägt ist. Komm in unser Team.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nWir sind ein engagiertes Pflegeteam mit langjähriger Berufserfahrung und vertieftem Wissen in der Onkologie und der Hämatologie.\nUns ist es ein grosses Anliegen Patientinnen und Patienten eine auf ihre persönlichen Bedürfnisse abgestimmte und fachkompetente Pflege zu bieten. Nebst der Zubereitung und Verabreichung von medikamentösen Tumortherapien, beraten wir Patientinnen und Patienten sowie ihre Angehörigen bei Fragen zum Umgang mit möglichen Auswirkungen der Erkrankung oder Therapie.\nUnsere Zusammenarbeit, auch mit dem Ärzteteam von Prolindo, ist geprägt von Offenheit, Kollegialität und wertschätzendem Umgang.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofspital\nBremgartenstrasse 117\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
         "fr": "## Was du bewirkst\n• Individuelle Betreuung und Begleitung von Patientinnen und Patienten in allen Phasen der onkologischen oder hämatologischen Erkrankung unter Einbezug der Angehörigen.\n• Beraten und Informieren von Patientinnen und Patienten sowie deren Angehörige im Umgang mit krankheits- und therapiebedingten Symptomen.\n• Zubereitung und Verabreichung von komplexen medikamentösen Tumortherapien nach ärztlicher Anordnung.\n• Mitverantwortung für die tägliche Abteilungsorganisation.\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Pflegefachfrau/-mann (AKP/DN II/HF/FH) und bringst vorzugsweise Erfahrung in der Onkologiepflege mit.\n• Das Wohlergehen der Patientinnen und Patienten steht im Zentrum deiner Arbeit und du begegnest Menschen mit Respekt und Wertschätzung.\n• Teamfähigkeit sowie eigenverantwortliches und qualitätsbewusstes Arbeiten zeichnet dich aus.\n• Du bist offen für zukunftsorientierte Veränderungen.\n• Gute Deutschkenntnisse runden dein Profil ab.\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nQualität und Ausbildung der Pflege haben bei der Lindenhofgruppe eine langjährige Tradition. Freue dich auf ein Umfeld, das von Offenheit, Kollegialität und wertschätzendem Umgang geprägt ist. Komm in unser Team.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nWir sind ein engagiertes Pflegeteam mit langjähriger Berufserfahrung und vertieftem Wissen in der Onkologie und der Hämatologie.\nUns ist es ein grosses Anliegen Patientinnen und Patienten eine auf ihre persönlichen Bedürfnisse abgestimmte und fachkompetente Pflege zu bieten. Nebst der Zubereitung und Verabreichung von medikamentösen Tumortherapien, beraten wir Patientinnen und Patienten sowie ihre Angehörigen bei Fragen zum Umgang mit möglichen Auswirkungen der Erkrankung oder Therapie.\nUnsere Zusammenarbeit, auch mit dem Ärzteteam von Prolindo, ist geprägt von Offenheit, Kollegialität und wertschätzendem Umgang.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofspital\nBremgartenstrasse 117\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen"
       },
@@ -2768,7 +2768,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-onkologisches-ambulatorium/1c06475f-1946-49ab-a4fa-84cf1870f521",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.047Z",
+      "crawledAt": "2026-12-24T09:01:52.189Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2805,7 +2805,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-02T15:27:47.324Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2813,14 +2813,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:46:28.047Z",
+      "validThrough": "2027-03-03T09:01:52.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2844,7 +2844,7 @@
       },
       "description": "## Was du bewirkst\n• Du bist mitverantwortlich für die Überarbeitung, Umsetzung und Überwachung der Hygienerichtlinien sowie die Erfassung und Überwachung von nosokomialen Infektionen\n• Du arbeitest mit in hygienespezifischen und weiteren interdisziplinären Projekten\n• Instruieren und beraten von Mitarbeitenden und Ärzten im klinischen Prozess gehört zu deinen Kernaufgaben\n• Du führst themenspezifische Fortbildungen durch\n• Du leistest einen wichtigen Beitrag an die Stärkung unserer offenen, transparenten und respektvollen Fehlerkultur\n• Du erkennst die Konflikte zwischen spitalhygienischen und anderen ebenso berechtigten Zielen im Behandlungsprozess und hilfst mit, konstruktive Lösungsvorschläge zu entwickeln\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Fachfrau/-mann Operationstechnik oder diplomierte Pflegefachfrau/-mann und verfügst über eine mehrjährige klinische Berufserfahrung, vorzugsweise in einem Akutspital\n• Du bringst die Bereitschaft mit, die zweijährige Ausbildung berufsbegleitend zu absolvieren und hast das Ziel, das erworbene Wissen anschliessend der Lindenhofgruppe zur Verfügung zu stellen\n• Du bist teamfähig, motiviert und hast eine grosse Affinität zum Kerngeschäft eines Akutspitals\n• Du begegnest Menschen mit Respekt und Wertschätzung, hast eine hohe Sozialkompetenz und kannst mit Zielkonflikten gut umgehen\n• Im Kontakt mit unterschiedlichen Gesprächspartnern trittst du sicher auf und kommunizierst zielgruppenspezifisch\n• Eine kundenorientierte, eigenverantwortliche und qualitätsbewusste Arbeitsweise sowie gute ICT-Kenntnisse gehören zu deinen Stärken\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\n• Beim Nachtdienst eine Zeitgutschrift von 30% (optional)\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nUnsere Support-Abteilungen unterstützen bei der Weiterentwicklung des Betriebs, handeln professionell und sorgen für stabile Abläufe. Komm in unser Team und freue dich auf spannende Aufgaben.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nDu integrierst dich als Experte oder Expertin in Ausbildung im kleinen Team unserer Infektionsprävention. Unser Fokus liegt immer auf dem Nutzen für den Patienten. Der Beitrag der Infektionsprävention entfaltet sich über die Unterstützung der Mitarbeitenden und Belegärzten mit evidenzbasierten Hygienevorgaben, deren Schulung und der Überwachung dieser Vorgaben im Alltag.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Engeried\nRiedweg 15\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
       "descriptionByLocale": {
-        "it": "## Was du bewirkst\n• Du bist mitverantwortlich für die Überarbeitung, Umsetzung und Überwachung der Hygienerichtlinien sowie die Erfassung und Überwachung von nosokomialen Infektionen\n• Du arbeitest mit in hygienespezifischen und weiteren interdisziplinären Projekten\n• Instruieren und beraten von Mitarbeitenden und Ärzten im klinischen Prozess gehört zu deinen Kernaufgaben\n• Du führst themenspezifische Fortbildungen durch\n• Du leistest einen wichtigen Beitrag an die Stärkung unserer offenen, transparenten und respektvollen Fehlerkultur\n• Du erkennst die Konflikte zwischen spitalhygienischen und anderen ebenso berechtigten Zielen im Behandlungsprozess und hilfst mit, konstruktive Lösungsvorschläge zu entwickeln\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Fachfrau/-mann Operationstechnik oder diplomierte Pflegefachfrau/-mann und verfügst über eine mehrjährige klinische Berufserfahrung, vorzugsweise in einem Akutspital\n• Du bringst die Bereitschaft mit, die zweijährige Ausbildung berufsbegleitend zu absolvieren und hast das Ziel, das erworbene Wissen anschliessend der Lindenhofgruppe zur Verfügung zu stellen\n• Du bist teamfähig, motiviert und hast eine grosse Affinität zum Kerngeschäft eines Akutspitals\n• Du begegnest Menschen mit Respekt und Wertschätzung, hast eine hohe Sozialkompetenz und kannst mit Zielkonflikten gut umgehen\n• Im Kontakt mit unterschiedlichen Gesprächspartnern trittst du sicher auf und kommunizierst zielgruppenspezifisch\n• Eine kundenorientierte, eigenverantwortliche und qualitätsbewusste Arbeitsweise sowie gute ICT-Kenntnisse gehören zu deinen Stärken\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\n• Beim Nachtdienst eine Zeitgutschrift von 30% (optional)\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nUnsere Support-Abteilungen unterstützen bei der Weiterentwicklung des Betriebs, handeln professionell und sorgen für stabile Abläufe. Komm in unser Team und freue dich auf spannende Aufgaben.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nDu integrierst dich als Experte oder Expertin in Ausbildung im kleinen Team unserer Infektionsprävention. Unser Fokus liegt immer auf dem Nutzen für den Patienten. Der Beitrag der Infektionsprävention entfaltet sich über die Unterstützung der Mitarbeitenden und Belegärzten mit evidenzbasierten Hygienevorgaben, deren Schulung und der Überwachung dieser Vorgaben im Alltag.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Engeried\nRiedweg 15\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
+        "it": "## Cosa ottieni\n• Condividi la responsabilità di rivedere, implementare e monitorare le linee guida igieniche, oltre a registrare e monitorare le infezioni nosocomiali\n• Parteciperai a progetti specifici per l'higiene e altri progetti interdisciplinari\n• Istruire e consigliare personale e medici durante il processo clinico è uno dei tuoi compiti principali\n• Svolgi corsi di formazione specifica per tema\n• Dai un contributo importante a rafforzare la nostra cultura aperta, trasparente e rispettosa degli errori\n• Riconosci i conflitti tra l'hygiene ospedaliera e altri obiettivi altrettanto legittimi nel processo di trattamento e contribuisci a sviluppare soluzioni costruttive\n\n## Cosa ti distingue\n• Sei un tecnico chirurgico certificato o un infermiere certificato e hai diversi anni di esperienza clinica, preferibilmente in un ospedale di cura acuta\n• Siete disposti a completare la formazione biennale part-time e a mettere a disposizione le conoscenze acquisite al Gruppo Lindenhof in seguito\n• Sei una persona che lavora di squadra, motivata e hai una forte affinità con il core business di un ospedale acuto\n• Incontri le persone con rispetto e apprezzamento, hai alte capacità sociali e sai gestire bene obiettivi contrastanti\n• Quando hai a che fare con diversi interlocutori, agisci con sicurezza e comunichi in modo specifico per il gruppo target\n• Un modo di lavorare orientato al cliente, responsabile di sé e attento alla qualità, oltre a buone competenze ICT, sono tra i tuoi punti di forza\nVacanze e tempo libero\n• Almeno 26 giorni di ferie\n• Opzione di acquisto per le festività\n• Bonus fedeltà: giorni di riposo 5. e 7. Anno di occupazione, da 10. Anno di impiego ogni 5 anni\n• Per i turni notturni, un credito di tempo del 30% (opzionale)\nGestione della Salute Occupazionale (BGM) – \"ZÄME GSUND\"\n• Misure per rafforzare la salute\n• Workshop di quadri e team con particolare attenzione alla salute\nLavoro e famiglia\n• Asilo nido – Orari di apertura basati sui bisogni\n• 16 settimane di congedo di maternità con stipendio continuativo al 100%, 15 giorni di congedo di paternità retribuito\nSconti e offerte\n• Assegni REKA con sconto del 20%\n• Pasti scontati nel ristorante del personale\n• Posti auto scontati / Abbonamenti PubliBike\n• Sconti diversificati per i dipendenti\nPrevenzione\n• Metà detrazione di coordinamento secondo la BVG\n• Generoso regime di pagamento dei salari continuati in caso di malattia e incidente (3 mesi di pagamento continuativo da parte del datore di lavoro al 100%, poi sussidi di disoccupazione al 90%)\n\n## Insieme per Berna – professionali e col cuore\nI nostri reparti di supporto assistono allo sviluppo ulteriore delle operazioni, agiscono in modo professionale e garantiscono operazioni stabili. Unisciti al nostro team e attendi con entusiasmo compiti.\nPer il benessere delle persone\nCome contribuisci\nCosa ottieni\nCosa ti distingue\n\n## Bene a sapersi\nCome esperto in formazione, ti integrerai nel piccolo team del nostro team di prevenzione delle infezioni. Il nostro focus è sempre sul beneficio per il paziente. Il contributo della prevenzione delle infezioni si sviluppa supportando i dipendenti e i medici assistenti con linee guida igieniche basate su evidenze, la loro formazione e il monitoraggio di queste linee guida nella vita quotidiana.\nPrima scelta per Berna\nPromuovere la soddisfazione e migliorare la qualità insieme\nQuali benefici godete\nThe Lindenhof Group: Miglior datore di lavoro con competenza ed empatia\nVacanze e tempo libero\nGestione della Salute Occupazionale (BGM) – \"ZÄME GSUND\"\nLavoro e famiglia\nSconti e offerte\n\n## Prevenzione\nUlteriori informazioni: Le nostre condizioni di impiego e i benefici – Lindenhofgruppe AG come datore di lavoro\nIl tuo nuovo luogo di lavoro\nDove mettere in luce le tue abilità\n\n## Infuriato\nVia Ried 15\nBerna 3012\nSvizzera\nForti insieme\n\n## Perché lavorare al Lindenhof Group\nAl Lindenhof Group, spirito di squadra, responsabilità e sincero apprezzamento vi attendono. Oltre 2.600 dipendenti della medicina, dell'infermieristica e dell'amministrazione lavorano fianco a fianco per offrire ai nostri pazienti la migliore assistenza possibile – umana, competente e orientata al futuro.\nNelle nostre sedi a Berna, combiniamo infrastrutture moderne con un'atmosfera personale che favorisce lo scambio professionale e umano.\n184.000+: pazienti all'anno\n2.600+: dipendenti dedicati\n\n## 31'000+\nTrattamenti residenziali annualmente\nDiventa parte del nostro team dedicato – insieme ci impegniamo ogni giorno alla massima qualità e al benessere dei nostri pazienti.\nNon vediamo l'ora di ricevere la tua candidatura online e di conoscerti.\nPosizioni che potrebbero interessarti: tutte le posizioni aperte",
         "en": "## Was du bewirkst\n• Du bist mitverantwortlich für die Überarbeitung, Umsetzung und Überwachung der Hygienerichtlinien sowie die Erfassung und Überwachung von nosokomialen Infektionen\n• Du arbeitest mit in hygienespezifischen und weiteren interdisziplinären Projekten\n• Instruieren und beraten von Mitarbeitenden und Ärzten im klinischen Prozess gehört zu deinen Kernaufgaben\n• Du führst themenspezifische Fortbildungen durch\n• Du leistest einen wichtigen Beitrag an die Stärkung unserer offenen, transparenten und respektvollen Fehlerkultur\n• Du erkennst die Konflikte zwischen spitalhygienischen und anderen ebenso berechtigten Zielen im Behandlungsprozess und hilfst mit, konstruktive Lösungsvorschläge zu entwickeln\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Fachfrau/-mann Operationstechnik oder diplomierte Pflegefachfrau/-mann und verfügst über eine mehrjährige klinische Berufserfahrung, vorzugsweise in einem Akutspital\n• Du bringst die Bereitschaft mit, die zweijährige Ausbildung berufsbegleitend zu absolvieren und hast das Ziel, das erworbene Wissen anschliessend der Lindenhofgruppe zur Verfügung zu stellen\n• Du bist teamfähig, motiviert und hast eine grosse Affinität zum Kerngeschäft eines Akutspitals\n• Du begegnest Menschen mit Respekt und Wertschätzung, hast eine hohe Sozialkompetenz und kannst mit Zielkonflikten gut umgehen\n• Im Kontakt mit unterschiedlichen Gesprächspartnern trittst du sicher auf und kommunizierst zielgruppenspezifisch\n• Eine kundenorientierte, eigenverantwortliche und qualitätsbewusste Arbeitsweise sowie gute ICT-Kenntnisse gehören zu deinen Stärken\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\n• Beim Nachtdienst eine Zeitgutschrift von 30% (optional)\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nUnsere Support-Abteilungen unterstützen bei der Weiterentwicklung des Betriebs, handeln professionell und sorgen für stabile Abläufe. Komm in unser Team und freue dich auf spannende Aufgaben.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nDu integrierst dich als Experte oder Expertin in Ausbildung im kleinen Team unserer Infektionsprävention. Unser Fokus liegt immer auf dem Nutzen für den Patienten. Der Beitrag der Infektionsprävention entfaltet sich über die Unterstützung der Mitarbeitenden und Belegärzten mit evidenzbasierten Hygienevorgaben, deren Schulung und der Überwachung dieser Vorgaben im Alltag.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Engeried\nRiedweg 15\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
         "de": "## Was du bewirkst\n• Du bist mitverantwortlich für die Überarbeitung, Umsetzung und Überwachung der Hygienerichtlinien sowie die Erfassung und Überwachung von nosokomialen Infektionen\n• Du arbeitest mit in hygienespezifischen und weiteren interdisziplinären Projekten\n• Instruieren und beraten von Mitarbeitenden und Ärzten im klinischen Prozess gehört zu deinen Kernaufgaben\n• Du führst themenspezifische Fortbildungen durch\n• Du leistest einen wichtigen Beitrag an die Stärkung unserer offenen, transparenten und respektvollen Fehlerkultur\n• Du erkennst die Konflikte zwischen spitalhygienischen und anderen ebenso berechtigten Zielen im Behandlungsprozess und hilfst mit, konstruktive Lösungsvorschläge zu entwickeln\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Fachfrau/-mann Operationstechnik oder diplomierte Pflegefachfrau/-mann und verfügst über eine mehrjährige klinische Berufserfahrung, vorzugsweise in einem Akutspital\n• Du bringst die Bereitschaft mit, die zweijährige Ausbildung berufsbegleitend zu absolvieren und hast das Ziel, das erworbene Wissen anschliessend der Lindenhofgruppe zur Verfügung zu stellen\n• Du bist teamfähig, motiviert und hast eine grosse Affinität zum Kerngeschäft eines Akutspitals\n• Du begegnest Menschen mit Respekt und Wertschätzung, hast eine hohe Sozialkompetenz und kannst mit Zielkonflikten gut umgehen\n• Im Kontakt mit unterschiedlichen Gesprächspartnern trittst du sicher auf und kommunizierst zielgruppenspezifisch\n• Eine kundenorientierte, eigenverantwortliche und qualitätsbewusste Arbeitsweise sowie gute ICT-Kenntnisse gehören zu deinen Stärken\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\n• Beim Nachtdienst eine Zeitgutschrift von 30% (optional)\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nUnsere Support-Abteilungen unterstützen bei der Weiterentwicklung des Betriebs, handeln professionell und sorgen für stabile Abläufe. Komm in unser Team und freue dich auf spannende Aufgaben.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nDu integrierst dich als Experte oder Expertin in Ausbildung im kleinen Team unserer Infektionsprävention. Unser Fokus liegt immer auf dem Nutzen für den Patienten. Der Beitrag der Infektionsprävention entfaltet sich über die Unterstützung der Mitarbeitenden und Belegärzten mit evidenzbasierten Hygienevorgaben, deren Schulung und der Überwachung dieser Vorgaben im Alltag.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Engeried\nRiedweg 15\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
         "fr": "## Was du bewirkst\n• Du bist mitverantwortlich für die Überarbeitung, Umsetzung und Überwachung der Hygienerichtlinien sowie die Erfassung und Überwachung von nosokomialen Infektionen\n• Du arbeitest mit in hygienespezifischen und weiteren interdisziplinären Projekten\n• Instruieren und beraten von Mitarbeitenden und Ärzten im klinischen Prozess gehört zu deinen Kernaufgaben\n• Du führst themenspezifische Fortbildungen durch\n• Du leistest einen wichtigen Beitrag an die Stärkung unserer offenen, transparenten und respektvollen Fehlerkultur\n• Du erkennst die Konflikte zwischen spitalhygienischen und anderen ebenso berechtigten Zielen im Behandlungsprozess und hilfst mit, konstruktive Lösungsvorschläge zu entwickeln\n\n## Was dich auszeichnet\n• Du bist diplomierte/r Fachfrau/-mann Operationstechnik oder diplomierte Pflegefachfrau/-mann und verfügst über eine mehrjährige klinische Berufserfahrung, vorzugsweise in einem Akutspital\n• Du bringst die Bereitschaft mit, die zweijährige Ausbildung berufsbegleitend zu absolvieren und hast das Ziel, das erworbene Wissen anschliessend der Lindenhofgruppe zur Verfügung zu stellen\n• Du bist teamfähig, motiviert und hast eine grosse Affinität zum Kerngeschäft eines Akutspitals\n• Du begegnest Menschen mit Respekt und Wertschätzung, hast eine hohe Sozialkompetenz und kannst mit Zielkonflikten gut umgehen\n• Im Kontakt mit unterschiedlichen Gesprächspartnern trittst du sicher auf und kommunizierst zielgruppenspezifisch\n• Eine kundenorientierte, eigenverantwortliche und qualitätsbewusste Arbeitsweise sowie gute ICT-Kenntnisse gehören zu deinen Stärken\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\n• Beim Nachtdienst eine Zeitgutschrift von 30% (optional)\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nUnsere Support-Abteilungen unterstützen bei der Weiterentwicklung des Betriebs, handeln professionell und sorgen für stabile Abläufe. Komm in unser Team und freue dich auf spannende Aufgaben.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nDu integrierst dich als Experte oder Expertin in Ausbildung im kleinen Team unserer Infektionsprävention. Unser Fokus liegt immer auf dem Nutzen für den Patienten. Der Beitrag der Infektionsprävention entfaltet sich über die Unterstützung der Mitarbeitenden und Belegärzten mit evidenzbasierten Hygienevorgaben, deren Schulung und der Überwachung dieser Vorgaben im Alltag.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Engeried\nRiedweg 15\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen"
@@ -2854,7 +2854,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachexperte-fachexpertin-infektionspraevention-in-ausbildung/4d256b3d-d871-4af5-98fe-23182079a0d0",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.043Z",
+      "crawledAt": "2026-12-24T09:01:52.186Z",
       "addressLocality": "Engeried",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2889,22 +2889,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-03T21:41:12.508Z",
-      "salaryMin": 59000,
-      "salaryMax": 108500,
+      "salaryMin": 61000,
+      "salaryMax": 98500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 108500,
+          "minValue": 61000,
+          "maxValue": 98500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Engeried",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:46:28.043Z",
+      "validThrough": "2027-03-04T09:01:52.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2938,7 +2938,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachfrau-mann-gesundheit-medizinische-praxisassistenz/5020b1a6-10a3-45bc-922b-a3eb5bdb5792",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.039Z",
+      "crawledAt": "2026-12-24T09:01:52.183Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2975,7 +2975,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-07T21:37:43.363Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2983,14 +2983,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:46:28.039Z",
+      "validThrough": "2027-03-08T09:01:52.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3024,7 +3024,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital/109f65de-a096-4470-99bf-a78feaef7acb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.037Z",
+      "crawledAt": "2026-12-24T09:01:52.181Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3060,7 +3060,7 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:54:52.555Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3068,14 +3068,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:46:28.037Z",
+      "validThrough": "2027-03-09T09:01:52.181Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3109,7 +3109,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachfrau-mann-gesundheit-onkologie/146d4cb5-e0d4-44a4-aa08-47123fd1c6eb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.034Z",
+      "crawledAt": "2026-12-24T09:01:52.178Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3145,7 +3145,7 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:24:07.307Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3153,14 +3153,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:46:28.034Z",
+      "validThrough": "2027-03-18T09:01:52.178Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3194,7 +3194,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/it-security-professional/d7095c7b-1466-4a1f-894c-c1568263f1df",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.031Z",
+      "crawledAt": "2026-12-24T09:01:52.176Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3226,22 +3226,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-17T22:24:07.190Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:46:28.031Z",
+      "validThrough": "2027-03-18T09:01:52.176Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3275,7 +3275,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/med-praxisassistent-in-mpa/de05fb76-27cb-4951-86f3-5b9ed17f96a8",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.027Z",
+      "crawledAt": "2026-12-24T09:01:52.173Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3310,7 +3310,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-21T21:03:01.539Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3318,14 +3318,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:46:28.027Z",
+      "validThrough": "2027-03-22T09:01:52.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3359,7 +3359,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf-baby-familie/193b3cb6-f3a1-4447-a3cb-80c5b0f933cb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.025Z",
+      "crawledAt": "2026-12-24T09:01:52.169Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3400,7 +3400,7 @@
         ]
       },
       "firstSeenAt": "2026-12-22T10:12:11.816Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3408,14 +3408,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:46:28.025Z",
+      "validThrough": "2027-03-23T09:01:52.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3449,7 +3449,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachfrau-mann-gesundheit/be6c1d11-25f0-4878-bb65-1beffb7b1aeb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.022Z",
+      "crawledAt": "2026-12-24T09:01:52.167Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3490,7 +3490,7 @@
         ]
       },
       "firstSeenAt": "2026-10-08T09:51:23.572Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3498,14 +3498,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:46:28.022Z",
+      "validThrough": "2027-01-23T09:01:52.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3539,7 +3539,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf-onkologie/659945e1-832a-4886-a694-bbda223b5a32",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.019Z",
+      "crawledAt": "2026-12-24T09:01:52.164Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3580,7 +3580,7 @@
         ]
       },
       "firstSeenAt": "2026-12-22T21:52:26.458Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3588,14 +3588,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:46:28.019Z",
+      "validThrough": "2027-03-23T09:01:52.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3629,7 +3629,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachmitarbeiter-in-fakturierung-ambulant/3640a37d-a7b0-469a-bb07-47b87a904e8d",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.015Z",
+      "crawledAt": "2026-12-24T09:01:52.162Z",
       "addressLocality": "Muristalden",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3663,7 +3663,7 @@
         ]
       },
       "needsRetranslation": true,
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3671,14 +3671,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Muristalden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:46:28.015Z",
+      "validThrough": "2027-03-24T09:01:52.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3712,7 +3712,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in/7857c9a7-78f5-409a-afab-1108f511a772",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.012Z",
+      "crawledAt": "2026-12-24T09:01:52.159Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3746,7 +3746,7 @@
         ]
       },
       "firstSeenAt": "2026-12-22T21:52:26.415Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3754,14 +3754,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:46:28.012Z",
+      "validThrough": "2027-03-23T09:01:52.159Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3795,7 +3795,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/abteilungsleiter-in-gynaekologie-baby-familie-und-neonatologie/ef3816ea-0428-4dc0-b947-18b1d84586eb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:28.009Z",
+      "crawledAt": "2026-12-24T09:01:52.156Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3836,22 +3836,22 @@
         ]
       },
       "firstSeenAt": "2026-11-13T09:35:46.303Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:46:28.009Z",
+      "validThrough": "2027-02-12T09:01:52.156Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3885,7 +3885,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care/9f2b3d99-96c7-4d5e-aa57-5c3aae28b77f",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:46:27.979Z",
+      "crawledAt": "2026-12-24T09:01:52.129Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3926,211 +3926,23 @@
         ]
       },
       "firstSeenAt": "2026-11-09T09:48:45.237Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:46:27.979Z",
+      "validThrough": "2027-02-08T09:01:52.129Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lindenhofgruppe-786cee972fff",
-      "slug": "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital-a1ff76cff5",
-      "slugByLocale": {
-        "it": "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital-a1ff76cff5",
-        "en": "head-of-department-oncology-and-specialised-palliative-care-lindenhofgruppe-lindenhofspital",
-        "de": "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch",
-        "fr": "chef-fe-de-service-en-oncologie-et-soins-palliatifs-specialises-lindenhofgruppe-lindenhofspital"
-      },
-      "company": "Lindenhofgruppe",
-      "companyKey": "lindenhofgruppe",
-      "companyDomain": "lindenhofgruppe.ch",
-      "title": "Abteilungsleiter/in Onkologie und Spezialisierte Palliative Care",
-      "titleByLocale": {
-        "it": "Capo Reparto Oncologia e Cure Palliative Specializzate",
-        "en": "Head of Department, Oncology and Specialised Palliative Care",
-        "de": "Abteilungsleiter/in Onkologie und Spezialisierte Palliative Care",
-        "fr": "Chef/fe de service en oncologie et soins palliatifs spécialisés"
-      },
-      "description": "## Was du bewirkst\n• Du übernimmst die personelle, organisatorische und fachliche Gesamtverantwortung für die beiden Pflegeteams Onkologie und Spezialisierte Palliative Care mit insgesamt rund 30 Vollzeitstellen.\n• Gemeinsam mit zwei Teamleitenden gestaltest du die Weiterentwicklung der Strukturen und Prozesse und stärkst die teamübergreifende und interprofessionelle Zusammenarbeit.\n• Du führst wertschätzend, partizipativ und klar, förderst Eigenverantwortung und schaffst ein Umfeld, in dem Vertrauen, gegenseitige Unterstützung und Zusammenarbeit gelebt werden.\n• Du verantwortest das Budget und setzt dich für effiziente Pflegeabläufe sowie einen gezielten und verantwortungsvollen Einsatz der vorhandenen Ressourcen ein.\n\n## Was dich auszeichnet\n• Du bist Dipl. Pflegefachperson FH/HF und verfügst über mehrjährige Führungserfahrung sowie eine Führungsausbildung, beispielsweise ein CAS in Leadership.\n• Du hast klinische Erfahrung in der Akutpflege und Freude daran, dich vertieft in die Fachgebiete Onkologie und spezialisierte Palliative Care einzuarbeiten.\n• Ein CAS in Palliative Care hast du bereits absolviert oder du bist bereit, spätestens 2028 mit dieser Weiterbildung zu starten.\n• Unternehmerisches Denken, lösungsorientiertes Handeln und eine klare, verbindliche Kommunikation zeichnen dich ebenso aus wie dein hoher Anspruch an eine qualitativ hochwertige, personzentrierte Pflege.\n• Du gestaltest Veränderungen mit Weitblick und Freude, gibst Orientierung und verstehst es, Führungspersonen und Teams in ihrer Entwicklung zu stärken.\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\n• Beim Nachtdienst eine Zeitgutschrift von 30% (optional)\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nUnsere Führungspersonen begleiten Veränderungsprozesse und schaffen Strukturen, die es den Mitarbeitenden erleichtern, erfolgreich Leistungen zu erbringen. Der kontinuierliche Dialog mit den Mitarbeitenden geniesst einen hohen Stellenwert. Werde Teil unseres Führungsteams.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nZwei spezialisierte Fachbereiche, eine gemeinsame Führung – und die Möglichkeit, etwas zu bewegen.\nIm Rahmen einer organisatorischen Weiterentwicklung werden die Pflegebereiche Onkologie und Spezialisierte Palliative Care künftig unter einer gemeinsamen Abteilungsleitung geführt. Beide Fachbereiche verfügen über eine eigene Teamleitung und behalten grundsätzlich ihre fachliche Ausrichtung.\nMit der neuen Führungsstruktur wollen wir die Zusammenarbeit stärken, Synergien gezielt nutzen und die Pflegequalität gemeinsam weiterentwickeln. Dabei erwartet dich eine vielseitige Führungsaufgabe, in der du nicht nur Verantwortung übernimmst, sondern auch nah an der Pflegepraxis bleibst und die Zukunft beider Fachbereiche aktiv mitgestaltest.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern.\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofspital\nBremgartenstrasse 117\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.",
-      "descriptionByLocale": {
-        "it": "## Cosa realizzi\n• Assumi la responsabilità complessiva, in termini di personale, organizzazione e competenze professionali, dei due team infermieristici di Oncologia e Cure palliative specialistiche, per un totale di circa 30 posti a tempo pieno.\n• Insieme a due responsabili di team, contribuisci all’ulteriore sviluppo delle strutture e dei processi e rafforzi la collaborazione tra i team e quella interprofessionale.\n• Conduci con attenzione e rispetto, in modo partecipativo e chiaro, promuovi il senso di responsabilità e crei un ambiente in cui si vivono la fiducia, il sostegno reciproco e la collaborazione.\n• Sei responsabile del budget e ti impegni per processi assistenziali efficienti e per un impiego mirato e responsabile delle risorse disponibili.\n\n## Cosa ti contraddistingue\n• Sei infermiere/a diplomato/a FH/HF e hai maturato diversi anni di esperienza nella gestione di team e seguito una formazione in leadership, ad esempio un CAS in Leadership.\n• Hai esperienza clinica nell’assistenza acuta e ti interessa approfondire le specialità dell’Oncologia e delle Cure palliative specialistiche.\n• Hai già conseguito un CAS in Cure palliative oppure sei disposto/a a iniziare questa formazione entro il 2028.\n• Ti contraddistinguono una mentalità imprenditoriale, un approccio orientato alle soluzioni e una comunicazione chiara e affidabile, nonché un forte impegno per un’assistenza di alta qualità e incentrata sulla persona.\n• Contribuisci ai cambiamenti con lungimiranza ed entusiasmo, dai un orientamento e sai sostenere lo sviluppo dei responsabili e dei team.\nFerie e tempo libero\n• Min. 26 giorni di ferie\n• Possibilità di acquistare giorni di ferie\n• Premio fedeltà: giorni liberi nel 5. e 7. Anno di assunzione, da 10. Anno di assunzione ogni 5 anni\n• Per il lavoro notturno, accredito di tempo del 30% (facoltativo)\nGestione aziendale della salute (BGM) – \"ZÄME GSUND\"\n• Misure per promuovere la salute\n• Workshop per quadri e team incentrati sulla salute\nLavoro e famiglia\n• ASILO NIDO – Orari di apertura orientati alle esigenze\n• 16 settimane di congedo di maternità con mantenimento del 100% dello stipendio, 15 giorni di congedo di paternità retribuito\nSconti e offerte\n• REKA-Checks con il 20% di sconto\n• Pasti a prezzo agevolato nel ristorante del personale\n• Parcheggi a prezzo agevolato / abbonamenti PubliBike\n• Ampia gamma di sconti per il personale\nPrevidenza\n• Deduzione di coordinamento dimezzata secondo la LPP\n• Generosa regolamentazione della continuazione del pagamento del salario in caso di malattia e infortunio (3 mesi di continuazione del pagamento del salario da parte del datore di lavoro al 100%, in seguito prestazioni giornaliere al 90%)\n\n## Insieme per Berna – con professionalità e cuore\nI nostri responsabili accompagnano i processi di cambiamento e creano strutture che consentono ai collaboratori di svolgere con successo le proprie mansioni. Il dialogo continuo con i collaboratori è considerato di grande importanza. Entra a far parte del nostro team dirigenziale.\nPer il benessere delle persone\nCome contribuisci\nCosa realizzi\nCosa ti contraddistingue\n\n## Buono a sapersi\nDue aree specialistiche, una direzione comune e l'opportunità di fare la differenza.\nNell'ambito di un'evoluzione organizzativa, le aree infermieristiche di Oncologia e Cure palliative specialistiche saranno in futuro guidate da un'unica direzione dipartimentale. Entrambe le aree specialistiche dispongono di una propria direzione di team e mantengono in linea di principio il proprio orientamento professionale.\nCon la nuova struttura dirigenziale vogliamo rafforzare la collaborazione, sfruttare in modo mirato le sinergie e sviluppare ulteriormente insieme la qualità delle cure. Ti aspetta un incarico dirigenziale variegato, in cui non solo ti assumerai responsabilità, ma resterai anche vicino alla pratica assistenziale e contribuirai attivamente a plasmare il futuro di entrambe le aree specialistiche.\nPrima scelta per Berna\nPromuovere insieme la soddisfazione e migliorare la qualità.\nQuali vantaggi potrai apprezzare\nLindenhofgruppe: datrice di lavoro d'eccellenza, con competenza ed empatia\nVacanze e tempo libero\nGestione della salute in azienda (GSA) – «ZÄME GSUND»\nLavoro e famiglia\nSconti e offerte\n\n## Previdenza\nUlteriori informazioni: Le nostre condizioni di assunzione e i benefit – Lindenhofgruppe AG come datore di lavoro\nIl tuo nuovo luogo di lavoro\nDove puoi esprimere le tue capacità\n\n## Ospedale Lindenhof\nBremgarten Street 117\nBerna 3012\nSvizzera\nForti insieme\n\n## Perché lavorare presso Lindenhofgruppe\nAlla Lindenhofgruppe ti aspettano spirito di squadra, responsabilità e autentico apprezzamento. Oltre 2'600 collaboratrici e collaboratori del settore medico, infermieristico e amministrativo lavorano fianco a fianco per offrire alle nostre pazienti e ai nostri pazienti la migliore assistenza possibile: umana, competente e orientata al futuro.\nNelle nostre sedi a Bern uniamo infrastrutture moderne a un'atmosfera accogliente che favorisce lo scambio professionale e umano.\n184'000+: pazienti all'anno\n2'600+: collaboratrici e collaboratori motivati\n\n## 31'000+\ntrattamenti ospedalieri ogni anno\nEntra a far parte del nostro team motivato: insieme ci impegniamo ogni giorno per garantire la massima qualità e il benessere delle nostre pazienti e dei nostri pazienti.\nAttendiamo con piacere la tua candidatura online e di conoscerti.",
-        "en": "## What you will do\n• You will take overall responsibility for personnel, organization and professional matters for the two care teams, Oncology and Specialized Palliative Care, with around 30 full-time positions in total.\n• Together with two team leads, you will shape the further development of structures and processes and strengthen collaboration across teams and professions.\n• You lead with appreciation, inclusiveness and clarity, encourage personal responsibility and create an environment where trust, mutual support and collaboration are part of everyday life.\n• You are responsible for the budget and champion efficient care processes as well as the targeted and responsible use of available resources.\n\n## What sets you apart\n• You are a qualified nurse with an FH/HF qualification and have several years of leadership experience as well as leadership training, such as a CAS in Leadership.\n• You have clinical experience in acute care and enjoy developing in-depth expertise in oncology and specialized palliative care.\n• You have already completed a CAS in Palliative Care, or you are willing to start this further training by 2028 at the latest.\n• You are distinguished by entrepreneurial thinking, a solution-oriented approach and clear, reliable communication, as well as high standards for high-quality, person-centered care.\n• You shape change with foresight and enthusiasm, provide guidance and know how to support the development of managers and teams.\nVacation and free time\n• At least 26 vacation days\n• Option to buy additional vacation days\n• Loyalty bonus: days off in 5. and 7. Year of employment, from 10. Employment year every 5 years\n• A 30% time credit for night shifts (optional)\nWorkplace health management (BGM) – \"ZÄME GSUND\"\n• Measures to promote health\n• Management and team workshops focused on health\nWork and family\n• Daycare center – opening hours tailored to families' needs\n• 16 weeks of maternity leave at 100% salary, 15 days of paid paternity leave\nDiscounts and offers\n• REKA-Checks with a 20% discount\n• Discounted meals in the staff restaurant\n• Discounted parking / PubliBike subscriptions\n• A wide range of employee discounts\nPension provision\n• Half the coordination deduction under the BVG\n• Generous salary continuation arrangements in the event of illness or accident (3 months of salary continuation by the employer at 100%, followed by daily allowance benefits at 90%)\n\n## Together for Bern – professional and caring\nOur managers guide change processes and create structures that make it easier for employees to perform successfully. Ongoing dialogue with employees is highly valued. Become part of our management team.\nFor the well-being of people\nHow you contribute\nWhat you achieve\nWhat sets you apart\n\n## Good to know\nTwo specialized departments, one shared leadership team – and the opportunity to make a difference.\nAs part of an organizational development initiative, the Oncology and Specialized Palliative Care nursing departments will in future be led by a shared department head. Each department has its own team lead and will generally retain its professional focus.\nWith the new leadership structure, we aim to strengthen collaboration, make targeted use of synergies, and further develop the quality of care together. You can look forward to a varied leadership role in which you will not only take on responsibility, but also stay close to nursing practice and actively help shape the future of both departments.\nFirst choice for Bern\nPromote satisfaction and improve quality together.\nThe benefits you enjoy\nThe Lindenhofgruppe: Top employer with expertise and empathy\nVacation and leisure\nOccupational health management (BGM) – «ZÄME GSUND»\nWork and family\nDiscounts and offers\n\n## Pension provision\nFurther information: Our terms of employment and benefits – Lindenhofgruppe AG as an employer\nYour new workplace\nWhere you develop your skills\n\n## Lindenhof Hospital\nBremgarten Street 117\n3012 Berne\nSwitzerland\nStrong together\n\n## Why work at Lindenhofgruppe\nAt Lindenhofgruppe, you can expect team spirit, responsibility and genuine appreciation. More than 2'600 employees from medicine, nursing and administration work hand in hand to provide our patients with the best possible care – compassionate, competent and future-oriented.\nAt our locations in Bern, we combine modern infrastructure with a personal atmosphere that fosters professional and human exchange.\n184'000+: patients per year\n2'600+: dedicated employees\n\n## 31'000+\ninpatient treatments annually\nJoin our dedicated team – together, we work every day to ensure the highest quality and the well-being of our patients.\nWe look forward to receiving your online application and to getting to know you.",
-        "de": "## Was du bewirkst\n• Du übernimmst die personelle, organisatorische und fachliche Gesamtverantwortung für die beiden Pflegeteams Onkologie und Spezialisierte Palliative Care mit insgesamt rund 30 Vollzeitstellen.\n• Gemeinsam mit zwei Teamleitenden gestaltest du die Weiterentwicklung der Strukturen und Prozesse und stärkst die teamübergreifende und interprofessionelle Zusammenarbeit.\n• Du führst wertschätzend, partizipativ und klar, förderst Eigenverantwortung und schaffst ein Umfeld, in dem Vertrauen, gegenseitige Unterstützung und Zusammenarbeit gelebt werden.\n• Du verantwortest das Budget und setzt dich für effiziente Pflegeabläufe sowie einen gezielten und verantwortungsvollen Einsatz der vorhandenen Ressourcen ein.\n\n## Was dich auszeichnet\n• Du bist Dipl. Pflegefachperson FH/HF und verfügst über mehrjährige Führungserfahrung sowie eine Führungsausbildung, beispielsweise ein CAS in Leadership.\n• Du hast klinische Erfahrung in der Akutpflege und Freude daran, dich vertieft in die Fachgebiete Onkologie und spezialisierte Palliative Care einzuarbeiten.\n• Ein CAS in Palliative Care hast du bereits absolviert oder du bist bereit, spätestens 2028 mit dieser Weiterbildung zu starten.\n• Unternehmerisches Denken, lösungsorientiertes Handeln und eine klare, verbindliche Kommunikation zeichnen dich ebenso aus wie dein hoher Anspruch an eine qualitativ hochwertige, personzentrierte Pflege.\n• Du gestaltest Veränderungen mit Weitblick und Freude, gibst Orientierung und verstehst es, Führungspersonen und Teams in ihrer Entwicklung zu stärken.\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\n• Beim Nachtdienst eine Zeitgutschrift von 30% (optional)\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nUnsere Führungspersonen begleiten Veränderungsprozesse und schaffen Strukturen, die es den Mitarbeitenden erleichtern, erfolgreich Leistungen zu erbringen. Der kontinuierliche Dialog mit den Mitarbeitenden geniesst einen hohen Stellenwert. Werde Teil unseres Führungsteams.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nZwei spezialisierte Fachbereiche, eine gemeinsame Führung – und die Möglichkeit, etwas zu bewegen.\nIm Rahmen einer organisatorischen Weiterentwicklung werden die Pflegebereiche Onkologie und Spezialisierte Palliative Care künftig unter einer gemeinsamen Abteilungsleitung geführt. Beide Fachbereiche verfügen über eine eigene Teamleitung und behalten grundsätzlich ihre fachliche Ausrichtung.\nMit der neuen Führungsstruktur wollen wir die Zusammenarbeit stärken, Synergien gezielt nutzen und die Pflegequalität gemeinsam weiterentwickeln. Dabei erwartet dich eine vielseitige Führungsaufgabe, in der du nicht nur Verantwortung übernimmst, sondern auch nah an der Pflegepraxis bleibst und die Zukunft beider Fachbereiche aktiv mitgestaltest.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern.\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofspital\nBremgartenstrasse 117\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.",
-        "fr": "## Ce que vous accomplissez\n• Vous assumez la responsabilité globale, tant en matière de personnel, d’organisation que de contenu, des deux équipes soignantes en oncologie et en soins palliatifs spécialisés, qui comptent au total environ 30 postes à temps plein.\n• Avec deux responsables d’équipe, vous contribuez à l’évolution des structures et des processus et renforcez la collaboration entre équipes et interprofessionnelle.\n• Vous dirigez avec bienveillance, de manière participative et avec clarté, encouragez la prise de responsabilités et créez un environnement où règnent la confiance, le soutien mutuel et la collaboration.\n• Vous êtes responsable du budget et vous engagez en faveur de processus de soins efficaces ainsi que d’une utilisation ciblée et responsable des ressources disponibles.\n\n## Ce qui vous caractérise\n• Vous êtes titulaire d’un diplôme en soins infirmiers ES/HES et disposez de plusieurs années d’expérience en management ainsi que d’une formation en management, par exemple un CAS en leadership.\n• Vous avez une expérience clinique en soins aigus et avez plaisir à approfondir vos connaissances en oncologie et en soins palliatifs spécialisés.\n• Vous avez déjà suivi un CAS en soins palliatifs ou êtes disposé·e à commencer cette formation au plus tard en 2028.\n• Votre esprit entrepreneurial, votre approche orientée vers les solutions et votre communication claire et fiable vous caractérisent, tout comme votre exigence élevée en matière de soins de grande qualité et centrés sur la personne.\n• Vous accompagnez les changements avec clairvoyance et enthousiasme, donnez des repères et savez renforcer le développement des responsables et des équipes.\nVacances et loisirs\n• Au moins 26 jours de vacances\n• Possibilité d’acheter des jours de vacances\n• Prime de fidélité : jours de congé dans le 5. et 7. Année d’embauche, à partir de 10. Année d’embauche tous les 5 ans\n• Pour le travail de nuit, crédit de temps de 30 % (en option)\nGestion de la santé en entreprise (GSE) – « ZÄME GSUND »\n• Mesures visant à renforcer la santé\n• Ateliers pour les cadres et les équipes axés sur la santé\nTravail et famille\n• Crèche – horaires d’ouverture adaptés aux besoins\n• 16 semaines de congé de maternité avec maintien du salaire à 100 %, 15 jours de congé de paternité rémunéré\nRéductions et offres\n• Chèques REKA avec 20 % de réduction\n• Repas à prix réduit au restaurant du personnel\n• Places de parking à prix réduit / abonnements PubliBike\n• Divers rabais pour le personnel\nPrévoyance\n• Déduction de coordination réduite de moitié selon la LPP\n• Réglementation généreuse en matière de maintien du salaire en cas de maladie et d’accident (maintien du salaire à 100 % par l’employeur pendant 3 mois, puis indemnités journalières à 90 %)\n\n## Ensemble pour Berne – avec professionnalisme et cœur\nNos responsables accompagnent les processus de changement et créent des structures qui permettent aux collaboratrices et collaborateurs de réussir dans leur travail. Le dialogue continu avec le personnel occupe une place importante. Rejoignez notre équipe de direction.\nPour le bien-être des personnes\nComment vous contribuez\nCe que vous accomplissez\nCe qui vous distingue\n\n## Bon à savoir\nDeux domaines spécialisés, une direction commune – et la possibilité de faire bouger les choses.\nDans le cadre d’une évolution organisationnelle, les services de soins en oncologie et en soins palliatifs spécialisés seront désormais placés sous la responsabilité d’une direction commune. Chaque domaine spécialisé dispose de sa propre équipe de direction et conserve en principe son orientation spécifique.\nAvec cette nouvelle structure de direction, nous souhaitons renforcer la collaboration, exploiter les synergies de manière ciblée et développer ensemble la qualité des soins. Vous attend une mission de direction variée, dans laquelle vous assumerez des responsabilités tout en restant proche de la pratique des soins et en contribuant activement à façonner l’avenir des deux domaines spécialisés.\nLe premier choix à Berne\nFavoriser ensemble la satisfaction et améliorer la qualité.\nLes avantages dont vous bénéficiez\nLindenhofgruppe : un employeur de premier plan, fort de son expertise et de son empathie\nVacances et loisirs\nGestion de la santé en entreprise (GSE) – « ZÄME GSUND »\nTravail et famille\nRéductions et offres\n\n## Prévoyance\nPlus d’informations : nos conditions d’engagement et avantages – Lindenhofgruppe AG en tant qu’employeur\nVotre nouveau lieu de travail\nOù vous mettez vos compétences à profit\n\n## Hôpital Lindenhof\nBremgarten Street 117\n3012 Berne\nSuisse\nEnsemble, nous sommes forts\n\n## Pourquoi travailler chez Lindenhofgruppe\nChez Lindenhofgruppe, vous trouverez un véritable esprit d’équipe, des responsabilités et une reconnaissance sincère. Plus de 2'600 personnes travaillant dans les domaines de la médecine, des soins et de l’administration unissent leurs efforts pour offrir à nos patientes et patients les meilleurs soins possibles – avec humanité, compétence et une vision d’avenir.\nSur nos sites de Berne, nous allions des infrastructures modernes à une atmosphère conviviale qui favorise les échanges professionnels et humains.\n184'000+ : patientes et patients par an\n2'600+ : collaboratrices et collaborateurs engagés\n\n## 31'000+\ntraitements hospitaliers par an\nRejoignez notre équipe engagée – ensemble, nous nous engageons chaque jour pour une qualité optimale et le bien-être de nos patientes et patients.\nNous nous réjouissons de recevoir votre candidature en ligne et de faire votre connaissance."
-      },
-      "location": "Lindenhofspital",
-      "canton": "BE",
-      "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care/2bd4c2cd-97a7-4407-bd3f-22d806595bc9",
-      "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:52:26.528Z",
-      "addressLocality": "Lindenhofspital",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3012",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://bewerben.lindenhofgruppe.ch/abteilungsleiterin-onkologie-und-spezialisierte-palliative-de-f3031.html?agid=20",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch",
-        "abteilungsleiter-in-onkologie-e-spezialisierte-palliative-care-lindenhofgruppe-lindenhofspital",
-        "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch",
-          "abteilungsleiter-in-onkologie-e-spezialisierte-palliative-care-lindenhofgruppe-lindenhofspital",
-          "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital"
-        ],
-        "en": [
-          "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital",
-          "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch"
-        ],
-        "fr": [
-          "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital",
-          "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch"
-        ],
-        "de": [
-          "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital"
-        ]
-      },
-      "firstSeenAt": "2026-11-09T09:48:45.237Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Lindenhofspital",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:52:26.528Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T09:29:57.856Z"
-    },
-    {
-      "id": "lindenhofgruppe-4a93cba75f89",
-      "slug": "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital-5b96ea3306",
-      "slugByLocale": {
-        "it": "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital-5b96ea3306",
-        "en": "head-of-department-gynecology-baby-family-and-neonatology-lindenhofgruppe-lindenhofspital",
-        "de": "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch",
-        "fr": "responsable-de-departement-de-gynecologie-bebe-famille-et-de-neonatologie-lindenhofgruppe-lindenhofspital"
-      },
-      "company": "Lindenhofgruppe",
-      "companyKey": "lindenhofgruppe",
-      "companyDomain": "lindenhofgruppe.ch",
-      "title": "Abteilungsleiter/in Gynäkologie, Baby & Familie und Neonatologie",
-      "titleByLocale": {
-        "it": "Responsabile di reparto di ginecologia, bebè e famiglia e neonatologia",
-        "en": "Head of Department, Gynecology, Baby & Family and Neonatology",
-        "de": "Abteilungsleiter/in Gynäkologie, Baby & Familie und Neonatologie",
-        "fr": "Responsable de département de gynécologie, bébé & famille et de néonatologie"
-      },
-      "description": "## Was du bewirkst\n• Du übernimmst die personelle, organisatorische und fachliche Gesamtverantwortung für die Pflegeteams Gynäkologie, Baby & Familie inkl. Stillberatung sowie Neonatologie.\n• Zusammen mit den vier Teamleitenden gestaltest du die neue Führungsstruktur, entwickelst Abläufe weiter und stärkst die bereichsübergreifende und interprofessionelle Zusammenarbeit.\n• Du führst wertschätzend, partizipativ und klar und förderst eine offene, teamorientierte Führungskultur.\n• Du stärkst die Eigenverantwortung der Teamleitenden, begleitest sie in ihrer Führungsentwicklung und förderst die Weiterentwicklung der Mitarbeitenden.\n• Du verantwortest Budget, Stellenplan und Qualität und sorgst für eine vorausschauende Personalplanung sowie einen gezielten und wirtschaftlichen Einsatz der vorhandenen Ressourcen.\n\n## Was dich auszeichnet\n• Du bist Dipl. Pflegefachperson FH/HF oder Dipl. Hebamme und verfügst über mehrjährige Führungserfahrung sowie eine Führungsausbildung, beispielsweise ein CAS in Leadership.\n• Du kennst die Abläufe eines Akutspitals und hast idealerweise klinische Erfahrung in der Gynäkologie, Geburtshilfe oder Neonatologie.\n• Du denkst unternehmerisch und lösungsorientiert, kommunizierst klar und verbindlich und verbindest einen hohen Qualitätsanspruch mit einer patientinnen- und familienorientierten Betreuung.\n• Du hast Erfahrung in der Gestaltung von Veränderungsprozessen, gibst Orientierung und hast Freude daran, Führungspersonen und fachlich unterschiedliche Teams gemeinsam weiterzuentwickeln.\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\n• Beim Nachtdienst eine Zeitgutschrift von 30% (optional)\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nUnsere Führungspersonen begleiten Veränderungsprozesse und schaffen Strukturen, die es den Mitarbeitenden erleichtern, erfolgreich Leistungen zu erbringen. Der kontinuierliche Dialog mit den Mitarbeitenden geniesst einen hohen Stellenwert. Werde Teil unseres Führungsteams.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nIm Rahmen einer organisatorischen Weiterentwicklung werden die Pflegeteams Gynäkologie, Baby & Familie inkl. Stillberatung sowie Neonatologie künftig unter einer gemeinsamen Abteilungsleitung mit vier Teamleitungen geführt.\nDie vier Fachbereiche behalten grundsätzlich ihre jeweilige fachliche Ausrichtung. Mit der neuen Führungsstruktur möchten wir die teamübergreifende Zusammenarbeit weiter stärken, Abläufe an den Schnittstellen besser aufeinander abstimmen und die gegenseitige Unterstützung im Arbeitsalltag fördern.\nDu erhältst die Möglichkeit, die neue Führungsstruktur aktiv mitzugestalten und die Zusammenarbeit zwischen den Fachbereichen nachhaltig weiterzuentwickeln.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofspital\nBremgartenstrasse 117\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
-      "descriptionByLocale": {
-        "it": "## Cosa realizzerai\n• Assumerai la responsabilità complessiva in ambito del personale, organizzativo e specialistico per i team infermieristici di ginecologia, neonati e famiglia, inclusa la consulenza sull’allattamento, nonché di neonatologia.\n• Insieme alle quattro persone alla guida dei team, contribuirai a definire la nuova struttura direttiva, svilupperai ulteriormente i processi e rafforzerai la collaborazione intersettoriale e interprofessionale.\n• Guiderai con apprezzamento, coinvolgimento e chiarezza, promuovendo una cultura direttiva aperta e orientata al lavoro di squadra.\n• Rafforzerai il senso di responsabilità delle persone alla guida dei team, le accompagnerai nel loro sviluppo manageriale e promuoverai la crescita professionale delle collaboratrici e dei collaboratori.\n• Sarai responsabile del budget, del piano degli effettivi e della qualità, e garantirai una pianificazione lungimirante del personale nonché un impiego mirato ed economico delle risorse disponibili.\n\n## Cosa ti contraddistingue\n• Sei un/a infermiere/a diplomato/a SUP/SSS o un’ostetrica diplomata e hai diversi anni di esperienza nella gestione, oltre a una formazione manageriale, ad esempio un CAS in Leadership.\n• Conosci i processi di un ospedale per cure acute e, idealmente, hai esperienza clinica in ginecologia, ostetricia o neonatologia.\n• Hai una mentalità imprenditoriale e orientata alle soluzioni, comunichi in modo chiaro e affidabile e coniughi elevati standard di qualità con un’assistenza incentrata sulle pazienti e sulle loro famiglie.\n• Hai esperienza nella gestione dei processi di cambiamento, sai fornire orientamento e ti piace contribuire allo sviluppo di responsabili e team con competenze diverse.\nVacanze e tempo libero\n• Almeno 26 giorni di vacanza\n• Possibilità di acquistare giorni di vacanza\n• Premio fedeltà: giorni liberi nel 5. e 7. Anno di assunzione, dal 10. Anno di assunzione ogni 5 anni\n• Per il servizio notturno, accredito orario del 30% (facoltativo)\nGestione della salute aziendale (BGM) – \"ZÄME GSUND\"\n• Misure per promuovere la salute\n• Workshop per quadri e team con focus sulla salute\nLavoro e famiglia\n• Asilo nido – Orari di apertura orientati alle esigenze\n• 16 settimane di congedo di maternità con retribuzione al 100%, 15 giorni di congedo di paternità retribuito\nAgevolazioni e offerte\n• Buoni REKA con uno sconto del 20%\n• Pasti a prezzo agevolato al ristorante del personale\n• Parcheggi a prezzo agevolato / abbonamenti PubliBike\n• Numerosi sconti per il personale\nPrevidenza\n• Deduzione di coordinamento dimezzata secondo la LPP\n• Generosa regolamentazione della continuazione del pagamento dello stipendio in caso di malattia e infortunio (3 mesi di stipendio al 100% a carico della datrice di lavoro, successivamente indennità giornaliere al 90%)\n\n## Insieme per Berna – con professionalità e cuore\nLe nostre responsabili e i nostri responsabili accompagnano i processi di cambiamento e creano strutture che aiutano le collaboratrici e i collaboratori a ottenere risultati con successo. Il dialogo continuo con il personale riveste grande importanza. Entra a far parte del nostro team dirigenziale.\nPer il benessere delle persone\nCome contribuisci\nCosa realizzi\nCosa ti contraddistingue\n\n## Informazioni utili\nNell’ambito di un’evoluzione organizzativa, i team infermieristici di Ginecologia, Baby & Famiglia, inclusa la consulenza sull’allattamento, e Neonatologia saranno in futuro riuniti sotto un’unica direzione di reparto con quattro responsabili di team.\nIn linea di principio, le quattro aree specialistiche mantengono ciascuna il proprio orientamento professionale. Con la nuova struttura dirigenziale desideriamo rafforzare ulteriormente la collaborazione tra i team, coordinare meglio i processi nei punti di interfaccia e promuovere il sostegno reciproco nella quotidianità lavorativa.\nAvrai la possibilità di contribuire attivamente a definire la nuova struttura dirigenziale e di sviluppare ulteriormente e in modo duraturo la collaborazione tra le aree specialistiche.\nLa prima scelta per Berna\nPromuovere insieme la soddisfazione e aumentare la qualità\nI vantaggi di cui potrai beneficiare\nLindenhofgruppe: un’eccellente datrice di lavoro, con competenza ed empatia\nFerie e tempo libero\nGestione aziendale della salute (GSA) – «ZÄME GSUND»\nLavoro e famiglia\nAgevolazioni e offerte\n\n## Previdenza\nUlteriori informazioni: le nostre condizioni di impiego e i benefit – Lindenhofgruppe AG come datrice di lavoro\nLa tua nuova sede di lavoro\nDove puoi esprimere al meglio le tue capacità\n\n## Ospedale Lindenhof\nBremgarten Street 117\nBerna 3012\nSvizzera\nInsieme siamo forti\n\n## Perché lavorare presso Lindenhofgruppe\nNel gruppo Lindenhof troverai spirito di squadra, responsabilità e autentico apprezzamento. Oltre 2'600 collaboratrici e collaboratori dei settori medicina, assistenza e amministrazione lavorano fianco a fianco per offrire alle nostre pazienti e ai nostri pazienti la migliore assistenza possibile: con umanità, competenza e uno sguardo rivolto al futuro.\nNelle nostre sedi a Berna uniamo infrastrutture moderne a un'atmosfera personale che favorisce lo scambio professionale e umano.\n184'000+: pazienti all'anno\n2'600+: collaboratrici e collaboratori motivati\n\n## 31'000+\ntrattamenti ospedalieri all'anno\nEntra a far parte del nostro team motivato: insieme ci impegniamo ogni giorno per garantire la massima qualità e il benessere delle nostre pazienti e dei nostri pazienti.\nAttendiamo con piacere la tua candidatura online e l'opportunità di conoscerti.\nPosizioni che potrebbero interessarti: tutte le posizioni aperte",
-        "en": "## What you’ll do\n• You take overall responsibility for personnel, organization and professional matters for the nursing teams in Gynecology, Baby & Family, including breastfeeding counseling, as well as Neonatology.\n• Together with the four team leads, you shape the new leadership structure, further develop processes and strengthen cross-functional and interprofessional collaboration.\n• You lead with appreciation, inclusiveness and clarity, and foster an open, team-oriented leadership culture.\n• You strengthen the team leads’ sense of ownership, support their leadership development and foster the professional growth of employees.\n• You are responsible for the budget, staffing plan and quality, and ensure forward-looking workforce planning as well as the targeted and economical use of available resources.\n\n## What sets you apart\n• You are a qualified nursing professional (FH/HF) or qualified midwife and have several years of management experience as well as management training, such as a CAS in Leadership.\n• You are familiar with the processes of an acute care hospital and ideally have clinical experience in gynecology, obstetrics or neonatology.\n• You think entrepreneurially and are solution-oriented, communicate clearly and reliably, and combine high quality standards with patient- and family-centered care.\n• You have experience in shaping change processes, provide direction, and enjoy developing managers and teams with diverse professional backgrounds together.\nHolidays and free time\n• At least 26 days of annual leave\n• Option to purchase additional vacation days\n• Loyalty bonus: days off in 5. and 7. Year of employment, from the 10. Year of employment every 5 years\n• For night shifts, a time credit of 30% (optional)\nOccupational health management (BGM) – \"ZÄME GSUND\"\n• Measures to promote health\n• Management and team workshops focused on health\nWork and family\n• Daycare – opening hours tailored to your needs\n• 16 weeks of maternity leave at 100% salary continuation, 15 days of paid paternity leave\nDiscounts and offers\n• REKA checks with a 20% discount\n• Discounted meals in the staff restaurant\n• Discounted parking / PubliBike subscriptions\n• A wide range of employee discounts\nPension provision\n• Half coordination deduction in accordance with BVG\n• Generous salary continuation arrangements in the event of illness or accident (3 months of salary continuation by the employer at 100%, followed by daily allowance benefits at 90%)\n\n## Together for Bern – professional and caring\nOur managers guide change processes and create structures that make it easier for employees to perform successfully. Ongoing dialogue with employees is highly valued. Become part of our management team.\nFor people's well-being\nHow you contribute\nWhat you achieve\nWhat sets you apart\n\n## Good to know\nAs part of an organizational development initiative, the Gynecology, Baby & Family (including breastfeeding counseling), and Neonatology care teams will in future be managed under a shared department head with four team leads.\nThe four specialty areas will retain their respective professional focus. With the new leadership structure, we aim to further strengthen collaboration across teams, better coordinate processes at the interfaces, and promote mutual support in day-to-day work.\nYou will have the opportunity to actively shape the new leadership structure and sustainably develop collaboration between the specialty areas.\nFirst choice for Bern\nTogether, promote satisfaction and improve quality\nThe benefits you enjoy\nLindenhofgruppe: a top employer with expertise and empathy\nVacation and leisure\nOccupational Health Management (BGM) – «ZÄME GSUND»\nWork and family\nDiscounts and offers\n\n## Pension provision\nMore information: Our employment conditions and benefits – Lindenhofgruppe AG as an employer\nYour new workplace\nWhere you can develop your skills\n\n## Lindenhof Hospital\nBremgarten Street 117\n3012 Berne\nSwitzerland\nStronger together\n\n## Why work for the Lindenhofgruppe\nAt the Lindenhofgruppe, you can expect team spirit, responsibility and genuine appreciation. Over 2'600 employees from medicine, nursing and administration work hand in hand to provide our patients with the best possible care – compassionate, competent and forward-looking.\nAt our locations in Bern, we combine modern facilities with a personal atmosphere that encourages professional and human exchange.\n184'000+: patients per year\n2'600+: dedicated employees\n\n## 31'000+\ninpatient treatments per year\nJoin our dedicated team – together, we work every day to achieve the highest quality and promote the well-being of our patients.\nWe look forward to receiving your online application and getting to know you.\nJobs you might also be interested in: All open positions",
-        "de": "## Was du bewirkst\n• Du übernimmst die personelle, organisatorische und fachliche Gesamtverantwortung für die Pflegeteams Gynäkologie, Baby & Familie inkl. Stillberatung sowie Neonatologie.\n• Zusammen mit den vier Teamleitenden gestaltest du die neue Führungsstruktur, entwickelst Abläufe weiter und stärkst die bereichsübergreifende und interprofessionelle Zusammenarbeit.\n• Du führst wertschätzend, partizipativ und klar und förderst eine offene, teamorientierte Führungskultur.\n• Du stärkst die Eigenverantwortung der Teamleitenden, begleitest sie in ihrer Führungsentwicklung und förderst die Weiterentwicklung der Mitarbeitenden.\n• Du verantwortest Budget, Stellenplan und Qualität und sorgst für eine vorausschauende Personalplanung sowie einen gezielten und wirtschaftlichen Einsatz der vorhandenen Ressourcen.\n\n## Was dich auszeichnet\n• Du bist Dipl. Pflegefachperson FH/HF oder Dipl. Hebamme und verfügst über mehrjährige Führungserfahrung sowie eine Führungsausbildung, beispielsweise ein CAS in Leadership.\n• Du kennst die Abläufe eines Akutspitals und hast idealerweise klinische Erfahrung in der Gynäkologie, Geburtshilfe oder Neonatologie.\n• Du denkst unternehmerisch und lösungsorientiert, kommunizierst klar und verbindlich und verbindest einen hohen Qualitätsanspruch mit einer patientinnen- und familienorientierten Betreuung.\n• Du hast Erfahrung in der Gestaltung von Veränderungsprozessen, gibst Orientierung und hast Freude daran, Führungspersonen und fachlich unterschiedliche Teams gemeinsam weiterzuentwickeln.\nFerien und Freizeit\n• Mind. 26 Ferientage\n• Möglichkeit Ferienkauf\n• Treueprämie: freie Tage im 5. und 7. Anstellungsjahr, ab 10. Anstellungsjahr alle 5 Jahre\n• Beim Nachtdienst eine Zeitgutschrift von 30% (optional)\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nUnsere Führungspersonen begleiten Veränderungsprozesse und schaffen Strukturen, die es den Mitarbeitenden erleichtern, erfolgreich Leistungen zu erbringen. Der kontinuierliche Dialog mit den Mitarbeitenden geniesst einen hohen Stellenwert. Werde Teil unseres Führungsteams.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\nIm Rahmen einer organisatorischen Weiterentwicklung werden die Pflegeteams Gynäkologie, Baby & Familie inkl. Stillberatung sowie Neonatologie künftig unter einer gemeinsamen Abteilungsleitung mit vier Teamleitungen geführt.\nDie vier Fachbereiche behalten grundsätzlich ihre jeweilige fachliche Ausrichtung. Mit der neuen Führungsstruktur möchten wir die teamübergreifende Zusammenarbeit weiter stärken, Abläufe an den Schnittstellen besser aufeinander abstimmen und die gegenseitige Unterstützung im Arbeitsalltag fördern.\nDu erhältst die Möglichkeit, die neue Führungsstruktur aktiv mitzugestalten und die Zusammenarbeit zwischen den Fachbereichen nachhaltig weiterzuentwickeln.\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofspital\nBremgartenstrasse 117\n3012 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
-        "fr": "## Votre contribution\n• Vous assumez la responsabilité globale du personnel, de l’organisation et des aspects professionnels pour les équipes soignantes de gynécologie, Bébé & famille, conseil en allaitement inclus, ainsi que de néonatologie.\n• Avec les quatre responsables d’équipe, vous concevez la nouvelle structure de direction, développez les processus et renforcez la collaboration entre les services et entre les professions.\n• Vous dirigez avec bienveillance, de manière participative et claire, et favorisez une culture de direction ouverte et axée sur l’équipe.\n• Vous renforcez la responsabilité individuelle des responsables d’équipe, les accompagnez dans le développement de leurs compétences de direction et favorisez le développement des collaborateurs.\n• Vous êtes responsable du budget, du plan des postes et de la qualité et veillez à une planification prévisionnelle du personnel ainsi qu’à une utilisation ciblée et économique des ressources disponibles.\n\n## Ce qui vous caractérise\n• Vous êtes professionnel·le diplômé·e en soins infirmiers HES/ES ou sage-femme diplômée et disposez de plusieurs années d’expérience en direction ainsi que d’une formation en management, par exemple un CAS en leadership.\n• Vous connaissez les processus d’un hôpital de soins aigus et disposez idéalement d’une expérience clinique en gynécologie, obstétrique ou néonatologie.\n• Vous avez un esprit entrepreneurial et êtes orienté·e vers les solutions, communiquez de manière claire et engageante et alliez une exigence élevée en matière de qualité à une prise en charge centrée sur les patientes et les familles.\n• Vous avez de l’expérience dans la conduite de processus de changement, savez donner des repères et aimez faire évoluer ensemble des responsables et des équipes aux spécialités diverses.\nVacances et loisirs\n• Au moins 26 jours de vacances\n• Possibilité d’acheter des jours de vacances\n• Prime de fidélité : jours de congé en 5. et 7. Année d’embauche, à partir de 10. Année d’ancienneté tous les 5 ans\n• En cas de service de nuit, crédit de temps de 30 % (en option)\nGestion de la santé en entreprise (GSE) – \"ZÄME GSUND\"\n• Mesures visant à renforcer la santé\n• Ateliers de cadres et d’équipe axés sur la santé\nTravail et famille\n• Crèche – horaires adaptés aux besoins\n• 16 semaines de congé maternité avec maintien du salaire à 100%, 15 jours de congé paternité payé\nAvantages et offres\n• REKA-Checks avec 20% de réduction\n• Repas à prix réduit au restaurant du personnel\n• Places de stationnement à prix réduit / abonnements PubliBike\n• Divers rabais pour le personnel\nPrévoyance\n• Demi-déduction de coordination selon la LPP\n• Régime généreux de maintien du salaire en cas de maladie ou d’accident (maintien du salaire à 100% pendant 3 mois par l’employeur, puis indemnités journalières à 90%)\n\n## Ensemble pour Berne – avec professionnalisme et du cœur\nNos responsables accompagnent les processus de changement et mettent en place des structures qui permettent aux membres du personnel d’accomplir leur travail avec succès. Le dialogue continu avec les membres du personnel revêt une grande importance. Rejoignez notre équipe de direction.\nPour le bien-être des personnes\nComment vous contribuez\nCe que vous accomplissez\nCe qui vous caractérise\n\n## À savoir\nDans le cadre d’une évolution organisationnelle, les équipes soignantes de gynécologie, Bébé & famille (y compris la consultation en allaitement) ainsi que de néonatologie seront à l’avenir placées sous une direction de département commune, avec quatre responsables d’équipe.\nLes quatre domaines spécialisés conservent en principe chacun leur orientation professionnelle. Avec la nouvelle structure de direction, nous souhaitons renforcer davantage la collaboration entre les équipes, mieux coordonner les processus aux interfaces et favoriser l’entraide au quotidien.\nVous aurez la possibilité de contribuer activement à la conception de la nouvelle structure de direction et de faire évoluer durablement la collaboration entre les domaines spécialisés.\nPremier choix pour Berne\nFavoriser ensemble la satisfaction et améliorer la qualité\nLes avantages dont vous bénéficiez\nLindenhofgruppe : un employeur de premier plan, alliant expertise et empathie\nVacances et loisirs\nGestion de la santé en entreprise (GSE) – «ZÄME GSUND»\nTravail et famille\nRéductions et offres\n\n## Prévoyance\nPlus d’informations : Nos conditions d’engagement et avantages – Lindenhofgruppe AG en tant qu’employeur\nVotre nouveau lieu de travail\nLà où vous développez vos compétences\n\n## Hôpital Lindenhof\nBremgarten Street 117\n3012 Berne\nSuisse\nEnsemble, plus forts\n\n## Pourquoi travailler chez Lindenhofgruppe\nÀ Lindenhofgruppe, vous trouverez l’esprit d’équipe, des responsabilités et une véritable estime. Plus de 2'600 collaborateurs des domaines de la médecine, des soins et de l’administration travaillent main dans la main pour offrir à nos patientes et patients les meilleurs soins possibles – avec humanité, compétence et dans une perspective d’avenir.\nSur nos sites à Bern, nous associons une infrastructure moderne à une atmosphère conviviale qui favorise les échanges professionnels et humains.\n184'000+ : patientes et patients par an\n2'600+ : collaborateurs engagés\n\n## 31'000+\ntraitements stationnaires par an\nRejoignez notre équipe engagée : ensemble, nous nous investissons chaque jour pour garantir la meilleure qualité et le bien-être de nos patientes et patients.\nNous nous réjouissons de recevoir votre candidature en ligne et de faire votre connaissance.\nPostes susceptibles de vous intéresser également : Tous les postes vacants"
-      },
-      "location": "Lindenhofspital",
-      "canton": "BE",
-      "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/abteilungsleiter-in-gynaekologie-baby-familie-und-neonatologie/baa8ec2f-059a-4c89-bf2a-d34d69e88250",
-      "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:52:26.521Z",
-      "addressLocality": "Lindenhofspital",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3012",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://bewerben.lindenhofgruppe.ch/abteilungsleitung-de-f3040.html?agid=20",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch",
-        "abteilungsleiter-in-gynakologie-baby-familie-e-neonatologie-lindenhofgruppe-lindenhofspital",
-        "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch",
-          "abteilungsleiter-in-gynakologie-baby-familie-e-neonatologie-lindenhofgruppe-lindenhofspital",
-          "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital"
-        ],
-        "en": [
-          "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital",
-          "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch"
-        ],
-        "fr": [
-          "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital",
-          "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch"
-        ],
-        "de": [
-          "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital"
-        ]
-      },
-      "firstSeenAt": "2026-11-13T09:35:46.303Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Lindenhofspital",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:52:26.521Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T09:29:57.856Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "proplaning-ag",
-  "assembledAt": "2026-12-23T13:20:14.391Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T09:29:58.020Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "proplaning-ag-fc4ccf51f185",
@@ -34,7 +34,7 @@
       "url": "https://my.jobalino.ch/job/b41073c90f165c400f37ffe265a4632e/proplaning-ag/gesamtprojektleiter-baumanagement-w-m-d",
       "source": "Proplaning AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:20:08.356Z",
+      "crawledAt": "2026-12-24T09:29:55.128Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -69,21 +69,21 @@
         ]
       },
       "firstSeenAt": "2026-11-12T09:56:22.124Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:20:08.356Z",
+      "validThrough": "2027-01-23T09:29:55.128Z",
       "validThroughSource": "last-observed-window"
     }
   ]

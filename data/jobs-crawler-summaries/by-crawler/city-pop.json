@@ -1,7 +1,7 @@
 {
   "key": "city-pop",
   "label": "City Pop",
-  "generatedAt": "2026-12-23T23:16:49.389Z",
+  "generatedAt": "2026-12-24T11:14:44.501Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 9893,
-  "avgDurationMs": 9893,
+  "unchangedCount": 0,
+  "durationMs": 10060,
+  "avgDurationMs": 10060,
   "durationHistory": [
-    9893
+    10060
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "city-pop-47302ecce4ab",
       "slug": "tecnico-tuttofare-city-pop-zurich",
@@ -38,7 +36,7 @@
       "url": "https://www.jobs.ch/en/vacancies/detail/21e69afe-9b32-4875-b679-5278ef8d2e9b/",
       "source": "City Pop Dedicated Parser (jobs.ch)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:16:39.827Z",
+      "crawledAt": "2026-12-24T11:14:34.801Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bernerstrasse Süd 169",
@@ -58,11 +56,11 @@
       "applyUrl": "https://www.jobs.ch/en/vacancies/detail/21e69afe-9b32-4875-b679-5278ef8d2e9b/",
       "hiringOrganizationName": "City Pop AG",
       "firstSeenAt": "2026-11-09T21:20:14.395Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:16:39.827Z",
+      "validThrough": "2027-02-25T11:14:34.801Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -73,5 +71,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

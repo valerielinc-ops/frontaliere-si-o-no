@@ -1,7 +1,7 @@
 {
   "key": "energy-vault",
   "label": "Energy Vault",
-  "generatedAt": "2026-12-23T23:35:39.336Z",
+  "generatedAt": "2026-12-24T10:36:26.090Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 28155,
-  "avgDurationMs": 28155,
+  "unchangedCount": 0,
+  "durationMs": 5111,
+  "avgDurationMs": 5111,
   "durationHistory": [
-    28155
+    5111
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "energy-vault-681962a21b6a9332",
       "slug": "project-manager-sistemi-di-accumulo-a-batteria-energy-vault-switzerland-remote",
@@ -42,16 +40,16 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:35:35.048Z",
+      "crawledAt": "2026-12-24T10:36:22.792Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T23:35:35.048Z",
+      "validThrough": "2027-03-20T10:36:22.792Z",
       "firstSeenAt": "2026-12-19T22:03:22.658Z",
       "category": "engineering",
       "experienceLevel": "senior",
-      "salaryMin": 79500,
-      "salaryMax": 120500,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -83,17 +81,17 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:35:35.045Z",
+      "crawledAt": "2026-12-24T10:36:22.790Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T23:35:35.045Z",
+      "validThrough": "2027-03-20T10:36:22.790Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-19T22:03:22.653Z",
       "category": "engineering",
       "experienceLevel": "mid",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -111,5 +109,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

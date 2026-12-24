@@ -47,6 +47,7 @@ const LOCALES = ['it', 'en', 'de', 'fr'];
 import {
   addPreviousSlugForLocale,
   cleanPreviousSlugsPerLocale,
+  repairPlaceholderArtifactsInPlace,
   getRegisteredSlug,
   loadSlugRegistry,
   replaceActiveLocaleSlug,
@@ -616,6 +617,13 @@ async function main() {
     if (jobs.length === 0) continue;
 
     let sliceChanged = false;
+    // Before any slug is derived from a title: no `[object Object]`, `undefined`
+    // or `NaN` in place of a word (lib/placeholder-artifact.mjs). The rows are
+    // their own previous version, so a nameless one stays as it is.
+    if (!alignUnservedOnly) {
+      const artifacts = repairPlaceholderArtifactsInPlace(jobs, [...jobs]);
+      if (artifacts.fields > 0 || artifacts.slugs > 0) sliceChanged = true;
+    }
     const brandRelabelledKey = brandLabels.has(file.replace(/\.json$/, ''));
     if (brandRelabelledKey && !alignUnservedOnly) {
       const { relabelled } = applyDeclaredBrandRelabel(jobs, brandLabels);

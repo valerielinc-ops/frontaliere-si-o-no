@@ -1,7 +1,7 @@
 {
   "key": "eqe-ch",
   "label": "eqe AG",
-  "generatedAt": "2026-12-23T23:32:48.297Z",
+  "generatedAt": "2026-12-24T11:06:46.750Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -39,18 +39,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 4770,
-  "avgDurationMs": 4770,
+  "unchangedCount": 0,
+  "durationMs": 5080,
+  "avgDurationMs": 5080,
   "durationHistory": [
-    4770
+    5080
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "eqe-ch-cd2550fe8716",
       "slug": "costruttore-di-impianti-e-apparecchiature-saldatore-m-f-d-grado-di-occupazione-100-per-saperne-di-piu-eqe-ag-olten",
@@ -63,7 +61,7 @@
       "url": "https://eqe.ch/unternehmen-2/offene-stellen/anlagen-und-apparatebauer-schweisser-w-m-d-pensum-100",
       "source": "eqe AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:32:45.839Z",
+      "crawledAt": "2026-12-24T11:06:43.928Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -82,11 +80,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://eqe.ch/unternehmen-2/offene-stellen/anlagen-und-apparatebauer-schweisser-w-m-d-pensum-100",
       "firstSeenAt": "2026-11-22T09:36:27.190Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T23:32:45.839Z",
+      "validThrough": "2027-02-20T11:06:43.928Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -97,5 +95,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

@@ -1,23 +1,21 @@
 {
   "key": "board-international",
   "label": "board",
-  "generatedAt": "2026-12-23T23:24:08.844Z",
+  "generatedAt": "2026-12-24T11:09:17.931Z",
   "total": 3,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 2359,
-  "avgDurationMs": 2359,
+  "unchangedCount": 0,
+  "durationMs": 3479,
+  "avgDurationMs": 3479,
   "durationHistory": [
-    2359
+    3479
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "title": "Cloud Architect",
       "slug": "cloud-architetto-board-international-chiasso-ticino-switzerland",
@@ -43,12 +41,12 @@
       "contractType": "full-time",
       "validThrough": "2027-03-07T23:59:59.999Z",
       "id": "board-international-c945a2856c0f",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6830",
-      "crawledAt": "2026-12-23T23:24:08.621Z",
+      "crawledAt": "2026-12-24T11:09:17.625Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
@@ -88,7 +86,7 @@
       "validThrough": "2027-01-07T23:59:59.999Z",
       "id": "board-international-6f45ce6a23fd",
       "salaryMin": 79500,
-      "salaryMax": 135000,
+      "salaryMax": 137000,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6830",
@@ -96,7 +94,7 @@
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-23T23:24:08.621Z",
+      "crawledAt": "2026-12-24T11:09:17.625Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/ip3ojxtnya/senior-genai-engineer",
       "_qualityScore": 99,
@@ -133,7 +131,7 @@
       "validThrough": "2027-01-31T23:59:59.999Z",
       "id": "board-international-51bab133e4d6",
       "salaryMin": 79500,
-      "salaryMax": 135000,
+      "salaryMax": 137000,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6830",
@@ -141,7 +139,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-02T21:49:51.090Z",
-      "crawledAt": "2026-12-23T23:24:08.621Z",
+      "crawledAt": "2026-12-24T11:09:17.625Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/agso9lcexd/senior-software-engineer",
       "_qualityScore": 99,
@@ -153,5 +151,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

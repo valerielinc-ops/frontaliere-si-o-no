@@ -234,6 +234,8 @@ _publish_cdn_r2() {
   # On-the-fly S3 remote (no config file). --checksum = content-hash compare;
   # --no-update-modtime avoids rewriting metadata on skipped files;
   # --s3-no-check-bucket skips a HeadBucket (1 fewer op, no CreateBucket perm).
+  # --transfers=64: a deploy rewrites ~18k small data/ objects and each PUT is
+  # latency-bound (about 42 objects/s with 24 transfers, run 51454686090).
   # --contimeout/--timeout: connect and IO-idle limits of each request, so a
   # silent connection errors out and is retried instead of hanging.
   local RC=(rclone
@@ -244,7 +246,7 @@ _publish_cdn_r2() {
     --s3-region=auto
     --s3-no-check-bucket
     --contimeout=15s --timeout=60s
-    --checksum --no-update-modtime --transfers=24 --checkers=48 --fast-list)
+    --checksum --no-update-modtime --transfers=64 --checkers=48 --fast-list)
   # WALL-CLOCK LIMIT ON EVERY R2 CALL (NX-SKEW-2b). The IO-idle limit above does
   # not bound a call that keeps making slow progress, or that retries forever:
   # #11318 added an `rclone lsjson -R --hash` of the whole assets/ prefix with no

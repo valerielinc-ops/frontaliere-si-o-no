@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lalive",
-  "assembledAt": "2026-12-23T23:15:33.828Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:13:38.278Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "lalive-6ffa683cb5e4",
@@ -34,7 +34,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/2943503",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:15:30.415Z",
+      "crawledAt": "2026-12-24T11:13:35.334Z",
       "addressLocality": "Ginevra",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Ginevra",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:15:30.415Z",
+      "validThrough": "2027-03-19T11:13:35.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/2902932",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:15:30.321Z",
+      "crawledAt": "2026-12-24T11:13:35.199Z",
       "addressLocality": "Ginevra",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       },
       "streetAddress": "Ginevra",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:15:30.321Z",
+      "validThrough": "2027-03-03T11:13:35.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/2877776",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:15:30.218Z",
+      "crawledAt": "2026-12-24T11:13:35.092Z",
       "addressLocality": "Zurigo",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -228,22 +228,22 @@
         ]
       },
       "firstSeenAt": "2026-11-17T06:52:36.139Z",
-      "salaryMin": 44100,
-      "salaryMax": 66900,
+      "salaryMin": 45600,
+      "salaryMax": 68100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44100,
-          "maxValue": 66900,
+          "minValue": 45600,
+          "maxValue": 68100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zurigo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:15:30.218Z",
+      "validThrough": "2027-02-15T11:13:35.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -277,7 +277,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/2877233",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:15:30.108Z",
+      "crawledAt": "2026-12-24T11:13:35.002Z",
       "addressLocality": "Ginevra",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -326,7 +326,7 @@
       },
       "streetAddress": "Ginevra",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:15:30.108Z",
+      "validThrough": "2027-02-04T11:13:35.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -360,7 +360,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/2644016",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:15:30.032Z",
+      "crawledAt": "2026-12-24T11:13:34.860Z",
       "addressLocality": "Ginevra",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -409,7 +409,7 @@
       },
       "streetAddress": "Ginevra",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:30.032Z",
+      "validThrough": "2027-01-23T11:13:34.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -443,7 +443,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/2585737",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:15:29.934Z",
+      "crawledAt": "2026-12-24T11:13:34.707Z",
       "addressLocality": "Ginevra",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -492,7 +492,7 @@
       },
       "streetAddress": "Ginevra",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:29.934Z",
+      "validThrough": "2027-01-23T11:13:34.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -526,7 +526,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/2344646",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:15:29.767Z",
+      "crawledAt": "2026-12-24T11:13:34.609Z",
       "addressLocality": "Ginevra",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -575,7 +575,7 @@
       },
       "streetAddress": "Ginevra",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:29.767Z",
+      "validThrough": "2027-01-23T11:13:34.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -609,7 +609,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/1158506",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:15:29.587Z",
+      "crawledAt": "2026-12-24T11:13:34.500Z",
       "addressLocality": "Ginevra",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -644,7 +644,7 @@
       },
       "streetAddress": "Ginevra",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:29.587Z",
+      "validThrough": "2027-01-23T11:13:34.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -678,7 +678,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/1158502",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:29.433Z",
+      "crawledAt": "2026-12-24T11:13:34.390Z",
       "addressLocality": "Zurigo",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -727,7 +727,7 @@
       },
       "streetAddress": "Zurigo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:29.433Z",
+      "validThrough": "2027-01-23T11:13:34.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -761,7 +761,7 @@
       "url": "https://lalive-law.jobs.personio.com/job/1155459",
       "source": "LALIVE Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:15:29.304Z",
+      "crawledAt": "2026-12-24T11:13:34.285Z",
       "addressLocality": "Ginevra",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -795,22 +795,22 @@
         ]
       },
       "firstSeenAt": "2026-07-03T22:12:34.419Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Ginevra",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:15:29.304Z",
+      "validThrough": "2027-01-23T11:13:34.285Z",
       "validThroughSource": "last-observed-window"
     }
   ]

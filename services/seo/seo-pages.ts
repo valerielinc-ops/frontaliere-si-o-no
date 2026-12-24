@@ -410,7 +410,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  ogDescription: 'Cos\'è la franchigia e come influisce sulle tasse dei frontalieri.',
  canonicalPath: '/glossario-frontaliere/franchigia/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: 'Franchigia', description: "Deduzione italiana fino a 10.000 € per redditi di lavoro dipendente qualificati, se ricorrono i requisiti dell'articolo 4 della legge 83/2023.", url: `${BASE_URL}/glossario-frontaliere/franchigia/`, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Glossario Frontalieri', url: `${BASE_URL}/glossario-frontaliere/` } },
+ { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: 'Franchigia', description: "Franchigia italiana fino a 10.000 € per redditi di lavoro dipendente qualificati, se ricorrono i requisiti dell'articolo 4 della legge 83/2023.", url: `${BASE_URL}/glossario-frontaliere/franchigia/`, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Glossario Frontalieri', url: `${BASE_URL}/glossario-frontaliere/` } },
  {
  '@context': 'https://schema.org',
  '@type': 'FAQPage',
@@ -418,9 +418,9 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { '@type': 'Question', name: "Cos'è la franchigia di €10.000 per i nuovi frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "L'articolo 4 della legge 83/2023 fissa a 10.000 € la soglia esclusa dall'imposizione per redditi di lavoro dipendente qualificati, se ricorrono i requisiti previsti; non è una franchigia determinata dalla sola data di assunzione. Fonte: https://documenti.camera.it/leg19/dossier/testi/FI0093.htm" } },
  { '@type': 'Question', name: "Chi può usufruire della franchigia €10.000?", acceptedAnswer: { '@type': 'Answer', text: "La franchigia di 10.000 euro riguarda i redditi di lavoro dipendente prestato continuativamente e come oggetto esclusivo del rapporto in zone di frontiera o paesi limitrofi da residenti italiani, alle condizioni dell’articolo 4 della legge 83/2023. Non è limitata ai soli comuni entro 20 km. I vecchi frontalieri qualificati non ne hanno bisogno per il salario già esente da imposizione italiana ai sensi dell’articolo 9. https://documenti.camera.it/leg19/dossier/testi/FI0093.htm" } },
  { '@type': 'Question', name: "Come si applica in pratica la franchigia in dichiarazione?", acceptedAnswer: { '@type': 'Answer', text: "L'applicazione in dichiarazione dipende dalla categoria di reddito e dai requisiti previsti dall'articolo 4 della legge 83/2023. Verifica il quadro e le modalità con le istruzioni dell'Agenzia delle Entrate o con un professionista." } },
- { '@type': 'Question', name: "La franchigia vale anche per la tredicesima e i bonus?", acceptedAnswer: { '@type': 'Answer', text: "La deduzione si applica al reddito qualificato secondo la legge italiana; per includere tredicesima, bonus o altre voci occorre verificare come rientrano nel reddito di lavoro dipendente e nell'imponibile dichiarato." } },
+ { '@type': 'Question', name: "La franchigia vale anche per la tredicesima e i bonus?", acceptedAnswer: { '@type': 'Answer', text: "La franchigia si applica al reddito qualificato secondo la legge italiana; per includere tredicesima, bonus o altre voci occorre verificare come rientrano nel reddito di lavoro dipendente e nell'imponibile dichiarato." } },
  { '@type': 'Question', name: "Se vivo oltre 20 km dal confine posso usare la franchigia?", acceptedAnswer: { '@type': 'Answer', text: "La distanza oltre i 20 km non esclude da sola la franchigia. L’articolo 4 della legge 83/2023 riguarda il lavoro dipendente prestato continuativamente e come oggetto esclusivo in zone di frontiera o Paesi limitrofi da residenti italiani. Verifica queste condizioni: sono distinte dalla definizione fiscale dell’accordo frontalieri. https://documenti.camera.it/leg19/dossier/testi/FI0093.htm" } },
- { '@type': 'Question', name: "La franchigia verrà mantenuta anche negli anni successivi?", acceptedAnswer: { '@type': 'Answer', text: "La deduzione di 10.000 € deriva dall'articolo 4 della legge italiana 83/2023, non dall'accordo bilaterale in sé. Verifica l'ambito di applicazione e l'importo vigente con le istruzioni fiscali italiane." } }
+ { '@type': 'Question', name: "La franchigia verrà mantenuta anche negli anni successivi?", acceptedAnswer: { '@type': 'Answer', text: "La franchigia di 10.000 € deriva dall'articolo 4 della legge italiana 83/2023, non dall'accordo bilaterale in sé. Verifica l'ambito di applicazione e l'importo vigente con le istruzioni fiscali italiane." } }
  ],
  speakable: SPEAKABLE_SECTION,
  }
@@ -560,11 +560,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@type': 'FAQPage',
  mainEntity: [
  { '@type': 'Question', name: "Cos'è l'AVS e chi è tenuto a versare i contributi?", acceptedAnswer: { '@type': 'Answer', text: "L'AVS (Assicurazione Vecchiaia e Superstiti) è il primo pilastro del sistema pensionistico svizzero. Tutti i lavoratori dipendenti in Svizzera, compresi i frontalieri, versano il 5,3% del salario lordo; il datore di lavoro contribuisce con un altro 5,3%. Il prelievo è obbligatorio e compare automaticamente in busta paga sotto la voce AVS/AI/IPG (5,3% = 4,35% AVS + 0,7% AI + 0,25% IPG)." } },
- { '@type': 'Question', name: "Quando ho diritto alla pensione AVS?", acceptedAnswer: { '@type': 'Answer', text: "L'età ordinaria di pensionamento AVS è 65 anni per gli uomini e, dal 2028, 65 anni anche per le donne (aumento graduale da 64). La rendita piena (scala 44) richiede 44 anni contributivi. Ogni anno mancante riduce la rendita di 1/44. Esempio 2026: rendita minima CHF 1.260/mese, rendita massima CHF 2.520/mese per una persona. Le due rendite di una coppia sposata non superano insieme il 150% della massima: CHF 3.780/mese." } },
+ { '@type': 'Question', name: "Quando ho diritto alla pensione AVS?", acceptedAnswer: { '@type': 'Answer', text: "L'età ordinaria di pensionamento AVS è 65 anni per gli uomini e, dal 2028, 65 anni anche per le donne (aumento graduale da 64). La rendita piena (scala 44) richiede 44 anni contributivi. Ogni anno mancante riduce la rendita di 1/44. Esempio 2026: rendita minima CHF 1.260/mese, rendita massima CHF 2.520/mese per una persona (CHF 1.280 e 2.560 dal 2027); da dicembre 2026 si aggiunge ogni anno una tredicesima rendita. Le due rendite di una coppia sposata non superano insieme il 150% della massima: CHF 3.780/mese." } },
  { '@type': 'Question', name: "Posso cumulare AVS e pensione INPS italiana?", acceptedAnswer: { '@type': 'Answer', text: "Sì, grazie alla totalizzazione prevista dall'Accordo CH-UE. I periodi contributivi svizzeri e italiani si sommano per raggiungere il diritto minimo a pensione in entrambi i Paesi. Ogni Stato paga però la propria quota in proporzione (pro-rata) agli anni di contribuzione effettivi. Non si ottiene quindi doppia pensione piena: si riceve la quota svizzera per gli anni AVS e la quota italiana per gli anni INPS." } },
  { '@type': 'Question', name: "Cosa succede all'AVS se torno a lavorare in Italia?", acceptedAnswer: { '@type': 'Answer', text: "I contributi AVS versati restano accreditati a vita sul conto individuale AVS svizzero. Al compimento dei 65 anni si percepisce la pensione pro-rata direttamente in Italia tramite bonifico dalla Cassa di Compensazione. Non è possibile riscuotere l'AVS in anticipo come capitale (a differenza del 2° pilastro LPP): l'AVS si riceve solo sotto forma di rendita mensile." } },
  { '@type': 'Question', name: "Come verifico i miei contributi AVS maturati?", acceptedAnswer: { '@type': 'Answer', text: "Si richiede l'estratto conto individuale (ECI) gratuito alla Cassa Cantonale di Compensazione del cantone dove si lavora (per il Ticino: IAS Ticino). È disponibile online sul portale AHV-eco.ch con autenticazione SwissID. L'estratto mostra i contributi anno per anno: è fondamentale controllarlo ogni 5 anni per individuare buchi contributivi prima che diventino irreversibili dopo 5 anni di prescrizione." } },
- { '@type': 'Question', name: "Come influisce l'AVS sul netto in busta paga?", acceptedAnswer: { '@type': 'Answer', text: "L'AVS riduce il netto del 5,3% sul lordo lavoratore. Su CHF 80.000 lordi annui equivale a circa CHF 4.240/anno (CHF 353/mese) di contributi personali. Insieme ad AC (1,1%), AINF (circa 0,8%) e LPP (dal 7% al 18% secondo età), i contributi sociali svizzeri assorbono complessivamente tra il 12% e il 22% del lordo, prima ancora dell'imposta alla fonte." } }
+ { '@type': 'Question', name: "Come influisce l'AVS sul netto in busta paga?", acceptedAnswer: { '@type': 'Answer', text: "L'AVS riduce il netto del 5,3% sul lordo lavoratore. Su CHF 80.000 lordi annui equivale a circa CHF 4.240/anno (CHF 353/mese) di contributi personali. Si aggiungono AC (1,1%), infortuni, indennità malattia e LPP (accrediti dal 7% al 18% del salario coordinato, a carico del lavoratore al massimo la metà): nelle stime del calcolatore i contributi del lavoratore vanno da circa il 9% al 14% del lordo tra 30 e 55 anni, prima dell'imposta alla fonte." } }
  ]
  }
  ],
@@ -583,8 +583,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@context': 'https://schema.org',
  '@type': 'FAQPage',
  mainEntity: [
- { '@type': 'Question', name: "Cos'è il 2° pilastro LPP e chi deve aderirvi?", acceptedAnswer: { '@type': 'Answer', text: "La LPP (Previdenza Professionale Obbligatoria) è il 2° pilastro svizzero: un fondo pensione aziendale obbligatorio per tutti i dipendenti con salario AVS superiore a CHF 22.680 annui (soglia 2026). Ogni azienda aderisce a una cassa pensione che accumula contributi mensili in un conto individuale e li restituisce al pensionamento come rendita vitalizia o capitale. I frontalieri sono inclusi automaticamente." } },
- { '@type': 'Question', name: "Quanto si contribuisce alla LPP ogni mese?", acceptedAnswer: { '@type': 'Answer', text: "I contributi LPP minimi per legge variano per età, applicati sul salario coordinato (lordo meno deduzione di coordinamento di CHF 26.460): 7% dai 25–34 anni, 10% dai 35–44, 15% dai 45–54, 18% dai 55–65. Il contributo è metà lavoratore e metà datore. Molte casse pensione (piani sovraobbligatori) prevedono percentuali più alte, quindi il contributo reale può arrivare al 20–25%." } },
+ { '@type': 'Question', name: "Cos'è il 2° pilastro LPP e chi deve aderirvi?", acceptedAnswer: { '@type': 'Answer', text: "La LPP (Previdenza Professionale Obbligatoria) è il 2° pilastro svizzero: un fondo pensione aziendale obbligatorio per tutti i dipendenti con salario AVS superiore a CHF 22.680 annui (soglia 2026; CHF 23.040 dal 2027). Ogni azienda aderisce a una cassa pensione che accumula contributi mensili in un conto individuale e li restituisce al pensionamento come rendita vitalizia o capitale. I frontalieri sono inclusi automaticamente." } },
+ { '@type': 'Question', name: "Quanto si contribuisce alla LPP ogni mese?", acceptedAnswer: { '@type': 'Answer', text: "I contributi LPP minimi per legge variano per età, applicati sul salario coordinato (lordo meno deduzione di coordinamento di CHF 26.460 nel 2026 e CHF 26.880 dal 2027): 7% dai 25–34 anni, 10% dai 35–44, 15% dai 45–54, 18% dai 55–65. Il contributo è metà lavoratore e metà datore. Molte casse pensione (piani sovraobbligatori) prevedono percentuali più alte, quindi il contributo reale può arrivare al 20–25%." } },
  { '@type': 'Question', name: "Posso riscuotere il 2° pilastro se rientro in Italia?", acceptedAnswer: { '@type': 'Answer', text: "In parte. Lasciando definitivamente la Svizzera per un Paese UE/AELS (come l'Italia), si può riscuotere solo la parte sovraobbligatoria come capitale. La parte obbligatoria resta su un conto di libero passaggio fino all'età pensionabile, salvo eccezioni (avvio attività indipendente non lavoratore dipendente, acquisto prima casa). Nel Liechtenstein o in altri cantoni il prelievo è possibile: pianificare il domicilio della cassa aiuta ad ottimizzare la tassazione." } },
  { '@type': 'Question', name: "Come viene tassato il riscatto del 2° pilastro?", acceptedAnswer: { '@type': 'Answer', text: "Il capitale LPP prelevato in Svizzera è tassato con aliquota agevolata separata (tra 4% e 12% a seconda del cantone e dell'importo). Se il frontaliere si è trasferito in Italia prima del riscatto, in Italia il capitale è soggetto a tassazione IRPEF sulla parte redditi (non su contributi personali già tassati). La pianificazione cantonale del domicilio della cassa (es. Schwyz, Zugo) può ridurre sensibilmente l'imposizione svizzera." } },
  { '@type': 'Question', name: "Cos'è il riscatto volontario LPP ed è deducibile?", acceptedAnswer: { '@type': 'Answer', text: "È un versamento alla cassa pensione per colmare lacune previdenziali, secondo le condizioni della cassa. Non garantisce un rimborso dell’imposta alla fonte. Per i frontalieri fiscali dell’accordo Italia–Svizzera, la FAQ 5.3 AFC esclude la TOU. Per altre categorie verifica condizioni e procedura con l’autorità fiscale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
@@ -633,7 +633,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  mainEntity: [
  { '@type': 'Question', name: "Cos'è il tasso di cambio CHF/EUR per un frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Il tasso di cambio CHF/EUR è il rapporto tra franco svizzero ed euro. Indica quanti euro corrispondono a 1 franco (o viceversa). Per un frontaliere è cruciale: determina quanto vale in euro lo stipendio ricevuto in CHF, quanto si pagano le tasse italiane convertendo il reddito svizzero, e quanto costa convertire ogni mese gli stipendi in euro per le spese in Italia. Oscillazioni dell'1% su uno stipendio di CHF 5.000 valgono €50 al mese." } },
  { '@type': 'Question', name: "Quale tasso di cambio si usa in dichiarazione dei redditi italiana?", acceptedAnswer: { '@type': 'Answer', text: "Per dichiarare in Italia uno stipendio in franchi si usa il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese. Fonte: istruzioni del 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" } },
- { '@type': 'Question', name: "Conviene cambiare CHF in EUR con la banca o con Wise?", acceptedAnswer: { '@type': 'Answer', text: "Wise e Revolut applicano il cambio interbancario con markup 0,25–0,5%, mentre banche tradizionali applicano markup 2–3%. Per un frontaliere che cambia CHF 5.000/mese, la differenza è CHF 100–150/mese, ovvero CHF 1.200–1.800/anno. PostFinance, UBS e Credit Suisse hanno spread più alti; N26 e Revolut offrono condizioni competitive. Molti frontalieri mantengono conto in CHF (svizzero) + conto in EUR (italiano o Wise)." } },
+ { '@type': 'Question', name: "Conviene cambiare CHF in EUR con la banca o con Wise?", acceptedAnswer: { '@type': 'Answer', text: "Wise e Revolut applicano il cambio interbancario con markup 0,25–0,5%, mentre banche tradizionali applicano markup 2–3%. Per un frontaliere che cambia CHF 5.000/mese, la differenza è CHF 100–150/mese, ovvero CHF 1.200–1.800/anno. PostFinance e UBS hanno spread più alti; N26 e Revolut offrono condizioni competitive. Molti frontalieri mantengono conto in CHF (svizzero) + conto in EUR (italiano o Wise)." } },
  { '@type': 'Question', name: "Come proteggersi dal rischio di cambio CHF/EUR?", acceptedAnswer: { '@type': 'Answer', text: "Le strategie principali: 1) Mantenere un conto CHF svizzero e convertire solo il necessario ogni mese; 2) Diversificare negli strumenti a cambio forward (Wise, Interactive Brokers) per bloccare un tasso; 3) Tenere un cuscinetto di liquidità CHF per evitare conversioni forzate in periodi di franco debole; 4) Considerare il franco come valuta di riserva (storicamente rifugio), quindi meno volatile in valore reale." } },
  { '@type': 'Question', name: "Il cambio CHF/EUR influisce sul mutuo in Italia?", acceptedAnswer: { '@type': 'Answer', text: "Sì, indirettamente. Le banche italiane valutano il reddito svizzero convertendolo in EUR al cambio attuale per calcolare la capacità di rimborso. Cambi sfavorevoli possono ridurre la somma concessa. Per mitigare, alcune banche accettano la media dei 12 cambi mensili ufficiali. Inoltre, chi ha un mutuo in euro paga con stipendio in franchi: un franco forte riduce la rata in termini relativi; un franco debole la aumenta." } },
  { '@type': 'Question', name: "Il tasso di cambio è rimasto stabile negli ultimi anni?", acceptedAnswer: { '@type': 'Answer', text: "No. Il CHF/EUR ha oscillato sensibilmente: da 1,20 (2011–2014, con floor BNS), a parità a 1:1 nel 2022, fino a circa 1,05–1,11 euro per franco nel 2025–2026 secondo i tassi di riferimento BCE (franco forte). Ogni 5% di movimento equivale a circa €200–300/mese di variazione per un frontaliere medio. Monitorare il cambio è importante per pianificare risparmi, trasferimenti e momento ottimale per grandi conversioni CHF→EUR." } }
@@ -695,10 +695,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // See docs/seo-semrush-growth-plan.md Task A.3.
  title: 'Calcolo stipendio netto Svizzera 2026',
  h1: 'Simulatore stipendio netto per frontalieri 2026',
- description: 'Calcola lo stipendio netto da frontaliere: imposta alla fonte, AVS e LPP. La deduzione italiana di 10.000 € dipende dai requisiti di legge.',
+ description: 'Calcola lo stipendio netto da frontaliere: imposta alla fonte, AVS e LPP. La franchigia italiana di 10.000 € dipende dai requisiti di legge.',
  keywords: 'calcolo stipendio netto svizzera, calcolo stipendio frontaliere, simulatore stipendio netto, busta paga frontaliere, confronto ral svizzera italia, calcolatore imposte alla fonte 2026, etax ticino 2026, imposta alla fonte ticino, bonus frontaliere, congedo parentale frontaliere, permesso g vs b',
  ogTitle: 'Calcolo stipendio netto Svizzera 2026',
- ogDescription: 'Simula il reddito netto con imposta alla fonte, contributi e imposte italiane. La deduzione di 10.000 € dipende dai requisiti di legge.',
+ ogDescription: 'Simula il reddito netto con imposta alla fonte, contributi e imposte italiane. La franchigia di 10.000 € dipende dai requisiti di legge.',
  canonicalPath: '/calcola-stipendio/',
  structuredData: [
  {
@@ -745,8 +745,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Quale tariffa usa il calcolatore?", "acceptedAnswer": { "@type": "Answer", "text": "Fino al 31 dicembre 2026 il calcolatore usa la tariffa ticinese 2026 dell'imposta alla fonte; dal 1° gennaio 2027 passa da solo a quella 2027. I contributi (AVS 5.3%, LPP per fascia d'età) e gli scaglioni IRPEF usati sono quelli pubblicati per il 2026; il cambio CHF/EUR è aggiornato di frequente. Il nuovo accordo fiscale (franchigia €10.000 per nuovi frontalieri) è pienamente integrato. Nel pannello «Stima dell’imposta alla fonte in Ticino» puoi scegliere tu l'anno fiscale, 2026 o 2027, con la tariffa ufficiale." } },
  { "@type": "Question", "name": "Qual è la differenza tra gli strumenti disponibili?", "acceptedAnswer": { "@type": "Answer", "text": "Il simulatore principale calcola il netto da un lordo. 'Confronto RAL' paragona stipendi CH e IT. 'Busta Paga' simula una busta paga completa. 'What-If' mostra l'impatto di scenari alternativi (figli, cambio residenza, promozione). 'Permesso G vs B' confronta costi e benefici tra commuting e residenza." } },
  { "@type": "Question", "name": "Il simulatore funziona anche per i vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Selezionando il regime dei vecchi frontalieri, il simulatore applica l’imposta svizzera senza IRPEF italiana sul salario coperto dall’articolo 9. Verifica di soddisfare i requisiti prima di scegliere il regime; non è una scelta libera fra due opzioni fiscali. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { "@type": "Question", "name": "Conviene davvero fare il frontaliere nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Per la maggior parte dei profili sì: con uno stipendio lordo CH di CHF 60.000 il netto mensile è circa 3.200–3.500 €, superiore di 800–1.200 € rispetto all'equivalente italiano. La convenienza dipende da stato civile, numero di figli, comune di residenza (addizionali IRPEF), distanza dal confine e costo dei trasporti. Usa il nostro simulatore 'What-If' per confrontare il tuo caso specifico con il reddito italiano attuale prima di decidere." } },
- { "@type": "Question", "name": "Quanto si risparmia vivendo in Italia e lavorando in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Un frontaliere con stipendio mediano (CHF 5.600 lordi) e residenza a Varese o Como risparmia mediamente 1.500–2.200 € al mese rispetto a un residente svizzero con lo stesso lordo, grazie ad affitto ~60% inferiore, LAMal sostituita dal SSN (se opta) e spesa alimentare ~30% più bassa. Sottraendo 250–400 €/mese di trasporti (auto+carburante o abbonamento TILO), il risparmio netto reale è 1.100–1.800 €/mese." } },
+ { "@type": "Question", "name": "Conviene davvero fare il frontaliere nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Per la maggior parte dei profili sì: con CHF 60.000 lordi un nuovo frontaliere single entro 20 km netta circa 3.600 € al mese (12 mensilità, stima 2026). La convenienza dipende da stato civile, numero di figli, comune di residenza (addizionali IRPEF), distanza dal confine e costo dei trasporti. Usa il nostro simulatore 'What-If' per confrontare il tuo caso specifico con il reddito italiano attuale prima di decidere." } },
+ { "@type": "Question", "name": "Quanto si risparmia vivendo in Italia e lavorando in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Sul solo netto dipende dal lordo. Con i parametri predefiniti del calcolatore (single senza figli, 30 anni, cassa malati del residente CHF 450 al mese), a CHF 40.000 lordi l'anno il nuovo frontaliere trattiene circa CHF 2.600 in più di un residente in Svizzera, a CHF 60.000 circa CHF 3.600 in meno e a CHF 80.000 circa CHF 8.100 in meno. Il vantaggio di abitare in Italia viene da affitto e spesa, che il calcolatore non include: confronta i tuoi costi reali e aggiungi trasporto e assicurazione sanitaria." } },
  { "@type": "Question", "name": "Come confrontare due offerte di lavoro CH con stipendi diversi?", "acceptedAnswer": { "@type": "Answer", "text": "Non confrontare solo il lordo: usa il simulatore 'Confronto RAL CH-IT' inserendo entrambi i lordi, lo stesso stato civile/figli e il comune di residenza. Confronta poi netto mensile in EUR, tredicesima (sempre obbligatoria in CH), contributi LPP (7–18% in base all'età), partecipazione LAMal del datore (se presente), e benefit (mensa, buoni pasto, auto aziendale). Una differenza di CHF 500 lordi può diventare solo 250–300 € netti." } }
  ]
  }
@@ -823,7 +823,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto guadagna in media un frontaliere in Ticino?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Lo stipendio mediano lordo in Canton Ticino è di circa CHF 5.600/mese per i frontalieri (dati USS). Le posizioni qualificate (IT, ingegneria, finanza) superano CHF 7.000-9.000/mese. Il netto dopo imposta alla fonte e contributi sociali è circa il 75-82% del lordo."
+ "text": "Dipende da settore, ruolo ed esperienza: le statistiche ufficiali sui salari sono pubblicate dall'USTAT. Per il netto, secondo il calcolatore un nuovo frontaliere single senza figli entro 20 km, a 30 anni, con CHF 60.000 lordi l'anno porta a casa circa CHF 40.100 (circa CHF 3.300 al mese) e con CHF 80.000 circa CHF 49.300 (circa CHF 4.100 al mese), dopo contributi, imposta alla fonte e IRPEF."
  }
  },
  {
@@ -937,7 +937,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si calcola la pensione di un frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La pensione del frontaliere ha 3 componenti: AVS svizzera (1° pilastro, max CHF 2.520/mese con 44 anni di contributi), LPP (2° pilastro, dipende dai contributi accumulati), e INPS italiana (per anni lavorati in Italia). I contributi si totalizzano grazie all'accordo bilaterale CH-UE."
+ "text": "La pensione del frontaliere ha 3 componenti: AVS svizzera (1° pilastro, max CHF 2.520/mese nel 2026 e 2.560 dal 2027 con 44 anni di contributi), LPP (2° pilastro, dipende dai contributi accumulati), e INPS italiana (per anni lavorati in Italia). I contributi si totalizzano grazie all'accordo bilaterale CH-UE."
  }
  },
  {
@@ -1014,7 +1014,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Qual e la differenza tra tabella A, B, C e H?",
+ "name": "Qual è la differenza tra tabella A, B, C e H?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "La tabella A si usa di norma per persone sole senza figli. La B per coniugati con un solo reddito. La C per coniugati con due redditi. La H per genitori soli con figli a carico."
@@ -1030,10 +1030,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Perche la percentuale in busta paga puo differire dal simulatore?",
+ "name": "Perché la percentuale in busta paga può differire dal simulatore?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Le cause piu comuni sono tabella errata, figli non registrati, tredicesima, bonus, periodo di paga o differenze tra lordo annuo e lordo mensile usato dal payroll."
+ "text": "Le cause più comuni sono tabella errata, figli non registrati, tredicesima, bonus, periodo di paga o differenze tra lordo annuo e lordo mensile usato dal payroll."
  }
  }
  ]
@@ -1077,7 +1077,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "HowToStep", "position": 1, "name": "Inserisci lo stipendio lordo annuo in CHF", "text": "Inserisci il tuo stipendio lordo annuo in franchi svizzeri. Il simulatore lo userà per calcolare contributi sociali (AVS 5,3%, LPP, AC 1,1%) e imposta alla fonte.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
  { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e numero di figli", "text": "Scegli stato civile (celibe/nubile, coniugato, genitore solo) e indica i figli a carico. Questi dati determinano la tariffa d'imposta alla fonte (R, S, T o U per i nuovi frontalieri con comune entro i 20 km; A, B, C, H per i vecchi frontalieri; oltre 20 km W, X, Y, Z dal 2027) e le detrazioni IRPEF.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
  { "@type": "HowToStep", "position": 3, "name": "Scegli il tipo di frontaliere e la zona di residenza", "text": "Indica se sei un nuovo o un vecchio frontaliere e se risiedi entro o oltre i 20 km; la percentuale di addizionale IRPEF si può modificare. Per il regime dell'accordo contano anche l'inclusione del comune nell'elenco ufficiale, il lavoro nei Cantoni previsti e il rientro abituale; la distanza da sola non determina l'aliquota.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
- { "@type": "HowToStep", "position": 4, "name": "Leggi il risultato: netto mensile in EUR", "text": "Il simulatore stima imposta alla fonte, imposta italiana e credito quando applicabili. Il trattamento dipende dallo status fiscale e dai requisiti della legge italiana per l'eventuale deduzione di 10.000 €; verifica i risultati con le autorità competenti.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` }
+ { "@type": "HowToStep", "position": 4, "name": "Leggi il risultato: netto mensile in EUR", "text": "Il simulatore stima imposta alla fonte, imposta italiana e credito quando applicabili. Il trattamento dipende dallo status fiscale e dai requisiti della legge italiana per l'eventuale franchigia di 10.000 €; verifica i risultati con le autorità competenti.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` }
  ]
  },
  {
@@ -1376,7 +1376,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si calcola la pensione AVS per un frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La rendita AVS dipende dagli anni di contribuzione e dal reddito medio. Con 44 anni di contributi (scala 44) si ottiene la rendita completa: minima CHF 1.260/mese, massima CHF 2.520/mese (2026). Ogni anno mancante riduce la rendita di 1/44. Anche pochi anni di contributi AVS generano un diritto pensionistico grazie alla totalizzazione con i periodi INPS."
+ "text": "La rendita AVS dipende dagli anni di contribuzione e dal reddito medio. Con 44 anni di contributi (scala 44) si ottiene la rendita completa: minima CHF 1.260/mese, massima CHF 2.520/mese (2026; CHF 1.280 e 2.560 dal 2027), più la tredicesima rendita da dicembre 2026. Ogni anno mancante riduce la rendita di 1/44. Anche pochi anni di contributi AVS generano un diritto pensionistico grazie alla totalizzazione con i periodi INPS."
  }
  },
  {
@@ -1719,8 +1719,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  pillar3: {
- title: '3° Pilastro Svizzera 2026: Risparmio Fiscale fino a CHF 7\'258',
- description: '3° pilastro svizzero 2026: calcola risparmio fiscale e crescita di 3a e 3b, fino a CHF 7\'258 deducibili l\'anno. Proiezione con rendimento composto.',
+ title: '3° pilastro 2026: limite CHF 7\'258 e simulatore',
+ description: '3° pilastro svizzero 2026: versamento massimo 3a di CHF 7\'258 con il secondo pilastro, proiezione del capitale e limiti fiscali per i frontalieri.',
  keywords: 'terzo pilastro svizzera, pilastro 3a calcolo, pilastro 3b, risparmio fiscale svizzera, previdenza privata svizzera, deduzione fiscale pilastro 3a, investimento pilastro svizzera',
  ogTitle: 'Simulatore 3° Pilastro | Risparmio Fiscale Svizzera',
  ogDescription: '💰 Calcola quanto risparmi con il 3° pilastro: deducibilità fiscale, proiezione rendimento e confronto 3a vs 3b.',
@@ -1778,7 +1778,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come viene tassato il prelievo del pilastro 3a?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Al prelievo si paga un'imposta separata ridotta, generalmente tra il 5% e il 10% del capitale a seconda del Canton Ticino. Per i frontalieri che hanno lasciato la Svizzera, si applica un'imposta alla fonte sul capitale con possibilità di rimborso in base alla convenzione contro la doppia imposizione."
+ "text": "Al prelievo il capitale 3a è tassato in Svizzera a parte dagli altri redditi, con aliquote che, per chi abita in Italia, dipendono dal Cantone in cui ha sede la fondazione 3a. Il trattamento fiscale italiano va verificato prima di prelevare. Il versamento non riduce da solo l’imposta alla fonte: in Ticino si può chiedere il ricalcolo entro il 31 marzo dell’anno dopo, se almeno il 90% dei redditi è imponibile in Svizzera. Fonte: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  }
  }
  ]
@@ -2416,8 +2416,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Qual è la differenza tra RAL italiana e salario lordo svizzero?", "acceptedAnswer": { "@type": "Answer", "text": "La RAL italiana (Retribuzione Annua Lorda) è il totale lordo prima di tasse e contributi sociali dipendente. In Svizzera, il concetto equivalente è il salario lordo annuo (Bruttolohn), ma la composizione cambia: l'INPS (9,19% dipendente) e l'IRPEF sono sostituiti da AVS (5,3%), AC (1,1%), LPP (variabile per età) e imposta alla fonte. A parità di RAL CHF 80.000, il netto svizzero è tipicamente più alto del 25–35%." } },
- { "@type": "Question", "name": "Come si confronta il netto tra Italia e Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il confronto corretto considera: 1) RAL in valuta locale (EUR in Italia, CHF in Svizzera), 2) Contributi sociali obbligatori, 3) Imposte (IRPEF+addizionali in Italia, imposta alla fonte in Svizzera), 4) Costo vita. Un frontaliere con CHF 70.000 lordi/anno ha netto circa CHF 4.600/mese; lo stesso professionista a Milano con €45.000 RAL ha circa €2.300/mese netti. La differenza reale dipende anche da affitto, trasporti e assicurazione." } },
+ { "@type": "Question", "name": "Qual è la differenza tra RAL italiana e salario lordo svizzero?", "acceptedAnswer": { "@type": "Answer", "text": "La RAL italiana (Retribuzione Annua Lorda) è il totale lordo prima di tasse e contributi sociali dipendente. In Svizzera, il concetto equivalente è il salario lordo annuo (Bruttolohn), ma la composizione cambia: l'INPS (9,19% dipendente) è sostituito da AVS (5,3%), AC (1,1%) e LPP (variabile per età), e l'imposta alla fonte si preleva in busta paga; il nuovo frontaliere paga poi anche l'IRPEF con credito per l'imposta svizzera. A parità di importo il netto cambia quindi con il regime fiscale: confronta i netti col calcolatore, non i lordi." } },
+ { "@type": "Question", "name": "Come si confronta il netto tra Italia e Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il confronto corretto considera: 1) RAL in valuta locale (EUR in Italia, CHF in Svizzera), 2) Contributi sociali obbligatori, 3) Imposte (IRPEF+addizionali in Italia; in Svizzera l'imposta alla fonte e, per il nuovo frontaliere, anche l'IRPEF italiana), 4) Costo vita. Secondo il calcolatore, con CHF 70.000 lordi l'anno un frontaliere single a 30 anni ha circa CHF 3.700 netti al mese se nuovo e circa CHF 4.700 se vecchio. Il netto di un'offerta italiana va preso dalla sua busta paga; contano anche affitto, trasporti e assicurazione." } },
  { "@type": "Question", "name": "Per un nuovo frontaliere, il confronto cambia?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Per confrontare stipendi italiani e svizzeri devi includere, oltre a contributi e imposta svizzera, l’imposta italiana con credito per le imposte svizzere. Per un nuovo frontaliere fiscale la trattenuta svizzera è l’80% dell’ordinaria. Franchigia, detrazioni, cambio e costi di viaggio incidono sul netto: non si può dedurre un vantaggio percentuale fisso dal solo status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Il 13° stipendio è incluso nella RAL?", "acceptedAnswer": { "@type": "Answer", "text": "In Italia sì: la RAL di norma include 13esima (e 14esima dove prevista dal CCNL). In Svizzera la tredicesima non è obbligatoria per legge ma è tipicamente contrattuale: il contratto può indicare 12 mensilità più tredicesima (total package) oppure 13 mensilità esplicite. Verificare sempre il contratto e il CCL di settore: la differenza tra 12 e 13 mensilità vale circa CHF 5.000–7.000/anno." } },
  { "@type": "Question", "name": "Come incide il comune di residenza italiana sul confronto?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri, il comune italiano di residenza determina l'addizionale comunale IRPEF (0–0,9%) e indirettamente altre imposte locali (IMU, TARI, TASI). Un frontaliere residente a Como (addizionale 0,8%) paga centinaia di euro in più rispetto a un residente in un comune con addizionale azzerata grazie ai ristorni. Il simulatore include i dati dei principali comuni di frontiera per un confronto preciso." } },
@@ -2690,7 +2690,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT30M",
  "step": [
  { "@type": "HowToStep", "name": "Assicurazione svizzera", "text": "Stipulare un'assicurazione RC con una compagnia svizzera" },
- { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo alla dogana svizzera; come masserizia di trasloco si usa il modulo 18.44" },
+ { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo al primo passaggio del confine, a un ufficio doganale svizzero presidiato; come masserizia di trasloco si usa il modulo 18.44" },
  { "@type": "HowToStep", "name": "Collaudo MFK", "text": "Superare il controllo tecnico svizzero presso la Sezione della Circolazione" },
  { "@type": "HowToStep", "name": "Immatricolazione", "text": "Richiedere le targhe svizzere cantonali" },
  { "@type": "HowToStep", "name": "Cambio patente", "text": "Convertire la patente italiana in patente svizzera entro 12 mesi" }
@@ -2729,7 +2729,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cos'è il collaudo MFK e quanto costa?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "L'MFK (Motorfahrzeugkontrolle) è il controllo tecnico obbligatorio svizzero, equivalente alla revisione italiana. Costa circa CHF 50-80. Verifica freni, luci, emissioni, pneumatici e sicurezza generale. Per auto importate dall'Italia, controllano anche la conformità alle norme svizzere."
+ "text": "L'MFK (Motorfahrzeugkontrolle) è il controllo tecnico obbligatorio svizzero, equivalente alla revisione italiana: verifica freni, luci, emissioni, pneumatici e sicurezza. In Ticino la tassa d'esame per un'automobile è di CHF 80, più un supplemento da CHF 20 a 500 per i veicoli importati. Fonte: regolamento cantonale 760.510, stato agosto 2026."
  }
  },
  {
@@ -2737,7 +2737,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto costa l'assicurazione auto in Svizzera rispetto all'Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "L'assicurazione RC svizzera costa mediamente CHF 800-1.500/anno, simile o leggermente più cara dell'Italia. Il bonus-malus italiano non viene riconosciuto, quindi si parte spesso da una classe intermedia. Le compagnie più economiche in Ticino sono generalmente Smile.direct e Vaudoise."
+ "text": "Il premio della RC dipende da veicolo, età, cantone, sinistri e franchigia: non c'è una cifra valida per tutti, confronta più preventivi. Il bonus-malus italiano non passa in automatico: alcune compagnie tengono conto dell'attestato di rischio, chiedilo alla tua assicurazione italiana."
  }
  }
  ]
@@ -2864,7 +2864,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Che cos'è il Nuovo Accordo frontalieri 2026?",
+ "name": "Che cos'è il nuovo accordo frontalieri in vigore nel 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "È l’accordo fiscale Italia-Svizzera entrato in vigore il 17 luglio 2023 e applicabile dal 1° gennaio 2024, non un nuovo accordo stipulato nel 2026. Distingue i vecchi frontalieri qualificati dall’articolo 9, tassati solo in Svizzera sul salario interessato, dai nuovi frontalieri fiscali: per questi ultimi imposta svizzera all’80% dell’ordinaria e imposizione italiana con credito. La sola data di assunzione non determina lo status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -3001,7 +3001,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  firstDay: {
  title: 'Primo Giorno da Frontaliere 2026: Checklist Permesso G e AIRE',
- description: 'Primo giorno da frontaliere 2026: checklist passo passo con permesso G, iscrizione AIRE, conto bancario svizzero e assicurazione LAMal.',
+ description: 'Primo giorno da frontaliere 2026: checklist passo passo con permesso G, conto bancario svizzero e assicurazione LAMal.',
  keywords: 'primo giorno frontaliere, checklist frontaliere, guida frontaliere passo passo, permesso G procedura, AIRE iscrizione, conto bancario svizzero, assicurazione LAMal',
  ogTitle: 'Primo Giorno da Frontaliere | Checklist Interattiva',
  ogDescription: '🚀 Checklist gamificata per il primo giorno da frontaliere: tutti i passaggi da seguire passo per passo.',
@@ -3150,7 +3150,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  quiz: {
  title: 'Quiz Fiscale Frontalieri 2026 | Testa le Conoscenze',
- h1: 'Quiz fiscale frontalieri 2026 — 20 domande sulle tasse CH-IT con risposte spiegate',
+ h1: 'Quiz fiscale frontalieri 2026 — tasse CH-IT con risposte spiegate',
  description: 'Quiz settimanale sulla fiscalità transfrontaliera Svizzera-Italia. Verifica le tue conoscenze su tasse, deduzioni, permessi e normative per frontalieri.',
  keywords: 'quiz frontalieri, test fiscale, quiz tasse svizzera, quiz permesso G, frontalieri ticino quiz, test conoscenze frontaliere',
  ogTitle: 'Quiz Fiscale Frontalieri | Testa le Tue Conoscenze',
@@ -3535,10 +3535,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  faq: {
  title: 'Domande Frequenti Frontalieri | FAQ Tasse e Lavoro CH-IT',
- description: 'Le 30 domande più frequenti sui frontalieri Svizzera-Italia: tasse, permessi, assicurazione LAMal, pensione AVS/LPP, comuni entro 20 km e nuovo accordo 2026.',
+ description: 'Le 30 domande più frequenti sui frontalieri Svizzera-Italia: tasse, permessi, assicurazione LAMal, pensione AVS/LPP, comuni entro 20 km e nuovo accordo fiscale.',
  keywords: 'domande frequenti frontalieri, faq frontaliere svizzera, tasse frontalieri domande, permesso g domande, lamal frontaliere faq, pensione frontaliere domande, nuovo accordo frontalieri faq',
  ogTitle: 'FAQ Frontalieri 2026 | 30 Domande e Risposte',
- ogDescription: 'Le 30 domande più frequenti sui frontalieri Svizzera-Italia: tasse, permessi, LAMal, pensione e nuovo accordo 2026.',
+ ogDescription: 'Le 30 domande più frequenti sui frontalieri Svizzera-Italia: tasse, permessi, LAMal, pensione e nuovo accordo fiscale.',
  canonicalPath: '/domande-frequenti-frontalieri/',
  structuredData: {
  "@context": "https://schema.org",
@@ -3558,7 +3558,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Come funziona il nuovo accordo fiscale frontalieri 2026?",
+ "name": "Come funziona nel 2026 il nuovo accordo fiscale frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -3882,7 +3882,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 1,
  "name": "Panoramica e regime fiscale",
- "text": "Verifica il regime in base all'accordo Italia-Svizzera del 2020 e ai requisiti transitori dell'articolo 9. La sola data di assunzione non basta. Per l'eventuale deduzione italiana di 10.000 € controlla i requisiti dell'articolo 4 della legge 83/2023.",
+ "text": "Verifica il regime in base all'accordo Italia-Svizzera del 2020 e ai requisiti transitori dell'articolo 9. La sola data di assunzione non basta. Per l'eventuale franchigia italiana di 10.000 € controlla i requisiti dell'articolo 4 della legge 83/2023.",
  "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi/`
  },
  {
@@ -3948,7 +3948,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cos'è la franchigia di €10.000?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La legge italiana prevede una deduzione di 10.000 € per redditi di lavoro dipendente qualificati, se ricorrono i requisiti dell'articolo 4 della legge 83/2023; non è un'esenzione automatica per chiunque sia assunto dopo il 2023."
+ "text": "La legge italiana prevede una franchigia di 10.000 € per redditi di lavoro dipendente qualificati, se ricorrono i requisiti dell'articolo 4 della legge 83/2023; non è un'esenzione automatica per chiunque sia assunto dopo il 2023."
  }
  },
  {
@@ -3981,7 +3981,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT2H",
  "estimatedCost": { "@type": "MonetaryAmount", "currency": "EUR", "value": "0" },
  "step": [
- { "@type": "HowToStep", "position": 1, "name": "Verifica regime fiscale", "text": "Controlla il regime transitorio previsto dall'articolo 9 dell'accordo del 2020 e, separatamente, l'eventuale deduzione italiana di 10.000 € prevista dall'articolo 4 della legge 83/2023. La data di assunzione da sola non determina il regime.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
+ { "@type": "HowToStep", "position": 1, "name": "Verifica regime fiscale", "text": "Controlla il regime transitorio previsto dall'articolo 9 dell'accordo del 2020 e, separatamente, l'eventuale franchigia italiana di 10.000 € prevista dall'articolo 4 della legge 83/2023. La data di assunzione da sola non determina il regime.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 2, "name": "Raccogli documenti", "text": "Lohnausweis, CU, attestato LPP, ricevute spese mediche e trasporti.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 3, "name": "Calcola deduzioni", "text": "Verifica con le istruzioni del modello italiano quali contributi e spese sono deducibili o detraibili. Non trasferire nella dichiarazione italiana i limiti di deduzione svizzeri.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC e CE. Se la giacenza media dei conti svizzeri presso lo stesso intermediario supera 5.000 euro, compila anche il quadro RW (quadro W nel 730) per l'IVAFE. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
@@ -4516,7 +4516,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Quanto vale un ristorno fisale per comune?",
+ "name": "Quanto vale un ristorno fiscale per comune?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "L'importo varia da comune a comune e dipende dall'imposta dei frontalieri dell'art. 9 e dalla ripartizione italiana. L'Accordo fissa la percentuale del 40%, non un importo per comune."
@@ -4528,14 +4528,6 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- }
- },
- {
- "@type": "Question",
- "name": "Come posso sapere quanto riceve il mio comune dai ristorni?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "La nostra pagina mostra i dati storici dei ristorni per ogni comune italiano di frontiera. I dati vengono aggiornati annualmente in base alle comunicazioni ufficiali tra i due Stati."
  }
  }
  ]
@@ -4782,7 +4774,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  blog: {
  title: 'Articoli Frontaliere 2027 | Guide Pratiche Svizzera-Italia',
- description: 'Articoli e guide aggiornate per frontalieri: stipendio netto, nuovo accordo fiscale 2024, LAMal vs CMI, terzo pilastro 3a, migliori comuni, costo della.',
+ description: 'Articoli e guide per frontalieri: stipendio netto, accordo fiscale, LAMal o SSN, terzo pilastro 3a, comuni di confine e costo della vita.',
  keywords: 'articoli frontalieri, guida frontaliere 2027, blog frontaliere svizzera italia, stipendio netto svizzera, nuovo accordo fiscale, lamal cmi frontaliere, terzo pilastro frontaliere',
  ogTitle: 'Articoli Frontaliere 2027 | Guide Pratiche',
  ogDescription: 'Articoli aggiornati per frontalieri: stipendio netto, tasse, assicurazioni, pensione e vita pratica per chi lavora in Svizzera.',
@@ -4919,7 +4911,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Gli articoli coprono anche le novità del nuovo accordo fiscale 2024?",
+ "name": "Gli articoli coprono anche le novità del nuovo accordo fiscale applicato dal 2024?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Sì: tassazione concorrente, Comuni ammessi, status dei vecchi frontalieri, ristorni e telelavoro. Il telelavoro fiscale a domicilio fino al 25% segue una disciplina distinta dai 45 mancati rientri annui per motivi professionali: questi ultimi non sono un contingente di giorni di lavoro da remoto. https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0 https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
@@ -6636,7 +6628,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
   "description": "Guida completa per i lavoratori frontalieri in Svizzera: simulatore fiscale, pensione, assicurazione sanitaria, cambio valuta e offerte di lavoro.",
   "knowsAbout": [
  "Fiscalità frontalieri Svizzera-Italia",
- "Nuovo accordo fiscale 2026",
+ "Nuovo accordo fiscale Italia-Svizzera",
  "Previdenza sociale AVS/LPP",
  "Assicurazione malattia LAMal/CMB",
  "Permesso G e permesso B",
@@ -6851,7 +6843,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "datePublished": "2026-04-22",
- "dateModified": "2026-12-22",
+ "dateModified": "2026-12-24",
  "inLanguage": "it",
  "mainEntityOfPage": `${BASE_URL}/guida-frontaliere/tassa-salute-frontalieri/`,
  "speakable": SPEAKABLE_SECTION
@@ -6873,7 +6865,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto è la tassa salute frontalieri nel 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Al 23 dicembre 2026 il contributo sanitario introdotto dal 2024 non risulta ancora attuato dalle Regioni, secondo un documento della Camera dei deputati del 20 dicembre. Oggi la legge indica il 3–6% del salario netto svizzero, con limiti di 30–200 euro al mese. La manovra 2027, approvata dalla Camera il 22 dicembre e non ancora legge, prevede un importo fisso deciso dalla Regione tra 30 e 150 euro al mese e, per i familiari a carico, fino a 50 euro al mese. Riguarda i vecchi frontalieri che hanno scelto il servizio sanitario italiano, i frontalieri che scelgono l'imposta sostitutiva italiana pari al 25% di quella svizzera e chi risiede in Italia, lavora e soggiorna in Svizzera e usa il servizio sanitario italiano. Non riguarda gli altri nuovi frontalieri che rientrano ogni giorno."
+ "text": "Al 24 dicembre 2026 il contributo sanitario introdotto dal 2024 non risulta ancora attuato dalle Regioni, secondo un dossier della Camera dei deputati del 21 dicembre. Il 18 dicembre la Regione Lombardia ha comunicato che il Ministero dell'Economia esclude l'applicazione retroattiva. Oggi la legge indica il 3–6% del salario netto svizzero, con limiti di 30–200 euro al mese. La manovra 2027, approvata dalla Camera il 22 dicembre e non ancora legge, prevede un importo fisso deciso dalla Regione tra 30 e 150 euro al mese e, per i familiari a carico, fino a 50 euro al mese. Riguarda i vecchi frontalieri che hanno scelto il servizio sanitario italiano, chi risiede in Italia, lavora e soggiorna in Svizzera e usa il servizio sanitario italiano, e chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera (possibile solo nei comuni elencati dalla legge, a chi ha lavorato nei Cantoni Grigioni, Ticino o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023). Non pagano i nuovi frontalieri che rientrano ogni giorno, cioè chi ha iniziato dopo il 17 luglio 2023, né i vecchi frontalieri che non hanno fatto nessuna di queste scelte."
  }
  },
  {
@@ -6881,7 +6873,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "I vecchi frontalieri devono pagare la tassa salute?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "I vecchi frontalieri non sono esclusi: la legge richiama espressamente quelli dell'articolo 9, paragrafo 1, che hanno esercitato il diritto d'opzione per il SSN. Occorre verificare copertura sanitaria, condizioni personali e provvedimenti territoriali; il solo permesso G o la data di assunzione non bastano."
+ "text": "I vecchi frontalieri non sono esclusi in blocco: pagano se hanno scelto il servizio sanitario italiano, perché la legge richiama i frontalieri dell'articolo 9, paragrafo 1, che hanno esercitato il diritto d'opzione per il SSN. Pagano anche se scelgono l'imposta sostitutiva. Chi non ha fatto né l'una né l'altra scelta non è tra chi deve il contributo; il solo permesso G o la data di assunzione non bastano a stabilirlo."
  }
  },
  {
@@ -6905,7 +6897,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Tassa salute e LAMal sono la stessa cosa?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "No. La LAMal riguarda l'assicurazione malattie svizzera; il contributo sanitario italiano dipende dalle categorie e dalle condizioni stabilite dalla legge. Non si può affermare che ogni nuovo frontaliere debba pagare entrambi: va verificato il diritto d'opzione e il proprio inquadramento sanitario."
+ "text": "No. La LAMal riguarda l'assicurazione malattie svizzera; il contributo sanitario italiano dipende dalle categorie e dalle condizioni stabilite dalla legge. I nuovi frontalieri che rientrano ogni giorno non sono tra chi deve il contributo."
  }
  }
  ]
@@ -7311,14 +7303,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quali settori assumono di più a Lugano?", "acceptedAnswer": { "@type": "Answer", "text": "A Lugano i settori più attivi sono: banche e finanza (UBS, Credit Suisse, BancaStato, EFG), sanità pubblica e privata (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), logistica e trasporti (Rhenus, DHL, Planzer), retail di lusso (via Nassa), ICT, studi di commercialisti e avvocati internazionali." } },
+ { "@type": "Question", "name": "Quali settori assumono di più a Lugano?", "acceptedAnswer": { "@type": "Answer", "text": "A Lugano i settori più attivi sono: banche e finanza (UBS, BancaStato, EFG), sanità pubblica e privata (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), logistica e trasporti (Rhenus, DHL, Planzer), retail di lusso (via Nassa), ICT, studi di commercialisti e avvocati internazionali." } },
  { "@type": "Question", "name": "Qual è lo stipendio medio a Lugano per un frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Non esiste una media unica per Lugano che descriva tutti i frontalieri. Lo stipendio dipende da ruolo, esperienza, orario e contratto; confronta offerte attuali o dati statistici con lo stesso perimetro e calcola il netto con i tuoi dati." } },
  { "@type": "Question", "name": "Come arrivare a Lugano da Como o Varese?", "acceptedAnswer": { "@type": "Answer", "text": "I valichi principali per Lugano sono Chiasso-Brogeda (15 minuti dal centro), Gaggiolo (18 minuti) e Stabio (20 minuti). In treno TiLo copre Como-Lugano in 35 minuti e Varese-Lugano in 55 minuti. In auto, negli orari di punta, meglio partire prima delle 6:30 dal confine per evitare code al valico." } },
  { "@type": "Question", "name": "Servono il permesso G e la patente italiana per lavorare a Lugano?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, per lavorare come frontaliere a Lugano serve il permesso G rilasciato dal datore di lavoro svizzero tramite l'Ufficio della migrazione. La patente italiana è valida per guidare l'auto immatricolata in Italia fino al confine; se si guida un'auto svizzera aziendale serve la patente per targhe svizzere." } },
  { "@type": "Question", "name": "Quante aziende assumono a Lugano ogni settimana?", "acceptedAnswer": { "@type": "Answer", "text": "Il mercato del lavoro di Lugano pubblica mediamente 80-120 nuove posizioni a settimana aperte a frontalieri italiani. La job board di Frontaliere Ticino aggiorna settimanalmente l'elenco delle aziende che assumono con link diretto alle candidature. Le posizioni vanno da junior a management, con concentrazione in banking, healthcare e ICT." } },
  { "@type": "Question", "name": "Quali sono le migliori zone di Lugano dove lavorare da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Il centro (Piazza Riforma, Via Nassa, Quartiere di Besso) concentra banche e studi professionali ed è ben servito dal treno TiLo e dal Park&Ride. Il distretto di Cornaredo-Trevano ospita cliniche private, SUPSI e ICT; Pregassona e Viganello sono ideali per sanità pubblica (EOC Civico). La zona industriale di Manno-Bioggio è hub logistico/manifatturiero con ampi parcheggi aziendali, ma meno collegata ai valichi di Chiasso." } },
  { "@type": "Question", "name": "Serve il tedesco o il francese per lavorare a Lugano?", "acceptedAnswer": { "@type": "Answer", "text": "No, a Lugano l'italiano è lingua ufficiale del Cantone Ticino e copre oltre il 90% delle posizioni aperte ai frontalieri. L'inglese è richiesto nella finanza internazionale, nell'ICT e in alcune multinazionali farmaceutiche. Il tedesco è un plus per banche federali (UBS, ZKB) e per chi vuole crescere verso la Svizzera interna; il francese è raramente richiesto a Lugano tranne che in ruoli federali e nelle assicurazioni pan-svizzere." } },
- { "@type": "Question", "name": "Si può lavorare in smart working a Lugano come frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, ma con limiti. L'accordo Italia-Svizzera del 23/12/2023 consente fino al 25% di telelavoro dall'Italia senza compromettere lo status fiscale di frontaliere. Oltre il 25% si perde la qualifica di frontaliere con conseguenze su imposta alla fonte, ristorni e residenza fiscale. I datori svizzeri a Lugano spesso offrono 1 giorno di smart working a settimana, compatibile con il limite del 25%." } }
+ { "@type": "Question", "name": "Si può lavorare in smart working a Lugano come frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, ma con limiti. Il Protocollo che modifica l'Accordo del 2020, firmato nel 2024 e applicabile dal 1° gennaio 2024, consente fino al 25% di telelavoro dall'Italia senza compromettere lo status fiscale di frontaliere. Oltre il 25% si perde la qualifica di frontaliere con conseguenze su imposta alla fonte, ristorni e residenza fiscale. I datori svizzeri a Lugano spesso offrono 1 giorno di smart working a settimana, compatibile con il limite del 25%." } }
  ]
  }
  ]

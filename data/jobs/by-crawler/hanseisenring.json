@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hanseisenring",
-  "assembledAt": "2026-12-23T22:01:50.570Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:29:51.741Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "hanseisenring-6f25cfc6e77c",
@@ -34,7 +34,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/montage-naturstein",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.675Z",
+      "crawledAt": "2026-12-24T09:29:47.142Z",
       "addressLocality": "Matzingen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -70,23 +70,23 @@
         "montage-naturstein-matzingen-hanseisenring-ch"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.139Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9548",
       "streetAddress": "Matzingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.675Z",
+      "validThrough": "2027-01-23T09:29:47.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/kuechenmontage",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.674Z",
+      "crawledAt": "2026-12-24T09:29:47.141Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -156,23 +156,23 @@
         "kuchenmontage-munchwilen-hanseisenring-ch"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.138Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.674Z",
+      "validThrough": "2027-01-23T09:29:47.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/schreinermonteur-in",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.674Z",
+      "crawledAt": "2026-12-24T09:29:47.141Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -246,23 +246,23 @@
         "schreinermonteur-in-hans-eisenring-ag-munchwilen"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.138Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.674Z",
+      "validThrough": "2027-01-23T09:29:47.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +296,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/disposition-servie-center",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.673Z",
+      "crawledAt": "2026-12-24T09:29:47.140Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -332,23 +332,23 @@
         "disposition-servie-center-munchwilen-hanseisenring-ch"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.137Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.673Z",
+      "validThrough": "2027-01-23T09:29:47.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -382,7 +382,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/projektleitung-abacus",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.673Z",
+      "crawledAt": "2026-12-24T09:29:47.140Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -418,23 +418,23 @@
         "projektleitung-abacus-munchwilen-hanseisenring-ch"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.137Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.673Z",
+      "validThrough": "2027-01-23T09:29:47.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +468,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/sachbearbeitung-einzelkuechen",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.672Z",
+      "crawledAt": "2026-12-24T09:29:47.139Z",
       "addressLocality": "Sirnach",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -508,16 +508,16 @@
         "sachbearbeitung-einzelkuchen-hans-eisenring-ag-sirnach"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.135Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -535,7 +535,7 @@
       },
       "streetAddress": "Pumpwerkstrasse 4",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:01:46.672Z",
+      "validThrough": "2027-01-23T09:29:47.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -569,7 +569,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/sachbearbeitung-miet-und-eigentumskuechen-avor",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.672Z",
+      "crawledAt": "2026-12-24T09:29:47.139Z",
       "addressLocality": "Sirnach",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -610,16 +610,16 @@
         "sachbearbeitung-miet-und-eigentumskuchen-avor-hans-eisenring-ag-sirnach"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.136Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -637,7 +637,7 @@
       },
       "streetAddress": "Pumpwerkstrasse 4",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:01:46.672Z",
+      "validThrough": "2027-01-23T09:29:47.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -671,7 +671,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/aussendienst-verkauf-kuechen",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.671Z",
+      "crawledAt": "2026-12-24T09:29:47.138Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -709,23 +709,23 @@
         "aussendienst-vendita-kuchen-hans-eisenring-ag-volketswil"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.133Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8604",
       "streetAddress": "Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.671Z",
+      "validThrough": "2027-01-23T09:29:47.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -759,12 +759,12 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/sachbearbeitung-servicecenter",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.671Z",
+      "crawledAt": "2026-12-24T09:29:47.138Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "sales",
+      "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -798,23 +798,23 @@
         "sachbearbeitung-service-center-hans-eisenring-ag-munchwilen"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.134Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.671Z",
+      "validThrough": "2027-01-23T09:29:47.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -848,7 +848,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/fachberatung-eigentumskuechen",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.670Z",
+      "crawledAt": "2026-12-24T09:29:47.137Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -888,23 +888,23 @@
         "fachberatung-eigentumskuchen-hans-eisenring-ag-volketswil"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.131Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8604",
       "streetAddress": "Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.670Z",
+      "validThrough": "2027-01-23T09:29:47.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -938,7 +938,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/montageplanung",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.670Z",
+      "crawledAt": "2026-12-24T09:29:47.137Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -974,23 +974,23 @@
         "montageplanung-munchwilen-hanseisenring-ch"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.132Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.670Z",
+      "validThrough": "2027-01-23T09:29:47.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1024,7 +1024,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/disposition-kueche",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.669Z",
+      "crawledAt": "2026-12-24T09:29:47.136Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1060,23 +1060,23 @@
         "disposition-kuche-munchwilen-hanseisenring-ch"
       ],
       "firstSeenAt": "2026-10-20T09:33:41.129Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.669Z",
+      "validThrough": "2027-01-23T09:29:47.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1110,7 +1110,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/projektleitung-kuechenbau",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.668Z",
+      "crawledAt": "2026-12-24T09:29:47.135Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1146,23 +1146,23 @@
         "projektleitung-kuchenbau-regionen-aargau-zurich-basel-solothurn-hanseisenring-ch"
       ],
       "firstSeenAt": "2026-10-24T09:46:57.471Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4500",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.668Z",
+      "validThrough": "2027-01-23T09:29:47.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1196,7 +1196,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/kuechenmontage-fuer-endmontagearbeiten",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.667Z",
+      "crawledAt": "2026-12-24T09:29:47.134Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1237,23 +1237,23 @@
         "kuchenmontage-fur-endmontagearbeiten-hans-eisenring-ag-zurich"
       ],
       "firstSeenAt": "2026-10-24T09:46:57.468Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:01:46.667Z",
+      "validThrough": "2027-01-23T09:29:47.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1287,7 +1287,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/kundenberatung-servicecenter",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.666Z",
+      "crawledAt": "2026-12-24T09:29:47.133Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1323,23 +1323,23 @@
         "kundenberatung-servicecenter-munchwilen-hanseisenring-ch"
       ],
       "firstSeenAt": "2026-12-02T15:06:05.616Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:01:46.666Z",
+      "validThrough": "2027-03-03T09:29:47.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1373,7 +1373,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/fachverantwortlicher-logistik-und-disposition-sanitaerapparate",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.665Z",
+      "crawledAt": "2026-12-24T09:29:47.132Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1414,23 +1414,23 @@
         "fachverantwortlicher-logistik-und-disposition-sanitarapparate-hans-eisenring-ag-munchwilen"
       ],
       "firstSeenAt": "2026-12-02T15:06:05.614Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:01:46.665Z",
+      "validThrough": "2027-03-03T09:29:47.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1464,7 +1464,7 @@
       "url": "https://hanseisenring.ch/unternehmen/karriere/jobportal/fachspezialist-prozess-und-qualitaetsmanagement",
       "source": "Hans Eisenring AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:01:46.664Z",
+      "crawledAt": "2026-12-24T09:29:47.131Z",
       "addressLocality": "Münchwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1507,23 +1507,23 @@
         "fachspezialist-prozess-und-qualitatsmanagement-munchwilen-hanseisenring-ch"
       ],
       "firstSeenAt": "2026-12-15T11:48:46.532Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 63000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 63000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9542",
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:01:46.664Z",
+      "validThrough": "2027-03-16T09:29:47.131Z",
       "validThroughSource": "last-observed-window"
     }
   ]

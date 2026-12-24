@@ -1,7 +1,7 @@
 {
   "crawlerKey": "data-unit-ag",
-  "assembledAt": "2026-12-23T23:34:57.402Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:08:52.576Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "data-unit-ag-ef1949b9ab6f",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "stage-di-orientamento-come-sviluppatore-sviluppatrice-di-business-digitale-informatico-a-per-lo-sviluppo-di-applicazioni",
         "en": "trial-apprenticeship-as-a-developer-digital-business-computer-scientist-application-development-data-unit-ag-sursee",
-        "de": "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklun",
+        "de": "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee",
         "fr": "apprentissage-d-initiation-en-tant-que-developpeur-en-affaires-numeriques-informaticien-en-developpement-d-applications"
       },
       "company": "DATA UNIT AG",
@@ -34,7 +34,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2422130?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:54.859Z",
+      "crawledAt": "2026-12-24T11:08:47.107Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee"
+          "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklun"
         ],
         "it": [
           "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklun",
@@ -105,7 +105,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-08T23:34:54.859Z",
+      "validThrough": "2027-02-09T11:08:47.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -139,7 +139,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2550441?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:54.857Z",
+      "crawledAt": "2026-12-24T11:08:47.106Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -188,7 +188,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:34:54.857Z",
+      "validThrough": "2027-02-09T11:08:47.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +222,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2940991?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:54.856Z",
+      "crawledAt": "2026-12-24T11:08:47.100Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -251,16 +251,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:16:03.016Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -279,7 +279,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T23:34:54.856Z",
+      "validThrough": "2027-03-19T11:08:47.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -313,7 +313,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2940989?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:54.855Z",
+      "crawledAt": "2026-12-24T11:08:47.091Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -342,16 +342,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:16:03.014Z",
-      "salaryMin": 114500,
-      "salaryMax": 195000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 114500,
-          "maxValue": 195000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
@@ -370,7 +370,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T23:34:54.855Z",
+      "validThrough": "2027-03-19T11:08:47.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -404,7 +404,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2319938?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:54.854Z",
+      "crawledAt": "2026-12-24T11:08:47.085Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -444,16 +444,16 @@
         ]
       },
       "firstSeenAt": "2026-11-10T22:04:48.253Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -472,7 +472,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-08T23:34:54.854Z",
+      "validThrough": "2027-02-09T11:08:47.085Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "guidle",
   "sourceName": "Guidle",
-  "assembledAt": "2026-12-23T12:45:35.675Z",
+  "assembledAt": "2026-12-24T12:53:05.784Z",
   "events": [
     {
       "id": "guidle:AJdd68h",
@@ -256369,8 +256369,8 @@
         "de": "Die Krippen des Cloître Aigle",
         "fr": "Les Crèches du Cloître Aigle"
       },
-      "startDate": "2026-12-23",
-      "endDate": "2026-12-23",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
       "startTime": "10:00",
       "category": "Artigianato / Gioielli / Orologi / Moda",
       "comune": "Aigle",
@@ -256392,6 +256392,11 @@
       "recurring": false,
       "sourceDescriptionHash": "0da44a7a2127e4092bf0abdafc2d296380a56458cd02212090aaa85ac29339b3",
       "previousRoutes": [
+        {
+          "canton": "VD",
+          "comune": "Aigle",
+          "slug": "die-krippen-des-cloitre-aigle-2026-12-23"
+        },
         {
           "canton": "VD",
           "comune": "Aigle",
@@ -266941,8 +266946,8 @@
       "id": "guidle:AcFdBKe",
       "title": "Bunte Vielfalt im Gemüse- und Obstgarten",
       "titleByLocale": {
-        "it": "Bunte Vielfalt im Gemüse- und Obstgarten",
-        "en": "Bunte Vielfalt im Gemüse- und Obstgarten",
+        "it": "Una varietà colorata nell'orto e nel frutteto",
+        "en": "A colourful diversity in the vegetable garden and orchard",
         "de": "Bunte Vielfalt im Gemüse- und Obstgarten",
         "fr": "Une diversité colorée dans le potager et le verger"
       },
@@ -266972,7 +266977,7 @@
         "lng": 7.6448612
       },
       "recurring": false,
-      "sourceDescriptionHash": "22409580e83d378b1b7fd38b0ff714018f8e164000589c71d0102099dd832ddc"
+      "sourceDescriptionHash": "016c3a47ba1a08407fe0ba0eaaec40201d7506fc6283c8a78dde39207fa2d86d"
     },
     {
       "id": "guidle:A7M8w2L",
@@ -267107,9 +267112,9 @@
       "title": "Blumen- von der Skizze zur Malerei",
       "titleByLocale": {
         "it": "Blumen- von der Skizze zur Malerei",
-        "en": "Blumen- von der Skizze zur Malerei",
-        "de": "Blumen- von der Skizze zur Malerei",
-        "fr": "Blumen- von der Skizze zur Malerei"
+        "en": "Flowers – From Sketch to Painting",
+        "de": "Blumen – von der Skizze zur Malerei",
+        "fr": "Fleurs : de l’esquisse à la peinture"
       },
       "startDate": "2027-09-07",
       "endDate": "2027-09-07",
@@ -267143,16 +267148,16 @@
           "name": "Menschen"
         }
       ],
-      "sourceDescriptionHash": "6314dff4d3988079b37fbf69cc0934b753e30ca9f38603a0c5c994c7318fa530"
+      "sourceDescriptionHash": "ea6816c944b2a9b7be31e09e0e7edebdfa797793a64ba63ffa056db2dbf05b61"
     },
     {
       "id": "guidle:AaCSvJL",
       "title": "Experimentelle Malerei mit Mixed Media",
       "titleByLocale": {
         "it": "Experimentelle Malerei mit Mixed Media",
-        "en": "Experimentelle Malerei mit Mixed Media",
-        "de": "Experimentelle Malerei mit Mixed Media",
-        "fr": "Experimentelle Malerei mit Mixed Media"
+        "en": "Experimental Painting with Mixed Media",
+        "de": "Experimentelle Malerei mit Mischtechniken",
+        "fr": "Peinture expérimentale avec techniques mixtes"
       },
       "startDate": "2027-09-04",
       "endDate": "2027-09-04",
@@ -267198,16 +267203,16 @@
           "name": "Menschen"
         }
       ],
-      "sourceDescriptionHash": "85c27b1984a5f4e9d3d44bd57eaabcebbc69504ed03ae6d27b17191f19a10487"
+      "sourceDescriptionHash": "b983a2fd9a51947163038b65294721dacdb21951d8e4c0f11c6316ccc35a531b"
     },
     {
       "id": "guidle:Af2RZHh",
       "title": "Pinsel, Paste und Palette",
       "titleByLocale": {
         "it": "Pinsel, Paste und Palette",
-        "en": "Pinsel, Paste und Palette",
-        "de": "Pinsel, Paste und Palette",
-        "fr": "Pinsel, Paste und Palette"
+        "en": "Brushes, Pastes and Palettes",
+        "de": "Pinsel, Pasta und Gaumen",
+        "fr": "Pinceaux, pâtes et palettes"
       },
       "startDate": "2027-08-22",
       "endDate": "2027-08-28",
@@ -267255,7 +267260,7 @@
           "name": "Markern"
         }
       ],
-      "sourceDescriptionHash": "d2271077a949a3099914ee117f13d30f3c630f6ceb62326f5e4b86197a43682b"
+      "sourceDescriptionHash": "4418f99cd23b9750921148ef2ac5cd0122fa816098183359941cac5b27c5ee7a"
     },
     {
       "id": "guidle:A4S63ps",
@@ -267497,9 +267502,9 @@
       "title": "Issa Doumbia \"Monsieur Doumbia\"",
       "titleByLocale": {
         "it": "Issa Doumbia \"Monsieur Doumbia\"",
-        "en": "Issa Doumbia \"Monsieur Doumbia\"",
-        "de": "Issa Doumbia \"Monsieur Doumbia\"",
-        "fr": "Issa Doumbia \"Monsieur Doumbia\""
+        "en": "Issa Doumbia “Monsieur Doumbia”",
+        "de": "Issa Doumbia „Monsieur Doumbia“",
+        "fr": "Issa Doumbia « Monsieur Doumbia »"
       },
       "startDate": "2027-09-18",
       "endDate": "2027-09-18",
@@ -267529,16 +267534,16 @@
         "lng": 7.0030302
       },
       "recurring": false,
-      "sourceDescriptionHash": "a280bfcfc81d39085111c3644ae4f672d9ef2578fcc02d492836474c53e7f39f"
+      "sourceDescriptionHash": "81d3beb25f74add2755fe883d01dc58f419d7b3d371fb2e92b0e8ee78cb86c3e"
     },
     {
       "id": "guidle:AAqcSbW",
       "title": "Herbstbörse Pingu 2027",
       "titleByLocale": {
         "it": "Herbstbörse Pingu 2027",
-        "en": "Herbstbörse Pingu 2027",
-        "de": "Herbstbörse Pingu 2027",
-        "fr": "Herbstbörse Pingu 2027"
+        "en": "Pingu Autumn Fair 2027",
+        "de": "Herbst-Geldbörse 2027",
+        "fr": "Bourse d’automne Pingu 2027"
       },
       "startDate": "2027-10-02",
       "endDate": "2027-10-02",
@@ -267557,7 +267562,7 @@
         "lng": 9.4345957
       },
       "recurring": false,
-      "sourceDescriptionHash": "f418e925d3ddf0e80aeb56ed691f900a990950964bec3a358d1da13914ac02c9"
+      "sourceDescriptionHash": "a00a5cfa220ea6037dd058398c0747a0feb4463175dc40a029e7cefba5a5da90"
     },
     {
       "id": "guidle:Aqng6Qw",
@@ -267862,9 +267867,9 @@
       "title": "IDH GV 2027 mit Lehrlingsprämierung",
       "titleByLocale": {
         "it": "IDH GV 2027 mit Lehrlingsprämierung",
-        "en": "IDH AGM 2027 with Apprentice Awards",
-        "de": "IDH GV 2027 mit Studiengebührenbonus",
-        "fr": "AG IDH 2027 avec remise des prix aux apprentis"
+        "en": "IDH GV 2027 mit Lehrlingsprämierung",
+        "de": "IDH GV 2027 mit Lehrlingsprämierung",
+        "fr": "IDH GV 2027 mit Lehrlingsprämierung"
       },
       "startDate": "2027-09-01",
       "endDate": "2027-09-01",
@@ -267897,7 +267902,7 @@
           "name": "Handel"
         }
       ],
-      "sourceDescriptionHash": "5dc2e778890b4212a516c6b7f400f7c0ec961bb85da7a35e14637e0a4a10e43c"
+      "sourceDescriptionHash": "3097c2b6e46d63413eb88c4a0f799ceda17c43567993b02e46acb13e39ee88ed"
     },
     {
       "id": "guidle:AQi4aMV",
@@ -267933,9 +267938,9 @@
       "title": "Lilly das Weltwunder",
       "titleByLocale": {
         "it": "Lilly das Weltwunder",
-        "en": "Lilly – The Wonder of the World",
-        "de": "Lilly – das Weltwunder",
-        "fr": "Lilly, la merveille du monde"
+        "en": "Lilly das Weltwunder",
+        "de": "Lilly das Weltwunder",
+        "fr": "Lilly das Weltwunder"
       },
       "startDate": "2027-08-29",
       "endDate": "2027-08-29",
@@ -267966,7 +267971,7 @@
         "lng": 9.8223277
       },
       "recurring": false,
-      "sourceDescriptionHash": "f09a9351e5cd15ee6ce41e8c0c4a9582a1e7769c809a781ee040829759964437"
+      "sourceDescriptionHash": "020ca6e12ce45c5c88187bdab8eff9d5f62fae458dfad0dad794c3d63e383039"
     },
     {
       "id": "guidle:AuqE9mR",
@@ -268073,8 +268078,8 @@
       "titleByLocale": {
         "it": "Clever Magic",
         "en": "Clever Magic",
-        "de": "Clevere Magie",
-        "fr": "Magie intelligente"
+        "de": "Clever Magic",
+        "fr": "Clever Magic"
       },
       "startDate": "2027-08-26",
       "endDate": "2027-08-29",
@@ -268095,7 +268100,7 @@
         "lng": 6.8270735
       },
       "recurring": true,
-      "sourceDescriptionHash": "7456312d378c4c64be03d1b1fff87ab6265d1cb730822d71263f0f7eabe6f7d6"
+      "sourceDescriptionHash": "273bc8246fa36b4cb611880a199ad42bd17052b6568139aa1d52a841c8830b4d"
     },
     {
       "id": "guidle:AEBFeEq",
@@ -268132,9 +268137,9 @@
       "title": "OHÉ HO!",
       "titleByLocale": {
         "it": "OHÉ HO!",
-        "en": "HEY HO!",
-        "de": "HO HO!",
-        "fr": "OHÉ ! HO !"
+        "en": "OHÉ HO!",
+        "de": "OHÉ HO!",
+        "fr": "OHÉ HO!"
       },
       "startDate": "2027-09-11",
       "endDate": "2027-09-12",
@@ -268155,7 +268160,7 @@
         "lng": 6.8324169
       },
       "recurring": true,
-      "sourceDescriptionHash": "82b71c4134b57872688c19d7e582dc73848a5d0eea3294d50ae5eb693bf7700e"
+      "sourceDescriptionHash": "cf1ad263f2e5ae7a94273a145a48d307c3f7a90cbf7929e547c9423ecaf50161"
     },
     {
       "id": "guidle:Ae3pcyV",
@@ -268614,25 +268619,20 @@
         "fr": "Hodler, Amiet, Giacometti & Co. Aspekte der Schweizer Moderne aus der Sammlung"
       },
       "startDate": "2027-09-28",
-      "endDate": "2028-02-01",
+      "endDate": "2027-09-28",
       "startTime": "10:00",
-      "category": "Altri eventi",
-      "venue": "Kunstmuseum Bern",
+      "category": "Arte",
       "comune": "Bern",
       "canton": "BE",
       "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/hodler-amiet-giacometti-und-co-aspekte-der-schweizer-moderne-aus-der-sammlung_AJSCQfN",
       "sourceKey": "guidle",
       "sourceName": "Guidle",
-      "address": {
-        "street": "Hodlerstrasse 8-12",
-        "postalCode": "3011"
-      },
       "geo": {
         "lat": 46.9509867,
         "lng": 7.4435834
       },
-      "recurring": true,
-      "sourceDescriptionHash": "b8f68e405cde808b832c393715dfd8a4f452fb357e77fbe6edb4508a04bea2fa"
+      "recurring": false,
+      "sourceDescriptionHash": "310a9a2b4d1e1f477e8ba1ebbd6c4a942103e2a9a911248bd2682c80d2cff97f"
     },
     {
       "id": "guidle:ARjUJNr",
@@ -281381,8 +281381,8 @@
         "de": "Weihnachten & Krippen",
         "fr": "Noël & crèches"
       },
-      "startDate": "2026-12-23",
-      "endDate": "2026-12-23",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
       "startTime": "10:00",
       "category": "Artigianato / Gioielli / Orologi / Moda",
       "comune": "Zürich",
@@ -281395,7 +281395,14 @@
         "lng": 8.5393516
       },
       "recurring": false,
-      "sourceDescriptionHash": "dd5ae0e993548bbb0741fdda18f11561f9a8bb04dd319434706804c27cbaab18"
+      "sourceDescriptionHash": "dd5ae0e993548bbb0741fdda18f11561f9a8bb04dd319434706804c27cbaab18",
+      "previousRoutes": [
+        {
+          "canton": "ZH",
+          "comune": "Zürich",
+          "slug": "natale-presepi-2026-12-23"
+        }
+      ]
     },
     {
       "id": "guidle:Aer4Ymi",
@@ -281425,7 +281432,7 @@
         "lng": 6.8240083
       },
       "recurring": false,
-      "sourceDescriptionHash": "2b536abb5dccfd8a655963a5a0d993e73d8fcf07255e070fa709646aa442cc23"
+      "sourceDescriptionHash": "1ae6ea0f713470a7b1fccfec645bbbf71d935f4c9451d34d9c131c5fe4d82832"
     },
     {
       "id": "guidle:ALGvfCU",
@@ -281455,7 +281462,7 @@
         "lng": 6.8240083
       },
       "recurring": false,
-      "sourceDescriptionHash": "0e5f38df975d3600cfc6abdb439db019cd770d0a6f0ca33af4ab2d0e1bf6c552"
+      "sourceDescriptionHash": "9c6d407bae35cb4caf512bcd230324e51b51b0efba723ad4233ba61c6074ca6d"
     },
     {
       "id": "guidle:AWjx3ZP",
@@ -281485,7 +281492,7 @@
         "lng": 6.8240083
       },
       "recurring": false,
-      "sourceDescriptionHash": "1e5d4c6b53ecf3b0110c3c55253b2c277c500904e868b05336f966c8c0d607e2"
+      "sourceDescriptionHash": "843f6bacb8d4141e2e81766faf70b4566bcbe7e5e5a54305fd989b0d2f7b3471"
     },
     {
       "id": "guidle:Ae4PvbX",
@@ -281493,8 +281500,8 @@
       "titleByLocale": {
         "it": "Hamburg Stage Ensemble",
         "en": "Hamburg Stage Ensemble",
-        "de": "Hamburger Stage Ensemble",
-        "fr": "Ensemble de la scène de Hambourg"
+        "de": "Hamburg Stage Ensemble",
+        "fr": "Hamburg Stage Ensemble"
       },
       "startDate": "2027-11-03",
       "endDate": "2027-11-03",
@@ -281519,15 +281526,15 @@
         "@type": "PerformingGroup",
         "name": "Hamburg Stage Ensemble"
       },
-      "sourceDescriptionHash": "d8c8c17c3354cdac351e1895d223a8dc5fbabb703ede4942593c1d73488e6e73"
+      "sourceDescriptionHash": "56c533f78b49ff4642f5f92020741cec39672d127132d9a89ee66a8f6e41a4ea"
     },
     {
       "id": "guidle:AS67FJK",
       "title": "Ausstellung « Wasser- und Lichtspiele » – Atelier Créa-Coeur",
       "titleByLocale": {
-        "it": "Mostra \"Interplay of Water and Light\" – Atelier Créa-Coeur",
+        "it": "Ausstellung « Wasser- und Lichtspiele » – Atelier Créa-Coeur",
         "en": "Exhibition “Interplay of Water and Light” – Atelier Créa-Coeur",
-        "de": "Ausstellung „Interplay of Water and Light“ – Atelier Créa-Coeur",
+        "de": "Ausstellung « Wasser- und Lichtspiele » – Atelier Créa-Coeur",
         "fr": "Exposition « Jeux d’eau et de lumière » – Atelier Créa-Coeur"
       },
       "startDate": "2027-11-18",
@@ -281552,16 +281559,16 @@
           "name": "Maude Bürgi"
         }
       ],
-      "sourceDescriptionHash": "88f667409d8deb98023c1242a05efef08981be3221da52be6598bdf713e37b6a"
+      "sourceDescriptionHash": "6d28883e2fb76a006ba77a1dc1767831d518423429e841a81f977f30e6a83072"
     },
     {
       "id": "guidle:Afc2pJ4",
       "title": "„ An ihrem Platz“: Porträts von Freiburgerinnen im Comic",
       "titleByLocale": {
         "it": "„ An ihrem Platz“: Porträts von Freiburgerinnen im Comic",
-        "en": "“An ihrem Platz”: Portraits of Freiburg women in comics",
-        "de": "„An ihrem Platz“: Porträts von Freiburgerinnen im Comic",
-        "fr": "« An ihrem Platz » : Porträts von Freiburgerinnen im Comic"
+        "en": "« À leurs places » : portraits de Fribourgeoises en BD",
+        "de": "„ An ihrem Platz“: Porträts von Freiburgerinnen im Comic",
+        "fr": "« À leurs places » : portraits de Fribourgeoises en BD"
       },
       "startDate": "2027-03-02",
       "endDate": "2027-03-02",
@@ -281583,16 +281590,16 @@
           "name": "Ausstellung"
         }
       ],
-      "sourceDescriptionHash": "293cd1ce741d318aead39901c94aaed7f9e8e7e6fec87c1871cc46bc938a5351"
+      "sourceDescriptionHash": "32d6bcdad0f26cc70d14cc2f85df48820067cc334b7e1a9b8fe7f7ea1c52801e"
     },
     {
       "id": "guidle:AjfpRcZ",
       "title": "L’indécision manifeste",
       "titleByLocale": {
         "it": "L’indécision manifeste",
-        "en": "Manifest indecision",
-        "de": "Die offensichtliche Unentschlossenheit",
-        "fr": "Indécision claire"
+        "en": "L’indécision manifeste",
+        "de": "L’indécision manifeste",
+        "fr": "L’indécision manifeste"
       },
       "startDate": "2027-06-26",
       "endDate": "2027-06-26",
@@ -281607,16 +281614,16 @@
         "lng": 6.8147741
       },
       "recurring": false,
-      "sourceDescriptionHash": "793d42b7c38e5931cfb174341cbde6b8b32a5e14c1b6dbca5ad5f14116dd7a32"
+      "sourceDescriptionHash": "b187b2c985c16e4fe95566f7dce6e973b74f4ebcc75b8373df1a926c5f0196e9"
     },
     {
       "id": "guidle:AchCXbU",
       "title": "Chantier participatif au skate park",
       "titleByLocale": {
         "it": "Chantier participatif au skate park",
-        "en": "Community project at the skate park",
-        "de": "Partizipatives Projekt im Skatepark",
-        "fr": "Chantier participatif au skatepark"
+        "en": "Chantier participatif au skate park",
+        "de": "Chantier participatif au skate park",
+        "fr": "Chantier participatif au skate park"
       },
       "startDate": "2027-05-28",
       "endDate": "2027-05-28",
@@ -281631,16 +281638,16 @@
         "lng": 6.8141092
       },
       "recurring": false,
-      "sourceDescriptionHash": "acfffe01427affbddc50d7b0a82b57d19fa47e40dc694075951664681a76bc8e"
+      "sourceDescriptionHash": "bcfd5ddbed229620da7ad3d55d5ef8f690f2c4355822bd927a6be7ebad1cdfc4"
     },
     {
       "id": "guidle:ASBX8v8",
       "title": "Hyperdrome",
       "titleByLocale": {
         "it": "Hyperdrome",
-        "en": "Hper",
-        "de": "Hyperdrom",
-        "fr": "HPE"
+        "en": "Hyperdrome",
+        "de": "Hyperdrome",
+        "fr": "Hyperdrome"
       },
       "startDate": "2027-04-30",
       "endDate": "2027-04-30",
@@ -281655,15 +281662,15 @@
         "lng": 6.8147741
       },
       "recurring": false,
-      "sourceDescriptionHash": "8387e6cca580bc57481eb7c9ba2269ce20f1b78389eafeb1278200d997662921"
+      "sourceDescriptionHash": "762faf506527570795e1cfef9c5f5a3895515c21b41555022d063ed6282d95ae"
     },
     {
       "id": "guidle:Ahrma6w",
       "title": "Îles",
       "titleByLocale": {
         "it": "Îles",
-        "en": "Islands",
-        "de": "Inseln",
+        "en": "Îles",
+        "de": "Îles",
         "fr": "Îles"
       },
       "startDate": "2027-06-03",
@@ -281679,16 +281686,16 @@
         "lng": 6.8304819
       },
       "recurring": false,
-      "sourceDescriptionHash": "0b490a7483df0542d92d33f77ea2f6d8de1d333a23998bd68164484efad535ed"
+      "sourceDescriptionHash": "bdcbeddf0d0393c670f59edebe10f032890661359f9cfe8cdd92308847a9088a"
     },
     {
       "id": "guidle:APqisRy",
       "title": "Racines profondes, horizons infinis",
       "titleByLocale": {
         "it": "Racines profondes, horizons infinis",
-        "en": "Deep roots, infinite horizons",
-        "de": "Tiefe Wurzeln, unendliche Horizonte",
-        "fr": "Racines profondes, horizons sans fin"
+        "en": "Racines profondes, horizons infinis",
+        "de": "Racines profondes, horizons infinis",
+        "fr": "Racines profondes, horizons infinis"
       },
       "startDate": "2027-03-27",
       "endDate": "2027-03-27",
@@ -281703,16 +281710,16 @@
         "lng": 6.8143698
       },
       "recurring": false,
-      "sourceDescriptionHash": "7d90b976831b0e367710f6874192f0245d98c3c984d427f18d16dcafabe49cc9"
+      "sourceDescriptionHash": "ffe5eb53cc330b12b6a93a142c07bfa5cc683eb9de16c81e8d3cfbe0ecfb8351"
     },
     {
       "id": "guidle:A6Amb1s",
       "title": "Mystère dans la ruche horlogère : à la recherche de la reine disparue",
       "titleByLocale": {
         "it": "Mystère dans la ruche horlogère : à la recherche de la reine disparue",
-        "en": "Mystery in the watchmaking hive: in search of the missing queen",
-        "de": "Mystère dans la ruche horlogère: à la recherche de la reine disparue",
-        "fr": "Mystère dans la ruche de l'horloger : à la recherche de la reine disparue"
+        "en": "Mystère dans la ruche horlogère : à la recherche de la reine disparue",
+        "de": "Mystère dans la ruche horlogère : à la recherche de la reine disparue",
+        "fr": "Mystère dans la ruche horlogère : à la recherche de la reine disparue"
       },
       "startDate": "2027-01-30",
       "endDate": "2027-01-30",
@@ -281727,16 +281734,16 @@
         "lng": 6.8147741
       },
       "recurring": false,
-      "sourceDescriptionHash": "b1a0adc6e4dc539b7cacf29d183d91dc1fbfa667d32da027bfce357b7d20fe4c"
+      "sourceDescriptionHash": "e73941053918ed736d5f4f288dead36737f67f527910416a2ce68ad1136146a6"
     },
     {
       "id": "guidle:A66ixY3",
       "title": "Fortuna Ehrenfeld - Solo am Klavier",
       "titleByLocale": {
         "it": "Fortuna Ehrenfeld - Solo am Klavier",
-        "en": "Fortuna Ehrenfeld – Solo am Klavier",
-        "de": "Fortuna Ehrenfeld – Solo am Klavier",
-        "fr": "Fortuna Ehrenfeld – Solo am Klavier"
+        "en": "Fortuna Ehrenfeld - Solo am Klavier",
+        "de": "Fortuna Ehrenfeld - Solo am Klavier",
+        "fr": "Fortuna Ehrenfeld - Solo am Klavier"
       },
       "startDate": "2027-11-25",
       "endDate": "2027-11-25",
@@ -281776,16 +281783,16 @@
           "name": "Romy Hausmann"
         }
       ],
-      "sourceDescriptionHash": "9bfdec0c6d3adc7af43e90c66564e99a5057505abc77f8dca17f22de0533cdc6"
+      "sourceDescriptionHash": "0620002c2d02d39678e9a467183f744dcb20d6bb5194b91dd2891017f1fbe617"
     },
     {
       "id": "guidle:AJq5vR8",
       "title": "La Veilleuse",
       "titleByLocale": {
         "it": "La Veilleuse",
-        "en": "The night light",
-        "de": "Das Nachtlicht",
-        "fr": "La lumière de nuit"
+        "en": "La Veilleuse",
+        "de": "La Veilleuse",
+        "fr": "La Veilleuse"
       },
       "startDate": "2027-10-22",
       "endDate": "2027-10-22",
@@ -281800,16 +281807,16 @@
         "lng": 6.8148021
       },
       "recurring": false,
-      "sourceDescriptionHash": "d6a4f2f9915f75cdca5c62772ebfcd90e7005cd3aa032305c5d8193885c9fbca"
+      "sourceDescriptionHash": "b5d5e54ece91505d24ef5ec7073d6c04454d5dbb23d8f96ab444dc0d46393ea7"
     },
     {
       "id": "guidle:AeLUXMt",
       "title": "Les Amplitudes Maja S.K.Ratkje",
       "titleByLocale": {
         "it": "Les Amplitudes Maja S.K.Ratkje",
-        "en": "Les Amplitudes Maja S.K. Ratkje",
-        "de": "Les Amplitudes – Maja S.K. Ratkje",
-        "fr": "Les Amplitudes Maja S.K. Ratkje"
+        "en": "Les Amplitudes Maja S.K.Ratkje",
+        "de": "Les Amplitudes Maja S.K.Ratkje",
+        "fr": "Les Amplitudes Maja S.K.Ratkje"
       },
       "startDate": "2027-04-24",
       "endDate": "2027-04-24",
@@ -281827,7 +281834,7 @@
       "performer": {
         "name": "Maja S"
       },
-      "sourceDescriptionHash": "4fbfc88cacb43d4b56872a1bfd6ec17417609a69daade371901ca668be32abc5"
+      "sourceDescriptionHash": "490111dfe6bd2a3b16a62358c413b39191ada5ee33720a6f074db413fe5447b3"
     },
     {
       "id": "guidle:AEs8FBQ",
@@ -281835,8 +281842,8 @@
       "titleByLocale": {
         "it": "BUBBLE GUM PARADISE",
         "en": "BUBBLE GUM PARADISE",
-        "de": "BUBBLEGUM PARADISE",
-        "fr": "LE PARADIS DU BUBBLE-GUM"
+        "de": "BUBBLE GUM PARADISE",
+        "fr": "BUBBLE GUM PARADISE"
       },
       "startDate": "2027-06-16",
       "endDate": "2027-06-16",
@@ -281851,16 +281858,16 @@
         "lng": 6.8310948
       },
       "recurring": false,
-      "sourceDescriptionHash": "b147ebfdde84d3e2a642099e7f993cec92a10a78e4f0e9c32f1fe6ca0a8c7fc0"
+      "sourceDescriptionHash": "52601d074b78865edc49f8fc162cc64a78bb01a2ea65151d63aa0c5a0501d9e7"
     },
     {
       "id": "guidle:AmLsW3p",
       "title": "Rêver pour de vrai",
       "titleByLocale": {
         "it": "Rêver pour de vrai",
-        "en": "Dreaming for real",
-        "de": "Wirklich träumen",
-        "fr": "Rever pour de vrai"
+        "en": "Rêver pour de vrai",
+        "de": "Rêver pour de vrai",
+        "fr": "Rêver pour de vrai"
       },
       "startDate": "2027-01-02",
       "endDate": "2027-01-02",
@@ -281875,7 +281882,7 @@
         "lng": 6.8148021
       },
       "recurring": false,
-      "sourceDescriptionHash": "64d7b4b60633492a54664ec5dd691f9ab938b66dfe34dc6f2cf765e6f65180b9"
+      "sourceDescriptionHash": "8c6a35f8cc7a6e16e8269603712f05a297b3ff5484a17928700b58f00c6a39c7"
     },
     {
       "id": "guidle:AfADyVi",
@@ -282336,7 +282343,14 @@
         "lng": 7.2252054
       },
       "recurring": false,
-      "sourceDescriptionHash": "54d92c29eef3a2dff324e86be2df26db5203b16f4c66ac69e3a9c50b9d91289f"
+      "sourceDescriptionHash": "54d92c29eef3a2dff324e86be2df26db5203b16f4c66ac69e3a9c50b9d91289f",
+      "previousRoutes": [
+        {
+          "canton": "VS",
+          "comune": "Riddes",
+          "slug": "los-sara-fontan-es-2027-11-20-2"
+        }
+      ]
     },
     {
       "id": "guidle:ADMWBw2",
@@ -282426,8 +282440,8 @@
         "de": "Sonderausstellung 100 Jahre Jaguar & Emil Frey",
         "fr": "Sonderausstellung 100 Jahre Jaguar & Emil Frey"
       },
-      "startDate": "2026-12-23",
-      "endDate": "2026-12-23",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
       "category": "Trasporti / Veicoli",
       "comune": "Safenwil",
       "canton": "AG",
@@ -282446,7 +282460,14 @@
         "lng": 7.986
       },
       "recurring": false,
-      "sourceDescriptionHash": "16082dec07cfa845bdffac6fd5a2c238619698315136be77b6eac7e361a700a9"
+      "sourceDescriptionHash": "16082dec07cfa845bdffac6fd5a2c238619698315136be77b6eac7e361a700a9",
+      "previousRoutes": [
+        {
+          "canton": "AG",
+          "comune": "Safenwil",
+          "slug": "sonderausstellung-100-jahre-jaguar-emil-frey-2026-12-23"
+        }
+      ]
     },
     {
       "id": "guidle:AaXqJ82",
@@ -282929,8 +282950,8 @@
         "de": "Fotoforum Zug: Benjamin Manser - “Toblerones”",
         "fr": "Fotoforum Zug: Benjamin Manser - “Toblerones”"
       },
-      "startDate": "2026-12-23",
-      "endDate": "2026-12-23",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
       "category": "Architettura / Design",
       "comune": "Zug",
       "canton": "ZG",
@@ -282949,7 +282970,14 @@
         "lng": 8.5314882
       },
       "recurring": false,
-      "sourceDescriptionHash": "947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468"
+      "sourceDescriptionHash": "947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468",
+      "previousRoutes": [
+        {
+          "canton": "ZG",
+          "comune": "Zug",
+          "slug": "fotoforum-zug-benjamin-manser-toblerones-2026-12-23"
+        }
+      ]
     },
     {
       "id": "guidle:AR47QHp",
@@ -282960,8 +282988,8 @@
         "de": "Hands-on",
         "fr": "Hands-on"
       },
-      "startDate": "2026-12-23",
-      "endDate": "2026-12-23",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
       "startTime": "10:00",
       "category": "Uomo / Società",
       "comune": "Winterthur",
@@ -283001,7 +283029,14 @@
           "name": "Händen"
         }
       ],
-      "sourceDescriptionHash": "94d82667471ac5717a5aa6a2de46c15556d1205e71d542a106e59c3c57939b0e"
+      "sourceDescriptionHash": "94d82667471ac5717a5aa6a2de46c15556d1205e71d542a106e59c3c57939b0e",
+      "previousRoutes": [
+        {
+          "canton": "ZH",
+          "comune": "Winterthur",
+          "slug": "hands-on-2026-12-23"
+        }
+      ]
     },
     {
       "id": "guidle:AZNeWDU",
@@ -283172,8 +283207,8 @@
         "de": "Exposition \"30 ans au cœur du temps\"",
         "fr": "Exposition \"30 ans au cœur du temps\""
       },
-      "startDate": "2026-12-23",
-      "endDate": "2026-12-23",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
       "startTime": "10:00",
       "category": "Artigianato / Gioielli / Orologi / Moda",
       "canton": "VD",
@@ -283185,7 +283220,14 @@
         "lng": 6.2273938
       },
       "recurring": false,
-      "sourceDescriptionHash": "374fceccf9307024a37383d6baa81673d897f85fec2236cf1f7c99e959b7bd0b"
+      "sourceDescriptionHash": "374fceccf9307024a37383d6baa81673d897f85fec2236cf1f7c99e959b7bd0b",
+      "previousRoutes": [
+        {
+          "canton": "VD",
+          "comune": "__other-events__",
+          "slug": "exposition-30-ans-au-c-ur-du-temps-2026-12-23"
+        }
+      ]
     },
     {
       "id": "guidle:AiPZdre",
@@ -284481,6 +284523,372 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "0a2d701016db36e649f041d13bdd0c3285279429ee3ee8a83227cfa7f73fbbd6"
+    },
+    {
+      "id": "guidle:ATFt9Un",
+      "title": "Krippenausstellung – Weihnachten",
+      "titleByLocale": {
+        "it": "Mostra dei presepi - Natale",
+        "en": "Nativity Scene Exhibition - Christmas",
+        "de": "Ausstellung von Weihnachtskrippen – Weihnachten",
+        "fr": "Exposition de crèches - Noël"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "category": "Artigianato / Gioielli / Orologi / Moda",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/vevey/nativity-scene-exhibition-christmas_ATFt9Un",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "geo": {
+        "lat": 46.4599855,
+        "lng": 6.8436908
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "460f2c7c649c04f23342092e8cd2019acce0af685cc539cef9e2ef0528281ff6"
+    },
+    {
+      "id": "guidle:AQTGwNG",
+      "title": "GROCK – Eine Legende lebt!",
+      "titleByLocale": {
+        "it": "GROCK – Eine Legende lebt!",
+        "en": "GROCK – A legend lives on!",
+        "de": "GROCK-eine Legende lebt!",
+        "fr": "GROCK – Une légende vit !"
+      },
+      "startDate": "2027-11-14",
+      "endDate": "2027-11-14",
+      "startTime": "18:00",
+      "category": "Altri eventi",
+      "venue": "Theater Duo Fischbach",
+      "comune": "Fischbach",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/kuessnacht-am-rigi/grock-eine-legende-lebt_AQTGwNG",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 2,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Kelmattstrasse 22",
+        "postalCode": "6403"
+      },
+      "geo": {
+        "lat": 47.083306,
+        "lng": 8.4378849
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Madlaina Küng"
+        },
+        {
+          "name": "Wort"
+        },
+        {
+          "name": "Unterhaltung"
+        }
+      ],
+      "sourceDescriptionHash": "4876e3918f76351984799921c73117e84ee845d01fcc5b7cfc2ce62d78662b86"
+    },
+    {
+      "id": "guidle:A32jm7j",
+      "title": "Pablo Mira",
+      "titleByLocale": {
+        "it": "Pablo Mira",
+        "en": "Pablo Mira",
+        "de": "Pablo Mira",
+        "fr": "Pablo Mira"
+      },
+      "startDate": "2028-01-22",
+      "endDate": "2028-01-22",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Palais de Beaulieu",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/lausanne/pablo-mira_A32jm7j",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 49.1,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Avenue Bergières 10",
+        "postalCode": "1004"
+      },
+      "geo": {
+        "lat": 46.5293402,
+        "lng": 6.623266
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6d6402071b9145b36dabc2f7776e35beb68e5f48a47f42b9366e05fdee4851ac"
+    },
+    {
+      "id": "guidle:AEYq5qG",
+      "title": "Magie und Design",
+      "titleByLocale": {
+        "it": "Magia e design",
+        "en": "Magic and Design",
+        "de": "Magie und Design",
+        "fr": "Magie et Design"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "10:00",
+      "category": "Architettura / Design",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/lausanne/magie-und-design_AEYq5qG",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.5181385,
+        "lng": 6.6241706
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "323608b1d3eb8710b951905e48922cca2d660993cb195c03a4d542ccf7532d32"
+    },
+    {
+      "id": "guidle:Aa1Dhvh",
+      "title": "Mit Volldampf voraus: PBZ-Express",
+      "titleByLocale": {
+        "it": "Mit Volldampf voraus: PBZ-Express",
+        "en": "Full steam ahead: PBZ-Express",
+        "de": "Mit voller Betonung voraus: PBZ-Express",
+        "fr": "Plein gaz : PBZ-Express"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "16:00",
+      "category": "Trasporti / Veicoli",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/kleinkunst/zuerich/mit-volldampf-voraus-kamishibai-und-imbiss_Aa1Dhvh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.39458,
+        "lng": 8.5426831
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d46db986e24e8f2e3245f2514e38d818e1339db301e073a7ff356a8736166ea7"
+    },
+    {
+      "id": "guidle:AxNh5ej",
+      "title": "ZUHAUSE - UNTERWEGS - SCHIFFERLEBEN",
+      "titleByLocale": {
+        "it": "A CASA - IN VIAGGIO - LA VITA SU UNA BARCA",
+        "en": "AT HOME - ON THE GO - LIFE ON A BOAT",
+        "de": "ZU HAUSE – UNTERWEGS – DAS LEBEN AUF EINEM BOOT",
+        "fr": "À LA MAISON - EN VOYAGE - LA VIE À BORD"
+      },
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "startTime": "10:00",
+      "category": "Storia",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/evenementen/dit-en-dat/basel/thuis-onderweg-het-leven-op-een-schip_AxNh5ej",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.582757,
+        "lng": 7.5894999
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0e31e257e132890cd6397cba16b622b75fb1f83df3fcca983ad9ba45eed3127a"
+    },
+    {
+      "id": "guidle:AXW9Jmm",
+      "title": "Timothé Poissonnet \"Wasabi Gingembre\"",
+      "titleByLocale": {
+        "it": "Timothé Poissonnet \"Wasabi Gingembre\"",
+        "en": "Timothé Poissonnet “Wasabi Gingembre”",
+        "de": "Timothé Poissonnet „Wasabi Gingembre“",
+        "fr": "Timothé Poissonnet « Wasabi Gingembre »"
+      },
+      "startDate": "2027-12-18",
+      "endDate": "2027-12-18",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Théâtre du Martolet",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-maurice/timothe-poissonnet-wasabi-gingembre_AXW9Jmm",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-10-05T12:55:16+02:00",
+        "url": "https://infomaniak.events/fr-ch/culture-et-spectacles/timothe-poissonet-wasabi-gingembre/da7c27f1-6b24-4138-ad9b-bdc105352ca7/events/400724",
+        "amount": 45,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "booking-page"
+      },
+      "address": {
+        "street": "Rue Charles-Emmanuel de Rivaz",
+        "postalCode": "1890"
+      },
+      "geo": {
+        "lat": 46.2177797,
+        "lng": 7.0030302
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0c1583f81bef3114253872bb6d90b1a3950da312e81f4424351e9b488b808f72"
+    },
+    {
+      "id": "guidle:AkehNnA",
+      "title": "Mahé \"S'installe\"",
+      "titleByLocale": {
+        "it": "Mahé \"S'installe\"",
+        "en": "Mahé “S'installe”",
+        "de": "Mahé „S'installe“",
+        "fr": "Mahé « S’installe »"
+      },
+      "startDate": "2028-02-12",
+      "endDate": "2028-02-12",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Théâtre du Martolet",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/events/this-that/st-maurice/mahe-sinstalle_AkehNnA",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "availability": "https://schema.org/InStock",
+        "validFrom": "2026-10-05T10:59:59+02:00",
+        "url": "https://infomaniak.events/fr-ch/culture-et-spectacles/mahe-sinstalle/e00b9142-db85-479f-86a0-b1b613d284da/events/400715",
+        "amount": 55,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "booking-page"
+      },
+      "address": {
+        "street": "Rue Charles-Emmanuel de Rivaz",
+        "postalCode": "1890"
+      },
+      "geo": {
+        "lat": 46.2177797,
+        "lng": 7.0030302
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "131ba1f1b56ca6deb694e28d73883579ab59cb0f8fcebb6a547b05aeec0a4ec2"
+    },
+    {
+      "id": "guidle:A34LDSy",
+      "title": "Salon Art Ô Féminin",
+      "titleByLocale": {
+        "it": "Salon Art Ô Féminin",
+        "en": "Art Ô Féminin Fair",
+        "de": "Art Ô Féminin Messe",
+        "fr": "Foire Art Ô Féminin"
+      },
+      "startDate": "2027-03-19",
+      "endDate": "2027-03-19",
+      "category": "Altra esposizione (importata)",
+      "comune": "La Chaux-de-Fonds",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/la-chaux-de-fonds/salon-art-o-feminin_A34LDSy",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.0997532,
+        "lng": 6.8231602
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2962365f109b42a74ea7a0e4efd87c11c25cc41e56173fc4456b9c2ff11ed468"
+    },
+    {
+      "id": "guidle:AuYDB7B",
+      "title": "Stärnesinge",
+      "titleByLocale": {
+        "it": "Stärnesinge",
+        "en": "Stnes",
+        "de": "St. ①rnesinge",
+        "fr": "Starnesinge"
+      },
+      "startDate": "2027-12-04",
+      "endDate": "2027-12-04",
+      "startTime": "07:00",
+      "category": "Altri eventi",
+      "venue": "Atelier",
+      "comune": "Laupen",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/laupen-be/staernesinge_AuYDB7B",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "address": {
+        "street": "Kreuzplatz 2",
+        "postalCode": "3177"
+      },
+      "geo": {
+        "lat": 46.9026038,
+        "lng": 7.2399353
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fb894285776be15a4780eca47861407feb96e7f32251b93050f9836224f77899"
+    },
+    {
+      "id": "guidle:AikfWfh",
+      "title": "Echos d’Afrique",
+      "titleByLocale": {
+        "it": "Echos d’Afrique",
+        "en": "Echoes of Africa",
+        "de": "Echoes of Africa",
+        "fr": "Échos de l'Afrique"
+      },
+      "startDate": "2027-02-02",
+      "endDate": "2027-02-02",
+      "category": "Altra esposizione (importata)",
+      "canton": "FR",
+      "url": "https://www.guidle.com/it/evenements/raiffeisen-memberplus/fribourg/echos-dafrique_AikfWfh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.8055338,
+        "lng": 7.1543774
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "253eb5f6be762a3f7de46782ffba1201de10cec929fdabed807984df10e7c1d0"
     }
   ]
 }

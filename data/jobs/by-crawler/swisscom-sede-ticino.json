@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swisscom-sede-ticino",
-  "assembledAt": "2026-12-23T23:14:03.622Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:17:45.812Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Zurich/Senior-SAP-Technology-Consultant_R-0005423-1",
@@ -39,7 +39,7 @@
       "datePosted": "2026-06-02",
       "postedDate": "2026-06-02",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:54.613Z",
+      "crawledAt": "2026-12-24T11:17:37.069Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -76,7 +76,7 @@
       },
       "firstSeenAt": "2026-05-29T00:55:24.315Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -85,7 +85,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
@@ -93,7 +93,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:13:54.613Z",
+      "validThrough": "2027-01-23T11:17:37.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +132,7 @@
       "datePosted": "2026-07-29",
       "postedDate": "2026-07-29",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:54.399Z",
+      "crawledAt": "2026-12-24T11:17:36.853Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -170,7 +170,7 @@
       },
       "firstSeenAt": "2026-05-10T10:58:32.802Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -179,7 +179,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
@@ -187,7 +187,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:13:54.399Z",
+      "validThrough": "2027-01-23T11:17:36.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +226,7 @@
       "datePosted": "2026-09-03",
       "postedDate": "2026-09-03",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:54.185Z",
+      "crawledAt": "2026-12-24T11:17:36.639Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -258,8 +258,8 @@
         ]
       },
       "firstSeenAt": "2026-09-03T13:43:40.656Z",
-      "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -267,8 +267,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 156500,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
@@ -276,7 +276,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:13:54.185Z",
+      "validThrough": "2027-01-23T11:17:36.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -315,7 +315,7 @@
       "datePosted": "2026-09-26",
       "postedDate": "2026-09-26",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:53.971Z",
+      "crawledAt": "2026-12-24T11:17:36.423Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -344,8 +344,8 @@
         ]
       },
       "firstSeenAt": "2026-09-26T14:10:08.553Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -353,8 +353,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
@@ -362,7 +362,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:13:53.971Z",
+      "validThrough": "2027-01-23T11:17:36.423Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -401,7 +401,7 @@
       "datePosted": "2026-10-21",
       "postedDate": "2026-10-21",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:53.756Z",
+      "crawledAt": "2026-12-24T11:17:36.206Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -428,8 +428,8 @@
         ]
       },
       "firstSeenAt": "2026-10-22T09:29:04.132Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -437,8 +437,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
@@ -446,7 +446,7 @@
       "postalCode": "6003",
       "streetAddress": "Lucerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:13:53.756Z",
+      "validThrough": "2027-01-23T11:17:36.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -485,7 +485,7 @@
       "datePosted": "2026-10-23",
       "postedDate": "2026-10-23",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:53.542Z",
+      "crawledAt": "2026-12-24T11:17:35.991Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -512,8 +512,8 @@
         ]
       },
       "firstSeenAt": "2026-10-23T21:25:40.155Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -521,8 +521,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
@@ -530,7 +530,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:13:53.542Z",
+      "validThrough": "2027-01-23T11:17:35.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -569,7 +569,7 @@
       "datePosted": "2026-11-18",
       "postedDate": "2026-11-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:53.322Z",
+      "crawledAt": "2026-12-24T11:17:35.775Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -602,8 +602,8 @@
         "technical-sales-cyber-security-swisscom-zurich-drxanm"
       ],
       "firstSeenAt": "2026-11-18T21:28:52.650Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -611,8 +611,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
@@ -620,7 +620,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:13:53.322Z",
+      "validThrough": "2027-02-16T11:17:35.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -659,7 +659,7 @@
       "datePosted": "2026-08-23",
       "postedDate": "2026-08-23",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:53.102Z",
+      "crawledAt": "2026-12-24T11:17:35.551Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -695,7 +695,7 @@
       ],
       "firstSeenAt": "2026-08-23T21:45:55.333Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -704,7 +704,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
@@ -712,7 +712,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:13:53.102Z",
+      "validThrough": "2027-01-23T11:17:35.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -751,7 +751,7 @@
       "datePosted": "2026-12-01",
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:52.880Z",
+      "crawledAt": "2026-12-24T11:17:35.331Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -778,8 +778,8 @@
         ]
       },
       "firstSeenAt": "2026-10-14T21:22:19.046Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -787,8 +787,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
@@ -796,7 +796,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:13:52.880Z",
+      "validThrough": "2027-03-01T11:17:35.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +835,7 @@
       "datePosted": "2026-10-25",
       "postedDate": "2026-10-25",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:52.647Z",
+      "crawledAt": "2026-12-24T11:17:35.104Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -859,8 +859,8 @@
         "technical-lead-for-iot-gateway-as-a-service-swisscom-zurich-drxbit"
       ],
       "firstSeenAt": "2026-10-25T09:28:39.465Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -868,8 +868,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
@@ -877,7 +877,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:13:52.647Z",
+      "validThrough": "2027-01-23T11:17:35.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -916,7 +916,7 @@
       "datePosted": "2026-11-20",
       "postedDate": "2026-11-20",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:52.432Z",
+      "crawledAt": "2026-12-24T11:17:34.884Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -943,8 +943,8 @@
         ]
       },
       "firstSeenAt": "2026-11-20T22:29:30.956Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -952,8 +952,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -961,7 +961,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva (Genève)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:13:52.432Z",
+      "validThrough": "2027-02-18T11:17:34.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1000,7 +1000,7 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:52.213Z",
+      "crawledAt": "2026-12-24T11:17:34.666Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1027,8 +1027,8 @@
         ]
       },
       "firstSeenAt": "2026-12-19T21:55:18.790Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1036,8 +1036,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
@@ -1045,7 +1045,7 @@
       "postalCode": "2502",
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:13:52.213Z",
+      "validThrough": "2027-03-18T11:17:34.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1084,7 +1084,7 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:51.995Z",
+      "crawledAt": "2026-12-24T11:17:34.449Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1118,8 +1118,8 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:28:06.220Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1127,8 +1127,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -1136,7 +1136,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva (Genève)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:13:51.995Z",
+      "validThrough": "2027-03-18T11:17:34.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1175,7 +1175,7 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:51.775Z",
+      "crawledAt": "2026-12-24T11:17:34.232Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1199,8 +1199,8 @@
         ]
       },
       "firstSeenAt": "2026-12-19T21:55:18.255Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1208,8 +1208,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
@@ -1217,7 +1217,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:13:51.775Z",
+      "validThrough": "2027-03-18T11:17:34.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1256,7 +1256,7 @@
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:51.552Z",
+      "crawledAt": "2026-12-24T11:17:34.015Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -1283,8 +1283,8 @@
         ]
       },
       "firstSeenAt": "2026-12-22T23:05:02.807Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1292,8 +1292,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
@@ -1301,7 +1301,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:13:51.552Z",
+      "validThrough": "2027-03-22T11:17:34.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,33 +1316,31 @@
       "country": "CH",
       "description": "# Full Stack Developer\n\n## Your future starts here\nDu entwickelst moderne Anwendungen und Plattformen mit Fokus auf Backend-Technologien. In einem abwechslungsreichen Umfeld arbeitest du an innovativen Lösungen in den Bereichen AI, IoT, Monitoring und Sicherheit. Du begleitest Projekte End-to-end von der Konzeption bis zum Betrieb und übernimmst hohe technische Eigenverantwortung. Gemeinsam mit einem mittelgrossen Team pflegst du eine starke DevOps-Kultur und kurze Entscheidungswege.\n- Entwicklung und Wartung von Backend-Services und Fullstack-Anwendungen\n- Verantwortung für Architektur, Qualität und Performance\n- Betrieb containerisierter Anwendungen und Orchestrierung\n- Integration von Datenbanken, Messaging und Monitoring\n- Viel Gestaltungsspielraum, enger fachlicher Austausch und End-to-end Verantwortung\n\nDeine Skills\n- Abschluss (ETH/Uni/FH/HF) in Informatik oder gleichwertig\n- Mehrjährige Erfahrung als Fullstack Engineer mit Schwerpunkt Backend in Python und Java, von Vorteil Erfahrung im Frontend, in Datenanalyse und mit ersten AI-Agents\n- Fundierte Praxis in Softwarearchitektur sowie in relationalen und NoSQL Datenbanken, mit Messaging-Systemen und im Netzwerkmonitoring\n- Sicher im Umgang mit Containern, Orchestrierung und kontinuierlicher Integration und Auslieferung\n- Engagiert, eigenverantwortlich und strukturiert\n- Teamfähig, kommunikativ und neugierig\n- Freude an Zusammenarbeit und am Austausch mit der Kundschaft\n- Sehr gutes Deutsch und gutes Englisch; Französisch von Vorteil\n\nWith us, you have the opportunity to work in one of our offices in Switzerland or in your home office. You will come into contact with agile working methods and the latest technologies. We offer flexible working hours to meet your personal needs. As a Swisscom employee, you can look forward to a variety of attractive benefits that will enrich your work experience. These include a pleasant working environment, financial benefits and exciting opportunities for professional development. Discover your Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
       "descriptionByLocale": {
-        "de": "# Full Stack Developer\n\n## Your future starts here\nDu entwickelst moderne Anwendungen und Plattformen mit Fokus auf Backend-Technologien. In einem abwechslungsreichen Umfeld arbeitest du an innovativen Lösungen in den Bereichen AI, IoT, Monitoring und Sicherheit. Du begleitest Projekte End-to-end von der Konzeption bis zum Betrieb und übernimmst hohe technische Eigenverantwortung. Gemeinsam mit einem mittelgrossen Team pflegst du eine starke DevOps-Kultur und kurze Entscheidungswege.\n- Entwicklung und Wartung von Backend-Services und Fullstack-Anwendungen\n- Verantwortung für Architektur, Qualität und Performance\n- Betrieb containerisierter Anwendungen und Orchestrierung\n- Integration von Datenbanken, Messaging und Monitoring\n- Viel Gestaltungsspielraum, enger fachlicher Austausch und End-to-end Verantwortung\n\nDeine Skills\n- Abschluss (ETH/Uni/FH/HF) in Informatik oder gleichwertig\n- Mehrjährige Erfahrung als Fullstack Engineer mit Schwerpunkt Backend in Python und Java, von Vorteil Erfahrung im Frontend, in Datenanalyse und mit ersten AI-Agents\n- Fundierte Praxis in Softwarearchitektur sowie in relationalen und NoSQL Datenbanken, mit Messaging-Systemen und im Netzwerkmonitoring\n- Sicher im Umgang mit Containern, Orchestrierung und kontinuierlicher Integration und Auslieferung\n- Engagiert, eigenverantwortlich und strukturiert\n- Teamfähig, kommunikativ und neugierig\n- Freude an Zusammenarbeit und am Austausch mit der Kundschaft\n- Sehr gutes Deutsch und gutes Englisch; Französisch von Vorteil\n\nWith us, you have the opportunity to work in one of our offices in Switzerland or in your home office. You will come into contact with agile working methods and the latest technologies. We offer flexible working hours to meet your personal needs. As a Swisscom employee, you can look forward to a variety of attractive benefits that will enrich your work experience. These include a pleasant working environment, financial benefits and exciting opportunities for professional development. Discover your Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
         "it": "# Sviluppatore stack completo\n\n## Il tuo futuro inizia qui\nSviluppi applicazioni e piattaforme moderne con un focus sulle tecnologie backend. In un ambiente variegato, lavorerai su soluzioni innovative nelle aree di AI, IoT, monitoraggio e sicurezza. Accompagnate progetti end-to-end dal concepimento al funzionamento e assumete alta responsabilità tecnica. Insieme a un team di medie dimensioni, si mantiene una forte cultura DevOps e brevi percorsi decisionali.\n- Sviluppo e manutenzione di servizi backend e applicazioni fullstack\n- Responsabilità per architettura, qualità e prestazioni\n- Operazione di applicazioni containerizzate e orchestrazione\n- Integrazione di database, messaggistica e monitoraggio\n- Un sacco di strada creativa, scambio professionale chiuso e responsabilità end-to-end\n\nLe tue competenze\n- Laurea (ETH/Uni/FH/HF) in informatica o equivalente\n- Diversi anni di esperienza come ingegnere fullstack con un focus su backend in Python e Java, esperienza vantaggiosa in frontend, analisi dei dati e con i primi agenti AI\n- Pratica sonora nell'architettura del software così come in database relazionali e NoSQL, sistemi di messaggistica e monitoraggio della rete\n- Gestione sicura di contenitori, orchestrazione e continua integrazione e consegna\n- Engaged, autoresponsabile e strutturato\n- Team pronto, comunicativo e curioso\n- Gioia di cooperazione e scambio con i clienti\n- Ottimo tedesco e buon inglese; vantaggio francese\n\nCon noi, avete la possibilità di lavorare in uno dei nostri uffici in Svizzera o nel vostro ufficio. Verrete a contatto con metodi di lavoro agili e le ultime tecnologie. Offriamo orari di lavoro flessibili per soddisfare le vostre esigenze personali. In qualità di dipendente di Swisscom, puoi aspettarti una serie di benefici interessanti che arricchiranno la tua esperienza lavorativa. Questi includono un ambiente di lavoro piacevole, benefici finanziari e interessanti opportunità di sviluppo professionale. Scopri i tuoi vantaggi.\n\n## E' compatibile? Applica ora.\n\n## Scopri le tue possibilità\n\n## Domande?\nQui troverete le risposte alle domande più importanti e frequenti.\nA tutte le agenzie di reclutamento: Swisscom non accetta i CV dell'agenzia. Si prega di non inoltrare i CV all'alias del nostro lavoro, ai dipendenti di Swisscom o a qualsiasi altra sede organizzativa. Swisscom non è responsabile per eventuali spese relative ai CV non richiesti.\n\n## Persona di contatto\n\n## La tua base",
         "en": "# Full stack developer\n\n## Your future starts here\nYou develop modern applications and platforms with a focus on backend technologies. In a varied environment, you will work on innovative solutions in the areas of AI, IoT, monitoring and security. You accompany projects end-to-end from conception to operation and assume high technical responsibility. Together with a medium-sized team, you maintain a strong DevOps culture and short decision-making paths.\n- Development and maintenance of backend services and fullstack applications\n- Responsibility for architecture, quality and performance\n- Operation of containerized applications and orchestration\n- Integration of databases, messaging and monitoring\n- Plenty of creative leeway, close professional exchange and end-to-end responsibility\n\nYour skills\n- Degree (ETH/Uni/FH/HF) in computer science or equivalent\n- Several years of experience as a fullstack engineer with a focus on backend in Python and Java, advantageous experience in frontend, data analysis and with first AI agents\n- Sound practice in software architecture as well as in relational and NoSQL databases, messaging systems and network monitoring\n- Safe handling of containers, orchestration and continuous integration and delivery\n- Engaged, self-responsible and structured\n- Team-ready, communicative and curious\n- Joy of cooperation and exchange with customers\n- Very good German and good English; French advantage\n\nWith us, you have the opportunity to work in one of our offices in Switzerland or in your home office. You will come into contact with agile working methods and the latest technologies. We offer flexible working hours to meet your personal needs. As a Swisscom employee, you can look forward to a variety of attractive benefits that will enrich your work experience. These include a pleasant working environment, financial benefits and exciting opportunities for professional development. Discover your benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
+        "de": "# Full Stack Developer\n\n## Your future starts here\nDu entwickelst moderne Anwendungen und Plattformen mit Fokus auf Backend-Technologien. In einem abwechslungsreichen Umfeld arbeitest du an innovativen Lösungen in den Bereichen AI, IoT, Monitoring und Sicherheit. Du begleitest Projekte End-to-end von der Konzeption bis zum Betrieb und übernimmst hohe technische Eigenverantwortung. Gemeinsam mit einem mittelgrossen Team pflegst du eine starke DevOps-Kultur und kurze Entscheidungswege.\n- Entwicklung und Wartung von Backend-Services und Fullstack-Anwendungen\n- Verantwortung für Architektur, Qualität und Performance\n- Betrieb containerisierter Anwendungen und Orchestrierung\n- Integration von Datenbanken, Messaging und Monitoring\n- Viel Gestaltungsspielraum, enger fachlicher Austausch und End-to-end Verantwortung\n\nDeine Skills\n- Abschluss (ETH/Uni/FH/HF) in Informatik oder gleichwertig\n- Mehrjährige Erfahrung als Fullstack Engineer mit Schwerpunkt Backend in Python und Java, von Vorteil Erfahrung im Frontend, in Datenanalyse und mit ersten AI-Agents\n- Fundierte Praxis in Softwarearchitektur sowie in relationalen und NoSQL Datenbanken, mit Messaging-Systemen und im Netzwerkmonitoring\n- Sicher im Umgang mit Containern, Orchestrierung und kontinuierlicher Integration und Auslieferung\n- Engagiert, eigenverantwortlich und strukturiert\n- Teamfähig, kommunikativ und neugierig\n- Freude an Zusammenarbeit und am Austausch mit der Kundschaft\n- Sehr gutes Deutsch und gutes Englisch; Französisch von Vorteil\n\nWith us, you have the opportunity to work in one of our offices in Switzerland or in your home office. You will come into contact with agile working methods and the latest technologies. We offer flexible working hours to meet your personal needs. As a Swisscom employee, you can look forward to a variety of attractive benefits that will enrich your work experience. These include a pleasant working environment, financial benefits and exciting opportunities for professional development. Discover your Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
         "fr": "# Développeur de pile complète\n\n## Votre avenir commence ici\nVous développez des applications et des plateformes modernes en mettant l'accent sur les technologies de référence. Dans un environnement varié, vous travaillerez sur des solutions innovantes dans les domaines de l'IA, IoT, de la surveillance et de la sécurité. Vous accompagnez les projets de bout en bout de la conception à l'exploitation et assumez une haute responsabilité technique. Avec une équipe de taille moyenne, vous maintenez une forte culture DevOps et de courtes voies de décision.\n- Développement et maintenance des services de backend et des applications fullstack\n- Responsabilité en matière d'architecture, de qualité et de performance\n- Fonctionnement des applications conteneurisées et orchestration\n- Intégration des bases de données, messagerie et surveillance\n- Beaucoup de marge de manœuvre créative, des échanges professionnels étroits et la responsabilité de bout en bout\n\nVos compétences\n- Diplôme (ETH/Uni/FH/HF) en informatique ou équivalent\n- Plusieurs années d'expérience en tant qu'ingénieur fullstack avec un accent sur le backend en Python et Java, expérience avantageuse en frontend, analyse de données et avec les premiers agents d'IA\n- Bonne pratique dans l'architecture logicielle ainsi que dans les bases de données relationnelles et NoSQL, les systèmes de messagerie et la surveillance du réseau\n- Manipulation sécuritaire des conteneurs, orchestration et intégration et livraison continue\n- Engagement, responsabilité et structure\n- Prêt pour l'équipe, communicatif et curieux\n- Joy de coopération et d'échange avec les clients\n- Très bon allemand et bon anglais; avantage français\n\nAvec nous, vous avez la possibilité de travailler dans l'un de nos bureaux en Suisse ou dans votre bureau à domicile. Vous entrerez en contact avec les méthodes de travail agiles et les dernières technologies. Nous offrons des horaires de travail flexibles pour répondre à vos besoins personnels. En tant qu'employé de Swisscom, vous pouvez vous attendre à une variété d'avantages attrayants qui enrichiront votre expérience de travail. Il s'agit notamment d'un environnement de travail agréable, d'avantages financiers et de possibilités intéressantes de perfectionnement professionnel. Découvrez vos avantages.\n\n## C'est une correspondance ? Demande maintenant.\n\n## Découvrez vos possibilités\n\n## Des questions ?\nVous trouverez ici des réponses aux questions les plus importantes et fréquemment posées.\nÀ toutes les agences de recrutement : Swisscom n'accepte pas les CV de l'agence. Veuillez ne pas envoyer de CV à notre pseudonyme, aux employés de Swisscom ou à tout autre lieu d'organisation. Swisscom n'est pas responsable des frais liés aux CV non sollicités.\n\n## Personne à contacter\n\n## Votre base"
       },
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "titleByLocale": {
-        "it": "Full Stack Developer",
+        "it": "Full Stack Sviluppatore",
         "en": "Full Stack Developer",
-        "de": "Full Stack Entwickler",
+        "de": "Full Stack Developer",
         "fr": "Full Stack Développeur"
       },
       "slug": "full-stack-developer-swisscom-bern-qs4t23",
       "slugByLocale": {
         "it": "full-stack-developer-swisscom-bern-qs4t23",
         "en": "full-stack-developer-swisscom-bern-qs4t23",
-        "de": "full-stack-developer-swisscom-bern-qs4t23",
-        "fr": "full-stack-developer-swisscom-bern-qs4t23"
+        "de": "full-stack-entwickler-swisscom-bern",
+        "fr": "full-stack-developpeur-swisscom-bern"
       },
       "category": "technology",
       "datePosted": "2026-12-23",
       "postedDate": "2026-12-23",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:13:51.327Z",
+      "crawledAt": "2026-12-24T11:17:33.793Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1354,8 +1352,21 @@
       "sourceLang": "de",
       "jobReqId": "R-0006394",
       "id": "swisscom-sede-ticino-55967c3c41bf",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "previousSlugsByLocale": {
+        "de": [
+          "full-stack-developer-swisscom-bern-qs4t23"
+        ],
+        "fr": [
+          "full-stack-developer-swisscom-bern-qs4t23"
+        ]
+      },
+      "previousSlugs": [
+        "full-stack-developer-swisscom-bern-qs4t23"
+      ],
+      "firstSeenAt": "2026-10-01T21:24:18.263Z",
+      "needsRetranslation": true,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1363,8 +1374,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
@@ -1372,9 +1383,8 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T23:13:51.327Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-01T21:24:18.263Z"
+      "validThrough": "2027-03-23T11:17:33.793Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Zurich/DevOps-Engineer-Kubernetes---Managed-Services_R-0006090-1",
@@ -1439,8 +1449,8 @@
         ]
       },
       "firstSeenAt": "2026-12-18T14:42:19.414Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1448,8 +1458,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
@@ -1522,8 +1532,8 @@
         ]
       },
       "firstSeenAt": "2026-12-18T14:42:18.882Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1531,8 +1541,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },

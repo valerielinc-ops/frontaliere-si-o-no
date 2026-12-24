@@ -41,10 +41,9 @@ const MAX_ERRORS = 60;
 // lever `scripts/audit-spa-bundle-injection.mjs` (#5432) already proved.
 //
 // PURE I/O SCHEDULING — COVERAGE AND VERDICT ARE UNCHANGED:
-//   • same file set: every entry whose stat() (which follows symlinks, as the
-//     old statSync did) is a regular file named *.html, at any depth, no
-//     directory skipped; unreadable directories/entries/files are skipped
-//     exactly as before;
+//   • same file set: every regular file named *.html, at any depth, with
+//     symlinks followed as the old statSync did and no directory skipped;
+//     unreadable directories/entries/files are skipped exactly as before;
 //   • same counters and the same per-posting checks;
 //   • same OUTPUT ORDER: each file carries its position in the sequential
 //     depth-first walk (the index path of its readdir entries), and failures
@@ -82,7 +81,7 @@ async function scanHtml(root, onFile) {
   const visitDir = async (dir, order) => {
     let entries;
     try {
-      entries = await limit(() => readdir(dir));
+      entries = await limit(() => readdir(dir, { withFileTypes: true }));
     } catch {
       return;
     }
@@ -90,14 +89,18 @@ async function scanHtml(root, onFile) {
     const BATCH = 256;
     for (let start = 0; start < entries.length; start += BATCH) {
       const slice = entries.slice(start, start + BATCH);
-      await Promise.all(slice.map(async (name, k) => {
-        const full = join(dir, name);
+      await Promise.all(slice.map(async (entry, k) => {
+        const full = join(dir, entry.name);
         const childOrder = [...order, start + k];
-        let st;
-        try {
-          st = await limit(() => stat(full));
-        } catch {
-          return;
+        // The listing already names plain files and directories; only a
+        // symlink (or an entry of unknown type) needs the stat() to follow it.
+        let st = entry;
+        if (!entry.isDirectory() && !entry.isFile()) {
+          try {
+            st = await limit(() => stat(full));
+          } catch {
+            return;
+          }
         }
         if (st.isDirectory()) {
           await visitDir(full, childOrder);

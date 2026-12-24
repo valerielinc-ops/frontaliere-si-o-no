@@ -1,7 +1,7 @@
 {
   "crawlerKey": "richnerstutz-ch",
-  "assembledAt": "2026-12-23T23:34:53.883Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:08:44.282Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "richnerstutz-ch-6bc36da98d81",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "montatore-trice-richnerstutz-ag-5612-villmergen",
         "en": "fitter-richnerstutz-ag-5612-villmergen",
-        "de": "monteur-in-5612-villmergen-richnerstutz-ch-ch",
+        "de": "monteur-in-richnerstutz-ag-villmergen",
         "fr": "monteur-trice-richnerstutz-ag-villmergen"
       },
       "company": "Richnerstutz AG",
@@ -34,7 +34,7 @@
       "url": "https://richnerstutz.ch/jobs/monteur",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:51.394Z",
+      "crawledAt": "2026-12-24T11:08:41.076Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -55,7 +55,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "monteur-in-richnerstutz-ag-villmergen"
+          "monteur-in-5612-villmergen-richnerstutz-ch-ch"
         ],
         "it": [
           "monteur-in-5612-villmergen-richnerstutz-ch-ch"
@@ -68,20 +68,19 @@
         ]
       },
       "previousSlugs": [
-        "monteur-in-5612-villmergen-richnerstutz-ch-ch",
-        "monteur-in-richnerstutz-ag-villmergen"
+        "monteur-in-5612-villmergen-richnerstutz-ch-ch"
       ],
       "firstSeenAt": "2026-11-08T09:38:33.684Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -101,7 +100,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T23:34:51.394Z",
+      "validThrough": "2027-02-06T11:08:41.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +134,7 @@
       "url": "https://richnerstutz.ch/jobs/fachplanerin-raumgestaltung",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:51.393Z",
+      "crawledAt": "2026-12-24T11:08:41.075Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -169,16 +168,16 @@
         ]
       },
       "firstSeenAt": "2026-11-08T09:38:33.683Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -198,7 +197,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T23:34:51.393Z",
+      "validThrough": "2027-02-06T11:08:41.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -232,7 +231,7 @@
       "url": "https://richnerstutz.ch/jobs/projektleiterin-werbetechnik",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:51.391Z",
+      "crawledAt": "2026-12-24T11:08:41.073Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -268,16 +267,16 @@
         ]
       },
       "firstSeenAt": "2026-11-08T09:38:33.675Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -297,7 +296,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T23:34:51.391Z",
+      "validThrough": "2027-02-06T11:08:41.073Z",
       "validThroughSource": "last-observed-window"
     }
   ]

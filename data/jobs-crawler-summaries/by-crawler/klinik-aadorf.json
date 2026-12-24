@@ -1,7 +1,7 @@
 {
   "key": "klinik-aadorf",
   "label": "Klinik Aadorf",
-  "generatedAt": "2026-12-23T23:18:09.397Z",
+  "generatedAt": "2026-12-24T10:32:09.766Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 3622,
-  "avgDurationMs": 3622,
+  "unchangedCount": 0,
+  "durationMs": 3576,
+  "avgDurationMs": 3576,
   "durationHistory": [
-    3622
+    3576
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "klinik-aadorf-f490a0e8048e",
       "slug": "cuoca-cuoco-m-f-d-100-con-un-debole-per-i-dolci-klinik-aadorf-aadorf",
@@ -39,7 +37,7 @@
       "url": "https://jobs.dualoo.com/portal/3ibnwlo9/e87a9272-ac13-437b-8576-83adaf8e4ccc/detail?lang=DE",
       "source": "Klinik Aadorf Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:06.460Z",
+      "crawledAt": "2026-12-24T10:32:06.765Z",
       "addressLocality": "Aadorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -57,8 +55,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/3ibnwlo9/e87a9272-ac13-437b-8576-83adaf8e4ccc/detail?lang=DE",
       "firstSeenAt": "2026-12-04T09:15:14.585Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -73,7 +71,7 @@
       },
       "streetAddress": "Fohrenbergstrasse 23",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T23:18:06.460Z",
+      "validThrough": "2027-03-04T10:32:06.765Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -96,7 +94,7 @@
       "url": "https://jobs.dualoo.com/portal/3ibnwlo9/8216cfc3-8d7e-4f66-9b5b-979dd7655622/detail?lang=DE",
       "source": "Klinik Aadorf Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:06.102Z",
+      "crawledAt": "2026-12-24T10:32:06.420Z",
       "addressLocality": "Aadorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -114,8 +112,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/3ibnwlo9/8216cfc3-8d7e-4f66-9b5b-979dd7655622/detail?lang=DE",
       "firstSeenAt": "2026-06-11T22:55:30.957Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -130,7 +128,7 @@
       },
       "streetAddress": "Fohrenbergstrasse 23",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:18:06.102Z",
+      "validThrough": "2027-01-23T10:32:06.420Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -153,7 +151,7 @@
       "url": "https://jobs.dualoo.com/portal/3ibnwlo9/15caf996-97f7-49a6-a33d-2d226f7f0f7c/detail?lang=DE",
       "source": "Klinik Aadorf Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:18:05.743Z",
+      "crawledAt": "2026-12-24T10:32:06.082Z",
       "addressLocality": "Aadorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -171,8 +169,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/3ibnwlo9/15caf996-97f7-49a6-a33d-2d226f7f0f7c/detail?lang=DE",
       "firstSeenAt": "2026-12-19T01:04:22.994Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -187,7 +185,7 @@
       },
       "streetAddress": "Fohrenbergstrasse 23",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:18:05.743Z",
+      "validThrough": "2027-03-19T10:32:06.082Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -198,5 +196,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

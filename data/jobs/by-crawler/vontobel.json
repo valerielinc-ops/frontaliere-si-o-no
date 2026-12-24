@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vontobel",
-  "assembledAt": "2026-12-23T23:25:22.308Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:09:42.089Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "vontobel-7604724ba14b",
@@ -35,7 +35,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/AML-Application-Engineer_9480",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:17.116Z",
+      "crawledAt": "2026-12-24T11:09:34.029Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -69,23 +69,23 @@
         ]
       },
       "firstSeenAt": "2026-10-07T21:52:01.173Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:17.116Z",
+      "validThrough": "2027-01-23T11:09:34.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -110,7 +110,7 @@
       "description": "Are you ready to shape the future of core banking technology?\n\nBei Vontobel arbeiten wir an den zentralen Plattformen unseres Investmenthauses. Unser Avaloq-Kernbankensystem und die dazugehörigen Kernplattformen bilden das Fundament vieler geschäftskritischer Prozesse. Für unser Team Core System Management suchen wir eine motivierte und technologiebegeisterte Persönlichkeit, welche Verantwortung übernimmt, moderne Automatisierung vorantreibt und den stabilen Betrieb unserer Plattformen sicherstellt.\n\nDabei bist du nicht einfach Teil eines Betriebs-Teams – du gestaltest aktiv die Weiterentwicklung unserer Core-Banking-Landschaft mit.\n\nIhre Aufgaben bei uns\n\n• Du planst, koordinierst und verteilst Releases im Avaloq Core Banking System sowie auf der Container-Plattform (ACPR).\n\n• Du stellst die erfolgreiche Einführung von Changes über alle Umgebungen hinweg sicher – von Development bis Produktion.\n\n• Du übernimmst Verantwortung für die End-of-Period-Verarbeitung in Avaloq.\n\n• Du betreibst, überwachst und optimierst die Avaloq- und ACPR-Plattformen gemeinsam mit internen und externen Partnern.\n\n• Du entwickelst und automatisierst Deployment-, Build- und Release-Prozesse kontinuierlich weiter.\n\n• Du arbeitest mit modernen CI/CD- Methoden und treibst die Standardisierung technischer Abläufe voran.\n\n• Du analysierst technische Incidents und identifizierst nachhaltige Verbesserungsmassnahmen.\n\n• Du arbeitest eng mit Avaloq Spezialisten, Software Engineers, Test Engineers, Service Managern sowie Infrastruktur-Teams zusammen.\n\n• Du bringst eigene Ideen ein und gestaltest die Zukunft unserer Kernbankenplattform aktiv mit.\n\nWas suchen wir?\n\n• Du verfügst über Erfahrung im Betrieb, Engineering oder Release Management geschäftskritischer Applikationen.\n\n• Du interessierst dich für moderne Plattformen, Automatisierung und komplexe technische Zusammenhänge.\n\n• Idealerweise kennst du Avaloq oder möchtest dich in dieses Umfeld einarbeiten.\n\n• Du bringst Erfahrung mit Git sowie CI/CD-Pipelines mit: Idealerweise kennst du GitHub Actions, Jenkins, Bamboo oder vergleichbare Tools.\n\n• Sicherer Umgang mit Unix/Linux-Systemen sowie gute Kenntnisse im Scripting oder der Automatisierung sind von Vorteil.\n\n• Du arbeitest strukturiert, eigenverantwortlich und lösungsorientiert.\n\n• Du kommunizierst adressatengerecht und arbeitest gerne teamübergreifend.\n\n• Sehr gute Deutsch- und Englischkenntnisse runden dein Profil ab.\n\n• Bereitschaft für geplante Wochenendeinsätze und Pikett.\n\n• Du nutzt moderne Automatisierungs- und AI-gestützte Werkzeuge, um Betriebs- und Engineering-Prozesse kontinuierlich weiterzuentwickeln.\n\nWas wir bieten?\n\n• Top-Lage in Düsseldorf oder Zurich mit attraktiven Räumlichkeiten.\n\n• Weiterbildungsmöglichkeiten und Mentoring um Ihre Entwicklung zu fördern.\n\n• Modernste Technologie für Ihren Erfolg und Ihre Karriere.\n\n• Agiles Arbeitsumfeld, das sich in unserem Denken, unseren Arbeitsweisen und unserem gegenseitigen Vertrauen widerspiegelt.\n\n• Flache Hierarchien und Zusammenarbeit auf allen Ebenen.\n\n• Gemeinsamer Teamgeist.\n\n• Spannende Projekte mit der Möglichkeit zur Übernahme von Verantwortung.\n\n• Marktgerechte Entlöhnung (inkl. Bonus) sowie ausgezeichnete Sozialleistungen.\n\n• Auf Wunsch können zusätzlich zehn Tage unbezahlter Urlaub pro Jahr bezogen werde.\n\nWir suchen nach talentierten Menschen und nicht nur nach einem Lebenslauf, der alle Kriterien erfüllt. Auch wenn du nicht alles mitbringst, was wir von dir verlangen, solltest du dich bewerben.\n\nArbeitsort\nDie Position ist derzeit in Zürich angesiedelt. Im Jahr 2030 wird der Arbeitsort nach Baar verlegt, um die Zusammenarbeit mit den wichtigsten Stakeholdern im Business weiter zu stärken.\n\nWarum Vontobel?\nBei Vontobel gestalten Sie eine bessere Zukunft – für unsere Kunden, die Gesellschaft und ihre eigene. Als familiengeführtes, börsennotiertes Unternehmen mit über 2.000 Mitarbeitenden an 28 Standorten weltweit und Hauptsitz in Zürich setzen wir auf langfristiges Denken und Nachhaltigkeit.\nUnser vielfältiges Team schätzt unterschiedliche Perspektiven, und wir suchen Menschen, die in einer dynamischen und sich wandelnden Welt etwas bewegen wollen. Auch wenn Sie nicht alle Kriterien erfüllen, freuen wir uns über Ihre Bewerbung, wenn Sie sich für die Stelle begeistern.\nMöchten Sie Vontobel werden?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity.\nWe value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form .",
       "descriptionByLocale": {
         "it": "Descrizione\nSei pronto a plasmare il futuro della tecnologia di core banking?\n\nIn Vontobel lavoriamo sulle piattaforme centrali della nostra investment house. Il nostro sistema core banking Avaloq e le relative piattaforme core costituiscono la base di molti processi critici per il business. Per il nostro team Core System Management cerchiamo una persona motivata e appassionata di tecnologia che assuma responsabilità, promuova l'automazione moderna e garantisca il funzionamento stabile delle nostre piattaforme.\n\nNon sei semplicemente parte di un team operativo, ma contribuisci attivamente allo sviluppo della nostra landscape di core banking.\n\nLe tue mansioni con noi\n- Pianifichi, coordini e distribuisci i rilasci nel sistema Avaloq Core Banking e sulla piattaforma container (ACPR).\n- Assicuri l'introduzione di Changes con successo su tutti gli ambienti, dallo Sviluppo alla Produzione.\n- Assumi la responsabilità dell'elaborazione di fine periodo in Avaloq.\n- Operi, monitori e ottimizzi le piattaforme Avaloq e ACPR insieme a partner interni ed esterni.\n- Sviluppi e automatizza continuamente i processi di deployment, build e release.\n- Lavori con moderne metodologie CI/CD e promuovi la standardizzazione dei flussi tecnici.\n- Analizzi incidenti tecnici e identifichi misure di miglioramento sostenibili.\n- Collabori strettamente con specialisti Avaloq, Software Engineers, Test Engineers, Service Manager e team di Infrastruttura.\n- Contribuisci con idee proprie e plasma attivamente il futuro della nostra piattaforma di core banking.\n\nCosa cerchiamo?\n- Hai esperienza nell'operatività, nell'ingegneria o nella gestione dei rilasci di applicazioni critiche per il business.\n- Sei interessato a piattaforme moderne, automazione e complessi contesti tecnici.\n- Idealmente conosci Avaloq o desideri familiarizzare con questo ambiente.\n- Hai esperienza con Git e pipeline CI/CD: idealmente conosci GitHub Actions, Jenkins, Bamboo o strumenti comparabili.\n- La conoscenza sicura dei sistemi Unix/Linux e buone competenze in scripting o automazione sono un vantaggio.\n- Lavori in modo strutturato, autonomo e orientato alla soluzione.\n- Comunichi in modo appropriato al destinatario e ti piace lavorare in modo interfunzionale.\n- Ottime competenze in tedesco e inglese completano il tuo profilo.\n- Disponibilità a turni nel fine settimana pianificati e a reperibilità.\n- Utilizzi strumenti moderni di automazione e assistiti dall'AI per sviluppare continuamente processi operativi e di ingegneria.\n\nCosa offriamo?\n- Posizione di alto livello a Düsseldorf o Zurigo con strutture attraenti.\n- Opportunità di formazione continua e mentoring per promuovere il tuo sviluppo.\n- Tecnologia all'avanguardia per il tuo successo e la tua carriera.\n- Ambiente di lavoro agile che si riflette nel nostro modo di pensare, nei nostri modi di lavorare e nella nostra fiducia reciproca.\n- Gerarchie piatte e collaborazione a tutti i livelli.\n- Spirito di squadra comune.\n- Progetti stimolanti con possibilità di assumere responsabilità.\n- Retribuzione in linea con il mercato (incluso bonus) e eccellenti benefit sociali.\n- Su richiesta è possibile usufruire di dieci giorni di ferie non retribuite aggiuntivi all'anno.\n\nLuogo di lavoro\nLa posizione è attualmente basata a Zurigo. Nel 2030 il luogo di lavoro si sposterà a Baar per rafforzare ulteriormente la collaborazione con gli stakeholder più importanti del business.\n\nPerché Vontobel?\nIn Vontobel plasmi un futuro migliore per i nostri clienti, la società e per te stesso. Essendo un'azienda a conduzione familiare, quotata in borsa, con oltre 2.000 dipendenti in 28 sedi in tutto il mondo e sede centrale a Zurigo, puntiamo sul pensiero a lungo termine e sulla sostenibilità.\nIl nostro team variegato apprezza diverse prospettive e cerchiamo persone che vogliono fare la differenza in un mondo dinamico e in cambiamento. Anche se non soddisfi tutti i criteri, ti invitiamo a candidarti se sei entusiasta della posizione.\n\nContatto\nGrazie per la tua candidatura presso Vontobel. Valuteremo attentamente la tua candidatura e ti risponderemo tempestivamente.\n\nIn Vontobel siamo un luogo di lavoro che offre pari opportunità. Ci impegniamo per pari opportunità di impiego indipendentemente da razza, colore, origine, religione, sesso, origine nazionale, orientamento sessuale, età, cittadinanza, stato civile, disabilità o identità di genere.\nValorizziamo le molteplici voci all'interno dei nostri team e ci impegniamo a creare un ambiente in cui chiunque voglia far parte della nostra cultura di performance possa essere se stesso. Si basa sul rispetto reciproco e sulla tolleranza zero per qualsiasi forma di discriminazione.\n\nSe hai domande puoi contattarci tramite il nostro modulo di contatto.",
-        "en": "Are you ready to shape the future of core banking technology?\n\nAt Vontobel we work on the core platforms of our investment house. Our Avaloq core banking system and the associated core platforms form the foundation of many business‑critical processes. For our Core System Management team we are looking for a motivated and technology‑enthusiastic individual who takes responsibility, drives modern automation forward, and ensures the stable operation of our platforms.\n\nYou are not simply part of an operations team – you actively shape the further development of our core banking landscape.\n\nResponsibilities\n\n- You plan, coordinate, and distribute releases in the Avaloq Core Banking System as well as on the container platform (ACPR).\n- You ensure the successful implementation of changes across all environments – from Development to Production.\n- You take responsibility for end‑of‑period processing in Avaloq.\n- You operate, monitor, and optimize the Avaloq and ACPR platforms together with internal and external partners.\n- You continuously develop and automate deployment, build, and release processes.\n- You work with modern CI/CD methods and drive the standardization of technical processes forward.\n- You analyze technical incidents and identify sustainable improvement measures.\n- You work closely with Avaloq specialists, software engineers, test engineers, service managers, and infrastructure teams.\n- You bring your own ideas and actively shape the future of our core banking platform.\n\nRequirements\n\n- You have experience in the operation, engineering, or release management of business‑critical applications.\n- You are interested in modern platforms, automation, and complex technical interrelationships.\n- Ideally you are familiar with Avaloq or wish to learn this environment.\n- You have experience with Git and CI/CD pipelines: ideally you are familiar with GitHub Actions, Jenkins, Bamboo, or comparable tools.\n- Secure handling of Unix/Linux systems and good knowledge of scripting or automation are advantageous.\n- You work in a structured, self‑responsible, and solution‑oriented manner.\n- You communicate appropriately for the audience and enjoy cross‑team collaboration.\n- Excellent German and English skills round out your profile.\n- Willingness for planned weekend assignments and on‑call duty.\n- You use modern automation and AI‑driven tools to continuously develop operations and engineering processes.\n\nWe offer\n\n- Prime location in Düsseldorf or Zurich with attractive premises.\n- Training opportunities and mentoring to support your development.\n- Cutting‑edge technology for your success and career.\n- An agile working environment that is reflected in our thinking, our ways of working, and our mutual trust.\n- Flat hierarchies and collaboration at all levels.\n- Shared team spirit.\n- Exciting projects with the opportunity to take on responsibility.\n- Market‑appropriate compensation (including bonus) and excellent social benefits.\n- At your request, you can also take an additional ten days of unpaid leave per year.\n\nWe are looking for talented people, not just a résumé that meets all criteria. Even if you do not bring everything we require, you should apply.\n\nWork location\n\nThe position is currently located in Zurich. In 2030, the work location will be moved to Baar to further strengthen collaboration with the most important stakeholders in the business.\n\nWhy Vontobel?\n\nAt Vontobel, you shape a better future – for our customers, society, and your own. As a family‑owned, publicly listed company with over 2,000 employees at 28 locations worldwide and headquartered in Zurich, we focus on long‑term thinking and sustainability. Our diverse team values different perspectives, and we are looking for people who want to make a difference in a dynamic and changing world. Even if you do not meet all the criteria, we look forward to your application if you are enthusiastic about the position.\n\nDo you want to become Vontobel?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity. We value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form.",
+        "en": "Are you ready to shape the future of core banking technology?\n\nAt Vontobel we work on the central platforms of our investment house. Our Avaloq core banking system and the associated core platforms form the foundation of many mission‑critical processes. For our Core System Management team we are looking for a motivated and technology‑enthusiastic individual who takes responsibility, drives modern automation forward and ensures the stable operation of our platforms.\n\nYou are not just part of an operations team – you actively shape the further development of our core‑banking landscape.\n\nYour responsibilities with us\n\n• You plan, coordinate and distribute releases in the Avaloq Core Banking System as well as on the container platform (ACPR).\n\n• You ensure the successful rollout of changes across all environments – from development to production.\n\n• You take responsibility for the end‑of‑period processing in Avaloq.\n\n• You operate, monitor and optimise the Avaloq and ACPR platforms together with internal and external partners.\n\n• You continuously develop and automate deployment, build and release processes.\n\n• You work with modern CI/CD methods and drive the standardisation of technical workflows.\n\n• You analyse technical incidents and identify sustainable improvement measures.\n\n• You work closely with Avaloq specialists, software engineers, test engineers, service managers and infrastructure teams.\n\n• You contribute your own ideas and actively shape the future of our core banking platform.\n\nWhat we are looking for\n\n• You have experience in operating, engineering or release management of mission‑critical applications.\n\n• You are interested in modern platforms, automation and complex technical interdependencies.\n\n• Ideally you know Avaloq or are willing to get up to speed in this environment.\n\n• You have experience with Git and CI/CD pipelines: ideally you are familiar with GitHub Actions, Jenkins, Bamboo or comparable tools.\n\n• Confident handling of Unix/Linux systems and good scripting or automation skills are an advantage.\n\n• You work in a structured, self‑responsible and solution‑oriented manner.\n\n• You communicate appropriately for the audience and enjoy working across teams.\n\n• Very good German and English language skills complete your profile.\n\n• Willingness for planned weekend deployments and on‑call duty.\n\n• You use modern automation and AI‑supported tools to continuously evolve operations and engineering processes.\n\nWhat we offer\n\n• Prime locations in Düsseldorf or Zurich with attractive premises.\n\n• Training opportunities and mentoring to support your development.\n\n• State‑of‑the‑art technology for your success and career.\n\n• An agile work environment that is reflected in our thinking, our ways of working and our mutual trust.\n\n• Flat hierarchies and collaboration at all levels.\n\n• Shared team spirit.\n\n• Exciting projects with the possibility to take on responsibility.\n\n• Market‑aligned compensation (including bonus) and excellent social benefits.\n\n• If desired, an additional ten days of unpaid leave per year can be taken.\n\nWe are looking for talented people, not just a résumé that meets every criterion. Even if you do not meet all the requirements, you should apply.\n\nWork location\nThe position is currently based in Zurich. In 2030 the work location will be moved to Baar to further strengthen collaboration with the most important business stakeholders.\n\nWhy Vontobel?\nAt Vontobel you shape a better future – for our clients, for society and for yourself. As a family‑run, publicly listed company with over 2,000 employees at 28 locations worldwide and headquarters in Zurich, we focus on long‑term thinking and sustainability.\nOur diverse team values different perspectives, and we are looking for people who want to make a difference in a dynamic and changing world. Even if you do not meet all criteria, we look forward to your application if you are enthusiastic about the role.\nWould you like to become Vontobel?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity.\nWe value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form .",
         "de": "Are you ready to shape the future of core banking technology?\n\nBei Vontobel arbeiten wir an den zentralen Plattformen unseres Investmenthauses. Unser Avaloq-Kernbankensystem und die dazugehörigen Kernplattformen bilden das Fundament vieler geschäftskritischer Prozesse. Für unser Team Core System Management suchen wir eine motivierte und technologiebegeisterte Persönlichkeit, welche Verantwortung übernimmt, moderne Automatisierung vorantreibt und den stabilen Betrieb unserer Plattformen sicherstellt.\n\nDabei bist du nicht einfach Teil eines Betriebs-Teams – du gestaltest aktiv die Weiterentwicklung unserer Core-Banking-Landschaft mit.\n\nIhre Aufgaben bei uns\n\n• Du planst, koordinierst und verteilst Releases im Avaloq Core Banking System sowie auf der Container-Plattform (ACPR).\n\n• Du stellst die erfolgreiche Einführung von Changes über alle Umgebungen hinweg sicher – von Development bis Produktion.\n\n• Du übernimmst Verantwortung für die End-of-Period-Verarbeitung in Avaloq.\n\n• Du betreibst, überwachst und optimierst die Avaloq- und ACPR-Plattformen gemeinsam mit internen und externen Partnern.\n\n• Du entwickelst und automatisierst Deployment-, Build- und Release-Prozesse kontinuierlich weiter.\n\n• Du arbeitest mit modernen CI/CD- Methoden und treibst die Standardisierung technischer Abläufe voran.\n\n• Du analysierst technische Incidents und identifizierst nachhaltige Verbesserungsmassnahmen.\n\n• Du arbeitest eng mit Avaloq Spezialisten, Software Engineers, Test Engineers, Service Managern sowie Infrastruktur-Teams zusammen.\n\n• Du bringst eigene Ideen ein und gestaltest die Zukunft unserer Kernbankenplattform aktiv mit.\n\nWas suchen wir?\n\n• Du verfügst über Erfahrung im Betrieb, Engineering oder Release Management geschäftskritischer Applikationen.\n\n• Du interessierst dich für moderne Plattformen, Automatisierung und komplexe technische Zusammenhänge.\n\n• Idealerweise kennst du Avaloq oder möchtest dich in dieses Umfeld einarbeiten.\n\n• Du bringst Erfahrung mit Git sowie CI/CD-Pipelines mit: Idealerweise kennst du GitHub Actions, Jenkins, Bamboo oder vergleichbare Tools.\n\n• Sicherer Umgang mit Unix/Linux-Systemen sowie gute Kenntnisse im Scripting oder der Automatisierung sind von Vorteil.\n\n• Du arbeitest strukturiert, eigenverantwortlich und lösungsorientiert.\n\n• Du kommunizierst adressatengerecht und arbeitest gerne teamübergreifend.\n\n• Sehr gute Deutsch- und Englischkenntnisse runden dein Profil ab.\n\n• Bereitschaft für geplante Wochenendeinsätze und Pikett.\n\n• Du nutzt moderne Automatisierungs- und AI-gestützte Werkzeuge, um Betriebs- und Engineering-Prozesse kontinuierlich weiterzuentwickeln.\n\nWas wir bieten?\n\n• Top-Lage in Düsseldorf oder Zurich mit attraktiven Räumlichkeiten.\n\n• Weiterbildungsmöglichkeiten und Mentoring um Ihre Entwicklung zu fördern.\n\n• Modernste Technologie für Ihren Erfolg und Ihre Karriere.\n\n• Agiles Arbeitsumfeld, das sich in unserem Denken, unseren Arbeitsweisen und unserem gegenseitigen Vertrauen widerspiegelt.\n\n• Flache Hierarchien und Zusammenarbeit auf allen Ebenen.\n\n• Gemeinsamer Teamgeist.\n\n• Spannende Projekte mit der Möglichkeit zur Übernahme von Verantwortung.\n\n• Marktgerechte Entlöhnung (inkl. Bonus) sowie ausgezeichnete Sozialleistungen.\n\n• Auf Wunsch können zusätzlich zehn Tage unbezahlter Urlaub pro Jahr bezogen werde.\n\nWir suchen nach talentierten Menschen und nicht nur nach einem Lebenslauf, der alle Kriterien erfüllt. Auch wenn du nicht alles mitbringst, was wir von dir verlangen, solltest du dich bewerben.\n\nArbeitsort\nDie Position ist derzeit in Zürich angesiedelt. Im Jahr 2030 wird der Arbeitsort nach Baar verlegt, um die Zusammenarbeit mit den wichtigsten Stakeholdern im Business weiter zu stärken.\n\nWarum Vontobel?\nBei Vontobel gestalten Sie eine bessere Zukunft – für unsere Kunden, die Gesellschaft und ihre eigene. Als familiengeführtes, börsennotiertes Unternehmen mit über 2.000 Mitarbeitenden an 28 Standorten weltweit und Hauptsitz in Zürich setzen wir auf langfristiges Denken und Nachhaltigkeit.\nUnser vielfältiges Team schätzt unterschiedliche Perspektiven, und wir suchen Menschen, die in einer dynamischen und sich wandelnden Welt etwas bewegen wollen. Auch wenn Sie nicht alle Kriterien erfüllen, freuen wir uns über Ihre Bewerbung, wenn Sie sich für die Stelle begeistern.\nMöchten Sie Vontobel werden?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity.\nWe value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form .",
         "fr": "Description\nÊtes-vous prêt à façonner l'avenir de la technologie de banque de base ?\n\nChez Vontobel, nous travaillons sur les plateformes centrales de notre maison d'investissement. Notre système bancaire de base Avaloq et les plateformes centrales associées constituent le fondement de nombreux processus critiques pour l'activité. Pour notre équipe Core System Management, nous recherchons une personne motivée et passionnée par la technologie, qui assume des responsabilités, promeut l'automatisation moderne et assure le fonctionnement stable de nos plateformes.\n\nVous ne faites pas simplement partie d'une équipe opérationnelle – vous participez activement à l'évolution de notre paysage de banque de base.\n\nVos tâches chez nous\n- Vous planifiez, coordonnez et déployez les releases dans le système bancaire de base Avaloq ainsi que sur la plateforme conteneur (ACPR).\n- Vous assurez le déploiement réussi des changements sur tous les environnements – de Développement à Production.\n- Vous assumez la responsabilité du traitement de fin de période dans Avaloq.\n- Vous exploitez, surveillez et optimisez les plateformes Avaloq et ACPR en collaboration avec des partenaires internes et externes.\n- Vous développez et automatisez continuellement les processus de déploiement, de construction et de release.\n- Vous travaillez avec des méthodes CI/CD modernes et promouvez la standardisation des processus techniques.\n- Vous analysez les incidents techniques et identifiez des mesures d'amélioration durables.\n- Vous collaborez étroitement avec des spécialistes Avaloq, des ingénieurs logiciels, des ingénieurs de test, des responsables de service ainsi qu'avec des équipes d'infrastructure.\n- Vous apportez vos propres idées et façonnez activement l'avenir de notre plateforme de banque de base.\n\nCe que nous recherchons ?\n- Vous avez de l'expérience dans l'exploitation, l'ingénierie ou la gestion des releases d'applications critiques pour l'activité.\n- Vous vous intéressez aux plateformes modernes, à l'automatisation et aux relations techniques complexes.\n- Idéalement, vous connaissez Avaloq ou souhaitez vous familiariser avec cet environnement.\n- Vous avez de l'expérience avec Git et les pipelines CI/CD : idéalement, vous connaissez GitHub Actions, Jenkins, Bamboo ou des outils comparables.\n- Une bonne maîtrise des systèmes Unix/Linux ainsi que de bonnes connaissances en scripting ou en automatisation sont un atout.\n- Vous travaillez de manière structurée, autonome et orientée solution.\n- Vous communiquez de manière adaptée à l'interlocuteur et aimez travailler en équipe transversale.\n- De très bonnes connaissances en allemand et en anglais complètent votre profil.\n- Disponibilité pour des missions de week-end planifiées et pour l'astreinte.\n- Vous utilisez des outils modernes d'automatisation et basés sur l'IA pour développer continuellement les processus d'exploitation et d'ingénierie.\n\nCe que nous offrons ?\n- Un emplacement de premier choix à Düsseldorf ou Zurich avec des locaux attrayants.\n- Des possibilités de formation continue et de mentorat pour favoriser votre développement.\n- La technologie la plus moderne pour votre succès et votre carrière.\n- Un environnement de travail agile qui se reflète dans notre façon de penser, nos méthodes de travail et notre confiance mutuelle.\n- Des hiérarchies plates et une collaboration à tous les niveaux.\n- Un esprit d'équipe commun.\n- Des projets passionnants avec la possibilité d'assumer des responsabilités.\n- Une rémunération conforme au marché (incluant un bonus) ainsi que d'excellents avantages sociaux.\n- Sur demande, dix jours de congé non payé supplémentaires par an peuvent être pris.\n\nLieu de travail\nLe poste est actuellement basé à Zurich. En 2030, le lieu de travail sera déplacé à Baar afin de renforcer la collaboration avec les parties prenantes les plus importantes de l'entreprise.\n\nPourquoi Vontobel ?\nChez Vontobel, vous façonnez un avenir meilleur – pour nos clients, la société et le vôtre. En tant qu'entreprise familiale cotée en bourse avec plus de 2 000 employés sur 28 sites dans le monde et un siège à Zurich, nous misons sur la pensée à long terme et la durabilité.\nNotre équipe diversifiée apprécie les différentes perspectives, et nous recherchons des personnes qui veulent faire la différence dans un monde dynamique et en évolution. Même si vous ne remplissez pas tous les critères, nous vous encourageons à postuler si vous êtes passionné par ce poste.\n\nContact\nMerci de votre candidature chez Vontobel. Nous examinerons attentivement votre candidature et vous répondrons dans les meilleurs délais.\n\nChez Vontobel, nous sommes un lieu de travail offrant l'égalité des chances. Nous nous engageons en faveur de l'égalité des chances en matière d'emploi, quelle que soit la race, la couleur, l'ascendance, la religion, le sexe, l'origine nationale, l'orientation sexuelle, l'âge, la citoyenneté, le statut matrimonial, le handicap ou l'identité de genre.\nNous valorisons les nombreuses voix au sein de nos équipes et nous nous engageons à créer un environnement où chacun qui souhaite faire partie de notre culture de performance peut être lui-même. Cela repose sur le respect mutuel et une tolérance zéro pour toute forme de discrimination.\n\nSi vous avez des questions, vous pouvez nous contacter via notre formulaire de contact."
       },
@@ -120,7 +120,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Avaloq---ACPR-Platform-Engineer--80-100--_9268-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:16.726Z",
+      "crawledAt": "2026-12-24T11:09:33.620Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -154,23 +154,23 @@
         ]
       },
       "firstSeenAt": "2026-08-11T10:28:20.974Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:25:16.726Z",
+      "validThrough": "2027-01-28T11:09:33.620Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-27/Senior-RFP-Specialist--100--_9539-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:16.355Z",
+      "crawledAt": "2026-12-24T11:09:33.235Z",
       "addressLocality": "Zürich / Genferstrasse 27",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -239,23 +239,23 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:56:35.471Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 27",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:25:16.355Z",
+      "validThrough": "2027-01-31T11:09:33.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Team-Lead-Software-Engineer-for-Process-Platforms_9545-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:15.990Z",
+      "crawledAt": "2026-12-24T11:09:32.861Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -323,23 +323,23 @@
         ]
       },
       "firstSeenAt": "2026-11-03T09:45:41.615Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:25:15.990Z",
+      "validThrough": "2027-02-01T11:09:32.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +374,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/AI-Security-Engineer_9151-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:15.626Z",
+      "crawledAt": "2026-12-24T11:09:32.496Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -408,23 +408,23 @@
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:50.412Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:25:15.626Z",
+      "validThrough": "2027-02-08T11:09:32.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -459,7 +459,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Investment-Advisor_9608-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:15.259Z",
+      "crawledAt": "2026-12-24T11:09:32.102Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -496,23 +496,23 @@
         "investment-advisor-vontobel-ch"
       ],
       "firstSeenAt": "2026-11-13T09:37:47.100Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T23:25:15.259Z",
+      "validThrough": "2027-02-11T11:09:32.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -547,7 +547,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-44/Relationship-Manager-EAM_9612-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:14.887Z",
+      "crawledAt": "2026-12-24T11:09:31.728Z",
       "addressLocality": "Zürich / Gotthardstrasse 44",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -583,23 +583,23 @@
         ]
       },
       "firstSeenAt": "2026-10-19T09:59:21.259Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 44",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T23:25:14.887Z",
+      "validThrough": "2027-02-14T11:09:31.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -634,7 +634,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-44/Junior-Compliance-Officer-Digital-Assets-Crypto--100--_9646-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:14.514Z",
+      "crawledAt": "2026-12-24T11:09:31.352Z",
       "addressLocality": "Zürich / Gotthardstrasse 44",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -681,7 +681,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 44",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:25:14.514Z",
+      "validThrough": "2027-02-16T11:09:31.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -716,7 +716,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Strategic-Business-Development-Key-Clients---Family-Offices_9252-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:14.149Z",
+      "crawledAt": "2026-12-24T11:09:30.980Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -757,23 +757,23 @@
         ]
       },
       "firstSeenAt": "2026-07-23T22:12:52.485Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:14.149Z",
+      "validThrough": "2027-01-23T11:09:30.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -807,7 +807,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-27/Business-Management-Specialist--DACH-business--100--_9361-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:13.784Z",
+      "crawledAt": "2026-12-24T11:09:30.592Z",
       "addressLocality": "Zürich / Genferstrasse 27",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -841,23 +841,23 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:19:50.193Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 27",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:25:13.784Z",
+      "validThrough": "2027-02-21T11:09:30.592Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +891,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Quantitative-Risk-Specialist--Temporary---8-months-_9640",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:13.410Z",
+      "crawledAt": "2026-12-24T11:09:30.219Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -925,23 +925,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:12.285Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:25:13.410Z",
+      "validThrough": "2027-02-22T11:09:30.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Senior-Business-Engineer---Quality---Rollout-Management-Digital-Client-Channels--80-100--_8362-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:13.040Z",
+      "crawledAt": "2026-12-24T11:09:29.852Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1009,23 +1009,23 @@
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:48.982Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:13.040Z",
+      "validThrough": "2027-01-23T11:09:29.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1059,7 +1059,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Senior-Account-Manager_9580-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:12.674Z",
+      "crawledAt": "2026-12-24T11:09:29.483Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1090,23 +1090,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:11.329Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 119000,
+      "salaryMax": 185500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 119000,
+          "maxValue": 185500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:25:12.674Z",
+      "validThrough": "2027-02-23T11:09:29.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1141,7 +1141,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Lugano--Via-Ferruccio-Pelli-1/Client-Associate_8901",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:12.303Z",
+      "crawledAt": "2026-12-24T11:09:29.118Z",
       "addressLocality": "Lugano / Via Ferruccio Pelli 1",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1175,23 +1175,23 @@
         ]
       },
       "firstSeenAt": "2026-09-07T23:40:55.209Z",
-      "salaryMin": 59500,
-      "salaryMax": 104000,
+      "salaryMin": 48000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59500,
-          "maxValue": 104000,
+          "minValue": 48000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6900",
       "streetAddress": "Lugano / Via Ferruccio Pelli 1",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:12.303Z",
+      "validThrough": "2027-01-23T11:09:29.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1225,7 +1225,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Senior-Quant-Rates-Modelling-Analyst_9590-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:11.935Z",
+      "crawledAt": "2026-12-24T11:09:28.752Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1259,23 +1259,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:10.299Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:25:11.935Z",
+      "validThrough": "2027-03-01T11:09:28.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1309,7 +1309,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-27/GIPS---Benchmark-Analyst_9692-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:11.570Z",
+      "crawledAt": "2026-12-24T11:09:28.376Z",
       "addressLocality": "Zürich / Genferstrasse 27",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1340,23 +1340,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:09.809Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 27",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:25:11.570Z",
+      "validThrough": "2027-03-01T11:09:28.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1391,7 +1391,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Senior-Credit-Officer-Swiss-Mortgages_9695-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:11.206Z",
+      "crawledAt": "2026-12-24T11:09:28.003Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1425,23 +1425,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:09.329Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:25:11.206Z",
+      "validThrough": "2027-03-02T11:09:28.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1476,7 +1476,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Lehrstelle-EFZ-als-Applikationsentwickler-in-in-Zurich_9100",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:10.841Z",
+      "crawledAt": "2026-12-24T11:09:27.632Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1525,7 +1525,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:25:10.841Z",
+      "validThrough": "2027-03-03T11:09:27.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1560,7 +1560,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Senior-Estate-Planner--Focus-Romandie--80-100--_9600-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:10.473Z",
+      "crawledAt": "2026-12-24T11:09:27.260Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1595,7 +1595,7 @@
       },
       "firstSeenAt": "2026-12-19T01:37:08.385Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1603,14 +1603,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:25:10.473Z",
+      "validThrough": "2027-03-04T11:09:27.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1644,7 +1644,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Fullstack-SW-Engineer-E-Banking_9360-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:10.099Z",
+      "crawledAt": "2026-12-24T11:09:26.884Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1685,23 +1685,23 @@
         "senior-full-stack-sw-engineer-e-banking-vontobel-ch"
       ],
       "firstSeenAt": "2026-09-19T23:06:39.029Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:10.099Z",
+      "validThrough": "2027-01-23T11:09:26.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1735,7 +1735,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Portfolio-Manager-Vontobel-SFA--80-100--_9616-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:09.726Z",
+      "crawledAt": "2026-12-24T11:09:26.516Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1769,23 +1769,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:07.414Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:25:09.726Z",
+      "validThrough": "2027-03-10T11:09:26.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1820,7 +1820,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-8/Digital-Growth-and-Web-Publishing-Manager_9521-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:09.353Z",
+      "crawledAt": "2026-12-24T11:09:26.142Z",
       "addressLocality": "Zürich / Genferstrasse 8",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1861,23 +1861,23 @@
         "senior-digital-marketing-manager-vontobel-ch"
       ],
       "firstSeenAt": "2026-10-22T09:44:07.424Z",
-      "salaryMin": 114500,
-      "salaryMax": 203000,
+      "salaryMin": 112500,
+      "salaryMax": 181000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 114500,
-          "maxValue": 203000,
+          "minValue": 112500,
+          "maxValue": 181000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 8",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:09.353Z",
+      "validThrough": "2027-01-23T11:09:26.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1912,7 +1912,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Head-Service-Center-IT_9651-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:08.985Z",
+      "crawledAt": "2026-12-24T11:09:25.773Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1944,7 +1944,7 @@
       },
       "firstSeenAt": "2026-12-19T01:37:06.522Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1952,14 +1952,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:25:08.985Z",
+      "validThrough": "2027-03-16T11:09:25.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1994,7 +1994,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Transactional----Regulatory-Tax---Working-Student_9681-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:08.613Z",
+      "crawledAt": "2026-12-24T11:09:25.395Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2044,7 +2044,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:25:08.613Z",
+      "validThrough": "2027-03-17T11:09:25.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2079,7 +2079,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-8/XMLNAME-1st-Level-Front-Support-Specialist--1-Year-Fixed-Term-Position-_9588-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:08.241Z",
+      "crawledAt": "2026-12-24T11:09:25.017Z",
       "addressLocality": "Zürich / Genferstrasse 8",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2113,23 +2113,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:05.613Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 8",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:25:08.241Z",
+      "validThrough": "2027-03-17T11:09:25.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2163,7 +2163,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Know-Your-Customer--KYC--Specialist--Temporary-until-15-Dec-2027-_9738-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:07.873Z",
+      "crawledAt": "2026-12-24T11:09:24.643Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2197,23 +2197,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:05.151Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:25:07.873Z",
+      "validThrough": "2027-03-18T11:09:24.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2230,24 +2230,25 @@
       "companyDomain": "vontobel.com",
       "title": "Client Associate",
       "titleByLocale": {
-        "en": "Client Associate",
         "it": "Cliente associato",
+        "en": "Client Associate",
         "de": "Kundenmitarbeiter",
         "fr": "Client associé"
       },
       "description": "Are you passionate about the financial world? For our Senior Advisor Circle (SAC) desk focusing on Swiss domiciled private clients, we are looking for a highly motivated and engaged Relationship Manager Assistant.\n\nWhat would your role be?\n\n• Take ownership and support the management of a client portfolio, putting the client’s needs in first place.\n\n• Be the go-to expert when it comes to the administration of the client’s accounts (cash managements, transfers, stock exchange orders and control of executions, fiduciary deposit renews, etc.).\n\n• Use keen foresight in anticipating new risks through the accurate monitoring of risk and compliance indicators.\n\n• Guide the relationship managers in KYC related matters, support them in the organisation of client meetings and in the preparation of investment proposals.\n\n• Ensure the smooth openings and closings of accounts.\n\nWhat are we looking for?\n\n• At least 10+ years of experience as an Assistant in the Wealth Management industry\n\n• Previous experience in a similar position within the banking industry.\n\n• Fluency in German and English and effective communication skills.\n\n• A strong team-player and a strong interest for a high-level client service.\n\n• Good understanding of financial products and markets.\n\n• Excellent IT skills (software tools, MS office).\n\nWhat do we offer?\n\n• Top Zurich location with collaboration spaces (including rooftop terraces) and free lunch.\n\n• Friendly, diverse team in an open-office space with dancing walls.\n\n• All the latest technology to help you excel and advance.\n\n• Agile environment in how we think, the way we work and our trust for each other.\n\n• Flat hierarchy with collaboration on all levels.\n\n• Campus feeling and collaborative spirit.\n\nWe are looking for talented people, not just a CV that ticks all the boxes. Even if you do not have absolutely everything we have asked for, if this role sounds like a good fit for you, we encourage you to apply.\n\nAt Vontobel, you are building better futures for our clients and society, as well as for yourself. By 2030, we want to be known as one of the leading and most trusted global investment firms. We have 2,300+ engaged professionals, based in over 25 locations globally and headquartered in Zurich.\nWe are both majority family-owned and publicly listed. Our capacity for long-term focus, on topics such as sustainability, is underpinned by the security of the family’s 100-year commitment. Driven by an ownership mindset, you can unlock your potential and translate insights into opportunities. We are hiring talented individuals who are determined to deliver in a changing world and who come from a wide variety of backgrounds. Do you want to be Vontobel?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity.\nWe value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form .",
       "descriptionByLocale": {
-        "en": "Are you passionate about the financial world? For our Senior Advisor Circle (SAC) desk focusing on Swiss domiciled private clients, we are looking for a highly motivated and engaged Relationship Manager Assistant.\n\nWhat would your role be?\n\n• Take ownership and support the management of a client portfolio, putting the client’s needs in first place.\n\n• Be the go-to expert when it comes to the administration of the client’s accounts (cash managements, transfers, stock exchange orders and control of executions, fiduciary deposit renews, etc.).\n\n• Use keen foresight in anticipating new risks through the accurate monitoring of risk and compliance indicators.\n\n• Guide the relationship managers in KYC related matters, support them in the organisation of client meetings and in the preparation of investment proposals.\n\n• Ensure the smooth openings and closings of accounts.\n\nWhat are we looking for?\n\n• At least 10+ years of experience as an Assistant in the Wealth Management industry\n\n• Previous experience in a similar position within the banking industry.\n\n• Fluency in German and English and effective communication skills.\n\n• A strong team-player and a strong interest for a high-level client service.\n\n• Good understanding of financial products and markets.\n\n• Excellent IT skills (software tools, MS office).\n\nWhat do we offer?\n\n• Top Zurich location with collaboration spaces (including rooftop terraces) and free lunch.\n\n• Friendly, diverse team in an open-office space with dancing walls.\n\n• All the latest technology to help you excel and advance.\n\n• Agile environment in how we think, the way we work and our trust for each other.\n\n• Flat hierarchy with collaboration on all levels.\n\n• Campus feeling and collaborative spirit.\n\nWe are looking for talented people, not just a CV that ticks all the boxes. Even if you do not have absolutely everything we have asked for, if this role sounds like a good fit for you, we encourage you to apply.\n\nAt Vontobel, you are building better futures for our clients and society, as well as for yourself. By 2030, we want to be known as one of the leading and most trusted global investment firms. We have 2,300+ engaged professionals, based in over 25 locations globally and headquartered in Zurich.\nWe are both majority family-owned and publicly listed. Our capacity for long-term focus, on topics such as sustainability, is underpinned by the security of the family’s 100-year commitment. Driven by an ownership mindset, you can unlock your potential and translate insights into opportunities. We are hiring talented individuals who are determined to deliver in a changing world and who come from a wide variety of backgrounds. Do you want to be Vontobel?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity.\nWe value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form .",
         "it": "Sei appassionato del mondo finanziario? Per il nostro senior Advisor Circle (SAC) scrivania che si concentra su clienti privati domiciliati svizzeri, stiamo cercando un altamente motivato e impegnato Relationship Manager Assistant.\n\nQual è il tuo ruolo?\n\n• Prendere la proprietà e sostenere la gestione di un portafoglio clienti, mettendo le esigenze del cliente in primo luogo.\n\n• Essere l'esperto di go-to quando si tratta di amministrazione dei conti del cliente (gestione di rifiuti, trasferimenti, ordini di borsa e controllo delle esecuzioni, il deposito fiduciario rinnova, ecc.).\n\n• Utilizzare l'attesissima previsione per anticipare nuovi rischi attraverso il monitoraggio accurato degli indicatori di rischio e conformità.\n\n• Guidare i responsabili delle relazioni in materia di KYC, sostenerli nell'organizzazione delle riunioni dei clienti e nella preparazione delle proposte di investimento.\n\n• Assicurare le aperture e le chiusure lisce dei conti.\n\nCosa stiamo cercando?\n\n• Almeno 10+ anni di esperienza come assistente nel settore Wealth Management\n\n• Esperienza precedente in una posizione simile all'interno del settore bancario.\n\n• Fluency in tedesco e inglese e competenze di comunicazione efficaci.\n\n• Un forte giocatore di squadra e un forte interesse per un servizio clienti di alto livello.\n\n• Buona comprensione dei prodotti finanziari e dei mercati.\n\n• Competenze IT eccellenti (software tool, MS office).\n\nCosa offriamo?\n\n• Posizione top a Zurigo con spazi di collaborazione (tra cui terrazze sul tetto) e pranzo gratuito.\n\n• Squadra amichevole e diversificata in uno spazio open-office con pareti da ballo.\n\n• Tutte le ultime tecnologie per aiutarti ad eccellere e avanzare.\n\n• Ambiente aggressivo in come pensiamo, il modo in cui lavoriamo e la nostra fiducia l'uno per l'altro.\n\n• Gerarchia piatta con collaborazione su tutti i livelli.\n\n• Il sentimento del campus e lo spirito collaborativo.\n\nStiamo cercando persone di talento, non solo un CV che ticchetta tutte le scatole. Anche se non avete assolutamente tutto quello che abbiamo chiesto, se questo ruolo suona come una buona misura per voi, vi incoraggiamo ad applicare.\n\nA Vontobel, stai costruendo un futuro migliore per i nostri clienti e la società, così come per te. Entro il 2030, vogliamo essere conosciuti come una delle principali e più affidabili aziende di investimento globali. Abbiamo 2.300+ professionisti impegnati, con sede in oltre 25 sedi a livello globale e con sede a Zurigo.\nSiamo entrambi di proprietà della famiglia di maggioranza e pubblicamente elencati. La nostra capacità di attenzione a lungo termine, su temi come la sostenibilità, è sostenuta dalla sicurezza dell’impegno della famiglia di 100 anni. Guidato da una mentalità di proprietà, è possibile sbloccare il vostro potenziale e tradurre intuizioni in opportunità. Assumiamo individui di talento che sono determinati a fornire in un mondo mutevole e che provengono da una vasta gamma di sfondi. Vuoi essere Vontobel?\n\nGrazie per aver fatto domanda a Vontobel. Noi esamineremo attentamente la vostra applicazione e vi risponderemo in modo tempestivo.\n\nA Vontobel, siamo un posto di lavoro pari opportunità. Ci impegniamo a pari opportunità di lavoro indipendentemente da razza, colore, antenati, religione, sesso, origine nazionale, orientamento sessuale, età, cittadinanza, stato civile, disabilità o identità di genere.\nApprezziamo le molte voci all'interno dei nostri team e ci impegniamo a creare un ambiente in cui chiunque voglia far parte della nostra cultura delle prestazioni può essere se stesso. Essa si basa sul rispetto reciproco e sulla tolleranza zero per qualsiasi forma di discriminazione.\n\nSe avete domande potete contattarci tramite il nostro modulo di contatto .",
+        "en": "Are you passionate about the financial world? For our Senior Advisor Circle (SAC) desk focusing on Swiss domiciled private clients, we are looking for a highly motivated and engaged Relationship Manager Assistant.\n\nWhat would your role be?\n\n• Take ownership and support the management of a client portfolio, putting the client’s needs in first place.\n\n• Be the go-to expert when it comes to the administration of the client’s accounts (cash managements, transfers, stock exchange orders and control of executions, fiduciary deposit renews, etc.).\n\n• Use keen foresight in anticipating new risks through the accurate monitoring of risk and compliance indicators.\n\n• Guide the relationship managers in KYC related matters, support them in the organisation of client meetings and in the preparation of investment proposals.\n\n• Ensure the smooth openings and closings of accounts.\n\nWhat are we looking for?\n\n• At least 10+ years of experience as an Assistant in the Wealth Management industry\n\n• Previous experience in a similar position within the banking industry.\n\n• Fluency in German and English and effective communication skills.\n\n• A strong team-player and a strong interest for a high-level client service.\n\n• Good understanding of financial products and markets.\n\n• Excellent IT skills (software tools, MS office).\n\nWhat do we offer?\n\n• Top Zurich location with collaboration spaces (including rooftop terraces) and free lunch.\n\n• Friendly, diverse team in an open-office space with dancing walls.\n\n• All the latest technology to help you excel and advance.\n\n• Agile environment in how we think, the way we work and our trust for each other.\n\n• Flat hierarchy with collaboration on all levels.\n\n• Campus feeling and collaborative spirit.\n\nWe are looking for talented people, not just a CV that ticks all the boxes. Even if you do not have absolutely everything we have asked for, if this role sounds like a good fit for you, we encourage you to apply.\n\nAt Vontobel, you are building better futures for our clients and society, as well as for yourself. By 2030, we want to be known as one of the leading and most trusted global investment firms. We have 2,300+ engaged professionals, based in over 25 locations globally and headquartered in Zurich.\nWe are both majority family-owned and publicly listed. Our capacity for long-term focus, on topics such as sustainability, is underpinned by the security of the family’s 100-year commitment. Driven by an ownership mindset, you can unlock your potential and translate insights into opportunities. We are hiring talented individuals who are determined to deliver in a changing world and who come from a wide variety of backgrounds. Do you want to be Vontobel?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity.\nWe value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form .",
         "de": "Sie interessieren sich für die Finanzwelt? Für unseren Senior Advisor Circle (SAC)-Desk mit Fokus auf Schweizer Privatkunden suchen wir einen hochmotivierten und engagierten Relationship Manager Assistant.\n\nWas wäre Ihre Rolle?\n\n• Übernehmen Sie die Verantwortung und unterstützen Sie die Verwaltung eines Kundenportfolios, wobei die Bedürfnisse des Kunden an erster Stelle stehen.\n\n• Seien Sie der richtige Experte, wenn es um die Verwaltung der Kundenkonten geht (Bargeldmanagement, Überweisungen, Börsenaufträge und Kontrolle der Ausführung, Treuhandeinlagenverlängerungen usw.).\n\n• Nutzen Sie scharfe Voraussicht bei der Antizipation neuer Risiken durch die genaue Überwachung von Risiko- und Compliance-Indikatoren.\n\n• Führen Sie die Beziehungsmanager in KYC-bezogenen Angelegenheiten, unterstützen Sie sie bei der Organisation von Kundentreffen und bei der Vorbereitung von Anlagevorschlägen.\n\n• Gewährleistung der reibungslosen Eröffnung und Schließung von Konten.\n\nWorauf warten wir?\n\n• Mindestens 10+ Jahre Erfahrung als Assistent in der Wealth Management Branche\n\n• Frühere Erfahrungen in einer ähnlichen Position in der Bankenbranche.\n\n• Fließend in Deutsch und Englisch und effektive Kommunikationsfähigkeiten.\n\n• Ein starker Teamplayer und ein starkes Interesse an einem hochrangigen Kundenservice.\n\n• Gutes Verständnis von Finanzprodukten und -märkten.\n\n• Hervorragende IT-Kenntnisse (Software-Tools, MS-Büro).\n\nWas bieten wir an?\n\n• Top Zürich Lage mit Collaboration Spaces (einschließlich Dachterrassen) und kostenlosem Mittagessen.\n\n• Freundliches, vielfältiges Team in einem Open-Office-Raum mit Tanzwänden.\n\n• Die neueste Technologie, die Ihnen hilft, sich zu profilieren und weiterzuentwickeln.\n\n• Agile Umgebung, wie wir denken, wie wir arbeiten und unser Vertrauen füreinander.\n\n• Flache Hierarchie mit Zusammenarbeit auf allen Ebenen.\n\n• Campus-Gefühl und kooperativer Geist.\n\nWir suchen talentierte Leute, nicht nur einen Lebenslauf, der alle Boxen ankreuzt. Auch wenn Sie nicht absolut alles haben, wonach wir gefragt haben, wenn diese Rolle nach einer guten Passform für Sie klingt, empfehlen wir Ihnen, sich zu bewerben.\n\nBei Vontobel bauen Sie eine bessere Zukunft für unsere Kunden und die Gesellschaft sowie für sich selbst. Bis 2030 wollen wir als eine der führenden und vertrauenswürdigsten globalen Investmentfirmen bekannt sein. Wir haben über 2.300 engagierte Fachkräfte, die an über 25 Standorten weltweit ansässig sind und ihren Hauptsitz in Zürich haben.\nWir sind sowohl mehrheitlich in Familienbesitz als auch börsennotiert. Unsere Fähigkeit, sich langfristig auf Themen wie Nachhaltigkeit zu konzentrieren, wird durch die Sicherheit des 100-jährigen Engagements der Familie untermauert. Angetrieben von einer Ownership-Mentalität können Sie Ihr Potenzial freisetzen und Erkenntnisse in Chancen umsetzen. Wir stellen talentierte Personen ein, die entschlossen sind, in einer sich verändernden Welt zu liefern und die aus einer Vielzahl von Hintergründen kommen. Wollen Sie Vontobel sein?\n\nVielen Dank, dass Sie sich bei Vontobel bewerben. Wir werden Ihre Bewerbung sorgfältig prüfen und Ihnen rechtzeitig antworten.\n\nBei Vontobel sind wir ein Chancengleichheitsarbeitsplatz. Wir verpflichten uns zu gleichen Beschäftigungsmöglichkeiten unabhängig von Rasse, Hautfarbe, Abstammung, Religion, Geschlecht, nationaler Herkunft, sexueller Orientierung, Alter, Staatsangehörigkeit, Familienstand, Behinderung oder Geschlechtsidentität.\nWir schätzen die vielen Stimmen in unseren Teams und setzen uns dafür ein, ein Umfeld zu schaffen, in dem jeder, der Teil unserer Leistungskultur sein möchte, er selbst sein kann. Sie basiert auf gegenseitigem Respekt und Null-Toleranz für jede Form von Diskriminierung.\n\nWenn Sie Fragen haben, können Sie uns über unser Kontaktformular kontaktieren.",
         "fr": "Êtes-vous passionné par le monde financier? Pour notre bureau Senior Advisor Circle (SAC) dédié aux clients privés domiciliés en Suisse, nous recherchons un assistant responsable des relations hautement motivé et engagé.\n\nQuel serait votre rôle ?\n\n• Prendre en charge et soutenir la gestion d'un portefeuille client, en mettant les besoins du client en premier lieu.\n\n• Soyez l'expert en matière d'administration des comptes du client (gestion des liquidités, transferts, ordres boursiers et contrôle des exécutions, renouvellement des dépôts fiduciaires, etc.).\n\n• Faites preuve de prévoyance pour anticiper les nouveaux risques grâce à la surveillance précise des indicateurs de risque et de conformité.\n\n• Guider les gestionnaires de relations dans les questions liées à KYC, les soutenir dans l'organisation des réunions des clients et dans la préparation des propositions d'investissement.\n\n• Veiller à ce que les ouvertures et les clôtures de comptes se déroulent sans heurts.\n\nQu'est-ce qu'on cherche ?\n\n• Au moins 10 ans d'expérience comme assistant dans l'industrie de la gestion de patrimoine\n\n• Expérience antérieure dans une position similaire au sein du secteur bancaire.\n\n• Connaissance de l'allemand et de l'anglais et compétences de communication efficaces.\n\n• Un fort joueur d'équipe et un vif intérêt pour un service client de haut niveau.\n\n• Bonne compréhension des produits et des marchés financiers.\n\n• Excellentes compétences informatiques (outils logiciels, bureau MS).\n\nQu'est-ce qu'on offre ?\n\n• Haut de Zurich avec des espaces de collaboration (y compris des terrasses sur le toit) et déjeuner gratuit.\n\n• Équipe amicale et diversifiée dans un espace de bureau ouvert avec murs de danse.\n\n• Toutes les dernières technologies pour vous aider à exceller et à progresser.\n\n• Environnement agile dans notre façon de penser, notre façon de travailler et notre confiance l'un pour l'autre.\n\n• Hiérarchie plate avec collaboration à tous les niveaux.\n\n• Sensation de campus et esprit de collaboration.\n\nNous cherchons des gens talentueux, pas seulement un CV qui coche toutes les boîtes. Même si vous n'avez pas absolument tout ce que nous avons demandé, si ce rôle semble être un bon ajustement pour vous, nous vous encourageons à postuler.\n\nChez Vontobel, vous construisez de meilleurs avenirs pour nos clients et notre société, ainsi que pour vous-même. D'ici 2030, nous voulons être connus comme l'une des entreprises d'investissement mondiales les plus importantes et les plus fiables. Nous avons plus de 2300 professionnels engagés, basés dans plus de 25 endroits dans le monde et ayant leur siège à Zurich.\nNous appartenons à la majorité des familles et sommes inscrits sur la liste publique. Notre capacité à se concentrer à long terme, sur des sujets tels que la durabilité, repose sur la sécurité de la famille. Animé par un état d'esprit de propriété, vous pouvez débloquer votre potentiel et traduire des idées en opportunités. Nous embauchons des personnes talentueuses qui sont déterminées à agir dans un monde en évolution et qui viennent d'horizons très variés. Tu veux être Vontobel ?\n\nMerci d'avoir postulé à Vontobel. Nous examinerons attentivement votre demande et vous répondrons en temps opportun.\n\nÀ Vontobel, nous sommes un lieu de travail à égalité des chances. Nous sommes attachés à l'égalité des chances en matière d'emploi, indépendamment de la race, de la couleur, de l'ascendance, de la religion, du sexe, de l'origine nationale, de l'orientation sexuelle, de l'âge, de la citoyenneté, de l'état matrimonial, du handicap ou de l'identité de genre.\nNous apprécions les nombreuses voix au sein de nos équipes et nous nous engageons à créer un environnement où tous ceux qui veulent faire partie de notre culture de la performance peuvent être eux-mêmes. Elle repose sur le respect mutuel et la tolérance zéro pour toute forme de discrimination.\n\nSi vous avez des questions, vous pouvez nous contacter via notre formulaire de contact."
       },
+      "needsRetranslation": false,
       "location": "Zürich / Gotthardstrasse 43",
       "canton": "ZH",
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Client-Associate_9683-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:07.503Z",
+      "crawledAt": "2026-12-24T11:09:24.275Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2266,32 +2267,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "9683",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich / Gotthardstrasse 43",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:25:07.503Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:47:33.146Z",
-      "needsRetranslation": false,
+      "previousSlugs": [
+        "client-associate-vontobel-ch",
+        "client-associate-vontobel-zurich-gotthardstrasse-43"
+      ],
       "previousSlugsByLocale": {
-        "en": [
-          "client-associate-vontobel-zurich-gotthardstrasse-43"
-        ],
         "it": [
           "client-associate-vontobel-ch"
+        ],
+        "en": [
+          "client-associate-vontobel-zurich-gotthardstrasse-43"
         ],
         "de": [
           "client-associate-vontobel-ch"
@@ -2300,10 +2285,25 @@
           "client-associate-vontobel-ch"
         ]
       },
-      "previousSlugs": [
-        "client-associate-vontobel-ch",
-        "client-associate-vontobel-zurich-gotthardstrasse-43"
-      ]
+      "firstSeenAt": "2026-12-22T23:47:33.146Z",
+      "salaryMin": 106000,
+      "salaryMax": 225000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 106000,
+          "maxValue": 225000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich / Gotthardstrasse 43",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T11:09:24.275Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "laderach",
-  "assembledAt": "2026-12-23T21:03:26.820Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:03:54.356Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "laderach-3a5c73cc79a2",
@@ -46,7 +46,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69505342/Verk%C3%A4ufer-Chocolaterie-Thun-20-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:15.961Z",
+      "crawledAt": "2026-12-24T09:03:43.322Z",
       "previousSlugs": [
         "verkaufer-chocolaterie-thun-20-w-m-d-laderach-thun"
       ],
@@ -62,16 +62,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T22:49:28.946Z",
-      "salaryMin": 14200,
-      "salaryMax": 19100,
+      "salaryMin": 14500,
+      "salaryMax": 20000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 14200,
-          "maxValue": 19100,
+          "minValue": 14500,
+          "maxValue": 20000,
           "unitText": "YEAR"
         }
       },
@@ -80,7 +80,7 @@
       "addressRegion": "BE",
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T21:03:15.961Z",
+      "validThrough": "2027-03-20T09:03:43.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69418043/Learning-Development-Specialist-%E2%80%93-Young-Talent-Berufsbildung-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:15.810Z",
+      "crawledAt": "2026-12-24T09:03:43.142Z",
       "previousSlugs": [
         "learning-development-specialist-young-talent-berufsbildung-w-m-d-laderach-bilten"
       ],
@@ -142,16 +142,16 @@
         ]
       },
       "firstSeenAt": "2026-12-17T23:01:48.022Z",
-      "salaryMin": 67000,
-      "salaryMax": 90500,
+      "salaryMin": 69000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 90500,
+          "minValue": 69000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -160,7 +160,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:03:15.810Z",
+      "validThrough": "2027-03-18T09:03:43.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69401683/Teamleiter-Figuren-Halbfabrikate-100-Ennenda-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:15.759Z",
+      "crawledAt": "2026-12-24T09:03:43.078Z",
       "previousSlugs": [
         "teamleiter-figuren-halbfabrikate-100-ennenda-w-m-d-laderach-ennenda"
       ],
@@ -222,16 +222,16 @@
         ]
       },
       "firstSeenAt": "2026-12-17T23:01:47.920Z",
-      "salaryMin": 67000,
-      "salaryMax": 90500,
+      "salaryMin": 69000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 90500,
+          "minValue": 69000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -254,7 +254,7 @@
       },
       "streetAddress": "Bleiche 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T21:03:15.759Z",
+      "validThrough": "2027-03-18T09:03:43.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +300,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69400383/Stv-Filialleiter-Chocolaterie-Interlaken-80-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:15.713Z",
+      "crawledAt": "2026-12-24T09:03:43.013Z",
       "previousSlugs": [
         "stv-filialleiter-chocolaterie-interlaken-80-w-m-d-laderach-interlaken"
       ],
@@ -316,16 +316,16 @@
         ]
       },
       "firstSeenAt": "2026-12-17T23:01:47.805Z",
-      "salaryMin": 99200,
-      "salaryMax": 134000,
+      "salaryMin": 58000,
+      "salaryMax": 80000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99200,
-          "maxValue": 134000,
+          "minValue": 58000,
+          "maxValue": 80000,
           "unitText": "YEAR"
         }
       },
@@ -334,7 +334,7 @@
       "addressRegion": "BE",
       "streetAddress": "Interlaken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:03:15.713Z",
+      "validThrough": "2027-03-18T09:03:43.013Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -380,7 +380,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69346027/Verk%C3%A4ufer-Chocolaterie-Solothurn-40-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:15.667Z",
+      "crawledAt": "2026-12-24T09:03:42.942Z",
       "previousSlugs": [
         "verkaufer-chocolaterie-solothurn-40-w-m-d-laderach-solothurn"
       ],
@@ -396,16 +396,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T07:42:20.001Z",
-      "salaryMin": 28400,
-      "salaryMax": 38200,
+      "salaryMin": 29000,
+      "salaryMax": 40000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 28400,
-          "maxValue": 38200,
+          "minValue": 29000,
+          "maxValue": 40000,
           "unitText": "YEAR"
         }
       },
@@ -414,7 +414,7 @@
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:03:15.667Z",
+      "validThrough": "2027-03-15T09:03:42.942Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +460,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69344487/Stundenaushilfe-40-60-Chocolaterie-St-Moritz-befristet-bis-M%C3%A4rz-2027-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:15.618Z",
+      "crawledAt": "2026-12-24T09:03:42.880Z",
       "previousSlugs": [
         "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-sankt-moritz",
         "stundenaushilfe-40-60-chocolaterie-st-moritz-befristet-bis-marz-2027-laderach-schweiz-ag-sankt-moritz"
@@ -478,16 +478,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T07:42:19.935Z",
-      "salaryMin": 38700,
-      "salaryMax": 52200,
+      "salaryMin": 39300,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 38700,
-          "maxValue": 52200,
+          "minValue": 39300,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -496,7 +496,7 @@
       "addressRegion": "GR",
       "streetAddress": "Sankt Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:03:15.618Z",
+      "validThrough": "2027-03-15T09:03:42.880Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -542,7 +542,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69260822/Global-Retail-Tools-Solutions-Manager-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:15.404Z",
+      "crawledAt": "2026-12-24T09:03:42.625Z",
       "previousSlugs": [
         "global-retail-tools-solutions-manager-laderach-bilten"
       ],
@@ -556,16 +556,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-15T07:42:19.477Z",
-      "salaryMin": 118500,
-      "salaryMax": 159500,
+      "salaryMin": 69000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 118500,
-          "maxValue": 159500,
+          "minValue": 69000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -574,7 +574,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:03:15.404Z",
+      "validThrough": "2027-03-15T09:03:42.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,7 +620,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68935506/Senior-Designer-Packaging-Project-Manager-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:15.149Z",
+      "crawledAt": "2026-12-24T09:03:42.277Z",
       "previousSlugs": [
         "senior-designer-packaging-project-manager-laderach-bilten"
       ],
@@ -630,16 +630,16 @@
         ]
       },
       "firstSeenAt": "2026-11-25T09:19:38.527Z",
-      "salaryMin": 118500,
-      "salaryMax": 159500,
+      "salaryMin": 94500,
+      "salaryMax": 130000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 118500,
-          "maxValue": 159500,
+          "minValue": 94500,
+          "maxValue": 130000,
           "unitText": "YEAR"
         }
       },
@@ -648,7 +648,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:03:15.149Z",
+      "validThrough": "2027-02-24T09:03:42.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -694,7 +694,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/69117387/Filialleiter-Chocolaterie-Graub%C3%BCnden-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:15.099Z",
+      "crawledAt": "2026-12-24T09:03:42.212Z",
       "previousSlugs": [
         "filialleiter-chocolaterie-chur-w-m-d-laderach-chur",
         "filialleiter-chocolaterie-graubunden-w-m-d-laderach-chur"
@@ -717,16 +717,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:26:10.940Z",
-      "salaryMin": 113500,
-      "salaryMax": 153000,
+      "salaryMin": 90000,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 153000,
+          "minValue": 90000,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
@@ -735,7 +735,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:03:15.099Z",
+      "validThrough": "2027-03-04T09:03:42.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -781,7 +781,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68882526/Stv-Filialleiter-Chocolaterie-Bern-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:14.898Z",
+      "crawledAt": "2026-12-24T09:03:41.917Z",
       "previousSlugs": [
         "stv-filialleiter-chocolaterie-bern-w-m-d-laderach-bern"
       ],
@@ -797,16 +797,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:38:13.742Z",
-      "salaryMin": 124000,
-      "salaryMax": 167500,
+      "salaryMin": 99500,
+      "salaryMax": 136500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 167500,
+          "minValue": 99500,
+          "maxValue": 136500,
           "unitText": "YEAR"
         }
       },
@@ -815,7 +815,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:03:14.898Z",
+      "validThrough": "2027-02-20T09:03:41.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +861,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68334638/IT-Infrastructure-Project-Manager-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:14.845Z",
+      "crawledAt": "2026-12-24T09:03:41.861Z",
       "previousSlugs": [
         "it-infrastructure-project-manager-laderach-bilten"
       ],
@@ -875,16 +875,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-11T09:27:20.495Z",
-      "salaryMin": 118500,
-      "salaryMax": 159500,
+      "salaryMin": 69000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 118500,
-          "maxValue": 159500,
+          "minValue": 69000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -893,7 +893,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:03:14.845Z",
+      "validThrough": "2027-02-10T09:03:41.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -939,7 +939,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68671398/Filialleiter-ad-interim-Chocolaterie-Basel-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:14.789Z",
+      "crawledAt": "2026-12-24T09:03:41.797Z",
       "previousSlugs": [
         "filialleiter-ad-interim-chocolaterie-basel-w-m-d-laderach-basel"
       ],
@@ -955,16 +955,16 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:27:20.243Z",
-      "salaryMin": 123000,
-      "salaryMax": 165500,
+      "salaryMin": 71000,
+      "salaryMax": 97500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 123000,
-          "maxValue": 165500,
+          "minValue": 71000,
+          "maxValue": 97500,
           "unitText": "YEAR"
         }
       },
@@ -973,7 +973,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:03:14.789Z",
+      "validThrough": "2027-02-10T09:03:41.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1019,7 +1019,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68644478/Product-Developer-80-100-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:14.740Z",
+      "crawledAt": "2026-12-24T09:03:41.729Z",
       "previousSlugs": [
         "product-developer-80-100-w-m-d-laderach-ennenda"
       ],
@@ -1032,16 +1032,16 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:07:33.677Z",
-      "salaryMin": 67000,
-      "salaryMax": 90500,
+      "salaryMin": 69000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 90500,
+          "minValue": 69000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -1064,7 +1064,7 @@
       },
       "streetAddress": "Bleiche 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:03:14.740Z",
+      "validThrough": "2027-01-23T09:03:41.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1110,7 +1110,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68444882/Facharbeiter-Confiserie---Schokoladenproduktion-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:14.632Z",
+      "crawledAt": "2026-12-24T09:03:41.609Z",
       "previousSlugsByLocale": {
         "de": [
           "facharbeiter-confiserie-schokoladenproduktion-w-m-d-laderach-ennenda-glarus-schweiz",
@@ -1136,16 +1136,16 @@
         "facharbeiter-confiserie-schokoladenproduktion-w-m-d-laderach-ennenda"
       ],
       "firstSeenAt": "2026-10-30T09:30:57.386Z",
-      "salaryMin": 67000,
-      "salaryMax": 90500,
+      "salaryMin": 69000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 90500,
+          "minValue": 69000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -1168,7 +1168,7 @@
       },
       "streetAddress": "Bleiche 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:03:14.632Z",
+      "validThrough": "2027-01-29T09:03:41.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1214,7 +1214,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68343123/Team-Lead-IT-Standard-Applications/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:14.582Z",
+      "crawledAt": "2026-12-24T09:03:41.546Z",
       "previousSlugs": [
         "team-lead-it-standard-applications-laderach-bilten",
         "team-lead-it-standard-applications-laderach-bilten-glarus-schweiz"
@@ -1235,16 +1235,16 @@
         ]
       },
       "firstSeenAt": "2026-10-28T09:31:28.501Z",
-      "salaryMin": 118500,
-      "salaryMax": 159500,
+      "salaryMin": 94500,
+      "salaryMax": 130000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 118500,
-          "maxValue": 159500,
+          "minValue": 94500,
+          "maxValue": 130000,
           "unitText": "YEAR"
         }
       },
@@ -1253,7 +1253,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:03:14.582Z",
+      "validThrough": "2027-01-27T09:03:41.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1299,7 +1299,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/68334738/IT-Infrastructure-Architect-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:14.531Z",
+      "crawledAt": "2026-12-24T09:03:41.485Z",
       "previousSlugs": [
         "it-infrastructure-architect-laderach-bilten",
         "it-infrastructure-architect-laderach-schweiz-ag-bilten",
@@ -1320,16 +1320,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-10-28T09:31:28.350Z",
-      "salaryMin": 67000,
-      "salaryMax": 90500,
+      "salaryMin": 69000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 90500,
+          "minValue": 69000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -1338,7 +1338,7 @@
       "addressRegion": "GL",
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:03:14.531Z",
+      "validThrough": "2027-01-27T09:03:41.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1384,7 +1384,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/67413612/Stv-Filialleiter-Chocolaterie-Oerlikon-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:14.178Z",
+      "crawledAt": "2026-12-24T09:03:41.006Z",
       "previousSlugs": [
         "stv-filialleiter-chocolaterie-oerlikon-w-m-d-laderach-zurich",
         "stv-filialleiter-chocolaterie-oerlikon-w-m-d-laderach-zurich-zurich-schweiz",
@@ -1408,16 +1408,16 @@
         ]
       },
       "firstSeenAt": "2026-09-16T09:21:35.541Z",
-      "salaryMin": 134000,
-      "salaryMax": 180500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 134000,
-          "maxValue": 180500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
@@ -1426,7 +1426,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:03:14.178Z",
+      "validThrough": "2027-01-23T09:03:41.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1472,7 +1472,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/67232685/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:14.030Z",
+      "crawledAt": "2026-12-24T09:03:40.816Z",
       "previousSlugs": [
         "apprendistato-nel-commercio-al-dettaglio-efz-2027-m-f-d-laderach-schweiz-ag-zurich-09c5c9481b",
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
@@ -1546,7 +1546,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:03:14.030Z",
+      "validThrough": "2027-01-23T09:03:40.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1592,7 +1592,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/66510273/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:13.971Z",
+      "crawledAt": "2026-12-24T09:03:40.748Z",
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn6pl",
@@ -1644,7 +1644,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:03:13.971Z",
+      "validThrough": "2027-01-23T09:03:40.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1690,7 +1690,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/66510088/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:13.879Z",
+      "crawledAt": "2026-12-24T09:03:40.539Z",
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich-flughafen",
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich-flughafen-zurich-schweiz"
@@ -1729,7 +1729,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich-Flughafen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:03:13.879Z",
+      "validThrough": "2027-01-23T09:03:40.539Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1775,7 +1775,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/66510048/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:13.831Z",
+      "crawledAt": "2026-12-24T09:03:40.472Z",
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-zurich",
         "apprendistato-im-commercio-al-dettaglio-cfc-2027-m-w-d-laderach-schweiz-ag-zurich-3yn89f"
@@ -1811,7 +1811,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:03:13.831Z",
+      "validThrough": "2027-01-23T09:03:40.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1857,7 +1857,7 @@
       "postingDateSource": "unknown",
       "url": "https://laderach.career.softgarden.de/jobs/66509728/Lehrstelle-im-Detailhandel-EFZ-2027-w-m-d-/",
       "source": "Läderach Dedicated Parser",
-      "crawledAt": "2026-12-23T21:03:13.773Z",
+      "crawledAt": "2026-12-24T09:03:40.402Z",
       "previousSlugs": [
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-basel",
         "lehrstelle-im-detailhandel-efz-2027-w-m-d-laderach-basel-basel-stadt-schweiz"
@@ -1896,7 +1896,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:03:13.773Z",
+      "validThrough": "2027-01-23T09:03:40.402Z",
       "validThroughSource": "last-observed-window"
     }
   ]

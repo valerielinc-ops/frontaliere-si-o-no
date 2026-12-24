@@ -260,15 +260,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto guadagna in media un frontaliere in Ticino?": {
  en: {
  q: "How much does a cross-border worker earn on average in Ticino?",
- a: "Median gross salary in Canton Ticino is around CHF 5,600/month for cross-border workers (USS data). Skilled positions (IT, engineering, finance) exceed CHF 7,000–9,000/month. Net after withholding tax and social contributions is about 75–82% of gross."
+ a: "It depends on the sector, role and experience: official wage statistics are published by USTAT, the cantonal statistics office. For take-home pay, according to the calculator a single new cross-border worker without children living within 20 km, aged 30, keeps about CHF 40,100 a year (about CHF 3,300 a month) out of CHF 60,000 gross and about CHF 49,300 (about CHF 4,100 a month) out of CHF 80,000, after contributions, withholding tax and Italian IRPEF."
  },
  de: {
  q: "Wie viel verdient ein Grenzgänger im Tessin durchschnittlich?",
- a: "Der Bruttomedianlohn im Kanton Tessin beträgt für Grenzgänger rund CHF 5.600/Monat (USS-Daten). Qualifizierte Positionen (IT, Ingenieurwesen, Finanzen) übersteigen CHF 7.000–9.000/Monat. Der Nettolohn nach Quellensteuer und Sozialabgaben beträgt ca. 75–82 % des Bruttolohns."
+ a: "Das hängt von Branche, Funktion und Erfahrung ab: Die amtliche Lohnstatistik veröffentlicht das USTAT. Laut Rechner bleiben einem ledigen neuen Grenzgänger ohne Kinder, 30 Jahre alt und innerhalb von 20 km wohnhaft, von CHF 60.000 brutto im Jahr rund CHF 40.100 (rund CHF 3.300 im Monat) und von CHF 80.000 rund CHF 49.300 (rund CHF 4.100 im Monat), nach Sozialabgaben, Quellensteuer und italienischer IRPEF."
  },
  fr: {
  q: "Combien gagne en moyenne un frontalier au Tessin ?",
- a: "Le salaire brut médian au Tessin est d'environ CHF 5 600/mois pour les frontaliers (données USS). Les postes qualifiés (informatique, ingénierie, finance) dépassent CHF 7 000–9 000/mois. Le net après impôt à la source et cotisations sociales est d'environ 75 à 82 % du brut."
+ a: "Cela dépend du secteur, du poste et de l'expérience : les statistiques officielles des salaires sont publiées par l'USTAT. Selon le calculateur, un nouveau frontalier célibataire sans enfants, âgé de 30 ans et résidant à moins de 20 km, garde environ CHF 40 100 par an (environ CHF 3 300 par mois) sur CHF 60 000 bruts et environ CHF 49 300 (environ CHF 4 100 par mois) sur CHF 80 000, après cotisations, impôt à la source et IRPEF italien."
  }
  },
 
@@ -356,15 +356,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola la pensione AVS per un frontaliere?": {
  en: {
  q: "How is the AVS pension calculated for a cross-border worker?",
- a: "The AVS pension is based on contribution years and average career income. A full pension (44 years of contributions) ranges from CHF 1,260 to CHF 2,520/month (2026). Missing years reduce the pension by 1/44 per gap year. Swiss and Italian contribution periods can be totalized under the bilateral agreement. Even a few years of AVS contributions generate pension rights thanks to totalization with INPS periods."
+ a: "The AVS pension is based on contribution years and average career income. A full pension (44 years of contributions) ranges from CHF 1,260 to CHF 2,520/month (2026; CHF 1,280 to 2,560 from 2027), plus a 13th monthly pension from December 2026. Missing years reduce the pension by 1/44 per gap year. Swiss and Italian contribution periods can be totalized under the bilateral agreement. Even a few years of AVS contributions generate pension rights thanks to totalization with INPS periods."
  },
  de: {
  q: "Wie wird die AHV-Rente für einen Grenzgänger berechnet?",
- a: "Die AHV-Rente basiert auf Beitragsjahren und dem durchschnittlichen Karriereeinkommen. Eine Vollrente (44 Beitragsjahre) liegt zwischen CHF 1.260 und CHF 2.520/Monat (2026). Fehlende Jahre reduzieren die Rente um 1/44 pro Lückenjahr. Schweizerische und italienische Beitragszeiten können gemäss dem bilateralen Abkommen zusammengerechnet werden. Selbst wenige Jahre AHV-Beiträge begründen dank der Zusammenrechnung mit INPS-Zeiten einen Rentenanspruch."
+ a: "Die AHV-Rente basiert auf Beitragsjahren und dem durchschnittlichen Karriereeinkommen. Eine Vollrente (44 Beitragsjahre) liegt zwischen CHF 1.260 und CHF 2.520/Monat (2026; ab 2027 CHF 1.280 bis 2.560), dazu ab Dezember 2026 eine 13. Monatsrente. Fehlende Jahre reduzieren die Rente um 1/44 pro Lückenjahr. Schweizerische und italienische Beitragszeiten können gemäss dem bilateralen Abkommen zusammengerechnet werden. Selbst wenige Jahre AHV-Beiträge begründen dank der Zusammenrechnung mit INPS-Zeiten einen Rentenanspruch."
  },
  fr: {
  q: "Comment la rente AVS est-elle calculée pour un frontalier ?",
- a: "La rente AVS est basée sur les années de cotisation et le revenu moyen de carrière. Une rente complète (44 ans de cotisations) varie de CHF 1 260 à CHF 2 520/mois (2026). Les années manquantes réduisent la rente de 1/44 par année lacunaire. Les périodes de cotisation suisses et italiennes peuvent être totalisées en vertu de l'accord bilatéral. Même quelques années de cotisations AVS génèrent un droit à la retraite grâce à la totalisation avec les périodes INPS."
+ a: "La rente AVS est basée sur les années de cotisation et le revenu moyen de carrière. Une rente complète (44 ans de cotisations) varie de CHF 1 260 à CHF 2 520/mois (2026 ; CHF 1 280 à 2 560 dès 2027), plus une 13e rente mensuelle dès décembre 2026. Les années manquantes réduisent la rente de 1/44 par année lacunaire. Les périodes de cotisation suisses et italiennes peuvent être totalisées en vertu de l'accord bilatéral. Même quelques années de cotisations AVS génèrent un droit à la retraite grâce à la totalisation avec les périodes INPS."
  }
  },
 
@@ -481,7 +481,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q18: Tax tables ──
- "Qual e la differenza tra tabella A, B, C e H?": {
+ "Qual è la differenza tra tabella A, B, C e H?": {
  en: {
  q: "What is the difference between withholding tax tables A, B, C, and H?",
  a: "Table A: single without children. Table B: married with single-earner household. Table C: married with dual-earner household. Table H: single parent (widowed, divorced, separated or unmarried with dependants). Each table has different rates reflecting the personal situation."
@@ -660,15 +660,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come viene tassato il prelievo del pilastro 3a?": {
  en: {
  q: "How is pillar 3a withdrawal taxed?",
- a: "At withdrawal, a reduced separate tax is levied, generally between 5% and 10% of the capital in Canton Ticino. For cross-border workers who have left Switzerland, a withholding tax on capital applies with the possibility of refund under the double taxation agreement."
+ a: "On withdrawal, pillar 3a capital is taxed in Switzerland separately from other income, at rates that for people living in Italy depend on the canton where the 3a foundation is based. Check the Italian tax treatment before withdrawing. Paying in does not by itself reduce tax at source: in Ticino a recalculation can be requested by 31 March of the following year if at least 90% of income is taxable in Switzerland."
  },
  de: {
  q: "Wie wird der Bezug der Säule 3a besteuert?",
- a: "Beim Bezug fällt eine reduzierte Sondersteuer an, in der Regel zwischen 5 % und 10 % des Kapitals im Kanton Tessin. Für Grenzgänger, die die Schweiz verlassen haben, gilt eine Quellensteuer auf das Kapital mit Rückerstattungsmöglichkeit gemäss dem Doppelbesteuerungsabkommen."
+ a: "Beim Bezug wird das Kapital der Säule 3a in der Schweiz getrennt vom übrigen Einkommen besteuert, zu Sätzen, die für in Italien Wohnhafte vom Sitzkanton der 3a-Stiftung abhängen. Klären Sie die italienische Besteuerung vor dem Bezug. Die Einzahlung senkt die Quellensteuer nicht von selbst: Im Tessin kann bis 31. März des Folgejahres eine Neuberechnung verlangt werden, wenn mindestens 90 % der Einkünfte in der Schweiz steuerbar sind."
  },
  fr: {
  q: "Comment le retrait du pilier 3a est-il imposé ?",
- a: "Au retrait, un impôt séparé réduit est prélevé, généralement entre 5 % et 10 % du capital au Tessin. Pour les frontaliers ayant quitté la Suisse, un impôt à la source sur le capital s'applique avec possibilité de remboursement en vertu de la convention contre la double imposition."
+ a: "Au retrait, le capital du pilier 3a est imposé en Suisse séparément des autres revenus, à des taux qui, pour les personnes domiciliées en Italie, dépendent du canton du siège de la fondation 3a. Vérifiez le traitement fiscal italien avant de retirer. Le versement ne réduit pas à lui seul l’impôt à la source : au Tessin, un recalcul peut être demandé jusqu’au 31 mars de l’année suivante si au moins 90 % des revenus sont imposables en Suisse."
  }
  },
 
@@ -884,15 +884,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Cos'è il collaudo MFK e quanto costa?": {
  en: {
  q: "What is the MFK inspection and how much does it cost?",
- a: "The MFK (Motorfahrzeugkontrolle) is the mandatory Swiss vehicle inspection, equivalent to the Italian MOT. It costs approximately CHF 50–80. It checks brakes, lights, emissions, tyres, and general safety. For cars imported from Italy, compliance with Swiss standards is also verified."
+ a: "The MFK (Motorfahrzeugkontrolle) is the mandatory Swiss vehicle inspection, equivalent to the Italian MOT: it checks brakes, lights, emissions, tyres and safety. In Ticino the inspection fee for a car is CHF 80, plus a supplement of CHF 20 to 500 for imported vehicles. Source: cantonal regulation 760.510, as of August 2026."
  },
  de: {
  q: "Was ist die MFK-Prüfung und was kostet sie?",
- a: "Die MFK (Motorfahrzeugkontrolle) ist die obligatorische Schweizer Fahrzeugprüfung. Sie kostet ca. CHF 50–80. Geprüft werden Bremsen, Beleuchtung, Emissionen, Reifen und allgemeine Sicherheit. Bei aus Italien importierten Fahrzeugen wird auch die Konformität mit den Schweizer Normen überprüft."
+ a: "Die MFK (Motorfahrzeugkontrolle) ist die obligatorische Schweizer Fahrzeugprüfung: Geprüft werden Bremsen, Beleuchtung, Emissionen, Reifen und Sicherheit. Im Tessin beträgt die Prüfgebühr für ein Auto CHF 80, dazu kommt für importierte Fahrzeuge ein Zuschlag von CHF 20 bis 500. Quelle: kantonale Verordnung 760.510, Stand August 2026."
  },
  fr: {
  q: "Qu'est-ce que le contrôle technique MFK et combien coûte-t-il ?",
- a: "Le MFK (Motorfahrzeugkontrolle) est le contrôle technique obligatoire suisse, équivalent du contrôle technique italien. Il coûte environ CHF 50 à 80. Il vérifie les freins, l'éclairage, les émissions, les pneus et la sécurité générale. Pour les voitures importées d'Italie, la conformité aux normes suisses est aussi vérifiée."
+ a: "Le MFK (Motorfahrzeugkontrolle) est le contrôle technique obligatoire suisse : il vérifie les freins, l'éclairage, les émissions, les pneus et la sécurité. Au Tessin, l'émolument d'examen d'une voiture est de CHF 80, plus un supplément de CHF 20 à 500 pour les véhicules importés. Source : règlement cantonal 760.510, état août 2026."
  }
  },
 
@@ -900,15 +900,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto costa l'assicurazione auto in Svizzera rispetto all'Italia?": {
  en: {
  q: "How much does car insurance cost in Switzerland compared to Italy?",
- a: "Swiss liability insurance costs on average CHF 800–1,500/year, similar or slightly more expensive than Italy. The Italian bonus-malus record is not recognized, so you often start from an intermediate class. The cheapest insurers in Ticino are generally Smile.direct and Vaudoise."
+ a: "The liability premium depends on the car, your age, canton, claims history and deductible: there is no single figure, so compare several quotes. The Italian bonus-malus class does not transfer automatically: some insurers take the claims certificate into account, so ask your Italian insurer for it."
  },
  de: {
  q: "Was kostet die Autoversicherung in der Schweiz im Vergleich zu Italien?",
- a: "Die Schweizer Haftpflichtversicherung kostet durchschnittlich CHF 800–1.500/Jahr, ähnlich oder etwas teurer als in Italien. Das italienische Bonus-Malus-System wird nicht anerkannt, daher startet man oft in einer mittleren Klasse. Die günstigsten Versicherer im Tessin sind in der Regel Smile.direct und Vaudoise."
+ a: "Die Haftpflichtprämie hängt von Fahrzeug, Alter, Kanton, Schadenverlauf und Selbstbehalt ab: Eine für alle gültige Zahl gibt es nicht, holen Sie mehrere Offerten ein. Der italienische Bonus-Malus wird nicht automatisch übernommen: Einige Versicherer berücksichtigen die Schadenbestätigung, verlangen Sie diese bei Ihrer italienischen Versicherung."
  },
  fr: {
  q: "Combien coûte l'assurance automobile en Suisse par rapport à l'Italie ?",
- a: "L'assurance RC suisse coûte en moyenne CHF 800 à 1 500/an, similaire ou légèrement plus chère qu'en Italie. Le bonus-malus italien n'est pas reconnu, on commence donc souvent dans une classe intermédiaire. Les assureurs les moins chers au Tessin sont généralement Smile.direct et Vaudoise."
+ a: "La prime RC dépend du véhicule, de l'âge, du canton, des sinistres et de la franchise : aucun chiffre ne vaut pour tous, comparez plusieurs offres. Le bonus-malus italien n'est pas repris automatiquement : certains assureurs tiennent compte de l'attestation de sinistralité, demandez-la à votre assureur italien."
  }
  },
 
@@ -1168,18 +1168,18 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- // ── Q61: New agreement 2026 ──
- "Come funziona il nuovo accordo fiscale frontalieri 2026?": {
+ // ── Q61: New agreement (2020) ──
+ "Come funziona nel 2026 il nuovo accordo fiscale frontalieri?": {
  en: {
- q: "How does the 2026 cross-border tax agreement work?",
+ q: "How does the cross-border tax agreement work in 2026?",
  a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Wie funktioniert das neue Grenzgänger-Steuerabkommen 2026?",
+ q: "Wie funktioniert 2026 das neue Grenzgänger-Steuerabkommen?",
  a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Comment fonctionne le nouvel accord fiscal frontaliers 2026 ?",
+ q: "Comment fonctionne en 2026 le nouvel accord fiscal des frontaliers ?",
  a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
@@ -1364,15 +1364,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Cos'è la franchigia di €10.000?": {
  en: {
  q: "What is the €10,000 exemption?",
- a: "Under the new 2026 agreement, the first €10,000 of income is exempt from Italian IRPEF for new cross-border workers."
+ a: "Under the 2020 Agreement, the first €10,000 of income is exempt from Italian IRPEF for new cross-border workers."
  },
  de: {
  q: "Was ist der Freibetrag von 10.000 €?",
- a: "Nach dem neuen Abkommen 2026 sind die ersten 10.000 € Einkommen für neue Grenzgänger von der italienischen IRPEF befreit."
+ a: "Nach dem Abkommen von 2020 sind die ersten 10.000 € Einkommen für neue Grenzgänger von der italienischen IRPEF befreit."
  },
  fr: {
  q: "Qu'est-ce que la franchise de 10 000 € ?",
- a: "Selon le nouvel accord 2026, les premiers 10 000 € de revenu sont exonérés de l'IRPEF italienne pour les nouveaux frontaliers."
+ a: "Selon l'Accord de 2020, les premiers 10 000 € de revenu sont exonérés de l'IRPEF italienne pour les nouveaux frontaliers."
  }
  },
 
@@ -1604,15 +1604,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come vengono tassati gli stipendi dei frontalieri?": {
  en: {
  q: "How are cross-border workers' salaries taxed?",
- a: "G-permit cross-border workers pay withholding tax in Ticino (3–18%) plus Swiss social contributions. Under the New Agreement 2026, 80% of taxes remain in Switzerland."
+ a: "G-permit cross-border workers pay withholding tax in Ticino (3–18%) plus Swiss social contributions. Under the 2020 Agreement, 80% of taxes remain in Switzerland."
  },
  de: {
  q: "Wie werden die Löhne der Grenzgänger besteuert?",
- a: "Grenzgänger mit G-Bewilligung zahlen Quellensteuer im Tessin (3–18 %) plus Schweizer Sozialabgaben. Gemäss dem neuen Abkommen 2026 verbleiben 80 % der Steuern in der Schweiz."
+ a: "Grenzgänger mit G-Bewilligung zahlen Quellensteuer im Tessin (3–18 %) plus Schweizer Sozialabgaben. Gemäss dem Abkommen von 2020 verbleiben 80 % der Steuern in der Schweiz."
  },
  fr: {
  q: "Comment les salaires des frontaliers sont-ils imposés ?",
- a: "Les frontaliers avec permis G paient l'impôt à la source au Tessin (3 à 18 %) plus les cotisations sociales suisses. Selon le nouvel accord 2026, 80 % des impôts restent en Suisse."
+ a: "Les frontaliers avec permis G paient l'impôt à la source au Tessin (3 à 18 %) plus les cotisations sociales suisses. Selon l'Accord de 2020, 80 % des impôts restent en Suisse."
  }
  },
 
@@ -1713,7 +1713,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q95: Ristorni amounts ──
- "Quanto vale un ristorno fisale per comune?": {
+ "Quanto vale un ristorno fiscale per comune?": {
  en: {
  q: "How much is a fiscal rebate worth per municipality?",
  a: "The amount varies by municipality and depends on the tax of art. 9 cross-border workers and on the Italian allocation. The Agreement sets the 40% rate, not an amount per municipality."
@@ -1729,36 +1729,21 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q96: Ristorni under new agreement ──
- "I ristorni continueranno con il nuovo accordo 2026?": {
+ "I ristorni continueranno con il nuovo accordo fiscale?": {
  en: {
- q: "Will rebates continue under the new 2026 agreement?",
+ q: "Will rebates continue under the new tax agreement?",
  a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Werden die Rückvergütungen mit dem neuen Abkommen 2026 fortgesetzt?",
+ q: "Werden die Rückvergütungen mit dem neuen Abkommen fortgesetzt?",
  a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Les rétrocessions continueront-elles avec le nouvel accord 2026 ?",
+ q: "Les rétrocessions continueront-elles avec le nouvel accord fiscal ?",
  a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
 
- // ── Q97: Check ristorni per municipality ──
- "Come posso sapere quanto riceve il mio comune dai ristorni?": {
- en: {
- q: "How can I find out how much my municipality receives from rebates?",
- a: "Our page shows the historical rebate data for each Italian border municipality. Data is updated annually based on official communications between the two states."
- },
- de: {
- q: "Wie kann ich erfahren, wie viel meine Gemeinde aus den Rückvergütungen erhält?",
- a: "Unsere Seite zeigt die historischen Rückvergütungsdaten für jede italienische Grenzgemeinde. Die Daten werden jährlich anhand der offiziellen Mitteilungen zwischen den beiden Staaten aktualisiert."
- },
- fr: {
- q: "Comment puis-je savoir combien ma commune reçoit des rétrocessions ?",
- a: "Notre page affiche les données historiques des rétrocessions pour chaque commune italienne frontalière. Les données sont mises à jour annuellement sur la base des communications officielles entre les deux États."
- }
- },
 
  // ── Q98: NASpI application deadline ──
  "Entro quando va presentata la domanda NASpI per un ex frontaliere?": {
@@ -1812,15 +1797,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola la pensione di un frontaliere?": {
  en: {
  q: "How is a cross-border worker's pension calculated?",
- a: "A cross-border worker's pension has 3 components: Swiss AVS (1st pillar, max CHF 2,520/month with 44 years of contributions), LPP (2nd pillar, depends on accumulated contributions), and Italian INPS (for years worked in Italy). The Swiss and Italian contribution periods can be totalized."
+ a: "A cross-border worker's pension has 3 components: Swiss AVS (1st pillar, max CHF 2,520/month in 2026 and 2,560 from 2027 with 44 years of contributions), LPP (2nd pillar, depends on accumulated contributions), and Italian INPS (for years worked in Italy). The Swiss and Italian contribution periods can be totalized."
  },
  de: {
  q: "Wie wird die Rente eines Grenzgängers berechnet?",
- a: "Die Rente eines Grenzgängers hat 3 Komponenten: Schweizer AHV (1. Säule, max. CHF 2.520/Monat bei 44 Beitragsjahren), BVG (2. Säule, abhängig von den angesammelten Beiträgen) und italienische INPS (für in Italien gearbeitete Jahre). Die Schweizer und italienischen Beitragszeiten können zusammengerechnet werden."
+ a: "Die Rente eines Grenzgängers hat 3 Komponenten: Schweizer AHV (1. Säule, max. CHF 2.520/Monat 2026 und 2.560 ab 2027 bei 44 Beitragsjahren), BVG (2. Säule, abhängig von den angesammelten Beiträgen) und italienische INPS (für in Italien gearbeitete Jahre). Die Schweizer und italienischen Beitragszeiten können zusammengerechnet werden."
  },
  fr: {
  q: "Comment est calculée la retraite d'un frontalier ?",
- a: "La retraite d'un frontalier comporte 3 composantes : l'AVS suisse (1er pilier, max CHF 2 520/mois avec 44 ans de cotisations), la LPP (2e pilier, selon les cotisations accumulées) et l'INPS italienne (pour les années travaillées en Italie). Les périodes de cotisation suisses et italiennes peuvent être totalisées."
+ a: "La retraite d'un frontalier comporte 3 composantes : l'AVS suisse (1er pilier, max CHF 2 520/mois en 2026 et 2 560 dès 2027 avec 44 ans de cotisations), la LPP (2e pilier, selon les cotisations accumulées) et l'INPS italienne (pour les années travaillées en Italie). Les périodes de cotisation suisses et italiennes peuvent être totalisées."
  }
  },
 
@@ -1844,20 +1829,20 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "La tabella dipende dal Comune italiano di residenza?": {
  en: {
  q: "Does the tax table depend on the Italian municipality of residence?",
- a: "No. The Swiss withholding tax table depends mainly on marital status and number of children. The Italian municipality matters for Italian taxation, not for the Ticino withholding tax class."
+ a: "The municipality of residence can help determine whether you are a fiscal cross-border worker, and therefore which group of tables applies. Within that group, the code depends on your household situation."
  },
  de: {
  q: "Hängt die Steuertabelle von der italienischen Wohngemeinde ab?",
- a: "Nein. Die Schweizer Quellensteuertabelle hängt hauptsächlich vom Zivilstand und der Kinderzahl ab. Die italienische Gemeinde ist für die italienische Besteuerung relevant, nicht für die Tessiner Quellensteuerklasse."
+ a: "Die Wohngemeinde kann mitbestimmen, ob Sie steuerlich als Grenzgänger gelten und damit welche Tarifgruppe gilt. Innerhalb der Gruppe hängt der Code von der familiären Situation ab."
  },
  fr: {
  q: "Le barème dépend-il de la commune italienne de résidence ?",
- a: "Non. Le barème de l'impôt à la source suisse dépend principalement de l'état civil et du nombre d'enfants. La commune italienne compte pour la fiscalité italienne, pas pour la classe d'impôt à la source tessinoise."
+ a: "La commune de résidence peut contribuer à déterminer votre statut de frontalier fiscal, et donc le groupe de barèmes applicable. Au sein de ce groupe, le code dépend de la situation familiale."
  }
  },
 
  // ── Q104: Payslip vs simulator discrepancy ──
- "Perche la percentuale in busta paga puo differire dal simulatore?": {
+ "Perché la percentuale in busta paga può differire dal simulatore?": {
  en: {
  q: "Why can the tax percentage on the payslip differ from the simulator?",
  a: "The most common causes are: wrong tax table applied, children not registered, 13th salary effects, bonuses, pay period differences, or discrepancies between the annual gross and the monthly gross used by payroll."
@@ -1876,28 +1861,28 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola lo stipendio netto di un frontaliere in Ticino?": {
  en: {
  q: "How is a cross-border worker's net salary calculated in Ticino?",
- a: "The net salary depends on Swiss social contributions (AVS/AI/IPG, AC, LPP) and withholding tax in Ticino, plus IRPEF and tax credit in Italy (2026 new agreement)."
+ a: "The net salary depends on Swiss social contributions (AVS/AI/IPG, AC, LPP) and withholding tax in Ticino, plus IRPEF and tax credit in Italy (2020 Agreement)."
  },
  de: {
  q: "Wie wird das Nettogehalt eines Grenzgängers im Tessin berechnet?",
- a: "Das Nettogehalt hängt von den Schweizer Sozialabgaben (AHV/IV/EO, ALV, BVG) und der Quellensteuer im Tessin ab, sowie von der IRPEF und der Steueranrechnung in Italien (neues Abkommen 2026)."
+ a: "Das Nettogehalt hängt von den Schweizer Sozialabgaben (AHV/IV/EO, ALV, BVG) und der Quellensteuer im Tessin ab, sowie von der IRPEF und der Steueranrechnung in Italien (Abkommen von 2020)."
  },
  fr: {
  q: "Comment calcule-t-on le salaire net d'un frontalier au Tessin ?",
- a: "Le salaire net dépend des cotisations sociales suisses (AVS/AI/APG, AC, LPP) et de l'impôt à la source au Tessin, ainsi que de l'IRPEF et du crédit d'impôt en Italie (nouvel accord 2026)."
+ a: "Le salaire net dépend des cotisations sociales suisses (AVS/AI/APG, AC, LPP) et de l'impôt à la source au Tessin, ainsi que de l'IRPEF et du crédit d'impôt en Italie (Accord de 2020)."
  }
  },
- "Che differenza c'è tra vecchio e nuovo frontaliere (accordo 2026)?": {
+ "Che differenza c'è tra vecchio e nuovo frontaliere (accordo del 2020)?": {
  en: {
- q: "What is the difference between old and new cross-border workers (2026 agreement)?",
+ q: "What is the difference between old and new cross-border workers (2020 Agreement)?",
  a: "An old worker qualifying under Article 9 worked as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023: the covered salary is taxed exclusively in Switzerland. New tax cross-border workers pay 80% of ordinary Swiss withholding tax and Italian tax with credit for Swiss tax. An eligible municipality of residence and, in principle, daily return also matter, not just the latest contract date. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Was ist der Unterschied zwischen alten und neuen Grenzgängern (Abkommen 2026)?",
+ q: "Was ist der Unterschied zwischen alten und neuen Grenzgängern (Abkommen von 2020)?",
  a: "Ein alter Grenzgänger nach Artikel 9 war zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als steuerlicher Grenzgänger im Tessin, in Graubünden oder im Wallis tätig: Der erfasste Lohn wird ausschliesslich in der Schweiz besteuert. Neue steuerliche Grenzgänger zahlen 80% der ordentlichen Schweizer Quellensteuer und italienische Steuer unter Anrechnung der Schweizer Steuer. Auch die zugelassene Wohngemeinde und grundsätzlich tägliche Rückkehr zählen, nicht nur das letzte Vertragsdatum. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Quelle est la différence entre ancien et nouveau frontalier (accord 2026) ?",
+ q: "Quelle est la différence entre ancien et nouveau frontalier (accord de 2020) ?",
  a: "Un ancien frontalier admissible selon l’article 9 a travaillé comme frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023 : le salaire concerné est imposé exclusivement en Suisse. Les nouveaux frontaliers fiscaux paient 80% de l’impôt suisse à la source ordinaire et l’impôt italien avec crédit pour l’impôt suisse. La commune de résidence admise et le retour en principe quotidien comptent aussi, pas seulement la date du dernier contrat. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
@@ -1989,17 +1974,17 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  a: "Le simulateur calcule le salaire net à partir du brut annuel en CHF. Il applique les déductions suisses (AVS 5,3 %, AC 1,1 %, LPP selon l'âge), l'impôt à la source tessinois avec les barèmes en vigueur, puis l'IRPEF italienne avec la franchise de 10 000 € prévue par le nouvel accord. Le résultat montre une comparaison entre la résidence en Suisse (permis B) et le pendulaire depuis l'Italie (permis G)."
  }
  },
- "Cosa cambia con il nuovo accordo frontalieri 2026?": {
+ "Cosa cambia nel 2026 con il nuovo accordo frontalieri?": {
  en: {
- q: "What changes with the new cross-border workers agreement in 2026?",
+ q: "What changes in 2026 with the new cross-border workers agreement?",
  a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Was ändert sich mit dem neuen Grenzgängerabkommen 2026?",
+ q: "Was ändert sich 2026 mit dem neuen Grenzgängerabkommen?",
  a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Qu'est-ce qui change avec le nouvel accord frontaliers 2026 ?",
+ q: "Qu'est-ce qui change en 2026 avec le nouvel accord des frontaliers ?",
  a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
@@ -2961,17 +2946,17 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Payslip simulator FAQ (new frontaliere 2026) ──
- "Che cos'è il Nuovo Accordo frontalieri 2026?": {
+ "Che cos'è il nuovo accordo frontalieri in vigore nel 2026?": {
  en: {
- q: "What is the 2026 New Cross-Border Worker Agreement?",
+ q: "What is the new cross-border worker agreement in force in 2026?",
  a: "It is the Italy–Switzerland tax agreement that entered into force on 17 July 2023 and applies from 1 January 2024, not a new agreement signed in 2026. It distinguishes old workers qualifying under Article 9, whose covered salary is taxed only in Switzerland, from new tax cross-border workers: the latter pay 80% of ordinary Swiss withholding tax and Italian tax with a credit. The hire date alone does not determine status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Was ist das neue Grenzgaengerabkommen 2026?",
+ q: "Was ist das 2026 geltende neue Grenzgaengerabkommen?",
  a: "Gemeint ist das Steuerabkommen Italien–Schweiz, das am 17. Juli 2023 in Kraft trat und seit dem 1. Januar 2024 angewendet wird, kein 2026 neu abgeschlossenes Abkommen. Es unterscheidet alte Grenzgänger nach Artikel 9, deren erfasster Lohn nur in der Schweiz besteuert wird, von neuen steuerlichen Grenzgängern: Diese zahlen 80% der ordentlichen Schweizer Quellensteuer und italienische Steuer mit Anrechnung. Das Einstellungsdatum allein bestimmt den Status nicht. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Qu'est-ce que le Nouvel Accord frontaliers 2026 ?",
+ q: "Qu'est-ce que le nouvel accord des frontaliers en vigueur en 2026 ?",
  a: "Il s’agit de l’accord fiscal Italie–Suisse entré en vigueur le 17 juillet 2023 et applicable depuis le 1er janvier 2024, non d’un nouvel accord signé en 2026. Il distingue les anciens frontaliers admissibles selon l’article 9, dont le salaire concerné est imposé uniquement en Suisse, des nouveaux frontaliers fiscaux : ces derniers paient 80% de l’impôt suisse à la source ordinaire et l’impôt italien avec crédit. La date d’embauche ne détermine pas seule le statut. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
@@ -3114,15 +3099,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Conviene vivere in Svizzera o in Italia come frontaliere?": {
  en: {
  q: "Is it better to live in Switzerland or Italy as a cross-border worker?",
- a: "It depends on priorities: living in Switzerland (B permit) means no commuting, Swiss services and no double taxation, but living costs 40–60% higher. Living in Italy (G permit) cuts fixed costs by 30–45%, preserves access to the Italian SSN healthcare and Italian public schools, but adds 1–2 hours of daily commuting and the fiscal complexity of the 2026 New Agreement."
+ a: "It depends on priorities: living in Switzerland (B permit) means no commuting, Swiss services and no double taxation, but living costs 40–60% higher. Living in Italy (G permit) cuts fixed costs by 30–45%, preserves access to the Italian SSN healthcare and Italian public schools, but adds 1–2 hours of daily commuting and the fiscal complexity of the 2020 Agreement."
  },
  de: {
  q: "Lohnt es sich, als Grenzgaenger in der Schweiz oder in Italien zu wohnen?",
- a: "Das haengt von den Prioritaeten ab: Wohnen in der Schweiz (Bewilligung B) bedeutet kein Pendeln, Schweizer Dienstleistungen und keine Doppelbesteuerung, jedoch 40–60 % hoehere Lebenshaltungskosten. Wohnen in Italien (Bewilligung G) senkt die Fixkosten um 30–45 %, erhaelt den Zugang zum italienischen Gesundheitssystem SSN und zu oeffentlichen Schulen in Italien, bringt aber 1–2 Stunden taegliches Pendeln und die steuerliche Komplexitaet des Neuen Abkommens 2026 mit sich."
+ a: "Das haengt von den Prioritaeten ab: Wohnen in der Schweiz (Bewilligung B) bedeutet kein Pendeln, Schweizer Dienstleistungen und keine Doppelbesteuerung, jedoch 40–60 % hoehere Lebenshaltungskosten. Wohnen in Italien (Bewilligung G) senkt die Fixkosten um 30–45 %, erhaelt den Zugang zum italienischen Gesundheitssystem SSN und zu oeffentlichen Schulen in Italien, bringt aber 1–2 Stunden taegliches Pendeln und die steuerliche Komplexitaet des Abkommens von 2020 mit sich."
  },
  fr: {
  q: "Vaut-il mieux vivre en Suisse ou en Italie comme frontalier ?",
- a: "Cela depend des priorites : vivre en Suisse (permis B) evite les trajets, offre les services suisses et evite la double imposition, mais le cout de la vie est 40–60 % plus eleve. Vivre en Italie (permis G) reduit les couts fixes de 30–45 %, conserve l'acces au SSN italien et aux ecoles publiques italiennes, mais ajoute 1–2 heures de trajet quotidien et la complexite fiscale du Nouvel Accord 2026."
+ a: "Cela depend des priorites : vivre en Suisse (permis B) evite les trajets, offre les services suisses et evite la double imposition, mais le cout de la vie est 40–60 % plus eleve. Vivre en Italie (permis G) reduit les couts fixes de 30–45 %, conserve l'acces au SSN italien et aux ecoles publiques italiennes, mais ajoute 1–2 heures de trajet quotidien et la complexite fiscale de l'Accord de 2020."
  }
  },
 
@@ -3279,30 +3264,30 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Qual è la differenza tra RAL italiana e salario lordo svizzero?": {
  en: {
  q: "What is the difference between the Italian RAL and the Swiss gross salary?",
- a: "The Italian RAL (Retribuzione Annua Lorda) is the total gross before taxes and employee social contributions. The Swiss equivalent is the annual gross salary (Bruttolohn), but the composition differs: INPS (9.19% employee) and IRPEF are replaced by AVS (5.3%), unemployment insurance (1.1%), BVG (variable by age) and withholding tax. At an equivalent RAL of CHF 80,000, the Swiss net is typically 25–35% higher."
+ a: "The Italian RAL (Retribuzione Annua Lorda) is the total gross before taxes and employee social contributions. The Swiss equivalent is the annual gross salary (Bruttolohn), but the composition differs: INPS (9.19% employee) is replaced by AVS (5.3%), unemployment insurance (1.1%) and BVG (variable by age), and withholding tax is deducted from the payslip; a new cross-border worker then also pays Italian IRPEF with a credit for the Swiss tax. The same amount therefore leaves a different net depending on the tax status: compare net figures with the calculator, not gross ones."
  },
  de: {
  q: "Was ist der Unterschied zwischen italienischem RAL und Schweizer Bruttolohn?",
- a: "Der italienische RAL (Retribuzione Annua Lorda) ist der Gesamtbrutto vor Steuern und Arbeitnehmer-Sozialbeitraegen. In der Schweiz entspricht dies dem jaehrlichen Bruttolohn, die Zusammensetzung ist jedoch anders: INPS (9,19 % Arbeitnehmer) und IRPEF werden durch AHV (5,3 %), ALV (1,1 %), BVG (altersabhaengig) und Quellensteuer ersetzt. Bei vergleichbarem RAL von CHF 80.000 ist der Schweizer Nettolohn typischerweise 25–35 % hoeher."
+ a: "Die italienische RAL (Retribuzione Annua Lorda) ist der gesamte Bruttolohn vor Steuern und Arbeitnehmerbeiträgen. In der Schweiz entspricht ihr der jährliche Bruttolohn, die Abzüge sind aber andere: An die Stelle des INPS (9,19 % Arbeitnehmer) treten AHV (5,3 %), ALV (1,1 %) und BVG (altersabhängig), und die Quellensteuer wird direkt vom Lohn abgezogen; neue Grenzgänger zahlen zusätzlich die italienische IRPEF mit Anrechnung der Schweizer Steuer. Derselbe Betrag ergibt daher je nach Steuerstatus ein anderes Netto: Vergleichen Sie mit dem Rechner die Nettowerte, nicht die Bruttowerte."
  },
  fr: {
  q: "Quelle est la difference entre le RAL italien et le salaire brut suisse ?",
- a: "Le RAL italien (Retribuzione Annua Lorda) est le brut total avant impots et cotisations sociales salarie. En Suisse, l'equivalent est le salaire brut annuel (Bruttolohn), mais la composition differe : l'INPS (9,19 % salarie) et l'IRPEF sont remplaces par l'AVS (5,3 %), l'AC (1,1 %), la LPP (variable selon l'age) et l'impot a la source. A RAL equivalent de CHF 80 000, le net suisse est typiquement 25–35 % plus eleve."
+ a: "La RAL italienne (Retribuzione Annua Lorda) est le brut total avant impôts et cotisations salariales. En Suisse, l'équivalent est le salaire brut annuel, mais les retenues diffèrent : l'INPS (9,19 % salarié) est remplacé par l'AVS (5,3 %), l'AC (1,1 %) et la LPP (variable selon l'âge), et l'impôt à la source est retenu sur la fiche de salaire ; le nouveau frontalier paie ensuite aussi l'IRPEF italien avec crédit pour l'impôt suisse. À montant égal, le net change donc avec le statut fiscal : comparez les nets avec le calculateur, pas les bruts."
  }
  },
 
  "Come si confronta il netto tra Italia e Svizzera?": {
  en: {
  q: "How do you compare net pay between Italy and Switzerland?",
- a: "A proper comparison considers: 1) RAL in local currency (EUR in Italy, CHF in Switzerland), 2) mandatory social contributions, 3) taxes (IRPEF + regional surcharges in Italy, withholding tax in Switzerland), 4) cost of living. A cross-border worker with CHF 70,000 gross/year has about CHF 4,600/month net; the same professional in Milan with a €45,000 RAL earns about €2,300/month net. The actual gap also depends on rent, transport and insurance."
+ a: "A proper comparison considers: 1) gross pay in local currency (EUR in Italy, CHF in Switzerland), 2) mandatory social contributions, 3) taxes (IRPEF and surcharges in Italy; in Switzerland the withholding tax and, for new cross-border workers, Italian IRPEF as well), 4) cost of living. According to the calculator, on CHF 70,000 gross a year a single cross-border worker aged 30 keeps about CHF 3,700 a month under the new regime and about CHF 4,700 under the old one. Take the net of an Italian offer from its payslip; rent, transport and insurance matter too."
  },
  de: {
  q: "Wie vergleicht man den Nettolohn zwischen Italien und der Schweiz?",
- a: "Ein korrekter Vergleich beruecksichtigt: 1) RAL in Landeswaehrung (EUR in Italien, CHF in der Schweiz), 2) obligatorische Sozialbeitraege, 3) Steuern (IRPEF + Regional- und Gemeindeaufschlaege in Italien, Quellensteuer in der Schweiz), 4) Lebenshaltungskosten. Ein Grenzgaenger mit CHF 70.000 brutto/Jahr hat rund CHF 4.600/Monat netto; derselbe Berufstaetige in Mailand mit 45.000 EUR RAL hat rund 2.300 EUR/Monat netto. Die tatsaechliche Differenz haengt auch von Miete, Transport und Versicherung ab."
+ a: "Ein korrekter Vergleich berücksichtigt: 1) den Bruttolohn in Landeswährung (EUR in Italien, CHF in der Schweiz), 2) die obligatorischen Sozialbeiträge, 3) die Steuern (IRPEF und Zuschläge in Italien; in der Schweiz die Quellensteuer und für neue Grenzgänger zusätzlich die italienische IRPEF), 4) die Lebenshaltungskosten. Laut Rechner bleiben einem ledigen Grenzgänger im Alter von 30 bei CHF 70.000 brutto im Jahr rund CHF 3.700 im Monat im neuen und rund CHF 4.700 im alten Regime. Das Netto eines italienischen Angebots entnehmen Sie dessen Lohnabrechnung; Miete, Fahrt und Versicherung zählen ebenfalls."
  },
  fr: {
  q: "Comment comparer le net entre l'Italie et la Suisse ?",
- a: "Une comparaison correcte prend en compte : 1) le RAL en monnaie locale (EUR en Italie, CHF en Suisse), 2) les cotisations sociales obligatoires, 3) les impots (IRPEF + additionnelles en Italie, impot a la source en Suisse), 4) le cout de la vie. Un frontalier avec CHF 70 000 brut/an a environ CHF 4 600/mois net ; le meme professionnel a Milan avec 45 000 EUR de RAL a environ 2 300 EUR/mois net. L'ecart reel depend aussi du loyer, du transport et de l'assurance."
+ a: "Une comparaison correcte tient compte : 1) du brut en monnaie locale (EUR en Italie, CHF en Suisse), 2) des cotisations sociales obligatoires, 3) des impôts (IRPEF et additionnels en Italie ; en Suisse l'impôt à la source et, pour le nouveau frontalier, aussi l'IRPEF italien), 4) du coût de la vie. Selon le calculateur, avec CHF 70 000 bruts par an un frontalier célibataire de 30 ans garde environ CHF 3 700 par mois sous le nouveau régime et environ CHF 4 700 sous l'ancien. Le net d'une offre italienne se lit sur sa fiche de paie ; loyer, transport et assurance comptent aussi."
  }
  },
 
@@ -3621,17 +3606,17 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- "Come funziona la tassazione dei frontalieri con il nuovo accordo 2026?": {
+ "Come funziona nel 2026 la tassazione dei frontalieri con il nuovo accordo?": {
  en: {
- q: "How does cross-border worker taxation work under the 2026 New Agreement?",
+ q: "How does cross-border worker taxation work in 2026 under the new tax agreement?",
  a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Wie funktioniert die Besteuerung der Grenzgaenger nach dem Neuen Abkommen 2026?",
+ q: "Wie funktioniert die Besteuerung der Grenzgaenger 2026 nach dem neuen Abkommen?",
  a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Comment fonctionne l'imposition des frontaliers selon le Nouvel Accord 2026 ?",
+ q: "Comment fonctionne l'imposition des frontaliers en 2026 selon le nouvel accord ?",
  a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
@@ -3769,7 +3754,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
  fr: {
  q: "Quelle est la différence entre la LAMal et le SSN pour un frontalier ?",
- a: "Avec la LAMal, vous payez une prime à une caisse suisse ; avec le SSN, vous restez dans le service de santé italien. En 2026, un adulte domicilié en Italie paie entre 279.00 et 487.20 francs par mois pour la LAMal sans couverture accidents, avec une franchise de 300 francs. Pour rester au SSN, il faut demander l'exemption au canton de travail dans les trois mois suivant le début du travail. Au 23 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé des anciens frontaliers, selon un document de la Chambre des députés. La loi prévoit actuellement 3–6 % du salaire net suisse, dans les limites de 30–200 euros par mois, et il faut une décision régionale. Elle est distincte de l'inscription volontaire au SSN."
+ a: "Avec la LAMal, vous payez une prime à une caisse suisse ; avec le SSN, vous restez dans le service de santé italien. En 2026, un adulte domicilié en Italie paie entre 279.00 et 487.20 francs par mois pour la LAMal sans couverture accidents, avec une franchise de 300 francs. Pour rester au SSN, il faut demander l'exemption au canton de travail dans les trois mois suivant le début du travail. Au 24 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé des anciens frontaliers, selon un document de la Chambre des députés. La loi prévoit actuellement 3–6 % du salaire net suisse, dans les limites de 30–200 euros par mois, et il faut une décision régionale. Elle est distincte de l'inscription volontaire au SSN."
  }
  },
 
@@ -3979,7 +3964,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
  fr: {
  q: "Combien coûte la vie de frontalier entre l'Italie et la Suisse ?",
- a: "Additionnez logement, trajets, assurance maladie et impôts pour votre cas. Pour la LAMal, utilisez le tableau annuel officiel selon le pays de domicile, l'âge et la couverture accidents. Au 23 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé des anciens frontaliers, selon un document de la Chambre des députés. La loi prévoit actuellement 3–6 % du salaire net suisse, dans les limites de 30–200 euros par mois, et il faut une décision régionale. Elle est distincte de l'inscription volontaire au SSN."
+ a: "Additionnez logement, trajets, assurance maladie et impôts pour votre cas. Pour la LAMal, utilisez le tableau annuel officiel selon le pays de domicile, l'âge et la couverture accidents. Au 24 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé des anciens frontaliers, selon un document de la Chambre des députés. La loi prévoit actuellement 3–6 % du salaire net suisse, dans les limites de 30–200 euros par mois, et il faut une décision régionale. Elle est distincte de l'inscription volontaire au SSN."
  }
  },
 
@@ -4033,10 +4018,10 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  de: { q: "Wie oft werden die Grenzgaenger-Artikel aktualisiert?", a: "Redaktionelle Artikel werden monatlich ueberprueft; Steuer- und Bewilligungs-Guides werden bei Gesetzesaenderungen aktualisiert. Jeder Artikel zeigt ein 'dateModified'-Datum an, damit Sie den letzten Aktualisierungsstand erkennen." },
  fr: { q: "A quelle frequence les articles pour frontaliers sont-ils mis a jour ?", a: "Les articles editoriaux sont revus chaque mois ; les guides fiscaux et permis sont mis a jour lorsque les regles changent. Chaque article affiche une date 'dateModified' pour savoir quand le contenu a ete mis a jour." }
  },
- "Gli articoli coprono anche le novità del nuovo accordo fiscale 2024?": {
- en: { q: "Do the articles also cover updates on the new 2024 tax agreement?", a: "Yes: concurrent taxation, eligible municipalities, old-worker status, compensation payments and telework. Tax treatment for home telework up to 25% is distinct from the annual allowance of 45 failures to return home for professional reasons: those are not a remote-work day quota. https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0 https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- de: { q: "Behandeln die Artikel auch die Neuerungen des Steuerabkommens 2024?", a: "Ja: konkurrierende Besteuerung, zugelassene Gemeinden, Status alter Grenzgänger, Ausgleichszahlungen und Telearbeit. Die steuerliche Regelung für bis zu 25% Telearbeit zu Hause unterscheidet sich von 45 beruflich bedingten Nichtrückkehrtagen pro Jahr: Diese sind kein Homeoffice-Tagekontingent. https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0 https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- fr: { q: "Les articles couvrent-ils aussi les nouveautes du nouvel accord fiscal 2024 ?", a: "Oui : imposition concurrente, communes admises, statut des anciens frontaliers, compensations et télétravail. Le régime fiscal du télétravail à domicile jusqu’à 25% est distinct des 45 non-retours annuels pour raisons professionnelles : ceux-ci ne constituent pas un quota de jours de télétravail. https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0 https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
+ "Gli articoli coprono anche le novità del nuovo accordo fiscale applicato dal 2024?": {
+ en: { q: "Do the articles also cover updates on the new tax agreement applied since 2024?", a: "Yes: concurrent taxation, eligible municipalities, old-worker status, compensation payments and telework. Tax treatment for home telework up to 25% is distinct from the annual allowance of 45 failures to return home for professional reasons: those are not a remote-work day quota. https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0 https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ de: { q: "Behandeln die Artikel auch die Neuerungen des seit 2024 angewendeten Steuerabkommens?", a: "Ja: konkurrierende Besteuerung, zugelassene Gemeinden, Status alter Grenzgänger, Ausgleichszahlungen und Telearbeit. Die steuerliche Regelung für bis zu 25% Telearbeit zu Hause unterscheidet sich von 45 beruflich bedingten Nichtrückkehrtagen pro Jahr: Diese sind kein Homeoffice-Tagekontingent. https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0 https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ fr: { q: "Les articles couvrent-ils aussi les nouveautes du nouvel accord fiscal applique depuis 2024 ?", a: "Oui : imposition concurrente, communes admises, statut des anciens frontaliers, compensations et télétravail. Le régime fiscal du télétravail à domicile jusqu’à 25% est distinct des 45 non-retours annuels pour raisons professionnelles : ceux-ci ne constituent pas un quota de jours de télétravail. https://www.bsv.admin.ch/it/newnsb/KIyFJwwqspqaOcHDaT7u0 https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Posso usare gli articoli per confrontare Permesso G e Permesso B?": {
  en: { q: "Can I use the articles to compare G permit and B permit?", a: "Yes, the 'Permits' guide and the 'G vs B' comparator break down tax, healthcare, pension and residency implications of each permit with side-by-side examples." },
@@ -4118,14 +4103,14 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Qu'est-ce que la contribution sante pour frontaliers ?", a: "La contribution au SSN italien repose sur la loi 213/2023, article 1, alinéas 237–239, et le décret du 14 novembre 2025. Elle concerne les catégories légales, dont les anciens frontaliers de l'article 9 ayant opté pour la couverture italienne, et les membres de famille à charge. Ce n'est pas un impôt suisse réservé aux nouveaux frontaliers." }
  },
  "Quanto è la tassa salute frontalieri nel 2026?": {
- en: { q: "How much is the 2026 cross-border health contribution?", a: "As of 23 December 2026, the Italian regions had not yet implemented the health contribution introduced in 2024, according to a Chamber of Deputies document of 20 December. The law currently sets it at 3–6% of net Swiss salary, within EUR 30–200 a month. The 2027 budget, passed by the Chamber on 22 December and not yet law, provides for a fixed amount set by the region of between €30 and €150 a month and, for dependent family members, up to €50 a month. It concerns old cross-border workers who chose the Italian health service, cross-border workers who opt for the Italian substitute tax equal to 25% of the Swiss tax, and residents of Italy who work and stay in Switzerland and use the Italian health service. It does not concern other new cross-border workers who return home every day." },
- de: { q: "Wie hoch ist der Gesundheitsbeitrag der Grenzgänger 2026?", a: "Stand 23. Dezember 2026 haben die italienischen Regionen den 2024 eingeführten Gesundheitsbeitrag laut einem Dokument der Abgeordnetenkammer vom 20. Dezember noch nicht umgesetzt. Das Gesetz sieht derzeit 3–6% des Schweizer Nettolohns vor, in den Grenzen von 30–200 Euro pro Monat. Das Haushaltsgesetz 2027, das die Abgeordnetenkammer am 22. Dezember angenommen hat und das noch nicht in Kraft ist, sieht einen von der Region festgelegten Fixbetrag zwischen 30 und 150 Euro pro Monat vor, für unterhaltsberechtigte Angehörige bis zu 50 Euro pro Monat. Betroffen sind alte Grenzgänger, die sich für den italienischen Gesundheitsdienst entschieden haben, Grenzgänger, die die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählen, und Personen mit Wohnsitz in Italien, die in der Schweiz arbeiten und sich dort aufhalten und den italienischen Gesundheitsdienst nutzen. Die übrigen neuen Grenzgänger, die täglich zurückkehren, sind nicht betroffen." },
- fr: { q: "À combien s'élève la contribution santé des frontaliers en 2026 ?", a: "Au 23 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé introduite en 2024, selon un document de la Chambre des députés du 20 décembre. La loi prévoit actuellement 3–6% du salaire net suisse, dans les limites de 30–200 euros par mois. Le budget 2027, adopté par la Chambre le 22 décembre et pas encore en vigueur, prévoit un montant fixe décidé par la région, entre 30 et 150 euros par mois, et, pour les membres de la famille à charge, jusqu'à 50 euros par mois. La contribution concerne les anciens frontaliers qui ont choisi le service de santé italien, les frontaliers qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse, ainsi que les personnes domiciliées en Italie qui travaillent et séjournent en Suisse et utilisent le service de santé italien. Elle ne concerne pas les autres nouveaux frontaliers qui rentrent chaque jour." }
+ en: { q: "How much is the 2026 cross-border health contribution?", a: "As of 24 December 2026, the Italian regions had not yet implemented the health contribution introduced in 2024, according to a Chamber of Deputies briefing of 21 December. On 18 December the Lombardy Region reported that the Italian Finance Ministry rules out applying it retroactively. The law currently sets it at 3–6% of net Swiss salary, within EUR 30–200 a month. The 2027 budget, passed by the Chamber on 22 December and not yet law, provides for a fixed amount set by the region of between €30 and €150 a month and, for dependent family members, up to €50 a month. It concerns old cross-border workers who chose the Italian health service, residents of Italy who work and stay in Switzerland and use the Italian health service, and those who opt for the Italian substitute tax equal to 25% of the Swiss tax (only available in the municipalities listed by law, to people who worked in the cantons of Graubünden, Ticino or Valais between 31 December 2018 and 17 July 2023). New cross-border workers who return home every day, meaning those who started after 17 July 2023, do not pay, nor do old cross-border workers who made neither of these choices." },
+ de: { q: "Wie hoch ist der Gesundheitsbeitrag der Grenzgänger 2026?", a: "Stand 24. Dezember 2026 haben die italienischen Regionen den 2024 eingeführten Gesundheitsbeitrag laut einem Dossier der Abgeordnetenkammer vom 21. Dezember noch nicht umgesetzt. Am 18. Dezember teilte die Region Lombardei mit, dass das italienische Wirtschaftsministerium eine rückwirkende Anwendung ausschliesst. Das Gesetz sieht derzeit 3–6% des Schweizer Nettolohns vor, in den Grenzen von 30–200 Euro pro Monat. Das Haushaltsgesetz 2027, das die Abgeordnetenkammer am 22. Dezember angenommen hat und das noch nicht in Kraft ist, sieht einen von der Region festgelegten Fixbetrag zwischen 30 und 150 Euro pro Monat vor, für unterhaltsberechtigte Angehörige bis zu 50 Euro pro Monat. Betroffen sind alte Grenzgänger, die sich für den italienischen Gesundheitsdienst entschieden haben, Personen mit Wohnsitz in Italien, die in der Schweiz arbeiten und sich dort aufhalten und den italienischen Gesundheitsdienst nutzen, sowie Personen, die die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählen (nur in den gesetzlich aufgeführten Gemeinden möglich und nur, wenn sie zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 in den Kantonen Graubünden, Tessin oder Wallis gearbeitet haben). Neue Grenzgänger, die täglich zurückkehren, also mit Arbeitsbeginn nach dem 17. Juli 2023, zahlen nicht, ebenso wenig alte Grenzgänger, die keine dieser Wahlen getroffen haben." },
+ fr: { q: "À combien s'élève la contribution santé des frontaliers en 2026 ?", a: "Au 24 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé introduite en 2024, selon un dossier de la Chambre des députés du 21 décembre. Le 18 décembre, la Région Lombardie a indiqué que le ministère italien de l'Économie exclut une application rétroactive. La loi prévoit actuellement 3–6% du salaire net suisse, dans les limites de 30–200 euros par mois. Le budget 2027, adopté par la Chambre le 22 décembre et pas encore en vigueur, prévoit un montant fixe décidé par la région, entre 30 et 150 euros par mois, et, pour les membres de la famille à charge, jusqu'à 50 euros par mois. La contribution concerne les anciens frontaliers qui ont choisi le service de santé italien, les personnes domiciliées en Italie qui travaillent et séjournent en Suisse et utilisent ce service, ainsi que celles qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse (possible uniquement dans les communes énumérées par la loi, à condition d'avoir travaillé dans les cantons des Grisons, du Tessin ou du Valais entre le 31 décembre 2018 et le 17 juillet 2023). Les nouveaux frontaliers qui rentrent chaque jour, c'est-à-dire ceux qui ont commencé après le 17 juillet 2023, ne paient pas, ni les anciens frontaliers qui n'ont fait aucun de ces choix." }
  },
  "I vecchi frontalieri devono pagare la tassa salute?": {
- en: { q: "Do old cross-border workers have to pay the health contribution?", a: "Existing cross-border workers are not excluded: the law expressly refers to Article 9(1) workers who exercised the SSN option. Healthcare coverage, individual circumstances and territorial measures must be checked; a G permit or hiring date alone is insufficient." },
- de: { q: "Muessen alte Grenzgaenger die Gesundheitsabgabe zahlen?", a: "Bisherige Grenzgänger sind nicht generell befreit: Das Gesetz nennt ausdrücklich Grenzgänger nach Artikel 9 Absatz 1, die das Optionsrecht zugunsten des SSN ausgeübt haben. Versicherung, persönliche Voraussetzungen und regionale Vorschriften sind zu prüfen; G-Bewilligung oder Einstellungsdatum allein reichen nicht." },
- fr: { q: "Les anciens frontaliers doivent-ils payer la contribution sante ?", a: "Les anciens frontaliers ne sont pas exclus: la loi vise expressément ceux de l'article 9, paragraphe 1, ayant exercé l'option pour le SSN. Il faut vérifier la couverture, la situation personnelle et les décisions territoriales; le permis G ou la date d'embauche ne suffisent pas." }
+ en: { q: "Do old cross-border workers have to pay the health contribution?", a: "Old cross-border workers are not excluded as a group: they pay if they chose Italian healthcare, because the law refers to Article 9(1) cross-border workers who exercised the option for the SSN. They also pay if they opt for the substitute tax. Those who did neither are not among the persons liable; a G permit or hiring date alone does not settle the question." },
+ de: { q: "Muessen alte Grenzgaenger die Gesundheitsabgabe zahlen?", a: "Alte Grenzgänger sind nicht generell befreit: Sie zahlen, wenn sie die italienische Gesundheitsversorgung gewählt haben, denn das Gesetz nennt Grenzgänger nach Artikel 9 Absatz 1, die das Optionsrecht zugunsten des SSN ausgeübt haben. Sie zahlen auch, wenn sie die Ersatzsteuer wählen. Wer weder das eine noch das andere getan hat, gehört nicht zu den Beitragspflichtigen; G-Bewilligung oder Einstellungsdatum allein entscheiden das nicht." },
+ fr: { q: "Les anciens frontaliers doivent-ils payer la contribution sante ?", a: "Les anciens frontaliers ne sont pas exclus en bloc : ils paient s'ils ont choisi le service de santé italien, car la loi vise les frontaliers de l'article 9, paragraphe 1, ayant exercé l'option pour le SSN. Ils paient aussi s'ils optent pour l'impôt substitutif. Ceux qui n'ont fait ni l'un ni l'autre ne sont pas redevables ; le permis G ou la date d'embauche ne suffisent pas à le déterminer." }
  },
  "Chi incassa materialmente la tassa salute frontalieri?": {
  en: { q: "Who actually collects the cross-border health contribution?", a: "The decree of 14 November 2025 provides for annual payments by the persons concerned directly to the region or Autonomous Province of Bolzano through the payment channels under Article 5 of Italy's Digital Administration Code. It does not provide for Swiss payroll withholding or transfers via the Swiss Confederation." },
@@ -4138,9 +4123,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "La contribution sante est-elle deductible de la declaration d'impots ?", a: "Ne la déclarez pas automatiquement comme crédit pour impôts suisses: cette contribution finance les soins italiens. Vérifiez les instructions fiscales adaptées à votre situation avec un conseiller et conservez le reçu ainsi que l'avis de l'autorité compétente." }
  },
  "Tassa salute e LAMal sono la stessa cosa?": {
- en: { q: "Is the health contribution the same as LAMal?", a: "No. LAMal concerns Swiss health insurance; the Italian contribution depends on statutory categories and conditions. Not every new cross-border worker automatically owes both: the right of option and individual healthcare status must be checked." },
- de: { q: "Sind die Gesundheitsabgabe und die KVG dasselbe?", a: "Nein. KVG/LAMal betrifft die Schweizer Krankenversicherung; der italienische Beitrag richtet sich nach gesetzlichen Personengruppen und Voraussetzungen. Neue Grenzgänger schulden nicht automatisch beides: Optionsrecht und individuelle Versicherungssituation sind zu prüfen." },
- fr: { q: "La contribution sante et la LAMal sont-elles la meme chose ?", a: "Non. La LAMal concerne l'assurance maladie suisse; la contribution italienne dépend des catégories et conditions légales. Chaque nouveau frontalier ne doit pas automatiquement payer les deux: le droit d'option et la couverture individuelle doivent être vérifiés." }
+ en: { q: "Is the health contribution the same as LAMal?", a: "No. LAMal concerns Swiss health insurance; the Italian contribution depends on statutory categories and conditions. New cross-border workers who return home every day are not among those liable for the contribution." },
+ de: { q: "Sind die Gesundheitsabgabe und die KVG dasselbe?", a: "Nein. KVG/LAMal betrifft die Schweizer Krankenversicherung; der italienische Beitrag richtet sich nach gesetzlichen Personengruppen und Voraussetzungen. Neue Grenzgänger, die täglich zurückkehren, schulden den Beitrag nicht." },
+ fr: { q: "La contribution sante et la LAMal sont-elles la meme chose ?", a: "Non. La LAMal concerne l'assurance maladie suisse; la contribution italienne dépend des catégories et conditions légales. Les nouveaux frontaliers qui rentrent chaque jour ne sont pas redevables de la contribution." }
  },
 
  // ── LAMal landing FAQ ──
@@ -4229,14 +4214,14 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Qui est frontalier selon le droit suisse ?", a: "Le permis G concerne le travail en Suisse avec résidence principale à l’étranger et retour au moins hebdomadaire. La définition fiscale de l’accord est distincte: commune dans la zone frontalière, activité dans la région prévue et retour en principe quotidien. Le permis seul ne détermine pas le statut fiscal. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Conviene davvero fare il frontaliere nel 2026?": {
- en: { q: "Is it really worth being a cross-border worker in 2026?", a: "For most profiles yes: with a Swiss gross salary of CHF 60,000 the monthly net is around EUR 3,200–3,500, roughly EUR 800–1,200 higher than the Italian equivalent. The advantage depends on marital status, number of children, municipality of residence (local IRPEF surcharges), distance from the border and transport costs. Use our 'What-If' simulator to compare your specific case against your current Italian income before deciding." },
- de: { q: "Lohnt es sich wirklich, 2026 Grenzgaenger zu werden?", a: "Fuer die meisten Profile ja: bei einem CH-Bruttolohn von CHF 60'000 betraegt das monatliche Netto rund EUR 3'200–3'500, etwa EUR 800–1'200 mehr als das italienische Aequivalent. Der Vorteil haengt von Zivilstand, Kinderzahl, Wohnsitzgemeinde (lokale IRPEF-Zuschlaege), Grenzentfernung und Transportkosten ab. Nutzen Sie unseren 'What-If'-Simulator, um Ihren Fall vor einer Entscheidung mit dem aktuellen italienischen Einkommen zu vergleichen." },
- fr: { q: "Est-il vraiment interessant d'etre frontalier en 2026 ?", a: "Pour la plupart des profils oui : avec un salaire brut suisse de CHF 60 000, le net mensuel tourne autour de 3 200–3 500 EUR, soit 800–1 200 EUR de plus que l'equivalent italien. L'avantage depend de l'etat civil, du nombre d'enfants, de la commune de residence (additionnels IRPEF), de la distance a la frontiere et des couts de transport. Utilisez notre simulateur 'What-If' pour comparer votre cas specifique a votre revenu italien actuel avant de decider." }
+ en: { q: "Is it really worth being a cross-border worker in 2026?", a: "For most profiles yes: on CHF 60,000 gross a single new cross-border worker within 20 km nets about EUR 3,600 a month (12 payments, 2026 estimate). The advantage depends on marital status, number of children, municipality of residence (local IRPEF surcharges), distance from the border and transport costs. Use our 'What-If' simulator to compare your specific case against your current Italian income before deciding." },
+ de: { q: "Lohnt es sich wirklich, 2026 Grenzgaenger zu werden?", a: "Fuer die meisten Profile ja: bei CHF 60'000 brutto bleiben einem ledigen neuen Grenzgaenger bis 20 km rund EUR 3'600 im Monat (12 Monatsloehne, Schaetzung 2026). Der Vorteil haengt von Zivilstand, Kinderzahl, Wohnsitzgemeinde (lokale IRPEF-Zuschlaege), Grenzentfernung und Transportkosten ab. Nutzen Sie unseren 'What-If'-Simulator, um Ihren Fall vor einer Entscheidung mit dem aktuellen italienischen Einkommen zu vergleichen." },
+ fr: { q: "Est-il vraiment interessant d'etre frontalier en 2026 ?", a: "Pour la plupart des profils oui : avec CHF 60 000 bruts, un nouveau frontalier celibataire a moins de 20 km touche environ 3 600 EUR nets par mois (12 mensualites, estimation 2026). L'avantage depend de l'etat civil, du nombre d'enfants, de la commune de residence (additionnels IRPEF), de la distance a la frontiere et des couts de transport. Utilisez notre simulateur 'What-If' pour comparer votre cas specifique a votre revenu italien actuel avant de decider." }
  },
  "Quanto si risparmia vivendo in Italia e lavorando in Svizzera?": {
- en: { q: "How much do you save by living in Italy and working in Switzerland?", a: "A cross-border worker on a median salary (CHF 5,600 gross) residing in Varese or Como saves on average EUR 1,500–2,200 per month compared with a Swiss resident earning the same gross, thanks to rent about 60% lower, SSN replacing LAMal (if opted), and groceries about 30% cheaper. Subtracting EUR 250–400 per month of transport (car plus fuel or TILO commuter pass), the real net saving is EUR 1,100–1,800 per month." },
- de: { q: "Wie viel spart man, wenn man in Italien wohnt und in der Schweiz arbeitet?", a: "Ein Grenzgaenger mit Medianlohn (CHF 5'600 brutto) und Wohnsitz in Varese oder Como spart im Vergleich zu einem Schweizer Einwohner mit gleichem Brutto im Schnitt EUR 1'500–2'200 pro Monat, dank rund 60 % tieferer Miete, SSN statt KVG (bei Optionsausuebung) und rund 30 % guenstigerem Lebensmitteleinkauf. Nach Abzug von EUR 250–400 pro Monat fuer den Pendelverkehr (Auto und Treibstoff oder TILO-Abo) betraegt die reale Nettoeinsparung EUR 1'100–1'800 pro Monat." },
- fr: { q: "Combien economise-t-on en vivant en Italie et en travaillant en Suisse ?", a: "Un frontalier au salaire median (CHF 5 600 bruts) residant a Varese ou Come economise en moyenne 1 500–2 200 EUR par mois par rapport a un resident suisse touchant le meme brut, grace a un loyer environ 60 % inferieur, au SSN remplacant la LAMal (en cas d'option) et a une alimentation environ 30 % moins chere. En deduisant 250–400 EUR par mois de transport (voiture + carburant ou abonnement TILO), l'economie nette reelle est de 1 100–1 800 EUR par mois." }
+ en: { q: "How much do you save by living in Italy and working in Switzerland?", a: "Looking at net pay alone, it depends on the gross salary. With the calculator's default settings (single, no children, age 30, resident health insurance of CHF 450 a month), at CHF 40,000 gross a year a new cross-border worker keeps about CHF 2,600 more than a Swiss resident, at CHF 60,000 about CHF 3,600 less and at CHF 80,000 about CHF 8,100 less. The advantage of living in Italy comes from rent and everyday spending, which the calculator does not include: compare your actual costs and add transport and health cover." },
+ de: { q: "Wie viel spart man, wenn man in Italien wohnt und in der Schweiz arbeitet?", a: "Allein beim Netto kommt es auf den Bruttolohn an. Mit den Standardwerten des Rechners (ledig, ohne Kinder, 30 Jahre, Krankenkasse des Einwohners CHF 450 im Monat) behält ein neuer Grenzgänger bei CHF 40.000 brutto im Jahr rund CHF 2.600 mehr als ein Einwohner der Schweiz, bei CHF 60.000 rund CHF 3.600 weniger und bei CHF 80.000 rund CHF 8.100 weniger. Der Vorteil des Wohnens in Italien ergibt sich aus Miete und Einkäufen, die der Rechner nicht enthält: Vergleichen Sie Ihre tatsächlichen Kosten und rechnen Sie Fahrt und Krankenversicherung dazu." },
+ fr: { q: "Combien economise-t-on en vivant en Italie et en travaillant en Suisse ?", a: "Sur le seul net, cela dépend du salaire brut. Avec les paramètres par défaut du calculateur (célibataire sans enfants, 30 ans, caisse maladie du résident à CHF 450 par mois), à CHF 40 000 bruts par an le nouveau frontalier garde environ CHF 2 600 de plus qu'un résident suisse, à CHF 60 000 environ CHF 3 600 de moins et à CHF 80 000 environ CHF 8 100 de moins. L'avantage de vivre en Italie vient du loyer et des courses, que le calculateur n'inclut pas : comparez vos coûts réels et ajoutez le transport et l'assurance maladie." }
  },
  "Come confrontare due offerte di lavoro CH con stipendi diversi?": {
  en: { q: "How to compare two Swiss job offers with different salaries?", a: "Don't just compare the gross: use the 'CH-IT Gross Comparison' simulator with both gross figures, the same marital/family status and residence municipality. Then compare monthly net in EUR, the 13th salary (mandatory in CH), LPP contributions (7–18% by age), employer LAMal subsidy (if any), and benefits (canteen, meal vouchers, company car). A CHF 500 gross gap can shrink to only EUR 250–300 net." },
@@ -4306,9 +4291,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Qu'est-ce que le crédit d'impôt pour les frontaliers ?", a: "Le crédit d'impôt évite qu'un nouveau frontalier paie deux fois sur le même salaire : l'impôt à la source déjà payé en Suisse est déduit de l'IRPEF. Dans le formulaire 730, le crédit va dans le cadre G, ligne G4 ; dans le formulaire Redditi Persone fisiche, il va dans le cadre CE. Conservez le certificat de salaire suisse : il prouve l'impôt retenu." }
  },
  "Le tasse svizzere sono più basse di quelle italiane?": {
- en: { q: "Are Swiss taxes lower than Italian ones?", a: "Yes, on average Swiss rates are lower especially on middle-to-upper incomes. A CHF 80,000 gross yields about CHF 65,000 net in Ticino (around 18% total deduction), while an equivalent euro gross in Italy would face 35–38% IRPEF plus INPS contributions. The tax advantage is the main reason for becoming a cross-border worker." },
- de: { q: "Sind die Schweizer Steuern niedriger als die italienischen?", a: "Ja, im Durchschnitt sind die Schweizer Saetze niedriger, besonders bei mittleren bis hohen Einkommen. CHF 80'000 brutto ergeben im Tessin rund CHF 65'000 netto (rund 18 % Gesamtbelastung), waehrend ein gleichwertiger Euro-Brutto in Italien 35–38 % IRPEF plus INPS-Beitraegen unterliegt. Der Steuervorteil ist der Hauptgrund, Grenzgaenger zu werden." },
- fr: { q: "Les impots suisses sont-ils plus bas que les impots italiens ?", a: "Oui, en moyenne les taux suisses sont plus bas, surtout sur les revenus moyens et eleves. CHF 80 000 bruts donnent environ CHF 65 000 nets au Tessin (environ 18 % de prelevement total), alors qu'un brut equivalent en euros en Italie subirait 35–38 % d'IRPEF plus INPS. L'avantage fiscal est la principale raison de devenir frontalier." }
+ en: { q: "Are Swiss taxes lower than Italian ones?", a: "The comparison depends on income, personal situation, contributions, tax status and the deductions recognised in the two countries. For a qualifying new cross-border worker, Italian tax and the credit for Swiss tax must be counted too; compare the net figure for your own case." },
+ de: { q: "Sind die Schweizer Steuern niedriger als die italienischen?", a: "Der Vergleich hängt von Einkommen, persönlicher Situation, Beiträgen, Steuerstatus und den in beiden Ländern anerkannten Abzügen ab. Bei neuen Grenzgängern zählen auch die italienische Steuer und die Anrechnung der Schweizer Steuer; vergleichen Sie das Netto Ihres eigenen Falls." },
+ fr: { q: "Les impots suisses sont-ils plus bas que les impots italiens ?", a: "La comparaison dépend du revenu, de la situation personnelle, des cotisations, du statut fiscal et des déductions admises dans les deux pays. Pour un nouveau frontalier qualifié, il faut aussi compter l'impôt italien et le crédit pour l'impôt suisse ; comparez le net de votre cas." }
  },
  "Come si calcola l'imposta alla fonte in Ticino?": {
  en: { q: "How is Ticino withholding tax calculated?", a: "Ticino withholding tax is a monthly deduction applied by the Swiss employer using the canton's tables. For old cross-border workers: A (single), B (married, one income), C (married, two incomes) and H (single parent). For new ones: R, S, T and U, equal to 80%. The rate is progressive and depends on monthly gross income and number of dependent children." },
@@ -4316,9 +4301,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Comment se calcule l'impot a la source au Tessin ?", a: "L'impot a la source au Tessin est une retenue mensuelle effectuee par l'employeur suisse selon les barèmes du canton. Pour les anciens frontaliers : A (célibataire), B (marié, un revenu), C (marié, deux revenus) et H (parent seul). Pour les nouveaux : R, S, T et U, soit 80 %. Le taux est progressif et dépend du revenu brut mensuel et du nombre d'enfants à charge." }
  },
  "Quali settori assumono di più a Lugano?": {
- en: { q: "Which sectors hire most in Lugano?", a: "In Lugano the most active sectors are: banking and finance (UBS, Credit Suisse, BancaStato, EFG), public and private healthcare (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), logistics and transport (Rhenus, DHL, Planzer), luxury retail (via Nassa), ICT, and international accounting and law firms." },
- de: { q: "Welche Branchen stellen in Lugano am meisten ein?", a: "In Lugano sind die aktivsten Branchen: Banken und Finanzen (UBS, Credit Suisse, BancaStato, EFG), oeffentliche und private Gesundheitsversorgung (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), Logistik und Transport (Rhenus, DHL, Planzer), Luxusdetailhandel (Via Nassa), ICT sowie internationale Treuhand- und Anwaltskanzleien." },
- fr: { q: "Quels secteurs recrutent le plus a Lugano ?", a: "A Lugano, les secteurs les plus actifs sont : banque et finance (UBS, Credit Suisse, BancaStato, EFG), sante publique et privee (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), logistique et transport (Rhenus, DHL, Planzer), commerce de luxe (via Nassa), ICT, et cabinets internationaux de comptabilite et d'avocats." }
+ en: { q: "Which sectors hire most in Lugano?", a: "In Lugano the most active sectors are: banking and finance (UBS, BancaStato, EFG), public and private healthcare (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), logistics and transport (Rhenus, DHL, Planzer), luxury retail (via Nassa), ICT, and international accounting and law firms." },
+ de: { q: "Welche Branchen stellen in Lugano am meisten ein?", a: "In Lugano sind die aktivsten Branchen: Banken und Finanzen (UBS, BancaStato, EFG), oeffentliche und private Gesundheitsversorgung (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), Logistik und Transport (Rhenus, DHL, Planzer), Luxusdetailhandel (Via Nassa), ICT sowie internationale Treuhand- und Anwaltskanzleien." },
+ fr: { q: "Quels secteurs recrutent le plus a Lugano ?", a: "A Lugano, les secteurs les plus actifs sont : banque et finance (UBS, BancaStato, EFG), sante publique et privee (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), logistique et transport (Rhenus, DHL, Planzer), commerce de luxe (via Nassa), ICT, et cabinets internationaux de comptabilite et d'avocats." }
  },
  "Qual è lo stipendio medio a Lugano per un frontaliere?": {
  en: { q: "What is the average salary in Lugano for a cross-border worker?", a: "Average gross salary in Lugano varies by sector: junior bank clerk CHF 70,000–80,000, ward nurse CHF 75,000–90,000, software engineer CHF 90,000–110,000, accountant CHF 80,000–100,000, logistics operator CHF 55,000–65,000. Net for a new cross-border worker (after Swiss withholding and Italian IRPEF adjustment) is about 78–84% of gross." },
@@ -4443,9 +4428,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Faut-il l'allemand ou le francais pour travailler a Lugano ?", a: "Non. A Lugano, l'italien est la langue officielle du canton du Tessin et couvre plus de 90 % des postes ouverts aux frontaliers. L'anglais est requis dans la finance internationale, l'ICT et certaines multinationales pharmaceutiques. L'allemand est un plus pour les banques federales (UBS, ZKB) et pour s'orienter vers la Suisse alemanique ; le francais est rarement demande a Lugano sauf pour les postes federaux et les assureurs pan-suisses." }
  },
  "Si può lavorare in smart working a Lugano come frontaliere?": {
- en: { q: "Can you work remotely from Lugano as a cross-border worker?", a: "Yes, but with limits. The Italy-Switzerland agreement of 23 December 2023 allows up to 25% of remote work from Italy without jeopardising cross-border-worker tax status. Beyond 25% you lose the status, with consequences on withholding tax, ristorni and fiscal residence. Swiss employers in Lugano typically offer one remote day per week, which stays well within the 25% threshold." },
- de: { q: "Kann man als Grenzgaenger in Lugano im Homeoffice arbeiten?", a: "Ja, aber mit Einschraenkungen. Das Abkommen Italien-Schweiz vom 23. Dezember 2023 erlaubt bis zu 25 % Homeoffice aus Italien, ohne den Grenzgaengerstatus zu gefaehrden. Ueber 25 % verliert man den Status mit Folgen fuer Quellensteuer, Ristorni und steuerlichen Wohnsitz. Schweizer Arbeitgeber in Lugano bieten typischerweise einen Homeoffice-Tag pro Woche an, was deutlich unterhalb der 25-%-Schwelle liegt." },
- fr: { q: "Peut-on teletravailler a Lugano en tant que frontalier ?", a: "Oui, mais avec des limites. L'accord Italie-Suisse du 23 decembre 2023 autorise jusqu'a 25 % de teletravail depuis l'Italie sans compromettre le statut de frontalier. Au-dela de 25 %, on perd le statut, avec consequences sur l'impot a la source, les ristournes et la residence fiscale. Les employeurs suisses a Lugano offrent generalement un jour de teletravail par semaine, bien en deca du seuil de 25 %." }
+ en: { q: "Can you work remotely from Lugano as a cross-border worker?", a: "Yes, but with limits. The Protocol amending the 2020 Agreement, signed in 2024 and applicable from 1 January 2024, allows up to 25% of remote work from Italy without jeopardising cross-border-worker tax status. Beyond 25% you lose the status, with consequences on withholding tax, ristorni and fiscal residence. Swiss employers in Lugano typically offer one remote day per week, which stays well within the 25% threshold." },
+ de: { q: "Kann man als Grenzgaenger in Lugano im Homeoffice arbeiten?", a: "Ja, aber mit Einschraenkungen. Das 2024 unterzeichnete und ab 1. Januar 2024 anwendbare Protokoll zur Aenderung des Abkommens von 2020 erlaubt bis zu 25 % Homeoffice aus Italien, ohne den Grenzgaengerstatus zu gefaehrden. Ueber 25 % verliert man den Status mit Folgen fuer Quellensteuer, Ristorni und steuerlichen Wohnsitz. Schweizer Arbeitgeber in Lugano bieten typischerweise einen Homeoffice-Tag pro Woche an, was deutlich unterhalb der 25-%-Schwelle liegt." },
+ fr: { q: "Peut-on teletravailler a Lugano en tant que frontalier ?", a: "Oui, mais avec des limites. Le Protocole modifiant l'Accord de 2020, signe en 2024 et applicable depuis le 1er janvier 2024, autorise jusqu'a 25 % de teletravail depuis l'Italie sans compromettre le statut de frontalier. Au-dela de 25 %, on perd le statut, avec consequences sur l'impot a la source, les ristournes et la residence fiscale. Les employeurs suisses a Lugano offrent generalement un jour de teletravail par semaine, bien en deca du seuil de 25 %." }
  },
  "La nuova legge si applica anche a chi lavora fuori Ticino?": {
  en: { q: "Does the new law apply to workers outside Ticino too?", a: "Yes. The 2020 New Agreement applies to Italian cross-border workers in every border canton (Ticino, Grisons, Valais). Those working in Grisons or Valais under the new regime face identical rules: Swiss withholding tax, Italian IRPEF with the EUR 10,000 allowance, foreign tax credit. Ticino remains the canton with the largest Italian cross-border-worker population (over 74,000 in 2025), followed by Basel-Stadt and Geneva for French-speakers." },

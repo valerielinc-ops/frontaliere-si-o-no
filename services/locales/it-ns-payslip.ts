@@ -36,7 +36,7 @@ const translations: Record<string, string> = {
  'payslip.netAnnual': 'Netto Annuo',
  'payslip.disclaimer': 'Simulazione indicativa: imposta alla fonte con la tariffa ticinese {year}, contributi svizzeri {parametersYear}. Le trattenute effettive possono variare in base al datore di lavoro e alla cassa pensione.',
  'payslip.dataPrivacy': 'I dati inseriti restano nel tuo browser. Nessun dato viene inviato a server esterni.',
- 'payslip.anniFiglio': 'Assegni familiari non inclusi (variano per cantone: ~200-300 CHF/mese per figlio)',
+ 'payslip.anniFiglio': 'Assegni familiari non inclusi (variano per cantone: almeno 215 CHF al mese per figlio, 268 se in formazione)',
  'payslip.exportPdf': 'Esporta PDF',
  'payslip.lppAgeRates': 'Aliquota LPP per fascia d\'età: 25-34 (3.5%), 35-44 (5%), 45-54 (7.5%), 55-65 (9%)',
  'payslip.howto.title': 'Come simulare la busta paga del nuovo frontaliere',
@@ -69,7 +69,7 @@ const translations: Record<string, string> = {
  'payslip.faq.q6.q': 'Posso usare il simulatore anche se ho il Permesso B?',
  'payslip.faq.q6.a': 'Il simulatore di busta paga calcola le trattenute sociali (AVS, AD, AINF, IJM, LPP) e l\'imposta alla fonte ticinese: sono le stesse voci presenti sul cedolino di un residente con permesso B che lavora in Ticino. Tuttavia, con permesso B non si applica il regime speciale del frontaliere (credito d\'imposta italiano): il netto CHF è il tuo vero netto. Per un confronto fiscale G vs B usa il comparatore dedicato.',
  'payslip.faq.q7.q': 'L\'imposta alla fonte è definitiva o posso chiedere un ricalcolo?',
- 'payslip.faq.q7.a': 'Di regola è definitiva: i frontalieri dell\'Accordo non possono chiedere la tassazione ordinaria ulteriore. In Ticino possono però chiedere online, entro il 31 marzo dell\'anno dopo, il ricalcolo dell\'imposta per i versamenti al pilastro 3a (al massimo 7.258 franchi nel 2026 con il secondo pilastro) e i riscatti del secondo pilastro, se almeno il 90% dei loro redditi è imponibile in Svizzera. Il risparmio non è garantito: l\'aliquota si calcola su tutti i redditi, anche italiani.',
+ 'payslip.faq.q7.a': 'Di regola è definitiva: i frontalieri dell\'Accordo non possono chiedere la tassazione ordinaria ulteriore. In Ticino possono però chiedere online, entro il 31 marzo dell\'anno dopo, il ricalcolo dell\'imposta per i versamenti al pilastro 3a (al massimo 7.258 franchi nel 2026 e 7.373 dal 2027 con il secondo pilastro) e i riscatti del secondo pilastro, se almeno il 90% dei loro redditi è imponibile in Svizzera. Il risparmio non è garantito: l\'aliquota si calcola su tutti i redditi, anche italiani. Fonte: Cantone Ticino, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'payslip.faq.q8.q': 'Il simulatore include la tredicesima e gli assegni familiari?',
  'payslip.faq.q8.a': 'Lo stipendio lordo annuale inserito comprende già la tredicesima (si divide per 13 per il lordo mensile). Gli assegni familiari non sono inclusi: in Ticino, nel 2026, sono 215 franchi al mese per figlio e 268 per un figlio in formazione. Non pagano i contributi sociali, ma contano per l\'imposta alla fonte.',
 };

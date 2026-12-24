@@ -1,7 +1,7 @@
 {
   "crawlerKey": "premiumpflege24",
-  "assembledAt": "2026-12-23T21:06:46.418Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:05:27.746Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "premiumpflege24-7a7d139b5aeb",
@@ -34,7 +34,7 @@
       "url": "https://premiumpflege24.ch/job-registrierung/",
       "source": "PremiumPflege24 GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:06:42.251Z",
+      "crawledAt": "2026-12-24T09:05:23.757Z",
       "addressLocality": "Schweiz",
       "addressRegion": "",
       "addressCountry": "CH",
@@ -46,8 +46,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 95000,
-          "maxValue": 132500,
+          "minValue": 94000,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
@@ -64,8 +64,8 @@
       "applyUrl": "https://premiumpflege24.ch/job-registrierung/",
       "requirements": [],
       "requirementsByLocale": {},
-      "salaryMin": 95000,
-      "salaryMax": 132500,
+      "salaryMin": 94000,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "previousSlugs": [
         "jobs-in-der-seniorenbetreuung-premiumpflege24-schweiz-premiumpflege24-ch"
@@ -83,7 +83,7 @@
       },
       "firstSeenAt": "2026-09-26T14:26:12.841Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:06:42.251Z",
+      "validThrough": "2027-01-23T09:05:23.757Z",
       "validThroughSource": "last-observed-window"
     }
   ]

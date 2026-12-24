@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-oberengadin",
-  "assembledAt": "2026-12-23T21:41:13.625Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:10:05.572Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "spital-oberengadin-9bb5ad63e486",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4110427",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:03.504Z",
+      "crawledAt": "2026-12-24T11:09:51.189Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -73,16 +73,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:02:54.819Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
@@ -102,7 +102,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T21:41:03.504Z",
+      "validThrough": "2027-03-02T11:09:51.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -136,7 +136,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4111716",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:03.057Z",
+      "crawledAt": "2026-12-24T11:09:50.810Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -174,16 +174,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:17:56.199Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -203,7 +203,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:41:03.057Z",
+      "validThrough": "2027-03-03T11:09:50.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -238,7 +238,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4115408",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:02.651Z",
+      "crawledAt": "2026-12-24T11:09:50.431Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -276,16 +276,16 @@
         ]
       },
       "firstSeenAt": "2026-08-06T12:12:49.606Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -305,7 +305,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T21:41:02.651Z",
+      "validThrough": "2027-03-11T11:09:50.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -340,7 +340,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4115390",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:01.895Z",
+      "crawledAt": "2026-12-24T11:09:49.625Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -380,16 +380,16 @@
         ]
       },
       "firstSeenAt": "2026-10-01T09:16:42.388Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -409,7 +409,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-11T21:41:01.895Z",
+      "validThrough": "2027-03-11T11:09:49.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -444,7 +444,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4114361",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:01.509Z",
+      "crawledAt": "2026-12-24T11:09:49.116Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -487,16 +487,16 @@
         ]
       },
       "firstSeenAt": "2026-09-01T23:13:49.773Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 109000,
+      "salaryMax": 155000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 109000,
+          "maxValue": 155000,
           "unitText": "YEAR"
         }
       },
@@ -516,7 +516,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T21:41:01.509Z",
+      "validThrough": "2027-03-09T11:09:49.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -551,7 +551,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4119637",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:01.093Z",
+      "crawledAt": "2026-12-24T11:09:48.733Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -583,16 +583,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T21:06:52.581Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -612,7 +612,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T21:41:01.093Z",
+      "validThrough": "2027-03-18T11:09:48.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -647,7 +647,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4116867",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:00.715Z",
+      "crawledAt": "2026-12-24T11:09:48.350Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -685,16 +685,16 @@
         ]
       },
       "firstSeenAt": "2026-08-21T21:35:13.143Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 109000,
+      "salaryMax": 155000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 109000,
+          "maxValue": 155000,
           "unitText": "YEAR"
         }
       },
@@ -714,7 +714,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:41:00.715Z",
+      "validThrough": "2027-03-15T11:09:48.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -749,7 +749,7 @@
       "url": "https://live.solique.ch/stiftung-gesundheitsversorgung-oberengadin/job/details/4117463",
       "source": "Spital Oberengadin Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:00.280Z",
+      "crawledAt": "2026-12-24T11:09:47.914Z",
       "addressLocality": "Samedan",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -789,16 +789,16 @@
         ]
       },
       "firstSeenAt": "2026-08-23T09:35:41.919Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -818,7 +818,7 @@
       },
       "streetAddress": "Via Nouva 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T21:41:00.280Z",
+      "validThrough": "2027-03-16T11:09:47.914Z",
       "validThroughSource": "last-observed-window"
     }
   ]

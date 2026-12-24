@@ -36,7 +36,7 @@ const frNsPayslip: Record<string, string> = {
  'payslip.netAnnual': 'Net Annuel',
  'payslip.disclaimer': 'Simulation indicative : impôt à la source selon le barème tessinois {year}, cotisations suisses {parametersYear}. Les déductions effectives peuvent varier selon l\'employeur et la caisse de pension.',
  'payslip.dataPrivacy': 'Vos données restent dans votre navigateur. Aucune donnée n\'est envoyée à des serveurs externes.',
- 'payslip.anniFiglio': 'Allocations familiales non incluses (varient par canton : ~200-300 CHF/mois par enfant)',
+ 'payslip.anniFiglio': 'Allocations familiales non incluses (varient par canton : au moins 215 CHF par mois et par enfant, 268 en formation)',
  'payslip.exportPdf': 'Exporter PDF',
  'payslip.lppAgeRates': 'Taux LPP par âge : 25-34 (3,5%), 35-44 (5%), 45-54 (7,5%), 55-65 (9%)',
  'payslip.howto.title': 'Comment simuler la fiche de paie d\'un nouveau frontalier',
@@ -69,7 +69,7 @@ const frNsPayslip: Record<string, string> = {
  'payslip.faq.q6.q': 'Puis-je utiliser le simulateur même avec un permis B ?',
  'payslip.faq.q6.a': 'Oui. Le simulateur de fiche de paie calcule les déductions sociales (AVS, AC, AANP, IJM, LPP) et l\'impôt à la source tessinois : ce sont les mêmes rubriques qu\'on trouve sur la fiche de paie d\'un titulaire de permis B travaillant au Tessin. Toutefois, avec un permis B le régime fiscal spécial du frontalier (crédit d\'impôt italien) ne s\'applique pas : le net CHF est votre vrai net. Pour une comparaison fiscale G vs B, utilisez le comparateur dédié.',
  'payslip.faq.q7.q': 'L\'impôt à la source est-il définitif ou puis-je demander un nouveau calcul ?',
- 'payslip.faq.q7.a': 'En principe, il est définitif : les frontaliers au sens de l\'Accord ne peuvent pas demander la taxation ordinaire ultérieure. Au Tessin, ils peuvent toutefois demander en ligne, jusqu\'au 31 mars de l\'année suivante, un nouveau calcul de l\'impôt pour les versements au pilier 3a (au maximum 7 258 francs en 2026 avec un deuxième pilier) et les rachats dans le deuxième pilier, si au moins 90 % de leurs revenus sont imposables en Suisse. L\'économie n\'est pas garantie : le taux dépend de tous les revenus, y compris italiens.',
+ 'payslip.faq.q7.a': 'En principe, il est définitif : les frontaliers au sens de l\'Accord ne peuvent pas demander la taxation ordinaire ultérieure. Au Tessin, ils peuvent toutefois demander en ligne, jusqu\'au 31 mars de l\'année suivante, un nouveau calcul de l\'impôt pour les versements au pilier 3a (au maximum 7 258 francs en 2026 et 7 373 dès 2027 avec un deuxième pilier) et les rachats dans le deuxième pilier, si au moins 90 % de leurs revenus sont imposables en Suisse. L\'économie n\'est pas garantie : le taux dépend de tous les revenus, y compris italiens. Source : canton du Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'payslip.faq.q8.q': 'Le simulateur inclut-il le 13e mois et les allocations familiales ?',
  'payslip.faq.q8.a': 'Le salaire brut annuel saisi comprend déjà le 13e mois (on divise par 13 pour obtenir le brut mensuel). Les allocations familiales ne sont pas incluses : au Tessin, en 2026, elles sont de 215 francs par mois et par enfant et de 268 francs pour un enfant en formation. Elles ne sont pas soumises aux cotisations sociales, mais comptent pour l\'impôt à la source.',
 };

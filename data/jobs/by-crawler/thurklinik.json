@@ -1,7 +1,7 @@
 {
   "crawlerKey": "thurklinik",
-  "assembledAt": "2026-12-23T21:09:48.643Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:50:41.827Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "thurklinik-ee3cedcefcbf",
@@ -36,7 +36,7 @@
       "url": "https://thurklinik.ch/stellen/lehrstelle-fachfrau-fachmann-gesundheit-efz-fage/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:45.206Z",
+      "crawledAt": "2026-12-24T09:50:38.673Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T21:09:45.206Z",
+      "validThrough": "2027-03-05T09:50:38.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -136,7 +136,7 @@
       "url": "https://thurklinik.ch/stellen/medizinische-praxisassistentin-mpa-praxisgemeinschaft/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:44.326Z",
+      "crawledAt": "2026-12-24T09:50:38.145Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -170,16 +170,16 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:47:42.276Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -199,7 +199,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T21:09:44.326Z",
+      "validThrough": "2027-02-27T09:50:38.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -235,7 +235,7 @@
       "url": "https://thurklinik.ch/stellen/dipl-pflegefachperson-hf/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:43.474Z",
+      "crawledAt": "2026-12-24T09:50:37.671Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -269,16 +269,16 @@
         ]
       },
       "firstSeenAt": "2026-07-24T11:09:58.089Z",
-      "salaryMin": 48900,
-      "salaryMax": 68400,
+      "salaryMin": 48600,
+      "salaryMax": 68700,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48900,
-          "maxValue": 68400,
+          "minValue": 48600,
+          "maxValue": 68700,
           "unitText": "YEAR"
         }
       },
@@ -298,7 +298,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:09:43.474Z",
+      "validThrough": "2027-01-23T09:50:37.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -334,7 +334,7 @@
       "url": "https://thurklinik.ch/stellen/leitung-pflege-hf-fh/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:42.609Z",
+      "crawledAt": "2026-12-24T09:50:37.180Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -368,16 +368,16 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:16:47.559Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 109000,
+      "salaryMax": 155000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 109000,
+          "maxValue": 155000,
           "unitText": "YEAR"
         }
       },
@@ -397,7 +397,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T21:09:42.609Z",
+      "validThrough": "2027-02-16T09:50:37.180Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -433,7 +433,7 @@
       "url": "https://thurklinik.ch/stellen/dipl-anaesthesiepflege/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:41.738Z",
+      "crawledAt": "2026-12-24T09:50:36.680Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -471,16 +471,16 @@
         ]
       },
       "firstSeenAt": "2026-05-21T13:37:23.944Z",
-      "salaryMin": 65200,
-      "salaryMax": 91200,
+      "salaryMin": 64800,
+      "salaryMax": 91600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 65200,
-          "maxValue": 91200,
+          "minValue": 64800,
+          "maxValue": 91600,
           "unitText": "YEAR"
         }
       },
@@ -500,7 +500,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:09:41.738Z",
+      "validThrough": "2027-01-23T09:50:36.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -536,7 +536,7 @@
       "url": "https://thurklinik.ch/stellen/lagerungspflege-springer-op/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:40.841Z",
+      "crawledAt": "2026-12-24T09:50:36.196Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -572,16 +572,16 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:47:37.298Z",
-      "salaryMin": 65200,
-      "salaryMax": 91200,
+      "salaryMin": 64800,
+      "salaryMax": 91600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 65200,
-          "maxValue": 91200,
+          "minValue": 64800,
+          "maxValue": 91600,
           "unitText": "YEAR"
         }
       },
@@ -601,7 +601,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T21:09:40.841Z",
+      "validThrough": "2027-02-27T09:50:36.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -637,7 +637,7 @@
       "url": "https://thurklinik.ch/stellen/fachperson-operationstechnik-hf-toa/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:39.928Z",
+      "crawledAt": "2026-12-24T09:50:35.682Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -673,16 +673,16 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:47:36.047Z",
-      "salaryMin": 53600,
-      "salaryMax": 81600,
+      "salaryMin": 52000,
+      "salaryMax": 76000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53600,
-          "maxValue": 81600,
+          "minValue": 52000,
+          "maxValue": 76000,
           "unitText": "YEAR"
         }
       },
@@ -702,7 +702,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T21:09:39.928Z",
+      "validThrough": "2027-02-27T09:50:35.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -738,7 +738,7 @@
       "url": "https://thurklinik.ch/stellen/leitung-op-fachperson-operationstechnik/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:38.998Z",
+      "crawledAt": "2026-12-24T09:50:35.185Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -772,16 +772,16 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:05:52.832Z",
-      "salaryMin": 92000,
-      "salaryMax": 140000,
+      "salaryMin": 113000,
+      "salaryMax": 165500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 140000,
+          "minValue": 113000,
+          "maxValue": 165500,
           "unitText": "YEAR"
         }
       },
@@ -801,7 +801,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:09:38.998Z",
+      "validThrough": "2027-01-23T09:50:35.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -837,7 +837,7 @@
       "url": "https://thurklinik.ch/stellen/schmerzspezialist-ssipm/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:38.000Z",
+      "crawledAt": "2026-12-24T09:50:34.664Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -873,16 +873,16 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:47:33.314Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -902,7 +902,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T21:09:38.000Z",
+      "validThrough": "2027-02-27T09:50:34.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -938,7 +938,7 @@
       "url": "https://thurklinik.ch/stellen/hausaerztinnen-hausaerzte/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:37.165Z",
+      "crawledAt": "2026-12-24T09:50:34.183Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -974,16 +974,16 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:47:31.975Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -1003,7 +1003,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T21:09:37.165Z",
+      "validThrough": "2027-02-27T09:50:34.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1039,7 +1039,7 @@
       "url": "https://thurklinik.ch/stellen/facharzt-gynaekologie/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:36.256Z",
+      "crawledAt": "2026-12-24T09:50:33.703Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1073,16 +1073,16 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:47:30.716Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -1102,7 +1102,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T21:09:36.256Z",
+      "validThrough": "2027-02-27T09:50:33.703Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1138,7 +1138,7 @@
       "url": "https://thurklinik.ch/stellen/fachaerzte-praxisgemeinschaft/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:35.397Z",
+      "crawledAt": "2026-12-24T09:50:33.226Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1174,16 +1174,16 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:47:29.236Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -1203,7 +1203,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T21:09:35.397Z",
+      "validThrough": "2027-02-27T09:50:33.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,7 +1238,7 @@
       "url": "https://thurklinik.ch/stellen/belegaerztinnen-belegaerzte/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:09:34.514Z",
+      "crawledAt": "2026-12-24T09:50:32.714Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1274,16 +1274,16 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:47:27.837Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
@@ -1303,7 +1303,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T21:09:34.514Z",
+      "validThrough": "2027-02-27T09:50:32.714Z",
       "validThroughSource": "last-observed-window"
     }
   ]

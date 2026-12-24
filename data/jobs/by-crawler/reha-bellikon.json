@@ -1,7 +1,7 @@
 {
   "crawlerKey": "reha-bellikon",
-  "assembledAt": "2026-12-23T21:47:12.631Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:02:26.207Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "reha-bellikon-2c8e28aaabc9",
@@ -35,7 +35,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Freiwillige-Mitarbeitende-im-Bereich-Interne-Patientenbegleitung-ehrenamtlich/ccae8bed-5e5a-4a28-84ad-c52eaf13a6e6",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:08.559Z",
+      "crawledAt": "2026-12-24T09:02:21.949Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -109,22 +109,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T14:36:48.640Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:47:08.559Z",
+      "validThrough": "2027-01-23T09:02:21.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -159,7 +159,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Freiwillige-Mitarbeitende-im-Bereich-Begleitung-extern-ehrenamtlich/31674ecb-d45a-4c69-b03e-8c28c7cce989",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:08.174Z",
+      "crawledAt": "2026-12-24T09:02:21.545Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -229,22 +229,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T14:36:48.169Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:47:08.174Z",
+      "validThrough": "2027-01-23T09:02:21.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +278,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Lernende-r-Restaurantfachfrau-Restaurantfachmann-EFZ/97ad3665-0743-4419-be7b-3fece8eaaaa8",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:07.745Z",
+      "crawledAt": "2026-12-24T09:02:21.131Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -334,7 +334,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:47:07.745Z",
+      "validThrough": "2027-01-23T09:02:21.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +368,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Lernende-r-Fachfrau-Fachmann-Reinigungstechnik-EFZ/38e8a7e3-5946-43ff-b0f6-a5d9684068e1",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:07.319Z",
+      "crawledAt": "2026-12-24T09:02:20.750Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -435,7 +435,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:47:07.319Z",
+      "validThrough": "2027-01-23T09:02:20.750Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -469,7 +469,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Lernende-r-Koechin-Koch-EFZ/54b47a80-0321-45f1-a574-a31dcf587236",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:06.935Z",
+      "crawledAt": "2026-12-24T09:02:20.370Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -525,7 +525,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:47:06.935Z",
+      "validThrough": "2027-01-23T09:02:20.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -560,7 +560,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Studierender-HF-fuer-die-2-3-jaehrige-Ausbildung-zur-diplomierten-Pflegefachfrau-mann-HF-wmd/3f7ef44d-4123-4d5b-b91a-14838e6f2e6f",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:06.551Z",
+      "crawledAt": "2026-12-24T09:02:19.993Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -601,22 +601,22 @@
         ]
       },
       "firstSeenAt": "2026-08-26T10:17:39.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:47:06.551Z",
+      "validThrough": "2027-01-23T09:02:19.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -650,7 +650,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Praktikantin-Praktikant-Leistungsdiagnostik/e87f8644-a99c-4cf1-92f5-d8cf2ed3b65c",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:06.164Z",
+      "crawledAt": "2026-12-24T09:02:19.612Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -711,7 +711,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:47:06.164Z",
+      "validThrough": "2027-01-23T09:02:19.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -746,7 +746,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Fachfrau-Fachmann-Berufliche-Eingliederung/0769970e-99ac-45ad-a7b3-b5f5c41b3886",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:05.779Z",
+      "crawledAt": "2026-12-24T09:02:19.229Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -785,22 +785,22 @@
         ]
       },
       "firstSeenAt": "2026-11-26T09:46:18.723Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:47:05.779Z",
+      "validThrough": "2027-02-24T09:02:19.229Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +835,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Mitarbeiterin-Mitarbeiter-Reinigung/07f7370d-3719-4778-9012-6caa9ebbc31d",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:05.387Z",
+      "crawledAt": "2026-12-24T09:02:18.844Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -882,22 +882,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:30:36.016Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:47:05.387Z",
+      "validThrough": "2027-03-01T09:02:18.844Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -931,7 +931,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/HR-Business-Analyst-Co-Projektleiter-in-HR-IT/b43edf89-de9f-430f-a76a-9a25288555b0",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:05.005Z",
+      "crawledAt": "2026-12-24T09:02:18.453Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1002,22 +1002,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T15:42:36.110Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:47:05.005Z",
+      "validThrough": "2027-03-15T09:02:18.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1052,7 +1052,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/ICT-Support-Engineer/37609b2a-7862-4417-b55e-d65acaa1a747",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:04.617Z",
+      "crawledAt": "2026-12-24T09:02:18.075Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1117,22 +1117,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T15:42:35.730Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:47:04.617Z",
+      "validThrough": "2027-03-15T09:02:18.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1167,7 +1167,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Kunsttherapeutin-Kunsttherapeut/40888589-38a0-4e9a-b713-af750db74ec0",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:04.173Z",
+      "crawledAt": "2026-12-24T09:02:17.691Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1212,22 +1212,22 @@
         ]
       },
       "firstSeenAt": "2026-12-22T21:53:26.612Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:47:04.173Z",
+      "validThrough": "2027-03-22T09:02:17.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1262,7 +1262,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Physiotherapeutin-Physiotherapeut-muskuloskelettale-arbeitsorientierte-Rehabilitation/74f0c601-7eda-452a-a4ea-4be2ac2a0173",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:03.732Z",
+      "crawledAt": "2026-12-24T09:02:17.299Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1308,22 +1308,22 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:39:02.751Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:47:03.732Z",
+      "validThrough": "2027-03-22T09:02:17.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1358,7 +1358,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Stv-Stationsleitung-Pflege-4-Stock/3a5c3053-2305-4796-bf3d-34b39829ac80",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:47:03.329Z",
+      "crawledAt": "2026-12-24T09:02:16.907Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1404,22 +1404,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:01:57.059Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:47:03.329Z",
+      "validThrough": "2027-03-22T09:02:16.907Z",
       "validThroughSource": "last-observed-window"
     }
   ]

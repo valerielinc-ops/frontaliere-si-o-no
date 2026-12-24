@@ -1,7 +1,7 @@
 {
   "crawlerKey": "oscam-castelrotto",
-  "assembledAt": "2026-12-23T13:42:51.948Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:31:37.842Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "oscam-castelrotto-concorso-generale-2025-per-medici-assistenti-fb9ba0759bc6",
@@ -34,7 +34,7 @@
       "url": "https://www.oscam.ch/wp-content/uploads/2025/01/Concorso-generale-2025-per-medici-assistenti.pdf",
       "source": "OSCAM Castelrotto Dedicated Parser (WordPress HTML, PDF concorsi)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T13:42:43.212Z",
+      "crawledAt": "2026-12-24T10:31:33.870Z",
       "addressLocality": "Castelrotto",
       "addressRegion": "TI",
       "streetAddress": "Nucleo 30",
@@ -84,27 +84,28 @@
         "general-competition-for-hiring-assistant-doctor-2025-2026-ospedale-malcantonese-oscam-fondazione-giuseppe-rossi",
         "allgemeiner-wettbewerb-zur-einstellung-eines-assistenzarztes-2025-2026-ospedale-malcantonese-oscam-fondazione-giuseppe",
         "concours-general-pour-le-recrutement-d-un-medecin-assistant-2025-2026-ospedale-malcantonese-oscam-fondazione-giuseppe",
-        "concorso-generale-assunzione-medico-assistente-2025-2026-oscam-castelrotto-castelrotto-f12c1e03"
+        "concorso-generale-assunzione-medico-assistente-2025-2026-oscam-castelrotto-castelrotto-f12c1e03",
+        "general-competition-for-medical-assistants-2025-2026-oscam-ospedale-e-casa-anziani-malcantonese-castelrotto"
       ],
       "firstSeenAt": "2026-10-13T21:11:20.696Z",
       "classifierHints": {
         "spontaneous": true
       },
-      "salaryMin": 70500,
-      "salaryMax": 98500,
+      "salaryMin": 69500,
+      "salaryMax": 99000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 98500,
+          "minValue": 69500,
+          "maxValue": 99000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:42:43.212Z",
+      "validThrough": "2027-01-23T10:31:33.870Z",
       "validThroughSource": "last-observed-window"
     }
   ]

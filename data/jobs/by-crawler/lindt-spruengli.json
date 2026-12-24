@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lindt-spruengli",
-  "assembledAt": "2026-12-23T22:53:29.565Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:30:14.842Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "lindt-spruengli-0de5620d2090",
@@ -34,7 +34,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Altendorf-Switzerland/Lehrstelle-als-Logistiker-in-EFZ-Lehrbeginn-Sommer-2027_JR101256-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:25.290Z",
+      "crawledAt": "2026-12-24T10:30:10.192Z",
       "addressLocality": "Altendorf",
       "addressRegion": "SZ",
       "streetAddress": "Altendorf",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:53:25.290Z",
+      "validThrough": "2027-01-23T10:30:10.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Lehrstelle-als-Lebensmittelpraktiker-in-EBA---Lehrbeginn-ab-Sommer-2027_JR102101",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:24.927Z",
+      "crawledAt": "2026-12-24T10:30:09.823Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -171,7 +171,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:53:24.927Z",
+      "validThrough": "2027-01-23T10:30:09.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/LCH---CHE---Retail---Lindt-Shop-City---Luzern/Retail-Store-Manager_JR101237",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:24.565Z",
+      "crawledAt": "2026-12-24T10:30:09.453Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Luzern",
@@ -235,21 +235,21 @@
         ]
       },
       "firstSeenAt": "2026-08-13T10:25:35.277Z",
-      "salaryMin": 110500,
-      "salaryMax": 169500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 169500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:53:24.565Z",
+      "validThrough": "2027-01-23T10:30:09.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Olten-Switzerland/Lehrstelle-als-Lebensmittelpraktiker-in-EBA---Lehrbeginn-ab-Sommer-2027_JR102995-2",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:24.176Z",
+      "crawledAt": "2026-12-24T10:30:09.038Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "streetAddress": "Olten",
@@ -338,7 +338,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:53:24.176Z",
+      "validThrough": "2027-01-23T10:30:09.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -372,7 +372,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Group-Category-Manager-Business-Services_JR103887-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:53:23.815Z",
+      "crawledAt": "2026-12-24T10:30:08.671Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -408,21 +408,21 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:22:45.205Z",
-      "salaryMin": 97500,
-      "salaryMax": 122500,
+      "salaryMin": 73500,
+      "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 122500,
+          "minValue": 73500,
+          "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:53:23.815Z",
+      "validThrough": "2027-01-23T10:30:08.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -456,7 +456,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Channel-Activation-Manager-Global-Travel-Retail---Available-Immediately_JR104264-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:53:23.455Z",
+      "crawledAt": "2026-12-24T10:30:08.310Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -492,21 +492,21 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:30:14.617Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T22:53:23.455Z",
+      "validThrough": "2027-02-02T10:30:08.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -540,7 +540,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Marketing-Business-Analytics--MBA--Intern-GTR-as-of-1-February-2027_JR104238-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:53:23.084Z",
+      "crawledAt": "2026-12-24T10:30:07.942Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -590,7 +590,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T22:53:23.084Z",
+      "validThrough": "2027-02-07T10:30:07.942Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -624,7 +624,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Olten-Switzerland/Produktionsbereichseiter-in-Kakaomassenherstellung_JR104265-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:22.723Z",
+      "crawledAt": "2026-12-24T10:30:07.572Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "streetAddress": "Olten",
@@ -664,21 +664,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:24:28.876Z",
-      "salaryMin": 124000,
-      "salaryMax": 167500,
+      "salaryMin": 72500,
+      "salaryMax": 100000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 167500,
+          "minValue": 72500,
+          "maxValue": 100000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:53:22.723Z",
+      "validThrough": "2027-02-15T10:30:07.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -712,7 +712,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Fachmann--frau-Betriebsunterhalt--Hausdienst-_JR104438-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:22.364Z",
+      "crawledAt": "2026-12-24T10:30:07.212Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -750,21 +750,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:47.440Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:53:22.364Z",
+      "validThrough": "2027-02-22T10:30:07.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -798,7 +798,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/IT-Infrastructure-System-Engineer-100-_JR104352-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:22.004Z",
+      "crawledAt": "2026-12-24T10:30:06.848Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -834,21 +834,21 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:24:55.194Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:53:22.004Z",
+      "validThrough": "2027-02-09T10:30:06.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -882,7 +882,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Caf-Team-Member-100-_JR104577-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:21.643Z",
+      "crawledAt": "2026-12-24T10:30:06.486Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -916,7 +916,7 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:44:46.548Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -924,13 +924,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:53:21.643Z",
+      "validThrough": "2027-03-02T10:30:06.486Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -964,7 +964,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Caf-Team-Member--Stundenlohn-mind-60--_JR104578",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:21.281Z",
+      "crawledAt": "2026-12-24T10:30:06.126Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -1000,7 +1000,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:46.113Z",
-      "salaryMin": 43800,
+      "salaryMin": 44100,
       "salaryMax": 54900,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1008,13 +1008,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 43800,
+          "minValue": 44100,
           "maxValue": 54900,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:53:21.281Z",
+      "validThrough": "2027-03-02T10:30:06.126Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1048,7 +1048,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Matre-Chocolatier-100-_JR104464-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:20.919Z",
+      "crawledAt": "2026-12-24T10:30:05.765Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -1080,21 +1080,21 @@
           "maitre-chocolatier-100-lindt-spruengli-kilchberg"
         ]
       },
-      "salaryMin": 76000,
-      "salaryMax": 102500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 102500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:53:20.919Z",
+      "validThrough": "2027-03-03T10:30:05.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1128,7 +1128,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Leiter-in-Aussendienst_JR104497-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:20.558Z",
+      "crawledAt": "2026-12-24T10:30:05.404Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -1169,21 +1169,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:45.251Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 119000,
+      "salaryMax": 185500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 119000,
+          "maxValue": 185500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:53:20.558Z",
+      "validThrough": "2027-03-03T10:30:05.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1217,7 +1217,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Global-D2C-eCommerce-Platform-Manager_JR103111-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:53:20.194Z",
+      "crawledAt": "2026-12-24T10:30:05.043Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -1253,21 +1253,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:44.806Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:53:20.194Z",
+      "validThrough": "2027-03-04T10:30:05.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1301,7 +1301,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Olten-Switzerland/Lindt-Chocolate-Advisor--40-60--_JR104663-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:19.835Z",
+      "crawledAt": "2026-12-24T10:30:04.682Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "streetAddress": "Olten",
@@ -1342,7 +1342,7 @@
       },
       "firstSeenAt": "2026-12-18T23:44:43.518Z",
       "salaryMin": 46500,
-      "salaryMax": 71100,
+      "salaryMax": 72600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1350,12 +1350,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 46500,
-          "maxValue": 71100,
+          "maxValue": 72600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:53:19.835Z",
+      "validThrough": "2027-03-10T10:30:04.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1389,7 +1389,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Senior-Manager-Nature---Regenerative-Agriculture--80-100--_JR104780-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:53:19.470Z",
+      "crawledAt": "2026-12-24T10:30:04.317Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -1426,7 +1426,7 @@
       },
       "firstSeenAt": "2026-12-19T22:43:43.584Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1434,12 +1434,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:53:19.470Z",
+      "validThrough": "2027-03-18T10:30:04.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1473,7 +1473,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Olten-Switzerland/Assistant-Shop-Manager--80-100--_JR104662-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:19.109Z",
+      "crawledAt": "2026-12-24T10:30:03.955Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "streetAddress": "Olten",
@@ -1507,21 +1507,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:44:43.978Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:53:19.109Z",
+      "validThrough": "2027-03-10T10:30:03.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1555,7 +1555,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Betriebsmechaniker-in_JR103724-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:18.745Z",
+      "crawledAt": "2026-12-24T10:30:03.590Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -1595,21 +1595,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:12:42.517Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:53:18.745Z",
+      "validThrough": "2027-01-23T10:30:03.590Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1618,7 +1618,7 @@
       "slugByLocale": {
         "it": "conducente-di-macchine-100-lindt-sprungli-kilchberg",
         "en": "machine-operator-100-lindt-sprungli-kilchberg",
-        "de": "maschinenfuhrer-in-100-lindt-spruengli-kilchberg",
+        "de": "maschinenfuhrer-in-100-lindt-sprungli-kilchberg",
         "fr": "conducteur-conductrice-de-machines-100-lindt-sprungli-kilchberg"
       },
       "company": "Lindt & Sprüngli",
@@ -1643,7 +1643,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Maschinenfhrer-in-100-_JR104637-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:18.384Z",
+      "crawledAt": "2026-12-24T10:30:03.227Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -1666,7 +1666,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "maschinenfuhrer-in-100-lindt-sprungli-kilchberg"
+          "maschinenfuhrer-in-100-lindt-spruengli-kilchberg"
         ],
         "it": [
           "maschinenfuhrer-in-100-lindt-spruengli-kilchberg",
@@ -1686,21 +1686,21 @@
         "maschinenfuhrer-in-100-lindt-sprungli-kilchberg"
       ],
       "firstSeenAt": "2026-12-22T23:05:13.679Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:53:18.384Z",
+      "validThrough": "2027-03-22T10:30:03.227Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1734,7 +1734,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Anlagenfhrer-in-Formanlage_JR104217-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:18.023Z",
+      "crawledAt": "2026-12-24T10:30:02.863Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 204",
@@ -1770,21 +1770,21 @@
         ]
       },
       "firstSeenAt": "2026-11-03T09:26:26.725Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:53:18.023Z",
+      "validThrough": "2027-03-22T10:30:02.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1818,7 +1818,7 @@
       "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Altendorf-Switzerland/Plant-Operator_JR104773-1",
       "source": "Lindt & Sprüngli Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:17.659Z",
+      "crawledAt": "2026-12-24T10:30:02.499Z",
       "addressLocality": "Altendorf",
       "addressRegion": "SZ",
       "streetAddress": "Altendorf",
@@ -1861,21 +1861,21 @@
         "anlagenfuhrer-in-100-lindt-spruengli-altendorf"
       ],
       "firstSeenAt": "2026-12-19T22:43:43.963Z",
-      "salaryMin": 107000,
-      "salaryMax": 162500,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 162500,
+          "minValue": 75000,
+          "maxValue": 109500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:53:17.659Z",
+      "validThrough": "2027-03-18T10:30:02.499Z",
       "validThroughSource": "last-observed-window"
     }
   ]

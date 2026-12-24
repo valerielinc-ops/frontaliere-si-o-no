@@ -204,6 +204,60 @@ function over20NetEUR(ral: number, zone: 'WITHIN_20KM' | 'OVER_20KM'): number {
 const round100 = (n: number): number => Math.round(n / 100) * 100;
 const round10 = (n: number): number => Math.round(n / 10) * 10;
 
+/** Netto annuo in CHF di un single senza figli entro 20 km, all'età e nel regime indicati. */
+export function singleNetAnnualCHF(ral: number, age: number, frontierWorkerType: 'NEW' | 'OLD'): number {
+  return calculateSimulation({
+    ...DEFAULT_INPUTS,
+    annualIncomeCHF: ral,
+    age,
+    children: 0,
+    familyMembers: 1,
+    maritalStatus: 'SINGLE',
+    frontierWorkerType,
+    distanceZone: 'WITHIN_20KM',
+    ticinoWithholdingTaxYear: BUILD_TARIFF_YEAR,
+    expensesIT: [],
+    expensesCH: [],
+  }).itResident.netIncomeAnnual;
+}
+
+/** Quanto resta di un importo in più (bonus, tredicesima) sopra un lordo di partenza, a 30 anni. */
+function extraNetCHF(base: number, extra: number, frontierWorkerType: 'NEW' | 'OLD'): number {
+  return round10(singleNetAnnualCHF(base + extra, 30, frontierWorkerType) - singleNetAnnualCHF(base, 30, frontierWorkerType));
+}
+
+/** Forbice dei contributi sociali sul lordo: da 30 a 55 anni, sui lordi delle pagine di netto. */
+function socialShareRange(): string {
+  const share = (ral: number, age: number) => (calculateSimulation({
+    ...DEFAULT_INPUTS, annualIncomeCHF: ral, age, expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: BUILD_TARIFF_YEAR,
+  }).itResident.socialContributions / ral) * 100;
+  const rals = [40000, 60000, 80000, 100000, 120000];
+  const low = Math.min(...rals.map((ral) => share(ral, 30)));
+  const high = Math.max(...rals.map((ral) => share(ral, 55)));
+  return `${Math.round(low)}-${Math.round(high)}%`;
+}
+
+/** Netto annuo in meno a 55 anni rispetto a 30, single nuovo frontaliere, arrotondato a CHF 100. */
+function ageNetGapCHF(ral: number): number {
+  return round100(singleNetAnnualCHF(ral, 30, 'NEW') - singleNetAnnualCHF(ral, 55, 'NEW'));
+}
+
+const BONUS_BASE = 80000;
+const BONUS = 10000;
+/** Tredicesima compresa in un lordo annuo di CHF 80'000. */
+const THIRTEENTH = Math.round(BONUS_BASE / 13 / 10) * 10;
+const BONUS_NET_OLD = extraNetCHF(BONUS_BASE, BONUS, 'OLD');
+const BONUS_NET_NEW = extraNetCHF(BONUS_BASE, BONUS, 'NEW');
+const THIRTEENTH_NET_OLD = extraNetCHF(BONUS_BASE - THIRTEENTH, THIRTEENTH, 'OLD');
+const chfIt = (value: number) => `CHF ${landingInteger(value, 'it')}`;
+
+/** Contributi sociali mensili della busta paga d'esempio (CHF 6'000, 35 anni). */
+function payslipSocialMonthly(): number {
+  return round10(calculateSimulation({
+    ...DEFAULT_INPUTS, annualIncomeCHF: 72000, age: 35, frontierWorkerType: 'OLD', ticinoWithholdingTaxYear: BUILD_TARIFF_YEAR, expensesIT: [],
+  }).itResident.socialContributions / 12);
+}
+
 /** Righe RAL → netto dal motore: nuovo frontaliere, single, 30 anni, entro 20 km. */
 function ralNetRows(tag: string): Array<{ cells: string[]; emphasized?: true }> {
   const formatInteger = (value: number) => {
@@ -500,7 +554,7 @@ function buildSeasonalNaspiHubData(): SalaryLandingData {
 const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingData>>> = {
   'nuovi-frontalieri-oltre-20-km': {
     it: {
-      eyebrow: 'Nuovo Accordo 2024 · Oltre 20 km',
+      eyebrow: 'Oltre 20 km · Fuori dall’Accordo del 2020',
       tagline: 'Vivi oltre 20 km dal confine? Paghi tasse in entrambi i paesi — qui sotto quanto ti costa, per RAL.',
       tiles: [
         { label: 'Imposta alla fonte CH', value: '100%', tone: 'accent' },
@@ -519,7 +573,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       ],
     },
     en: {
-      eyebrow: 'New Agreement 2024 · Over 20 km',
+      eyebrow: 'Over 20 km · Outside the 2020 Agreement',
       tagline: 'Live more than 20 km from the border? You\'re taxed in both countries — here\'s exactly how much, by salary.',
       tiles: [
         { label: 'Swiss withholding', value: '100%', tone: 'accent' },
@@ -538,7 +592,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       ],
     },
     de: {
-      eyebrow: 'Neues Abkommen 2024 · Über 20 km',
+      eyebrow: 'Über 20 km · Ausserhalb des Abkommens von 2020',
       tagline: 'Wohnen Sie über 20 km von der Grenze? Sie werden in beiden Ländern besteuert — hier sehen Sie genau, was es kostet.',
       tiles: [
         { label: 'Schweizer Quellensteuer', value: '100%', tone: 'accent' },
@@ -557,7 +611,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       ],
     },
     fr: {
-      eyebrow: 'Nouvel Accord 2024 · Plus de 20 km',
+      eyebrow: 'Plus de 20 km · Hors Accord de 2020',
       tagline: 'Vous habitez à plus de 20 km de la frontière ? Vous payez dans les deux pays — voici combien, par salaire.',
       tiles: [
         { label: 'Impôt à la source CH', value: '100%', tone: 'accent' },
@@ -585,13 +639,13 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         { label: 'AVS / AI / IPG', value: '5,3%', tone: 'accent' },
         { label: 'Disoccupazione', value: '1,1%', tone: 'accent' },
         { label: 'LPP per età', value: '7-18%', tone: 'warning' },
-        { label: 'Fonte cantonale', value: 'A · B · C · H', tone: 'neutral' },
+        { label: 'Fonte cantonale', value: 'A-H / R-U', tone: 'neutral' },
       ],
-      advice: 'Su CHF 6.000/mese di lordo, i contributi sociali tolgono ~CHF 380 prima ancora dell\'imposta alla fonte: pianifica i flussi conoscendo il netto vero, non il lordo.',
+      advice: `Su CHF 6.000/mese di lordo, a 35 anni i contributi sociali tolgono circa CHF ${payslipSocialMonthly()} prima ancora dell'imposta alla fonte: pianifica i flussi conoscendo il netto vero, non il lordo.`,
       ctaPrimary: { label: 'Apri il simulatore', href: '/calcola-stipendio/' },
       ctaSecondary: { label: 'Cosa cambia se… (what-if)', href: '/calcola-stipendio/cosa-cambia-se/' },
       table: {
-        caption: 'Esempio busta paga: lordo CHF 6.000/mese (A0N, Lugano)',
+        caption: 'Esempio busta paga: lordo CHF 6.000/mese (vecchio frontaliere, tabella A0N, Lugano)',
         headers: ['Voce', 'Aliquota', 'CHF/mese', 'EUR/mese'],
         rows: payslipRows('it'),
         footnote: 'Stima per scopi illustrativi. Il netto reale dipende da tabella fonte, comune, contratto LPP e benefit.',
@@ -599,7 +653,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       faqs: [
         { q: 'Cosa include il netto della busta paga svizzera?', a: 'È il lordo meno AVS/AI/IPG (5,3%), AC (1,1%), LAA, IJM, LPP per fascia d\'età, e imposta alla fonte cantonale. Non include 13ª, benefit o assicurazioni complementari.' },
         { q: 'La 13ª è obbligatoria?', a: 'Dipende dal CCL settoriale. In Ticino la maggior parte dei settori la prevede; verifica sempre il contratto.' },
-        { q: 'Il netto in EUR è fisso?', a: 'No: dipende dal cambio CHF/EUR del giorno. Il simulatore usa il tasso BNS aggiornato; valuta la sensibilità con scarti ±2%.' },
+        { q: 'Il netto in EUR è fisso?', a: 'No: dipende dal cambio CHF/EUR del giorno. Il simulatore usa il tasso di mercato rilevato da TwelveData; valuta la sensibilità con scarti ±2%.' },
       ],
     },
     en: {
@@ -611,7 +665,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         { label: 'LPP by age', value: '7-18%', tone: 'warning' },
         { label: 'Cantonal source', value: 'A · B · C · H', tone: 'neutral' },
       ],
-      advice: 'On a CHF 6,000/month gross, social charges alone take ~CHF 380 before source tax: plan cash flow on the real net, not the headline gross.',
+      advice: `On a CHF 6,000/month gross, at 35 social charges take about CHF ${payslipSocialMonthly()} before source tax: plan cash flow on the real net, not the headline gross.`,
       ctaPrimary: { label: 'Open the simulator', href: '/en/calculate-salary/' },
       ctaSecondary: { label: 'What-if simulator', href: '/en/calculate-salary/what-if-scenarios/' },
       table: {
@@ -623,7 +677,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       faqs: [
         { q: 'What does the Swiss net payslip include?', a: 'Gross minus AVS/AI/IPG (5.3%), unemployment (1.1%), accident, daily sickness, LPP by age bracket and cantonal source tax. It excludes 13th-month pay, benefits and supplementary insurance.' },
         { q: 'Is the 13th-month mandatory?', a: 'It depends on the sectoral CCL. Most Ticino sectors require it; always check your contract.' },
-        { q: 'Is the EUR net fixed?', a: 'No: it depends on the CHF/EUR exchange rate. The simulator uses the daily SNB rate; stress-test with ±2% swings.' },
+        { q: 'Is the EUR net fixed?', a: 'No: it depends on the CHF/EUR exchange rate. The simulator uses the market rate from TwelveData; stress-test with ±2% swings.' },
       ],
     },
     de: {
@@ -635,7 +689,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         { label: 'BVG nach Alter', value: '7-18%', tone: 'warning' },
         { label: 'Kantonale Quelle', value: 'A · B · C · H', tone: 'neutral' },
       ],
-      advice: 'Bei CHF 6.000/Monat brutto entfallen schon ~CHF 380 auf Sozialabgaben — plane mit dem echten Netto, nicht mit dem Brutto.',
+      advice: `Bei CHF 6.000/Monat brutto entfallen mit 35 Jahren schon rund CHF ${payslipSocialMonthly()} auf Sozialabgaben — plane mit dem echten Netto, nicht mit dem Brutto.`,
       ctaPrimary: { label: 'Simulator öffnen', href: '/de/gehalt-berechnen/' },
       ctaSecondary: { label: 'Was-wäre-wenn-Simulator', href: '/de/gehalt-berechnen/was-waere-wenn/' },
       table: {
@@ -647,7 +701,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       faqs: [
         { q: 'Was umfasst das Schweizer Netto?', a: 'Brutto abzüglich AHV/IV/EO (5,3 %), Arbeitslosen (1,1 %), Unfall, Krankentaggeld, BVG nach Alter und kantonale Quellensteuer. Ohne 13. Monatslohn, Zusatzleistungen und Versicherungen.' },
         { q: 'Ist der 13. Monatslohn obligatorisch?', a: 'Hängt vom Branchen-GAV ab. In den meisten Tessiner Branchen ja — Vertrag prüfen.' },
-        { q: 'Ist das EUR-Netto fix?', a: 'Nein, es hängt vom CHF/EUR-Kurs ab. Der Simulator nutzt den aktuellen SNB-Kurs; rechne mit ±2 % Schwankungsbreite.' },
+        { q: 'Ist das EUR-Netto fix?', a: 'Nein, es hängt vom CHF/EUR-Kurs ab. Der Simulator nutzt den Marktkurs von TwelveData; rechne mit ±2 % Schwankungsbreite.' },
       ],
     },
     fr: {
@@ -659,7 +713,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         { label: 'LPP par âge', value: '7-18%', tone: 'warning' },
         { label: 'Source cantonale', value: 'A · B · C · H', tone: 'neutral' },
       ],
-      advice: 'Sur CHF 6 000/mois brut, les cotisations sociales prélèvent déjà ~CHF 380 avant l\'impôt à la source — raisonnez sur le vrai net, pas le brut affiché.',
+      advice: `Sur CHF 6 000/mois brut, à 35 ans les cotisations sociales prélèvent déjà environ CHF ${payslipSocialMonthly()} avant l'impôt à la source — raisonnez sur le vrai net, pas le brut affiché.`,
       ctaPrimary: { label: 'Ouvrir le simulateur', href: '/fr/calculer-salaire/' },
       ctaSecondary: { label: 'Simulateur et-si', href: '/fr/calculer-salaire/' },
       table: {
@@ -671,7 +725,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       faqs: [
         { q: 'Que contient le net suisse ?', a: 'Le brut moins AVS/AI/APG (5,3 %), chômage (1,1 %), accident, indemnités journalières maladie, LPP selon l\'âge et impôt à la source cantonal. Hors 13e mois, avantages et assurances complémentaires.' },
         { q: 'Le 13e mois est-il obligatoire ?', a: 'Cela dépend de la CCT sectorielle. Au Tessin la plupart des secteurs l\'imposent — vérifiez votre contrat.' },
-        { q: 'Le net en EUR est-il fixe ?', a: 'Non : il dépend du taux CHF/EUR. Le simulateur utilise le taux BNS du jour ; testez ±2 % de variation.' },
+        { q: 'Le net en EUR est-il fixe ?', a: 'Non : il dépend du taux CHF/EUR. Le simulateur utilise le taux de marché relevé par TwelveData ; testez ±2 % de variation.' },
       ],
     },
   },
@@ -900,32 +954,31 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
 
   'quanto-guadagneresti-in-svizzera': {
     it: {
-      eyebrow: 'Quiz fiscale settimanale',
-      tagline: '5 domande, 8 minuti: testa quanto sai davvero su tasse, contributi e franchigia.',
+      eyebrow: 'Quiz stipendio',
+      tagline: 'Tre domande su settore, esperienza e provincia per un\'idea del lordo mensile in Ticino.',
       tiles: [
-        { label: 'Domande', value: '5 / 5', tone: 'accent' },
-        { label: 'Aree coperte', value: '4 temi', tone: 'success' },
-        { label: 'Durata', value: '6-8 min', tone: 'neutral' },
-        { label: 'Pool totale', value: '20 quiz', tone: 'warning' },
+        { label: 'Domande', value: '3', tone: 'accent' },
+        { label: 'Settori', value: '12', tone: 'success' },
+        { label: 'Livelli di esperienza', value: '4', tone: 'neutral' },
+        { label: 'Province', value: '7', tone: 'neutral' },
       ],
-      advice: 'Il quiz è anche didattico: ogni risposta sbagliata sblocca una spiegazione con riferimento normativo. Usalo prima di una trattativa salariale.',
-      ctaPrimary: { label: 'Inizia il quiz', href: '/calcola-stipendio/' },
-      ctaSecondary: { label: 'Vai al simulatore', href: '/calcola-stipendio/' },
+      advice: 'Il risultato mostra il lordo del settore e il netto da nuovo e da vecchio frontaliere, calcolato come nel calcolatore. Per la tua situazione inserisci i tuoi dati.',
+      ctaPrimary: { label: 'Calcola il netto dal lordo', href: '/calcola-stipendio/' },
+      ctaSecondary: { label: 'Vedi le offerte di lavoro', href: JOBS_HREF.it },
       table: {
-        caption: 'Aree coperte dal pool di 20 domande',
-        headers: ['Area', 'Esempi di domanda', 'Quiz nel pool'],
+        caption: 'Cosa chiede il quiz',
+        headers: ['Passo', 'Domanda', 'Scelte'],
         rows: [
-          { cells: ['Fiscalità CH', 'Aliquote fonte tabella A/B/C', '5'] },
-          { cells: ['Fiscalità IT', 'Franchigia 10.000 EUR e credito d’imposta', '5'], emphasized: true },
-          { cells: ['Contributi', 'AVS 5,3% · LPP per età', '5'] },
-          { cells: ['Permessi & LAMal', 'Permesso G vs B · diritto opzione', '5'] },
+          { cells: ['1', 'In quale settore lavori?', '12 settori'] },
+          { cells: ['2', 'Quanta esperienza hai?', 'da junior a oltre 10 anni'] },
+          { cells: ['3', 'Da quale provincia parti?', 'Como, Varese, Verbano-Cusio-Ossola, Sondrio, Milano, Lecco, Novara'] },
         ],
-        footnote: 'Le domande ruotano trimestralmente per riflettere aggiornamenti normativi.',
+        footnote: 'Lordo: USTAT, Rilevazione della struttura dei salari 2024, settore privato in Ticino. Netto: persona sola senza figli, 30 anni, Comune entro 20 km.',
       },
       faqs: [
-        { q: 'Il quiz è gratuito?', a: 'Sì, completamente. Nessuna registrazione richiesta per provarlo.' },
-        { q: 'Cosa succede se sbaglio?', a: 'Ogni risposta sbagliata mostra la spiegazione passo-passo e il riferimento normativo. È pensato per imparare.' },
-        { q: 'Posso rifarlo?', a: 'Sì: ogni settimana vengono estratte 5 domande nuove dal pool di 20.' },
+        { q: 'Il quiz è gratuito?', a: 'Sì, senza registrazione.' },
+        { q: 'Il risultato è il mio netto?', a: 'È una stima per una persona sola senza figli di 30 anni, da nuovo e da vecchio frontaliere. Con stato civile, figli o età diversi il netto cambia: usa il calcolatore.' },
+        { q: 'Gli stipendi sono dati ufficiali?', a: 'Sì: quartili e mediana vengono dalla rilevazione USTAT 2024. La rilevazione non distingue gli anni di esperienza: il punto scelto per ogni livello è una nostra convenzione, dichiarata nel risultato.' },
       ],
     },
     en: {
@@ -1023,11 +1076,11 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tagline: 'CHF 80.000 lordi ≠ CHF 80.000 netti: vediamo cosa resta dopo AVS, LPP e imposta alla fonte.',
       tiles: [
         { label: 'RAL CHF 80k', value: `~CHF ${Math.round(buildReferenceNetScenario(undefined, undefined, BUILD_TARIFF_YEAR).newNetAnnualCHF / 1000)}k netti`, tone: 'accent' },
-        { label: 'Contributi tot.', value: '11-17%', tone: 'warning' },
-        { label: 'LPP 50+ anni', value: '+18%', tone: 'danger' },
+        { label: 'Contributi tot.', value: socialShareRange(), tone: 'warning' },
+        { label: 'Accrediti LPP dai 55 anni', value: '18%', tone: 'danger' },
         { label: '13ª mensilità', value: 'Standard CH', tone: 'success' },
       ],
-      advice: 'Tra RAL svizzera ed equivalente italiano lo scarto reale è 40-60% maggiore di quello sui lordi: confronta i netti veri prima di firmare.',
+      advice: 'La RAL non dice quanto resta: confronta i netti, con lo stesso regime fiscale, la stessa età e la stessa famiglia, prima di firmare.',
       ctaPrimary: { label: 'Calcola il netto dalla RAL', href: '/calcola-stipendio/' },
       ctaSecondary: { label: 'Confronta due offerte', href: JOBS_HREF.it },
       table: {
@@ -1039,7 +1092,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       faqs: [
         { q: 'Cos\'è esattamente la RAL svizzera?', a: 'Retribuzione Annua Lorda: include 12 o 13 mensilità a seconda del settore, ma non i benefit (assicurazione integrativa, buoni pasto, parcheggio).' },
         { q: 'I contributi datore di lavoro contano?', a: 'No nel calcolo del netto, ma sì come "total compensation": il datore versa ~50% del LPP e contributi paralleli a famiglia/infortuni.' },
-        { q: 'Quanto incide l\'età sul netto?', a: 'Molto: il LPP passa dal 7% (25-34) al 18% (55-65) e può togliere CHF 4-6k netti/anno a parità di lordo.' },
+        { q: 'Quanto incide l\'età sul netto?', a: `Gli accrediti LPP salgono dal 7% (25-34 anni) al 18% (55-65) del salario coordinato e a carico tuo va al massimo la metà. Su CHF 80.000 lordi un nuovo frontaliere single a 55 anni porta a casa circa CHF ${landingInteger(ageNetGapCHF(80000), 'it')} l\'anno in meno che a 30.` },
       ],
     },
     en: {
@@ -1047,11 +1100,11 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tagline: 'CHF 80,000 gross ≠ CHF 80,000 net: see what\'s left after AVS, LPP and source tax.',
       tiles: [
         { label: 'CHF 80k gross', value: `~CHF ${Math.round(buildReferenceNetScenario(undefined, undefined, BUILD_TARIFF_YEAR).newNetAnnualCHF / 1000)}k net`, tone: 'accent' },
-        { label: 'Total contrib.', value: '11-17%', tone: 'warning' },
-        { label: 'LPP age 50+', value: '+18%', tone: 'danger' },
+        { label: 'Total contrib.', value: socialShareRange(), tone: 'warning' },
+        { label: 'LPP credits from 55', value: '18%', tone: 'danger' },
         { label: '13th month', value: 'Standard CH', tone: 'success' },
       ],
-      advice: 'The real Swiss-vs-Italian gap is 40-60% wider than the gross suggests: compare actual nets before signing.',
+      advice: 'Gross pay does not tell you what is left: compare net figures for the same tax status, age and household before signing.',
       ctaPrimary: { label: 'Calculate net from gross', href: '/en/calculate-salary/' },
       ctaSecondary: { label: 'Compare two offers', href: JOBS_HREF.en },
       table: {
@@ -1063,7 +1116,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       faqs: [
         { q: 'What is Swiss RAL exactly?', a: 'Annual Gross Salary: includes 12 or 13 monthly payments depending on the sector, but not benefits (supplementary insurance, meal vouchers, parking).' },
         { q: 'Do employer contributions count?', a: 'Not in net calculation, but yes as "total compensation": the employer pays ~50% of LPP plus family/accident contributions.' },
-        { q: 'How does age affect net pay?', a: 'A lot: LPP goes from 7% (25-34) to 18% (55-65) and can remove CHF 4-6k net/year at the same gross.' },
+        { q: 'How does age affect net pay?', a: `LPP credits rise from 7% (age 25-34) to 18% (55-65) of the coordinated salary and you pay at most half. On CHF 80,000 gross, a single new cross-border worker takes home about CHF ${landingInteger(ageNetGapCHF(80000), 'en')} a year less at 55 than at 30.` },
       ],
     },
     de: {
@@ -1071,23 +1124,23 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tagline: 'CHF 80.000 brutto ≠ CHF 80.000 netto: was nach AHV, BVG und Quellensteuer übrig bleibt.',
       tiles: [
         { label: 'CHF 80k brutto', value: `~CHF ${Math.round(buildReferenceNetScenario(undefined, undefined, BUILD_TARIFF_YEAR).newNetAnnualCHF / 1000)}k netto`, tone: 'accent' },
-        { label: 'Beiträge total', value: '11-17%', tone: 'warning' },
-        { label: 'BVG 50+', value: '+18%', tone: 'danger' },
+        { label: 'Beiträge total', value: socialShareRange(), tone: 'warning' },
+        { label: 'BVG-Gutschrift ab 55', value: '18%', tone: 'danger' },
         { label: '13. Monatslohn', value: 'CH-Standard', tone: 'success' },
       ],
-      advice: 'Die echte Differenz Schweiz vs. Italien ist 40-60 % grösser als der Brutto-Vergleich vermuten lässt — vergleichen Sie die echten Nettos vor der Unterschrift.',
+      advice: 'Der Bruttolohn sagt nicht, was bleibt: vergleichen Sie vor der Unterschrift die Nettobeträge bei gleichem Steuerstatus, Alter und Haushalt.',
       ctaPrimary: { label: 'Netto vom Brutto berechnen', href: '/de/gehalt-berechnen/' },
       ctaSecondary: { label: 'Zwei Angebote vergleichen', href: JOBS_HREF.de },
       table: {
         caption: 'Brutto → geschätztes Netto (ledig A0, Lugano)',
         headers: ['CHF brutto', 'Netto/Monat', 'Netto/Jahr', 'Netto in EUR'],
         rows: ralNetRows('de-DE'),
-        footnote: 'Tessiner Tarif R ' + BUILD_TARIFF_YEAR + ', Schätzwerte für BVG-Altersband 25-34, Lugano. Ab 50+ steigt das BVG auf 18 % und das Netto sinkt um ~CHF 4.000/Jahr.',
+        footnote: `Tessiner Tarif R ${BUILD_TARIFF_YEAR}, Schätzwerte im Alter 30, Lugano. Ab 55 betragen die BVG-Gutschriften 18 % und das Netto liegt bei CHF 80\'000 brutto rund CHF ${landingInteger(ageNetGapCHF(80000), 'de')} pro Jahr tiefer.`,
       },
       faqs: [
         { q: 'Was ist das Schweizer RAL?', a: 'Bruttojahresgehalt: enthält je nach Branche 12 oder 13 Monatslöhne, jedoch keine Zusatzleistungen (Zusatzversicherung, Essensgutscheine, Parkplatz).' },
         { q: 'Zählen Arbeitgeberbeiträge?', a: 'Nicht im Netto, aber in der Gesamtvergütung: ~50 % BVG-Anteil plus Familien- und Unfallbeiträge.' },
-        { q: 'Wie wirkt das Alter aufs Netto?', a: 'Stark: BVG steigt von 7 % (25-34) auf 18 % (55-65) und nimmt bei gleichem Brutto CHF 4-6k netto/Jahr weg.' },
+        { q: 'Wie wirkt das Alter aufs Netto?', a: `Die BVG-Gutschriften steigen von 7 % (25-34) auf 18 % (55-65) des koordinierten Lohns, Sie tragen höchstens die Hälfte. Bei CHF 80\'000 brutto bleiben einem ledigen neuen Grenzgänger mit 55 rund CHF ${landingInteger(ageNetGapCHF(80000), 'de')} pro Jahr weniger als mit 30.` },
       ],
     },
     fr: {
@@ -1095,23 +1148,23 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tagline: 'CHF 80 000 brut ≠ CHF 80 000 net : voyez ce qu\'il reste après AVS, LPP et impôt à la source.',
       tiles: [
         { label: 'Brut CHF 80k', value: `~CHF ${Math.round(buildReferenceNetScenario(undefined, undefined, BUILD_TARIFF_YEAR).newNetAnnualCHF / 1000)}k net`, tone: 'accent' },
-        { label: 'Cotisations tot.', value: '11-17%', tone: 'warning' },
-        { label: 'LPP 50+ ans', value: '+18%', tone: 'danger' },
+        { label: 'Cotisations tot.', value: socialShareRange(), tone: 'warning' },
+        { label: 'Bonification LPP dès 55 ans', value: '18%', tone: 'danger' },
         { label: '13e mois', value: 'Standard CH', tone: 'success' },
       ],
-      advice: 'L\'écart réel Suisse vs Italie est 40-60 % plus grand que ne le suggère le brut — comparez les vrais nets avant de signer.',
+      advice: 'Le brut ne dit pas ce qui reste : comparez les nets à statut fiscal, âge et ménage identiques avant de signer.',
       ctaPrimary: { label: 'Calculer le net depuis le brut', href: '/fr/calculer-salaire/' },
       ctaSecondary: { label: 'Comparer deux offres', href: JOBS_HREF.fr },
       table: {
         caption: 'Brut → net estimé (célibataire A0, Lugano)',
         headers: ['CHF brut', 'Net/mois', 'Net/an', 'Net en EUR'],
         rows: ralNetRows('fr-FR'),
-        footnote: 'Barème tessinois R ' + BUILD_TARIFF_YEAR + ', estimations pour LPP 25-34, Lugano. Dès 50 ans, la LPP atteint 18 % et le net baisse de ~CHF 4 000/an.',
+        footnote: `Barème tessinois R ${BUILD_TARIFF_YEAR}, estimations à 30 ans, Lugano. Dès 55 ans, les bonifications LPP atteignent 18 % et le net baisse d\'environ CHF ${landingInteger(ageNetGapCHF(80000), 'fr')} par an sur CHF 80 000 bruts.`,
       },
       faqs: [
         { q: 'Qu\'est-ce que le RAL suisse exactement ?', a: 'Salaire annuel brut : inclut 12 ou 13 mensualités selon le secteur, mais pas les avantages (assurance complémentaire, chèques repas, parking).' },
         { q: 'Les cotisations patronales comptent-elles ?', a: 'Pas dans le net, mais oui dans la "rémunération totale" : l\'employeur verse ~50 % de la LPP plus cotisations famille/accident.' },
-        { q: 'Comment l\'âge impacte le net ?', a: 'Beaucoup : la LPP passe de 7 % (25-34) à 18 % (55-65) et retire CHF 4-6k nets/an à brut égal.' },
+        { q: 'Comment l\'âge impacte le net ?', a: `Les bonifications LPP passent de 7 % (25-34 ans) à 18 % (55-65 ans) du salaire coordonné et vous en payez au plus la moitié. Sur CHF 80 000 bruts, un nouveau frontalier célibataire touche à 55 ans environ CHF ${landingInteger(ageNetGapCHF(80000), 'fr')} de moins par an qu\'à 30 ans.` },
       ],
     },
   },
@@ -1147,25 +1200,25 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tiles: [
         { label: '13ª obbligatoria', value: 'Standard CCL', tone: 'success' },
         { label: 'Tassazione bonus', value: 'Stessa fonte', tone: 'warning' },
-        { label: 'Trattenuta CH', value: '~25-30% del lordo', tone: 'danger' },
-        { label: 'Netto in tasca', value: '~70-75%', tone: 'accent' },
+        { label: 'Bonus netto, vecchio frontaliere', value: `~${Math.round((BONUS_NET_OLD / BONUS) * 100)}%`, tone: 'accent' },
+        { label: 'Bonus netto, nuovo frontaliere', value: `~${Math.round((BONUS_NET_NEW / BONUS) * 100)}%`, tone: 'danger' },
       ],
-      advice: 'Un bonus lordo di CHF 10.000 vale ~CHF 7.200 netti in tasca (single A0). Il datore può ottimizzare versandolo come pilastro 3a se non hai ancora raggiunto il tetto annuo deducibile.',
+      advice: `Su un lordo di CHF 80.000, un bonus di CHF 10.000 lascia circa ${chfIt(BONUS_NET_OLD)} a un vecchio frontaliere single (tabella A0) e circa ${chfIt(BONUS_NET_NEW)} a un nuovo frontaliere, dopo l\'IRPEF italiana.`,
       ctaPrimary: { label: 'Calcola il netto con bonus', href: '/calcola-stipendio/' },
       ctaSecondary: { label: 'Cosa cambia se… (what-if)', href: '/calcola-stipendio/cosa-cambia-se/' },
       table: {
-        caption: 'Netto stimato di un bonus annuo CHF 10.000 (Lugano, A0N)',
+        caption: 'Netto stimato di bonus e tredicesima (Lugano, single, 30 anni, lordo annuo di CHF 80.000)',
         headers: ['Voce', 'Importo lordo', 'Trattenute', 'Netto in tasca'],
         rows: [
-          { cells: ['Bonus puro', 'CHF 10.000', '-CHF 2.800', 'CHF 7.200'], emphasized: true },
-          { cells: ['Bonus → pilastro 3a', 'CHF 10.000', '-CHF 0 (deducibile)', 'CHF 10.000 in pensione'] },
-          { cells: ['13ª su lordo 80k', 'CHF 6.150', '-CHF 1.720', 'CHF 4.430'] },
+          { cells: ['Bonus, vecchio frontaliere (A0)', chfIt(BONUS), `-${chfIt(BONUS - BONUS_NET_OLD)}`, chfIt(BONUS_NET_OLD)], emphasized: true },
+          { cells: ['Bonus, nuovo frontaliere (R0 e IRPEF)', chfIt(BONUS), `-${chfIt(BONUS - BONUS_NET_NEW)}`, chfIt(BONUS_NET_NEW)] },
+          { cells: ['13ª dentro il lordo di 80k (A0)', chfIt(THIRTEENTH), `-${chfIt(THIRTEENTH - THIRTEENTH_NET_OLD)}`, chfIt(THIRTEENTH_NET_OLD)] },
         ],
-        footnote: 'Versare bonus al pilastro 3a azzera la tassazione immediata fino al massimo deducibile annuo (CHF 7.258 nel 2026 per affiliati LPP).',
+        footnote: 'Il pilastro 3a non riduce l\'imposta alla fonte del frontaliere fiscale: per chi è coperto dall\'Accordo Italia–Svizzera la tassazione ordinaria ulteriore è esclusa (FAQ 5.3 ESTV).',
       },
       faqs: [
         { q: 'La 13ª è obbligatoria?', a: 'Dipende dal CCL settoriale. In Ticino la maggior parte dei settori la prevede (industria, banche, sanità, retail). Verifica sempre il contratto firmato.' },
-        { q: 'Posso versare il bonus al pilastro 3a?', a: 'Sì, se non hai ancora raggiunto il massimo deducibile annuo. Versando CHF 7.258 al pilastro 3a deduci l\'intero importo dal reddito imponibile.' },
+        { q: 'Posso versare il bonus al pilastro 3a?', a: 'Sì, entro il massimo annuo (CHF 7.258 nel 2026 per chi ha la LPP), ma da frontaliere fiscale non ottieni uno sconto sull\'imposta alla fonte: l\'Accordo esclude la tassazione ordinaria ulteriore (FAQ 5.3 ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf). I contributi sociali sul bonus restano.' },
         { q: 'Bonus target e variable: come si tassano?', a: 'Esattamente come il salario fisso, all\'imposta alla fonte cantonale + contributi sociali. Non c\'è regime agevolato in Svizzera.' },
       ],
     },
@@ -1197,7 +1250,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       },
       faqs: [
         { q: 'Posso usare il congedo parentale italiano se sono frontaliere?', a: 'No. Il frontaliere è assicurato in Svizzera (LAPG) e segue le regole svizzere: 14 settimane di maternità + 2 di paternità con tetto giornaliero CHF 220.' },
-        { q: 'Come cambia il netto durante il congedo?', a: 'Ricevi l\'80% del salario fino al tetto CHF 220/giorno. Per stipendi sopra CHF 88.000/anno c\'è un taglio: usa il simulatore per stimare il netto durante il periodo.' },
+        { q: 'Come cambia il netto durante il congedo?', a: 'Ricevi l\'80% del salario fino al tetto CHF 220/giorno. Sopra CHF 99.000 lordi l\'anno (CHF 8.250 al mese) scatta il tetto: usa il simulatore per stimare il netto durante il periodo.' },
         { q: 'Posso chiedere parental leave non retribuito?', a: 'Sì, ma dipende dal CCL e dal contratto. Senza obbligo legale, è una trattativa col datore. Alcune aziende offrono fino a 6 mesi non retribuiti su richiesta.' },
       ],
     },
@@ -1261,8 +1314,8 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
   th: ReadonlyArray<string>;
   rowLabels: { gross: string; social: string; source: string; italian: string; net: string };
   footnote: string;
-  faqQ1: string; faqA1: (gross: string) => string;
-  faqQ2: string; faqA2: string;
+  faqQ1: string; faqA1: (gross: string, socialRange: string) => string;
+  faqQ2: string; faqA2: (gross: string, gap: string) => string;
   faqQ3: string; faqA3: string;
   variantSuffix: Record<TierVariant, string>;
 }> = {
@@ -1283,11 +1336,11 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
     grossAllowanceLabel: 'Lordo + assegni familiari',
     th: ['Voce', 'Importo annuo (CHF)', 'Importo annuo (EUR)'],
     rowLabels: { gross: 'Lordo (RAL)', social: 'Contributi sociali', source: 'Imposta alla fonte TI', italian: 'IRPEF residua (post-franchigia)', net: 'Netto stimato' },
-    footnote: 'Stima per scopi indicativi. Per il tuo caso esatto usa il simulatore con i tuoi parametri.',
+    footnote: 'Stima indicativa a 30 anni. Per il tuo caso esatto usa il simulatore con i tuoi parametri.',
     faqQ1: 'Come si calcola il netto da questa RAL?',
-    faqA1: (g) => `Da ${g} lordi si sottraggono prima i contributi sociali (~11-17% secondo l\'età), poi l'imposta alla fonte Ticino, infine l'IRPEF italiana residua post-franchigia 10.000 EUR.`,
+    faqA1: (g, r) => `Da ${g} lordi si sottraggono prima i contributi sociali (circa ${r} secondo l\'età), poi l'imposta alla fonte Ticino, infine l'IRPEF italiana residua post-franchigia 10.000 EUR.`,
     faqQ2: 'Quanto incide la fascia LPP?',
-    faqA2: 'Tanto: il LPP varia dal 7% (25-34 anni) al 18% (55-65 anni) del salario coordinato. Un over-50 con lo stesso lordo prende ~CHF 4.000/anno netti in meno.',
+    faqA2: (g, gap) => `Gli accrediti LPP salgono dal 7% (25-34 anni) al 18% (55-65) del salario coordinato e a carico tuo va al massimo la metà. Con ${g} lordi, a 55 anni il netto annuo è di circa CHF ${gap} più basso che a 30.`,
     faqQ3: 'Il netto è in CHF o EUR?',
     faqA3: `Il simulatore mostra entrambi: CHF per la busta paga, EUR convertito al tasso di riferimento di /cambio-franco-euro/ (CHF 1 = EUR ${REFERENCE_FX.it} del ${REFERENCE_FX_DATE}) per pianificare le spese in Italia.`,
     variantSuffix: {
@@ -1316,11 +1369,11 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
     grossAllowanceLabel: 'Gross + family allowance',
     th: ['Line', 'Annual amount (CHF)', 'Annual amount (EUR)'],
     rowLabels: { gross: 'Gross (RAL)', social: 'Social contributions', source: 'Ticino source tax', italian: 'Residual IRPEF (post-allowance)', net: 'Estimated net' },
-    footnote: 'Indicative estimate. For your exact case use the simulator with your parameters.',
+    footnote: 'Indicative estimate at age 30. For your exact case use the simulator with your parameters.',
     faqQ1: 'How is the net calculated from this gross?',
-    faqA1: (g) => `From ${g} gross we first subtract social contributions (~11-17% depending on age), then Ticino source tax, then residual Italian IRPEF after the EUR 10,000 allowance.`,
+    faqA1: (g, r) => `From ${g} gross we first subtract social contributions (about ${r} depending on age), then Ticino source tax, then residual Italian IRPEF after the EUR 10,000 allowance.`,
     faqQ2: 'How much does the LPP bracket matter?',
-    faqA2: 'A lot: LPP ranges from 7% (age 25-34) to 18% (age 55-65) of the coordinated salary. An over-50 worker with the same gross takes home ~CHF 4,000/year less.',
+    faqA2: (g, gap) => `LPP credits rise from 7% (age 25-34) to 18% (55-65) of the coordinated salary and you pay at most half. On ${g} gross, yearly net pay at 55 is about CHF ${gap} lower than at 30.`,
     faqQ3: 'Is the net in CHF or EUR?',
     faqA3: `The simulator shows both: CHF for the payslip, EUR converted at the site\'s reference rate (CHF 1 = EUR ${REFERENCE_FX.en} on ${REFERENCE_FX_DATE}) so you can plan Italian expenses.`,
     variantSuffix: {
@@ -1349,11 +1402,11 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
     grossAllowanceLabel: 'Brutto + Familienzulagen',
     th: ['Position', 'Jahresbetrag (CHF)', 'Jahresbetrag (EUR)'],
     rowLabels: { gross: 'Brutto (RAL)', social: 'Sozialabgaben', source: 'Tessiner Quellensteuer', italian: 'IRPEF-Rest (nach Freibetrag)', net: 'Geschätztes Netto' },
-    footnote: 'Richtwert. Für Ihren konkreten Fall den Simulator mit Ihren Parametern nutzen.',
+    footnote: 'Richtwert im Alter 30. Für Ihren konkreten Fall den Simulator mit Ihren Parametern nutzen.',
     faqQ1: 'Wie wird das Netto aus diesem Brutto berechnet?',
-    faqA1: (g) => `Von ${g} brutto werden zuerst Sozialabgaben (~11-17 % je nach Alter) abgezogen, dann die Tessiner Quellensteuer, dann die italienische IRPEF nach EUR 10.000 Freibetrag.`,
+    faqA1: (g, r) => `Von ${g} brutto werden zuerst Sozialabgaben (rund ${r} je nach Alter) abgezogen, dann die Tessiner Quellensteuer, dann die italienische IRPEF nach EUR 10.000 Freibetrag.`,
     faqQ2: 'Wie stark wirkt die BVG-Altersgruppe?',
-    faqA2: 'Stark: BVG reicht von 7 % (25-34) bis 18 % (55-65) des koordinierten Lohns. Ein Über-50 mit gleichem Brutto erhält ~CHF 4.000/Jahr weniger netto.',
+    faqA2: (g, gap) => `Die BVG-Gutschriften steigen von 7 % (25-34) auf 18 % (55-65) des koordinierten Lohns, Sie tragen höchstens die Hälfte. Bei ${g} brutto liegt das Jahresnetto mit 55 rund CHF ${gap} tiefer als mit 30.`,
     faqQ3: 'Ist das Netto in CHF oder EUR?',
     faqA3: `Der Simulator zeigt beides: CHF für den Lohnausweis, EUR zum Referenzkurs der Website (CHF 1 = EUR ${REFERENCE_FX.de} vom ${REFERENCE_FX_DATE}) zur Planung italienischer Ausgaben.`,
     variantSuffix: {
@@ -1382,11 +1435,11 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
     grossAllowanceLabel: 'Brut + allocations familiales',
     th: ['Poste', 'Montant annuel (CHF)', 'Montant annuel (EUR)'],
     rowLabels: { gross: 'Brut (RAL)', social: 'Cotisations sociales', source: 'Impôt à la source TI', italian: 'IRPEF résiduel (post-franchise)', net: 'Net estimé' },
-    footnote: 'Estimation indicative. Pour votre cas exact, utilisez le simulateur avec vos paramètres.',
+    footnote: 'Estimation indicative à 30 ans. Pour votre cas exact, utilisez le simulateur avec vos paramètres.',
     faqQ1: 'Comment se calcule le net depuis ce brut ?',
-    faqA1: (g) => `De ${g} brut on déduit d\'abord les cotisations sociales (~11-17 % selon l\'âge), puis l\'impôt à la source du Tessin, puis l\'IRPEF italien résiduel après la franchise EUR 10 000.`,
+    faqA1: (g, r) => `De ${g} brut on déduit d\'abord les cotisations sociales (environ ${r} selon l\'âge), puis l\'impôt à la source du Tessin, puis l\'IRPEF italien résiduel après la franchise EUR 10 000.`,
     faqQ2: 'Combien impacte la tranche LPP ?',
-    faqA2: 'Beaucoup : la LPP va de 7 % (25-34 ans) à 18 % (55-65 ans) du salaire coordonné. Un 50+ avec le même brut touche ~CHF 4 000/an de moins.',
+    faqA2: (g, gap) => `Les bonifications LPP passent de 7 % (25-34 ans) à 18 % (55-65 ans) du salaire coordonné et vous en payez au plus la moitié. Avec ${g} bruts, le net annuel à 55 ans est inférieur d\'environ CHF ${gap} à celui à 30 ans.`,
     faqQ3: 'Le net est en CHF ou EUR ?',
     faqA3: `Le simulateur affiche les deux : CHF pour la fiche de paie, EUR converti au taux de référence du site (CHF 1 = EUR ${REFERENCE_FX.fr} du ${REFERENCE_FX_DATE}) pour planifier les dépenses en Italie.`,
     variantSuffix: {
@@ -1464,10 +1517,11 @@ export function tierRegimeGapMonthly(ral: number): string {
   return `CHF ${(Math.round(gap / 10) * 10).toLocaleString('de-CH').replace('’', "'")}`;
 }
 
-function tierDecomposition(ral: number, variant: TierVariant): TierDecomposition {
+function tierDecomposition(ral: number, variant: TierVariant, age = DEFAULT_INPUTS.age): TierDecomposition {
   const r = calculateSimulation({
     ...DEFAULT_INPUTS,
     annualIncomeCHF: ral,
+    age,
     expensesIT: [],
     expensesCH: [],
     ticinoWithholdingTaxYear: BUILD_TARIFF_YEAR,
@@ -1497,6 +1551,7 @@ function buildSalaryTierData(cfg: TierConfig, locale: SalaryLocale): SalaryLandi
   // #1150). `gross` is RAL + CH family allowance (allowance > 0 only for
   // `married`), so net == gross - social - source - italian reconciles exactly.
   const d = tierDecomposition(ralCHF, cfg.variant);
+  const ageGap = round100(tierDecomposition(ralCHF, cfg.variant, 30).net - tierDecomposition(ralCHF, cfg.variant, 55).net);
   const grossCHF = d.gross;
   const social = d.social;
   const sourceTax = d.source;
@@ -1548,8 +1603,8 @@ function buildSalaryTierData(cfg: TierConfig, locale: SalaryLocale): SalaryLandi
       footnote: labels.footnote,
     },
     faqs: [
-      { q: labels.faqQ1, a: labels.faqA1(grossText) },
-      { q: labels.faqQ2, a: labels.faqA2 },
+      { q: labels.faqQ1, a: labels.faqA1(grossText, socialShareRange()) },
+      { q: labels.faqQ2, a: labels.faqA2(grossText, landingInteger(ageGap, locale)) },
       { q: labels.faqQ3, a: labels.faqA3 },
     ],
   };
@@ -2092,7 +2147,7 @@ function resolveScenarioData(canonicalPath: string): { data: SalaryLandingData; 
       tiles: [
         { label: locale === 'it' ? 'Aliquote' : locale === 'en' ? 'Rates' : locale === 'de' ? 'Sätze' : 'Taux', value: `Ticino ${BUILD_TARIFF_YEAR}`, tone: 'accent' },
         { label: locale === 'it' ? 'Franchigia IT' : locale === 'en' ? 'IT allowance' : locale === 'de' ? 'IT-Freibetrag' : 'Franchise IT', value: 'EUR 10.000', tone: 'success' },
-        { label: locale === 'it' ? 'Cambio' : locale === 'en' ? 'FX rate' : locale === 'de' ? 'Kurs' : 'Taux', value: 'CHF/EUR BNS', tone: 'neutral' },
+        { label: locale === 'it' ? 'Cambio' : locale === 'en' ? 'FX rate' : locale === 'de' ? 'Kurs' : 'Taux', value: 'CHF/EUR TwelveData', tone: 'neutral' },
         { label: locale === 'it' ? 'Tabelle fonte' : locale === 'en' ? 'Source tables' : locale === 'de' ? 'Quelltabellen' : 'Barèmes source', value: 'A · B · C · H', tone: 'neutral' },
       ],
       ctaPrimary: { label: pack.ctaPrimary, href: pack.simulatorHref },

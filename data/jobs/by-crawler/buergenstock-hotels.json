@@ -1,7 +1,7 @@
 {
   "crawlerKey": "buergenstock-hotels",
-  "assembledAt": "2026-12-23T23:26:34.539Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:11:06.833Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "buergenstock-hotels-6f0fc7cfde88",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1544/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:30.047Z",
+      "crawledAt": "2026-12-24T11:11:01.583Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -67,7 +67,7 @@
         ]
       },
       "firstSeenAt": "2026-08-10T21:43:48.361Z",
-      "salaryMin": 69000,
+      "salaryMin": 69500,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -75,7 +75,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69000,
+          "minValue": 69500,
           "maxValue": 86500,
           "unitText": "YEAR"
         }
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:30.047Z",
+      "validThrough": "2027-01-23T11:11:01.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1563/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:29.056Z",
+      "crawledAt": "2026-12-24T11:11:00.549Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         ]
       },
       "firstSeenAt": "2026-08-18T09:43:02.284Z",
-      "salaryMin": 69000,
+      "salaryMin": 69500,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -174,7 +174,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69000,
+          "minValue": 69500,
           "maxValue": 86500,
           "unitText": "YEAR"
         }
@@ -192,7 +192,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:29.056Z",
+      "validThrough": "2027-01-23T11:11:00.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -227,7 +227,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1573/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:28.252Z",
+      "crawledAt": "2026-12-24T11:10:59.312Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -261,16 +261,16 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:06:48.411Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -287,7 +287,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:28.252Z",
+      "validThrough": "2027-01-23T11:10:59.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -322,7 +322,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1557/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:27.232Z",
+      "crawledAt": "2026-12-24T11:10:58.582Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -384,7 +384,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:27.232Z",
+      "validThrough": "2027-01-23T11:10:58.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -419,7 +419,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1508/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:26.275Z",
+      "crawledAt": "2026-12-24T11:10:57.560Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -456,16 +456,16 @@
         "elektroinstallateur-efz-als-leiter-gebaudetechnik-100-m-w-i-buergenstock-hotels-obburgen"
       ],
       "firstSeenAt": "2026-10-05T09:33:09.619Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
@@ -482,7 +482,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:26.275Z",
+      "validThrough": "2027-01-23T11:10:57.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -516,7 +516,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1423/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:25.251Z",
+      "crawledAt": "2026-12-24T11:10:56.577Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -550,16 +550,16 @@
         ]
       },
       "firstSeenAt": "2026-10-12T21:27:41.923Z",
-      "salaryMin": 51000,
-      "salaryMax": 93500,
+      "salaryMin": 61500,
+      "salaryMax": 99500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 93500,
+          "minValue": 61500,
+          "maxValue": 99500,
           "unitText": "YEAR"
         }
       },
@@ -576,7 +576,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:25.251Z",
+      "validThrough": "2027-01-23T11:10:56.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -610,7 +610,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1588/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:24.275Z",
+      "crawledAt": "2026-12-24T11:10:55.559Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -655,16 +655,16 @@
         "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
       ],
       "firstSeenAt": "2026-05-20T06:08:58.059Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -681,7 +681,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:24.275Z",
+      "validThrough": "2027-01-23T11:10:55.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -699,14 +699,14 @@
       "title": "Conference & Events Sales Manager 100% (w/m/i)",
       "titleByLocale": {
         "it": "Responsabile vendite per conferenze ed eventi (100%, tutti i generi)",
-        "en": "Conference & Events Sales Manager 100% (m/f/i)",
+        "en": "Conference & Events Sales Manager 100% (m/f/x)",
         "de": "Conference & Events Sales Manager 100% (w/m/i)",
         "fr": "Responsable commercial·e Conférences et Événements (100 %, tous genres)"
       },
       "description": "Eine Ikone der Schweizer Hotellerie und eine Legende seit der sensationellen Eröffnung im Jahr 1873. Gelegen auf dem Bürgenberg, einem 500 Meter hohen Felsvorsprung in der Zentralschweiz, zeichnet sich das Bürgenstock Resort Lake Lucerne durch gewagtes Design, bahnbrechende Nachhaltigkeit, atemberaubende Landschaften und modernste Freizeitangebote aus. Rund 700 Mitarbeitende aus 54 Nationen sorgen für exzellente Gastfreundschaft und bieten den perfekten Rahmen für Momente jenseits der Vorstellungskraft.\nDrei exklusive Hotels, das Bürgenstock Hotel & Alpine Spa (5* Superior) mit den beiden Übernachtungsmöglichkeiten The Contemporary und The Heritage, das Waldhotel by Bürgenstock (5* Superior) und die Taverne 1879 (3*) stehen den Gästen zur Verfügung. Jedes dieser Häuser versteht es, eine einzigartige Atmosphäre zu kreieren. Zwölf Restaurants, Lounges und Bars sind das Schaufenster für kulinarische Exzellenz; im preisgekrönten Bürgenstock Alpine Spa und Waldhotel Spa finden Gäste die ultimative Entspannung. Das Resort ist nicht nur eine Traumdestination für Reisende aus aller Welt, sondern auch ein Arbeitsplatz mit hervorragender Unternehmenskultur.\nDas Bürgenstock Resort erhielt das dritte Jahr in Folge die offizielle Zertifizierung als \"Great Place to Work\" der Schweiz – eine Auszeichnung, die das gesamte Team mit Stolz erfüllt.\nZur Verstärkung unseres Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/n:\n\nConference & Events Sales Manager 100% (w/m/i)\n\nIhr umfangreiches Hauptaufgabengebiet umfasst unter anderem:\n• Bearbeitung von Kundenanfragen, Erstellung von Angeboten und Verhandlung von Verträgen – sei es eine grosse Hochzeit, ein 2-Personen Meeting, ein Buy-out oder eine reine Gruppen-Zimmerbuchung\n• Bewertung von RFPs in Zusammenarbeit mit dem Revenue Management\n• Kundenberatung, kreative Angebots-/ Konzepterstellung ( inkl. Durchführung von Probeessen, Locationberatung & Besichtigungen )\n• Enge Zusammenarbeit mit dem proaktiven MICE Sales und Sales Team zur Steigerung der Lead-Conversion\n• Erstellung detaillierter BEOs\n• Durchführung von BEO Meetings und Gewährleistung einer optimalen bereichsübergreifenden Kommunikation für einen reibungslosen Veranstaltungsablauf\n• Sicherstellung eines exzellenten Kundenservices vor, während und nach den Veranstaltungen\n• Gewährleistung eines reibungslosen Veranstaltungsablaufs in Zusammenarbeit mit dem Bankett Operations- und den F&B Teams, sowie alle involvierten operativen Abteilungen\n• Mitverantwortung für die Weiterentwicklung der unterstellten Mitarbeitenden sowie, sowie aktive Mitwirkung an internen Abteilungsschulungen\n\nSie verfügen über eine abgeschlossene Berufsausbildung sowie Erfahrung in der gehobenen und internationalen Hotellerie und haben bereits fundierte F&B Kenntnisse sammeln können. Wir setzen sehr gutes know-how mit MS Office- und Hotelreservierungsprogrammen, Kommunikations- und Verhandlungsgeschick sowie lösungsorientiertes Verhalten, eine selbständige Arbeitsweise und Detailgenauigkeit voraus. Verantwortungs- und Organisationsbewusstsein genau wie ein sicheres, freundliches Auftreten, Freude am Umgang mit Menschen und sehr gute Sprachkenntnisse in Deutsch und Englisch zeichnen Sie aus. Wenn Sie bereits mit OPERA gearbeitet haben, ist dies ein grosses Plus. Sie denken und handeln vernetzt, sind kundenorientiert und erkennen Prioritäten von sich aus.",
       "descriptionByLocale": {
         "it": "Descrizione\n\nUn’icona dell’ospitalità svizzera e una leggenda sin dalla sua sensazionale inaugurazione nel 1873. Situato sul Bürgenberg, uno sperone roccioso alto 500 metri nella Svizzera centrale, il Bürgenstock Resort Lake Lucerne si distingue per il design audace, la sostenibilità all’avanguardia, i paesaggi mozzafiato e le proposte per il tempo libero più moderne. Circa 700 collaboratori provenienti da 54 nazioni garantiscono un’ospitalità eccellente e offrono la cornice perfetta per momenti al di là di ogni immaginazione.\n\nGli ospiti possono scegliere tra tre hotel esclusivi: il Bürgenstock Hotel & Alpine Spa (5* Superior), con le due tipologie di soggiorno The Contemporary e The Heritage, il Waldhotel by Bürgenstock (5* Superior) e la Taverne 1879 (3*). Ognuna di queste strutture sa creare un’atmosfera unica. Dodici ristoranti, lounge e bar sono una vetrina dell’eccellenza culinaria; presso il pluripremiato Bürgenstock Alpine Spa e il Waldhotel Spa gli ospiti trovano il massimo del relax. Il resort non è solo una destinazione da sogno per viaggiatori provenienti da tutto il mondo, ma anche un luogo di lavoro con una cultura aziendale eccellente.\n\nPer il terzo anno consecutivo, il Bürgenstock Resort ha ottenuto la certificazione ufficiale svizzera come \"Great Place to Work\" – un riconoscimento che riempie d’orgoglio l’intero team.\n\nPer rafforzare il nostro team, cerchiamo a partire da gennaio 2027 o in data da concordare un/una:\n\nResponsabile vendite per conferenze ed eventi 100% (donna/uomo/intersex)\n\nMansioni\n\nTra le principali responsabilità rientrano:\n\n- Gestione delle richieste dei clienti, preparazione di offerte e negoziazione di contratti – che si tratti di un grande matrimonio, di un meeting per 2 persone, di un buy-out o di una semplice prenotazione di camere per gruppi\n- Valutazione delle RFP in collaborazione con il Revenue Management\n- Consulenza ai clienti, creazione creativa di offerte/concetti ( incl. organizzazione di degustazioni di prova, consulenza sulla scelta della location & sopralluoghi )\n- Stretta collaborazione con il team proattivo MICE Sales e il team vendite per aumentare la conversione dei lead\n- Preparazione di BEO dettagliati\n- Svolgimento delle riunioni BEO e garanzia di una comunicazione ottimale tra i reparti per assicurare il regolare svolgimento degli eventi\n- Garanzia di un servizio clienti eccellente prima, durante e dopo gli eventi\n- Garanzia del regolare svolgimento degli eventi in collaborazione con il team operativo dei banchetti e i team F&B, nonché con tutti i reparti operativi coinvolti\n- Responsabilità condivisa per lo sviluppo professionale dei collaboratori a suo diretto riporto nonché, nonché partecipazione attiva alle formazioni interne del reparto\n\nRequisiti\n\n- Avete completato una formazione professionale e maturato esperienza nel settore alberghiero di fascia alta e internazionale, acquisendo inoltre solide conoscenze in ambito F&B.\n- Ci aspettiamo un ottimo know-how nell’uso di MS Office e dei programmi di prenotazione alberghiera, capacità comunicative e negoziali, un approccio orientato alle soluzioni, un modo di lavorare autonomo e precisione nei dettagli.\n- Vi contraddistinguono senso di responsabilità e capacità organizzative, un atteggiamento sicuro e cordiale, piacere nel rapporto con le persone e ottime conoscenze linguistiche del tedesco e dell’inglese.\n- Se ha già lavorato con OPERA, questo costituisce un grande vantaggio.\n- Pensa e agisce in modo interconnesso, ha un approccio orientato al cliente e individua autonomamente le priorità.",
-        "en": "Description\n\nAn icon of Swiss hospitality and a legend since its sensational opening in 1873. Located on the Bürgenberg, a 500‑metre high rock outcrop in central Switzerland, the Bürgenstock Resort Lake Lucerne is distinguished by daring design, groundbreaking sustainability, breathtaking landscapes and state‑of‑the‑art leisure offerings. Around 700 employees from 54 nations provide excellent hospitality and offer the perfect setting for moments beyond imagination.\n\nThree exclusive hotels – the Bürgenstock Hotel & Alpine Spa (5* Superior) with the two accommodation options The Contemporary and The Heritage, the Waldhotel by Bürgenstock (5* Superior) and the Taverne 1879 (3*) – are available to guests. Each of these properties knows how to create a unique atmosphere. Twelve restaurants, lounges and bars showcase culinary excellence; in the award‑winning Bürgenstock Alpine Spa and Waldhotel Spa guests find ultimate relaxation. The resort is not only a dream destination for travelers from around the world, but also a workplace with an outstanding corporate culture.\n\nThe Bürgenstock Resort received the official certification as a \"Great Place to Work\" in Switzerland for the third consecutive year – an award that fills the entire team with pride.\n\nTo strengthen our team we are looking for, starting January 2027 or by agreement, a:\n\nConference & Events Sales Manager 100% (m/f/d)\n\nResponsibilities\n\n- Handling customer inquiries, creating proposals and negotiating contracts – whether it is a large wedding, a 2‑person meeting, a buy‑out or a pure group room booking\n- Assessing RFPs in collaboration with Revenue Management\n- Advising customers, creatively developing offers / concepts (including conducting tasting events, location consulting & site visits)\n- Close collaboration with the proactive MICE Sales and Sales team to increase lead conversion\n- Preparing detailed BEOs\n- Conducting BEO meetings and ensuring optimal cross‑departmental communication for a smooth event flow\n- Ensuring excellent customer service before, during and after events\n- Ensuring a smooth event flow in cooperation with Banquet Operations and the F&B teams, as well as all involved operational departments\n- Co‑responsibility for the further development of subordinates and active participation in internal departmental training\n\nRequirements\n\n- Completed vocational training and experience in upscale international hospitality with solid F&B knowledge.\n- Proficient in MS Office and hotel reservation systems, with strong communication, negotiation, solution‑oriented and detail‑focused work style.\n- Responsible, organised, confident, friendly, enjoys people, fluent in German and English.\n- Experience with OPERA is a plus.\n- Networked, customer‑oriented, self‑aware of priorities.",
+        "en": "Description\nAn icon of Swiss hospitality and a legend since its sensational opening in 1873. Situated on the Bürgenberg, a 500-metre-high rock promontory in Central Switzerland, the Bürgenstock Resort Lake Lucerne stands out for its bold design, groundbreaking sustainability, breathtaking landscapes and state-of-the-art leisure offerings. Around 700 employees from 54 nations ensure excellent hospitality and provide the perfect setting for moments beyond imagination.\n\nThree exclusive hotels are at the guests' disposal: the Bürgenstock Hotel & Alpine Spa (5* Superior) with the two accommodation options The Contemporary and The Heritage, the Waldhotel by Bürgenstock (5* Superior) and the Taverne 1879 (3*). Each of these establishments knows how to create a unique atmosphere. Twelve restaurants, lounges and bars are the showcase for culinary excellence; in the award-winning Bürgenstock Alpine Spa and Waldhotel Spa, guests find the ultimate relaxation. The resort is not only a dream destination for travellers from all over the world, but also a workplace with an outstanding corporate culture.\n\nFor the third year in a row, Bürgenstock Resort has received the official certification as Switzerland's \"Great Place to Work\" – an honour that fills the entire team with pride.\nTo strengthen our team, we are looking for a:\n\nPosition\nConference & Events Sales Manager 100 % (w/m/i)\n\nTasks\n- Handling customer enquiries, preparing offers and negotiating contracts – whether it is a large wedding, a 2-person meeting, a buy-out or a pure group room booking\n- Evaluating RFPs in collaboration with Revenue Management\n- Client consulting, creative offer/concept development (incl. conducting tasting events, venue advice & viewings)\n- Close cooperation with the proactive MICE Sales and Sales Team to increase lead conversion\n- Creating detailed BEOs\n- Conducting BEO meetings and ensuring optimal cross-departmental communication for a smooth event process\n- Ensuring excellent customer service before, during and after events\n- Ensuring a smooth event process in cooperation with the Banquet Operations and F&B teams, as well as all involved operational departments\n- Shared responsibility for the further development of subordinate employees, as well as active participation in internal departmental training\n\nRequirements\n- You have completed a vocational training and have experience in the upscale and international hotel industry, and have already been able to gain solid F&B knowledge.\n- We require very good know-how with MS Office and hotel reservation programs, communication and negotiation skills, as well as a solution-oriented attitude, an independent way of working and attention to detail.\n- A sense of responsibility and organisation, just as much as a confident and friendly manner, a joy in dealing with people and very good language skills in German and English are what set you apart.\n- If you have already worked with OPERA, this is a major plus.\n- You think and act in an interconnected way, are customer-oriented and identify priorities on your own initiative.",
         "de": "Eine Ikone der Schweizer Hotellerie und eine Legende seit der sensationellen Eröffnung im Jahr 1873. Gelegen auf dem Bürgenberg, einem 500 Meter hohen Felsvorsprung in der Zentralschweiz, zeichnet sich das Bürgenstock Resort Lake Lucerne durch gewagtes Design, bahnbrechende Nachhaltigkeit, atemberaubende Landschaften und modernste Freizeitangebote aus. Rund 700 Mitarbeitende aus 54 Nationen sorgen für exzellente Gastfreundschaft und bieten den perfekten Rahmen für Momente jenseits der Vorstellungskraft.\nDrei exklusive Hotels, das Bürgenstock Hotel & Alpine Spa (5* Superior) mit den beiden Übernachtungsmöglichkeiten The Contemporary und The Heritage, das Waldhotel by Bürgenstock (5* Superior) und die Taverne 1879 (3*) stehen den Gästen zur Verfügung. Jedes dieser Häuser versteht es, eine einzigartige Atmosphäre zu kreieren. Zwölf Restaurants, Lounges und Bars sind das Schaufenster für kulinarische Exzellenz; im preisgekrönten Bürgenstock Alpine Spa und Waldhotel Spa finden Gäste die ultimative Entspannung. Das Resort ist nicht nur eine Traumdestination für Reisende aus aller Welt, sondern auch ein Arbeitsplatz mit hervorragender Unternehmenskultur.\nDas Bürgenstock Resort erhielt das dritte Jahr in Folge die offizielle Zertifizierung als \"Great Place to Work\" der Schweiz – eine Auszeichnung, die das gesamte Team mit Stolz erfüllt.\nZur Verstärkung unseres Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/n:\n\nConference & Events Sales Manager 100% (w/m/i)\n\nIhr umfangreiches Hauptaufgabengebiet umfasst unter anderem:\n• Bearbeitung von Kundenanfragen, Erstellung von Angeboten und Verhandlung von Verträgen – sei es eine grosse Hochzeit, ein 2-Personen Meeting, ein Buy-out oder eine reine Gruppen-Zimmerbuchung\n• Bewertung von RFPs in Zusammenarbeit mit dem Revenue Management\n• Kundenberatung, kreative Angebots-/ Konzepterstellung ( inkl. Durchführung von Probeessen, Locationberatung & Besichtigungen )\n• Enge Zusammenarbeit mit dem proaktiven MICE Sales und Sales Team zur Steigerung der Lead-Conversion\n• Erstellung detaillierter BEOs\n• Durchführung von BEO Meetings und Gewährleistung einer optimalen bereichsübergreifenden Kommunikation für einen reibungslosen Veranstaltungsablauf\n• Sicherstellung eines exzellenten Kundenservices vor, während und nach den Veranstaltungen\n• Gewährleistung eines reibungslosen Veranstaltungsablaufs in Zusammenarbeit mit dem Bankett Operations- und den F&B Teams, sowie alle involvierten operativen Abteilungen\n• Mitverantwortung für die Weiterentwicklung der unterstellten Mitarbeitenden sowie, sowie aktive Mitwirkung an internen Abteilungsschulungen\n\nSie verfügen über eine abgeschlossene Berufsausbildung sowie Erfahrung in der gehobenen und internationalen Hotellerie und haben bereits fundierte F&B Kenntnisse sammeln können. Wir setzen sehr gutes know-how mit MS Office- und Hotelreservierungsprogrammen, Kommunikations- und Verhandlungsgeschick sowie lösungsorientiertes Verhalten, eine selbständige Arbeitsweise und Detailgenauigkeit voraus. Verantwortungs- und Organisationsbewusstsein genau wie ein sicheres, freundliches Auftreten, Freude am Umgang mit Menschen und sehr gute Sprachkenntnisse in Deutsch und Englisch zeichnen Sie aus. Wenn Sie bereits mit OPERA gearbeitet haben, ist dies ein grosses Plus. Sie denken und handeln vernetzt, sind kundenorientiert und erkennen Prioritäten von sich aus.",
         "fr": "Description\n\nUne icône de l’hôtellerie suisse et une légende depuis son ouverture sensationnelle en 1873. Situé sur le Bürgenberg, un éperon rocheux de 500 mètres de haut en Suisse centrale, le Bürgenstock Resort Lake Lucerne se distingue par son design audacieux, sa durabilité pionnière, ses paysages à couper le souffle et ses offres de loisirs ultramodernes. Environ 700 collaborateurs issus de 54 nations assurent une hospitalité exceptionnelle et offrent le cadre idéal pour des moments qui dépassent l’imagination.\n\nTrois hôtels exclusifs sont à la disposition des clients : le Bürgenstock Hotel & Alpine Spa (5* Superior), avec ses deux options d’hébergement The Contemporary et The Heritage, le Waldhotel by Bürgenstock (5* Superior) et la Taverne 1879 (3*). Chacun de ces établissements sait créer une atmosphère unique. Douze restaurants, salons et bars sont la vitrine de l’excellence culinaire ; au Bürgenstock Alpine Spa primé et au Waldhotel Spa, les clients trouvent la détente ultime. Le complexe n’est pas seulement une destination de rêve pour les voyageurs du monde entier, mais aussi un lieu de travail doté d’une excellente culture d’entreprise.\n\nLe Bürgenstock Resort a reçu pour la troisième année consécutive la certification officielle « Great Place to Work » de Suisse — une distinction qui remplit toute l’équipe de fierté.\n\nAfin de renforcer notre équipe, nous recherchons à partir de janvier 2027 ou à convenir :\n\nResponsable commercial des conférences et événements 100% (f/h/i)\n\nResponsabilités\n\nVotre vaste champ de responsabilités principales comprend notamment :\n\n- Traitement des demandes clients, élaboration d’offres et négociation de contrats – qu’il s’agisse d’un grand mariage, d’une réunion de 2 personnes, d’un buy-out ou d’une simple réservation de chambres pour un groupe\n- Évaluation des RFPs en collaboration avec le Revenue Management\n- Conseil aux clients, création d’offres/de concepts ( y compris organisation de dégustations, conseil sur le lieu & visites )\n- Collaboration étroite avec l’équipe proactive MICE Sales et l’équipe commerciale afin d’augmenter la conversion des leads\n- Élaboration de BEO détaillés\n- Organisation des réunions BEO et garantie d’une communication optimale entre les différents services pour assurer le bon déroulement des événements\n- Garantie d’un excellent service client avant, pendant et après les événements\n- Garantie du bon déroulement des événements en collaboration avec les équipes Banquet Operations et F&B, ainsi qu’avec tous les services opérationnels impliqués\n- Co-responsabilité du développement des collaborateurs placés sous votre responsabilité ainsi que, ainsi que participation active aux formations internes du département\n\nExigences\n\n- Vous disposez d’une formation professionnelle achevée ainsi que d’une expérience dans l’hôtellerie haut de gamme et internationale, et avez déjà pu acquérir de solides connaissances en F&B.\n- Nous exigeons une très bonne maîtrise de MS Office et des logiciels de réservation hôtelière, des compétences en communication et en négociation ainsi qu’une attitude orientée vers les solutions, une méthode de travail autonome et le souci du détail.\n- Vous vous distinguez par votre sens des responsabilités et de l’organisation, une présentation assurée et aimable, le plaisir du contact avec les gens ainsi qu’une très bonne connaissance de l’allemand et de l’anglais.\n- Si vous avez déjà travaillé avec OPERA, c’est un atout majeur.\n- Vous pensez et agissez de manière transversale, avez le sens du client et identifiez spontanément les priorités."
       },
@@ -716,7 +716,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1587/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:23.031Z",
+      "crawledAt": "2026-12-24T11:10:54.595Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -747,16 +747,16 @@
         ]
       },
       "firstSeenAt": "2026-10-30T21:29:18.778Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -773,8 +773,9 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T23:26:23.031Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-29T11:10:54.595Z",
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 2
     },
     {
       "id": "buergenstock-hotels-768152af70b0",
@@ -807,7 +808,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1552/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:22.248Z",
+      "crawledAt": "2026-12-24T11:10:53.570Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -877,7 +878,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:22.248Z",
+      "validThrough": "2027-01-23T11:10:53.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -911,7 +912,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1583/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:21.269Z",
+      "crawledAt": "2026-12-24T11:10:52.594Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -956,16 +957,16 @@
         ]
       },
       "firstSeenAt": "2026-10-21T09:50:19.614Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -982,7 +983,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:21.269Z",
+      "validThrough": "2027-01-23T11:10:52.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1017,7 +1018,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/373/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:20.051Z",
+      "crawledAt": "2026-12-24T11:10:51.317Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1116,7 +1117,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-2ed763e0",
           "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-d4b80327",
           "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-0f6bd132",
           "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-f9739bee",
@@ -1135,7 +1135,8 @@
           "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-b50e7075",
           "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-72cbe7f5",
           "reservation-guest-service-agent-80-w-m-i-buergenstock-hotels-obburgen",
-          "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-dcff8686"
+          "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-dcff8686",
+          "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen-2ed763e0"
         ],
         "en": [
           "reservation-guest-service-agent-80-w-m-i-buergenstock-hotels-obburgen"
@@ -1148,16 +1149,16 @@
         ]
       },
       "firstSeenAt": "2026-05-20T06:09:02.211Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
+      "salaryMin": 68400,
+      "salaryMax": 97200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
+          "minValue": 68400,
+          "maxValue": 97200,
           "unitText": "YEAR"
         }
       },
@@ -1174,7 +1175,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:20.051Z",
+      "validThrough": "2027-01-23T11:10:51.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1208,7 +1209,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1438/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:19.033Z",
+      "crawledAt": "2026-12-24T11:10:50.318Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1296,16 +1297,16 @@
         "assistant-restaurant-manager-lakeview-lounge-roomservice-100-w-m-i-buergenstock-hotels"
       ],
       "firstSeenAt": "2026-05-20T06:08:55.301Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1322,7 +1323,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:19.033Z",
+      "validThrough": "2027-01-23T11:10:50.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1357,7 +1358,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1633/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:18.254Z",
+      "crawledAt": "2026-12-24T11:10:49.313Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1391,16 +1392,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:59:33.527Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1417,7 +1418,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T23:26:18.254Z",
+      "validThrough": "2027-02-18T11:10:49.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1452,7 +1453,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1574/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:17.052Z",
+      "crawledAt": "2026-12-24T11:10:48.320Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1483,16 +1484,16 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:06:49.772Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1509,7 +1510,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:17.052Z",
+      "validThrough": "2027-01-23T11:10:48.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1543,7 +1544,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1534/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:16.260Z",
+      "crawledAt": "2026-12-24T11:10:47.315Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1595,16 +1596,16 @@
         ]
       },
       "firstSeenAt": "2026-07-06T13:12:59.309Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1621,7 +1622,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:16.260Z",
+      "validThrough": "2027-01-23T11:10:47.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1656,7 +1657,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1341/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:15.071Z",
+      "crawledAt": "2026-12-24T11:10:46.315Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1684,16 +1685,16 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:41:02.278Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1710,7 +1711,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-21T23:26:15.071Z",
+      "validThrough": "2027-02-22T11:10:46.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1745,7 +1746,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1641/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:14.246Z",
+      "crawledAt": "2026-12-24T11:10:45.316Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1782,16 +1783,16 @@
         "bar-manager-w-m-i-buergenstock-hotels-obburgen"
       ],
       "firstSeenAt": "2026-11-27T21:38:36.037Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1808,7 +1809,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T23:26:14.246Z",
+      "validThrough": "2027-02-26T11:10:45.316Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1843,7 +1844,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1439/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:13.261Z",
+      "crawledAt": "2026-12-24T11:10:44.321Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1871,16 +1872,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:11:30.684Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1897,7 +1898,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T23:26:13.261Z",
+      "validThrough": "2027-03-03T11:10:44.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1931,7 +1932,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1644/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:12.034Z",
+      "crawledAt": "2026-12-24T11:10:43.322Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1962,16 +1963,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:43:08.907Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1988,7 +1989,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T23:26:12.034Z",
+      "validThrough": "2027-03-08T11:10:43.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2022,7 +2023,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1645/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:11.460Z",
+      "crawledAt": "2026-12-24T11:10:42.312Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2062,16 +2063,16 @@
         ]
       },
       "firstSeenAt": "2026-09-24T00:11:45.704Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2088,7 +2089,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:11.460Z",
+      "validThrough": "2027-01-23T11:10:42.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2122,7 +2123,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1585/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:11.191Z",
+      "crawledAt": "2026-12-24T11:10:41.313Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2142,16 +2143,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-10-15T09:29:51.053Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -2168,7 +2169,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:11.191Z",
+      "validThrough": "2027-01-23T11:10:41.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2202,7 +2203,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1637/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:10.726Z",
+      "crawledAt": "2026-12-24T11:10:40.316Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2230,16 +2231,16 @@
         ]
       },
       "firstSeenAt": "2026-07-06T13:12:58.471Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2256,7 +2257,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:10.726Z",
+      "validThrough": "2027-01-23T11:10:40.316Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2290,7 +2291,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1636/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:10.450Z",
+      "crawledAt": "2026-12-24T11:10:39.290Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2318,16 +2319,16 @@
         ]
       },
       "firstSeenAt": "2026-09-08T13:48:01.358Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2344,7 +2345,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:10.450Z",
+      "validThrough": "2027-01-23T11:10:39.290Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2378,7 +2379,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1626/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:09.939Z",
+      "crawledAt": "2026-12-24T11:10:38.290Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2414,16 +2415,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:43:05.759Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2440,7 +2441,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T23:26:09.939Z",
+      "validThrough": "2027-03-08T11:10:38.290Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2474,7 +2475,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1624/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:09.667Z",
+      "crawledAt": "2026-12-24T11:10:37.530Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2508,16 +2509,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:43:05.215Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2534,7 +2535,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T23:26:09.667Z",
+      "validThrough": "2027-03-08T11:10:37.530Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2568,7 +2569,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1616/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:09.172Z",
+      "crawledAt": "2026-12-24T11:10:37.258Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2599,16 +2600,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:43:04.468Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2625,7 +2626,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T23:26:09.172Z",
+      "validThrough": "2027-03-08T11:10:37.258Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2659,7 +2660,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1608/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:08.673Z",
+      "crawledAt": "2026-12-24T11:10:36.986Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2693,16 +2694,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:43:03.717Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2719,7 +2720,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T23:26:08.673Z",
+      "validThrough": "2027-03-08T11:10:36.986Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2753,7 +2754,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1605/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:08.174Z",
+      "crawledAt": "2026-12-24T11:10:36.691Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2787,16 +2788,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:43:02.969Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2813,7 +2814,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T23:26:08.174Z",
+      "validThrough": "2027-03-08T11:10:36.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2847,7 +2848,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1482/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:07.899Z",
+      "crawledAt": "2026-12-24T11:10:36.393Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2903,16 +2904,16 @@
         ]
       },
       "firstSeenAt": "2026-05-20T06:08:54.638Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
@@ -2929,7 +2930,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:07.899Z",
+      "validThrough": "2027-01-23T11:10:36.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2963,7 +2964,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1649/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:07.387Z",
+      "crawledAt": "2026-12-24T11:10:36.092Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2994,16 +2995,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:29:49.331Z",
-      "salaryMin": 77500,
-      "salaryMax": 108000,
+      "salaryMin": 74500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 108000,
+          "minValue": 74500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
@@ -3020,7 +3021,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T23:26:07.387Z",
+      "validThrough": "2027-03-09T11:10:36.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3054,7 +3055,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1648/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:06.910Z",
+      "crawledAt": "2026-12-24T11:10:35.809Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3088,16 +3089,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:29:48.882Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -3114,7 +3115,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T23:26:06.910Z",
+      "validThrough": "2027-03-09T11:10:35.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3148,7 +3149,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1647/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:06.413Z",
+      "crawledAt": "2026-12-24T11:10:35.508Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3179,16 +3180,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:29:48.266Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -3205,7 +3206,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T23:26:06.413Z",
+      "validThrough": "2027-03-09T11:10:35.508Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3239,7 +3240,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1646/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:05.937Z",
+      "crawledAt": "2026-12-24T11:10:35.206Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3273,16 +3274,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:29:47.809Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -3299,7 +3300,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T23:26:05.937Z",
+      "validThrough": "2027-03-09T11:10:35.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3334,7 +3335,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/951/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:05.427Z",
+      "crawledAt": "2026-12-24T11:10:34.906Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3368,16 +3369,16 @@
         ]
       },
       "firstSeenAt": "2026-05-20T06:08:46.341Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -3394,7 +3395,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:05.427Z",
+      "validThrough": "2027-01-23T11:10:34.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3428,7 +3429,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1650/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:04.938Z",
+      "crawledAt": "2026-12-24T11:10:34.625Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3459,16 +3460,16 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:36:40.677Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
+      "salaryMin": 68400,
+      "salaryMax": 97200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
+          "minValue": 68400,
+          "maxValue": 97200,
           "unitText": "YEAR"
         }
       },
@@ -3485,7 +3486,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:26:04.938Z",
+      "validThrough": "2027-03-18T11:10:34.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3519,7 +3520,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1458/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:04.448Z",
+      "crawledAt": "2026-12-24T11:10:34.342Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3553,16 +3554,16 @@
         ]
       },
       "firstSeenAt": "2026-07-02T21:25:14.179Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -3579,7 +3580,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:04.448Z",
+      "validThrough": "2027-01-23T11:10:34.342Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3613,7 +3614,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1459/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:04.176Z",
+      "crawledAt": "2026-12-24T11:10:34.058Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3647,16 +3648,16 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:36:40.073Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -3673,7 +3674,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:26:04.176Z",
+      "validThrough": "2027-03-18T11:10:34.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3707,7 +3708,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1471/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:03.680Z",
+      "crawledAt": "2026-12-24T11:10:33.753Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3741,16 +3742,16 @@
         ]
       },
       "firstSeenAt": "2026-05-20T06:08:34.942Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -3767,7 +3768,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:03.680Z",
+      "validThrough": "2027-01-23T11:10:33.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3802,7 +3803,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1457/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:03.194Z",
+      "crawledAt": "2026-12-24T11:10:33.452Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3832,16 +3833,16 @@
           "front-office-agent-saison-100-w-m-i-buergenstock-hotels-obburgen"
         ]
       },
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -3858,7 +3859,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T23:26:03.194Z",
+      "validThrough": "2027-03-24T11:10:33.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3892,7 +3893,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1651/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:02.922Z",
+      "crawledAt": "2026-12-24T11:10:33.165Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3923,16 +3924,16 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:36:39.095Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -3949,7 +3950,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:26:02.922Z",
+      "validThrough": "2027-03-18T11:10:33.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3983,7 +3984,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1643/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:02.641Z",
+      "crawledAt": "2026-12-24T11:10:32.861Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4014,16 +4015,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:11:29.803Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -4040,7 +4041,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T23:26:02.641Z",
+      "validThrough": "2027-03-03T11:10:32.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4074,7 +4075,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1550/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:02.366Z",
+      "crawledAt": "2026-12-24T11:10:32.581Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4134,7 +4135,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:02.366Z",
+      "validThrough": "2027-01-23T11:10:32.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4168,7 +4169,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1553/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:01.872Z",
+      "crawledAt": "2026-12-24T11:10:32.299Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4228,7 +4229,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:01.872Z",
+      "validThrough": "2027-01-23T11:10:32.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4262,7 +4263,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1554/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:01.350Z",
+      "crawledAt": "2026-12-24T11:10:32.019Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4322,7 +4323,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:01.350Z",
+      "validThrough": "2027-01-23T11:10:32.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4356,7 +4357,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1656/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:00.846Z",
+      "crawledAt": "2026-12-24T11:10:31.742Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4376,16 +4377,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-21T22:29:08.670Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -4402,16 +4403,16 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T23:26:00.846Z",
+      "validThrough": "2027-03-22T11:10:31.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "buergenstock-hotels-750a978ecdc2",
       "slug": "assistente-di-pulizia-100-w-m-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
-        "de": "housekeeping-attendant-100-w-m-i-buergenstock-hotels-obburgen",
         "it": "assistente-di-pulizia-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "en": "house-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces",
+        "de": "housekeeping-attendant-100-w-m-i-buergenstock-hotels-obburgen",
         "fr": "employe-de-menage-100-m-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
@@ -4419,16 +4420,16 @@
       "companyDomain": "buergenstock.ch",
       "title": "Housekeeping Attendant 100% (w/m/i)",
       "titleByLocale": {
-        "de": "Housekeeping Attendant 100% (w/m/i)",
         "it": "Assistente di pulizia 100% (w/m/i)",
         "en": "Housekeeping Attendant 100% (m/f/x)",
+        "de": "Housekeeping Attendant 100% (w/m/i)",
         "fr": "Employé de ménage 100% (m/m/i)"
       },
       "description": "Eine Ikone der Schweizer Hotellerie und eine Legende seit der sensationellen Eröffnung im Jahr 1873. Gelegen auf dem Bürgenberg, einem 500 Meter hohen Felsvorsprung in der Zentralschweiz, zeichnet sich das Bürgenstock Resort Lake Lucerne durch gewagtes Design, bahnbrechende Nachhaltigkeit, atemberaubende Landschaften und modernste Freizeitangebote aus. Rund 700 Mitarbeitende aus 54 Nationen sorgen für exzellente Gastfreundschaft und bieten den perfekten Rahmen für Momente jenseits der Vorstellungskraft.\nDrei exklusive Hotels, das Bürgenstock Hotel & Alpine Spa (5* Superior) mit den beiden Übernachtungsmöglichkeiten The Contemporary und The Heritage, das Waldhotel by Bürgenstock (5* Superior) und die Taverne 1879 (3*) stehen den Gästen zur Verfügung. Jedes dieser Häuser versteht es, eine einzigartige Atmosphäre zu kreieren. Zwölf Restaurants, Lounges und Bars sind das Schaufenster für kulinarische Exzellenz; im preisgekrönten Bürgenstock Alpine Spa und Waldhotel Spa finden Gäste die ultimative Entspannung. Das Resort ist nicht nur eine Traumdestination für Reisende aus aller Welt, sondern auch ein Arbeitsplatz mit hervorragender Unternehmenskultur.\nDas Bürgenstock Resort erhielt das dritte Jahr in Folge die offizielle Zertifizierung als \"Great Place to Work\" der Schweiz – eine Auszeichnung, die das gesamte Team mit Stolz erfüllt.\nZur Verstärkung unseres Teams suchen wir nach Vereinbarung eine/n:\n\nHousekeeping Attendant 100% (w/m/i)\n\nZu Ihren Aufgaben gehören:\n• die Vorbereitung und Reinigung der Gästezimmer & Suiten\n• die Reinigung der öffentlichen Bereiche und im Back of House\n• die Verteilung der Wäsche, des Wassers und diversen Housekeeping Artikel auf die Etagen\n• das Erfüllen von Gästewünschen - von der Zahnbürste bis zum Extrabett\n• das Unterstützen der Floor Supervisor durch gezieltes Zuarbeiten\n• der Umgang mit Gäste- und Hotelwäsche\n• die Kontrolle & Reinigung von Offices, Nebenräumen und öffentlichen Bereichen\n• die Minibarkontrolle sowie die Bestellungen der Minibarartikel\n\nVorzugsweise bringen Sie Erfahrungen aus ähnlichen Positionen in der 5*-Hotellerie mit. Zuverlässigkeit, körperliche Belastbarkeit und Teamfähigkeit setzen wir voraus. Sie arbeiten exakt, sauber und gut strukturiert, agieren auch in hektischen Situationen ruhig und effizient. Wir erwarten ein gepflegtes, freundliches und zuvorkommendes Auftreten. Fremdsprachen sind ein zusätzlicher Vorteil im Umgang mit unseren Mitarbeitern und Gästen.",
       "descriptionByLocale": {
-        "de": "Eine Ikone der Schweizer Hotellerie und eine Legende seit der sensationellen Eröffnung im Jahr 1873. Gelegen auf dem Bürgenberg, einem 500 Meter hohen Felsvorsprung in der Zentralschweiz, zeichnet sich das Bürgenstock Resort Lake Lucerne durch gewagtes Design, bahnbrechende Nachhaltigkeit, atemberaubende Landschaften und modernste Freizeitangebote aus. Rund 700 Mitarbeitende aus 54 Nationen sorgen für exzellente Gastfreundschaft und bieten den perfekten Rahmen für Momente jenseits der Vorstellungskraft.\nDrei exklusive Hotels, das Bürgenstock Hotel & Alpine Spa (5* Superior) mit den beiden Übernachtungsmöglichkeiten The Contemporary und The Heritage, das Waldhotel by Bürgenstock (5* Superior) und die Taverne 1879 (3*) stehen den Gästen zur Verfügung. Jedes dieser Häuser versteht es, eine einzigartige Atmosphäre zu kreieren. Zwölf Restaurants, Lounges und Bars sind das Schaufenster für kulinarische Exzellenz; im preisgekrönten Bürgenstock Alpine Spa und Waldhotel Spa finden Gäste die ultimative Entspannung. Das Resort ist nicht nur eine Traumdestination für Reisende aus aller Welt, sondern auch ein Arbeitsplatz mit hervorragender Unternehmenskultur.\nDas Bürgenstock Resort erhielt das dritte Jahr in Folge die offizielle Zertifizierung als \"Great Place to Work\" der Schweiz – eine Auszeichnung, die das gesamte Team mit Stolz erfüllt.\nZur Verstärkung unseres Teams suchen wir nach Vereinbarung eine/n:\n\nHousekeeping Attendant 100% (w/m/i)\n\nZu Ihren Aufgaben gehören:\n• die Vorbereitung und Reinigung der Gästezimmer & Suiten\n• die Reinigung der öffentlichen Bereiche und im Back of House\n• die Verteilung der Wäsche, des Wassers und diversen Housekeeping Artikel auf die Etagen\n• das Erfüllen von Gästewünschen - von der Zahnbürste bis zum Extrabett\n• das Unterstützen der Floor Supervisor durch gezieltes Zuarbeiten\n• der Umgang mit Gäste- und Hotelwäsche\n• die Kontrolle & Reinigung von Offices, Nebenräumen und öffentlichen Bereichen\n• die Minibarkontrolle sowie die Bestellungen der Minibarartikel\n\nVorzugsweise bringen Sie Erfahrungen aus ähnlichen Positionen in der 5*-Hotellerie mit. Zuverlässigkeit, körperliche Belastbarkeit und Teamfähigkeit setzen wir voraus. Sie arbeiten exakt, sauber und gut strukturiert, agieren auch in hektischen Situationen ruhig und effizient. Wir erwarten ein gepflegtes, freundliches und zuvorkommendes Auftreten. Fremdsprachen sind ein zusätzlicher Vorteil im Umgang mit unseren Mitarbeitern und Gästen.",
         "it": "Un'icona dell'industria alberghiera svizzera e una leggenda fin dalla sua sensazionale inaugurazione nel 1873. Situato sul Bürgenberg, uno sperone roccioso alto 500 metri nella Svizzera centrale, il Bürgenstock Resort Lake Lucerne si distingue per il suo design audace, la sostenibilità all'avanguardia, i paesaggi mozzafiato e le offerte per il tempo libero più moderne. Circa 700 collaboratori provenienti da 54 nazioni garantiscono un'ospitalità eccellente e offrono il contesto perfetto per momenti che vanno oltre ogni immaginazione.\nGli ospiti hanno a disposizione tre hotel esclusivi: il Bürgenstock Hotel & Alpine Spa (5* Superior) con le due opzioni di pernottamento The Contemporary e The Heritage, il Waldhotel by Bürgenstock (5* Superior) e la Taverne 1879 (3*). Ognuna di queste strutture sa creare un'atmosfera unica. Dodici ristoranti, lounge e bar sono la vetrina dell'eccellenza culinaria; nel pluripremiato Bürgenstock Alpine Spa e nel Waldhotel Spa gli ospiti trovano il massimo del relax. Il resort non è solo una destinazione da sogno per viaggiatori provenienti da tutto il mondo, ma anche un luogo di lavoro con un'eccellente cultura aziendale.\nPer il terzo anno consecutivo, il Bürgenstock Resort ha ricevuto la certificazione ufficiale come \"Great Place to Work\" in Svizzera, un riconoscimento che riempie di orgoglio l'intero team.\nPer rafforzare il nostro team, cerchiamo, previo accordo, un/una:\n\nAddetto/a alle pulizie 100% (f/m/i)\n\nQuesto compito comprende:\n• la preparazione e la pulizia delle camere e delle suite\n• la pulizia delle aree comuni e del Back of House\n• Distribuzione della biancheria, dell'acqua e di vari articoli per il servizio di pulizia ai piani\n• Soddisfare le richieste degli ospiti: dallo spazzolino da denti al letto supplementare\n• Supportare il Floor Supervisor mediante attività di supporto mirate\n• Gestione della biancheria degli ospiti e dell'hotel\n• il controllo e la pulizia di uffici, locali di servizio e aree comuni\n• il controllo del minibar e gli ordini degli articoli del minibar\n\nIdealmente, Lei ha maturato esperienza in ruoli analoghi nel settore alberghiero a 5*. Diamo per scontate l'affidabilità, la resistenza fisica e la capacità di lavorare in team. Lavora in modo preciso, pulito e ben organizzato, agisce con calma ed efficienza anche in situazioni frenetiche. Ci aspettiamo un aspetto curato, un atteggiamento cordiale e premuroso. La conoscenza di lingue straniere costituisce un ulteriore vantaggio nei rapporti con i nostri collaboratori e ospiti.",
         "en": "An icon of the Swiss hotel industry and a legend since its sensational opening in 1873. Located on the Bürgenberg, a 500-metre-high rocky outcrop in central Switzerland, the Bürgenstock Resort Lake Lucerne is characterised by bold design, groundbreaking sustainability, breathtaking landscapes and state-of-the-art leisure facilities. Around 700 employees from 54 nations ensure excellent hospitality and provide the perfect setting for moments beyond imagination.\nThree exclusive hotels are available to guests: the Bürgenstock Hotel & Alpine Spa (5* Superior) with its two accommodation options, The Contemporary and The Heritage, the Waldhotel by Bürgenstock (5* Superior) and the Taverne 1879 (3*). Each of these establishments knows how to create a unique atmosphere. Twelve restaurants, lounges and bars showcase culinary excellence; guests can enjoy ultimate relaxation at the award-winning Bürgenstock Alpine Spa and Waldhotel Spa. The resort is not only a dream destination for travellers from all over the world, but also a workplace with an outstanding corporate culture.\nFor the third year in a row, the Bürgenstock Resort has received official certification as a \"Great Place to Work\" in Switzerland – an accolade that fills the entire team with pride.\nZur Verstärkung unseres Teams suchen wir eine/n\n\nHousekeeping Attendant 100% (m/f/x)\n\nYour Responsibilities:\n• Preparing and cleaning the guest rooms & suites\n• Cleaning public areas and back-of-house areas\n• Distributing laundry, water and various housekeeping items to the floors\n• Fulfilling guests' wishes – from toothbrushes to extra beds\n• Supporting the Floor Supervisor through targeted preparatory work\n• Handling guest and hotel laundry\n• Checking and cleaning offices, ancillary rooms and public areas\n• The minibar check and orders for minibar items\n\nIdeally, you will have experience in similar positions in 5-star hotels. We expect you to be reliable, physically resilient and a team player. You work precisely, cleanly and in a well-organised manner, and act calmly and efficiently even in hectic situations. We expect a smart, friendly and courteous manner. Foreign languages are an additional advantage when dealing with our employees and guests.",
+        "de": "Eine Ikone der Schweizer Hotellerie und eine Legende seit der sensationellen Eröffnung im Jahr 1873. Gelegen auf dem Bürgenberg, einem 500 Meter hohen Felsvorsprung in der Zentralschweiz, zeichnet sich das Bürgenstock Resort Lake Lucerne durch gewagtes Design, bahnbrechende Nachhaltigkeit, atemberaubende Landschaften und modernste Freizeitangebote aus. Rund 700 Mitarbeitende aus 54 Nationen sorgen für exzellente Gastfreundschaft und bieten den perfekten Rahmen für Momente jenseits der Vorstellungskraft.\nDrei exklusive Hotels, das Bürgenstock Hotel & Alpine Spa (5* Superior) mit den beiden Übernachtungsmöglichkeiten The Contemporary und The Heritage, das Waldhotel by Bürgenstock (5* Superior) und die Taverne 1879 (3*) stehen den Gästen zur Verfügung. Jedes dieser Häuser versteht es, eine einzigartige Atmosphäre zu kreieren. Zwölf Restaurants, Lounges und Bars sind das Schaufenster für kulinarische Exzellenz; im preisgekrönten Bürgenstock Alpine Spa und Waldhotel Spa finden Gäste die ultimative Entspannung. Das Resort ist nicht nur eine Traumdestination für Reisende aus aller Welt, sondern auch ein Arbeitsplatz mit hervorragender Unternehmenskultur.\nDas Bürgenstock Resort erhielt das dritte Jahr in Folge die offizielle Zertifizierung als \"Great Place to Work\" der Schweiz – eine Auszeichnung, die das gesamte Team mit Stolz erfüllt.\nZur Verstärkung unseres Teams suchen wir nach Vereinbarung eine/n:\n\nHousekeeping Attendant 100% (w/m/i)\n\nZu Ihren Aufgaben gehören:\n• die Vorbereitung und Reinigung der Gästezimmer & Suiten\n• die Reinigung der öffentlichen Bereiche und im Back of House\n• die Verteilung der Wäsche, des Wassers und diversen Housekeeping Artikel auf die Etagen\n• das Erfüllen von Gästewünschen - von der Zahnbürste bis zum Extrabett\n• das Unterstützen der Floor Supervisor durch gezieltes Zuarbeiten\n• der Umgang mit Gäste- und Hotelwäsche\n• die Kontrolle & Reinigung von Offices, Nebenräumen und öffentlichen Bereichen\n• die Minibarkontrolle sowie die Bestellungen der Minibarartikel\n\nVorzugsweise bringen Sie Erfahrungen aus ähnlichen Positionen in der 5*-Hotellerie mit. Zuverlässigkeit, körperliche Belastbarkeit und Teamfähigkeit setzen wir voraus. Sie arbeiten exakt, sauber und gut strukturiert, agieren auch in hektischen Situationen ruhig und effizient. Wir erwarten ein gepflegtes, freundliches und zuvorkommendes Auftreten. Fremdsprachen sind ein zusätzlicher Vorteil im Umgang mit unseren Mitarbeitern und Gästen.",
         "fr": "Une icône de l'hospitalité suisse et une légende depuis son ouverture sensationnelle en 1873. Situé sur le Bürgenberg, un rocher rocailleux de 500 mètres de haut en Suisse centrale, le Bürgenstock Resort Lake Lucerne se distingue par son design audacieux, sa durabilité révolutionnaire, ses paysages à couper le souffle et ses installations de loisirs à la pointe de la technologie. Environ 700 employés issus de 54 pays assurent une hospitalité exceptionnelle et offrent le cadre idéal pour des moments au-delà de l'imagination.\nTrois hôtels exclusifs — le Bürgenstock Hotel & Alpine Spa (5* Supérieur) avec les deux options d'hébergement The Contemporary et The Heritage, le Waldhotel by Bürgenstock (5* Supérieur) et la Taverne 1879 (3*) — sont à la disposition des clients. Chacun de ces établissements sait comment créer une atmosphère unique. Douze restaurants, salons et bars mettent en valeur l'excellence culinaire ; au Bürgenstock Alpine Spa et au Waldhotel Spa primés, les clients trouvent la détente ultime. La station n'est pas seulement une destination de rêve pour les voyageurs venus du monde entier, mais aussi un lieu de travail doté d'une culture d'entreprise exceptionnelle.\nPour la troisième année consécutive, le Bürgenstock Resort a reçu la certification officielle de « Grand Endroit où Travailler » en Suisse – une distinction qui remplit toute l'équipe de fierté.\nPour renforcer notre équipe, nous recherchons une ou plusieurs personnes par accord :\n\nAssistant de ménage 100 % (m/f/i)\n\nVos responsabilités incluent :\n• la préparation et le nettoyage des chambres et suites\n• nettoyage des espaces publics et à l'arrière de la maison\n• la distribution de linge, d'eau et divers articles ménagers sur les sols\n• Répondre aux demandes des invités – des brosses à dents aux lits supplémentaires\n• Accompagner le superviseur de salle par un travail ciblé\n• Gestion de la lessive des clients et de l'hôtel\n• l'inspection et le nettoyage des bureaux, des pièces annexes et des espaces publics\n• Contrôle du minibar ainsi que commande d'articles minibar\n\nDe préférence, vous apportez de l'expérience issue de postes similaires dans l'industrie hôtelière 5 étoiles. Nous attendons de la fiabilité, de la résilience physique et du travail d'équipe. Vous travaillez avec précision, propreté et bien structuré, et vous comportez calmement et efficacement même dans des situations chaotiques. Nous attendons un comportement soigné, amical et courtois. Les langues étrangères constituent un avantage supplémentaire dans la relation avec nos employés et nos invités."
       },
       "needsRetranslation": false,
@@ -4437,7 +4438,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1589/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:00.321Z",
+      "crawledAt": "2026-12-24T11:10:31.409Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4456,6 +4457,9 @@
       "applyUrl": "https://recruitingapp-2850.umantis.com/Vacancies/1589/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "housekeeping-attendant-100-w-m-i-buergenstock-hotels-obburgen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "housekeeping-attendant-100-w-m-i-buergenstock-hotels-obburgen"
@@ -4467,19 +4471,17 @@
           "housekeeping-attendant-100-w-m-i-buergenstock-hotels-obburgen"
         ]
       },
-      "previousSlugs": [
-        "housekeeping-attendant-100-w-m-i-buergenstock-hotels-obburgen"
-      ],
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "firstSeenAt": "2026-05-20T06:09:00.831Z",
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -4496,9 +4498,8 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:00.321Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-20T06:09:00.831Z"
+      "validThrough": "2027-01-23T11:10:31.409Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

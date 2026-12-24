@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-23T21:54:01.124Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:23:54.837Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:55.178Z",
+      "crawledAt": "2026-12-24T09:23:48.753Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -68,7 +68,7 @@
         ]
       },
       "firstSeenAt": "2026-11-06T22:05:00.535Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -76,13 +76,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:53:55.178Z",
+      "validThrough": "2027-01-28T09:23:48.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:54.778Z",
+      "crawledAt": "2026-12-24T09:23:48.346Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -154,7 +154,7 @@
         ]
       },
       "firstSeenAt": "2026-11-06T22:04:58.958Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -162,13 +162,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:53:54.778Z",
+      "validThrough": "2027-01-28T09:23:48.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:54.370Z",
+      "crawledAt": "2026-12-24T09:23:47.919Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -262,21 +262,21 @@
         ]
       },
       "firstSeenAt": "2026-11-06T22:04:58.243Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:53:54.370Z",
+      "validThrough": "2027-01-28T09:23:47.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:53.951Z",
+      "crawledAt": "2026-12-24T09:23:47.509Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -357,21 +357,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:34:38.377Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:53:53.951Z",
+      "validThrough": "2027-01-28T09:23:47.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -400,12 +400,13 @@
         "de": "Beschreibung\n\nZur Sicherstellung der Qualität der ambulanten und stationären Versorgung und zur Sicherstellung der Beteiligung an der Vor- und Nachausbildung in Neurologie (Klinik C) sucht die medizinische Direktion des hôpital fribourgeois für die Neurologie des HFR Fribourg – Hôpital cantonal eine/n\n\nAufgaben\n\n- an der qualitativvollen Betreuung der Patientinnen und Patienten auf der Stroke Unit und auf den Stationen teilnehmen\n- an den ambulanten Konsultationen teilnehmen\n- nach Möglichkeit die neurophysiologische Tätigkeit (insbesondere Doppler und/oder ENMG) der stationären und ambulanten Konsultation unterstützen\n- am Pikettdienst teilnehmen\n- die Assistenzärztinnen und Assistenzärzte supervidieren und an ihrer Ausbildung mitwirken\n- an multizentrischen klinischen Studien oder lokal entwickelten Studien teilnehmen\n- an der Lehre für Studierende der Universität Freiburg teilnehmen\n\nGesuchtes Profil\n\n- FMH-Titel als Fachärztin/Facharzt für Neurologie (oder Equivalent) oder im letzten Jahr der Ausbildung zur Neurologin / zum Neurologen\n- mindestens 3 Jahre Erfahrung in der Neurologie in einer Klinik A\n- idealerweise SSNC-Zertifikat oder Equivalent für Doppler, ENMG und/oder EEG\n- Beherrschung der französischen Sprache (schriftlich und mündlich) und der deutschen Sprache (mündlich)\n- dynamische, offene und kollegiale Persönlichkeit\n- Interesse an Allgemeiner Neurologie, Lehre und klinischer Forschung",
         "fr": "Le service de neurologie de l’hôpital fribourgeois (HFR) couvre les domaines principaux de la neurologie, en particulier avec une stroke unit accréditée, une activité de consultant dans les différents services de l'HFR ainsi qu’en ambulatoire (neurologie générale, consultations neurovasculaires, de neuroimmunologie, neuromusculaires, d’épilepsie, des mouvements anormaux et une Memory Clinic en collaboration avec l’unité de neuropsychologie rattachée au service de neurologie). De même, un plateau neurophysiologique complet (EEG, ENMG, sonographie cérébrovasculaire et neuromusculaire) et un hôpital de jour pour les prises en charges diagnostiques et thérapeutiques en ambulatoire sont à disposition. L’équipe est basée à l’hôpital cantonal à Fribourg, mais à disposition pour tout le réseau de l’HFR avec environ 6000 consultations ambulatoires et plus de 2500 examens complémentaires/année. Il existe une étroite collaboration avec diverses spécialités de médecine interne y compris un service des urgences et des soins intensifs. Nous collaborons également avec la neurochirurgie et la neurorééducation de l’HFR, avec les cliniques de neurologie universitaires de Berne et Lausanne, et avec l’Université de Fribourg.\nDans le but d’assurer la qualité des soins ambulatoires et hospitaliers et d’assurer la participation à la formation pré- et post-grade en neurologie (clinique C), la direction médicale de l’hôpital fribourgeois recherche pour le service de neurologie de l’HFR Fribourg – Hôpital cantonal, un-e\n\n• participer à une prise en charge de qualité des patient-e-s dans la stroke unit et les unités d’hospitalisation\n\n• participer aux consultations ambulatoires\n\n• soutenir dans la mesure du possible l’activité neurophysiologique (en particulier Doppler et/ou ENMG) de la consultation hospitalière et ambulatoire\n\n• participer au service de piquet\n\n• superviser les médecins-assistant-e-s et participer à leur formation\n\n• participer aux études cliniques multicentriques ou développées localement\n\n• participer à l’enseignement des étudiants de l’Université de Fribourg\n\n• titulaire FMH de spécialiste en neurologie (ou équivalent) ou en dernière année de formation en tant que neurologue\n\n• au moins 3 années d’expérience en neurologie dans une clinique A\n\n• idéalement certificat SSNC ou équivalent pour Doppler, ENMG, et/ou EEG\n\n• maîtrise de la langue française (écrite et orale) et allemande (orale)\n\n• personnalité dynamique, ouverte et collégiale\n\n• intérêt pour la neurologie générale, l’enseignement et la recherche clinique"
       },
+      "needsRetranslation": false,
       "location": "Fribourg, Switzerland",
       "canton": "FR",
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:53.553Z",
+      "crawledAt": "2026-12-24T09:23:47.086Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -480,21 +481,21 @@
         ]
       },
       "firstSeenAt": "2026-11-06T22:04:58.243Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:53:53.553Z",
+      "validThrough": "2027-01-27T09:23:47.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -528,7 +529,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:53.146Z",
+      "crawledAt": "2026-12-24T09:23:46.661Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -562,7 +563,7 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:34:36.276Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -570,13 +571,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:53:53.146Z",
+      "validThrough": "2027-02-03T09:23:46.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -610,7 +611,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:52.734Z",
+      "crawledAt": "2026-12-24T09:23:46.250Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -647,7 +648,7 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:34:35.683Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -655,13 +656,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:53:52.734Z",
+      "validThrough": "2027-02-03T09:23:46.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -696,7 +697,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:52.326Z",
+      "crawledAt": "2026-12-24T09:23:45.840Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -733,7 +734,7 @@
         ]
       },
       "firstSeenAt": "2026-11-06T22:04:53.592Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -741,13 +742,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:53:52.326Z",
+      "validThrough": "2027-02-03T09:23:45.840Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -781,7 +782,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:51.900Z",
+      "crawledAt": "2026-12-24T09:23:45.431Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -815,7 +816,7 @@
         ]
       },
       "firstSeenAt": "2026-11-06T22:04:52.851Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -823,13 +824,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:53:51.900Z",
+      "validThrough": "2027-02-03T09:23:45.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -864,7 +865,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:51.492Z",
+      "crawledAt": "2026-12-24T09:23:45.023Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -901,21 +902,21 @@
         ]
       },
       "firstSeenAt": "2026-11-06T22:04:52.087Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:53:51.492Z",
+      "validThrough": "2027-02-04T09:23:45.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -949,7 +950,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:50.972Z",
+      "crawledAt": "2026-12-24T09:23:44.625Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -986,21 +987,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T22:01:50.125Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:53:50.972Z",
+      "validThrough": "2027-02-04T09:23:44.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1035,7 +1036,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:50.533Z",
+      "crawledAt": "2026-12-24T09:23:44.225Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -1072,7 +1073,7 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:41:10.071Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1080,13 +1081,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:53:50.533Z",
+      "validThrough": "2027-02-09T09:23:44.225Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1120,7 +1121,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:50.091Z",
+      "crawledAt": "2026-12-24T09:23:43.799Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1165,7 +1166,7 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:42:59.573Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1173,13 +1174,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:53:50.091Z",
+      "validThrough": "2027-02-12T09:23:43.799Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1214,7 +1215,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:49.669Z",
+      "crawledAt": "2026-12-24T09:23:43.385Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1265,21 +1266,21 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:42:58.586Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:53:49.669Z",
+      "validThrough": "2027-02-12T09:23:43.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1314,7 +1315,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:49.251Z",
+      "crawledAt": "2026-12-24T09:23:42.962Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1348,21 +1349,21 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:42:58.586Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:53:49.251Z",
+      "validThrough": "2027-02-16T09:23:42.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1396,7 +1397,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:48.825Z",
+      "crawledAt": "2026-12-24T09:23:42.445Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1442,7 +1443,7 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:45:41.889Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1450,13 +1451,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:53:48.825Z",
+      "validThrough": "2027-02-22T09:23:42.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1491,7 +1492,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:48.355Z",
+      "crawledAt": "2026-12-24T09:23:42.033Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1528,21 +1529,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:10:33.410Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:53:48.355Z",
+      "validThrough": "2027-02-28T09:23:42.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1576,7 +1577,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:47.945Z",
+      "crawledAt": "2026-12-24T09:23:41.638Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1613,7 +1614,7 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:10:32.639Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1621,13 +1622,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:53:47.945Z",
+      "validThrough": "2027-02-28T09:23:41.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1662,7 +1663,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:47.545Z",
+      "crawledAt": "2026-12-24T09:23:41.166Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1699,7 +1700,7 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:10:31.723Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1707,13 +1708,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:53:47.545Z",
+      "validThrough": "2027-03-02T09:23:41.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1748,7 +1749,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:47.140Z",
+      "crawledAt": "2026-12-24T09:23:40.754Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1785,7 +1786,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:53:47.140Z",
+      "validThrough": "2027-03-03T09:23:40.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1820,7 +1821,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:46.733Z",
+      "crawledAt": "2026-12-24T09:23:40.332Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1857,7 +1858,7 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:34:13.828Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1865,13 +1866,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:53:46.733Z",
+      "validThrough": "2027-03-04T09:23:40.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1905,7 +1906,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1688",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:46.336Z",
+      "crawledAt": "2026-12-24T09:23:39.893Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1944,7 +1945,7 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:43:41.684Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1952,13 +1953,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:53:46.336Z",
+      "validThrough": "2027-03-08T09:23:39.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1992,7 +1993,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1668",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:45.918Z",
+      "crawledAt": "2026-12-24T09:23:39.471Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2066,7 +2067,7 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:44:34.949Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2074,13 +2075,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:53:45.918Z",
+      "validThrough": "2027-03-10T09:23:39.471Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2115,7 +2116,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1657",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:45.471Z",
+      "crawledAt": "2026-12-24T09:23:39.058Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2149,7 +2150,7 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:44:34.949Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2157,13 +2158,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:53:45.471Z",
+      "validThrough": "2027-03-10T09:23:39.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2197,7 +2198,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1714",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:45.061Z",
+      "crawledAt": "2026-12-24T09:23:38.583Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2231,7 +2232,7 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:42:59.573Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2239,13 +2240,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:53:45.061Z",
+      "validThrough": "2027-03-11T09:23:38.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2279,7 +2280,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1694",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:44.618Z",
+      "crawledAt": "2026-12-24T09:23:38.127Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2347,21 +2348,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:44:33.626Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:53:44.618Z",
+      "validThrough": "2027-03-12T09:23:38.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2395,7 +2396,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1679",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:44.202Z",
+      "crawledAt": "2026-12-24T09:23:37.722Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2465,7 +2466,7 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:44:33.182Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2473,13 +2474,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:53:44.202Z",
+      "validThrough": "2027-03-12T09:23:37.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2513,7 +2514,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1693",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:43.787Z",
+      "crawledAt": "2026-12-24T09:23:37.310Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2583,7 +2584,7 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:44:32.729Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2591,13 +2592,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:53:43.787Z",
+      "validThrough": "2027-03-15T09:23:37.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2631,7 +2632,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1672",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:43.377Z",
+      "crawledAt": "2026-12-24T09:23:36.904Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2703,7 +2704,7 @@
         ]
       },
       "firstSeenAt": "2026-11-12T09:58:00.862Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2711,13 +2712,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:53:43.377Z",
+      "validThrough": "2027-03-16T09:23:36.904Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2751,7 +2752,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1685",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:42.949Z",
+      "crawledAt": "2026-12-24T09:23:36.465Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2789,7 +2790,7 @@
       },
       "firstSeenAt": "2026-12-17T21:58:13.522Z",
       "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMax": 141000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2797,12 +2798,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 94500,
-          "maxValue": 143000,
+          "maxValue": 141000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:53:42.949Z",
+      "validThrough": "2027-03-16T09:23:36.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2836,7 +2837,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1677",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:42.460Z",
+      "crawledAt": "2026-12-24T09:23:36.003Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2873,21 +2874,21 @@
         ]
       },
       "firstSeenAt": "2026-12-17T21:58:12.946Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:53:42.460Z",
+      "validThrough": "2027-03-16T09:23:36.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2922,7 +2923,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1722",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:42.021Z",
+      "crawledAt": "2026-12-24T09:23:35.544Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2959,21 +2960,21 @@
         ]
       },
       "firstSeenAt": "2026-12-17T21:58:12.396Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:53:42.021Z",
+      "validThrough": "2027-03-17T09:23:35.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3008,7 +3009,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1725",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:53:41.591Z",
+      "crawledAt": "2026-12-24T09:23:35.097Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -3045,106 +3046,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T23:36:49.708Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:53:41.591Z",
+      "validThrough": "2027-03-22T09:23:35.097Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-6c3646dd485c",
-      "slug": "segretario-medico-hopital-fribourgeois-hfr-fribourg-switzerland",
-      "slugByLocale": {
-        "it": "segretario-medico-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "en": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
-        "de": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2",
-        "fr": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Secrétaire médical-e",
-      "titleByLocale": {
-        "it": "Segretario medico",
-        "en": "Medical Secretary",
-        "de": "Medizinische Sekretärin",
-        "fr": "Secrétaire médical-e"
-      },
-      "description": "Afin de compléter son équipe, le secrétariat de gynécologie-obstétrique de l’HFR Fribourg – Hôpital cantonal recherche, un-une\n\n• Gestion administrative de la consultation d’endométriose\n\n• Prise des appels téléphoniques et des rendez-vous\n\n• Correction des rapports médicaux\n\n• Rédaction de courriers et travaux administratifs inhérent à la bonne marche du secrétariat\n\n• Etroite collaboration avec les médecins et l’infirmière spécialisée en endométriose\n\n• Titulaire d’un CFC ou diplôme de secrétaire médicale ou d’assistante médicale\n\n• Expérience dans un poste similaire serait un atout\n\n• Esprit d’équipe, entregent, résistance au stress et flexibilité\n\n• Sens des responsabilités et précision\n\n• Excellente connaissance des outils informatiques Word, Excel et Outlook\n\n• Excellente maitrise du français avec de bonnes connaissances de la langue allemande",
-      "descriptionByLocale": {
-        "it": "• Gestione amministrativa della consultazione di endometriosi\n\n• Prendere telefonate e appuntamenti\n\n• Correzione dei rapporti medici\n\n• Scrivere lettere e lavori amministrativi inerenti al corretto funzionamento del segretariato\n\n• stretta collaborazione con medici e infermieri specializzati in endometriosi\n\n• Titolare del CFC o segretario medico o diploma di assistente medico\n\n• L'esperienza in una posizione simile sarebbe un bene\n\n• Spirito di squadra, abilità interpersonali, resistenza allo stress e flessibilità\n\n• Responsabilità e precisione\n\n• Conoscenza eccellente di strumenti informatici di Word, Excel e Outlook\n\n• Eccellente padronanza del francese con buona conoscenza del tedesco",
-        "en": "• Administrative management of endometriosis consultation\n\n• Taking phone calls and appointments\n\n• Correction of medical reports\n\n• Writing letters and administrative work inherent in the proper functioning of the secretariat\n\n• Close collaboration with doctors and nurses specializing in endometriosis\n\n• Holder of CFC or medical secretary or medical assistant diploma\n\n• Experience in a similar position would be an asset\n\n• Team spirit, interpersonal skills, stress resistance and flexibility\n\n• Responsibility and accuracy\n\n• Excellent knowledge of Word, Excel and Outlook computer tools\n\n• Excellent mastery of French with good knowledge of German",
-        "de": "• Verwaltung der Endometriose-Konsultation\n\n• Telefonanrufe und Termine annehmen\n\n• Berichtigung von ärztlichen Gutachten\n\n• Schreiben von Briefen und Verwaltungsarbeiten im Zusammenhang mit dem ordnungsgemäßen Funktionieren des Sekretariats\n\n• Enge Zusammenarbeit mit Ärzten und Krankenschwestern, die auf Endometriose spezialisiert sind\n\n• Inhaber eines CFC-Diploms oder eines medizinischen Sekretärs oder eines medizinischen Assistenten\n\n• Erfahrung in einer ähnlichen Position wäre ein Vermögenswert\n\n• Teamgeist, zwischenmenschliche Fähigkeiten, Stressresistenz und Flexibilität\n\n• Verantwortung und Genauigkeit\n\n• Ausgezeichnete Kenntnisse in Word, Excel und Outlook Computer-Tools\n\n• Hervorragende Beherrschung des Französischen mit guten Deutschkenntnissen",
-        "fr": "Afin de compléter son équipe, le secrétariat de gynécologie-obstétrique de l’HFR Fribourg – Hôpital cantonal recherche, un-une\n\n• Gestion administrative de la consultation d’endométriose\n\n• Prise des appels téléphoniques et des rendez-vous\n\n• Correction des rapports médicaux\n\n• Rédaction de courriers et travaux administratifs inhérent à la bonne marche du secrétariat\n\n• Etroite collaboration avec les médecins et l’infirmière spécialisée en endométriose\n\n• Titulaire d’un CFC ou diplôme de secrétaire médicale ou d’assistante médicale\n\n• Expérience dans un poste similaire serait un atout\n\n• Esprit d’équipe, entregent, résistance au stress et flexibilité\n\n• Sens des responsabilités et précision\n\n• Excellente connaissance des outils informatiques Word, Excel et Outlook\n\n• Excellente maitrise du français avec de bonnes connaissances de la langue allemande"
-      },
-      "location": "Fribourg, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1470",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:49:22.656Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "streetAddress": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T10:38:55+00:00",
-      "postedDate": "2026-12-18T10:38:55+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1470",
-      "jobReqId": "1470",
-      "externalId": "1470",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
-        ],
-        "fr": [
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
-        ]
-      },
-      "firstSeenAt": "2026-11-12T09:58:00.862Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:49:22.656Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T13:15:08.272Z"
     }
   ]
 }

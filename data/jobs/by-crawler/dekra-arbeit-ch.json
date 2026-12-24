@@ -1,7 +1,7 @@
 {
   "crawlerKey": "dekra-arbeit-ch",
-  "assembledAt": "2026-12-23T21:55:55.953Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:17:00.923Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "dekra-arbeit-ch-b7ec4c4549c1",
@@ -34,7 +34,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/dachspengler-job-in-domat-ems/1972d39b-14cb-4aa2-8dcd-643bd8476ceb?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:55:52.815Z",
+      "crawledAt": "2026-12-24T09:16:57.843Z",
       "addressLocality": "Domat/Ems",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -71,21 +71,21 @@
         ]
       },
       "firstSeenAt": "2026-12-20T23:03:35.801Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:55:52.815Z",
+      "validThrough": "2027-03-09T09:16:57.843Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -94,7 +94,7 @@
       "slugByLocale": {
         "it": "cooperazione-con-la-manutenzione-del-giardino-m-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen",
         "en": "cooperation-with-garden-maintenance-m-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen",
-        "de": "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch",
+        "de": "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet",
         "fr": "cooperation-avec-l-entretien-du-jardin-h-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -119,7 +119,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/mitarbeit-gartenunterhalt-job-in-oberriet/1662bd08-6ef0-46ed-9b40-8eeefad2f710?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:55:52.814Z",
+      "crawledAt": "2026-12-24T09:16:57.842Z",
       "addressLocality": "Oberriet",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -141,7 +141,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet"
+          "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch"
         ],
         "it": [
           "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch",
@@ -161,21 +161,21 @@
         "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet"
       ],
       "firstSeenAt": "2026-12-20T23:03:35.800Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:55:52.814Z",
+      "validThrough": "2027-03-19T09:16:57.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -184,7 +184,7 @@
       "slugByLocale": {
         "it": "installatore-di-impianti-di-riscaldamento-afc-impianti-sanitari-e-riscaldamento-100-m-f-d-dekra-arbeit-schweiz-ag-grabs",
         "en": "heating-installer-efz-sanitary-heating-100-m-f-d-dekra-arbeit-schweiz-ag-grabs-sankt-gallen",
-        "de": "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch",
+        "de": "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs",
         "fr": "installation-de-chauffage-efz-sanitaire-et-chauffage-100-h-f-d-dekra-arbeit-schweiz-ag-grabs-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -209,7 +209,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/heizungsinstallateur-efz-%e2%80%93-sanitaer-heizung-100-prozent--job-in-grabs/13e96cbc-1622-4d70-84b8-7532bd9daad3?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:55:52.813Z",
+      "crawledAt": "2026-12-24T09:16:57.841Z",
       "addressLocality": "Grabs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -231,7 +231,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs"
+          "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch"
         ],
         "it": [
           "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch",
@@ -251,111 +251,21 @@
         "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs"
       ],
       "firstSeenAt": "2026-12-20T23:03:35.798Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:55:52.813Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "dekra-arbeit-ch-363d92deaba0",
-      "slug": "installatore-sanitario-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
-      "slugByLocale": {
-        "it": "installatore-sanitario-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
-        "en": "sanitary-installer-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
-        "de": "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
-        "fr": "installateur-sanitaire-h-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen"
-      },
-      "company": "DEKRA Arbeit Schweiz AG",
-      "companyKey": "dekra-arbeit-ch",
-      "companyDomain": "dekra-arbeit.ch",
-      "title": "Sanitärinstallateur (m/w/d)",
-      "titleByLocale": {
-        "it": "Installatore sanitario (m/f/d)",
-        "en": "Sanitary installer (m/f/d)",
-        "de": "Sanitärinstallateur (m/w/d)",
-        "fr": "Installateur sanitaire (h/f/d)"
-      },
-      "description": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung.Ab sofort suchen wir für unsere Kunden einen/eineSanitärinstallateur EFZ (m/w/d) \n• Ihre Aufgaben:Installation und Wartung von Sanitäranlagen in Neu- und UmbautenVerlegen von Leitungen sowie Montage von Apparaten und ArmaturenBehebung von Störungen und Durchführung von KontrollenZusammenarbeit mit Bauleitern und HandwerkernIhre Qualifikationen:Ausbildung als Sanitärinstallateur EFZSelbständige und zuverlässige ArbeitsweiseHandwerkliches Geschick und QualitätsbewusstseinTeamfähig, flexibel und belastbarDeutschkenntnisse und Führerausweis Kat. BWir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
-      "descriptionByLocale": {
-        "it": "DEKRA Arbeit Group fa parte della DEKRA SE ed è da anni uno dei fornitori di servizi per il personale in più rapida crescita in Europa. In Svizzera e nel Principato del Liechtenstein, le aziende e i candidati beneficiano di servizi completi di personale orientati al reclutamento grazie ai nostri rami di successo. Con noi, continui ad espandere il tuo modello di successo. Applicare ora e diventare parte del team DEKRA Arbeit Group! Attendiamo con ansia la vostra applicazione. D'ora in poi stiamo cercando un installatore sanitario EFZ (m/f/d) per i nostri clienti\n• I vostri compiti: Installazione e manutenzione di impianti sanitari in nuova e convertita installazione di linee, nonché l'installazione di attrezzature e valvoleRisanamento di guasti e l'attuazione del controlloCooperazione con i gestori edili e artigianiLe vostre qualifiche: Formazione come installatore sanitario EFZIndependent e metodi di lavoro affidabiliCraftsmanship abilità e consapevolezza della qualità Capacità di squadra, flessibili e resilientiTedesco tedesco e patente di guida Cat. Ti offriamo: Un'attività eccitante, varia e auto-responsabile in cui è possibile sfruttare il vostro potenzialeUna remunerazione equa che corrisponde alla vostra istruzione, età e esperienza Un datore di lavoro che si preoccupa dell'equilibrio della vita lavorativa dei suoi dipendenti Sei interessato? Se vuoi candidarti direttamente, puoi inviarci il tuo CV via e-mail o inviarci i tuoi dati sull'applicazione online offerta. Quando si applica online, è possibile caricare il CV dopo aver inserito i dati di contatto. Ci vuole solo un minuto.",
-        "en": "DEKRA Arbeit Group is part of DEKRA SE and has been one of the fastest growing personnel service providers in Europe for years. In Switzerland and the Principality of Liechtenstein, companies and applicants benefit from comprehensive recruitment-oriented personnel services thanks to our successful branches. With us, you continue to expand your model of success. Apply now and become part of the DEKRA Arbeit Group team! We look forward to your application.From now on we are looking for a sanitary installer EFZ (m/f/d) for our customers\n• Your tasks: Installation and maintenance of sanitary facilities in new and converted installation of lines as well as installation of equipment and valvesRemediation of faults and implementation of controlCooperation with construction managers and craftsmenYour qualifications:Training as a sanitary installer EFZIndependent and reliable working methodsCraftsmanship skill and quality awarenessTeam-capable, flexible and resilientGerman skills and driving licence Cat. BWe offer you: An exciting, varied and self-responsible activity in which you can exploit your potentialA fair remuneration that corresponds to your education, age and experienceOutstanding development opportunitiesAn employer who cares about the work-life balance of its employees You are interested?If you want to apply directly, you can send us your CV by email or send us your data about the offered online application. When applying online, you can upload your CV after entering your contact details. This only takes 1 minute.",
-        "de": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung.Ab sofort suchen wir für unsere Kunden einen/eineSanitärinstallateur EFZ (m/w/d) \n• Ihre Aufgaben:Installation und Wartung von Sanitäranlagen in Neu- und UmbautenVerlegen von Leitungen sowie Montage von Apparaten und ArmaturenBehebung von Störungen und Durchführung von KontrollenZusammenarbeit mit Bauleitern und HandwerkernIhre Qualifikationen:Ausbildung als Sanitärinstallateur EFZSelbständige und zuverlässige ArbeitsweiseHandwerkliches Geschick und QualitätsbewusstseinTeamfähig, flexibel und belastbarDeutschkenntnisse und Führerausweis Kat. BWir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
-        "fr": "DEKRA Arbeit Group fait partie de DEKRA SE et est depuis des années l'un des fournisseurs de services au personnel les plus dynamiques d'Europe. En Suisse et dans la Principauté de Liechtenstein, les entreprises et les candidats bénéficient de services complets de personnel orientés vers le recrutement grâce à nos succursales réussies. Avec nous, vous continuez à développer votre modèle de réussite. Postulez dès maintenant et devenez membre de l'équipe DEKRA Arbeit Group! Nous attendons avec impatience votre candidature. Désormais, nous recherchons un installateur sanitaire EFZ (h/f/d) pour nos clients\n• Vos tâches: Installation et entretien d'installations sanitaires dans des installations nouvelles et converties de lignes ainsi que l'installation d'équipements et de vannesRéparation des défauts et mise en œuvre du contrôleCoopération avec les responsables de la construction et les artisansVos qualifications: Formation en tant qu'installateur sanitaire EFZ Méthodes de travail indépendantes et fiables Compétences allemandes et permis de conduire Cat. Nous vous offrons: Une activité passionnante, variée et auto-responsable dans laquelle vous pouvez exploiter votre potentielUne rémunération équitable qui correspond à votre éducation, votre âge et votre expérienceDes possibilités de développement exceptionnelles Un employeur qui se soucie de l'équilibre entre le travail et la vie personnelle de ses employés Ça t'intéresse? Si vous souhaitez postuler directement, vous pouvez nous envoyer votre CV par courriel ou nous envoyer vos données sur l'application en ligne offerte. Lorsque vous postulez en ligne, vous pouvez télécharger votre CV après avoir entré vos coordonnées. Ça ne prend qu'une minute."
-      },
-      "location": "Sevelen, Sankt Gallen",
-      "canton": "SG",
-      "url": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
-      "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:55:52.812Z",
-      "addressLocality": "Sevelen",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9475",
-      "streetAddress": "Sevelen",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-20T17:00:01.638Z",
-      "postedDate": "2026-12-20T17:00:01.638Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "de": [
-          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
-        ],
-        "it": [
-          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
-          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
-        ],
-        "en": [
-          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen",
-          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch"
-        ],
-        "fr": [
-          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen",
-          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
-        "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
-      ],
-      "firstSeenAt": "2026-12-20T23:03:35.794Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T21:55:52.812Z",
+      "validThrough": "2027-03-08T09:16:57.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,7 +274,7 @@
       "slugByLocale": {
         "it": "meccanico-operativo-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
         "en": "operational-mechanic-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
-        "de": "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
+        "de": "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans",
         "fr": "mecanicien-operationnel-h-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -389,7 +299,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/betriebsmechaniker100-prozent--job-in-sargans/0e2edffd-7c0b-4759-a229-98c8f7715bdd?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:55:52.812Z",
+      "crawledAt": "2026-12-24T09:16:57.840Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -411,7 +321,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
+          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch"
         ],
         "it": [
           "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
@@ -431,21 +341,111 @@
         "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
       ],
       "firstSeenAt": "2026-12-20T23:03:35.796Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T21:55:52.812Z",
+      "validThrough": "2027-03-06T09:16:57.840Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "dekra-arbeit-ch-363d92deaba0",
+      "slug": "installatore-sanitario-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
+      "slugByLocale": {
+        "it": "installatore-sanitario-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
+        "en": "sanitary-installer-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
+        "de": "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen",
+        "fr": "installateur-sanitaire-h-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen"
+      },
+      "company": "DEKRA Arbeit Schweiz AG",
+      "companyKey": "dekra-arbeit-ch",
+      "companyDomain": "dekra-arbeit.ch",
+      "title": "Sanitärinstallateur (m/w/d)",
+      "titleByLocale": {
+        "it": "Installatore sanitario (m/f/d)",
+        "en": "Sanitary installer (m/f/d)",
+        "de": "Sanitärinstallateur (m/w/d)",
+        "fr": "Installateur sanitaire (h/f/d)"
+      },
+      "description": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung.Ab sofort suchen wir für unsere Kunden einen/eineSanitärinstallateur EFZ (m/w/d) \n• Ihre Aufgaben:Installation und Wartung von Sanitäranlagen in Neu- und UmbautenVerlegen von Leitungen sowie Montage von Apparaten und ArmaturenBehebung von Störungen und Durchführung von KontrollenZusammenarbeit mit Bauleitern und HandwerkernIhre Qualifikationen:Ausbildung als Sanitärinstallateur EFZSelbständige und zuverlässige ArbeitsweiseHandwerkliches Geschick und QualitätsbewusstseinTeamfähig, flexibel und belastbarDeutschkenntnisse und Führerausweis Kat. BWir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
+      "descriptionByLocale": {
+        "it": "DEKRA Arbeit Group fa parte della DEKRA SE ed è da anni uno dei fornitori di servizi per il personale in più rapida crescita in Europa. In Svizzera e nel Principato del Liechtenstein, le aziende e i candidati beneficiano di servizi completi di personale orientati al reclutamento grazie ai nostri rami di successo. Con noi, continui ad espandere il tuo modello di successo. Applicare ora e diventare parte del team DEKRA Arbeit Group! Attendiamo con ansia la vostra applicazione. D'ora in poi stiamo cercando un installatore sanitario EFZ (m/f/d) per i nostri clienti\n• I vostri compiti: Installazione e manutenzione di impianti sanitari in nuova e convertita installazione di linee, nonché l'installazione di attrezzature e valvoleRisanamento di guasti e l'attuazione del controlloCooperazione con i gestori edili e artigianiLe vostre qualifiche: Formazione come installatore sanitario EFZIndependent e metodi di lavoro affidabiliCraftsmanship abilità e consapevolezza della qualità Capacità di squadra, flessibili e resilientiTedesco tedesco e patente di guida Cat. Ti offriamo: Un'attività eccitante, varia e auto-responsabile in cui è possibile sfruttare il vostro potenzialeUna remunerazione equa che corrisponde alla vostra istruzione, età e esperienza Un datore di lavoro che si preoccupa dell'equilibrio della vita lavorativa dei suoi dipendenti Sei interessato? Se vuoi candidarti direttamente, puoi inviarci il tuo CV via e-mail o inviarci i tuoi dati sull'applicazione online offerta. Quando si applica online, è possibile caricare il CV dopo aver inserito i dati di contatto. Ci vuole solo un minuto.",
+        "en": "DEKRA Arbeit Group is part of DEKRA SE and has been one of the fastest growing personnel service providers in Europe for years. In Switzerland and the Principality of Liechtenstein, companies and applicants benefit from comprehensive recruitment-oriented personnel services thanks to our successful branches. With us, you continue to expand your model of success. Apply now and become part of the DEKRA Arbeit Group team! We look forward to your application.From now on we are looking for a sanitary installer EFZ (m/f/d) for our customers\n• Your tasks: Installation and maintenance of sanitary facilities in new and converted installation of lines as well as installation of equipment and valvesRemediation of faults and implementation of controlCooperation with construction managers and craftsmenYour qualifications:Training as a sanitary installer EFZIndependent and reliable working methodsCraftsmanship skill and quality awarenessTeam-capable, flexible and resilientGerman skills and driving licence Cat. BWe offer you: An exciting, varied and self-responsible activity in which you can exploit your potentialA fair remuneration that corresponds to your education, age and experienceOutstanding development opportunitiesAn employer who cares about the work-life balance of its employees You are interested?If you want to apply directly, you can send us your CV by email or send us your data about the offered online application. When applying online, you can upload your CV after entering your contact details. This only takes 1 minute.",
+        "de": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung.Ab sofort suchen wir für unsere Kunden einen/eineSanitärinstallateur EFZ (m/w/d) \n• Ihre Aufgaben:Installation und Wartung von Sanitäranlagen in Neu- und UmbautenVerlegen von Leitungen sowie Montage von Apparaten und ArmaturenBehebung von Störungen und Durchführung von KontrollenZusammenarbeit mit Bauleitern und HandwerkernIhre Qualifikationen:Ausbildung als Sanitärinstallateur EFZSelbständige und zuverlässige ArbeitsweiseHandwerkliches Geschick und QualitätsbewusstseinTeamfähig, flexibel und belastbarDeutschkenntnisse und Führerausweis Kat. BWir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
+        "fr": "DEKRA Arbeit Group fait partie de DEKRA SE et est depuis des années l'un des fournisseurs de services au personnel les plus dynamiques d'Europe. En Suisse et dans la Principauté de Liechtenstein, les entreprises et les candidats bénéficient de services complets de personnel orientés vers le recrutement grâce à nos succursales réussies. Avec nous, vous continuez à développer votre modèle de réussite. Postulez dès maintenant et devenez membre de l'équipe DEKRA Arbeit Group! Nous attendons avec impatience votre candidature. Désormais, nous recherchons un installateur sanitaire EFZ (h/f/d) pour nos clients\n• Vos tâches: Installation et entretien d'installations sanitaires dans des installations nouvelles et converties de lignes ainsi que l'installation d'équipements et de vannesRéparation des défauts et mise en œuvre du contrôleCoopération avec les responsables de la construction et les artisansVos qualifications: Formation en tant qu'installateur sanitaire EFZ Méthodes de travail indépendantes et fiables Compétences allemandes et permis de conduire Cat. Nous vous offrons: Une activité passionnante, variée et auto-responsable dans laquelle vous pouvez exploiter votre potentielUne rémunération équitable qui correspond à votre éducation, votre âge et votre expérienceDes possibilités de développement exceptionnelles Un employeur qui se soucie de l'équilibre entre le travail et la vie personnelle de ses employés Ça t'intéresse? Si vous souhaitez postuler directement, vous pouvez nous envoyer votre CV par courriel ou nous envoyer vos données sur l'application en ligne offerte. Lorsque vous postulez en ligne, vous pouvez télécharger votre CV après avoir entré vos coordonnées. Ça ne prend qu'une minute."
+      },
+      "location": "Sevelen, Sankt Gallen",
+      "canton": "SG",
+      "url": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
+      "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T09:16:57.839Z",
+      "addressLocality": "Sevelen",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9475",
+      "streetAddress": "Sevelen",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-20T17:00:01.638Z",
+      "postedDate": "2026-12-20T17:00:01.638Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "de": [
+          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch"
+        ],
+        "it": [
+          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
+          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
+        ],
+        "en": [
+          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen",
+          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen",
+          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
+        "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
+      ],
+      "firstSeenAt": "2026-12-20T23:03:35.794Z",
+      "salaryMin": 65000,
+      "salaryMax": 95000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 65000,
+          "maxValue": 95000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-21T09:16:57.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -454,7 +454,7 @@
       "slugByLocale": {
         "it": "elettricista-installatore-come-tecnico-di-assistenza-m-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich",
         "en": "electrical-installer-as-service-technician-m-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich",
-        "de": "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch",
+        "de": "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf",
         "fr": "installation-electrique-en-tant-que-technicien-de-service-h-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -479,7 +479,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-als-servicetechniker-job-in-duebendorf/0548f298-3153-48ad-91a4-4e6dddabb689?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:55:52.811Z",
+      "crawledAt": "2026-12-24T09:16:57.838Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -501,7 +501,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf"
+          "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch"
         ],
         "it": [
           "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch",
@@ -522,21 +522,21 @@
         "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf"
       ],
       "firstSeenAt": "2026-12-20T23:03:35.793Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:55:52.811Z",
+      "validThrough": "2027-03-08T09:16:57.838Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -545,7 +545,7 @@
       "slugByLocale": {
         "it": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
         "en": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
-        "de": "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch",
+        "de": "zimmermann-m-w-d-dekra-arbeit-schweiz-ag-munchenstein",
         "fr": "zimmermann-h-f-d-dekra-arbeit-schweiz-ag-munchenstein"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -570,7 +570,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:55:52.810Z",
+      "crawledAt": "2026-12-24T09:16:57.836Z",
       "addressLocality": "Münchenstein",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -592,7 +592,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "zimmermann-m-w-d-dekra-arbeit-schweiz-ag-munchenstein"
+          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
         ],
         "it": [
           "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
@@ -605,25 +605,24 @@
         ]
       },
       "previousSlugs": [
-        "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch",
-        "zimmermann-m-w-d-dekra-arbeit-schweiz-ag-munchenstein"
+        "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
       ],
       "firstSeenAt": "2026-12-20T23:03:35.791Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T21:55:52.810Z",
+      "validThrough": "2027-03-13T09:16:57.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -632,7 +631,7 @@
       "slugByLocale": {
         "it": "specialista-per-la-commissione-e-l-assemblea-ingegneria-meccanica-m-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen",
         "en": "commissioning-assembly-specialist-mechanical-engineering-m-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen",
-        "de": "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
+        "de": "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-dekra-arbeit-schweiz-ag-buchs",
         "fr": "specialiste-de-la-mise-en-service-et-de-l-assemblage-genie-mecanique-h-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -657,7 +656,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/inbetriebnahme-montage-spezialist-maschinenbau-job-in-buchs/02f71f51-a5e8-4e81-bfa4-b370120f15c8?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:55:52.807Z",
+      "crawledAt": "2026-12-24T09:16:57.832Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -679,7 +678,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-dekra-arbeit-schweiz-ag-buchs"
+          "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch"
         ],
         "it": [
           "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
@@ -698,25 +697,24 @@
         "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
         "specialista-per-la-commissione-e-l-assemblea-ingegneria-meccanica-m-f-d-dekra-arbeit-schweiz-ag-buchs",
         "commissioning-assembly-specialist-mechanical-engineering-m-f-d-dekra-arbeit-schweiz-ag-buchs",
-        "specialiste-de-la-mise-en-service-et-de-l-assemblage-genie-mecanique-h-f-d-dekra-arbeit-schweiz-ag-buchs",
-        "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-dekra-arbeit-schweiz-ag-buchs"
+        "specialiste-de-la-mise-en-service-et-de-l-assemblage-genie-mecanique-h-f-d-dekra-arbeit-schweiz-ag-buchs"
       ],
       "firstSeenAt": "2026-12-20T23:03:35.787Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:55:52.807Z",
+      "validThrough": "2027-03-12T09:16:57.832Z",
       "validThroughSource": "last-observed-window"
     }
   ]

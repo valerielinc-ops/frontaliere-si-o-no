@@ -21,9 +21,11 @@ describe('read-only pages do not load the Firestore client', () => {
 
   it('the exchange rate and the byline reads go over REST', () => {
     const rate = read('services/exchangeRateService.ts');
-    const body = rate.slice(rate.indexOf('async function getFirestoreRate'), rate.indexOf('// Cache Firestore write permission failures'));
+    const body = rate.slice(rate.indexOf('async function getFirestoreRate'), rate.indexOf('// ─── Live rate'));
     expect(body).toContain("readPublicDocument('config/exchange_rate')");
     expect(body).not.toContain("import('firebase/firestore')");
+    // The shared rate is stored by the getExchangeRate function: the browser only reads.
+    expect(rate).not.toMatch(/\b(setDoc|addDoc|updateDoc)\b/);
     const authors = read('services/authorProfileService.ts');
     expect(authors).toContain('readPublicDocument(`article_author_overrides/${articleId}`)');
     expect(authors).toContain('readPublicDocument(`author_profiles/${slug}`)');

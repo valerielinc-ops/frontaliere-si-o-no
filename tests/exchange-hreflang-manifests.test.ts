@@ -730,7 +730,8 @@ describe('deploy.yml hreflang manifest exchange', () => {
 
   it('keeps enough of the job after the barrier for the slowest leg', () => {
     const jobMs = YAML.parse(raw).jobs['build-locale']['timeout-minutes'] * MINUTE;
-    const postBarrierOfItMs = 76 * MINUTE;
+    // Above the 26 minutes measured at most since publishing left this job.
+    const postBarrierOfItMs = 30 * MINUTE;
     expect(BARRIER_JOB_ELAPSED_MS + DEFAULT_DOWNLOAD_BUDGET_MS + postBarrierOfItMs).toBeLessThan(jobMs);
   });
 

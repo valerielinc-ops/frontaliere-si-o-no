@@ -1,7 +1,7 @@
 {
   "crawlerKey": "epi-stiftung",
-  "assembledAt": "2026-12-23T22:02:05.855Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:14:59.226Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "epi-stiftung-3ab3568d869e",
@@ -35,7 +35,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/dipl-pflegefachfrau-pflegefachmann-hf-fh/d2935dae-e90f-4659-8d48-5241a8b6ad11",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.261Z",
+      "crawledAt": "2026-12-24T10:12:10.676Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -64,7 +64,7 @@
         ]
       },
       "firstSeenAt": "2026-09-09T23:05:25.940Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -72,13 +72,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:56:55.261Z",
+      "validThrough": "2027-03-02T10:12:10.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +113,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/teamleiterin-teamleiter-wohngruppen-mit-komplexem-herausforderndem-verhalten/5e845166-b3d7-4a8f-8eb3-27da01ebfc13",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.259Z",
+      "crawledAt": "2026-12-24T10:12:10.674Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -216,7 +216,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "team-leader-living-groups-with-complex-challenging-behavior-schweizerische-epilepsie-stiftung-epi-zurich-a594e7ca",
           "teamleiterin-teamleiter-wohngruppen-mit-komplexem-herausforderndem-verhalten-epi-stiftung-9f4be415",
           "team-leader-living-groups-with-complex-challenging-behavior-schweizerische-epilepsie-stiftung-epi-zurich-33cdfb32",
           "teamleiterin-teamleiter-wohngruppen-mit-komplexem-herausforderndem-verhalten-epi-stiftung-f519797f",
@@ -235,7 +234,8 @@
           "team-leader-living-groups-with-complex-challenging-behavior-schweizerische-epilepsie-stiftung-epi-zurich-bc5d51b4",
           "teamleiterin-teamleiter-wohngruppen-mit-komplexem-herausforderndem-verhalten-epi-stiftung-9741245c",
           "team-leader-living-groups-with-complex-challenging-behavior-schweizerische-epilepsie-stiftung-epi-zurich-7e5357aa",
-          "teamleiterin-teamleiter-wohngruppen-mit-komplexem-herausforderndem-verhalten-epi-stiftung-32513320"
+          "teamleiterin-teamleiter-wohngruppen-mit-komplexem-herausforderndem-verhalten-epi-stiftung-32513320",
+          "team-leader-living-groups-with-complex-challenging-behavior-schweizerische-epilepsie-stiftung-epi-zurich-a594e7ca"
         ],
         "en": [
           "team-leader-living-groups-with-complex-challenging-behavior-schweizerische-epilepsie-stiftung-epi-zurich-afd6e2",
@@ -251,21 +251,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:22:00.356Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 90500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 90500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:56:55.259Z",
+      "validThrough": "2027-03-04T10:12:10.674Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +300,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/praktikantinnen-praktikanten-tagesstaetten/9f1602e3-6be1-4293-80ac-8f8a8102d620",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.257Z",
+      "crawledAt": "2026-12-24T10:12:10.671Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -371,7 +371,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:56:55.257Z",
+      "validThrough": "2027-03-04T10:12:10.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/fachspezialistin-fachspezialist-rechnungswesen/e0b4b313-a9fc-4b49-a671-94138aea0cc0",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.254Z",
+      "crawledAt": "2026-12-24T10:12:10.669Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -441,7 +441,7 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:24:25.998Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -449,13 +449,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T21:56:55.254Z",
+      "validThrough": "2027-02-23T10:12:10.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -489,7 +489,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/fachfrau-fachmann-gesundheit-efz/ba333a98-8940-4c63-894c-b90f9170d9ce",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.252Z",
+      "crawledAt": "2026-12-24T10:12:10.667Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -528,7 +528,7 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:17:18.659Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -536,13 +536,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:56:55.252Z",
+      "validThrough": "2027-03-08T10:12:10.667Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -577,7 +577,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/mitarbeiterin-mitarbeiter-reinigung-allrounder/461f5a44-4c5f-426a-87c1-e1ac87b87e38",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.250Z",
+      "crawledAt": "2026-12-24T10:12:10.665Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -618,7 +618,7 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:01:25.188Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -626,13 +626,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:56:55.250Z",
+      "validThrough": "2027-03-08T10:12:10.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -666,7 +666,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/lehrstelle-als-assistent-in-gesundheit-und-soziales-ags-eba/8abdf00f-cc48-4c41-b753-818630829466",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.248Z",
+      "crawledAt": "2026-12-24T10:12:10.663Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -717,7 +717,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:56:55.248Z",
+      "validThrough": "2027-03-08T10:12:10.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -752,7 +752,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/lehrstelle-als-fachmann-frau-betreuung-fabe-efz-menschen-mit-beeintraechtigung/38845911-c7cf-4584-8252-42008f4ba695",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.246Z",
+      "crawledAt": "2026-12-24T10:12:10.660Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -803,7 +803,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:56:55.246Z",
+      "validThrough": "2027-03-08T10:12:10.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -838,7 +838,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/lehrstelle-als-fachmann-frau-gesundheit-fage-efz/52c7a18e-9e30-4936-93f0-6d734bbc7c94",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.244Z",
+      "crawledAt": "2026-12-24T10:12:10.658Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -887,7 +887,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:56:55.244Z",
+      "validThrough": "2027-03-08T10:12:10.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -922,7 +922,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/studium-dipl-pflegefachfrau-mann-hf-im-epi-wohnwerk/7e800cc4-037c-4448-9af4-c408cd7b7216",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.238Z",
+      "crawledAt": "2026-12-24T10:12:10.656Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -959,7 +959,7 @@
         ]
       },
       "firstSeenAt": "2026-09-11T13:36:03.221Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -967,13 +967,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:56:55.238Z",
+      "validThrough": "2027-03-10T10:12:10.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1008,7 +1008,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/fachstelle-agogik-jobsharing-moeglich/6d9fb551-3cf4-4c8d-9efc-42700af15f9a",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.236Z",
+      "crawledAt": "2026-12-24T10:12:10.654Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1037,7 +1037,7 @@
         ]
       },
       "firstSeenAt": "2026-10-27T09:37:07.807Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1045,13 +1045,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:56:55.236Z",
+      "validThrough": "2027-03-10T10:12:10.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1086,7 +1086,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/fachmitarbeiterin-fachmitarbeiter-agogik-bereich-arbeiten/6239ac77-746c-4783-92dd-80eb05e1df66",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.234Z",
+      "crawledAt": "2026-12-24T10:12:10.649Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1115,7 +1115,7 @@
         ]
       },
       "firstSeenAt": "2026-07-16T23:05:27.963Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1123,13 +1123,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:56:55.234Z",
+      "validThrough": "2027-03-09T10:12:10.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1164,7 +1164,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/fachperson-nachtdienst/9a008e1e-4d67-4d78-a522-aeaf822c6471",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.231Z",
+      "crawledAt": "2026-12-24T10:12:10.647Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1201,7 +1201,7 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:24:49.743Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1209,13 +1209,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T21:56:55.231Z",
+      "validThrough": "2027-03-16T10:12:10.647Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1249,7 +1249,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/junior-chefin-chef-de-service-epi-park-restaurant/e63ee6ad-d1fc-48bd-a91c-f3b77aa94ce7",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.229Z",
+      "crawledAt": "2026-12-24T10:12:10.645Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1286,21 +1286,21 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:28:57.825Z",
-      "salaryMin": 82000,
-      "salaryMax": 114500,
+      "salaryMin": 78500,
+      "salaryMax": 111500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82000,
-          "maxValue": 114500,
+          "minValue": 78500,
+          "maxValue": 111500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:56:55.229Z",
+      "validThrough": "2027-03-07T10:12:10.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1335,7 +1335,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/teamleiterin-teamleiter-tagesstaetten-kreativatelier-und-seniorenclub/e632231f-4ecb-43ca-b846-6ad75aac655b",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.227Z",
+      "crawledAt": "2026-12-24T10:12:10.642Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1372,21 +1372,21 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:34:25.483Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:56:55.227Z",
+      "validThrough": "2027-03-02T10:12:10.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1421,7 +1421,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/fachspezialistin-fachspezialist-fall-und-leistungsmanagement-bewohnendenadministration/e876d9ce-6cf0-4d9a-9cc6-0125b8f75bb3",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.224Z",
+      "crawledAt": "2026-12-24T10:12:10.640Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1468,7 +1468,7 @@
         ]
       },
       "firstSeenAt": "2026-12-22T22:11:44.419Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1476,22 +1476,22 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:56:55.224Z",
+      "validThrough": "2027-03-22T10:12:10.640Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "epi-stiftung-41bc76eaf936",
       "slug": "ict-application-manager-application-manager-schweizerische-epilepsie-stiftung-epi-zurich",
       "slugByLocale": {
-        "de": "ict-applikationsverantwortliche-applikationsverantwortlicher-epi-stiftung-zurich",
         "it": "ict-application-manager-application-manager-schweizerische-epilepsie-stiftung-epi-zurich",
         "en": "ict-applikationsverantwortliche-applikationsverantwortlicher-epi-stiftung-zurich",
+        "de": "ict-applikationsverantwortliche-applikationsverantwortlicher-epi-stiftung-zurich",
         "fr": "ict-applikationsverantwortliche-applikationsverantwortlicher-epi-stiftung-zurich"
       },
       "company": "Schweizerische Epilepsie-Stiftung (EPI)",
@@ -1499,16 +1499,16 @@
       "companyDomain": "epi.ch",
       "title": "ICT-Applikationsverantwortliche / Applikationsverantwortlicher",
       "titleByLocale": {
-        "de": "ICT-Applikationsverantwortliche / Applikationsverantwortlicher",
         "it": "ICT application manager / application manager",
         "en": "ICT application manager / application manager",
+        "de": "ICT-Applikationsverantwortliche / Applikationsverantwortlicher",
         "fr": "Gestionnaire d'applications TIC / Gestionnaire d'applications"
       },
       "description": "## Der vielfältige Tag\n• Sie stellen als dritte Kraft im Applikationsteam den zuverlässigen Betrieb und das Lifecycle Management von Fachapplikationen und digitalen Services sicher.\n• Sie analysieren Anforderungen und Geschäftsprozesse, erkennen Verbesserungspotenzial und entwickeln gemeinsam mit unseren Fachbereichen praktikable Lösungen.\n• Sie vereinfachen und automatisieren Prozesse mit bestehenden Werkzeugen und geeigneten Technologien wie die Microsoft Power Platform, Workflow- und Integrationslösungen, immer mit Blick auf wirtschaftlichen Nutzen und Nachhaltigkeit.\n• Sie betreuen und optimieren Schnittstellen zwischen unseren Geschäftsapplikationen und wirken am Aufbau einer neuen Integrationsplattform und Lösungsarchitektur mit.\n• Sie verantworten die operativen Aufgaben im Identity & Access Management und entwickeln Rollen-, Berechtigungs- und Benutzerprozesse gemeinsam mit den beteiligten Fachstellen weiter.\n• Sie koordinieren interne Kundinnen und Kunden, ICT-Teams und externe Partner, klären Prioritäten und schaffen tragfähige Entscheidungsgrundlagen. Auch bei unterschiedlichen Erwartungen und begrenzten Ressourcen behalten Sie das Ziel im Auge.\n• Sie begleiten Projekte von der Anforderung über die Umsetzung bis zur Einführung und sorgen mit Dokumentation, Schulung und Wissenstransfer dafür, dass die Lösungen im Alltag bestehen.\n\n## Ihre vielfältigen Talente\n• Sie verfügen über eine abgeschlossene Informatikausbildung (EFZ oder vergleichbar) oder eine höhere Fachausbildung (HF/FH) in Informatik, Wirtschaftsinformatik oder verwandte Qualifikation.\n• Sie bringen mehrere Jahre einschlägige ICT-Berufserfahrung mit – idealerweise im Applikationsmanagement, in der Systemintegration oder in der Digitalisierung von Geschäftsprozessen.\n• Sie kennen Microsoft 365 und Workflow-Lösungen und bringen Praxis mit der Microsoft Power Platform, insbesondere Power Automate, sowie IAM- oder Integrationslösungen mit. Erfahrungen mit UiPath sind ein Plus.\n• Sie verstehen Geschäftsprozesse und können aus Anforderungen realistische, verständliche und umsetzbare Lösungen entwickeln.\n• Sie können Menschen für Veränderungen gewinnen und bleiben auch bei Widerständen konstruktiv und beharrlich.\n• Sie arbeiten strukturiert und verantwortungsbewusst – insbesondere im Umgang mit Berechtigungen, sensiblen Daten und geschäftskritischen Anwendungen in einem regulierten Umfeld.\n• Sie kennen gängige Projektmethoden und ITSM-Werkzeuge und kommunizieren stilsicher auf Deutsch (C1) sowie sicher auf Englisch (B2).\n• Eine Aufgabe mit Substanz: Sie verbinden operative Verantwortung mit der Möglichkeit, Anwendungen und Prozesse langfristig weiterzuentwickeln.\n• Ein verlässliches Umfeld: Sie arbeiten in einer etablierten Organisation mit vielfältigen Aufgaben, langfristiger Perspektive und einem gesellschaftlich wichtigen Auftrag.\n• Gestaltungsmöglichkeiten mit Bodenhaftung: Gute Ideen sind willkommen. Entscheidend sind nachvollziehbarer Nutzen, sorgfältige Umsetzung und tragfähige Lösungen für den Betrieb.\n• Ein kollegiales Team: Sie arbeiten mit engagierten ICT-Fachpersonen, unterschiedlichen Fachbereichen und externen Spezialisten zusammen.\n• Fachliche Weiterentwicklung: Wir unterstützen Ihre persönliche und berufliche Entwicklung durch gezielte Fort- und Weiterbildung.\n• Faire Anstellungsbedingungen: Transparente Besoldung auf Basis der kantonalen Lohntabelle, fünf Wochen Ferien (ab dem 50. Altersjahr sechs Wochen) und eine eigene Pensionskasse mit einem Arbeitgeberanteil von 60 %.\n• Weitere Vorteile: Personalwohnungen, Parkplätze, verschiedene Vergünstigungen und ein attraktives EPI Park Restaurant mit herrlicher Aussicht auf den Zürichsee.\n\n## Wir suchen per 1. Februar 2027 oder nach Vereinbarung, eine engagierte Persönlichkeit mit ausgeprägter Dienstleistungsorientierung als\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nDienstleister für Dienstleister\nAls Team arbeiten wir interprofessionell zusammen und erbringen unsere Dienstleistungen auf hohem Niveau.\nAusgeglichen weiterkommen\nDie täglichen Herausforderungen gelingen uns Dank einer guten Balance zwischen Arbeit und Freizeit.\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI Stiftung\nDie Schweizerische Epilepsie-Stiftung (EPI) ist ein Mehrspartenunternehmen. Sie umfasst das EPI WohnWerk, die Oberstufenschule Lengg, die Schenkung Dapples, ein Seminarzentrum mit Restaurant und die EPI Zentralen Dienste. Ausserdem bildet die Schweizerische Epilepsie-Stiftung gemeinsam mit einer anderen Stiftung die Trägerschaft der Klinik Lengg AG, mit je einer Klinik für Epileptologie und Neurorehabilitation. Rund 1000 Mitarbeitende setzen sich für diese sozialen Aufgaben ein. Das Areal liegt am Stadtrand von Zürich, mit einer traumhaften Aussicht auf den nahegelegenen Zürichsee und die Alpen.",
       "descriptionByLocale": {
-        "de": "## Der vielfältige Tag\n• Sie stellen als dritte Kraft im Applikationsteam den zuverlässigen Betrieb und das Lifecycle Management von Fachapplikationen und digitalen Services sicher.\n• Sie analysieren Anforderungen und Geschäftsprozesse, erkennen Verbesserungspotenzial und entwickeln gemeinsam mit unseren Fachbereichen praktikable Lösungen.\n• Sie vereinfachen und automatisieren Prozesse mit bestehenden Werkzeugen und geeigneten Technologien wie die Microsoft Power Platform, Workflow- und Integrationslösungen, immer mit Blick auf wirtschaftlichen Nutzen und Nachhaltigkeit.\n• Sie betreuen und optimieren Schnittstellen zwischen unseren Geschäftsapplikationen und wirken am Aufbau einer neuen Integrationsplattform und Lösungsarchitektur mit.\n• Sie verantworten die operativen Aufgaben im Identity & Access Management und entwickeln Rollen-, Berechtigungs- und Benutzerprozesse gemeinsam mit den beteiligten Fachstellen weiter.\n• Sie koordinieren interne Kundinnen und Kunden, ICT-Teams und externe Partner, klären Prioritäten und schaffen tragfähige Entscheidungsgrundlagen. Auch bei unterschiedlichen Erwartungen und begrenzten Ressourcen behalten Sie das Ziel im Auge.\n• Sie begleiten Projekte von der Anforderung über die Umsetzung bis zur Einführung und sorgen mit Dokumentation, Schulung und Wissenstransfer dafür, dass die Lösungen im Alltag bestehen.\n\n## Ihre vielfältigen Talente\n• Sie verfügen über eine abgeschlossene Informatikausbildung (EFZ oder vergleichbar) oder eine höhere Fachausbildung (HF/FH) in Informatik, Wirtschaftsinformatik oder verwandte Qualifikation.\n• Sie bringen mehrere Jahre einschlägige ICT-Berufserfahrung mit – idealerweise im Applikationsmanagement, in der Systemintegration oder in der Digitalisierung von Geschäftsprozessen.\n• Sie kennen Microsoft 365 und Workflow-Lösungen und bringen Praxis mit der Microsoft Power Platform, insbesondere Power Automate, sowie IAM- oder Integrationslösungen mit. Erfahrungen mit UiPath sind ein Plus.\n• Sie verstehen Geschäftsprozesse und können aus Anforderungen realistische, verständliche und umsetzbare Lösungen entwickeln.\n• Sie können Menschen für Veränderungen gewinnen und bleiben auch bei Widerständen konstruktiv und beharrlich.\n• Sie arbeiten strukturiert und verantwortungsbewusst – insbesondere im Umgang mit Berechtigungen, sensiblen Daten und geschäftskritischen Anwendungen in einem regulierten Umfeld.\n• Sie kennen gängige Projektmethoden und ITSM-Werkzeuge und kommunizieren stilsicher auf Deutsch (C1) sowie sicher auf Englisch (B2).\n• Eine Aufgabe mit Substanz: Sie verbinden operative Verantwortung mit der Möglichkeit, Anwendungen und Prozesse langfristig weiterzuentwickeln.\n• Ein verlässliches Umfeld: Sie arbeiten in einer etablierten Organisation mit vielfältigen Aufgaben, langfristiger Perspektive und einem gesellschaftlich wichtigen Auftrag.\n• Gestaltungsmöglichkeiten mit Bodenhaftung: Gute Ideen sind willkommen. Entscheidend sind nachvollziehbarer Nutzen, sorgfältige Umsetzung und tragfähige Lösungen für den Betrieb.\n• Ein kollegiales Team: Sie arbeiten mit engagierten ICT-Fachpersonen, unterschiedlichen Fachbereichen und externen Spezialisten zusammen.\n• Fachliche Weiterentwicklung: Wir unterstützen Ihre persönliche und berufliche Entwicklung durch gezielte Fort- und Weiterbildung.\n• Faire Anstellungsbedingungen: Transparente Besoldung auf Basis der kantonalen Lohntabelle, fünf Wochen Ferien (ab dem 50. Altersjahr sechs Wochen) und eine eigene Pensionskasse mit einem Arbeitgeberanteil von 60 %.\n• Weitere Vorteile: Personalwohnungen, Parkplätze, verschiedene Vergünstigungen und ein attraktives EPI Park Restaurant mit herrlicher Aussicht auf den Zürichsee.\n\n## Wir suchen per 1. Februar 2027 oder nach Vereinbarung, eine engagierte Persönlichkeit mit ausgeprägter Dienstleistungsorientierung als\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nDienstleister für Dienstleister\nAls Team arbeiten wir interprofessionell zusammen und erbringen unsere Dienstleistungen auf hohem Niveau.\nAusgeglichen weiterkommen\nDie täglichen Herausforderungen gelingen uns Dank einer guten Balance zwischen Arbeit und Freizeit.\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI Stiftung\nDie Schweizerische Epilepsie-Stiftung (EPI) ist ein Mehrspartenunternehmen. Sie umfasst das EPI WohnWerk, die Oberstufenschule Lengg, die Schenkung Dapples, ein Seminarzentrum mit Restaurant und die EPI Zentralen Dienste. Ausserdem bildet die Schweizerische Epilepsie-Stiftung gemeinsam mit einer anderen Stiftung die Trägerschaft der Klinik Lengg AG, mit je einer Klinik für Epileptologie und Neurorehabilitation. Rund 1000 Mitarbeitende setzen sich für diese sozialen Aufgaben ein. Das Areal liegt am Stadtrand von Zürich, mit einer traumhaften Aussicht auf den nahegelegenen Zürichsee und die Alpen.",
         "it": "## Il Giorno Multifaccettato\n• Come terzo membro del team di applicazione, garantiscono il funzionamento affidabile e la gestione del ciclo di vita di applicazioni specialistiche e servizi digitali.\n• Analizzerai i requisiti e i processi aziendali, identificherai il potenziale di miglioramento e svilupperai soluzioni pratiche insieme alle nostre aree specializzate.\n• Semplificano e automatizzano i processi con strumenti esistenti e tecnologie adatte come la piattaforma Microsoft Power, il flusso di lavoro e le soluzioni di integrazione, sempre in vista dei benefici economici e della sostenibilità.\n• Si occupano e ottimizzano le interfacce tra le nostre applicazioni aziendali e aiutano a costruire una nuova piattaforma di integrazione e un'architettura di soluzioni.\n• L'utente è responsabile dei compiti operativi in Identity & Access Management e sviluppa processi di ruolo, autorizzazione e utente insieme ai dipartimenti specializzati coinvolti.\n• Coordinano clienti interni, team ICT e partner esterni, chiariscono le priorità e creano una base sostenibile per il processo decisionale. Anche con diverse aspettative e risorse limitate, tenere a mente l'obiettivo.\n• Essi accompagnano progetti dai requisiti per l'attuazione all'introduzione e assicurano con documentazione, formazione e trasferimento di conoscenze che le soluzioni esistono nella vita quotidiana.\n\n## I loro diversi talenti\n• Hanno completato la formazione informatica (EFZ o equivalente) o una formazione specialistica superiore (HF/FH) in informatica, informatica aziendale o qualifiche correlate.\n• Porti diversi anni di esperienza professionale ICT rilevante – idealmente nella gestione delle applicazioni, integrazione del sistema o la digitalizzazione dei processi aziendali.\n• Hai familiarità con Microsoft 365 e soluzioni di flusso di lavoro e portare pratica con Microsoft Power Platform, in particolare Power Automate, così come IAM o soluzioni di integrazione. L'esperienza con UiPath è un vantaggio.\n• Essi comprendono i processi aziendali e possono sviluppare soluzioni realistiche, comprensibili e fattibili dai requisiti.\n• Possono vincere le persone per il cambiamento e rimanere costruttivi e persistenti anche in caso di resistenza.\n• Lavorano in modo strutturato e responsabile – soprattutto quando si tratta di autorizzazioni, dati sensibili e applicazioni mission-critical in un ambiente regolamentato.\n• Hanno familiarità con i metodi di progetto comuni e gli strumenti ITSM e comunicano con stile in tedesco (C1) e in modo sicuro in inglese (B2).\n• Un compito con la sostanza: combinano la responsabilità operativa con la possibilità di sviluppare applicazioni e processi a lungo termine.\n• Un ambiente affidabile: Lei lavora in un'organizzazione consolidata con compiti diversi, prospettive a lungo termine e un compito socialmente importante.\n• Opzioni di progettazione con adesione a terra: Buone idee sono i benvenuti. Cruciale sono vantaggi comprensibili, implementazione attenta e soluzioni valide per le operazioni.\n• Un team collaborativo: Lei lavora con specialisti ICT dedicati, diverse aree specialistiche e specialisti esterni.\n• Sviluppo professionale: Sosteniamo il vostro sviluppo personale e professionale attraverso un'ulteriore formazione e formazione mirati.\n• Condizioni di lavoro eque: salario trasparente basato sulla scala salariale cantonale, cinque settimane di ferie (sei settimane dall'età di 50 anni) e un proprio fondo pensionistico con una quota di datore di lavoro del 60%.\n• Ulteriori vantaggi: appartamenti per il personale, posti auto, vari sconti e un attraente EPI Park Restaurant con una splendida vista sul Lago di Zurigo.\n\n## Entro il 1o febbraio 2027 o d'accordo, stiamo cercando una persona impegnata con un orientamento di servizio forte come\nDiverse relazioni\nRapporti a lungo termine diversi come il nostro lavoro stesso\nFornitori di servizi\nCome team, lavoriamo insieme in modo interprofessionale e forniamo i nostri servizi ad alto livello.\nAndare avanti in modo equilibrato\nLe sfide quotidiane che riusciamo grazie ad un buon equilibrio tra lavoro e tempo libero.\nPiù di una bella\nUn bel posto di lavoro - anche grazie alle migliori condizioni di lavoro\nIl Giorno Multifaccettato\nI loro diversi talenti\nLa nostra offerta diversificata\n\n## Fondazione EPI\nLa Swiss Epilepsy Foundation (EPI) è una società multisettore. Include l'EPI WohnWerk, il Lengg High School, la donazione Dapples, un centro seminari con ristorante e i servizi centrali EPI. Inoltre, la Fondazione svizzera per l'epilessia insieme ad un'altra fondazione costituisce la sponsorizzazione di Klinik Lengg AG, ognuna con una clinica per l'epilessologia e la neuroriabilitazione. Circa 1000 dipendenti sono impegnati a questi compiti sociali. La zona si trova alla periferia di Zurigo, con una fantastica vista sul vicino Lago di Zurigo e sulle Alpi.",
         "en": "## The Multifaceted Day\n• As the third member of the application team, they ensure the reliable operation and lifecycle management of specialist applications and digital services.\n• You will analyze requirements and business processes, identify potential for improvement and develop practical solutions together with our specialist areas.\n• They simplify and automate processes with existing tools and suitable technologies such as the Microsoft Power Platform, workflow and integration solutions, always with a view to economic benefits and sustainability.\n• They look after and optimize interfaces between our business applications and help build a new integration platform and solution architecture.\n• You are responsible for the operational tasks in Identity & Access Management and develop role, authorization and user processes together with the specialist departments involved.\n• They coordinate internal customers, ICT teams and external partners, clarify priorities and create a sustainable basis for decision-making. Even with different expectations and limited resources, keep the goal in mind.\n• They accompany projects from the requirements to the implementation to the introduction and ensure with documentation, training and knowledge transfer that the solutions exist in everyday life.\n\n## Their diverse talents\n• They have completed computer science training (EFZ or equivalent) or higher specialist training (HF/FH) in computer science, business informatics or related qualifications.\n• You bring several years of relevant ICT professional experience – ideally in application management, system integration or the digitization of business processes.\n• You are familiar with Microsoft 365 and workflow solutions and bring practice with the Microsoft Power Platform, especially Power Automate, as well as IAM or integration solutions. Experience with UiPath is a plus.\n• They understand business processes and can develop realistic, understandable and feasible solutions from requirements.\n• They can win people over for change and remain constructive and persistent even in the case of resistance.\n• They work in a structured and responsible manner – especially when dealing with authorizations, sensitive data and mission-critical applications in a regulated environment.\n• They are familiar with common project methods and ITSM tools and communicate stylishly in German (C1) and securely in English (B2).\n• A task with substance: They combine operational responsibility with the possibility of developing applications and processes in the long term.\n• A reliable environment: You work in an established organization with diverse tasks, long-term perspectives and a socially important task.\n• Design options with ground adhesion: Good ideas are welcome. Crucial are comprehensible benefits, careful implementation and viable solutions for operations.\n• A collaborative team: You work with dedicated ICT specialists, different specialist areas and external specialists.\n• Professional development: We support your personal and professional development through targeted further education and training.\n• Fair employment conditions: Transparent salary based on the cantonal pay scale, five weeks of holidays (six weeks from the age of 50) and an own pension fund with an employer share of 60%.\n• Further advantages: staff apartments, parking spaces, various discounts and an attractive EPI Park Restaurant with a wonderful view of Lake Zurich.\n\n## By 1 February 2027 or by agreement, we are looking for a committed person with a strong service orientation as\nDiverse relationships\nLong-term relationships as diverse as our work itself\nService providers\nAs a team, we work together interprofessionally and provide our services at a high level.\nMoving forward in a balanced way\nThe daily challenges we succeed thanks to a good balance between work and leisure time.\nMore than just beautiful\nA beautiful place to work - also thanks to the best working conditions\nThe Multifaceted Day\nTheir diverse talents\nOur diverse offer\n\n## EPI Foundation\nThe Swiss Epilepsy Foundation (EPI) is a multi-sector company. It includes the EPI WohnWerk, the Lengg High School, the donation Dapples, a seminar center with restaurant and the EPI Central Services. In addition, the Swiss Epilepsy Foundation together with another foundation forms the sponsorship of Klinik Lengg AG, each with a clinic for epileptology and neurorehabilitation. Around 1000 employees are committed to these social tasks. The area is located on the outskirts of Zurich, with a fantastic view of the nearby Lake Zurich and the Alps.",
+        "de": "## Der vielfältige Tag\n• Sie stellen als dritte Kraft im Applikationsteam den zuverlässigen Betrieb und das Lifecycle Management von Fachapplikationen und digitalen Services sicher.\n• Sie analysieren Anforderungen und Geschäftsprozesse, erkennen Verbesserungspotenzial und entwickeln gemeinsam mit unseren Fachbereichen praktikable Lösungen.\n• Sie vereinfachen und automatisieren Prozesse mit bestehenden Werkzeugen und geeigneten Technologien wie die Microsoft Power Platform, Workflow- und Integrationslösungen, immer mit Blick auf wirtschaftlichen Nutzen und Nachhaltigkeit.\n• Sie betreuen und optimieren Schnittstellen zwischen unseren Geschäftsapplikationen und wirken am Aufbau einer neuen Integrationsplattform und Lösungsarchitektur mit.\n• Sie verantworten die operativen Aufgaben im Identity & Access Management und entwickeln Rollen-, Berechtigungs- und Benutzerprozesse gemeinsam mit den beteiligten Fachstellen weiter.\n• Sie koordinieren interne Kundinnen und Kunden, ICT-Teams und externe Partner, klären Prioritäten und schaffen tragfähige Entscheidungsgrundlagen. Auch bei unterschiedlichen Erwartungen und begrenzten Ressourcen behalten Sie das Ziel im Auge.\n• Sie begleiten Projekte von der Anforderung über die Umsetzung bis zur Einführung und sorgen mit Dokumentation, Schulung und Wissenstransfer dafür, dass die Lösungen im Alltag bestehen.\n\n## Ihre vielfältigen Talente\n• Sie verfügen über eine abgeschlossene Informatikausbildung (EFZ oder vergleichbar) oder eine höhere Fachausbildung (HF/FH) in Informatik, Wirtschaftsinformatik oder verwandte Qualifikation.\n• Sie bringen mehrere Jahre einschlägige ICT-Berufserfahrung mit – idealerweise im Applikationsmanagement, in der Systemintegration oder in der Digitalisierung von Geschäftsprozessen.\n• Sie kennen Microsoft 365 und Workflow-Lösungen und bringen Praxis mit der Microsoft Power Platform, insbesondere Power Automate, sowie IAM- oder Integrationslösungen mit. Erfahrungen mit UiPath sind ein Plus.\n• Sie verstehen Geschäftsprozesse und können aus Anforderungen realistische, verständliche und umsetzbare Lösungen entwickeln.\n• Sie können Menschen für Veränderungen gewinnen und bleiben auch bei Widerständen konstruktiv und beharrlich.\n• Sie arbeiten strukturiert und verantwortungsbewusst – insbesondere im Umgang mit Berechtigungen, sensiblen Daten und geschäftskritischen Anwendungen in einem regulierten Umfeld.\n• Sie kennen gängige Projektmethoden und ITSM-Werkzeuge und kommunizieren stilsicher auf Deutsch (C1) sowie sicher auf Englisch (B2).\n• Eine Aufgabe mit Substanz: Sie verbinden operative Verantwortung mit der Möglichkeit, Anwendungen und Prozesse langfristig weiterzuentwickeln.\n• Ein verlässliches Umfeld: Sie arbeiten in einer etablierten Organisation mit vielfältigen Aufgaben, langfristiger Perspektive und einem gesellschaftlich wichtigen Auftrag.\n• Gestaltungsmöglichkeiten mit Bodenhaftung: Gute Ideen sind willkommen. Entscheidend sind nachvollziehbarer Nutzen, sorgfältige Umsetzung und tragfähige Lösungen für den Betrieb.\n• Ein kollegiales Team: Sie arbeiten mit engagierten ICT-Fachpersonen, unterschiedlichen Fachbereichen und externen Spezialisten zusammen.\n• Fachliche Weiterentwicklung: Wir unterstützen Ihre persönliche und berufliche Entwicklung durch gezielte Fort- und Weiterbildung.\n• Faire Anstellungsbedingungen: Transparente Besoldung auf Basis der kantonalen Lohntabelle, fünf Wochen Ferien (ab dem 50. Altersjahr sechs Wochen) und eine eigene Pensionskasse mit einem Arbeitgeberanteil von 60 %.\n• Weitere Vorteile: Personalwohnungen, Parkplätze, verschiedene Vergünstigungen und ein attraktives EPI Park Restaurant mit herrlicher Aussicht auf den Zürichsee.\n\n## Wir suchen per 1. Februar 2027 oder nach Vereinbarung, eine engagierte Persönlichkeit mit ausgeprägter Dienstleistungsorientierung als\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nDienstleister für Dienstleister\nAls Team arbeiten wir interprofessionell zusammen und erbringen unsere Dienstleistungen auf hohem Niveau.\nAusgeglichen weiterkommen\nDie täglichen Herausforderungen gelingen uns Dank einer guten Balance zwischen Arbeit und Freizeit.\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI Stiftung\nDie Schweizerische Epilepsie-Stiftung (EPI) ist ein Mehrspartenunternehmen. Sie umfasst das EPI WohnWerk, die Oberstufenschule Lengg, die Schenkung Dapples, ein Seminarzentrum mit Restaurant und die EPI Zentralen Dienste. Ausserdem bildet die Schweizerische Epilepsie-Stiftung gemeinsam mit einer anderen Stiftung die Trägerschaft der Klinik Lengg AG, mit je einer Klinik für Epileptologie und Neurorehabilitation. Rund 1000 Mitarbeitende setzen sich für diese sozialen Aufgaben ein. Das Areal liegt am Stadtrand von Zürich, mit einer traumhaften Aussicht auf den nahegelegenen Zürichsee und die Alpen.",
         "fr": "## La journée multiforme\n• En tant que troisième membre de l'équipe d'application, ils assurent le fonctionnement fiable et la gestion du cycle de vie des applications spécialisées et des services numériques.\n• Vous analyserez les exigences et les processus opérationnels, identifierez les possibilités d'amélioration et développerez des solutions pratiques avec nos domaines spécialisés.\n• Ils simplifient et automatisent les processus avec les outils existants et les technologies appropriées telles que la plate-forme d'alimentation Microsoft, les solutions de flux de travail et d'intégration, toujours en vue d'avantages économiques et de durabilité.\n• Ils s'occupent et optimisent les interfaces entre nos applications commerciales et aident à construire une nouvelle plateforme d'intégration et une nouvelle architecture de solution.\n• Vous êtes responsable des tâches opérationnelles dans Identity & Access Management et développez le rôle, l'autorisation et les processus utilisateurs en collaboration avec les départements spécialisés concernés.\n• Ils coordonnent les clients internes, les équipes TIC et les partenaires externes, clarifient les priorités et créent une base durable pour la prise de décisions. Même avec des attentes différentes et des ressources limitées, gardez l'objectif à l'esprit.\n• Ils accompagnent les projets depuis les exigences jusqu'à la mise en œuvre jusqu'à l'introduction et veillent à ce que les solutions existent dans la vie quotidienne avec la documentation, la formation et le transfert des connaissances.\n\n## Leurs talents divers\n• Ils ont suivi une formation en informatique (EFZ ou équivalent) ou une formation spécialisée supérieure (HF/FH) en informatique, en informatique commerciale ou dans des domaines connexes.\n• Vous apportez plusieurs années d'expérience professionnelle en TIC – idéalement dans la gestion des applications, l'intégration du système ou la numérisation des processus d'affaires.\n• Vous connaissez Microsoft 365 et les solutions de flux de travail et apportez des pratiques avec Microsoft Power Platform, en particulier Power Automate, ainsi que des solutions IAM ou d'intégration. L'expérience avec UiPath est un plus.\n• Ils comprennent les processus opérationnels et peuvent élaborer des solutions réalistes, compréhensibles et réalisables à partir des exigences.\n• Ils peuvent gagner les gens pour le changement et rester constructifs et persistants même en cas de résistance.\n• Ils travaillent de manière structurée et responsable, surtout lorsqu'ils traitent des autorisations, des données sensibles et des applications critiques dans un environnement réglementé.\n• Ils sont familiers avec les méthodes de projet communes et les outils ITSM et communiquent élégamment en allemand (C1) et en anglais (B2).\n• Une tâche de fond : Ils combinent la responsabilité opérationnelle et la possibilité de développer des applications et des processus à long terme.\n• Un environnement fiable : Vous travaillez dans une organisation établie avec des tâches diverses, des perspectives à long terme et une tâche socialement importante.\n• Options de conception avec adhésion au sol: Bonnes idées sont les bienvenues. Les avantages essentiels sont compréhensibles, une mise en œuvre minutieuse et des solutions viables pour les opérations.\n• Une équipe collaborative : Vous travaillez avec des spécialistes des TIC, différents domaines spécialisés et des spécialistes externes.\n• Perfectionnement professionnel : Nous soutenons votre perfectionnement personnel et professionnel grâce à une formation continue ciblée.\n• Conditions d'emploi équitables: salaire transparent basé sur l'échelle de rémunération cantonale, cinq semaines de congés (six semaines à partir de l'âge de 50 ans) et un fonds de pension propre avec une part patronale de 60%.\n• Autres avantages: appartements du personnel, places de parking, différentes réductions et un restaurant EPI Park avec une vue magnifique sur le lac de Zurich.\n\n## D'ici le 1er février 2027 ou d'ici le 1er février 2027, nous sommes à la recherche d'une personne engagée et fortement orientée vers le service.\nRelations diverses\nRelations à long terme aussi diverses que notre travail lui-même\nFournisseurs de services\nEn tant qu'équipe, nous travaillons de concert interprofessionnel et offrons nos services à un haut niveau.\nAvancer de manière équilibrée\nLes défis quotidiens que nous réussissons grâce à un bon équilibre entre le travail et les loisirs.\nPlus que juste beau\nUn bel endroit pour travailler - aussi grâce aux meilleures conditions de travail\nLa journée multiforme\nLeurs talents divers\nNotre offre diversifiée\n\n## Fondation EPI\nLa Fondation suisse de l'épilepsie (EPI) est une entreprise multisectorielle. Il comprend l'EPI WohnWerk, le lycée Lengg, le don Dapples, un centre de séminaires avec restaurant et les services centraux EPI. En outre, la Fondation suisse pour l'épilepsie et une autre fondation forment le parrainage de Klinik Lengg AG, chacune ayant une clinique d'épileptologie et de neuroréhabilitation. Environ 1000 employés sont engagés dans ces tâches sociales. Le quartier est situé à la périphérie de Zurich, avec une vue fantastique sur le lac de Zurich et les Alpes."
       },
       "location": "Zürich",
@@ -1516,7 +1516,7 @@
       "url": "https://job.swissepi.ch/offene-stellen/ict-applikationsverantwortliche-applikationsverantwortlicher/201cd1b4-4d40-4d48-aca6-152f85a9dfe7",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.221Z",
+      "crawledAt": "2026-12-24T10:12:10.637Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1535,10 +1535,25 @@
       "postingDateSource": "reported",
       "applyUrl": "https://job.swissepi.ch/offene-stellen/ict-applikationsverantwortliche-applikationsverantwortlicher/201cd1b4-4d40-4d48-aca6-152f85a9dfe7",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-applikationsverantwortliche-applikationsverantwortlicher-epi-stiftung-zurich"
+        ],
+        "en": [
+          "ict-application-manager-application-manager-schweizerische-epilepsie-stiftung-epi-zurich"
+        ],
+        "fr": [
+          "gestionnaire-d-applications-tic-gestionnaire-d-applications-schweizerische-epilepsie-stiftung-epi-zurich"
+        ]
       },
-      "salaryMin": 91500,
+      "previousSlugs": [
+        "ict-applikationsverantwortliche-applikationsverantwortlicher-epi-stiftung-zurich",
+        "ict-application-manager-application-manager-schweizerische-epilepsie-stiftung-epi-zurich",
+        "gestionnaire-d-applications-tic-gestionnaire-d-applications-schweizerische-epilepsie-stiftung-epi-zurich"
+      ],
+      "firstSeenAt": "2026-12-23T21:56:55.221Z",
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1546,28 +1561,22 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:56:55.221Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:56:55.221Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "ict-applikationsverantwortliche-applikationsverantwortlicher-epi-stiftung-zurich"
-        ]
-      }
+      "validThrough": "2027-03-23T10:12:10.637Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "epi-stiftung-2d4d26eab40d",
       "slug": "assistente-socio-sanitario-a-afc-schweizerische-epilepsie-stiftung-epi-zurich",
       "slugByLocale": {
-        "de": "fachfrau-fachmann-betreuung-efz-epi-stiftung-zurich",
         "it": "assistente-socio-sanitario-a-afc-schweizerische-epilepsie-stiftung-epi-zurich",
         "en": "specialist-professional-support-efz-schweizerische-epilepsie-stiftung-epi-zurich",
+        "de": "fachfrau-fachmann-betreuung-efz-epi-stiftung-zurich",
         "fr": "specialiste-soutien-professionnel-efz-schweizerische-epilepsie-stiftung-epi-zurich"
       },
       "company": "Schweizerische Epilepsie-Stiftung (EPI)",
@@ -1575,24 +1584,25 @@
       "companyDomain": "epi.ch",
       "title": "Fachfrau / Fachmann Betreuung EFZ",
       "titleByLocale": {
-        "de": "Fachfrau / Fachmann Betreuung EFZ",
         "it": "Assistente socio-sanitario/a AFC",
         "en": "Specialist / Professional Support EFZ",
+        "de": "Fachfrau / Fachmann Betreuung EFZ",
         "fr": "Spécialiste / Soutien professionnel EFZ"
       },
-      "description": "## Der vielfältige Tag\n• Unter Berücksichtigung der kognitiven und psychischen Beeinträchtigungen sowie teilweise herausfordernden Verhaltensweisen der Bewohnerinnen und Bewohner sorgen Sie zusammen mit ihren Kolleginnen und Kollegen für eine gute Wohnatmosphäre\n• Alltag und Freizeit werden in der Wohngruppe unter Berücksichtigung agogischer und pflegerischer Gesichtspunkte gemeinsam gestaltet\n• Die Aktivitäten gestalten Sie so, dass Sie ausreichend Zeit für die administrativen und hauswirtschaftlichen Verrichtungen haben\n• Sie unterstützen Lernende Fachfrauen/-männer Betreuung sowie Fachfrauen/-männer Gesundheit bei der Entwicklung ihrer Kompetenzen\n\n## Ihre vielfältigen Talente\n• Sie sind Fachfrau/Fachmann Betreuung EFZ und haben Erfahrung in der Arbeit mit Menschen mit unterschiedlichen Beeinträchtigungen oder sind interessiert, sich in dieses Tätigkeitsfeld einzuarbeiten\n• Sie haben Spass daran, zusammen mit den Bewohnerinnen und Bewohnern ein behagliches Zuhause zu gestalten. Dabei gelingt es Ihnen gut, die Beziehungen professionell zu gestalten\n• Gruppendynamische Herausforderungen erkennen Sie. Sie sind in der Lage diese im Sinne einer guten Wohnatmosphäre positiv zu beeinflussen\n• Lösungsorientierung, hohes Verantwortungsbewusstsein, Professionalität und eine transparente Kommunikation sind Kompetenzen, die Sie in das Team einbringen\n• Gezielte Weiterbildungen zu agogischen und pflegerischen Themen, ein internes Bildungsangebot und Förderung von externen Weiterbildungen\n• Themenspezifische Unterstützung durch interne Fachexpertinnen und -experten\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n• Berufliche Perspektiven und Unterstützung in der Laufbahnplanung\n• Eigene Pensionskasse mit einem überdurchschnittlichen Arbeitgeberanteil von 60%\n• Personalwohnungen und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\n## Für das EPI WohnWerk suchen wir per sofort oder nach Vereinbarung eine/n\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nOrganisiert und selbstbestimmt\nGut organisiert zu sein bedeutet auch, seinen Arbeitstag selbst gestalten zu können\nProfis für Profis\nWir blicken über den Tellerrand hinaus - Interprofessionalität, die bereichert\nVon Theorie zu Praxis und zurück\nBei uns fliesst das Wissen in alle Richtungen, und davon profitieren alle\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI WohnWerk\nManchmal ganz schön herausfordernd, aber nie langweilig: Im EPI WohnWerk ist kein Tag wie der andere. Denn die Menschen, die wir begleiten, haben jede und jeder ihre einzigartige Lebensgeschichte. Dank der Zusammenarbeit im interprofessionellen Team sind wir bestens aufgestellt für unseren Arbeitstag. Möchten Sie auch Teil dieses Teams sein?\nGanz schön vielfältig:\nKlicken Sie hier und erfahren Sie mehr unter\njobs.epi-wohnwerk.ch",
+      "description": "Aufgaben:\n• Unter Berücksichtigung der kognitiven und psychischen Beeinträchtigungen sowie teilweise herausfordernden Verhaltensweisen der Bewohnerinnen und Bewohner sorgen Sie zusammen mit ihren Kolleginnen und Kollegen für eine gute Wohnatmosphäre\n\n• Alltag und Freizeit werden in der Wohngruppe unter Berücksichtigung agogischer und pflegerischer Gesichtspunkte gemeinsam gestaltet\n\n• Die Aktivitäten gestalten Sie so, dass Sie ausreichend Zeit für die administrativen und hauswirtschaftlichen Verrichtungen haben\n\n• Sie unterstützen Lernende Fachfrauen/-männer Betreuung sowie Fachfrauen/-männer Gesundheit bei der Entwicklung ihrer Kompetenzen\n\nAnforderungen:\n• Sie sind Fachfrau/Fachmann Betreuung EFZ und haben Erfahrung in der Arbeit mit Menschen mit unterschiedlichen Beeinträchtigungen oder sind interessiert, sich in dieses Tätigkeitsfeld einzuarbeiten\n\n• Sie haben Spass daran, zusammen mit den Bewohnerinnen und Bewohnern ein behagliches Zuhause zu gestalten. Dabei gelingt es Ihnen gut, die Beziehungen professionell zu gestalten\n\n• Gruppendynamische Herausforderungen erkennen Sie. Sie sind in der Lage diese im Sinne einer guten Wohnatmosphäre positiv zu beeinflussen\n\n• Lösungsorientierung, hohes Verantwortungsbewusstsein, Professionalität und eine transparente Kommunikation sind Kompetenzen, die Sie in das Team einbringen\n\nWir bieten:\n• Gezielte Weiterbildungen zu agogischen und pflegerischen Themen, ein internes Bildungsangebot und Förderung von externen Weiterbildungen\n\n• Themenspezifische Unterstützung durch interne Fachexpertinnen und -experten\n\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n\n• Berufliche Perspektiven und Unterstützung in der Laufbahnplanung\n\n• Eigene Pensionskasse mit einem überdurchschnittlichen Arbeitgeberanteil von 60%\n\n• Personalwohnungen und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\nManchmal ganz schön herausfordernd, aber nie langweilig: Im EPI WohnWerk ist kein Tag wie der andere. Denn die Menschen, die wir begleiten, haben jede und jeder ihre einzigartige Lebensgeschichte. Dank der Zusammenarbeit im interprofessionellen Team sind wir bestens aufgestellt für unseren Arbeitstag. Möchten Sie auch Teil dieses Teams sein?",
       "descriptionByLocale": {
-        "de": "## Der vielfältige Tag\n• Unter Berücksichtigung der kognitiven und psychischen Beeinträchtigungen sowie teilweise herausfordernden Verhaltensweisen der Bewohnerinnen und Bewohner sorgen Sie zusammen mit ihren Kolleginnen und Kollegen für eine gute Wohnatmosphäre\n• Alltag und Freizeit werden in der Wohngruppe unter Berücksichtigung agogischer und pflegerischer Gesichtspunkte gemeinsam gestaltet\n• Die Aktivitäten gestalten Sie so, dass Sie ausreichend Zeit für die administrativen und hauswirtschaftlichen Verrichtungen haben\n• Sie unterstützen Lernende Fachfrauen/-männer Betreuung sowie Fachfrauen/-männer Gesundheit bei der Entwicklung ihrer Kompetenzen\n\n## Ihre vielfältigen Talente\n• Sie sind Fachfrau/Fachmann Betreuung EFZ und haben Erfahrung in der Arbeit mit Menschen mit unterschiedlichen Beeinträchtigungen oder sind interessiert, sich in dieses Tätigkeitsfeld einzuarbeiten\n• Sie haben Spass daran, zusammen mit den Bewohnerinnen und Bewohnern ein behagliches Zuhause zu gestalten. Dabei gelingt es Ihnen gut, die Beziehungen professionell zu gestalten\n• Gruppendynamische Herausforderungen erkennen Sie. Sie sind in der Lage diese im Sinne einer guten Wohnatmosphäre positiv zu beeinflussen\n• Lösungsorientierung, hohes Verantwortungsbewusstsein, Professionalität und eine transparente Kommunikation sind Kompetenzen, die Sie in das Team einbringen\n• Gezielte Weiterbildungen zu agogischen und pflegerischen Themen, ein internes Bildungsangebot und Förderung von externen Weiterbildungen\n• Themenspezifische Unterstützung durch interne Fachexpertinnen und -experten\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n• Berufliche Perspektiven und Unterstützung in der Laufbahnplanung\n• Eigene Pensionskasse mit einem überdurchschnittlichen Arbeitgeberanteil von 60%\n• Personalwohnungen und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\n## Für das EPI WohnWerk suchen wir per sofort oder nach Vereinbarung eine/n\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nOrganisiert und selbstbestimmt\nGut organisiert zu sein bedeutet auch, seinen Arbeitstag selbst gestalten zu können\nProfis für Profis\nWir blicken über den Tellerrand hinaus - Interprofessionalität, die bereichert\nVon Theorie zu Praxis und zurück\nBei uns fliesst das Wissen in alle Richtungen, und davon profitieren alle\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI WohnWerk\nManchmal ganz schön herausfordernd, aber nie langweilig: Im EPI WohnWerk ist kein Tag wie der andere. Denn die Menschen, die wir begleiten, haben jede und jeder ihre einzigartige Lebensgeschichte. Dank der Zusammenarbeit im interprofessionellen Team sind wir bestens aufgestellt für unseren Arbeitstag. Möchten Sie auch Teil dieses Teams sein?\nGanz schön vielfältig:\nKlicken Sie hier und erfahren Sie mehr unter\njobs.epi-wohnwerk.ch",
         "it": "## Il Giorno Multifaccettato\n• Prendendo in considerazione i disagi cognitivi e psicologici, così come a volte i comportamenti impegnativi dei residenti Insieme con i vostri colleghi per una buona atmosfera di vita\n• La vita quotidiana e il tempo libero sono progettati insieme nel gruppo residenziale tenendo conto degli aspetti agogici e di allattamento\n• Si organizzano le attività in modo tale da avere abbastanza tempo per le attività amministrative e domestiche\n• Supportano l'apprendimento professionale cura e la salute dei professionisti nello sviluppo delle loro competenze\n\n## I loro diversi talenti\n• Sei un esperto in EFZ e hai esperienza di lavoro con persone con disabilità diverse o sei interessato a familiarizzare con questo campo di attività.\n• Godono di creare una casa confortevole insieme ai residenti. Si riesce bene a rendere le relazioni professionali\n• Riconoscete le sfide dinamiche di gruppo. Siete in grado di influenzarli positivamente nel senso di una buona atmosfera vivente\n• L'orientamento della soluzione, un elevato senso di responsabilità, professionalità e comunicazione trasparente sono competenze che portate al team\n• Obiettivo di un'ulteriore formazione su temi agogici e infermieri, un'offerta educativa interna e promozione di un'ulteriore formazione esterna\n• Sostegno tematico di esperti interni\n• 5 settimane di vacanza, dal 50. Età 6 settimane\n• Prospettive di carriera e supporto per la pianificazione della carriera\n• Fondo pensionistico privato con una quota di datore di lavoro superiore alla media del 60%\n• Staff appartamenti e perks nel ristorante EPI Park, in farmacia e con mezza tassa o abbonamento generale\n\n## Per l'EPI WohnWerk, stiamo cercando un\nDiverse relazioni\nRapporti a lungo termine diversi come il nostro lavoro stesso\nOrganizzata e autodeterminata\nEssere ben organizzato significa anche essere in grado di organizzare la vostra giornata di lavoro da soli\nProfessionisti per professionisti\nGuardiamo oltre la scatola - interprofessionalità che arricchisce\nDalla teoria alla pratica e alla schiena\nCon noi, la conoscenza scorre in tutte le direzioni, e tutti ne beneficiano\nPiù di una bella\nUn bel posto di lavoro - anche grazie alle migliori condizioni di lavoro\nIl Giorno Multifaccettato\nI loro diversi talenti\nLa nostra offerta diversificata\n\n## EPI Wohnwerk\nA volte piuttosto impegnativo, ma mai noioso: A EPI WohnWerk, nessun giorno è come l'altro. Perché le persone che accompagniamo ciascuno e tutti hanno la loro storia di vita unica. Grazie alla collaborazione nel team interprofessionale, siamo ben posizionati per la nostra giornata lavorativa. Vuoi far parte di questa squadra?\nMolto variegato:\nClicca qui e scopri di più\nlavori.epi-wohnwerk.ch",
         "en": "## The Multifaceted Day\n• Taking into account the cognitive and psychological impairments as well as sometimes challenging behaviors of the residents Together with your colleagues for a good living atmosphere\n• Everyday life and leisure are designed together in the residential group taking into account agogic and nursing aspects\n• You arrange the activities in such a way that you have enough time for administrative and domestic activities\n• They support learning professionals care and professionals health in the development of their skills\n\n## Their diverse talents\n• You are an expert in EFZ and have experience working with people with different disabilities or are interested in getting familiar with this field of activity.\n• They enjoy creating a comfortable home together with the residents. You manage well to make the relationships professional\n• You recognize group dynamic challenges. You are able to positively influence them in the sense of a good living atmosphere\n• Solution orientation, a high sense of responsibility, professionalism and transparent communication are competencies that you bring to the team\n• Targeted further education on agogic and nursing topics, an internal educational offer and promotion of external further education\n• Thematic support by internal experts\n• 5 weeks of vacation, from the 50th. Age 6 weeks\n• Career prospects and career planning support\n• Own pension fund with an above-average employer share of 60%\n• Staff apartments and perks in the EPI Park Restaurant, in the pharmacy and with half-tax or general subscription\n\n## For the EPI WohnWerk, we are looking for an\nDiverse relationships\nLong-term relationships as diverse as our work itself\nOrganized and self-determined\nBeing well organized also means being able to organize your working day yourself\nProfessionals for professionals\nWe look beyond the box - interprofessionality that enriches\nFrom theory to practice and back\nWith us, knowledge flows in all directions, and everyone benefits from it\nMore than just beautiful\nA beautiful place to work - also thanks to the best working conditions\nThe Multifaceted Day\nTheir diverse talents\nOur diverse offer\n\n## EPI Wohnwerk\nSometimes quite challenging, but never boring: At EPI WohnWerk, no day is like the other. Because the people we accompany each and everyone have their unique life story. Thanks to the cooperation in the interprofessional team, we are well positioned for our working day. Do you want to be part of this team?\nVery diverse:\nClick here and find out more\njobs.epi-wohnwerk.ch",
+        "de": "Aufgaben:\n• Unter Berücksichtigung der kognitiven und psychischen Beeinträchtigungen sowie teilweise herausfordernden Verhaltensweisen der Bewohnerinnen und Bewohner sorgen Sie zusammen mit ihren Kolleginnen und Kollegen für eine gute Wohnatmosphäre\n\n• Alltag und Freizeit werden in der Wohngruppe unter Berücksichtigung agogischer und pflegerischer Gesichtspunkte gemeinsam gestaltet\n\n• Die Aktivitäten gestalten Sie so, dass Sie ausreichend Zeit für die administrativen und hauswirtschaftlichen Verrichtungen haben\n\n• Sie unterstützen Lernende Fachfrauen/-männer Betreuung sowie Fachfrauen/-männer Gesundheit bei der Entwicklung ihrer Kompetenzen\n\nAnforderungen:\n• Sie sind Fachfrau/Fachmann Betreuung EFZ und haben Erfahrung in der Arbeit mit Menschen mit unterschiedlichen Beeinträchtigungen oder sind interessiert, sich in dieses Tätigkeitsfeld einzuarbeiten\n\n• Sie haben Spass daran, zusammen mit den Bewohnerinnen und Bewohnern ein behagliches Zuhause zu gestalten. Dabei gelingt es Ihnen gut, die Beziehungen professionell zu gestalten\n\n• Gruppendynamische Herausforderungen erkennen Sie. Sie sind in der Lage diese im Sinne einer guten Wohnatmosphäre positiv zu beeinflussen\n\n• Lösungsorientierung, hohes Verantwortungsbewusstsein, Professionalität und eine transparente Kommunikation sind Kompetenzen, die Sie in das Team einbringen\n\nWir bieten:\n• Gezielte Weiterbildungen zu agogischen und pflegerischen Themen, ein internes Bildungsangebot und Förderung von externen Weiterbildungen\n\n• Themenspezifische Unterstützung durch interne Fachexpertinnen und -experten\n\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n\n• Berufliche Perspektiven und Unterstützung in der Laufbahnplanung\n\n• Eigene Pensionskasse mit einem überdurchschnittlichen Arbeitgeberanteil von 60%\n\n• Personalwohnungen und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\nManchmal ganz schön herausfordernd, aber nie langweilig: Im EPI WohnWerk ist kein Tag wie der andere. Denn die Menschen, die wir begleiten, haben jede und jeder ihre einzigartige Lebensgeschichte. Dank der Zusammenarbeit im interprofessionellen Team sind wir bestens aufgestellt für unseren Arbeitstag. Möchten Sie auch Teil dieses Teams sein?",
         "fr": "## La journée multiforme\n• Prise en compte des déficiences cognitives et psychologiques ainsi que des comportements parfois difficiles des résidents Avec vos collègues pour une bonne ambiance de vie\n• La vie quotidienne et les loisirs sont conçus ensemble dans le groupe résidentiel en tenant compte des aspects agogiques et infirmiers\n• Vous organisez les activités de manière à avoir suffisamment de temps pour les activités administratives et domestiques\n• Ils soutiennent les professionnels de l'apprentissage et la santé dans le développement de leurs compétences\n\n## Leurs talents divers\n• Vous êtes un expert en EFZ et avez une expérience de travail avec des personnes ayant différents handicaps ou êtes intéressé à vous familiariser avec ce domaine d'activité.\n• Ils aiment créer une maison confortable avec les résidents. Vous réussissez bien à rendre les relations professionnelles\n• Vous reconnaissez les défis dynamiques du groupe. Vous êtes en mesure de les influencer positivement dans le sens d'une bonne ambiance de vie\n• L'orientation de la solution, le sens élevé des responsabilités, le professionnalisme et la communication transparente sont des compétences que vous apportez à l'équipe\n• Formation continue ciblée sur les questions d ' agosgie et de soins infirmiers, offre d ' enseignement interne et promotion de l ' enseignement complémentaire externe\n• Appui thématique des experts internes\n• 5 semaines de vacances, à partir du 50ème. Âge 6 semaines\n• Perspectives de carrière et soutien à la planification des carrières\n• Fonds de pension propre avec une part de l'employeur supérieure à la moyenne de 60%\n• Appartements du personnel et avantages dans le restaurant EPI Park, en pharmacie et avec demi-taxe ou abonnement général\n\n## Pour l'EPI WohnWerk, nous cherchons\nRelations diverses\nRelations à long terme aussi diverses que notre travail lui-même\nOrganisation et auto-détermination\nÊtre bien organisé signifie aussi pouvoir organiser votre journée de travail vous-même\nProfessionnels pour professionnels\nNous regardons au-delà de la boîte - interprofessionnelle qui enrichit\nDe la théorie à la pratique et retour\nAvec nous, la connaissance circule dans toutes les directions, et tout le monde en profite\nPlus que juste beau\nUn bel endroit pour travailler - aussi grâce aux meilleures conditions de travail\nLa journée multiforme\nLeurs talents divers\nNotre offre diversifiée\n\n## EPI Wohnwerk\nParfois assez difficile, mais jamais ennuyeux: Chez EPI WohnWerk, aucun jour n'est comme l'autre. Parce que les gens que nous accompagnons chacun et chacun ont leur histoire de vie unique. Grâce à la coopération au sein de l'équipe interprofessionnelle, nous sommes bien placés pour notre journée de travail. Tu veux faire partie de cette équipe ?\nTrès divers:\nCliquez ici pour en savoir plus\nemplois.epi-wohnwerk.ch"
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://job.swissepi.ch/offene-stellen/fachfrau-fachmann-betreuung-efz/2f7fde31-931f-4f2a-848b-bdceb1399522",
       "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:55.191Z",
+      "crawledAt": "2026-12-24T10:12:10.609Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1611,105 +1621,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://job.swissepi.ch/offene-stellen/fachfrau-fachmann-betreuung-efz/2f7fde31-931f-4f2a-848b-bdceb1399522",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:56:55.191Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-11T13:36:03.233Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "fachfrau-fachmann-betreuung-efz-epi-stiftung-zurich"
-        ],
-        "en": [
-          "fachfrau-fachmann-betreuung-efz-epi-stiftung-zurich"
-        ],
-        "fr": [
-          "fachfrau-fachmann-betreuung-efz-epi-stiftung-zurich"
-        ]
-      }
-    },
-    {
-      "id": "epi-stiftung-d86137ace077",
-      "slug": "assistente-infermieristico-assistente-infermieristico-schweizerische-epilepsie-stiftung-epi-zurich",
-      "slugByLocale": {
-        "it": "assistente-infermieristico-assistente-infermieristico-schweizerische-epilepsie-stiftung-epi-zurich",
-        "en": "nursing-assistant-nursing-assistant-schweizerische-epilepsie-stiftung-epi-zurich",
-        "de": "pflegeassistentin-pflegeassistent-epi-stiftung-zurich",
-        "fr": "assistant-infirmier-assistant-infirmier-schweizerische-epilepsie-stiftung-epi-zurich"
-      },
-      "company": "Schweizerische Epilepsie-Stiftung (EPI)",
-      "companyKey": "epi-stiftung",
-      "companyDomain": "epi.ch",
-      "title": "Pflegeassistentin / Pflegeassistent",
-      "titleByLocale": {
-        "it": "Assistente infermieristico / Assistente infermieristico",
-        "en": "Nursing Assistant / Nursing Assistant",
-        "de": "Pflegeassistentin / Pflegeassistent",
-        "fr": "Assistant infirmier / Assistant infirmier"
-      },
-      "description": "## Der vielfältige Tag\n• Sie helfen bei der bedürfnisorientierten sowie individuellen Betreuung und Pflege als auch in der Alltagsgestaltung der Bewohnerinnen und Bewohner tatkräftig mit\n• Sie übernehmen hauswirtschaftliche und administrative Tätigkeiten auf der Wohngruppe\n• Sie arbeiten interdisziplinär mit internen und externen Schnittstellen zusammen\n\n## Ihre vielfältigen Talente\n• Sie verfügen entweder bereits über eine erfolgreich abgeschlossene Ausbildung als Pflegeassistent/in oder sind Quereinsteiger und möchten sich im Bereich Pflege / Betreuung weiterentwickeln\n• Sie bringen Freude an der Arbeit mit Menschen mit körperlichen sowie geistigen Beeinträchtigungen gepaart mit hoher Sozialkompetenz und ausgeprägtem Verantwortungsbewusstsein mit\n• Sie verfügen über gute mündliche und schriftliche Deutschkenntnisse und sind bereit Schichtarbeit sowie Wochenenddienste zu übernehmen\n• Bei uns haben Sie die Möglichkeit sich als Quereinsteiger im Bereich Pflege / Betreuung einzuarbeiten und weiterzubilden (z.B. SRK Kurse)\n• Ein lebendiges Umfeld, das man mit eigenen Ideen mitgestalten kann\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n• Eigene Pensionskasse mit überdurchschnittlichem Arbeitgeberanteil von 60%\n• Umfangreiches internes Weiterbildungsangebot und Unterstützung bei externen Weiterbildungen\n• Personalwohnungen, Parkplätze und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\n## Unser engagiertes Team freut sich auf Verstärkung und bietet Ihnen eine Stelle als\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nOrganisiert und selbstbestimmt\nGut organisiert zu sein bedeutet auch, seinen Arbeitstag selbst gestalten zu können\nProfis für Profis\nWir blicken über den Tellerrand hinaus - Interprofessionalität, die bereichert\nVon Theorie zu Praxis und zurück\nBei uns fliesst das Wissen in alle Richtungen, und davon profitieren alle\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI WohnWerk\nManchmal ganz schön herausfordernd, aber nie langweilig: Im EPI WohnWerk ist kein Tag wie der andere. Denn die Menschen, die wir begleiten, haben jede und jeder ihre einzigartige Lebensgeschichte. Dank der Zusammenarbeit im interprofessionellen Team sind wir bestens aufgestellt für unseren Arbeitstag. Möchten Sie auch Teil dieses Teams sein?\nGanz schön vielfältig:\nKlicken Sie hier und erfahren Sie mehr unter\njobs.epi-wohnwerk.ch",
-      "descriptionByLocale": {
-        "it": "## Il Giorno Multifaccettato\n• Aiutano attivamente con la cura e la cura individuali e orientate alle esigenze, così come nella vita quotidiana dei residenti\n• Si occupa di attività domestiche e amministrative nel gruppo residenziale\n• Lavori interdisciplinari con interfacce interne ed esterne\n\n## I loro diversi talenti\n• Avete già completato con successo la formazione come assistente di cura o sono un cambia-lavoro e volete sviluppare ulteriormente nel settore della cura / cura\n• Portano gioia a lavorare con persone con disturbi fisici e mentali accoppiate ad alte capacità sociali e ad un forte senso di responsabilità.\n• Avete una buona conoscenza orale e scritta del tedesco e siete pronti ad assumere il lavoro a turni e i servizi del fine settimana\n• Con noi, hai la possibilità di familiarizzarti come principiante laterale nell'area di assistenza / supporto e di allenarti (ad esempio corsi SRK)\n• Un ambiente di vita che si può aiutare a plasmare con le proprie idee\n• 5 settimane di vacanza, dal 50. Età 6 settimane\n• Fondo pensionistico privato con quota di lavoro superiore alla media del 60%\n• Ampia offerta di formazione interna e supporto per la formazione esterna\n• Staff appartamenti, posti auto e perks nel ristorante EPI Park, farmacia e semi-tassa o abbonamento generale\n\n## Il nostro team dedicato non vede l'ora di rafforzare e vi offre un lavoro come\nDiverse relazioni\nRapporti a lungo termine diversi come il nostro lavoro stesso\nOrganizzata e autodeterminata\nEssere ben organizzato significa anche essere in grado di organizzare la vostra giornata di lavoro da soli\nProfessionisti per professionisti\nGuardiamo oltre la scatola - interprofessionalità che arricchisce\nDalla teoria alla pratica e alla schiena\nCon noi, la conoscenza scorre in tutte le direzioni, e tutti ne beneficiano\nPiù di una bella\nUn bel posto di lavoro - anche grazie alle migliori condizioni di lavoro\nIl Giorno Multifaccettato\nI loro diversi talenti\nLa nostra offerta diversificata\n\n## EPI Wohnwerk\nA volte piuttosto impegnativo, ma mai noioso: A EPI WohnWerk, nessun giorno è come l'altro. Perché le persone che accompagniamo ciascuno e tutti hanno la loro storia di vita unica. Grazie alla collaborazione nel team interprofessionale, siamo ben posizionati per la nostra giornata lavorativa. Vuoi far parte di questa squadra?\nMolto variegato:\nClicca qui e scopri di più\nlavori.epi-wohnwerk.ch",
-        "en": "## The Multifaceted Day\n• They actively help with needs-oriented and individual care and care as well as in the everyday life of the residents\n• You take over domestic and administrative activities in the residential group\n• You work interdisciplinary with internal and external interfaces\n\n## Their diverse talents\n• You either already have successfully completed training as a nursing assistant or are a career changer and would like to develop further in the area of care / care\n• They bring joy to work with people with physical and mental impairments coupled with high social skills and a strong sense of responsibility.\n• You have good oral and written knowledge of German and are ready to take on shift work and weekend services\n• With us, you have the opportunity to familiarize yourself as a lateral beginner in the area of care / support and to train (e.g. SRK courses)\n• A living environment that you can help shape with your own ideas\n• 5 weeks of vacation, from the 50th. Age 6 weeks\n• Own pension fund with above average employer share of 60%\n• Extensive internal training offer and support for external training\n• Staff apartments, parking spaces and perks in the EPI Park restaurant, pharmacy and half-tax or general subscription\n\n## Our dedicated team looks forward to reinforcement and offers you a job as\nDiverse relationships\nLong-term relationships as diverse as our work itself\nOrganized and self-determined\nBeing well organized also means being able to organize your working day yourself\nProfessionals for professionals\nWe look beyond the box - interprofessionality that enriches\nFrom theory to practice and back\nWith us, knowledge flows in all directions, and everyone benefits from it\nMore than just beautiful\nA beautiful place to work - also thanks to the best working conditions\nThe Multifaceted Day\nTheir diverse talents\nOur diverse offer\n\n## EPI Wohnwerk\nSometimes quite challenging, but never boring: At EPI WohnWerk, no day is like the other. Because the people we accompany each and everyone have their unique life story. Thanks to the cooperation in the interprofessional team, we are well positioned for our working day. Do you want to be part of this team?\nVery diverse:\nClick here and find out more\njobs.epi-wohnwerk.ch",
-        "de": "## Der vielfältige Tag\n• Sie helfen bei der bedürfnisorientierten sowie individuellen Betreuung und Pflege als auch in der Alltagsgestaltung der Bewohnerinnen und Bewohner tatkräftig mit\n• Sie übernehmen hauswirtschaftliche und administrative Tätigkeiten auf der Wohngruppe\n• Sie arbeiten interdisziplinär mit internen und externen Schnittstellen zusammen\n\n## Ihre vielfältigen Talente\n• Sie verfügen entweder bereits über eine erfolgreich abgeschlossene Ausbildung als Pflegeassistent/in oder sind Quereinsteiger und möchten sich im Bereich Pflege / Betreuung weiterentwickeln\n• Sie bringen Freude an der Arbeit mit Menschen mit körperlichen sowie geistigen Beeinträchtigungen gepaart mit hoher Sozialkompetenz und ausgeprägtem Verantwortungsbewusstsein mit\n• Sie verfügen über gute mündliche und schriftliche Deutschkenntnisse und sind bereit Schichtarbeit sowie Wochenenddienste zu übernehmen\n• Bei uns haben Sie die Möglichkeit sich als Quereinsteiger im Bereich Pflege / Betreuung einzuarbeiten und weiterzubilden (z.B. SRK Kurse)\n• Ein lebendiges Umfeld, das man mit eigenen Ideen mitgestalten kann\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n• Eigene Pensionskasse mit überdurchschnittlichem Arbeitgeberanteil von 60%\n• Umfangreiches internes Weiterbildungsangebot und Unterstützung bei externen Weiterbildungen\n• Personalwohnungen, Parkplätze und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\n## Unser engagiertes Team freut sich auf Verstärkung und bietet Ihnen eine Stelle als\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nOrganisiert und selbstbestimmt\nGut organisiert zu sein bedeutet auch, seinen Arbeitstag selbst gestalten zu können\nProfis für Profis\nWir blicken über den Tellerrand hinaus - Interprofessionalität, die bereichert\nVon Theorie zu Praxis und zurück\nBei uns fliesst das Wissen in alle Richtungen, und davon profitieren alle\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI WohnWerk\nManchmal ganz schön herausfordernd, aber nie langweilig: Im EPI WohnWerk ist kein Tag wie der andere. Denn die Menschen, die wir begleiten, haben jede und jeder ihre einzigartige Lebensgeschichte. Dank der Zusammenarbeit im interprofessionellen Team sind wir bestens aufgestellt für unseren Arbeitstag. Möchten Sie auch Teil dieses Teams sein?\nGanz schön vielfältig:\nKlicken Sie hier und erfahren Sie mehr unter\njobs.epi-wohnwerk.ch",
-        "fr": "## La journée multiforme\n• Ils contribuent activement à la prise en charge individuelle et axée sur les besoins ainsi qu'à la vie quotidienne des résidents.\n• Vous prenez en charge les activités domestiques et administratives dans le groupe résidentiel\n• Vous travaillez interdisciplinaire avec des interfaces internes et externes\n\n## Leurs talents divers\n• Vous avez déjà terminé avec succès la formation d'assistant infirmier ou vous êtes un changement de carrière et vous aimeriez vous développer davantage dans le domaine des soins / soins\n• Ils apportent de la joie à travailler avec des personnes ayant des déficiences physiques et mentales associées à des compétences sociales élevées et à un fort sens des responsabilités.\n• Vous avez une bonne connaissance orale et écrite de l'allemand et êtes prêt à prendre le travail posté et les services de week-end\n• Avec nous, vous avez l'occasion de vous familiariser comme débutant latéral dans le domaine des soins / soutien et de vous former (p. ex. cours SRK)\n• Un environnement de vie que vous pouvez aider à façonner avec vos propres idées\n• 5 semaines de vacances, à partir du 50ème. Âge 6 semaines\n• Fonds de pension propre avec une part de l'employeur supérieure à la moyenne de 60 %\n• Offre de formation interne étendue et soutien à la formation externe\n• Appartements du personnel, places de parking et avantages dans le restaurant EPI Park, pharmacie et demi-taxe ou abonnement général\n\n## Notre équipe dévouée se réjouit de renforcer et vous offre un emploi comme\nRelations diverses\nRelations à long terme aussi diverses que notre travail lui-même\nOrganisation et auto-détermination\nÊtre bien organisé signifie aussi pouvoir organiser votre journée de travail vous-même\nProfessionnels pour professionnels\nNous regardons au-delà de la boîte - interprofessionnelle qui enrichit\nDe la théorie à la pratique et retour\nAvec nous, la connaissance circule dans toutes les directions, et tout le monde en profite\nPlus que juste beau\nUn bel endroit pour travailler - aussi grâce aux meilleures conditions de travail\nLa journée multiforme\nLeurs talents divers\nNotre offre diversifiée\n\n## EPI Wohnwerk\nParfois assez difficile, mais jamais ennuyeux: Chez EPI WohnWerk, aucun jour n'est comme l'autre. Parce que les gens que nous accompagnons chacun et chacun ont leur histoire de vie unique. Grâce à la coopération au sein de l'équipe interprofessionnelle, nous sommes bien placés pour notre journée de travail. Tu veux faire partie de cette équipe ?\nTrès divers:\nCliquez ici pour en savoir plus\nemplois.epi-wohnwerk.ch"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://job.swissepi.ch/offene-stellen/pflegeassistentin-pflegeassistent/868b5332-63c6-4e53-800e-e88825714907",
-      "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:11:44.681Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Bleulerstrasse 60",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23",
-      "postedDate": "2026-11-23",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.swissepi.ch/offene-stellen/pflegeassistentin-pflegeassistent/868b5332-63c6-4e53-800e-e88825714907",
-      "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "pflegeassistentin-pflegeassistent-epi-stiftung-zurich"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegeassistentin-pflegeassistent-epi-stiftung-zurich"
+          "fachfrau-fachmann-betreuung-efz-epi-stiftung-zurich"
         ],
         "en": [
-          "pflegeassistentin-pflegeassistent-epi-stiftung-zurich"
+          "fachfrau-fachmann-betreuung-efz-epi-stiftung-zurich"
         ],
         "fr": [
-          "pflegeassistentin-pflegeassistent-epi-stiftung-zurich"
+          "fachfrau-fachmann-betreuung-efz-epi-stiftung-zurich"
         ]
       },
-      "firstSeenAt": "2026-11-23T21:20:03.786Z",
-      "salaryMin": 91500,
+      "previousSlugs": [
+        "fachfrau-fachmann-betreuung-efz-epi-stiftung-zurich"
+      ],
+      "firstSeenAt": "2026-09-11T13:36:03.233Z",
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1717,16 +1645,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:11:44.681Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T10:11:01.404Z"
+      "validThrough": "2027-03-23T10:12:10.609Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
