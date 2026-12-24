@@ -2370,10 +2370,10 @@
     },
     {
       "id": "gzo-wetzikon-dc74ef4e1434",
-      "slug": "berufsbildner-in-pflege-medizinische-bettenstation-80-100-gzo-wetzikon-ch",
+      "slug": "formatore-professionale-in-infermieristica-posto-letto-medico-80-100-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
         "de": "berufsbildner-in-pflege-medizinische-bettenstation-80-100-gzo-wetzikon-ch",
-        "it": "berufsbildner-in-pflege-medizinische-bettenstation-80-100-gzo-wetzikon-ch",
+        "it": "formatore-professionale-in-infermieristica-posto-letto-medico-80-100-gzo-spital-wetzikon-wetzikon",
         "en": "berufsbildner-in-pflege-medizinische-bettenstation-80-100-gzo-wetzikon-ch",
         "fr": "berufsbildner-in-pflege-medizinische-bettenstation-80-100-gzo-wetzikon-ch"
       },
@@ -2440,7 +2440,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:03:33.988Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T21:31:57.311Z"
+      "firstSeenAt": "2026-11-17T21:31:57.311Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berufsbildner-in-pflege-medizinische-bettenstation-80-100-gzo-wetzikon-ch"
+        ]
+      }
     },
     {
       "id": "gzo-wetzikon-53f8281b9895",
@@ -2532,10 +2537,10 @@
     },
     {
       "id": "gzo-wetzikon-d98372f696dd",
-      "slug": "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch",
+      "slug": "assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
         "de": "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch",
-        "it": "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch",
+        "it": "assistente-esecutivo-assistente-esecutivo-senior-90-100-gzo-spital-wetzikon-wetzikon",
         "en": "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch",
         "fr": "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch"
       },
@@ -2602,7 +2607,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:03:32.575Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:03:32.575Z"
+      "firstSeenAt": "2026-12-23T21:03:32.575Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "direktionsassistent-in-executive-assistant-senior-90-100-gzo-wetzikon-ch"
+        ]
+      }
     },
     {
       "id": "gzo-wetzikon-2a12b698d61b",
@@ -2787,12 +2797,12 @@
     },
     {
       "id": "gzo-wetzikon-2198e51a3697",
-      "slug": "disponent-in-radiologie-100-gzo-spital-wetzikon",
+      "slug": "responsabile-della-pianificazione-in-radiologia-100-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
         "de": "disponent-in-radiologie-100-gzo-wetzikon-ch",
-        "it": "disponent-in-radiologie-100-gzo-spital-wetzikon",
-        "en": "disponent-in-radiologie-100-gzo-wetzikon-ch",
-        "fr": "disponent-in-radiologie-100-gzo-wetzikon-ch"
+        "it": "responsabile-della-pianificazione-in-radiologia-100-gzo-spital-wetzikon-wetzikon",
+        "en": "radiology-scheduler-100-gzo-spital-wetzikon-wetzikon",
+        "fr": "agent-agente-d-ordonnancement-en-radiologie-100-gzo-spital-wetzikon-wetzikon"
       },
       "company": "GZO Spital Wetzikon",
       "companyKey": "gzo-wetzikon",
@@ -2841,10 +2851,23 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
+          "disponent-in-radiologie-100-gzo-wetzikon-ch",
+          "disponent-in-radiologie-100-gzo-spital-wetzikon"
+        ],
+        "en": [
+          "disponent-in-radiologie-100-gzo-spital-wetzikon",
           "disponent-in-radiologie-100-gzo-wetzikon-ch"
+        ],
+        "fr": [
+          "disponent-in-radiologie-100-gzo-spital-wetzikon",
+          "disponent-in-radiologie-100-gzo-wetzikon-ch"
+        ],
+        "de": [
+          "disponent-in-radiologie-100-gzo-spital-wetzikon"
         ]
       },
       "previousSlugs": [
+        "disponent-in-radiologie-100-gzo-spital-wetzikon",
         "disponent-in-radiologie-100-gzo-wetzikon-ch"
       ],
       "salaryMin": 91500,

@@ -1625,12 +1625,12 @@
     },
     {
       "id": "breitling-909b5e0d097f",
-      "slug": "finance-business-partner-maternity-cover-f-m-x-breitling-grenchen-so",
+      "slug": "finanza-business-partner-sostituzione-maternita-f-m-x-breitling-grenchen-so",
       "slugByLocale": {
         "en": "finance-business-partner-maternity-cover-f-m-x-breitling-grenchen-so",
-        "it": "finance-business-partner-maternity-cover-f-m-x-breitling-grenchen-so",
-        "de": "finance-business-partner-maternity-cover-f-m-x-breitling-grenchen-so",
-        "fr": "finance-business-partner-maternity-cover-f-m-x-breitling-grenchen-so"
+        "it": "finanza-business-partner-sostituzione-maternita-f-m-x-breitling-grenchen-so",
+        "de": "finanzen-business-partner-mutterschaftsvertretung-f-m-x-breitling-grenchen-so",
+        "fr": "finance-business-partner-remplacement-maternite-f-m-x-breitling-grenchen-so"
       },
       "company": "Breitling",
       "companyKey": "breitling",
@@ -1693,7 +1693,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:05:24.473Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:05:24.473Z"
+      "firstSeenAt": "2026-12-23T21:05:24.473Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "finance-business-partner-maternity-cover-f-m-x-breitling-grenchen-so"
+        ],
+        "de": [
+          "finance-business-partner-maternity-cover-f-m-x-breitling-grenchen-so"
+        ],
+        "fr": [
+          "finance-business-partner-maternity-cover-f-m-x-breitling-grenchen-so"
+        ]
+      }
     }
   ]
 }

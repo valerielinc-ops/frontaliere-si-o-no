@@ -16343,12 +16343,12 @@
         "en": "Delivery driver: Evening parcels",
         "fr": "Livreur/Livreuse de colis en soirée"
       },
-      "slug": "zusteller-in-abend-pakete-post",
+      "slug": "addetto-a-alle-consegne-pacchi-serali-die-schweizerische-post-st-gallen",
       "slugByLocale": {
         "de": "zusteller-in-abend-pakete-post",
-        "it": "zusteller-in-abend-pakete-post",
-        "en": "zusteller-in-abend-pakete-post",
-        "fr": "zusteller-in-abend-pakete-post"
+        "it": "addetto-a-alle-consegne-pacchi-serali-die-schweizerische-post-st-gallen",
+        "en": "delivery-driver-evening-parcels-die-schweizerische-post-st-gallen",
+        "fr": "livreur-livreuse-de-colis-en-soiree-die-schweizerische-post-st-gallen"
       },
       "sourceLang": "de",
       "department": "",
@@ -16386,7 +16386,18 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-03T13:42:44.898Z"
+      "firstSeenAt": "2026-09-03T13:42:44.898Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zusteller-in-abend-pakete-post"
+        ],
+        "en": [
+          "zusteller-in-abend-pakete-post"
+        ],
+        "fr": [
+          "zusteller-in-abend-pakete-post"
+        ]
+      }
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Pakete-St_-Gallen/75619-de_DE",
@@ -16412,12 +16423,12 @@
         "en": "Parcel delivery driver in St Gallen",
         "fr": "Livreur/Livreuse de colis à Saint-Gall"
       },
-      "slug": "zusteller-in-pakete-st-gallen-post",
+      "slug": "addetto-a-alle-consegne-pacchi-san-gallo-die-schweizerische-post-st-gallen",
       "slugByLocale": {
         "de": "zusteller-in-pakete-st-gallen-post",
-        "it": "zusteller-in-pakete-st-gallen-post",
-        "en": "zusteller-in-pakete-st-gallen-post",
-        "fr": "zusteller-in-pakete-st-gallen-post"
+        "it": "addetto-a-alle-consegne-pacchi-san-gallo-die-schweizerische-post-st-gallen",
+        "en": "parcel-delivery-driver-in-st-gallen-die-schweizerische-post-st-gallen",
+        "fr": "livreur-livreuse-de-colis-a-saint-gall-die-schweizerische-post-st-gallen"
       },
       "sourceLang": "de",
       "department": "",
@@ -16455,7 +16466,18 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T21:03:54.959Z"
+      "firstSeenAt": "2026-12-23T21:03:54.959Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zusteller-in-pakete-st-gallen-post"
+        ],
+        "en": [
+          "zusteller-in-pakete-st-gallen-post"
+        ],
+        "fr": [
+          "zusteller-in-pakete-st-gallen-post"
+        ]
+      }
     },
     {
       "url": "https://job.post.ch/default/job/Epic-Owner-IT-Branchenl%C3%B6sungen/75437-de_DE",
@@ -16481,12 +16503,12 @@
         "en": "Epic Owner IT Industry Solutions",
         "fr": "Solutions pour l'industrie de l'informatique chez Epic Owner"
       },
-      "slug": "epic-owner-it-branchenlosungen-post",
+      "slug": "soluzioni-per-l-industria-it-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel",
       "slugByLocale": {
         "de": "epic-owner-it-branchenlosungen-post",
-        "it": "epic-owner-it-branchenlosungen-post",
-        "en": "epic-owner-it-branchenlosungen-post",
-        "fr": "epic-owner-it-branchenlosungen-post"
+        "it": "soluzioni-per-l-industria-it-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel",
+        "en": "epic-owner-it-industry-solutions-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel",
+        "fr": "solutions-pour-l-industrie-de-l-informatique-chez-epic-owner-die-schweizerische-post-bern-bellinzona-lausanne-neuchatel"
       },
       "sourceLang": "de",
       "department": "",
@@ -16523,7 +16545,18 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugsByLocale": {
+        "it": [
+          "epic-owner-it-branchenlosungen-post"
+        ],
+        "en": [
+          "epic-owner-it-branchenlosungen-post"
+        ],
+        "fr": [
+          "epic-owner-it-branchenlosungen-post"
+        ]
+      }
     },
     {
       "url": "https://job.post.ch/default/job/Senior-AI-Business-Transformation-Expertin/75536-de_DE",

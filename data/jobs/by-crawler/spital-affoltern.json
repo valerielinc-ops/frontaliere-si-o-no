@@ -913,12 +913,12 @@
     },
     {
       "id": "spital-affoltern-b7256a4bd0a9",
-      "slug": "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis",
+      "slug": "specialista-diplomato-sss-in-radiologia-medico-tecnica-con-funzione-aggiuntiva-di-vicedirettore-della-radiologia-spital",
       "slugByLocale": {
         "de": "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv",
-        "it": "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis",
-        "en": "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv",
-        "fr": "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv"
+        "it": "specialista-diplomato-sss-in-radiologia-medico-tecnica-con-funzione-aggiuntiva-di-vicedirettore-della-radiologia-spital",
+        "en": "graduate-specialist-in-medical-technical-radiology-hf-with-additional-role-as-deputy-head-of-radiology-spital-affoltern",
+        "fr": "specialiste-diplome-e-es-en-radiologie-medico-technique-avec-fonction-supplementaire-d-adjoint-e-au-chef-du-service-de"
       },
       "company": "Spital Affoltern AG",
       "companyKey": "spital-affoltern",
@@ -965,10 +965,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv",
+          "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis"
+        ],
+        "en": [
+          "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis",
           "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv"
+        ],
+        "fr": [
+          "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis",
+          "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv"
+        ],
+        "de": [
+          "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis"
         ]
       },
       "previousSlugs": [
+        "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis",
         "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv"
       ],
       "salaryMin": 91500,

@@ -1468,7 +1468,7 @@
         "de": "team-lead-qa-operations-siegfried-ch",
         "it": "team-lead-qa-operations-siegfried-ch",
         "en": "team-lead-qa-operations-siegfried-ch",
-        "fr": "team-lead-qa-operations-siegfried-ch"
+        "fr": "chef-d-equipe-qa-operations-siegfried-zofingen"
       },
       "company": "Siegfried",
       "companyKey": "siegfried",
@@ -1547,7 +1547,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T22:01:37.242Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:01:37.242Z"
+      "firstSeenAt": "2026-12-23T22:01:37.242Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "team-lead-qa-operations-siegfried-ch"
+        ]
+      }
     },
     {
       "id": "siegfried-b09b8dc22123",

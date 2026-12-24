@@ -131,9 +131,9 @@
       "slug": "responsabile-della-produzione-veicoli-di-manovra-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
         "it": "responsabile-della-produzione-veicoli-di-manovra-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern",
-        "en": "responsabile-della-produzione-veicoli-di-manovra-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern",
-        "de": "responsabile-della-produzione-veicoli-di-manovra-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern",
-        "fr": "responsabile-della-produzione-veicoli-di-manovra-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern"
+        "en": "head-of-production-for-shunting-locomotives-and-special-vehicles-ffs-officine-ferrovie-federali-bern",
+        "de": "leiter-der-produktion-von-rangierfahrzeugen-und-spezialfahrzeugen-ffs-officine-ferrovie-federali-bern",
+        "fr": "responsable-de-la-production-de-locomotives-de-man-uvre-et-de-vehicules-speciaux-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -225,15 +225,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:02:45.985Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:02:45.985Z"
+      "firstSeenAt": "2026-12-23T21:02:45.985Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "responsabile-della-produzione-veicoli-di-manovra-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "responsabile-della-produzione-veicoli-di-manovra-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "responsabile-della-produzione-veicoli-di-manovra-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-f7cd800c2643",
-      "slug": "responsable-de-la-production-locomotives-de-ma-n-uvre-et-vehicules-speciaux-ffs-officine-ferrovie-federali-bern",
+      "slug": "direttore-di-produzione-locomotive-macneuve-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "responsable-de-la-production-locomotives-de-ma-n-uvre-et-vehicules-speciaux-ffs-officine-ferrovie-federali-bern",
-        "en": "responsable-de-la-production-locomotives-de-ma-n-uvre-et-vehicules-speciaux-ffs-officine-ferrovie-federali-bern",
-        "de": "responsable-de-la-production-locomotives-de-ma-n-uvre-et-vehicules-speciaux-ffs-officine-ferrovie-federali-bern",
+        "it": "direttore-di-produzione-locomotive-macneuve-e-veicoli-speciali-ffs-officine-ferrovie-federali-bern",
+        "en": "production-manager-macneuve-locomotives-and-special-vehicles-ffs-officine-ferrovie-federali-bern",
+        "de": "produktionsleiter-macneuve-lokomotiven-und-spezialfahrzeuge-ffs-officine-ferrovie-federali-bern",
         "fr": "responsable-de-la-production-locomotives-de-ma-n-uvre-et-vehicules-speciaux-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -326,16 +337,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:02:45.985Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:02:45.985Z"
+      "firstSeenAt": "2026-12-23T21:02:45.985Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-la-production-locomotives-de-ma-n-uvre-et-vehicules-speciaux-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "responsable-de-la-production-locomotives-de-ma-n-uvre-et-vehicules-speciaux-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "responsable-de-la-production-locomotives-de-ma-n-uvre-et-vehicules-speciaux-ffs-officine-ferrovie-federali-bern"
+        ]
+      }
     },
     {
       "id": "sbb-c155e7733869",
       "slug": "responsabile-produktion-rangier-e-spezialfahrzeuge-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
         "it": "responsabile-produktion-rangier-e-spezialfahrzeuge-ffs-officine-ferrovie-federali-bern",
-        "en": "leiter-in-produktion-rangier-und-spezialfahrzeuge-ffs-officine-ferrovie-federali-bern",
+        "en": "head-of-production-for-shunting-and-special-vehicles-ffs-officine-ferrovie-federali-bern",
         "de": "leiter-in-produktion-rangier-und-spezialfahrzeuge-ffs-officine-ferrovie-federali-bern",
-        "fr": "leiter-in-produktion-rangier-und-spezialfahrzeuge-ffs-officine-ferrovie-federali-bern"
+        "fr": "responsable-de-la-production-de-vehicules-de-man-uvre-et-de-vehicules-speciaux-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -409,6 +431,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-produktion-rangier-und-spezialfahrzeuge-ffs-officine-ferrovie-federali-bern"
+        ],
+        "en": [
+          "leiter-in-produktion-rangier-und-spezialfahrzeuge-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "leiter-in-produktion-rangier-und-spezialfahrzeuge-ffs-officine-ferrovie-federali-bern"
         ]
       },
       "previousSlugs": [
@@ -442,9 +470,9 @@
       "slug": "cambio-carriera-kundenbegleiter-in-per-frequenzerfassung-ffs-officine-ferrovie-federali-winterthur",
       "slugByLocale": {
         "it": "cambio-carriera-kundenbegleiter-in-per-frequenzerfassung-ffs-officine-ferrovie-federali-winterthur",
-        "en": "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-winterthur",
+        "en": "career-change-to-customer-support-representative-for-frequency-recording-ffs-officine-ferrovie-federali-winterthur",
         "de": "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-winterthur",
-        "fr": "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-winterthur"
+        "fr": "reconversion-professionnelle-accompagnateur-accompagnatrice-clientele-pour-la-saisie-des-frequences-ffs-officine"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -522,6 +550,12 @@
       "crawledAt": "2026-12-23T21:02:45.756Z",
       "previousSlugsByLocale": {
         "it": [
+          "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-winterthur"
+        ],
+        "en": [
+          "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-winterthur"
+        ],
+        "fr": [
           "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-ffs-officine-ferrovie-federali-winterthur"
         ]
       },

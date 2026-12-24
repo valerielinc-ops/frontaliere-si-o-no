@@ -12811,12 +12811,12 @@
     },
     {
       "id": "helvetia-6c872a40d51f",
-      "slug": "service-interne-tous-genres-prevoyance-patrimoine-propriete-lausanne-la-cote-helvetia",
+      "slug": "servizio-interno-tutti-i-tipi-pianificazione-patrimonio-proprieta-losanna-la-cote-helvetia-versicherungen-lausanne",
       "slugByLocale": {
         "fr": "service-interne-tous-genres-prevoyance-patrimoine-propriete-lausanne-la-cote-helvetia",
-        "it": "service-interne-tous-genres-prevoyance-patrimoine-propriete-lausanne-la-cote-helvetia",
-        "en": "service-interne-tous-genres-prevoyance-patrimoine-propriete-lausanne-la-cote-helvetia",
-        "de": "service-interne-tous-genres-prevoyance-patrimoine-propriete-lausanne-la-cote-helvetia"
+        "it": "servizio-interno-tutti-i-tipi-pianificazione-patrimonio-proprieta-losanna-la-cote-helvetia-versicherungen-lausanne",
+        "en": "internal-service-all-kinds-planning-heritage-property-lausanne-la-cote-helvetia-versicherungen-lausanne",
+        "de": "interner-dienst-alle-arten-planung-erbe-eigentum-lausanne-la-cote-helvetia-versicherungen-lausanne"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12878,16 +12878,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:02:07.039Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:02:07.039Z"
+      "firstSeenAt": "2026-12-23T21:02:07.039Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-interne-tous-genres-prevoyance-patrimoine-propriete-lausanne-la-cote-helvetia"
+        ],
+        "en": [
+          "service-interne-tous-genres-prevoyance-patrimoine-propriete-lausanne-la-cote-helvetia"
+        ],
+        "de": [
+          "service-interne-tous-genres-prevoyance-patrimoine-propriete-lausanne-la-cote-helvetia"
+        ]
+      }
     },
     {
       "id": "helvetia-63e58d6cea11",
-      "slug": "junior-content-communications-specialista-all-genders-teilzeit-o-vollzeit-helvetia-versicherungen-basel",
+      "slug": "junior-content-communications-specialist-tutti-i-generi-part-time-o-full-time-helvetia-versicherungen-basel",
       "slugByLocale": {
         "de": "junior-content-amp-communications-specialist-all-genders-teilzeit-oder-vollzeit-helvetia",
-        "it": "junior-content-communications-specialista-all-genders-teilzeit-o-vollzeit-helvetia-versicherungen-basel",
-        "en": "junior-content-amp-communications-specialist-all-genders-teilzeit-oder-vollzeit-helvetia",
-        "fr": "junior-content-amp-communications-specialist-all-genders-teilzeit-oder-vollzeit-helvetia"
+        "it": "junior-content-communications-specialist-tutti-i-generi-part-time-o-full-time-helvetia-versicherungen-basel",
+        "en": "junior-content-communications-specialist-all-genders-part-time-or-full-time-helvetia-versicherungen-basel",
+        "fr": "specialiste-junior-contenu-et-communication-tous-genres-a-temps-partiel-ou-a-temps-plein-helvetia-versicherungen-basel"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12935,10 +12946,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "junior-content-amp-communications-specialist-all-genders-teilzeit-oder-vollzeit-helvetia",
+          "junior-content-communications-specialista-all-genders-teilzeit-o-vollzeit-helvetia-versicherungen-basel"
+        ],
+        "en": [
+          "junior-content-communications-specialista-all-genders-teilzeit-o-vollzeit-helvetia-versicherungen-basel",
           "junior-content-amp-communications-specialist-all-genders-teilzeit-oder-vollzeit-helvetia"
+        ],
+        "fr": [
+          "junior-content-communications-specialista-all-genders-teilzeit-o-vollzeit-helvetia-versicherungen-basel",
+          "junior-content-amp-communications-specialist-all-genders-teilzeit-oder-vollzeit-helvetia"
+        ],
+        "de": [
+          "junior-content-communications-specialista-all-genders-teilzeit-o-vollzeit-helvetia-versicherungen-basel"
         ]
       },
       "previousSlugs": [
+        "junior-content-communications-specialista-all-genders-teilzeit-o-vollzeit-helvetia-versicherungen-basel",
         "junior-content-amp-communications-specialist-all-genders-teilzeit-oder-vollzeit-helvetia"
       ],
       "salaryMin": 79000,

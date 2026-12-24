@@ -29,11 +29,11 @@
       },
       "slugByLocale": {
         "fr": "polymecanicien-cnc-en-horaire-2-8-mikron",
-        "it": "polymecanicien-cnc-en-horaire-2-8-mikron",
-        "en": "polymecanicien-cnc-en-horaire-2-8-mikron",
-        "de": "polymecanicien-cnc-en-horaire-2-8-mikron"
+        "it": "cnc-polymecanician-nella-pianificazione-2-8-mikron-group-boudry",
+        "en": "polymecanician-cnc-on-schedule-2-8-mikron-group-boudry",
+        "de": "polymecanician-cnc-im-zeitplan-2-8-mikron-group-boudry"
       },
-      "slug": "polymecanicien-cnc-en-horaire-2-8-mikron",
+      "slug": "cnc-polymecanician-nella-pianificazione-2-8-mikron-group-boudry",
       "sourceLang": "fr",
       "category": "production",
       "datePosted": "",
@@ -67,7 +67,18 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-23T21:51:29.249Z"
+      "firstSeenAt": "2026-12-23T21:51:29.249Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymecanicien-cnc-en-horaire-2-8-mikron"
+        ],
+        "en": [
+          "polymecanicien-cnc-en-horaire-2-8-mikron"
+        ],
+        "de": [
+          "polymecanicien-cnc-en-horaire-2-8-mikron"
+        ]
+      }
     },
     {
       "url": "https://www.mikron.com/en/operatore-machine-utensili-mfd",

@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "psichiatria-psicosomatica-del-medico-senior-a-60-100-kurhaus-seewis-im-prattigau",
         "en": "senior-physician-psychiatry-psychosomatics-a-60-100-kurhaus-seewis-im-prattigau",
-        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
+        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau",
         "fr": "medecin-principal-psychiatrie-psychosomatique-a-60-100-kurhaus-seewis-im-prattigau"
       },
       "company": "Kurhaus",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
+          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
         ],
         "it": [
           "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
@@ -69,8 +69,7 @@
         ]
       },
       "previousSlugs": [
-        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
-        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
+        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
       ],
       "firstSeenAt": "2026-10-11T09:42:52.847Z",
       "salaryMin": 110500,
@@ -96,7 +95,7 @@
       "slugByLocale": {
         "it": "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau-e4d225b469",
         "en": "psychologist-psychologist-a-80-100-kurhaus-seewis-im-prattigau",
-        "de": "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch",
+        "de": "psychologe-psychologin-a-60-100-kurhaus-seewis-im-prattigau",
         "fr": "psychologue-psychologue-a-80-100-kurhaus-seewis-im-prattigau"
       },
       "company": "Kurhaus",
@@ -144,7 +143,7 @@
       "previousSlugsByLocale": {
         "de": [
           "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
-          "psychologe-psychologin-a-60-100-kurhaus-seewis-im-prattigau"
+          "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch"
         ],
         "it": [
           "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
@@ -161,8 +160,7 @@
       "previousSlugs": [
         "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
         "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau",
-        "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch",
-        "psychologe-psychologin-a-60-100-kurhaus-seewis-im-prattigau"
+        "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch"
       ],
       "firstSeenAt": "2026-10-11T09:42:52.841Z",
       "salaryMin": 81500,
@@ -188,7 +186,7 @@
       "slugByLocale": {
         "it": "psicoterapeuta-a-50-kurhaus-dussnang",
         "en": "psychotherapist-a-50-kurhaus-dussnang",
-        "de": "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
+        "de": "psychotherapeutin-a-50-kurhaus-dussnang",
         "fr": "psychotherapeute-a-50-kurhaus-dussnang"
       },
       "company": "Kurhaus",
@@ -235,7 +233,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "psychotherapeutin-a-50-kurhaus-dussnang"
+          "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch"
         ],
         "it": [
           "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
@@ -274,12 +272,12 @@
     },
     {
       "id": "rehaklinik-seewis-4b1f955dbf69",
-      "slug": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen",
+      "slug": "assistente-medico-80-100-condivisione-possibile-kurhaus-fischingen",
       "slugByLocale": {
         "de": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch",
-        "it": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen",
-        "en": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen",
-        "fr": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen"
+        "it": "assistente-medico-80-100-condivisione-possibile-kurhaus-fischingen",
+        "en": "medical-assistant-80-100-job-sharing-possible-kurhaus-fischingen",
+        "fr": "assistant-medical-80-100-part-de-travail-possible-kurhaus-fischingen"
       },
       "company": "Kurhaus",
       "companyKey": "rehaklinik-seewis",
@@ -327,16 +325,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch"
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch",
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen"
         ],
         "en": [
-          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch"
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch",
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen"
         ],
         "fr": [
-          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch"
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch",
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen"
+        ],
+        "de": [
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen"
         ]
       },
       "previousSlugs": [
+        "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen",
         "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch"
       ],
       "salaryMin": 81500,

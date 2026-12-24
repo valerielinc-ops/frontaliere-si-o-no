@@ -89,12 +89,12 @@
     },
     {
       "id": "belimo-8dc275c0b796",
-      "slug": "project-manager-equipment-engineering-belimo-hinwil",
+      "slug": "ingegneria-dell-attrezzatura-di-project-manager-belimo-hinwil",
       "slugByLocale": {
         "de": "project-manager-equipment-engineering-belimo-hinwil",
-        "it": "project-manager-equipment-engineering-belimo-hinwil",
+        "it": "ingegneria-dell-attrezzatura-di-project-manager-belimo-hinwil",
         "en": "project-manager-equipment-engineering-belimo-hinwil",
-        "fr": "project-manager-equipment-engineering-belimo-hinwil"
+        "fr": "gestionnaire-de-projet-genie-de-l-equipement-belimo-hinwil"
       },
       "company": "Belimo",
       "companyKey": "belimo",
@@ -159,7 +159,15 @@
       "validThrough": "2027-03-23T21:06:15.259Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T21:06:15.259Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "project-manager-equipment-engineering-belimo-hinwil"
+        ],
+        "fr": [
+          "project-manager-equipment-engineering-belimo-hinwil"
+        ]
+      }
     },
     {
       "id": "belimo-7bf549eb72b9",

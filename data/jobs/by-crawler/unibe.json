@@ -5462,11 +5462,11 @@
     },
     {
       "id": "unibe-b1cff9f555f8",
-      "slug": "development-engineer-position-unibe-bern",
+      "slug": "development-ingegnere-position-universitat-bern-bern",
       "slugByLocale": {
         "en": "development-engineer-position-unibe-bern",
-        "it": "development-engineer-position-unibe-bern",
-        "de": "development-engineer-position-unibe-bern",
+        "it": "development-ingegnere-position-universitat-bern-bern",
+        "de": "development-ingenieur-position-universitat-bern-bern",
         "fr": "development-engineer-position-unibe-bern"
       },
       "company": "Universität Bern",
@@ -5529,7 +5529,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:57:00.615Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:57:00.615Z"
+      "firstSeenAt": "2026-12-23T21:57:00.615Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "development-engineer-position-unibe-bern"
+        ],
+        "de": [
+          "development-engineer-position-unibe-bern"
+        ]
+      }
     },
     {
       "id": "unibe-27e1b2837dc7",
