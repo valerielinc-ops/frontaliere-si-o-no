@@ -183,27 +183,49 @@ function statedMedimeoWorkplace(text = '') {
   return new Set(found.map((entry) => entry.canton)).size === 1 ? found[0] : null;
 }
 
+// The structured data is a region menu: «Olten / Aargau», «Winterthur /
+// Schaffhausen», «Region Basel». Its first town gave the canton, so an ad for
+// Schaffhausen was published in Zurich and one for Aarau in Solothurn.
+const REGION_LABEL_RE = /\s\/\s|^Region\s/u;
+// «20min von Zürich», «Zwischen Aarau und Luzern» name no workplace.
+const PROXIMITY_LINE_RE = /\bzwischen\b|\bvon\b|\d+\s*min|minuten/iu;
+// The half-canton of Basel by its everyday name, only where the text says the
+// work is there («Wohnen in Basel oder im Baselbiet» does not).
+const WORKS_IN_BASELLAND_RE = /\bGearbeitet wird im Baselbiet\b/u;
+
 /**
  * The structured data of many vacancies names only a region of several cantons
  * ("Zentralschweiz"), while the line under the title names the place
  * ("Kanton Schwyz am Zürichsee") or the text does ("im Kanton Thurgau").
  * Employers are anonymous, so there is no company address to fall back on: an
- * ad that states no single canton stays out.
+ * ad that states no single canton stays out. Where the structured region does
+ * resolve but is a menu entry (REGION_LABEL_RE), the ad's own line wins.
  */
 export function extractMedimeoDetailFields(html, url, opts) {
   const fields = extractDetailFields(html, url, opts);
-  // Only for a vacancy the structured data does not place: never overrule it.
-  if (resolveMedimeoGeography(fields)) return fields;
+  const structured = resolveMedimeoGeography(fields);
+  // Only for a vacancy the structured data does not place, or places by a
+  // region menu: a town there is never overruled.
+  if (structured && !REGION_LABEL_RE.test(fields.location || fields.addressLocality || '')) return fields;
   const line = normalizeSpace(stripHtml(LOCATION_LINE_RE.exec(String(html))?.[1] || ''));
-  const named = line && cantonOfMedimeoLocationLine(line);
+  const named = line && !PROXIMITY_LINE_RE.test(line) && cantonOfMedimeoLocationLine(line);
+  const text = stripHtml(`${fields.title || ''} ${fields.description || ''}`);
   for (const place of [
+    WORKS_IN_BASELLAND_RE.test(text) && { location: 'Baselbiet', canton: 'BL' },
     named && { location: line, canton: named },
-    statedMedimeoWorkplace(stripHtml(`${fields.title || ''} ${fields.description || ''}`)),
+    !structured && statedMedimeoWorkplace(text),
   ]) {
     if (!place) continue;
-    const { location, canton } = place;
-    const address = { location, addressCountry: 'CH', addressLocality: '', addressRegion: canton, postalCode: '', streetAddress: '' };
-    const placed = { ...fields, location, addressRegion: canton, locationCandidates: [address] };
+    const { canton } = place;
+    // The geography check places «Baselbiet», not the bare official name: the
+    // row was read and then dropped.
+    const location = /^(?:Kanton )?Basel-Landschaft$/u.test(place.location) ? 'Baselbiet' : place.location;
+    // Same canton: the structured fields already say it.
+    if (structured?.canton === canton) return fields;
+    // ISO 3166-2 in the candidate: the runtime reads a bare «SH» or «BE» with no
+    // municipality beside it as a foreign subdivision and drops the ad.
+    const address = { location, addressCountry: 'CH', addressLocality: '', addressRegion: `CH-${canton}`, postalCode: '', streetAddress: '' };
+    const placed = { ...fields, location, addressLocality: '', addressRegion: canton, locationCandidates: [address] };
     if (resolveMedimeoGeography(placed)) return placed;
   }
   return fields;

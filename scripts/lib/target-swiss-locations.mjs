@@ -540,6 +540,34 @@ export function inferSwissTargetCanton(text = '') {
 }
 
 /**
+ * Drop from prose the words TEXT_RESCUE_AMBIGUOUS_TOKENS lists, so a canton is
+ * never inferred from one of them: "alle" is in almost every German ad and
+ * shipped a JYSK posting for Spreitenbach (AG) as Jura. Only the words go: an
+ * explicit marker next to them ("Laufen (BL)") still counts. For title and
+ * description text; a location field keeps inferSwissTargetCanton as is.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function withoutProseAmbiguousPlaceWords(text = '') {
+  return String(text || '')
+    .replace(/\b(?:le[\s-]+lieu|la[\s-]+roche)\b/giu, ' · ')
+    .replace(/[\p{L}\p{M}]+/gu, (word) => (
+      TEXT_RESCUE_AMBIGUOUS_TOKENS.has(word.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())
+        ? '·'
+        : word
+    ));
+}
+
+export function inferSwissTargetCantonFromProse(text = '') {
+  return inferSwissTargetCanton(withoutProseAmbiguousPlaceWords(text));
+}
+
+export function inferAnyCantonFromProse(text = '') {
+  return inferAnyCanton(withoutProseAmbiguousPlaceWords(text));
+}
+
+/**
  * Infer canton from text, checking ALL 26 Swiss cantons (not just target).
  * Checks target cantons first (most common in dataset), then all others.
  */

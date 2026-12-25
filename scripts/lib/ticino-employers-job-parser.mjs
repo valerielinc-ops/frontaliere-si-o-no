@@ -492,8 +492,13 @@ export function buildEmployerJob(key, row) {
   };
 }
 
-// A source's listing and details are read sequentially. Redirects fail closed
-// so a second host or a blocked path can never be reached implicitly.
+const MAX_SAME_ORIGIN_REDIRECTS = 3;
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+// A source's listing and details are read sequentially. A redirect is followed
+// by hand and only inside the employer's own origin, each hop checked against
+// robots.txt again, so a second host or a blocked path is never reached
+// implicitly (ofible.ch answered the crawler VM with a 301 on its listing).
 export function createEmployerFetch(config, { fetchImpl = fetch, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), clock = Date.now } = {}) {
   let policy;
   let nextRequestAt = -Infinity;
@@ -509,7 +514,7 @@ export function createEmployerFetch(config, { fetchImpl = fetch, sleep = (ms) =>
       signal: AbortSignal.timeout(30_000),
     });
   }
-  return async (url) => {
+  const read = async (url, hops) => {
     const target = new URL(url);
     const robotsUrl = new URL('/robots.txt', target);
     if (!policy) {
@@ -521,9 +526,18 @@ export function createEmployerFetch(config, { fetchImpl = fetch, sleep = (ms) =>
     const verdict = isAllowed(policy.rules, TICINO_COMUNI_AGENT_TOKEN, target.href);
     if (!verdict.allowed) throw new Error('Bloccato da robots.txt: ' + target.pathname);
     const response = await request(target, Math.max(config.minGapMs ?? 1000, (verdict.crawlDelay ?? 0) * 1000));
+    const location = REDIRECT_STATUSES.has(response.status) ? response.headers.get('location') : null;
+    if (location) {
+      const next = new URL(location, target);
+      if (next.origin === policy.origin && next.href !== target.href && hops < MAX_SAME_ORIGIN_REDIRECTS) {
+        return read(next, hops + 1);
+      }
+      throw new Error(target.href + ' HTTP ' + response.status + ' → ' + next.href);
+    }
     if (!response.ok) throw new Error(target.href + ' HTTP ' + response.status);
     return response;
   };
+  return (url) => read(url, 0);
 }
 
 export async function fetchEmployerJobs(key, { fetchSource = createEmployerFetch(EMPLOYERS[key]) } = {}) {

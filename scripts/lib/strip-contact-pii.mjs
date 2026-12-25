@@ -184,4 +184,45 @@ export function stripContactPII(text) {
   return out;
 }
 
+// ─── Personal e-mail addresses ─────────────────────────────────────────────
+// «vorname.nachname@…» (or «v.nachname@…») names one person; «bewerbung@…» or
+// «jobs.pflege@…» is a mailbox of the employer and stays.
+const EMAIL_RX = /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu;
+const PERSON_LOCAL_PART_RX = /^\p{L}+(?:-\p{L}+)*(?:[._]\p{L}{2,}(?:-\p{L}+)*){1,2}$/u;
+const MAILBOX_WORDS = new Set((
+  'admin administration application apply bereich betrieb bewerben bewerbung bewerbungen candidatura candidature '
+  + 'career careers contact dienst direction direktion emploi emplois geschaeftsstelle hallo hello hr info job jobs '
+  + 'karriere kontakt lavoro leitung mail office people personal personalabteilung pflege post recruiting '
+  + 'recruitment recrutement rh risorse segreteria sekretariat selezione service spitex stellen talent team umane '
+  + 'verwaltung work zentrale'
+).split(' '));
+const EMAIL_PLACEHOLDER = {
+  de: 'die im Originalinserat genannte E-Mail-Adresse',
+  en: 'the e-mail address given in the original posting',
+  fr: 'l’adresse e-mail indiquée dans l’annonce d’origine',
+  it: 'l’indirizzo e-mail indicato nell’annuncio originale',
+};
+
+function namesOnePerson(address) {
+  const [local, domain] = address.toLowerCase().split('@');
+  if (!PERSON_LOCAL_PART_RX.test(local)) return false;
+  // A part that is a mailbox word, or that the domain repeats (the town of
+  // «aarau.nord@spitex-aarau.ch»), is the employer's own address.
+  return local.split(/[._-]/u).every((part) => !MAILBOX_WORDS.has(part) && !(part.length > 2 && domain.includes(part)));
+}
+
+/**
+ * Replace the personal e-mail addresses of a description with a pointer to the
+ * original posting, so the sentence around them still reads.
+ *
+ * @param {string} text
+ * @param {string} [lang] language of the text (de, en, fr, it)
+ * @returns {string}
+ */
+export function stripPersonEmails(text, lang = 'de') {
+  if (typeof text !== 'string' || !text) return text;
+  const placeholder = EMAIL_PLACEHOLDER[lang] || EMAIL_PLACEHOLDER.de;
+  return text.replace(EMAIL_RX, (address) => (namesOnePerson(address) ? placeholder : address));
+}
+
 export default stripContactPII;

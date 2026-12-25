@@ -254,6 +254,24 @@ export function assertJsonListShapeMultiKey(
 }
 
 /**
+ * SuccessFactors publishes an empty board as one `<item>` that is a notice
+ * («Derzeit sind keine Stellen verfügbar»), not a vacancy: guid `0`, the bare
+ * site root as link and no publication date. All three are required, so a
+ * vacancy with one odd field stays an item.
+ */
+function isNoVacancyPlaceholderItem(item) {
+  if (item == null || typeof item !== 'object') return false;
+  const guid = typeof item.guid === 'object' && item.guid !== null ? item.guid['#text'] : item.guid;
+  if (String(guid ?? '').trim() !== '0' || String(item.pubDate ?? '').trim()) return false;
+  try {
+    const link = new URL(String(item.link ?? '').trim());
+    return link.pathname === '/' && !link.search;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * RSS/XML-feed variant of {@link assertJsonListShape} for parsed-object RSS
  * envelopes (`parser.parse(xml)?.rss?.channel?.item`).
  *
@@ -330,8 +348,10 @@ export function assertRssChannelItems(parsed, { source, lang, warn = console.war
 
   const item = channel == null ? undefined : channel.item;
 
-  if (Array.isArray(item)) return item;
-  if (item != null && typeof item === 'object') return [item]; // single-listing feed
+  if (Array.isArray(item)) return item.filter((it) => !isNoVacancyPlaceholderItem(it));
+  if (item != null && typeof item === 'object') {
+    return isNoVacancyPlaceholderItem(item) ? [] : [item]; // single-listing feed
+  }
 
   // No items. Warn ONLY when the `rss` root envelope itself is missing (the real
   // drift: an error page / HTML body / renamed root parsed to something with no

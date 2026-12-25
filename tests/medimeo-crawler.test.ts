@@ -10,7 +10,8 @@ import {
   isTrustedDomain,
 } from '../scripts/lib/medimeo-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
-import { sourceBackedSwissGeographyFields } from '../scripts/lib/prospector/location-evidence.mjs';
+import { geographyFieldsForDecision } from '../scripts/lib/prospector/spec-crawler.mjs';
+import { resolveDetailOrListingSwissGeography, sourceBackedSwissGeographyFields } from '../scripts/lib/prospector/location-evidence.mjs';
 
 describe('Medimeo AG crawler parser', () => {
   // ── Constants ──
@@ -273,8 +274,36 @@ describe('Medimeo AG crawler parser', () => {
       expect(geography('Ostschweiz / Liechtenstein', 'Raum St. Gallen')).toMatchObject({ canton: 'SG' });
     });
 
-    it('never overrules a place the structured data already gives', () => {
-      expect(geography('Winterthur / Schaffhausen', 'Kanton Thurgau')).toMatchObject({ location: 'Winterthur / Schaffhausen' });
+    it('never overrules a town the structured data gives', () => {
+      expect(geography('Winterthur', 'Kanton Thurgau')).toMatchObject({ canton: 'ZH', location: 'Winterthur' });
+    });
+
+    // #23363: the structured value is often an entry of a region menu, and its
+    // first town gave the canton (Schaffhausen ads published in Zurich).
+    it('lets the line overrule a region menu entry that spans cantons', () => {
+      expect(geography('Winterthur / Schaffhausen', 'Kanton Schaffhausen')).toMatchObject({ canton: 'SH', location: 'Kanton Schaffhausen' });
+      expect(geography('Olten / Aargau', 'Kanton Aargau')).toMatchObject({ canton: 'AG' });
+      expect(geography('Region Basel', 'Basel', 'Gearbeitet wird im Baselbiet.'))
+        .toMatchObject({ canton: 'BL', location: 'Baselbiet' });
+      // same canton, a travel time or a mere neighbourhood: the entry stays
+      expect(geography('Region Basel', 'Basel', 'Wohnen in Basel oder im Baselbiet.')).toMatchObject({ canton: 'BS', location: 'Region Basel' });
+      expect(geography('Biel / Solothurn / Mittelland', '20min von Zürich')).toMatchObject({ location: 'Biel / Solothurn / Mittelland' });
+      expect(geography('Olten / Aargau', 'Zwischen Aarau und Luzern')).toMatchObject({ location: 'Olten / Aargau' });
+    });
+
+    // The runtime judges the fields again, and the parser its output: «SH» and
+    // «BE» read as foreign codes, «Basel-Landschaft» as no place at all.
+    it('keeps the placed ad through the runtime and the parser', () => {
+      for (const [region, line, text, canton] of [
+        ['Winterthur / Schaffhausen', 'Kanton Schaffhausen', '', 'SH'],
+        ['Biel / Solothurn / Mittelland', 'Region Oberaargau', '', 'BE'],
+        ['Region Basel', 'Basel', 'Gearbeitet wird im Baselbiet.', 'BL'],
+        ['Ostschweiz', 'Ostschweiz', 'Eine Praxis im Kanton Basel-Landschaft.', 'BL'],
+      ]) {
+        const detail = extractMedimeoDetailFields(page(region, line, text), 'https://medimeo.ch/job/beispiel/', {});
+        const row = geographyFieldsForDecision(resolveDetailOrListingSwissGeography(detail, {}, {}));
+        expect(row && resolveMedimeoGeography(row), line).toMatchObject({ canton });
+      }
     });
 
     it('takes the workplace the text states when the line names no canton', () => {

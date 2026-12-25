@@ -211,3 +211,23 @@ describe('attempts of a refresh slot', () => {
     expect(ask(changed).queued.requests).toHaveLength(1);
   });
 });
+
+describe('counts of ads that are gone', () => {
+  it('leave the cache, while the counts of live slots stay', () => {
+    const now = Date.now();
+    const row = job({ descriptionByLocale: { it: IT, en: IT_AGAIN, de: DE, fr: FR } });
+    const cache: { entries: object; attempts?: Record<string, unknown> } = { entries: {} };
+    const candidates = [{ file: 'sample.json', jobIdx: 0, job: row, slots: languageRefreshSlots(row) }];
+    const targets = new Map<string, any>();
+    queueLanguageRefresh({ candidates, popularity: {}, maxSlots: 10, targets, negativeCache: cache, now });
+    const live = [...targets.values()][0].negativeCacheKey;
+    recordRefreshAttempt(cache, live, 'empty', now);
+    recordRefreshAttempt(cache, 'ad-no-longer-there', 'empty', now);
+    // overwrites off: nothing is queued, the counts are still pruned
+    const queued = queueLanguageRefresh({
+      candidates, popularity: {}, maxSlots: 0, targets: new Map(), negativeCache: cache, now,
+    });
+    expect(queued.pruned).toBe(1);
+    expect(Object.keys(cache.attempts!)).toEqual([live]);
+  });
+});

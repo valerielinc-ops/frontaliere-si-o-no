@@ -64,6 +64,7 @@ import { languageRefreshSlots } from './lib/translation-language-refresh.mjs';
 import {
   REFRESH_TEXT_REJECTIONS,
   clearRefreshAttempt,
+  pruneRefreshAttempts,
   recordRefreshAttempt,
   refreshAttemptState,
   refreshWorkerFailures,
@@ -716,6 +717,25 @@ export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets
   const ordered = maxSlots > 0
     ? orderMopupJobsByTraffic(candidates.map((candidate) => candidate.job), popularity, candidates.length).selected
     : [];
+  const slotKey = (job, { locale, field, sourceLang }) => {
+    const view = { ...job, sourceLang };
+    const source = mopupSourceText(view, field, MIN_DESC_CHARS);
+    const negativeCacheKey = negativeMopupCacheKey({
+      text: prepareArgosRequestText(source, sourceLang, field),
+      from: sourceLang,
+      to: locale,
+      field,
+      existing: String(job.descriptionByLocale?.[locale] || '').trim(),
+    });
+    return { view, source, negativeCacheKey };
+  };
+  // `candidates` is every wrong-language slot of every slice, so a count that
+  // matches none of them belongs to nothing any more.
+  const pruned = negativeCache?.attempts
+    ? pruneRefreshAttempts(negativeCache, new Set(candidates.flatMap(
+      ({ job, slots }) => slots.map((slot) => slotKey(job, slot).negativeCacheKey),
+    )))
+    : 0;
   const requests = [];
   const jobs = [];
   let id = nextId;
@@ -726,15 +746,7 @@ export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets
     const { file, jobIdx, slots } = byJob.get(job);
     for (const { locale, field, sourceLang } of slots) {
       if (taken.has(`${file}#${jobIdx}#${locale}#${field}`)) continue;
-      const view = { ...job, sourceLang };
-      const source = mopupSourceText(view, field, MIN_DESC_CHARS);
-      const negativeCacheKey = negativeMopupCacheKey({
-        text: prepareArgosRequestText(source, sourceLang, field),
-        from: sourceLang,
-        to: locale,
-        field,
-        existing: String(job.descriptionByLocale?.[locale] || '').trim(),
-      });
+      const { view, source, negativeCacheKey } = slotKey(job, { locale, field, sourceLang });
       const attempts = refreshAttemptState(negativeCache, negativeCacheKey, now);
       if (attempts === 'exhausted') { exhausted += 1; continue; }
       if (attempts === 'waiting') { waiting += 1; continue; }
@@ -753,7 +765,7 @@ export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets
       jobs.push({ file, jobIdx });
     }
   }
-  return { requests, jobs, deferred, waiting, exhausted };
+  return { requests, jobs, deferred, waiting, exhausted, pruned };
 }
 
 /**
@@ -1870,6 +1882,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     nextId,
   });
   requests.push(...refresh.requests);
+  if (refresh.pruned > 0) negativeCacheChanged = true;
   for (const { file, jobIdx } of refresh.jobs) {
     const key = `${file}#${jobIdx}`;
     if (!jobSeen.has(key)) { jobSeen.add(key); jobsInScope.push({ file, jobIdx }); }

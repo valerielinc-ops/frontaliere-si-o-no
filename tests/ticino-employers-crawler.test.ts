@@ -163,3 +163,21 @@ it.each([
   expect(parseEmployerListings(key, html)).toEqual([expect.objectContaining({ url, title })]);
   expect(EMPLOYERS[key].pdf).toBe(true);
 });
+
+// #23363: ofible.ch answered the crawler VM with a 301 on its own listing.
+it('segue un redirect sulla stessa origine e resta chiuso verso un altro host', async () => {
+  const config = EMPLOYERS.ofible;
+  const answers = (location: string) => vi.fn(async (input: URL) => {
+    if (input.pathname === '/robots.txt') return new Response('', { status: 404 });
+    if (input.href === config.url) return new Response(null, { status: 301, headers: { location } });
+    return new Response('pagina');
+  });
+  const same = answers(config.url + '/');
+  const fetchSame = createEmployerFetch(config, { fetchImpl: same, sleep: async () => {} });
+  expect(await (await fetchSame(config.url)).text()).toBe('pagina');
+  expect(same).toHaveBeenCalledTimes(3);
+  const other = answers('https://altro-host.example/lavora-con-noi');
+  await expect(createEmployerFetch(config, { fetchImpl: other, sleep: async () => {} })(config.url))
+    .rejects.toThrow('HTTP 301 → https://altro-host.example/lavora-con-noi');
+  expect(other).toHaveBeenCalledTimes(2);
+});
