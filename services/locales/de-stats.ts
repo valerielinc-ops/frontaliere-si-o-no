@@ -634,7 +634,7 @@ const deStats: Record<string, string> = {
  'stats.vehicleFrontaliereIntro': 'Die lokale Ansicht verbindet den wöchentlichen NEUZU_W-Bericht mit dem monatlichen Bestand und trennt Neuzulassungen, Gebrauchtimporte und Treibstoffe. Die Neuzulassungen sind Summen seit Jahresbeginn.',
  'stats.vehicleTicinoStock': 'Bestand Tessin',
  'stats.vehicleTicinoWeekly': 'Neu seit Jahresbeginn · vorläufig',
- 'stats.vehicleTicinoNew': 'Neu seit Jahresbeginn · konsolidiert',
+ 'stats.vehicleTicinoNew': 'Neu seit Jahresbeginn · Monatsbericht',
  'stats.vehicleWeekIncrease': 'davon {count} in der letzten Woche',
  'stats.vehicleYtdThroughWeek': 'seit Jahresbeginn (bis Woche {week})',
  'stats.vehicleYtdThroughDate': 'seit Jahresbeginn (bis {date})',

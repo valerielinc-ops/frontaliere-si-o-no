@@ -634,7 +634,7 @@ const frStats: Record<string, string> = {
  'stats.vehicleFrontaliereIntro': 'La vue locale combine le rapport hebdomadaire NEUZU_W avec le stock mensuel et distingue nouvelles immatriculations, importations d’occasion et carburants. Les nouvelles immatriculations sont des totaux depuis le début de l’année.',
  'stats.vehicleTicinoStock': 'Parc tessinois',
  'stats.vehicleTicinoWeekly': 'Nouvelles depuis janvier · provisoire',
- 'stats.vehicleTicinoNew': 'Nouvelles depuis janvier · consolidé',
+ 'stats.vehicleTicinoNew': 'Nouvelles depuis janvier · rapport mensuel',
  'stats.vehicleWeekIncrease': 'dont {count} sur la dernière semaine',
  'stats.vehicleYtdThroughWeek': 'depuis le début de l’année (jusqu’à la semaine {week})',
  'stats.vehicleYtdThroughDate': 'depuis le début de l’année (jusqu’au {date})',

@@ -634,7 +634,7 @@ const enStats: Record<string, string> = {
  'stats.vehicleFrontaliereIntro': 'The local view combines the NEUZU_W weekly report with monthly stock data and separates new registrations, used imports and fuel types. New registrations are year-to-date totals.',
  'stats.vehicleTicinoStock': 'Ticino fleet',
  'stats.vehicleTicinoWeekly': 'New year to date · provisional',
- 'stats.vehicleTicinoNew': 'New year to date · consolidated',
+ 'stats.vehicleTicinoNew': 'New year to date · monthly report',
  'stats.vehicleWeekIncrease': 'of which {count} in the latest week',
  'stats.vehicleYtdThroughWeek': 'year to date (through week {week})',
  'stats.vehicleYtdThroughDate': 'year to date (through {date})',

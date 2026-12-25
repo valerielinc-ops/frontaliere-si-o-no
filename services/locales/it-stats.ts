@@ -649,7 +649,7 @@ const translations: Record<string, string> = {
  'stats.vehicleFrontaliereIntro': 'Il focus locale combina il report settimanale NEUZU_W con lo stock mensile e distingue nuove immatricolazioni, import usati e alimentazioni. Le nuove immatricolazioni sono totali da inizio anno.',
  'stats.vehicleTicinoStock': 'Parco Ticino',
  'stats.vehicleTicinoWeekly': 'Nuove da inizio anno · provvisorio',
- 'stats.vehicleTicinoNew': 'Nuove da inizio anno · consolidato',
+ 'stats.vehicleTicinoNew': 'Nuove da inizio anno · report mensile',
  'stats.vehicleWeekIncrease': 'di cui {count} nell’ultima settimana',
  'stats.vehicleYtdThroughWeek': 'da inizio anno (alla settimana {week})',
  'stats.vehicleYtdThroughDate': 'da inizio anno (fino al {date})',
