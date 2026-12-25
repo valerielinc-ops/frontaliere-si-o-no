@@ -566,3 +566,64 @@ describe('RewardedApplicationOffer with the board hand-off — Offerwall not sho
     expect(board.trackJobApplyHandoff).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('RewardedApplicationOffer — the paid choice closed with neither path taken', () => {
+  const dismissed = () => tracked('assisted_application_choice_dismissed');
+
+  it.each([
+    ['its X', () => fireEvent.click(screen.getByTestId('assisted-application-offer-close'))],
+    ['Escape', () => fireEvent.keyDown(document, { key: 'Escape' })],
+  ])('is reported once when closed from %s', (_label, close) => {
+    const p = props();
+    render(<RewardedApplicationOffer {...p} />);
+    close();
+    close();
+
+    expect(dismissed()).toEqual([
+      expect.objectContaining({ variant: 'rewarded_ad', jobId: 'job-1', trigger: 'candidate_click', gate_status: 'held' }),
+    ]);
+    expect(p.onDismiss).toHaveBeenCalledTimes(2);
+  });
+
+  it('carries the single-screen trigger', () => {
+    render(<RewardedApplicationOffer {...props()} paidChoice={{ onChoosePaid: vi.fn(), unifiedCheckout: true }} />);
+    fireEvent.keyDown(document, { key: 'Escape' });
+
+    expect(dismissed()).toEqual([expect.objectContaining({ trigger: 'offerwall_first_unified' })]);
+  });
+
+  it('is not reported once the visitor asked to pay', () => {
+    let chosen = false;
+    const p = props();
+    render(<RewardedApplicationOffer {...p} paidChoice={{ onChoosePaid: () => { chosen = true; } }} paidChosen={() => chosen} />);
+    fireEvent.click(screen.getByTestId('assisted-application-offer-paid'));
+    fireEvent.keyDown(document, { key: 'Escape' });
+
+    expect(p.onDismiss).toHaveBeenCalledTimes(1);
+    expect(dismissed()).toEqual([]);
+  });
+
+  it('is not reported when the free path was taken', () => {
+    const p = props();
+    render(<RewardedApplicationOffer {...p} />);
+    fireEvent.click(screen.getByTestId('assisted-application-offer-external'));
+    fireEvent.keyDown(document, { key: 'Escape' });
+
+    expect(dismissed()).toEqual([]);
+  });
+
+  it('sends the free click after a timed-out release straight to the employer, with no reload', () => {
+    window.sessionStorage.setItem('frontaliere_offerwall_timed_out_v1', '1');
+    mocks.status = 'released';
+    const p = props();
+    render(<RewardedApplicationOffer {...p} />);
+    fireEvent.click(screen.getByTestId('assisted-application-offer-external'));
+
+    expect(p.onReload).not.toHaveBeenCalled();
+    expect(p.onUnavailable).toHaveBeenCalledExactlyOnceWith('offerwall_timed_out_before', { paidOfferShown: true });
+    expect(tracked('assisted_application_choose_external')).toEqual([
+      expect.objectContaining({ reason: 'offerwall_unavailable' }),
+    ]);
+    expect(dismissed()).toEqual([]);
+  });
+});

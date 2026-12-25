@@ -124,6 +124,11 @@ interface CollectState {
   cmp: 0 | 1;
 }
 
+/** Whether AdSense already showed its automatic rewarded gate on this page view (read only). */
+export function readAutoRewardedShown(win: Window): 0 | 1 {
+  return (win as DiagWindow).google_reactive_ads_global_state?.wasAutoRewardedContentGateShown === true ? 1 : 0;
+}
+
 function readStorage(win: DiagWindow, key: string): string | null {
   try {
     return win.localStorage.getItem(key);
@@ -247,7 +252,7 @@ export function collectAdPageDiag(
     ad_blocked: win.__ftAdBlock && win.__ftAdBlock.blocked === true ? 1 : 0,
     diag_hidden: hidden,
     auto_rewarded_config: win.google_reactive_ads_global_state?.wasReactiveAdConfigReceived?.[AUTO_REWARDED_REACTIVE_TYPE] ? 1 : 0,
-    auto_rewarded_shown: win.google_reactive_ads_global_state?.wasAutoRewardedContentGateShown === true ? 1 : 0,
+    auto_rewarded_shown: readAutoRewardedShown(win),
   };
 }
 

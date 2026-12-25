@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   restore: vi.fn(async () => null),
   track: vi.fn(),
   choiceProps: null as null | Record<string, any>,
+  paidChosen: (() => false) as () => boolean,
 }));
 
 const job = vi.hoisted(() => ({
@@ -66,6 +67,7 @@ vi.mock('@/services/assistedApplicationCheckout', async (importOriginal) => ({
 vi.mock('@/components/community/RewardedApplicationOffer', () => ({
   default: (props: Record<string, any>) => {
     mocks.choiceProps = props.paidChoice;
+    mocks.paidChosen = props.paidChosen;
     React.useEffect(() => { props.paidChoice?.onChoiceVisible?.(); });
     return <div data-testid="rewarded-offer">{props.paidChoice?.paymentWidget}</div>;
   },
@@ -159,9 +161,12 @@ describe('single-screen offer without an account', () => {
     const view = render(board({ authUser: null, onRequireAuth, onGoogleAuthRequired }));
     await openOffer();
 
+    expect(mocks.paidChosen()).toBe(false);
     fireEvent.click(screen.getByTestId('assisted-application-sign-in'));
     expect(onGoogleAuthRequired).toHaveBeenCalledTimes(1);
     expect(eventParams('assisted_application_choose_paid')).toHaveLength(1);
+    // Closing the choice from here on is not a dismissal.
+    expect(mocks.paidChosen()).toBe(true);
     await act(async () => { finishSignIn(account); });
     mocks.restore.mockResolvedValue(account as never);
     view.rerender(board({ authUser: account, onRequireAuth, onGoogleAuthRequired }));
@@ -173,6 +178,8 @@ describe('single-screen offer without an account', () => {
     expect(mocks.checkout.mock.calls[0][0]).toMatchObject({ jobId: job.id, checkoutInitiation: 'explicit' });
     expect(mocks.checkout.mock.calls[0][1]).toBe(account);
     expect(events()).toContain('checkout_resumed');
+    // The reopened offer remembers the choice made before the sign-in.
+    expect(mocks.paidChosen()).toBe(true);
     expect(eventParams('checkout_started')).toEqual([expect.objectContaining({ details: 'tap' })]);
     // The choice went out with the tap: neither the resumed order nor its form repeats it.
     fireEvent.click(screen.getByTestId('card-submit'));
@@ -238,9 +245,12 @@ describe('single-screen offer with an account', () => {
     expect(automatic).toMatchObject({ checkoutInitiation: 'auto' });
     expect(eventParams('checkout_started')).toEqual([expect.objectContaining({ details: 'auto' })]);
     expect(events()).not.toContain('assisted_application_choose_paid');
+    // An order opened by itself is no choice.
+    expect(mocks.paidChosen()).toBe(false);
 
     fireEvent.click(screen.getByTestId('card-submit'));
     await settle();
+    expect(mocks.paidChosen()).toBe(true);
     // The same request, promoted: same identity, so the same order and the same form.
     expect(mocks.checkout).toHaveBeenCalledTimes(2);
     expect(mocks.checkout.mock.calls[1][0]).toEqual({ ...automatic, checkoutInitiation: 'explicit' });
