@@ -33,8 +33,9 @@ export const SITEMAP_SHARD_CAP = 39_000;
  * Max `<url>` entries the full deploy writes in sitemap-jobs.xml; the rest goes
  * to sitemap-jobs-legacy-NNN.xml. The fast lane adds its Italian addresses to
  * this file between two deploys and cannot write the continuations, so a file
- * filled up to the cap left it no slot (run 51487526456). 5,000 slots are over
- * 100 batches of the lane.
+ * filled up to the cap left it no slot (run 51487526456). Every full deploy
+ * frees the 5,000 slots again; until then they hold 26 full batches of the lane
+ * (about 190 offers, one Italian address each), or about 18 hours of back-to-back runs.
  */
 export const JOBS_ROOT_SITEMAP_DEPLOY_CAP = SITEMAP_SHARD_CAP - 5_000;
 

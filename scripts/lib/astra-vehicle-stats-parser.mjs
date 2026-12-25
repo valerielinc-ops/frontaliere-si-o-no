@@ -103,8 +103,10 @@ function parseNumber(value) {
 }
 
 function findColumn(headers, aliases) {
+  // Array.from, not map: a header cell that is absent from the XML leaves a
+  // hole, which Map would reject as an entry.
   const normalized = new Map(
-    headers.map((header, index) => [normalizeHeader(header), index]),
+    Array.from(headers, (header, index) => [normalizeHeader(header), index]),
   );
   for (const alias of aliases) {
     const index = normalized.get(normalizeHeader(alias));
@@ -152,20 +154,19 @@ export function canonicalFuel(value, hybridCode = "") {
     .toLowerCase();
 
   if (!fuel.trim()) return "other";
-  if (
-    fuel.includes("plug") ||
-    fuel.includes("ovc-hev") ||
-    fuel.includes("ovc-fchv") ||
-    (fuel.includes("hybrid") &&
-      (fuel.includes("elektr") || fuel.includes("electric"))) ||
-    ((fuel.includes("benzin") ||
-      fuel.includes("petrol") ||
-      fuel.includes("essence") ||
-      fuel.includes("diesel")) &&
-      (fuel.includes("elektr") || fuel.includes("electric")))
-  ) {
+  // `\b` keeps NOVC (not charged from the grid) apart from OVC (plug-in).
+  if (fuel.includes("plug") || /\bovc-(hev|fchv)/.test(fuel)) {
     return "plugInHybrid";
   }
+  const electric = fuel.includes("elektr") || fuel.includes("electric");
+  const combustion = [
+    "hybrid",
+    "benzin",
+    "petrol",
+    "essence",
+    "diesel",
+  ].some((word) => fuel.includes(word));
+  if (electric && combustion) return "hybrid";
   if (
     fuel.includes("elektr") ||
     fuel.includes("electric") ||
@@ -288,6 +289,9 @@ function createAccumulator(headers, dataset) {
   let periodEnd = null;
   let latestYear = null;
   let latestWeek = null;
+  // How this file marks plug-ins, decided on all of its rows (see `finish`).
+  let namesPlugIns = false;
+  let codesPlugIns = false;
 
   function addRow(row) {
     if (!row || row.every((value) => !normalizeText(value))) return;
@@ -295,10 +299,12 @@ function createAccumulator(headers, dataset) {
       columns.weight >= 0 ? parseNumber(row[columns.weight]) : null;
     const weight =
       explicitWeight !== null && explicitWeight > 0 ? explicitWeight : 1;
-    const fuel = canonicalFuel(
-      columns.fuel >= 0 ? row[columns.fuel] : "",
-      columns.hybrid >= 0 ? row[columns.hybrid] : "",
-    );
+    const fuelName = columns.fuel >= 0 ? normalizeText(row[columns.fuel]) : "";
+    const hybridCode =
+      columns.hybrid >= 0 ? normalizeText(row[columns.hybrid]) : "";
+    if (/plug-?in/i.test(fuelName)) namesPlugIns = true;
+    if (/\bovc-/i.test(hybridCode)) codesPlugIns = true;
+    const fuel = canonicalFuel(fuelName, hybridCode);
     const co2 =
       (columns.co2Wltp >= 0 ? parseNumber(row[columns.co2Wltp]) : null) ??
       (columns.co2Nefz >= 0 ? parseNumber(row[columns.co2Nefz]) : null);
@@ -356,6 +362,19 @@ function createAccumulator(headers, dataset) {
   return {
     addRow,
     finish() {
+      // NEUZU_W names plug-ins in the fuel column ("Benzin / Elektrisch
+      // (Plug-in)"). NEUZU, BEST and GEBR only mark some of them, with
+      // Hybridcode OVC: their other rows say N/A for mild hybrids and plug-ins
+      // alike, so there `hybrid` can still hold plug-ins.
+      const plugInSource = namesPlugIns
+        ? "name"
+        : codesPlugIns
+          ? "code"
+          : "none";
+      const finalize = (bucket) => ({
+        ...finalizeBucket(bucket),
+        plugInSource,
+      });
       return {
         dataset,
         sourceRows,
@@ -366,11 +385,11 @@ function createAccumulator(headers, dataset) {
           latestYear !== null && latestWeek !== null
             ? `${latestYear}-W${String(latestWeek).padStart(2, "0")}`
             : null,
-        national: finalizeBucket(national),
+        national: finalize(national),
         byCanton: Object.fromEntries(
           [...byCanton.entries()]
             .sort(([left], [right]) => left.localeCompare(right))
-            .map(([code, bucket]) => [code, finalizeBucket(bucket)]),
+            .map(([code, bucket]) => [code, finalize(bucket)]),
         ),
       };
     },
@@ -431,32 +450,38 @@ function columnIndexFromReference(reference) {
   return Math.max(0, index - 1);
 }
 
+// A string with mixed formatting is split over several `<t>` runs.
+function joinTextRuns(xml) {
+  return [...xml.matchAll(/<t(?: [^>]*)?>([\s\S]*?)<\/t>/g)]
+    .map((match) => decodeXmlEntities(match[1]))
+    .join("");
+}
+
 function parseSharedStrings(xml) {
   return String(xml)
     .split("<si>")
     .slice(1)
-    .map((chunk) => {
-      const body = chunk.split("</si>")[0] || "";
-      return [...body.matchAll(/<t(?: [^>]*)?>([\s\S]*?)<\/t>/g)]
-        .map((match) => decodeXmlEntities(match[1]))
-        .join("");
-    });
+    .map((chunk) => joinTextRuns(chunk.split("</si>")[0] || ""));
 }
 
 function parseXmlRow(rowXml, sharedStrings) {
   const values = [];
-  for (const match of rowXml.matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>/g)) {
+  // An empty cell is written self-closed (`<c r="AD2" s="1"/>`). It has to be
+  // matched as a cell of its own: otherwise it runs on into the next `</c>` and
+  // takes that cell's raw value (often a shared-string index) as its own, which
+  // is how weekly CO2 averages of several thousand g/km were produced.
+  for (const match of rowXml.matchAll(
+    /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,
+  )) {
     const attributes = match[1];
-    const body = match[2];
+    const body = match[2] ?? "";
     const reference = xmlAttribute(attributes, "r");
     const type = xmlAttribute(attributes, "t");
     const index = columnIndexFromReference(reference);
-    const inline = body.match(
-      /<is>[\s\S]*?<t(?: [^>]*)?>([\s\S]*?)<\/t>[\s\S]*?<\/is>/,
-    );
+    const inline = body.match(/<is>([\s\S]*?)<\/is>/);
     const valueNode = body.match(/<v>([\s\S]*?)<\/v>/);
     let value = "";
-    if (inline) value = decodeXmlEntities(inline[1]);
+    if (inline) value = joinTextRuns(inline[1]);
     else if (valueNode) value = decodeXmlEntities(valueNode[1]);
     if (type === "s" && value !== "")
       value = sharedStrings[Number(value)] ?? "";
@@ -469,6 +494,10 @@ function parseXmlRow(rowXml, sharedStrings) {
  * Parse the public NEUZU_W workbook.  The workbook's `Data` sheet is an
  * already aggregated table (Anzahl Fahrzeuge), so the parser weights each
  * row rather than counting it as one vehicle.
+ *
+ * The sheet holds every registration since 1 January, so the totals returned
+ * here are year-to-date and `period` is the last week they include. They are
+ * not the count of that week.
  */
 export async function aggregateWeeklyXlsx(buffer, { dataset = "weekly" } = {}) {
   let AdmZip;

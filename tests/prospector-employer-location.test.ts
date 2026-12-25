@@ -298,9 +298,13 @@ describe('prospector official employer location proof', () => {
       expect(decision.geography).toMatchObject({ canton: 'BS' });
     });
 
-    it('keeps the employer address away from a multi-canton region and marks it as read', () => {
+    it('shows a multi-canton region as written, never the employer town as the workplace', () => {
       const decision = resolve('• Arbeitsort - Ostschweiz');
-      expect(decision).toMatchObject({ geography: null, hasDeclaredLocation: true, declaredMacroRegion: true });
+      expect(decision).toMatchObject({
+        geography: { location: 'Ostschweiz', canton: 'LU' },
+        hasDeclaredLocation: true,
+        declaredRegion: 'Ostschweiz',
+      });
     });
 
     it.each([
@@ -313,7 +317,7 @@ describe('prospector official employer location proof', () => {
     });
 
     it('reads a multi-canton region also behind the word Region', () => {
-      expect(resolve('Arbeitsort - Region Ostschweiz')).toMatchObject({ declaredMacroRegion: true });
+      expect(resolve('Arbeitsort - Region Ostschweiz')).toMatchObject({ declaredRegion: 'Region Ostschweiz' });
     });
 
     it('accepts two spellings of the same canton', () => {
@@ -321,7 +325,7 @@ describe('prospector official employer location proof', () => {
     });
 
     it('does not pick one of two different labelled places', () => {
-      expect(resolve('Arbeitsort: Bern\nArbeitsort: Zug').geography).toBeNull();
+      expect(resolve('Arbeitsort: Bern\nArbeitsort: Zug').geography).toMatchObject({ location: 'Bern - Zug' });
     });
 
     it('leaves the employer address when no line declares a workplace', () => {

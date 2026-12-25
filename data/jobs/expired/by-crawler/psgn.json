@@ -372,7 +372,6 @@
       ],
       "de": [
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084"
       ],
@@ -886,9 +885,6 @@
       ],
       "fr": [
         "mitarbeiter-in-reinigung-psgn-wil-a91c5c50"
-      ],
-      "de": [
-        "mitarbeiter-in-reinigung-psgn-wil-a91c5c50"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -1235,11 +1231,11 @@
     "expiredAt": "2026-12-19T00:04:10.160Z",
     "previousSlugs": [
       "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2b564f05",
+      "dipl-nurse-hf-fh-night-service-psychiatrie-st-gallen-pfafers-6074c754",
+      "dipl-infirmiere-hf-service-de-nuit-fh-psychiatrie-st-gallen-pfafers-4df8b33b",
       "dipl-nurse-hf-fh-night-service-psychiatrie-st-gallen-pfafers",
       "dipl-infirmiere-hf-service-de-nuit-fh-psychiatrie-st-gallen-pfafers",
-      "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
-      "dipl-nurse-hf-fh-night-service-psychiatrie-st-gallen-pfafers-6074c754",
-      "dipl-infirmiere-hf-service-de-nuit-fh-psychiatrie-st-gallen-pfafers-4df8b33b"
+      "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1256,8 +1252,8 @@
       ],
       "en": [
         "dipl-nurse-hf-fh-night-service-psychiatrie-st-gallen-pfafers-6074c754",
-        "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers-161fc112",
         "dipl-infirmiere-hf-service-de-nuit-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers-161fc112",
         "dipl-nurse-hf-fh-night-service-psychiatrie-st-gallen-pfafers"
       ],
       "fr": [
@@ -1554,19 +1550,22 @@
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-0fdf7d78": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2f5ebcb4": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-d0cb112d": "SG",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-e7c607a7": "SG"
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-e7c607a7": "SG",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-be2374dd": "SG"
       },
       "de": {
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2f5ebcb4": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-d0cb112d": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-0fdf7d78": "SG",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-e7c607a7": "SG"
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-e7c607a7": "SG",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-be2374dd": "SG"
       },
       "fr": {
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-0fdf7d78": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2f5ebcb4": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-d0cb112d": "SG",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-e7c607a7": "SG"
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-e7c607a7": "SG",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-be2374dd": "SG"
       }
     },
     "postalCode": "7312",
@@ -15065,8 +15064,7 @@
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-5-22cf77ae",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-4-7089532a",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-wil-sg-ehmziy-b0c5e2e1",
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-2-d06fa1ec",
-        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg-78f93b-a8894bf4"
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-2-d06fa1ec"
       ],
       "de": [
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-3-874effa5",

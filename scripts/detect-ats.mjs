@@ -248,7 +248,6 @@ const TOP_MARQUEE_TARGETS = [
   { matchName: 'CHUV',                         careerUrl: 'https://www.chuv.ch/fr/chuv-home/le-chuv/emplois' },
   { matchName: 'Inselspital Bern',             careerUrl: 'https://jobs.insel.ch' },
   { matchName: 'Pictet Group',                 careerUrl: 'https://www.group.pictet/careers' },
-  { matchName: 'Credit Suisse (UBS Group AG)', careerUrl: 'https://www.ubs.com/global/en/careers.html' },
   // Targets requested but not in marquee list (skipped):
   //   - UBS Switzerland         → already crawled (alreadyCrawled: true)
   //   - Migros HQ Zürich        → mapped to "Migros" entry above

@@ -1,0 +1,27 @@
+{
+  "companyKey": "geneve-int-ch",
+  "companyName": "geneve-int",
+  "companyHost": "reliefweb.int",
+  "verifiedEmployerDomain": "geneve-int.ch",
+  "platform": "reliefweb.int",
+  "mode": "template",
+  "seedUrls": [
+    "https://reliefweb.int/jobs?f[]=field_country%3A225"
+  ],
+  "detailTemplate": "/job/*/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "Deputy Director of Operations for Programme and Development – (Geneva, Switzerland) – Re-advertisement",
+    "Team Leader Face to Face - Suisse Romande",
+    "Head of AI and Technology for HQ, based in Geneva",
+    "Deputy Program Manager (ARP) Cell 1",
+    "Staff Health Unit Intern"
+  ],
+  "canton": "GE",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-25T13:40:39.378Z",
+  "candidateKey": "geneve-int.ch"
+}

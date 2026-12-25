@@ -1,7 +1,7 @@
 {
   "key": "gim-architekten",
   "label": "GIM Architekten AG",
-  "generatedAt": "2026-12-24T11:07:54.283Z",
+  "generatedAt": "2026-12-25T22:49:47.708Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 4,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 9673,
-  "avgDurationMs": 9673,
+  "unchangedCount": 4,
+  "durationMs": 18579,
+  "avgDurationMs": 18579,
   "durationHistory": [
-    9673
+    18579
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "gim-architekten-1000e4391ccd",
       "slug": "responsabile-lavori-progetto-80-100-gim-architekten-ag-bern",
@@ -37,7 +39,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/de2bb005-cf74-40f7-8dc3-8d4f421ee3f8/",
       "source": "GIM Architekten AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:07:50.047Z",
+      "crawledAt": "2026-12-25T22:49:32.033Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -60,7 +62,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T11:07:50.047Z",
+      "validThrough": "2027-03-22T22:49:32.033Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -83,7 +85,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/8cb860a0-94e4-46ee-be9d-004a19b46ce3/",
       "source": "GIM Architekten AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:07:49.353Z",
+      "crawledAt": "2026-12-25T22:49:31.514Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -106,7 +108,7 @@
       "salaryMax": 187500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T11:07:49.353Z",
+      "validThrough": "2027-03-22T22:49:31.514Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -129,7 +131,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/6b551db9-5ee2-4c1e-a5e5-ac62acdc33c3/",
       "source": "GIM Architekten AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:07:47.743Z",
+      "crawledAt": "2026-12-25T22:49:30.936Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -152,7 +154,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T11:07:47.743Z",
+      "validThrough": "2027-03-19T22:49:30.936Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -175,7 +177,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/136cadea-93ca-44a5-8d06-c392d33e44a7/",
       "source": "GIM Architekten AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:07:46.878Z",
+      "crawledAt": "2026-12-25T22:49:30.443Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -198,7 +200,7 @@
       "salaryMax": 187500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T11:07:46.878Z",
+      "validThrough": "2027-03-19T22:49:30.443Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -209,7 +211,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

@@ -29,15 +29,35 @@
     "sector": "Altro",
     "expiredAt": "2026-12-19T00:10:01.138Z",
     "previousSlugs": [
-      "commis-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch"
+      "commis-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch",
+      "commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+      "commis-de-rang-m-f-for-the-winter-season-blatter-arosa",
+      "commission-de-rang-h-f-pour-la-saison-hivernale-blatter-arosa"
     ],
     "previousSlugsByLocale": {
       "it": [
+        "commis-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch",
+        "commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa"
+      ],
+      "en": [
+        "commis-de-rang-m-f-for-the-winter-season-blatter-arosa",
+        "commis-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch"
+      ],
+      "fr": [
+        "commission-de-rang-h-f-pour-la-saison-hivernale-blatter-arosa",
         "commis-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
+        "commis-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch": "GR"
+      },
+      "en": {
+        "commis-de-rang-m-f-for-the-winter-season-blatter-arosa": "GR",
+        "commis-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch": "GR"
+      },
+      "fr": {
+        "commission-de-rang-h-f-pour-la-saison-hivernale-blatter-arosa": "GR",
         "commis-de-rang-m-w-fur-die-wintersaison-arosa-blatters-hotel-ch": "GR"
       }
     },
@@ -48,7 +68,33 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/commis-de-rang-f%c3%bcr-die-wintersaison-4037731?rltr=comp",
-    "firstSeenAt": "2026-12-15T07:12:17.273Z"
+    "firstSeenAt": "2026-12-15T07:12:17.273Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+        "path": "/cerca-lavoro-ticino/commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+        "path": "/en/find-jobs-graubunden/commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+        "canton": "GR"
+      },
+      {
+        "locale": "de",
+        "slug": "commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+        "path": "/de/jobs-in-graubunden/commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+        "canton": "GR"
+      },
+      {
+        "locale": "fr",
+        "slug": "commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+        "path": "/fr/trouver-emploi-grisons/commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
+        "canton": "GR"
+      }
+    ]
   },
   {
     "id": "blatters-hotel-07c54e69f949",

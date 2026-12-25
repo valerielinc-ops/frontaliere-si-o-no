@@ -1,7 +1,7 @@
 {
   "key": "ofible",
   "label": "Officine idroelettriche di Blenio (Ofible)",
-  "generatedAt": "2026-12-24T09:23:15.431Z",
+  "generatedAt": "2026-12-25T21:13:15.235Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 4,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 66220,
-  "avgDurationMs": 66220,
+  "unchangedCount": 4,
+  "durationMs": 59271,
+  "avgDurationMs": 59271,
   "durationHistory": [
-    66220
+    59271
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "ofible-d51a2ac1b66f8451",
       "slug": "sistemista-microsoft-ofible-locarno",
@@ -40,11 +42,11 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/08/Informatico-sistemista-microsoft.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:56.820Z",
+      "crawledAt": "2026-12-25T21:13:04.894Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:22:56.820Z",
+      "validThrough": "2027-03-20T21:13:04.894Z",
       "firstSeenAt": "2026-12-20T09:09:24.051Z",
       "category": "tech",
       "experienceLevel": "mid",
@@ -82,11 +84,11 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/12/meccatronico-IF-ccif2026-siti-e-linkedin-2.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:46.782Z",
+      "crawledAt": "2026-12-25T21:12:54.892Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:22:46.782Z",
+      "validThrough": "2027-03-20T21:12:54.892Z",
       "firstSeenAt": "2026-12-20T09:09:14.031Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -124,11 +126,11 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/12/ing.-meccanico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:36.801Z",
+      "crawledAt": "2026-12-25T21:12:45.362Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:22:36.801Z",
+      "validThrough": "2027-03-20T21:12:45.362Z",
       "firstSeenAt": "2026-12-20T09:09:04.073Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -165,11 +167,11 @@
       "applyUrl": "https://www.ofible.ch/wp-content/uploads/2026/12/ing.-elettrotecnico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofible-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:27.028Z",
+      "crawledAt": "2026-12-25T21:12:35.046Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:22:27.028Z",
+      "validThrough": "2027-03-20T21:12:35.046Z",
       "firstSeenAt": "2026-12-20T09:08:54.247Z",
       "category": "engineering",
       "experienceLevel": "mid",
@@ -192,7 +194,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

@@ -1556,9 +1556,9 @@
       "technicien-des-services-gn-oerlikon-wohlen-4632585a",
       "service-technician-gn-oerlikon-wohlen",
       "technicien-des-services-gn-oerlikon-wohlen",
+      "constructeur-gn-oerlikon-wohlen",
       "tecnico-di-servizio-gn-oerlikon-wohlen",
-      "servicetechniker-gn-oerlikon-ch",
-      "constructeur-gn-oerlikon-wohlen"
+      "servicetechniker-gn-oerlikon-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1573,26 +1573,26 @@
       "en": [
         "konstrukteur-gn-oerlikon-wohlen",
         "service-technician-gn-oerlikon-wohlen-3249bcf8",
-        "tecnico-di-servizio-gn-oerlikon-wohlen",
         "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3",
         "technicien-des-services-gn-oerlikon-wohlen",
         "constructeur-gn-oerlikon-wohlen",
+        "tecnico-di-servizio-gn-oerlikon-wohlen",
         "servicetechniker-gn-oerlikon-ch"
       ],
       "de": [
         "servicetechniker-gn-oerlikon-ch-76470050",
-        "tecnico-di-servizio-gn-oerlikon-wohlen",
         "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3",
         "service-technician-gn-oerlikon-wohlen",
         "technicien-des-services-gn-oerlikon-wohlen",
-        "constructeur-gn-oerlikon-wohlen"
+        "constructeur-gn-oerlikon-wohlen",
+        "tecnico-di-servizio-gn-oerlikon-wohlen"
       ],
       "fr": [
         "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3",
         "technicien-des-services-gn-oerlikon-wohlen-4632585a",
-        "tecnico-di-servizio-gn-oerlikon-wohlen",
         "service-technician-gn-oerlikon-wohlen",
         "constructeur-gn-oerlikon-wohlen",
+        "tecnico-di-servizio-gn-oerlikon-wohlen",
         "servicetechniker-gn-oerlikon-ch"
       ]
     },
@@ -1617,16 +1617,19 @@
         "konstrukteur-gn-oerlikon-wohlen": "AG",
         "service-technician-gn-oerlikon-wohlen-3249bcf8": "AG",
         "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3": "AG",
-        "servicetechniker-gn-oerlikon-ch-76470050": "AG"
+        "servicetechniker-gn-oerlikon-ch-76470050": "AG",
+        "tecnico-di-servizio-gn-oerlikon-wohlen-94d2776b": "AG"
       },
       "de": {
         "servicetechniker-gn-oerlikon-ch-76470050": "AG",
-        "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3": "AG"
+        "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3": "AG",
+        "tecnico-di-servizio-gn-oerlikon-wohlen-94d2776b": "AG"
       },
       "fr": {
         "servicetechniker-gn-oerlikon-wohlen-6e0d0fe3": "AG",
         "technicien-des-services-gn-oerlikon-wohlen-4632585a": "AG",
-        "servicetechniker-gn-oerlikon-ch-76470050": "AG"
+        "servicetechniker-gn-oerlikon-ch-76470050": "AG",
+        "tecnico-di-servizio-gn-oerlikon-wohlen-94d2776b": "AG"
       }
     }
   },

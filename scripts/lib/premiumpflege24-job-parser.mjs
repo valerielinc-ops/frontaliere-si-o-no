@@ -26,7 +26,7 @@ import {
   runSpecInProduction,
 } from './prospector/spec-crawler.mjs';
 import { bodyTextOf, extractDetailFields } from './prospector/extract.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import { resolveSpecRowSwissGeography } from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -162,7 +162,7 @@ export function resolvePremiumpflege24Geography(listing) {
   if (listing?.nationwide === true && location === NATIONWIDE_LOCATION && country === 'CH') {
     return { location: NATIONWIDE_LOCATION, canton: '' };
   }
-  return resolveSourceBackedSwissGeography(listing);
+  return resolveSpecRowSwissGeography(listing);
 }
 
 /* ── Company Matchers ──────────────────────────────────────── */

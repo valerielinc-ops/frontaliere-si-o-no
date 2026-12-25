@@ -70,6 +70,26 @@
       "queueId": "job-2026-12-23",
       "via": "playwright-robot",
       "robotEvidence": "active_stories +1"
+    },
+    {
+      "id": "job-2026-12-24",
+      "kind": "story",
+      "sourceKind": "job",
+      "day": "2026-12-24",
+      "ts": "2026-12-25T10:49:31.492Z",
+      "queueId": "job-2026-12-24",
+      "via": "playwright-robot",
+      "robotEvidence": "active_stories +1"
+    },
+    {
+      "id": "article-2026-12-24",
+      "kind": "story",
+      "sourceKind": "article",
+      "day": "2026-12-24",
+      "ts": "2026-12-25T17:47:54.649Z",
+      "queueId": "article-2026-12-24",
+      "via": "playwright-robot",
+      "robotEvidence": "active_stories +1"
     }
   ]
 }

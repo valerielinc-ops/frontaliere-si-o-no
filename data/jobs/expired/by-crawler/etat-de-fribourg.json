@@ -640,25 +640,19 @@
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2026-12-23T13:16:24.409Z",
     "previousSlugs": [
-      "greffier-ere-stagiaire-etat-de-fribourg-ch-44fe9b03",
-      "greffier-ere-stagiaire-etat-de-fribourg-ch"
+      "greffier-ere-stagiaire-etat-de-fribourg-ch-44fe9b03"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "greffier-ere-stagiaire-etat-de-fribourg-ch-44fe9b03",
-        "greffier-ere-stagiaire-etat-de-fribourg-ch"
+        "greffier-ere-stagiaire-etat-de-fribourg-ch-44fe9b03"
       ],
       "en": [
-        "greffier-ere-stagiaire-etat-de-fribourg-ch-44fe9b03",
-        "greffier-ere-stagiaire-etat-de-fribourg-ch"
+        "greffier-ere-stagiaire-etat-de-fribourg-ch-44fe9b03"
       ],
       "de": [
-        "greffier-ere-stagiaire-etat-de-fribourg-ch-44fe9b03",
-        "greffier-ere-stagiaire-etat-de-fribourg-ch"
-      ],
-      "fr": [
         "greffier-ere-stagiaire-etat-de-fribourg-ch-44fe9b03"
-      ]
+      ],
+      "fr": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -6320,19 +6314,16 @@
       "en": [
         "professor-in-microbiology-etat-de-fribourg-ch-caed1a31",
         "professor-in-microbiology-etat-de-fribourg-ch-2-52ccaeff",
-        "professore-in-microbiologia-etat-de-fribourg-fribourg-b6b9a3",
         "professeur-de-microbiologie-etat-de-fribourg-fribourg"
       ],
       "de": [
         "professor-in-microbiology-etat-de-fribourg-ch-caed1a31",
-        "professore-in-microbiologia-etat-de-fribourg-fribourg-b6b9a3",
         "professor-in-microbiology-etat-de-fribourg-ch-2",
         "professeur-de-microbiologie-etat-de-fribourg-fribourg"
       ],
       "fr": [
         "professeur-de-microbiologie-etat-de-fribourg-fribourg-5553446b",
-        "professor-in-microbiology-etat-de-fribourg-ch-2-52ccaeff",
-        "professore-in-microbiologia-etat-de-fribourg-fribourg-b6b9a3"
+        "professor-in-microbiology-etat-de-fribourg-ch-2-52ccaeff"
       ]
     },
     "postalCode": "1700",
@@ -6352,15 +6343,18 @@
       "en": {
         "professor-in-microb-etat-de-fribourg-fribourg-776bd6d2": "FR",
         "professor-in-microbiology-etat-de-fribourg-ch-caed1a31": "FR",
-        "professor-in-microbiology-etat-de-fribourg-ch-2-52ccaeff": "FR"
+        "professor-in-microbiology-etat-de-fribourg-ch-2-52ccaeff": "FR",
+        "professore-in-microbiologia-etat-de-fribourg-fribourg-b6b9a3-f37cd549": "FR"
       },
       "de": {
         "professor-fur-mikrobiologie-etat-de-fribourg-fribourg-07380ecc": "FR",
-        "professor-in-microbiology-etat-de-fribourg-ch-caed1a31": "FR"
+        "professor-in-microbiology-etat-de-fribourg-ch-caed1a31": "FR",
+        "professore-in-microbiologia-etat-de-fribourg-fribourg-b6b9a3-f37cd549": "FR"
       },
       "fr": {
         "professeur-de-microbiologie-etat-de-fribourg-fribourg-5553446b": "FR",
-        "professor-in-microbiology-etat-de-fribourg-ch-2-52ccaeff": "FR"
+        "professor-in-microbiology-etat-de-fribourg-ch-2-52ccaeff": "FR",
+        "professore-in-microbiologia-etat-de-fribourg-fribourg-b6b9a3-f37cd549": "FR"
       }
     },
     "previousSlugs": [
@@ -6368,7 +6362,6 @@
       "professor-in-microbiology-etat-de-fribourg-ch-2-52ccaeff",
       "professeur-de-microbiologie-etat-de-fribourg-fribourg",
       "professor-in-microbiology-etat-de-fribourg-ch-caed1a31",
-      "professore-in-microbiologia-etat-de-fribourg-fribourg-b6b9a3",
       "professor-in-microbiology-etat-de-fribourg-ch-2",
       "professeur-de-microbiologie-etat-de-fribourg-fribourg-5553446b"
     ]
@@ -7181,7 +7174,6 @@
       "collaborateur-trice-scientifique-etat-de-fribourg-ch-5",
       "collaborateur-trice-scientifique-etat-de-fribourg-ch-2-ba197b70",
       "collaborateur-trice-scientifique-etat-de-fribourg-ch-dc8872e2",
-      "collaboratore-scientifico-etat-de-fribourg-givisiez",
       "scientific-collaborator-etat-de-fribourg-givisiez",
       "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez",
       "collaboratore-scientifico-etat-de-fribourg-givisiez-f5428dc2",
@@ -7240,7 +7232,6 @@
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-dc8872e2",
         "collaboratore-scientifico-etat-de-fribourg-fribourg-e83111",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-e83111",
-        "collaboratore-scientifico-etat-de-fribourg-givisiez",
         "scientific-collaborator-etat-de-fribourg-givisiez-92a31a19",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg"
@@ -7263,7 +7254,6 @@
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-dc8872e2",
         "collaboratore-scientifico-etat-de-fribourg-fribourg-e83111",
         "scientific-collaborator-etat-de-fribourg-fribourg-e83111",
-        "collaboratore-scientifico-etat-de-fribourg-givisiez",
         "scientific-collaborator-etat-de-fribourg-givisiez",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez-0a795d1e",
         "scientific-collaborator-etat-de-fribourg-fribourg"
@@ -7280,7 +7270,6 @@
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-5",
         "scientific-collaborator-etat-de-fribourg-fribourg-e83111",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-e83111",
-        "collaboratore-scientifico-etat-de-fribourg-givisiez",
         "scientific-collaborator-etat-de-fribourg-givisiez",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez",
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-z2q3b9",
@@ -7368,7 +7357,6 @@
         "adjoint-e-de-la-prefete-etat-de-fribourg": "FR",
         "collaborateur-trice-administratif-ve-superieur-e-etat-de-fribourg-ch": "FR",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez": "FR",
-        "collaboratore-scientifico-etat-de-fribourg-givisiez": "FR",
         "scientific-collaborator-etat-de-fribourg-fribourg-c5f280": "FR",
         "scientific-collaborator-etat-de-fribourg-fribourg-bf392d": "FR",
         "scientific-collaborator-etat-de-fribourg-fribourg-94dce6": "FR",
@@ -7406,7 +7394,8 @@
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-2-ba197b70": "FR",
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-dc8872e2": "FR",
         "scientific-collaborator-etat-de-fribourg-givisiez-92a31a19": "FR",
-        "scientific-collaborator-etat-de-fribourg-fribourg-af497f02": "FR"
+        "scientific-collaborator-etat-de-fribourg-fribourg-af497f02": "FR",
+        "collaboratore-scientifico-etat-de-fribourg-givisiez-f5428dc2": "FR"
       },
       "de": {
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-3": "FR",
@@ -7423,7 +7412,6 @@
         "adjoint-e-de-la-prefete-etat-de-fribourg": "FR",
         "collaborateur-trice-administratif-ve-superieur-e-etat-de-fribourg-ch": "FR",
         "scientific-collaborator-etat-de-fribourg-givisiez": "FR",
-        "collaboratore-scientifico-etat-de-fribourg-givisiez": "FR",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-bf392d": "FR",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-94dce6": "FR",
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-4": "FR",
@@ -7461,7 +7449,8 @@
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-2-ba197b70": "FR",
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-dc8872e2": "FR",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez-0a795d1e": "FR",
-        "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-c52fa4ef": "FR"
+        "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-c52fa4ef": "FR",
+        "collaboratore-scientifico-etat-de-fribourg-givisiez-f5428dc2": "FR"
       },
       "fr": {
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-2": "FR",
@@ -7480,7 +7469,6 @@
         "collaborateur-trice-administratif-ve-superieur-e-etat-de-fribourg-ch": "FR",
         "scientific-collaborator-etat-de-fribourg-givisiez": "FR",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez": "FR",
-        "collaboratore-scientifico-etat-de-fribourg-givisiez": "FR",
         "adjoint-e-de-la-prefete-etat-de-fribourg-ch": "FR",
         "collaboratore-scientifico-etat-de-fribourg-fribourg-c5f280": "FR",
         "collaboratore-scientifico-etat-de-fribourg-fribourg-bf392d": "FR",
@@ -7512,7 +7500,8 @@
         "scientific-collaborator-etat-de-fribourg-fribourg-e83111": "FR",
         "wissenschaftlicher-mitarbeiter-etat-de-fribourg-fribourg-e83111": "FR",
         "collaborateur-trice-scientifique-etat-de-fribourg-ch-z2q3b9": "FR",
-        "collaborateur-trice-scientifique-etat-de-fribourg-ch-dc8872e2": "FR"
+        "collaborateur-trice-scientifique-etat-de-fribourg-ch-dc8872e2": "FR",
+        "collaboratore-scientifico-etat-de-fribourg-givisiez-f5428dc2": "FR"
       }
     },
     "postalCode": "1700",
@@ -7686,8 +7675,7 @@
       "collaboratore-trice-scientifico-a-etat-de-fribourg-fribourg-a9eeac",
       "collaborateur-trice-scientifique-etat-de-fribourg-fribourg-a9eeac",
       "collaboratore-trice-scientifico-a-etat-de-fribourg-fribourg-4f54cbfa62",
-      "wissenschaftl-mitarbeiter-in-etat-de-fribourg-ch-1f4b1fe1",
-      "wissenschaftl-mitarbeiter-in-etat-de-fribourg-ch"
+      "wissenschaftl-mitarbeiter-in-etat-de-fribourg-ch-1f4b1fe1"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -7729,8 +7717,7 @@
         "collaboratore-trice-scientifico-a-etat-de-fribourg-fribourg-5701c185",
         "wissenschaftl-mitarbeiter-in-etat-de-fribourg-ch-2-a3324c48",
         "collaboratore-trice-scientifico-a-etat-de-fribourg-fribourg-a9eeac",
-        "scientific-assistant-etat-de-fribourg-fribourg",
-        "wissenschaftl-mitarbeiter-in-etat-de-fribourg-ch"
+        "scientific-assistant-etat-de-fribourg-fribourg"
       ],
       "fr": [
         "wissenschaftl-mitarbeiter-in-etat-de-fribourg-ch-2",
@@ -7749,8 +7736,7 @@
         "wissenschaftl-mitarbeiter-in-etat-de-fribourg-ch-2-a3324c48",
         "collaboratore-trice-scientifico-a-etat-de-fribourg-fribourg-a9eeac",
         "collaborateur-trice-scientifique-etat-de-fribourg-fribourg-a9eeac",
-        "collaborateur-trice-scientifique-etat-de-fribourg-fribourg-acf1e8",
-        "wissenschaftl-mitarbeiter-in-etat-de-fribourg-ch"
+        "collaborateur-trice-scientifique-etat-de-fribourg-fribourg-acf1e8"
       ],
       "de": [
         "wissenschaftl-mitarbeiter-in-etat-de-fribourg-ch-d2285fa6",
@@ -9807,8 +9793,8 @@
     "routeOwners": [
       {
         "locale": "it",
-        "slug": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
-        "path": "/cerca-lavoro-ticino/professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
+        "slug": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg-8f4eaaf6",
+        "path": "/cerca-lavoro-ticino/professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg-8f4eaaf6",
         "canton": "TI"
       },
       {
@@ -9819,20 +9805,20 @@
       },
       {
         "locale": "en",
-        "slug": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
-        "path": "/en/find-jobs-fribourg/professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
+        "slug": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg-8f4eaaf6",
+        "path": "/en/find-jobs-fribourg/professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg-8f4eaaf6",
         "canton": "FR"
       },
       {
         "locale": "de",
-        "slug": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
-        "path": "/de/jobs-in-freiburg/professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
+        "slug": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg-8f4eaaf6",
+        "path": "/de/jobs-in-freiburg/professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg-8f4eaaf6",
         "canton": "FR"
       },
       {
         "locale": "fr",
-        "slug": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
-        "path": "/fr/trouver-emploi-fribourg/professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
+        "slug": "professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg-8f4eaaf6",
+        "path": "/fr/trouver-emploi-fribourg/professore-di-grado-aperto-sedia-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg-8f4eaaf6",
         "canton": "FR"
       },
       {
@@ -9847,7 +9833,8 @@
         "path": "/fr/trouver-emploi-fribourg/professore-open-rank-presidente-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg",
         "canton": "FR"
       }
-    ]
+    ],
+    "id": "etat-de-fribourg-0eacadce4a1d"
   },
   {
     "slug": "professore-open-rank-presidente-della-salute-e-dell-esposizione-femminile-etat-de-fribourg-fribourg-00e12b86",
@@ -16907,9 +16894,7 @@
       "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6",
       "employe-e-d-administration-etat-de-fribourg-granges-paccot-78a644b2",
       "employe-e-d-administration-etat-de-fribourg-granges-paccot",
-      "administrative-staff-etat-de-fribourg-fribourg",
-      "personale-amministrativo-etat-de-fribourg-fribourg",
-      "employe-e-d-administration-etat-de-fribourg-ch-2"
+      "administrative-staff-etat-de-fribourg-fribourg"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -16932,7 +16917,8 @@
         "verwaltungspersonal-etat-de-fribourg-fribourg",
         "administrative-staff-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-bulle",
-        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6"
+        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6",
+        "personale-amministrativo-etat-de-fribourg-fribourg-a199a48d"
       ],
       "en": [
         "employe-e-d-administration-etat-de-fribourg-ch-3",
@@ -16944,7 +16930,7 @@
         "employe-e-d-administration-etat-de-fribourg-ch-c62efc7b",
         "administrative-staff-etat-de-fribourg-granges-paccot-488926",
         "verwaltungspersonal-etat-de-fribourg-fribourg",
-        "personale-amministrativo-etat-de-fribourg-fribourg",
+        "personale-amministrativo-etat-de-fribourg-fribourg-a199a48d",
         "administrative-staff-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
@@ -16959,7 +16945,7 @@
         "verwaltungspersonal-etat-de-fribourg-chatel-st-denis",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot-f239f285",
         "employe-e-d-administration-etat-de-fribourg-ch-c62efc7b",
-        "personale-amministrativo-etat-de-fribourg-fribourg",
+        "personale-amministrativo-etat-de-fribourg-fribourg-a199a48d",
         "administrative-staff-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-bulle",
         "registrazione-etat-de-fribourg-bulle",
@@ -16973,14 +16959,13 @@
         "employe-e-d-administration-etat-de-fribourg-ch-6ogjeq",
         "employe-e-d-administration-etat-de-fribourg-granges-paccot-78a644b2",
         "verwaltungspersonal-etat-de-fribourg-fribourg",
-        "personale-amministrativo-etat-de-fribourg-fribourg",
+        "personale-amministrativo-etat-de-fribourg-fribourg-a199a48d",
         "administrative-staff-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-bulle",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot",
         "registrazione-etat-de-fribourg-bulle",
         "employe-e-d-administration-etat-de-fribourg-granges-paccot",
-        "administrative-staff-etat-de-fribourg-fribourg",
-        "employe-e-d-administration-etat-de-fribourg-ch-2"
+        "administrative-staff-etat-de-fribourg-fribourg"
       ]
     },
     "postalCode": "1700",
@@ -17077,14 +17062,14 @@
         "administrative-staff-etat-de-fribourg-granges-paccot-470c61": "FR",
         "administrative-staff-etat-de-fribourg-granges-paccot-488926": "FR",
         "verwaltungspersonal-etat-de-fribourg-fribourg": "FR",
-        "personale-amministrativo-etat-de-fribourg-fribourg": "FR",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot": "FR",
         "greffier-ere-stagiaire-etat-de-fribourg-ch-eaead965": "FR",
         "personale-amministrativo-etat-de-fribourg-granges-paccot-470c61": "FR",
         "registrazione-etat-de-fribourg-bulle-0f48c211": "FR",
         "registrar-etat-de-fribourg-bulle-65112d89": "FR",
         "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6": "FR",
-        "administrative-staff-etat-de-fribourg-fribourg-5adc97e2": "FR"
+        "administrative-staff-etat-de-fribourg-fribourg-5adc97e2": "FR",
+        "personale-amministrativo-etat-de-fribourg-fribourg-a199a48d": "FR"
       },
       "de": {
         "administrative-staff-etat-de-fribourg-bulle": "FR",
@@ -17099,12 +17084,12 @@
         "greffier-ere-stagiaire-etat-de-fribourg-ch-27e16bc7": "FR",
         "verwaltungsangestellter-in-etat-de-fribourg-givisiez": "FR",
         "verwaltungspersonal-etat-de-fribourg-chatel-st-denis": "FR",
-        "personale-amministrativo-etat-de-fribourg-fribourg": "FR",
         "greffier-ere-stagiaire-etat-de-fribourg-ch-eaead965": "FR",
         "personale-amministrativo-etat-de-fribourg-granges-paccot-470c61": "FR",
         "registrazione-etat-de-fribourg-bulle-0f48c211": "FR",
         "registrar-etat-de-fribourg-bulle-65112d89": "FR",
-        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6": "FR"
+        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6": "FR",
+        "personale-amministrativo-etat-de-fribourg-fribourg-a199a48d": "FR"
       },
       "fr": {
         "administrative-staff-etat-de-fribourg-bulle": "FR",
@@ -17118,14 +17103,14 @@
         "employe-e-d-administration-etat-de-fribourg-ch-zhwlp1": "FR",
         "employe-e-d-administration-etat-de-fribourg-ch-6ogjeq": "FR",
         "verwaltungspersonal-etat-de-fribourg-fribourg": "FR",
-        "personale-amministrativo-etat-de-fribourg-fribourg": "FR",
         "verwaltungspersonal-etat-de-fribourg-granges-paccot": "FR",
         "greffier-ere-stagiaire-etat-de-fribourg-ch-eaead965": "FR",
         "personale-amministrativo-etat-de-fribourg-granges-paccot-470c61": "FR",
         "registrazione-etat-de-fribourg-bulle-0f48c211": "FR",
         "registrar-etat-de-fribourg-bulle-65112d89": "FR",
         "employe-e-d-administration-etat-de-fribourg-granges-paccot-78a644b2": "FR",
-        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6": "FR"
+        "employe-e-d-administration-etat-de-fribourg-ch-2-de01cfc6": "FR",
+        "personale-amministrativo-etat-de-fribourg-fribourg-a199a48d": "FR"
       }
     }
   },
@@ -29391,8 +29376,7 @@
       "travailleur-euse-social-e-dans-l-accueil-extrafamilial-etat-de-fribourg-fribourg",
       "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-853b9620",
       "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg-296f3c78",
-      "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a",
-      "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg"
+      "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -29403,18 +29387,14 @@
       "en": [
         "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-2",
         "social-worker-out-of-home-care-etat-de-fribourg-fribourg",
-        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a",
-        "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg"
+        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a"
       ],
       "fr": [
         "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-2",
         "travailleur-euse-social-e-dans-l-accueil-extrafamilial-etat-de-fribourg-fribourg",
-        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a",
-        "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg"
+        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a"
       ],
-      "de": [
-        "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg"
-      ]
+      "de": []
     },
     "postalCode": "1700",
     "streetAddress": "Rue des Chanoines 17",
@@ -29450,15 +29430,18 @@
       "en": {
         "social-worker-out-of-home-care-etat-de-fribourg-fribourg": "FR",
         "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-2": "FR",
-        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a": "FR"
+        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a": "FR",
+        "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg-296f3c78": "FR"
       },
       "fr": {
         "travailleur-euse-social-e-dans-l-accueil-extrafamilial-etat-de-fribourg-fribourg": "FR",
         "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-2": "FR",
-        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a": "FR"
+        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-b0b9b72a": "FR",
+        "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg-296f3c78": "FR"
       },
       "de": {
-        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-7ccac8fd": "FR"
+        "sozialarbeiter-in-familienexterne-betreuung-etat-de-fribourg-ch-7ccac8fd": "FR",
+        "assistente-sociale-per-l-assistenza-extrafamiliare-etat-de-fribourg-fribourg-296f3c78": "FR"
       }
     },
     "canton": "FR"
@@ -40796,8 +40779,7 @@
       "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-976c609e",
       "vicepresidente-della-commissione-di-ricorso-per-la-prima-registrazione-e-il-rinnovo-etat-de-fribourg-fribourg",
       "vice-president-of-the-appeals-commission-for-initial-assessment-and-renewal-etat-de-fribourg-fribourg",
-      "vice-president-e-de-la-commission-de-recours-pour-le-premier-recensement-et-le-renouvellement-etat-de-fribourg-fribourg",
-      "vizeprasident-in-der-rekurskommission-per-la-ersterhebung-e-erneuerung-etat-de-fribourg"
+      "vice-president-e-de-la-commission-de-recours-pour-le-premier-recensement-et-le-renouvellement-etat-de-fribourg-fribourg"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -41109,8 +41091,7 @@
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-7a6ea2d2",
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-b03a61b6",
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-976c609e",
-        "vice-president-of-the-appeals-commission-for-initial-assessment-and-renewal-etat-de-fribourg-fribourg",
-        "vizeprasident-in-der-rekurskommission-per-la-ersterhebung-e-erneuerung-etat-de-fribourg"
+        "vice-president-of-the-appeals-commission-for-initial-assessment-and-renewal-etat-de-fribourg-fribourg"
       ],
       "fr": [
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-64d5bb39",
@@ -41215,8 +41196,7 @@
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-7a6ea2d2",
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-b03a61b6",
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-976c609e",
-        "vice-president-e-de-la-commission-de-recours-pour-le-premier-recensement-et-le-renouvellement-etat-de-fribourg-fribourg",
-        "vizeprasident-in-der-rekurskommission-per-la-ersterhebung-e-erneuerung-etat-de-fribourg"
+        "vice-president-e-de-la-commission-de-recours-pour-le-premier-recensement-et-le-renouvellement-etat-de-fribourg-fribourg"
       ],
       "de": [
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-4c56d6c5",
@@ -41266,8 +41246,7 @@
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-bfc4465c",
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-6233c9f2",
         "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-b1676aa3",
-        "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-03784635",
-        "vizeprasident-in-der-rekurskommission-per-la-ersterhebung-e-erneuerung-etat-de-fribourg"
+        "vizeprasident-in-der-rekurskommission-fur-die-ersterhebung-und-erneuerung-etat-de-fribourg-03784635"
       ]
     },
     "postalCode": "1700",
@@ -52694,8 +52673,7 @@
       "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-a806e423",
       "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-c7b20f5e",
       "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg",
-      "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2155b259",
-      "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez"
+      "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2155b259"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -52729,8 +52707,7 @@
         "scientific-staff-member-in-human-medicine-etat-de-fribourg-fribourg",
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-51b05c61",
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-f5696a79",
-        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg",
-        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez"
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg"
       ],
       "de": [
         "wissenschaftliche-r-mitarbeiter-in-in-humanmedizin-etat-de-fribourg-ch",
@@ -52740,8 +52717,7 @@
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-120f8654",
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-c7b20f5e",
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-51b05c61",
-        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg",
-        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez"
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg"
       ],
       "fr": [
         "wissenschaftliche-r-mitarbeiter-in-in-humanmedizin-etat-de-fribourg-ch",
@@ -52753,8 +52729,7 @@
         "personnel-scientifique-en-medecine-humaine-etat-de-fribourg-fribourg",
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-51b05c61",
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-f5696a79",
-        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg",
-        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez"
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg"
       ]
     },
     "postalCode": "1700",
@@ -52858,7 +52833,8 @@
         "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-f7439ba3": "FR",
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-a729aca4": "FR",
         "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-45667ca7": "FR",
-        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-bb68ea78": "FR"
+        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-bb68ea78": "FR",
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2155b259": "FR"
       },
       "de": {
         "wissenschaftliche-r-mitarbeiter-in-in-humanmedizin-etat-de-fribourg-ch": "FR",
@@ -52888,7 +52864,8 @@
         "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-f7439ba3": "FR",
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-a729aca4": "FR",
         "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-45667ca7": "FR",
-        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-bb68ea78": "FR"
+        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-bb68ea78": "FR",
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2155b259": "FR"
       },
       "fr": {
         "personnel-scientifique-en-medecine-humaine-etat-de-fribourg-fribourg": "FR",
@@ -52919,7 +52896,8 @@
         "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-f7439ba3": "FR",
         "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-a729aca4": "FR",
         "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-45667ca7": "FR",
-        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-bb68ea78": "FR"
+        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-bb68ea78": "FR",
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2155b259": "FR"
       }
     }
   },
@@ -66142,7 +66120,8 @@
       "juristischer-praktikant-etat-de-fribourg-fribourg",
       "legal-trainee-etat-de-fribourg-bulle",
       "juristischer-trainee-etat-de-fribourg-bulle",
-      "formazione-legale-etat-de-fribourg-bulle"
+      "formazione-legale-etat-de-fribourg-bulle",
+      "formazione-legale-etat-de-fribourg-bulle-050161d6"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -66225,7 +66204,8 @@
         "ufficiale-legale-etat-de-fribourg-bulle",
         "legal-trainee-etat-de-fribourg-bulle",
         "juristischer-trainee-etat-de-fribourg-bulle",
-        "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61"
+        "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61",
+        "formazione-legale-etat-de-fribourg-bulle"
       ],
       "en": [
         "registrar-e-stagiary-etat-de-fribourg-bulle-4208b927",
@@ -66284,9 +66264,10 @@
         "registrar-etat-de-fribourg",
         "tirocinante-etat-de-fribourg-bulle",
         "ufficiale-legale-etat-de-fribourg-bulle",
-        "formazione-legale-etat-de-fribourg-bulle",
+        "formazione-legale-etat-de-fribourg-bulle-050161d6",
         "juristischer-trainee-etat-de-fribourg-bulle",
-        "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61"
+        "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61",
+        "formazione-legale-etat-de-fribourg-bulle"
       ],
       "de": [
         "registrar-e-stagiary-etat-de-fribourg-bulle-4208b927",
@@ -66346,9 +66327,10 @@
         "tirocinante-etat-de-fribourg-bulle",
         "kanzler-etat-de-fribourg-bulle",
         "ufficiale-legale-etat-de-fribourg-bulle",
-        "formazione-legale-etat-de-fribourg-bulle",
+        "formazione-legale-etat-de-fribourg-bulle-050161d6",
         "legal-trainee-etat-de-fribourg-bulle",
-        "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61"
+        "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61",
+        "formazione-legale-etat-de-fribourg-bulle"
       ],
       "fr": [
         "greffier-in-praticien-in-etat-de-fribourg-fribourg-aaf91ff1",
@@ -66406,10 +66388,11 @@
         "greffier-praticien-in-etat-de-fribourg-fribourg",
         "tirocinante-etat-de-fribourg-bulle",
         "ufficiale-legale-etat-de-fribourg-bulle",
-        "formazione-legale-etat-de-fribourg-bulle",
+        "formazione-legale-etat-de-fribourg-bulle-050161d6",
         "legal-trainee-etat-de-fribourg-bulle",
         "juristischer-trainee-etat-de-fribourg-bulle",
-        "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61"
+        "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61",
+        "formazione-legale-etat-de-fribourg-bulle"
       ]
     },
     "postalCode": "1700",
@@ -66564,12 +66547,12 @@
         "registrar-etat-de-fribourg": "FR",
         "tirocinante-etat-de-fribourg-bulle": "FR",
         "ufficiale-legale-etat-de-fribourg-bulle": "FR",
-        "formazione-legale-etat-de-fribourg-bulle": "FR",
         "juristischer-trainee-etat-de-fribourg-bulle": "FR",
         "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61": "FR",
         "legal-trainee-etat-de-fribourg-bulle-21395d6a": "FR",
         "juriste-stagiaire-etat-de-fribourg-ch-1f0f818f": "FR",
-        "juriste-etat-de-fribourg-ch-c33850b7": "FR"
+        "juriste-etat-de-fribourg-ch-c33850b7": "FR",
+        "formazione-legale-etat-de-fribourg-bulle-050161d6": "FR"
       },
       "de": {
         "stagiaire-juriste-etat-de-fribourg-ch": "FR",
@@ -66587,12 +66570,12 @@
         "tirocinante-etat-de-fribourg-bulle": "FR",
         "kanzler-etat-de-fribourg-bulle": "FR",
         "ufficiale-legale-etat-de-fribourg-bulle": "FR",
-        "formazione-legale-etat-de-fribourg-bulle": "FR",
         "legal-trainee-etat-de-fribourg-bulle": "FR",
         "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61": "FR",
         "juristischer-trainee-etat-de-fribourg-bulle-92be0ab2": "FR",
         "juriste-stagiaire-etat-de-fribourg-ch-18abbb26": "FR",
-        "juriste-etat-de-fribourg-ch-c33850b7": "FR"
+        "juriste-etat-de-fribourg-ch-c33850b7": "FR",
+        "formazione-legale-etat-de-fribourg-bulle-050161d6": "FR"
       },
       "fr": {
         "stagiaire-juriste-etat-de-fribourg-ch": "FR",
@@ -66608,12 +66591,12 @@
         "greffier-praticien-in-etat-de-fribourg-fribourg": "FR",
         "tirocinante-etat-de-fribourg-bulle": "FR",
         "ufficiale-legale-etat-de-fribourg-bulle": "FR",
-        "formazione-legale-etat-de-fribourg-bulle": "FR",
         "legal-trainee-etat-de-fribourg-bulle": "FR",
         "juristischer-trainee-etat-de-fribourg-bulle": "FR",
         "ufficiale-legale-etat-de-fribourg-fribourg-c9cf61": "FR",
         "juriste-stagiaire-etat-de-fribourg-ch-1f0f818f": "FR",
-        "juriste-etat-de-fribourg-ch-c33850b7": "FR"
+        "juriste-etat-de-fribourg-ch-c33850b7": "FR",
+        "formazione-legale-etat-de-fribourg-bulle-050161d6": "FR"
       }
     }
   },

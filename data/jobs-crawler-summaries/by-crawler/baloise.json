@@ -1,7 +1,7 @@
 {
   "key": "baloise",
   "label": "Baloise",
-  "generatedAt": "2026-12-24T10:37:39.334Z",
+  "generatedAt": "2026-12-25T22:38:55.283Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 7,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 3908,
-  "avgDurationMs": 3908,
+  "unchangedCount": 7,
+  "durationMs": 14705,
+  "avgDurationMs": 14705,
   "durationHistory": [
-    3908
+    14705
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "baloise-fcba44183089",
       "slug": "consulente-m-f-d-private-banking-olten-baloise-olten",
@@ -36,7 +38,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/berater-w-m-d-private-banking-olten/baae08f3-884a-4f3f-8d20-b23c933fd676",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:35.842Z",
+      "crawledAt": "2026-12-25T22:38:40.556Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -59,7 +61,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:37:35.842Z",
+      "validThrough": "2027-01-24T22:38:40.556Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -81,7 +83,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/senior-berater-w-m-d-private-banking-solothurn/5b8cd2c4-0f38-4f4b-9ca1-d5138b8d53f1",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:35.841Z",
+      "crawledAt": "2026-12-25T22:38:40.555Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -104,7 +106,7 @@
       "salaryMax": 161500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:37:35.841Z",
+      "validThrough": "2027-01-24T22:38:40.555Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -127,7 +129,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/privatkundenberater-w-m-d-bank-region-solothurn/8b004cab-df59-4102-83a7-e23e3b3051b3",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:35.839Z",
+      "crawledAt": "2026-12-25T22:38:40.554Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -150,7 +152,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:37:35.839Z",
+      "validThrough": "2027-01-24T22:38:40.554Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -172,7 +174,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/berater-w-m-d-unternehmenskunden-bank/b8a2d618-e0fc-4e7f-b6c7-24fb0b2bcd28",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:35.837Z",
+      "crawledAt": "2026-12-25T22:38:40.553Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -195,7 +197,7 @@
       "salaryMax": 95200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T10:37:35.837Z",
+      "validThrough": "2027-01-26T22:38:40.553Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -217,7 +219,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/kundenberater-kundenservice-beratung-bank-w-m-d/bc41dd02-7fc0-4f7c-a6a2-be1d122dd5e8",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:35.835Z",
+      "crawledAt": "2026-12-25T22:38:40.552Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -240,7 +242,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:37:35.835Z",
+      "validThrough": "2027-01-24T22:38:40.552Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -262,7 +264,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/enterprise-it-architekt-w-m-d/effdf1c8-1746-4dc8-892c-3aa9abaaaf68",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:35.831Z",
+      "crawledAt": "2026-12-25T22:38:40.550Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -285,7 +287,7 @@
       "salaryMax": 151000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:37:35.831Z",
+      "validThrough": "2027-03-15T22:38:40.550Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -308,7 +310,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/senior-manager-third-party-risk-management-procurement-w-m-d/aa054a0d-487f-4fe7-b3a1-95343ba8cb18",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:35.811Z",
+      "crawledAt": "2026-12-25T22:38:40.542Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -331,7 +333,7 @@
       "salaryMax": 161500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:37:35.811Z",
+      "validThrough": "2027-03-23T22:38:40.542Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -342,7 +344,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

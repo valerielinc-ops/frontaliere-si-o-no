@@ -21,6 +21,7 @@ import {
   resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
   variablePostalGeography,
+  resolveSpecRowSwissGeography,
 } from './prospector/location-evidence.mjs';
 import {
   detectHealthcareEmploymentType,
@@ -274,7 +275,7 @@ function buildJob(listing = {}) {
     postalCode: listing.postalCode,
     streetAddress: listing.streetAddress,
   };
-  const resolvedGeography = resolveSourceBackedSwissGeography(listing);
+  const resolvedGeography = resolveSpecRowSwissGeography(listing);
   const geography = resolvedGeography
     && sourceBackedSwissGeographyFields(sourceGeographyEvidence, resolvedGeography);
   // A missing or ambiguous source workplace is a drop, never an Engelhof HQ

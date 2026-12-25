@@ -466,7 +466,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@type': 'FAQPage',
  mainEntity: [
  { '@type': 'Question', name: "Cos'è la LAMal e perché riguarda i frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "LAMal (Loi fédérale sur l'Assurance Maladie) è l'assicurazione sanitaria obbligatoria svizzera. Copre cure mediche, ospedaliere e farmaci. I frontalieri con permesso G devono assicurarsi entro 3 mesi dall'inizio del lavoro in Svizzera: possono scegliere LAMal svizzera oppure esercitare il diritto di opzione (opting-out) per il Servizio Sanitario Nazionale italiano." } },
- { '@type': 'Question', name: "Quanto costa la LAMal per un frontaliere in Ticino nel 2026?", acceptedAnswer: { '@type': 'Answer', text: "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2026 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, i premi mensili vanno da CHF 279 a CHF 487.20; la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf" } },
+ { '@type': 'Question', name: "Quanto costa la LAMal per un frontaliere in Ticino nel 2027?", acceptedAnswer: { '@type': 'Answer', text: "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2027 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, dal 1° gennaio 2027 i premi mensili vanno da CHF 306.90 a CHF 509.40 (nel 2026: da CHF 279 a CHF 487.20); la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/gesamtbericht_eu-2027.pdf (2027), https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf (2026)" } },
  { '@type': 'Question', name: "Cos'è il diritto di opzione e quando conviene?", acceptedAnswer: { '@type': 'Answer', text: "I cittadini UE residenti in Italia che hanno diritto di opzione possono chiedere l’esenzione dalla LAMal all’autorità competente del Cantone di lavoro entro tre mesi dall’inizio dell’attività. La domanda deve essere formale: la sola iscrizione al SSN non basta. La scelta non si modifica liberamente. Per chi era assicurato LAMal, la nascita di un figlio può consentire un nuovo esercizio entro tre mesi, secondo la situazione familiare: verificare prima con il Cantone e l’ASL. Fonte: UFSP, https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera" } },
  { '@type': 'Question', name: "Come si sceglie la franchigia LAMal più conveniente?", acceptedAnswer: { '@type': 'Answer', text: "La scelta dipende dal Paese di residenza. Per chi risiede in Italia la franchigia LAMal è quella ordinaria: CHF 300 per adulti e giovani adulti, CHF 0 per bambini. Non sono disponibili franchigie opzionali né modelli HMO o Telmed. Chi risiede in Svizzera può invece confrontare le franchigie opzionali offerte, considerando insieme premio e spese sanitarie a proprio carico. Fonte: https://www.bag.admin.ch/it/assicurazione-malattie-forme-particolari-dassicurazione" } },
  { '@type': 'Question', name: "Qual è la differenza tra LAMal e LAMal complementare?", acceptedAnswer: { '@type': 'Answer', text: "La LAMal di base (obbligatoria) copre cure ambulatoriali, ospedaliere in reparto comune cantonale, farmaci LS e maternità. La LAMal complementare (LCA, facoltativa) aggiunge reparto semi-privato o privato in ospedale, medicine alternative, occhiali, dentista. I premi complementari variano da CHF 30 a CHF 400/mese e richiedono questionario sanitario di adesione." } },
@@ -490,7 +490,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@context': 'https://schema.org',
  '@type': 'FAQPage',
  mainEntity: [
- { '@type': 'Question', name: "Cos'è la CMU e quando si applica ai frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "La CMU (Couverture Maladie Universelle, oggi PUMa — Protection Universelle Maladie) è il sistema sanitario pubblico francese. Si applica ai frontalieri residenti in Francia che lavorano in Svizzera e scelgono il diritto di opzione: invece di pagare la LAMal svizzera si iscrivono al sistema francese con un contributo proporzionale al reddito (circa 8% del reddito netto imponibile)." } },
+ { '@type': 'Question', name: "Cos'è la CMU e quando si applica ai frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "La CMU (Couverture Maladie Universelle, oggi PUMa — Protection Universelle Maladie) è il sistema sanitario pubblico francese. Si applica ai frontalieri residenti in Francia che lavorano in Svizzera e scelgono il diritto di opzione: invece di pagare la LAMal svizzera si iscrivono al sistema francese e versano ogni anno all’Urssaf l’8% dei propri redditi di due anni prima, oltre una franchigia pari al 25% del massimale annuo della sicurezza sociale francese (12.015 euro nel 2026, 12.225 euro annunciati per il 2027)." } },
  { '@type': 'Question', name: "La CMU riguarda anche i frontalieri italiani?", acceptedAnswer: { '@type': 'Answer', text: "No. La CMU è esclusivamente francese. I frontalieri italiani residenti in Italia hanno un'alternativa differente: il diritto di opzione verso il SSN (Servizio Sanitario Nazionale) italiano. La differenza con la Francia è che in Italia il SSN è finanziato tramite fiscalità generale e non richiede un contributo aggiuntivo dedicato." } },
  { '@type': 'Question', name: "Meglio LAMal o SSN per un frontaliere italiano?", acceptedAnswer: { '@type': 'Answer', text: "Il diritto di opzione dipende da cittadinanza e domicilio. Chi ne beneficia e sceglie il SSN deve chiedere formalmente l’esenzione alla competente autorità del Cantone di lavoro entro tre mesi dall’inizio del contratto; la sola iscrizione al SSN non basta. La scelta non si modifica liberamente: eventuali nuovi eventi vanno verificati con il Cantone. Durante un soggiorno temporaneo in Svizzera, chi ha diritto a usare la TEAM può ricevere cure medicalmente necessarie nel sistema pubblico, tenendo conto della natura delle cure e della durata del soggiorno, alle condizioni e ai costi previsti per gli assicurati locali. Non si tratta soltanto di emergenze e non è garantita la gratuità. La TEAM non copre viaggi effettuati per ricevere cure programmate, cure private o rimpatrio; le cure programmate e la copertura nel Paese di residenza seguono procedure distinte da verificare prima con ASL e assicuratore. L’ammissibilità dipende anche da affiliazione e cittadinanza: non basta presumere che ogni tessera sia utilizzabile in Svizzera. Gli assicurati LAMal domiciliati in Italia ricevono dalla cassa malati il modulo S1, da registrare presso l’istituzione sanitaria competente in Italia, per accedere alle prestazioni secondo le regole del Paese di domicilio. https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_en" } },
  { '@type': 'Question', name: "Come si attiva il diritto di opzione verso il SSN?", acceptedAnswer: { '@type': 'Answer', text: "I cittadini UE residenti in Italia che hanno diritto di opzione possono chiedere l’esenzione dalla LAMal all’autorità competente del Cantone di lavoro entro tre mesi dall’inizio dell’attività. La domanda deve essere formale: la sola iscrizione al SSN non basta. La scelta non si modifica liberamente. Per chi era assicurato LAMal, la nascita di un figlio può consentire un nuovo esercizio entro tre mesi, secondo la situazione familiare: verificare prima con il Cantone e l’ASL. Fonte: UFSP, https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera" } },
@@ -560,7 +560,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@type': 'FAQPage',
  mainEntity: [
  { '@type': 'Question', name: "Cos'è l'AVS e chi è tenuto a versare i contributi?", acceptedAnswer: { '@type': 'Answer', text: "L'AVS (Assicurazione Vecchiaia e Superstiti) è il primo pilastro del sistema pensionistico svizzero. Tutti i lavoratori dipendenti in Svizzera, compresi i frontalieri, versano il 5,3% del salario lordo; il datore di lavoro contribuisce con un altro 5,3%. Il prelievo è obbligatorio e compare automaticamente in busta paga sotto la voce AVS/AI/IPG (5,3% = 4,35% AVS + 0,7% AI + 0,25% IPG)." } },
- { '@type': 'Question', name: "Quando ho diritto alla pensione AVS?", acceptedAnswer: { '@type': 'Answer', text: "L'età ordinaria di pensionamento AVS è 65 anni per gli uomini e, dal 2028, 65 anni anche per le donne (aumento graduale da 64). La rendita piena (scala 44) richiede 44 anni contributivi. Ogni anno mancante riduce la rendita di 1/44. Esempio 2026: rendita minima CHF 1.260/mese, rendita massima CHF 2.520/mese per una persona. Le due rendite di una coppia sposata non superano insieme il 150% della massima: CHF 3.780/mese." } },
+ { '@type': 'Question', name: "Quando ho diritto alla pensione AVS?", acceptedAnswer: { '@type': 'Answer', text: "L'età ordinaria di pensionamento AVS è 65 anni per gli uomini e, dal 2028, 65 anni anche per le donne (aumento graduale da 64). La rendita piena (scala 44) richiede 44 anni contributivi. Ogni anno mancante riduce la rendita di 1/44. Esempio 2026: rendita minima CHF 1.260/mese, rendita massima CHF 2.520/mese per una persona (CHF 1.280 e 2.560 dal 2027); da dicembre 2026 si aggiunge ogni anno una tredicesima rendita. Le due rendite di una coppia sposata non superano insieme il 150% della massima: CHF 3.780/mese." } },
  { '@type': 'Question', name: "Posso cumulare AVS e pensione INPS italiana?", acceptedAnswer: { '@type': 'Answer', text: "Sì, grazie alla totalizzazione prevista dall'Accordo CH-UE. I periodi contributivi svizzeri e italiani si sommano per raggiungere il diritto minimo a pensione in entrambi i Paesi. Ogni Stato paga però la propria quota in proporzione (pro-rata) agli anni di contribuzione effettivi. Non si ottiene quindi doppia pensione piena: si riceve la quota svizzera per gli anni AVS e la quota italiana per gli anni INPS." } },
  { '@type': 'Question', name: "Cosa succede all'AVS se torno a lavorare in Italia?", acceptedAnswer: { '@type': 'Answer', text: "I contributi AVS versati restano accreditati a vita sul conto individuale AVS svizzero. Al compimento dei 65 anni si percepisce la pensione pro-rata direttamente in Italia tramite bonifico dalla Cassa di Compensazione. Non è possibile riscuotere l'AVS in anticipo come capitale (a differenza del 2° pilastro LPP): l'AVS si riceve solo sotto forma di rendita mensile." } },
  { '@type': 'Question', name: "Come verifico i miei contributi AVS maturati?", acceptedAnswer: { '@type': 'Answer', text: "Si richiede l'estratto conto individuale (ECI) gratuito alla Cassa Cantonale di Compensazione del cantone dove si lavora (per il Ticino: IAS Ticino). È disponibile online sul portale AHV-eco.ch con autenticazione SwissID. L'estratto mostra i contributi anno per anno: è fondamentale controllarlo ogni 5 anni per individuare buchi contributivi prima che diventino irreversibili dopo 5 anni di prescrizione." } },
@@ -583,8 +583,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@context': 'https://schema.org',
  '@type': 'FAQPage',
  mainEntity: [
- { '@type': 'Question', name: "Cos'è il 2° pilastro LPP e chi deve aderirvi?", acceptedAnswer: { '@type': 'Answer', text: "La LPP (Previdenza Professionale Obbligatoria) è il 2° pilastro svizzero: un fondo pensione aziendale obbligatorio per tutti i dipendenti con salario AVS superiore a CHF 22.680 annui (soglia 2026). Ogni azienda aderisce a una cassa pensione che accumula contributi mensili in un conto individuale e li restituisce al pensionamento come rendita vitalizia o capitale. I frontalieri sono inclusi automaticamente." } },
- { '@type': 'Question', name: "Quanto si contribuisce alla LPP ogni mese?", acceptedAnswer: { '@type': 'Answer', text: "I contributi LPP minimi per legge variano per età, applicati sul salario coordinato (lordo meno deduzione di coordinamento di CHF 26.460): 7% dai 25–34 anni, 10% dai 35–44, 15% dai 45–54, 18% dai 55–65. Il contributo è metà lavoratore e metà datore. Molte casse pensione (piani sovraobbligatori) prevedono percentuali più alte, quindi il contributo reale può arrivare al 20–25%." } },
+ { '@type': 'Question', name: "Cos'è il 2° pilastro LPP e chi deve aderirvi?", acceptedAnswer: { '@type': 'Answer', text: "La LPP (Previdenza Professionale Obbligatoria) è il 2° pilastro svizzero: un fondo pensione aziendale obbligatorio per tutti i dipendenti con salario AVS superiore a CHF 22.680 annui (soglia 2026; CHF 23.040 dal 2027). Ogni azienda aderisce a una cassa pensione che accumula contributi mensili in un conto individuale e li restituisce al pensionamento come rendita vitalizia o capitale. I frontalieri sono inclusi automaticamente." } },
+ { '@type': 'Question', name: "Quanto si contribuisce alla LPP ogni mese?", acceptedAnswer: { '@type': 'Answer', text: "I contributi LPP minimi per legge variano per età, applicati sul salario coordinato (lordo meno deduzione di coordinamento di CHF 26.460 nel 2026 e CHF 26.880 dal 2027): 7% dai 25–34 anni, 10% dai 35–44, 15% dai 45–54, 18% dai 55–65. Il contributo è metà lavoratore e metà datore. Molte casse pensione (piani sovraobbligatori) prevedono percentuali più alte, quindi il contributo reale può arrivare al 20–25%." } },
  { '@type': 'Question', name: "Posso riscuotere il 2° pilastro se rientro in Italia?", acceptedAnswer: { '@type': 'Answer', text: "In parte. Lasciando definitivamente la Svizzera per un Paese UE/AELS (come l'Italia), si può riscuotere solo la parte sovraobbligatoria come capitale. La parte obbligatoria resta su un conto di libero passaggio fino all'età pensionabile, salvo eccezioni (avvio attività indipendente non lavoratore dipendente, acquisto prima casa). Nel Liechtenstein o in altri cantoni il prelievo è possibile: pianificare il domicilio della cassa aiuta ad ottimizzare la tassazione." } },
  { '@type': 'Question', name: "Come viene tassato il riscatto del 2° pilastro?", acceptedAnswer: { '@type': 'Answer', text: "Il capitale LPP prelevato in Svizzera è tassato con aliquota agevolata separata (tra 4% e 12% a seconda del cantone e dell'importo). Se il frontaliere si è trasferito in Italia prima del riscatto, in Italia il capitale è soggetto a tassazione IRPEF sulla parte redditi (non su contributi personali già tassati). La pianificazione cantonale del domicilio della cassa (es. Schwyz, Zugo) può ridurre sensibilmente l'imposizione svizzera." } },
  { '@type': 'Question', name: "Cos'è il riscatto volontario LPP ed è deducibile?", acceptedAnswer: { '@type': 'Answer', text: "È un versamento alla cassa pensione per colmare lacune previdenziali, secondo le condizioni della cassa. Non garantisce un rimborso dell’imposta alla fonte. Per i frontalieri fiscali dell’accordo Italia–Svizzera, la FAQ 5.3 AFC esclude la TOU. Per altre categorie verifica condizioni e procedura con l’autorità fiscale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
@@ -596,10 +596,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  'glossario-terzoPilastro': {
  title: 'Terzo Pilastro | Glossario Frontalieri',
- description: 'Definizione di 3° pilastro (3a/3b): deduzioni fiscali e previdenza complementare per chi lavora in Svizzera.',
- keywords: 'terzo pilastro 3a, deduzione 3a 2026, previdenza svizzera',
+ description: '3° pilastro (3a/3b): la previdenza complementare in Svizzera. Con l’imposta alla fonte la deduzione 3a non è automatica.',
+ keywords: 'terzo pilastro 3a, pilastro 3a imposta alla fonte, previdenza svizzera',
  ogTitle: 'Terzo Pilastro — Glossario Frontalieri',
- ogDescription: 'Cos\'è il terzo pilastro e come si usa per ridurre le tasse.',
+ ogDescription: 'Cos\'è il terzo pilastro e quando il versamento 3a si può dedurre: con l\'imposta alla fonte non è automatico.',
  canonicalPath: '/glossario-frontaliere/terzo-pilastro/',
  structuredData: [
  { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: 'Terzo Pilastro', description: 'Terzo pilastro (3a/3b): previdenza privata svizzera con vantaggi fiscali. La deducibilità dipende dallo status fiscale: non è automatica per i frontalieri fiscali dell’accordo Italia–Svizzera.', url: `${BASE_URL}/glossario-frontaliere/terzo-pilastro/`, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Glossario Frontalieri', url: `${BASE_URL}/glossario-frontaliere/` } },
@@ -633,7 +633,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  mainEntity: [
  { '@type': 'Question', name: "Cos'è il tasso di cambio CHF/EUR per un frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Il tasso di cambio CHF/EUR è il rapporto tra franco svizzero ed euro. Indica quanti euro corrispondono a 1 franco (o viceversa). Per un frontaliere è cruciale: determina quanto vale in euro lo stipendio ricevuto in CHF, quanto si pagano le tasse italiane convertendo il reddito svizzero, e quanto costa convertire ogni mese gli stipendi in euro per le spese in Italia. Oscillazioni dell'1% su uno stipendio di CHF 5.000 valgono €50 al mese." } },
  { '@type': 'Question', name: "Quale tasso di cambio si usa in dichiarazione dei redditi italiana?", acceptedAnswer: { '@type': 'Answer', text: "Per dichiarare in Italia uno stipendio in franchi si usa il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese. Fonte: istruzioni del 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" } },
- { '@type': 'Question', name: "Conviene cambiare CHF in EUR con la banca o con Wise?", acceptedAnswer: { '@type': 'Answer', text: "Wise e Revolut applicano il cambio interbancario con markup 0,25–0,5%, mentre banche tradizionali applicano markup 2–3%. Per un frontaliere che cambia CHF 5.000/mese, la differenza è CHF 100–150/mese, ovvero CHF 1.200–1.800/anno. PostFinance e UBS hanno spread più alti; N26 e Revolut offrono condizioni competitive. Molti frontalieri mantengono conto in CHF (svizzero) + conto in EUR (italiano o Wise)." } },
+ { '@type': 'Question', name: "Conviene cambiare CHF in EUR con la banca o con Wise?", acceptedAnswer: { '@type': 'Answer', text: "Dipende dal margine applicato al cambio e dalle commissioni fisse. Su CHF 5.000 al mese, ogni punto percentuale di differenza vale CHF 50 al mese, CHF 600 l'anno. Confronta il tasso offerto con quello interbancario dello stesso momento e somma le commissioni. Molti frontalieri tengono un conto in CHF in Svizzera e uno in EUR in Italia." } },
  { '@type': 'Question', name: "Come proteggersi dal rischio di cambio CHF/EUR?", acceptedAnswer: { '@type': 'Answer', text: "Le strategie principali: 1) Mantenere un conto CHF svizzero e convertire solo il necessario ogni mese; 2) Diversificare negli strumenti a cambio forward (Wise, Interactive Brokers) per bloccare un tasso; 3) Tenere un cuscinetto di liquidità CHF per evitare conversioni forzate in periodi di franco debole; 4) Considerare il franco come valuta di riserva (storicamente rifugio), quindi meno volatile in valore reale." } },
  { '@type': 'Question', name: "Il cambio CHF/EUR influisce sul mutuo in Italia?", acceptedAnswer: { '@type': 'Answer', text: "Sì, indirettamente. Le banche italiane valutano il reddito svizzero convertendolo in EUR al cambio attuale per calcolare la capacità di rimborso. Cambi sfavorevoli possono ridurre la somma concessa. Per mitigare, alcune banche accettano la media dei 12 cambi mensili ufficiali. Inoltre, chi ha un mutuo in euro paga con stipendio in franchi: un franco forte riduce la rata in termini relativi; un franco debole la aumenta." } },
  { '@type': 'Question', name: "Il tasso di cambio è rimasto stabile negli ultimi anni?", acceptedAnswer: { '@type': 'Answer', text: "No. Il CHF/EUR ha oscillato sensibilmente: da 1,20 (2011–2014, con floor BNS), a parità a 1:1 nel 2022, fino a circa 1,05–1,11 euro per franco nel 2025–2026 secondo i tassi di riferimento BCE (franco forte). Ogni 5% di movimento equivale a circa €200–300/mese di variazione per un frontaliere medio. Monitorare il cambio è importante per pianificare risparmi, trasferimenti e momento ottimale per grandi conversioni CHF→EUR." } }
@@ -680,7 +680,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "FAQPage",
  "mainEntity": [
  { "@type": "Question", "name": "Quali servizi possono confrontare i frontalieri su questo sito?", "acceptedAnswer": { "@type": "Answer", "text": "È possibile confrontare: tassi di cambio CHF/EUR (6 provider), operatori mobili con roaming Italia, assicurazioni sanitarie LAMal (14 casse malati), banche svizzere e italiane, prezzi della spesa transfrontaliera, costo della vita CH vs IT, e offerte di lavoro in Ticino." } },
- { "@type": "Question", "name": "Quanto si risparmia confrontando i servizi per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il risparmio varia: sul cambio valuta fino a CHF 150/mese con Wise/Revolut vs banche tradizionali, sulla telefonia fino a CHF 30/mese con operatori low-cost, sull'assicurazione sanitaria fino a CHF 200/mese scegliendo la cassa malati giusta." } },
+ { "@type": "Question", "name": "Quanto si risparmia confrontando i servizi per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il risparmio dipende da quanto cambi, da quanto usi il telefono oltre confine e dall'assicurazione sanitaria che scegli: non esiste una cifra valida per tutti. Confronta con i comparatori del sito il costo totale di un anno con quello che paghi oggi." } },
  { "@type": "Question", "name": "I comparatori sono gratuiti?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, tutti i comparatori e gli strumenti di Frontaliere Ticino sono completamente gratuiti, senza registrazione richiesta. Il sito funziona anche offline come Progressive Web App." } },
  { "@type": "Question", "name": "Come vengono aggiornati i dati dei comparatori?", "acceptedAnswer": { "@type": "Answer", "text": "I tassi di cambio sono aggiornati in tempo reale tramite API. I premi assicurativi e i costi dei servizi vengono aggiornati mensilmente o quando le tariffe cambiano. Le offerte di lavoro sono aggiornate quotidianamente dai siti delle aziende." } }
  ]
@@ -746,8 +746,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Qual è la differenza tra gli strumenti disponibili?", "acceptedAnswer": { "@type": "Answer", "text": "Il simulatore principale calcola il netto da un lordo. 'Confronto RAL' paragona stipendi CH e IT. 'Busta Paga' simula una busta paga completa. 'What-If' mostra l'impatto di scenari alternativi (figli, cambio residenza, promozione). 'Permesso G vs B' confronta costi e benefici tra commuting e residenza." } },
  { "@type": "Question", "name": "Il simulatore funziona anche per i vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Selezionando il regime dei vecchi frontalieri, il simulatore applica l’imposta svizzera senza IRPEF italiana sul salario coperto dall’articolo 9. Verifica di soddisfare i requisiti prima di scegliere il regime; non è una scelta libera fra due opzioni fiscali. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Conviene davvero fare il frontaliere nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Per la maggior parte dei profili sì: con CHF 60.000 lordi un nuovo frontaliere single entro 20 km netta circa 3.600 € al mese (12 mensilità, stima 2026). La convenienza dipende da stato civile, numero di figli, comune di residenza (addizionali IRPEF), distanza dal confine e costo dei trasporti. Usa il nostro simulatore 'What-If' per confrontare il tuo caso specifico con il reddito italiano attuale prima di decidere." } },
- { "@type": "Question", "name": "Quanto si risparmia vivendo in Italia e lavorando in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Sul solo netto dipende dal lordo. Con i parametri predefiniti del calcolatore (single senza figli, 30 anni, cassa malati del residente CHF 450 al mese), a CHF 40.000 lordi l'anno il nuovo frontaliere trattiene circa CHF 2.600 in più di un residente in Svizzera, a CHF 60.000 circa CHF 3.600 in meno e a CHF 80.000 circa CHF 8.100 in meno. Il vantaggio di abitare in Italia viene da affitto e spesa, che il calcolatore non include: confronta i tuoi costi reali e aggiungi trasporto e assicurazione sanitaria." } },
- { "@type": "Question", "name": "Come confrontare due offerte di lavoro CH con stipendi diversi?", "acceptedAnswer": { "@type": "Answer", "text": "Non confrontare solo il lordo: usa il simulatore 'Confronto RAL CH-IT' inserendo entrambi i lordi, lo stesso stato civile/figli e il comune di residenza. Confronta poi netto mensile in EUR, tredicesima (sempre obbligatoria in CH), contributi LPP (7–18% in base all'età), partecipazione LAMal del datore (se presente), e benefit (mensa, buoni pasto, auto aziendale). Una differenza di CHF 500 lordi può diventare solo 250–300 € netti." } }
+ { "@type": "Question", "name": "Quanto si risparmia vivendo in Italia e lavorando in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Sul solo netto dipende dal lordo. Con i parametri predefiniti del calcolatore (single senza figli, 30 anni, cassa malati del residente CHF 450 al mese), a CHF 40.000 lordi l'anno il nuovo frontaliere trattiene circa CHF 2.500 in più di un residente in Svizzera, a CHF 60.000 circa CHF 3.600 in meno e a CHF 80.000 circa CHF 8.100 in meno. Il vantaggio di abitare in Italia viene da affitto e spesa, che il calcolatore non include: confronta i tuoi costi reali e aggiungi trasporto e assicurazione sanitaria." } },
+ { "@type": "Question", "name": "Come confrontare due offerte di lavoro CH con stipendi diversi?", "acceptedAnswer": { "@type": "Answer", "text": "Non confrontare solo il lordo: usa il simulatore 'Confronto RAL CH-IT' inserendo entrambi i lordi, lo stesso stato civile/figli e il comune di residenza. Confronta poi netto mensile in EUR, tredicesima (non è obbligatoria per legge: dipende dal contratto o dal CCL), contributi LPP (7–18% in base all'età), partecipazione LAMal del datore (se presente), e benefit (mensa, buoni pasto, auto aziendale). Una differenza di CHF 500 lordi può diventare solo 250–300 € netti." } }
  ]
  }
   ,
@@ -807,7 +807,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quali sono i vantaggi di lavorare come frontaliere in Svizzera?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "I vantaggi principali sono: stipendi 2-3 volte più alti che in Italia (mediana CHF 6.500/mese in Ticino), contributi previdenziali robusti (AVS + LPP + pillar 3a), copertura sanitaria LAMal eccellente, e possibilità di vivere in Italia con costi di vita inferiori."
+ "text": "I vantaggi principali sono: salari lordi più alti che in Italia (in Ticino la mediana a tempo pieno è CHF 5.708 al mese, rilevazione UST 2024 della struttura dei salari, settore privato e pubblico), contributi previdenziali robusti (AVS + LPP + pillar 3a), copertura sanitaria LAMal eccellente, e possibilità di vivere in Italia con costi di vita inferiori."
  }
  },
  {
@@ -937,7 +937,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si calcola la pensione di un frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La pensione del frontaliere ha 3 componenti: AVS svizzera (1° pilastro, max CHF 2.520/mese con 44 anni di contributi), LPP (2° pilastro, dipende dai contributi accumulati), e INPS italiana (per anni lavorati in Italia). I contributi si totalizzano grazie all'accordo bilaterale CH-UE."
+ "text": "La pensione del frontaliere ha 3 componenti: AVS svizzera (1° pilastro, max CHF 2.520/mese nel 2026 e 2.560 dal 2027 con 44 anni di contributi), LPP (2° pilastro, dipende dai contributi accumulati), e INPS italiana (per anni lavorati in Italia). I contributi si totalizzano grazie all'accordo bilaterale CH-UE."
  }
  },
  {
@@ -1181,7 +1181,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  { "@type": "Question", "name": "Conviene vivere in Svizzera o in Italia come frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "La scelta dipende da reddito e regime fiscale applicabile, comune, abitazione, copertura sanitaria, famiglia e tragitto. G e B descrivono situazioni di residenza diverse e non determinano da soli un risparmio o il trattamento fiscale. L’accordo Italia–Svizzera sui frontalieri è entrato in vigore il 17 luglio 2023 e distingue nuove categorie dal regime transitorio; verifica i requisiti nelle FAQ ufficiali dell’AFC: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Quali sono i migliori comuni italiani per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "I comuni più scelti dai frontalieri sono quelli entro 20 km dal confine svizzero nelle province di Como, Varese e Verbano-Cusio-Ossola. Comuni come Cantù, Olgiate Comasco, Luino, Lavena Ponte Tresa e Ponte Tresa offrono buoni collegamenti, costi contenuti e servizi per famiglie. La classifica varia in base al valico di riferimento e al luogo di lavoro in Ticino." } },
- { "@type": "Question", "name": "Quanto costa il pendolarismo da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Il costo medio del pendolarismo varia da CHF 200-400/mese in auto (carburante + autostrada + parcheggio) a CHF 100-250/mese con trasporto pubblico (abbonamento TILO/FerrovieNord). Il tempo medio di percorrenza è 45-90 minuti per tratta, con picchi nelle ore di punta ai valichi principali (Chiasso, Stabio, Gaggiolo)." } },
+ { "@type": "Question", "name": "Quanto costa il pendolarismo da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Dipende da percorso, mezzo e parcheggio. In auto somma il carburante per i chilometri di andata e ritorno nei giorni lavorati, l'usura, il parcheggio e, se usi l'autostrada svizzera, il contrassegno (CHF 40 l'anno). Con i mezzi pubblici confronta l'abbonamento transfrontaliero sul tuo tragitto. Ai tempi di viaggio va aggiunta l'attesa al valico, che cambia da un'ora all'altra." } },
  { "@type": "Question", "name": "Come funziona l'assicurazione sanitaria per i frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il diritto di opzione dipende da cittadinanza e domicilio. Chi ne beneficia e sceglie il SSN deve chiedere formalmente l’esenzione alla competente autorità del Cantone di lavoro entro tre mesi dall’inizio del contratto; la sola iscrizione al SSN non basta. La scelta non si modifica liberamente: eventuali nuovi eventi vanno verificati con il Cantone. Il SSN è finanziato dalla fiscalità e da trasferimenti pubblici: non è un premio assicurativo confrontabile con “contributi INPS inferiori”. Ticket ed eventuali contributi sanitari dipendono dal regime applicabile, da verificare con l’ASL. Durante un soggiorno temporaneo in Svizzera, chi ha diritto a usare la TEAM può ricevere cure medicalmente necessarie nel sistema pubblico, tenendo conto della natura delle cure e della durata del soggiorno, alle condizioni e ai costi previsti per gli assicurati locali. Non si tratta soltanto di emergenze e non è garantita la gratuità. La TEAM non copre viaggi effettuati per ricevere cure programmate, cure private o rimpatrio; le cure programmate e la copertura nel Paese di residenza seguono procedure distinte da verificare prima con ASL e assicuratore. L’ammissibilità dipende anche da affiliazione e cittadinanza: non basta presumere che ogni tessera sia utilizzabile in Svizzera. https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_en" } }
  ]
  }
@@ -1376,7 +1376,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si calcola la pensione AVS per un frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La rendita AVS dipende dagli anni di contribuzione e dal reddito medio. Con 44 anni di contributi (scala 44) si ottiene la rendita completa: minima CHF 1.260/mese, massima CHF 2.520/mese (2026). Ogni anno mancante riduce la rendita di 1/44. Anche pochi anni di contributi AVS generano un diritto pensionistico grazie alla totalizzazione con i periodi INPS."
+ "text": "La rendita AVS dipende dagli anni di contribuzione e dal reddito medio. Con 44 anni di contributi (scala 44) si ottiene la rendita completa: minima CHF 1.260/mese, massima CHF 2.520/mese (2026; CHF 1.280 e 2.560 dal 2027), più la tredicesima rendita da dicembre 2026. Ogni anno mancante riduce la rendita di 1/44. Anche pochi anni di contributi AVS generano un diritto pensionistico grazie alla totalizzazione con i periodi INPS."
  }
  },
  {
@@ -1720,10 +1720,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  pillar3: {
  title: '3° pilastro 2026: limite CHF 7\'258 e simulatore',
- description: '3° pilastro svizzero 2026: versamento massimo 3a di CHF 7\'258 con il secondo pilastro, proiezione del capitale e limiti fiscali per i frontalieri.',
- keywords: 'terzo pilastro svizzera, pilastro 3a calcolo, pilastro 3b, risparmio fiscale svizzera, previdenza privata svizzera, deduzione fiscale pilastro 3a, investimento pilastro svizzera',
+ description: '3° pilastro 2026: versamento massimo 3a di CHF 7\'258 con il secondo pilastro e proiezione del capitale. Per i frontalieri la deduzione non è automatica.',
+ keywords: 'terzo pilastro svizzera, pilastro 3a calcolo, pilastro 3b, risparmio fiscale svizzera, previdenza privata svizzera, ricalcolo imposta alla fonte pilastro 3a, investimento pilastro svizzera',
  ogTitle: 'Simulatore 3° Pilastro | Risparmio Fiscale Svizzera',
- ogDescription: '💰 Calcola quanto risparmi con il 3° pilastro: deducibilità fiscale, proiezione rendimento e confronto 3a vs 3b.',
+ ogDescription: '💰 3° pilastro: limiti 2026, proiezione del capitale e confronto 3a vs 3b. Per i frontalieri la deduzione non è automatica: in Ticino serve il ricalcolo, con almeno il 90% dei redditi imponibile in Svizzera.',
  canonicalPath: '/tasse-e-pensione/simula-terzo-pilastro/',
  structuredData: [
  {
@@ -1731,7 +1731,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Simulatore 3° Pilastro Svizzera",
  "url": `${BASE_URL}/tasse-e-pensione/simula-terzo-pilastro/`,
- "description": "Calcola risparmio fiscale e crescita del 3° pilastro svizzero (3a e 3b) con proiezione a lungo termine",
+ "description": "Simula la crescita del 3° pilastro svizzero (3a e 3b) con proiezione a lungo termine; la deduzione non è automatica",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -1778,7 +1778,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come viene tassato il prelievo del pilastro 3a?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Al prelievo il capitale 3a è tassato in Svizzera a parte dagli altri redditi, con aliquote che, per chi abita in Italia, dipendono dal Cantone in cui ha sede la fondazione 3a. Il trattamento fiscale italiano va verificato prima di prelevare. Il versamento non riduce da solo l’imposta alla fonte: in Ticino si può chiedere il ricalcolo entro il 31 marzo dell’anno dopo, se almeno il 90% dei redditi è imponibile in Svizzera."
+ "text": "Al prelievo il capitale 3a è tassato in Svizzera a parte dagli altri redditi, con aliquote che, per chi abita in Italia, dipendono dal Cantone in cui ha sede la fondazione 3a. Il trattamento fiscale italiano va verificato prima di prelevare. Il versamento non riduce da solo l’imposta alla fonte: in Ticino si può chiedere il ricalcolo entro il 31 marzo dell’anno dopo, se almeno il 90% dei redditi è imponibile in Svizzera. Fonte: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  }
  }
  ]
@@ -1808,7 +1808,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  description: 'Confronta i prezzi della spesa tra Migros, Coop, Aldi in Svizzera e Esselunga, Lidl, Eurospin in Italia. Mappa interattiva di 40+ supermercati di frontiera.',
  keywords: 'prezzi supermercato svizzera vs italia, migros prezzi, coop svizzera caro, spesa frontiera ticino, supermercati confine svizzera italia, esselunga como prezzi, lidl italia vs lidl svizzera, denner prezzi, shopping transfrontaliero, aldi svizzera prezzi, eurospin como, risparmio spesa frontaliere, limite doganale CHF 150, indice convenienza zona confine',
  ogTitle: 'Prezzi Supermercato Svizzera vs Italia | Mappa e Confronto',
- ogDescription: '🛒 Mappa 40+ supermercati di frontiera + confronto prezzi 25 prodotti CH vs IT. Indice di convenienza per zona: risparmio fino al 42%!',
+ ogDescription: '🛒 Mappa 40+ supermercati di frontiera + confronto prezzi 25 prodotti CH vs IT. Indice di convenienza per zona.',
  canonicalPath: '/compara-servizi/confronta-prezzi-spesa/',
  structuredData: [
  {
@@ -1833,7 +1833,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@type": "Question",
  "name": "Quanto si risparmia facendo la spesa in Italia?",
- "acceptedAnswer": { "@type": "Answer", "text": "In media, un carrello tipo di prodotti alimentari costa il 35-42% in meno in Italia rispetto alla Svizzera. I risparmi maggiori si registrano su carne, latticini e prodotti per la casa. La zona Chiasso-Como offre il miglior rapporto qualità-prezzo considerando la vicinanza al confine." }
+ "acceptedAnswer": { "@type": "Answer", "text": "Nell’indice Eurostat 2024 dei livelli dei prezzi (media UE=100), alimentari e bevande analcoliche sono a 159,6 in Svizzera e 100,8 in Italia. È un confronto nazionale, non dei supermercati di confine, e non dice quanto risparmia una famiglia. Fonte: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table" }
  },
  {
  "@type": "Question",
@@ -1848,7 +1848,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@type": "Question",
  "name": "Conviene fare benzina in Italia o in Svizzera?",
- "acceptedAnswer": { "@type": "Answer", "text": "Il prezzo della benzina è molto simile tra Italia e Svizzera (circa €1.75/L vs CHF 1.85/L). Considerando il tasso di cambio, la differenza è minima. Conviene fare benzina dove ci si trova, senza deviazioni apposta." }
+ "acceptedAnswer": { "@type": "Answer", "text": "I prezzi cambiano spesso, e anche il cambio: confronta quelli del giorno (in Italia sull'Osservaprezzi carburanti del Ministero delle imprese e del made in Italy, in Svizzera sui prezzi pubblicati dal TCS) e considera i chilometri di deviazione." }
  },
  {
  "@type": "Question",
@@ -2419,7 +2419,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Qual è la differenza tra RAL italiana e salario lordo svizzero?", "acceptedAnswer": { "@type": "Answer", "text": "La RAL italiana (Retribuzione Annua Lorda) è il totale lordo prima di tasse e contributi sociali dipendente. In Svizzera, il concetto equivalente è il salario lordo annuo (Bruttolohn), ma la composizione cambia: l'INPS (9,19% dipendente) è sostituito da AVS (5,3%), AC (1,1%) e LPP (variabile per età), e l'imposta alla fonte si preleva in busta paga; il nuovo frontaliere paga poi anche l'IRPEF con credito per l'imposta svizzera. A parità di importo il netto cambia quindi con il regime fiscale: confronta i netti col calcolatore, non i lordi." } },
  { "@type": "Question", "name": "Come si confronta il netto tra Italia e Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il confronto corretto considera: 1) RAL in valuta locale (EUR in Italia, CHF in Svizzera), 2) Contributi sociali obbligatori, 3) Imposte (IRPEF+addizionali in Italia; in Svizzera l'imposta alla fonte e, per il nuovo frontaliere, anche l'IRPEF italiana), 4) Costo vita. Secondo il calcolatore, con CHF 70.000 lordi l'anno un frontaliere single a 30 anni ha circa CHF 3.700 netti al mese se nuovo e circa CHF 4.700 se vecchio. Il netto di un'offerta italiana va preso dalla sua busta paga; contano anche affitto, trasporti e assicurazione." } },
  { "@type": "Question", "name": "Per un nuovo frontaliere, il confronto cambia?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Per confrontare stipendi italiani e svizzeri devi includere, oltre a contributi e imposta svizzera, l’imposta italiana con credito per le imposte svizzere. Per un nuovo frontaliere fiscale la trattenuta svizzera è l’80% dell’ordinaria. Franchigia, detrazioni, cambio e costi di viaggio incidono sul netto: non si può dedurre un vantaggio percentuale fisso dal solo status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { "@type": "Question", "name": "Il 13° stipendio è incluso nella RAL?", "acceptedAnswer": { "@type": "Answer", "text": "In Italia sì: la RAL di norma include 13esima (e 14esima dove prevista dal CCNL). In Svizzera la tredicesima non è obbligatoria per legge ma è tipicamente contrattuale: il contratto può indicare 12 mensilità più tredicesima (total package) oppure 13 mensilità esplicite. Verificare sempre il contratto e il CCL di settore: la differenza tra 12 e 13 mensilità vale circa CHF 5.000–7.000/anno." } },
+ { "@type": "Question", "name": "Il 13° stipendio è incluso nella RAL?", "acceptedAnswer": { "@type": "Answer", "text": "In Italia sì: la RAL di norma include 13esima (e 14esima dove prevista dal CCNL). In Svizzera la tredicesima non è obbligatoria per legge ma è tipicamente contrattuale: il contratto può indicare 12 mensilità più tredicesima (total package) oppure 13 mensilità esplicite. Verificare sempre il contratto e il CCL di settore: con CHF 5.000 lordi al mese, la tredicesima vale CHF 5.000 l'anno." } },
  { "@type": "Question", "name": "Come incide il comune di residenza italiana sul confronto?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri, il comune italiano di residenza determina l'addizionale comunale IRPEF (0–0,9%) e indirettamente altre imposte locali (IMU, TARI, TASI). Un frontaliere residente a Como (addizionale 0,8%) paga centinaia di euro in più rispetto a un residente in un comune con addizionale azzerata grazie ai ristorni. Il simulatore include i dati dei principali comuni di frontiera per un confronto preciso." } },
  { "@type": "Question", "name": "Come si usa il confronto RAL per una trattativa salariale?", "acceptedAnswer": { "@type": "Answer", "text": "Simula il netto mensile in euro con il tuo lordo attuale e quello proposto dal datore svizzero. Aggiungi costi extra del frontalierato: LAMal o SSN, trasporti casa-lavoro, carburante, tempo pendolarismo. Chiedi incrementi di RAL svizzera che coprano almeno 120% del differenziale (sicurezza margine). Il confronto preciso evita decisioni emotive: molti pensano di guadagnare il doppio, ma il vantaggio reale netto è spesso del 30–60%." } }
  ]
@@ -2490,7 +2490,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Quanti valichi di confine ci sono tra Ticino e Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Il Ticino ha 9 valichi stradali principali verso l'Italia: Chiasso-Brogeda A2 (autostradale, il più trafficato), Chiasso Centro (Ponte Chiasso, SS35), Chiasso-Strada (alternativa a Brogeda), Gaggiolo/Cantello-Stabio (SS344), Ponte Tresa (SS233), Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella (Lago Maggiore), Maslianico-Roggiana. Tutti sono aperti 24 ore su 24, e il traffico dei pendolari si concentra al mattino verso il Ticino e nel tardo pomeriggio verso l'Italia." } },
  { "@type": "Question", "name": "Qual è la fascia di 20 km per il nuovo accordo frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il requisito riguarda il Comune di residenza fiscale incluso nell’elenco ufficiale concordato dai due Stati, non la distanza della singola casa dal confine. La residenza nella fascia non basta: servono attività in Ticino, Grigioni o Vallese e rientro in linea di principio quotidiano. La distinzione vecchi/nuovi dipende inoltre dall’attività qualificante nel periodo 31 dicembre 2018–17 luglio 2023. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Quali valichi hanno meno coda al mattino?", "acceptedAnswer": { "@type": "Answer", "text": "Non c'è un valico sempre più veloce: dipende dal giorno e dall'ora. Nella pagina di ogni valico trovi l'ultima attesa misurata con la sua ora e, quando le misure bastano, l'attesa tipica al mattino: confronta due o tre valichi prima di partire. Zenna-Dirinella (Locarnese), Luino-Fornasette (Malcantone) e Bizzarone-Novazzano (Mendrisiotto) possono essere un'alternativa a Brogeda e a Chiasso Centro, se il percorso non si allunga troppo." } },
- { "@type": "Question", "name": "Come funzionano le addizionali IRPEF nei comuni di frontiera?", "acceptedAnswer": { "@type": "Answer", "text": "I comuni italiani entro la fascia 20 km applicano un'addizionale comunale IRPEF che va da 0% (comuni che azzerano grazie ai ristorni fiscali svizzeri) fino a 0,9%. Comuni con zero addizionale grazie ai ristorni: Maslianico, Bizzarone, Ronago, Cermenate. Comuni con addizionale massima: Como città (0,8%), Varese città (0,8%). Per un frontaliere con reddito CHF 80.000 la differenza tra 0% e 0,8% di addizionale è circa €570/anno di IRPEF in più. La scelta del comune di residenza ha quindi un impatto netto misurabile." } },
+ { "@type": "Question", "name": "Come funzionano le addizionali IRPEF nei comuni di frontiera?", "acceptedAnswer": { "@type": "Answer", "text": "Ogni Comune delibera la propria addizionale IRPEF, di regola fino allo 0,8% (D.Lgs. 360/1998); alcuni non la applicano. Controlla l'aliquota del tuo Comune sul portale del Dipartimento delle Finanze. Su un imponibile di €50.000, una differenza di 0,8 punti vale €400 l'anno." } },
  { "@type": "Question", "name": "Le webcam dei valichi sono in diretta?", "acceptedAnswer": { "@type": "Answer", "text": "Sono immagini pubbliche aggiornate di continuo dal gestore della webcam, per esempio il Canton Ticino per Chiasso, Brogeda e Gaggiolo. Il ritmo lo decide il gestore: guarda l'ora stampata sull'immagine, quando c'è. Non tutti i valichi hanno una webcam: per gli altri trovi l'ultima attesa misurata sul traffico stradale, con l'ora della misura." } },
  { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2027?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2027 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche, ultima attesa misurata e webcam pubbliche dove disponibili. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
  { "@type": "Question", "name": "Quali sono i valichi della mappa confine tra Lugano e l'Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Tra Lugano (centro urbano principale del Ticino) e il confine italiano la mappa mostra 5 valichi principali ordinati per distanza: Ponte Tresa (15 km, Malcantone), Gaggiolo-Stabio (18 km, Mendrisiotto nord), Bizzarone-Novazzano (20 km, Mendrisiotto), Chiasso Strada/Chiasso Centro (25 km, Mendrisiotto sud), Brogeda A2 autostradale (27 km). Le distanze sono indicative: per il tempo di viaggio contano il traffico sull'A2 e l'attesa al valico in quel momento. Chiasso-Brogeda è il principale valico autostradale tra Ticino e Lombardia." } },
@@ -2690,7 +2690,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT30M",
  "step": [
  { "@type": "HowToStep", "name": "Assicurazione svizzera", "text": "Stipulare un'assicurazione RC con una compagnia svizzera" },
- { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo alla dogana svizzera; come masserizia di trasloco si usa il modulo 18.44" },
+ { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo al primo passaggio del confine, a un ufficio doganale svizzero presidiato; come masserizia di trasloco si usa il modulo 18.44" },
  { "@type": "HowToStep", "name": "Collaudo MFK", "text": "Superare il controllo tecnico svizzero presso la Sezione della Circolazione" },
  { "@type": "HowToStep", "name": "Immatricolazione", "text": "Richiedere le targhe svizzere cantonali" },
  { "@type": "HowToStep", "name": "Cambio patente", "text": "Convertire la patente italiana in patente svizzera entro 12 mesi" }
@@ -2729,7 +2729,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cos'è il collaudo MFK e quanto costa?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "L'MFK (Motorfahrzeugkontrolle) è il controllo tecnico obbligatorio svizzero, equivalente alla revisione italiana. Costa circa CHF 50-80. Verifica freni, luci, emissioni, pneumatici e sicurezza generale. Per auto importate dall'Italia, controllano anche la conformità alle norme svizzere."
+ "text": "L'MFK (Motorfahrzeugkontrolle) è il controllo tecnico obbligatorio svizzero, equivalente alla revisione italiana: verifica freni, luci, emissioni, pneumatici e sicurezza. In Ticino la tassa d'esame per un'automobile è di CHF 80, più un supplemento da CHF 20 a 500 per i veicoli importati. Fonte: regolamento cantonale 760.510, stato agosto 2026."
  }
  },
  {
@@ -2737,7 +2737,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto costa l'assicurazione auto in Svizzera rispetto all'Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "L'assicurazione RC svizzera costa mediamente CHF 800-1.500/anno, simile o leggermente più cara dell'Italia. Il bonus-malus italiano non viene riconosciuto, quindi si parte spesso da una classe intermedia. Le compagnie più economiche in Ticino sono generalmente Smile.direct e Vaudoise."
+ "text": "Il premio della RC dipende da veicolo, età, cantone, sinistri e franchigia: non c'è una cifra valida per tutti, confronta più preventivi. Il bonus-malus italiano non passa in automatico: alcune compagnie tengono conto dell'attestato di rischio, chiedilo alla tua assicurazione italiana."
  }
  }
  ]
@@ -3083,7 +3083,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Devo aprire un conto bancario svizzero per lo stipendio?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì, la maggior parte dei datori di lavoro svizzeri richiede un conto in Svizzera per l'accredito dello stipendio in CHF. Le banche più usate dai frontalieri sono PostFinance (economica, ~CHF 5/mese), Raiffeisen e le banche cantonali. Servono permesso G, contratto di lavoro e documento d'identità."
+ "text": "Sì, la maggior parte dei datori di lavoro svizzeri richiede un conto in Svizzera per l'accredito dello stipendio in CHF. Tra le banche usate dai frontalieri ci sono PostFinance, Raiffeisen e le banche cantonali. Le spese di tenuta conto per chi risiede all'estero cambiano da banca a banca: confrontale prima di aprirlo. Servono permesso G, contratto di lavoro e documento d'identità."
  }
  },
  {
@@ -4156,7 +4156,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto costa un asilo nido in Ticino rispetto all'Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Le tariffe comunali ticinesi variano da circa CHF 300 a CHF 2'200 al mese secondo reddito familiare, con una retta media piena attorno a CHF 1'800-2'200. In Italia (province di Como e Varese) i nidi comunali partono da 200-300 euro al mese con ISEE bassi e arrivano a 550-650 euro a tariffa piena; i nidi privati italiani costano mediamente 550-800 euro al mese. A parità di fascia di reddito, un nido privato italiano costa circa un terzo di un nido privato ticinese."
+ "text": "In Ticino la retta dipende dalla struttura e dal reddito familiare; in Italia quella dei nidi comunali dipende dall'ISEE e dal Comune, quella dei privati dalla struttura. Non esiste una media attendibile valida per tutti: chiedi il tariffario ai nidi che ti interessano e confronta la retta mensile a parità di orario."
  }
  },
  {
@@ -4188,7 +4188,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Conviene mandare il bambino al nido in Italia o in Ticino?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Dipende dal costo orario, dalla flessibilità e dai tempi di percorrenza. Il nido italiano costa meno in termini assoluti e consente di lasciare il bambino vicino ai nonni, ma richiede un secondo spostamento mattutino; il nido aziendale ticinese costa di più ma permette di avere il bambino sul luogo di lavoro e orari 07:00-19:00. Per chi lavora a Lugano con partenza da Como, il break-even è attorno ai CHF 1'500 al mese: sopra quella cifra un nido italiano conviene sempre."
+ "text": "Dipende dalla retta, dalla flessibilità e dai tempi di percorrenza. Il nido in Italia permette di lasciare il bambino vicino a casa e ai nonni, ma richiede un secondo spostamento al mattino; il nido aziendale in Ticino lo tiene vicino al posto di lavoro. Confronta le rette effettive, gli orari di apertura e il tempo di viaggio."
  }
  }
  ]
@@ -4268,11 +4268,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quali sono gli stipendi medi in Ticino nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Lo stipendio mediano in Ticino varia da CHF 48.000-55.000 per posizioni entry-level nel commercio/ristorazione fino a CHF 125.000-200.000+ per ruoli senior nella finanza, pharma e IT." } },
- { "@type": "Question", "name": "Quanto guadagna un informatico frontaliere in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Un Software Developer frontaliere in Ticino guadagna mediamente CHF 72.000 lordi da junior, CHF 95.000 da mid-level e CHF 125.000+ da senior." } },
+ { "@type": "Question", "name": "Quali sono gli stipendi medi in Ticino nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "La rilevazione più recente dell'Ufficio federale di statistica è del 2024: in Ticino la mediana lorda a tempo pieno è di CHF 5.708 al mese, tredicesima compresa per un dodicesimo (settore privato e pubblico). Per funzione va da CHF 5.254 senza funzione di quadro a CHF 9.132 per i quadri superiori e medi; per settore, tra quelli che seguiamo, da CHF 4.020 nell'elettronica, ottica e orologi a CHF 8.565 in banche e servizi finanziari." } },
+ { "@type": "Question", "name": "Quanto guadagna un informatico frontaliere in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "La rilevazione UST non pubblica una mediana per la sola professione di sviluppatore né per anni di esperienza. Per i servizi informatici in Ticino la mediana lorda 2024 a tempo pieno è di CHF 7.083 al mese, tredicesima compresa per un dodicesimo: comprende ruoli e livelli diversi." } },
  { "@type": "Question", "name": "Conviene fare il frontaliere dal punto di vista economico?", "acceptedAnswer": { "@type": "Answer", "text": "Nella maggior parte dei settori, il frontaliere guadagna dal 100% al 200% in più rispetto all'Italia, anche considerando i costi di trasporto. Con la PPP, il vantaggio si riduce al 30-80%." } },
  { "@type": "Question", "name": "Come vengono tassati gli stipendi dei frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il permesso G non determina da solo il regime fiscale. I nuovi frontalieri che soddisfano la definizione dell'accordo pagano in Svizzera l'80% dell'aliquota ordinaria alla fonte e sono tassati in Italia con credito per l'imposta svizzera; gli altri casi seguono le regole pertinenti." } },
- { "@type": "Question", "name": "Quali settori pagano di più in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "I settori più remunerativi sono: Finanza (mediana senior CHF 145.000), Consulenza (CHF 150.000), Pharma (CHF 135.000) e IT (CHF 125.000)." } }
+ { "@type": "Question", "name": "Quali settori pagano di più in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Nella rilevazione UST 2024, tra i settori che seguiamo le mediane lorde mensili a tempo pieno più alte in Ticino sono: banche e servizi finanziari CHF 8.565, istruzione CHF 8.368 (valore con affidabilità statistica limitata), assicurazioni CHF 7.582, amministrazione pubblica CHF 7.234 e servizi informatici CHF 7.083." } }
  ]
  }
  ]
@@ -6280,7 +6280,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto costa l'assicurazione sanitaria LAMal per i frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2026 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, i premi mensili vanno da CHF 279 a CHF 487.20; la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf"
+ "text": "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2027 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, dal 1° gennaio 2027 i premi mensili vanno da CHF 306.90 a CHF 509.40 (nel 2026: da CHF 279 a CHF 487.20); la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/gesamtbericht_eu-2027.pdf (2027), https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf (2026)"
  }
  },
  {
@@ -6296,7 +6296,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanti frontalieri lavorano in Canton Ticino e quanto guadagnano?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Circa 79.000 frontalieri pendolano quotidianamente dall'Italia al Canton Ticino (USTAT, I trimestre 2026), rappresentando circa il 32% della forza lavoro cantonale. Il salario mediano lordo in Ticino e di circa CHF 5.200/mese (CHF 62.400/anno). I settori principali sono manifattura, costruzioni, finanza, sanita, ospitalita e IT. Negli ultimi due anni il numero è in lieve calo (-0,5% su base annua nel I trimestre 2026, USTAT)."
+ "text": "Circa 79.000 frontalieri pendolano quotidianamente dall'Italia al Canton Ticino (USTAT, I trimestre 2026), rappresentando circa il 32% della forza lavoro cantonale. In Ticino la mediana lorda a tempo pieno è di CHF 5.708 al mese (UST, struttura dei salari 2024, settore privato e pubblico, tutti i lavoratori e non solo i frontalieri). I settori principali sono manifattura, costruzioni, finanza, sanità, ospitalità e IT. Negli ultimi due anni il numero è in lieve calo (-0,5% su base annua nel I trimestre 2026, USTAT)."
  }
  }
  ]
@@ -6332,7 +6332,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 4,
  "name": "Scegliere l'assicurazione sanitaria",
- "text": "Entro 3 mesi dall'inizio del lavoro, scegli tra LAMal svizzera (UFSP 2026 per residenti in Italia: 279-487 CHF/mese per adulti da 26 anni, senza infortuni) e SSN italiano. La scelta non si modifica liberamente; verifica eventuali nuovi eventi con il Cantone di lavoro. Confronta i premi su frontaliereticino.ch.",
+ "text": "Entro 3 mesi dall'inizio del lavoro, scegli tra LAMal svizzera (UFSP 2027 per residenti in Italia: 306.90-509.40 CHF/mese per adulti da 26 anni, senza infortuni) e SSN italiano. La scelta non si modifica liberamente; verifica eventuali nuovi eventi con il Cantone di lavoro. Confronta i premi su frontaliereticino.ch.",
  "url": `${BASE_URL}/compara-servizi/confronta-casse-malati/`
  },
  {
@@ -6843,7 +6843,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "datePublished": "2026-04-22",
- "dateModified": "2026-12-22",
+ "dateModified": "2026-12-24",
  "inLanguage": "it",
  "mainEntityOfPage": `${BASE_URL}/guida-frontaliere/tassa-salute-frontalieri/`,
  "speakable": SPEAKABLE_SECTION
@@ -6865,7 +6865,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto è la tassa salute frontalieri nel 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Al 23 dicembre 2026 il contributo sanitario introdotto dal 2024 non risulta ancora attuato dalle Regioni, secondo un documento della Camera dei deputati del 20 dicembre. Oggi la legge indica il 3–6% del salario netto svizzero, con limiti di 30–200 euro al mese. La manovra 2027, approvata dalla Camera il 22 dicembre e non ancora legge, prevede un importo fisso deciso dalla Regione tra 30 e 150 euro al mese e, per i familiari a carico, fino a 50 euro al mese. Riguarda i vecchi frontalieri che hanno scelto il servizio sanitario italiano, i frontalieri che scelgono l'imposta sostitutiva italiana pari al 25% di quella svizzera e chi risiede in Italia, lavora e soggiorna in Svizzera e usa il servizio sanitario italiano. Non riguarda gli altri nuovi frontalieri che rientrano ogni giorno."
+ "text": "Al 24 dicembre 2026 il contributo sanitario introdotto dal 2024 non risulta ancora attuato dalle Regioni, secondo un dossier della Camera dei deputati del 21 dicembre. Il 18 dicembre la Regione Lombardia ha comunicato che il Ministero dell'Economia esclude l'applicazione retroattiva. Oggi la legge indica il 3–6% del salario netto svizzero, con limiti di 30–200 euro al mese. La manovra 2027, approvata dalla Camera il 22 dicembre e non ancora legge, prevede un importo fisso deciso dalla Regione tra 30 e 150 euro al mese e, per i familiari a carico, fino a 50 euro al mese. Riguarda i vecchi frontalieri che hanno scelto il servizio sanitario italiano, chi risiede in Italia, lavora e soggiorna in Svizzera e usa il servizio sanitario italiano, e chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera (possibile solo nei comuni elencati dalla legge, a chi ha lavorato nei Cantoni Grigioni, Ticino o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023). Non pagano i nuovi frontalieri che rientrano ogni giorno, cioè chi ha iniziato dopo il 17 luglio 2023, né i vecchi frontalieri che non hanno fatto nessuna di queste scelte."
  }
  },
  {
@@ -6873,7 +6873,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "I vecchi frontalieri devono pagare la tassa salute?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "I vecchi frontalieri non sono esclusi: la legge richiama espressamente quelli dell'articolo 9, paragrafo 1, che hanno esercitato il diritto d'opzione per il SSN. Occorre verificare copertura sanitaria, condizioni personali e provvedimenti territoriali; il solo permesso G o la data di assunzione non bastano."
+ "text": "I vecchi frontalieri non sono esclusi in blocco: pagano se hanno scelto il servizio sanitario italiano, perché la legge richiama i frontalieri dell'articolo 9, paragrafo 1, che hanno esercitato il diritto d'opzione per il SSN. Pagano anche se scelgono l'imposta sostitutiva. Chi non ha fatto né l'una né l'altra scelta non è tra chi deve il contributo; il solo permesso G o la data di assunzione non bastano a stabilirlo."
  }
  },
  {
@@ -6897,7 +6897,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Tassa salute e LAMal sono la stessa cosa?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "No. La LAMal riguarda l'assicurazione malattie svizzera; il contributo sanitario italiano dipende dalle categorie e dalle condizioni stabilite dalla legge. Non si può affermare che ogni nuovo frontaliere debba pagare entrambi: va verificato il diritto d'opzione e il proprio inquadramento sanitario."
+ "text": "No. La LAMal riguarda l'assicurazione malattie svizzera; il contributo sanitario italiano dipende dalle categorie e dalle condizioni stabilite dalla legge. I nuovi frontalieri che rientrano ogni giorno non sono tra chi deve il contributo."
  }
  }
  ]
@@ -6906,23 +6906,23 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'lamal-frontalieri': {
- title: 'LAMal Frontalieri 2026: Premi, Costi e Diritto d\'Opzione',
- h1: 'LAMal frontalieri 2026 — diritto d\'opzione, premi, casse malati, come scegliere',
- description: 'LAMal frontalieri 2026: premi, costo mensile e diritto d\'opzione tra assicurazione svizzera e SSN. Confronto casse malati e scadenze.',
+ title: 'LAMal Frontalieri 2027: Premi, Costi e Diritto d\'Opzione',
+ h1: 'LAMal frontalieri 2027 — diritto d\'opzione, premi, casse malati, come scegliere',
+ description: 'LAMal frontalieri 2027: premi, costo mensile e diritto d\'opzione tra assicurazione svizzera e SSN. Confronto casse malati e scadenze.',
  keywords: 'lamal frontalieri, assicurazione malattia frontalieri, casse malati frontalieri, diritto di opzione lamal, premi lamal ticino, franchigia lamal, SSN o lamal frontalieri',
- ogTitle: 'LAMal Frontalieri 2026 — Premi e Diritto d\'Opzione',
- ogDescription: 'LAMal frontalieri 2026: premi, diritto d\'opzione e confronto con il SSN italiano.',
+ ogTitle: 'LAMal Frontalieri 2027 — Premi e Diritto d\'Opzione',
+ ogDescription: 'LAMal frontalieri 2027: premi, diritto d\'opzione e confronto con il SSN italiano.',
  canonicalPath: '/guida-frontaliere/lamal-frontalieri/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "LAMal frontalieri 2026: diritto d'opzione, premi, casse malati",
- "description": "Guida pillar completa alla LAMal (Legge federale sull'assicurazione malattia) per frontalieri: come funziona il diritto d'opzione tra LAMal e SSN, premi aggiornati 2026 delle casse malati del Canton Ticino, franchigie, rimborsi e scadenze.",
+ "headline": "LAMal frontalieri 2027: diritto d'opzione, premi, casse malati",
+ "description": "Guida pillar completa alla LAMal (Legge federale sull'assicurazione malattia) per frontalieri: come funziona il diritto d'opzione tra LAMal e SSN, premi 2027 delle casse malati per chi abita in Italia, franchigie, rimborsi e scadenze.",
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "datePublished": "2026-04-22",
- "dateModified": "2026-04-22",
+ "dateModified": "2026-12-24",
  "inLanguage": "it",
  "mainEntityOfPage": `${BASE_URL}/guida-frontaliere/lamal-frontalieri/`,
  "speakable": SPEAKABLE_SECTION
@@ -6941,10 +6941,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Quanto costa la LAMal a un frontaliere nel 2026?",
+ "name": "Quanto costa la LAMal a un frontaliere nel 2027?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2026 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, i premi mensili vanno da CHF 279 a CHF 487.20; la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf"
+ "text": "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2027 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, dal 1° gennaio 2027 i premi mensili vanno da CHF 306.90 a CHF 509.40 (nel 2026: da CHF 279 a CHF 487.20); la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/gesamtbericht_eu-2027.pdf (2027), https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf (2026)"
  }
  },
  {
@@ -6968,7 +6968,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "I familiari del frontaliere sono coperti dalla LAMal?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì. Se il frontaliere sceglie la LAMal, anche coniuge e figli non attivi residenti in Italia devono iscriversi obbligatoriamente alla LAMal svizzera (premio ridotto per i figli fino a 18 anni e giovani adulti 19-25 anni in formazione). Solo il coniuge che ha un proprio lavoro in Italia o risulta iscritto autonomamente al SSN può restare escluso dalla LAMal. Questo è un aspetto spesso sottovalutato nel calcolo del costo reale della scelta LAMal per famiglie numerose."
+ "text": "Dipende da chi lavora in famiglia. Se lavora un solo genitore, tutta la famiglia segue la sua scelta: con la LAMal sono assicurati presso la stessa cassa, ognuno con il proprio premio; con il SSN restano tutti nel SSN. Se l'altro genitore lavora o riceve una rendita in Italia, i figli restano assicurati in Italia e in LAMal va solo il frontaliere che la sceglie. Se entrambi lavorano in Svizzera, ciascuno sceglie per sé; se scelgono sistemi diversi, decidono insieme dove assicurare tutti i figli. Nel 2027, per chi abita in Italia e con copertura infortuni, i premi vanno da CHF 330.00 a 534.80 al mese per un adulto e da CHF 75.90 a 219.00 per un bambino. Fonte: UFSP, https://www.bag.admin.ch/dam/it/sd-web/VCH9YS6wMStK/angehoerige-von-grenzgaenger-aus-italien-mit-arbeitsort-ch.pdf"
  }
  },
  {
@@ -7380,13 +7380,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "FAQPage",
  "mainEntity": [
  { "@type": "Question", "name": "Cos'è un OSS e come si chiama in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "L'OSS italiano (operatore socio-sanitario) corrisponde in Svizzera alla figura dell'Assistente di cura AFC (FaGe, Fachfrau Gesundheit in tedesco; ASSC, Assistente socio-sanitario in italiano ticinese). È una professione sanitaria regolamentata con formazione triennale che si occupa di igiene, mobilizzazione, somministrazione farmaci sotto supervisione infermieristica." } },
- { "@type": "Question", "name": "Qual è lo stipendio di un OSS in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "In Ticino un OSS neoassunto guadagna CHF 55.000-62.000 lordi annui, che salgono a CHF 65.000-75.000 con 5+ anni di esperienza. Nelle cliniche private e negli ospedali pubblici cantonali la tredicesima è obbligatoria e le indennità per turni notturni e festivi aggiungono CHF 300-600 al mese." } },
- { "@type": "Question", "name": "Come si fa riconoscere il titolo OSS italiano in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il riconoscimento avviene tramite la Croce Rossa Svizzera (SRK/CRS) con domanda online, traduzione giurata del diploma e del curriculum formativo, pagamento della tassa (circa CHF 900-1.100). La SRK valuta se il titolo è direttamente equivalente all'AFC/ASSC o se richiede un periodo di adattamento o provvedimenti compensativi. Tempistiche medie: 4-6 mesi." } },
+ { "@type": "Question", "name": "Qual è lo stipendio di un OSS in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Dipende dal contratto del datore. Nelle case per anziani con il CCL ROCA (scala valida dal 1° gennaio 2025) un operatore sociosanitario va da CHF 59.198 a CHF 80.686 lordi l'anno, tredicesima compresa, secondo classe e scatti; nelle cliniche private ticinesi (tabella valida dal 1° gennaio 2023) la classe 9A va da CHF 52.963 a CHF 76.361. L'Ente Ospedaliero Cantonale ha una scala propria." } },
+ { "@type": "Question", "name": "Come si fa riconoscere il titolo OSS italiano in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "La domanda di riconoscimento si presenta online alla Croce Rossa Svizzera (CRS/SRK), con diploma e curriculum formativo. La tassa indicata dalla CRS è di CHF 930 se non servono misure di compensazione e di CHF 1.000 se servono; le misure si pagano a parte. Dal dossier completo alla prima decisione possono passare fino a quattro mesi. La CRS stabilisce se il titolo è riconosciuto direttamente o a quali condizioni (pagina CRS consultata a dicembre 2026)." } },
  { "@type": "Question", "name": "Quali strutture assumono OSS italiani in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Le principali strutture che assumono frontalieri OSS sono: Ente Ospedaliero Cantonale (Ospedale Civico Lugano, Ospedale Beata Vergine Mendrisio, Ospedale San Giovanni Bellinzona), Cliniche private (Moncucco, Luganese, Sant'Anna), Case per anziani (Cigno Bianco, Serena, ecc.), agenzie di cure a domicilio (Spitex, SCuDo). La job board aggiornata raccoglie le posizioni settimanalmente." } },
  { "@type": "Question", "name": "Conviene fare l'OSS in Svizzera invece che in Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, se si ha accesso ai valichi ticinesi. Lo stipendio netto mensile di un OSS in Svizzera (frontaliere) è circa €2.800-3.400, contro €1.300-1.600 in Italia per un ruolo equivalente. Il differenziale netto compensa ampiamente i costi di pendolarismo e il carico fiscale del nuovo regime. Il mercato svizzero è inoltre stabile e in costante crescita per effetto dell'invecchiamento della popolazione." } },
- { "@type": "Question", "name": "Quanto dura la formazione ASSC in Svizzera e si può fare da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "L'AFC ASSC (Assistente socio-sanitario) dura 3 anni ed è erogata in formato duale: 2-3 giorni settimanali di pratica in struttura sanitaria ticinese e 1-2 giorni in scuola professionale (CPS Lugano, CSIA Mendrisio). I frontalieri possono iscriversi se trovano un apprendistato con datore ticinese: il salario di apprendista parte da CHF 900-1.200 mensili al primo anno e arriva a CHF 1.600-1.900 al terzo anno. Il diploma finale è riconosciuto a livello federale svizzero." } },
- { "@type": "Question", "name": "Quali sono le differenze tra OSS, ASSC e infermiere in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "L'ASSC (Assistente socio-sanitario, equivalente all'OSS italiano) ha una formazione AFC di 3 anni e svolge mansioni di cura di base, igiene, mobilizzazione e somministrazione farmaci sotto supervisione. L'infermiere SSS (Scuola Specializzata Superiore, 3 anni post-AFC) o SUP-Bachelor (3 anni universitari) ha autonomia clinica, pianifica le cure, gestisce casi complessi. Gli stipendi sono progressivi: ASSC CHF 55-70k; infermiere SSS CHF 72-85k; infermiere SUP CHF 78-95k." } },
- { "@type": "Question", "name": "Quali turni lavorano gli OSS in Ticino e come sono retribuiti?", "acceptedAnswer": { "@type": "Answer", "text": "Gli ASSC/OSS in ospedale Ticino lavorano turni di 8-8,5 ore nei tre cicli mattino (6:30-15:00), pomeriggio (13:30-22:00) e notte (21:30-7:00). Il CCL Sanità Ticino prevede indennità del +25% per il turno notturno, +50% per festivi/domenicali, +15% per servizio di picchetto. Un ASSC con 3 turni notturni/settimana guadagna CHF 400-700 in più al mese. Il CCL garantisce inoltre almeno 11 ore di riposo tra turni e 2 week-end liberi al mese." } }
+ { "@type": "Question", "name": "Quanto dura la formazione ASSC in Svizzera e si può fare da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "L'attestato federale di operatore sociosanitario (ASSC) si ottiene in Ticino con un tirocinio in azienda di 3 anni per maggiorenni (18 anni compiuti entro l'anno), con la teoria alla Scuola per operatori sociosanitari del Centro professionale sociosanitario di Mendrisio; per i minorenni c'è la scuola a tempo pieno di 4 anni a Giubiasco-Canobbio. Il tirocinio richiede un contratto con un'azienda formatrice. Per il salario dell'apprendista orientamento.ch riporta, a titolo di raccomandazione, circa CHF 741, 988 e 1.256 al mese nei tre anni; gli importi variano per cantone e datore." } },
+ { "@type": "Question", "name": "Quali sono le differenze tra OSS, ASSC e infermiere in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "L'ASSC (operatore sociosanitario AFC) è la figura svizzera più vicina all'OSS italiano, ma ha una formazione triennale: svolge cure di base, igiene, mobilizzazione e, su indicazione del personale infermieristico, prepara e somministra farmaci. L'infermiere si forma in una scuola specializzata superiore (SSS) o universitaria professionale (SUP), ha autonomia clinica e pianifica le cure. Nelle case per anziani con il CCL ROCA (scala 2025) l'operatore sociosanitario va da CHF 59.198 a CHF 80.686 lordi l'anno e l'infermiere da CHF 66.841 a CHF 93.503, tredicesima compresa." } },
+ { "@type": "Question", "name": "Quali turni lavorano gli OSS in Ticino e come sono retribuiti?", "acceptedAnswer": { "@type": "Answer", "text": "Negli ospedali e nelle case per anziani si lavora su turni di mattino, pomeriggio e notte. Orari, indennità per notti, domeniche, festivi e picchetto sono fissati dal contratto collettivo o dal regolamento del datore: chiedili prima di firmare. La legge sul lavoro prevede di regola almeno 11 ore consecutive di riposo al giorno." } }
  ]
  }
  ]

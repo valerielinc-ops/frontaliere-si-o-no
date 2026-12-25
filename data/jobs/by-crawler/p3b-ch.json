@@ -1,7 +1,7 @@
 {
   "crawlerKey": "p3b-ch",
-  "assembledAt": "2026-12-24T11:15:24.298Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T22:54:55.252Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "p3b-ch-e6d37e07b6d2",
@@ -34,7 +34,7 @@
       "url": "https://www.p3b.ch/jobs/software-entwickler-in-java",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.364Z",
+      "crawledAt": "2026-12-25T22:54:43.083Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -83,7 +83,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.364Z",
+      "validThrough": "2027-03-15T22:54:43.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.p3b.ch/jobs/software-entwickler-in-net-azure",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.364Z",
+      "crawledAt": "2026-12-25T22:54:43.083Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -166,7 +166,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.364Z",
+      "validThrough": "2027-03-15T22:54:43.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://www.p3b.ch/jobs/ict-systemadministrator-in",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.363Z",
+      "crawledAt": "2026-12-25T22:54:43.082Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -249,7 +249,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.363Z",
+      "validThrough": "2027-03-15T22:54:43.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://www.p3b.ch/jobs/projekt-manager-in-informatik-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.362Z",
+      "crawledAt": "2026-12-25T22:54:43.081Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -332,7 +332,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.362Z",
+      "validThrough": "2027-03-15T22:54:43.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://www.p3b.ch/jobs/network-engineer",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.362Z",
+      "crawledAt": "2026-12-25T22:54:43.081Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -412,7 +412,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.362Z",
+      "validThrough": "2027-03-15T22:54:43.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -446,7 +446,7 @@
       "url": "https://www.p3b.ch/jobs/m365-and-cloud-consultant-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.361Z",
+      "crawledAt": "2026-12-25T22:54:43.080Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -463,14 +463,14 @@
       "applyUrl": "https://www.p3b.ch/jobs/m365-and-cloud-consultant-80-100-w-m-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "m365-amp-cloud-consultant-80-100-w-m-d-bern-p3b-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "m365-amp-cloud-consultant-80-100-w-m-d-bern-p3b-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "m365-amp-cloud-consultant-80-100-w-m-d-bern-p3b-ch-ch"
-      ],
       "firstSeenAt": "2026-12-15T15:39:42.315Z",
       "salaryMin": 87500,
       "salaryMax": 151000,
@@ -489,87 +489,7 @@
       "addressLocality": "Raum Bern",
       "streetAddress": "Raum Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.361Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "p3b-ch-624f9739a381",
-      "slug": "it-security-ingegnere-80-100-w-m-d-p3b-ag-bern",
-      "slugByLocale": {
-        "it": "it-security-ingegnere-80-100-w-m-d-p3b-ag-bern",
-        "en": "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch",
-        "de": "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch",
-        "fr": "it-security-ingenieur-80-100-w-m-d-p3b-ag-bern"
-      },
-      "company": "p3b ag",
-      "companyKey": "p3b-ch",
-      "companyDomain": "p3b.ch",
-      "title": "IT-Security Engineer 80-100% (w/m/d)",
-      "titleByLocale": {
-        "it": "IT-Security Ingegnere 80-100% (w/m/d)",
-        "en": "IT Security Engineer 80-100% (m/f/d)",
-        "de": "IT-Security Engineer 80-100% (w/m/d)",
-        "fr": "IT-Security Ingénieur 80-100% (w/m/d)"
-      },
-      "description": "Startseite Jobs IT-Security Engineer 80-100% (w/m/d)\nIT-Security Engineer 80-100% (w/m/d)\nRegion Bern - Du sorgst dafür, dass die digitale Umgebung deines neuen Arbeitgebenden auch im Falle von Angriffen sicher bleibt!\nDu sorgst dafür, dass die digitale Umgebung deines neuen Arbeitgebenden auch im Falle von Angriffen sicher bleibt!\n- Region Bern mit Möglichkeit für Homeoffice\n- Ab sofort oder nach Vereinbarung\n- 80–100%\n- Unbefristet\nDein Job\n- In deiner Verantwortung liegt die Entwicklung und Pflege des Informationssicherheits-Managementsystems (ISMS)\n- Du analysierst die Bedrohungslage und leitest ggf. Massnahmen aus Risikoanalysen ab\n- Bei der Umsetzung von konkreten Security-Anforderungen arbeitest du aktiv mit\n- Du koordinierst Sicherheitsvorfälle und organisierst die Bearbeitung\n- Auch Schulungen für Mitarbeitende gehören zu deinen Aufgaben\nAusserdem\n- legst du die Security-Vorgaben für Projekte fest und unterstützt bei Sicherheitsfragen\n- kümmerst dich um die Organisation von technische Massnahmen\n- übernimmst du die Verantwortung für Security-Services und Sicherheitslücken-Management\nDein Profil\n- Abgeschlossene Aus-/Weiterbildung in der Informatik auf Stufe HF/FH oder Uni\n- Mindestens 3 Jahre Berufserfahrung im IT-Security Engineering\n- Wissen in MS Defender , Netzwerk , Endpoints und Betriebssystemen ist von grossem Vorteil\n- Erfahrung in der Security‑Architektur rundet dein Profil ab\n- Sehr gute Deutschkenntnisse ( mind. C1 ) sind ein Muss\nDeine Persönlichkeit\n- Du analysierst gerne und gehst Dingen auf den Grund\n- Du arbeitest organisiert und strukturiert\n- Du denkst strategisch und lösungsorientiert\n- Du kommunizierst klar und bringst kreative Ideen ein\nDu brennst für IT-Security und bringst Angreifer:innen zur Strecke? Dann bist du hier richtig!\nDein neuer Arbeitgeber\n- Zukunftsorientiertes Unternehmen im Grossraum Bern\n- Optimal mit öffentlichen Verkehrsmitteln erreichbar\n- Moderne Anstellungsbedingungen sowie attraktive Sozialleistungen\n- Flache Hierarchien und offener Austausch\n- Bei einem persönlichen Gespräch erzählen wir dir mehr dazu!\nDein Gewinn\n- Familiäres Arbeitsumfeld mit persönlicher Atmosphäre und kollegialem Umgang\n- Flexible Arbeitszeitmodelle – perfekt für die Balance zwischen Beruf und Privatleben\n- Unterstützung von Teilzeit und Homeoffice\n- Viel Gestaltungsspielraum: Deine Ideen werden gehört\n- Unterstützung bei Weiterbildungen\n- Und vieles mehr!\nInteressiert? Bewirb dich jetzt und wir melden uns bei dir.\nBei Fragen ist Marcel gerne für dich da.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nDoch nicht der passende Job? Kein Problem.\nZum nächsten Job\nZur Jobübersicht\nSpontan bewerben",
-      "descriptionByLocale": {
-        "it": "Home Jobs IT-Security Engineer 80-100% (m/f/d)\nIT Security Engineer 80-100% (m/f/d)\nRegione Berna - Assicurarsi che l'ambiente digitale del vostro nuovo datore di lavoro rimane sicuro anche in caso di attacchi!\nAssicurarsi che l'ambiente digitale del vostro nuovo datore di lavoro rimane sicuro anche in caso di attacchi!\n- Regione Berna con possibilità di sede\n- D'ora in poi o d'accordo\n- 80–100%\n- Perpetuo\nIl tuo lavoro\n- È vostra responsabilità sviluppare e mantenere il sistema di gestione della sicurezza delle informazioni (ISMS)\n- Analizzi la situazione della minaccia e porti, se necessario. Misure di analisi dei rischi\n- Quando si implementano specifiche esigenze di sicurezza, si è attivamente coinvolti\n- Coordinate gli incidenti di sicurezza e organizzate l'elaborazione\n- La formazione per i dipendenti è anche parte dei vostri compiti\nInoltre,\n- impostare i requisiti di sicurezza per i progetti e il supporto con le questioni di sicurezza\n- prendersi cura dell'organizzazione di misure tecniche\n- assumersi la responsabilità dei servizi di sicurezza e della gestione del gap di sicurezza\nIl tuo profilo\n- Formazione completa in informatica a livello di HF/FH o Uni\n- Almeno 3 anni di esperienza professionale in ingegneria della sicurezza informatica\n- La conoscenza in MS Defender, rete, endpoint e sistemi operativi è di grande vantaggio\n- Esperienza nell'architettura di sicurezza completa il tuo profilo\n- Molto buona conoscenza del tedesco (mind). C1 è un must\nLa tua personalità\n- Ti piace analizzare e arrivare al fondo delle cose\n- Lavori organizzati e strutturati\n- Pensi strategicamente e orientata alla soluzione\n- Comunichi chiaramente e porti idee creative\nBruci per la sicurezza informatica e uccidi gli aggressori? Allora sei qui!\nIl tuo nuovo datore di lavoro\n- Azienda orientata al futuro nella zona maggiore di Berna\n- Accesso ottimale ai trasporti pubblici\n- Condizioni di lavoro moderne e benefici sociali attraenti\n- Gerarchie piatte e scambio aperto\n- In una conversazione personale, vi diremo di più su di esso!\nIl tuo profitto\n- Ambiente di lavoro familiare con atmosfera personale e interazione collegiale\n- Modelli di tempo di lavoro flessibili – perfetti per l'equilibrio tra lavoro e vita privata\n- Supporto per ufficio part-time e home\n- Un sacco di strada creativa: Le tue idee saranno ascoltate\n- Supporto per la formazione\n- E molto altro!\nInteressante? Applica ora e ti contatteremo.\nPer domande, Marcel è felice di essere lì per te.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nMa non il lavoro giusto? Nessun problema.\nProssimo lavoro\nPanoramica del lavoro\nApplicare spontaneamente",
-        "en": "Home Jobs IT-Security Engineer 80-100% (m/f/d)\nIT Security Engineer 80-100% (m/f/d)\nRegion Bern - You ensure that the digital environment of your new employer remains secure even in the event of attacks!\nYou ensure that your new employer’s digital environment remains secure even in the event of attacks!\n- Region Bern with possibility for home office\n- From now on or by agreement\n- 80–100%\n- Perpetual\nYour job\n- It is your responsibility to develop and maintain the Information Security Management System (ISMS)\n- You analyze the threat situation and lead if necessary. Measures from risk analyses\n- When implementing specific security requirements, you are actively involved\n- You coordinate security incidents and organize processing\n- Training for employees is also part of your tasks\nIn addition,\n- set the security requirements for projects and support with security issues\n- take care of the organization of technical measures\n- take responsibility for security services and security gap management\nYour profile\n- Completed training in computer science at the level of HF/FH or Uni\n- At least 3 years of professional experience in IT security engineering\n- Knowledge in MS Defender, network, endpoints and operating systems is of great advantage\n- Experience in security architecture rounds off your profile\n- Very good knowledge of German (mind). C1 is a must\nYour personality\n- You like to analyze and get to the bottom of things\n- You work organized and structured\n- You think strategically and solution-oriented\n- You communicate clearly and bring in creative ideas\nYou burn for IT security and kill attackers? Then you are right here!\nYour new employer\n- Future-oriented company in the greater Bern area\n- Optimally accessible by public transport\n- Modern employment conditions and attractive social benefits\n- Flat hierarchies and open exchange\n- In a personal conversation, we will tell you more about it!\nYour profit\n- Family working environment with personal atmosphere and collegial interaction\n- Flexible working time models – perfect for the balance between work and private life\n- Support for part-time and home office\n- Plenty of creative leeway: Your ideas will be heard\n- Training support\n- And much more!\nInterested? Apply now and we will contact you.\nFor questions, Marcel is happy to be there for you.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nBut not the right job? No problem.\nNext job\nJob overview\nApply spontaneously",
-        "de": "Startseite Jobs IT-Security Engineer 80-100% (w/m/d)\nIT-Security Engineer 80-100% (w/m/d)\nRegion Bern - Du sorgst dafür, dass die digitale Umgebung deines neuen Arbeitgebenden auch im Falle von Angriffen sicher bleibt!\nDu sorgst dafür, dass die digitale Umgebung deines neuen Arbeitgebenden auch im Falle von Angriffen sicher bleibt!\n- Region Bern mit Möglichkeit für Homeoffice\n- Ab sofort oder nach Vereinbarung\n- 80–100%\n- Unbefristet\nDein Job\n- In deiner Verantwortung liegt die Entwicklung und Pflege des Informationssicherheits-Managementsystems (ISMS)\n- Du analysierst die Bedrohungslage und leitest ggf. Massnahmen aus Risikoanalysen ab\n- Bei der Umsetzung von konkreten Security-Anforderungen arbeitest du aktiv mit\n- Du koordinierst Sicherheitsvorfälle und organisierst die Bearbeitung\n- Auch Schulungen für Mitarbeitende gehören zu deinen Aufgaben\nAusserdem\n- legst du die Security-Vorgaben für Projekte fest und unterstützt bei Sicherheitsfragen\n- kümmerst dich um die Organisation von technische Massnahmen\n- übernimmst du die Verantwortung für Security-Services und Sicherheitslücken-Management\nDein Profil\n- Abgeschlossene Aus-/Weiterbildung in der Informatik auf Stufe HF/FH oder Uni\n- Mindestens 3 Jahre Berufserfahrung im IT-Security Engineering\n- Wissen in MS Defender , Netzwerk , Endpoints und Betriebssystemen ist von grossem Vorteil\n- Erfahrung in der Security‑Architektur rundet dein Profil ab\n- Sehr gute Deutschkenntnisse ( mind. C1 ) sind ein Muss\nDeine Persönlichkeit\n- Du analysierst gerne und gehst Dingen auf den Grund\n- Du arbeitest organisiert und strukturiert\n- Du denkst strategisch und lösungsorientiert\n- Du kommunizierst klar und bringst kreative Ideen ein\nDu brennst für IT-Security und bringst Angreifer:innen zur Strecke? Dann bist du hier richtig!\nDein neuer Arbeitgeber\n- Zukunftsorientiertes Unternehmen im Grossraum Bern\n- Optimal mit öffentlichen Verkehrsmitteln erreichbar\n- Moderne Anstellungsbedingungen sowie attraktive Sozialleistungen\n- Flache Hierarchien und offener Austausch\n- Bei einem persönlichen Gespräch erzählen wir dir mehr dazu!\nDein Gewinn\n- Familiäres Arbeitsumfeld mit persönlicher Atmosphäre und kollegialem Umgang\n- Flexible Arbeitszeitmodelle – perfekt für die Balance zwischen Beruf und Privatleben\n- Unterstützung von Teilzeit und Homeoffice\n- Viel Gestaltungsspielraum: Deine Ideen werden gehört\n- Unterstützung bei Weiterbildungen\n- Und vieles mehr!\nInteressiert? Bewirb dich jetzt und wir melden uns bei dir.\nBei Fragen ist Marcel gerne für dich da.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nDoch nicht der passende Job? Kein Problem.\nZum nächsten Job\nZur Jobübersicht\nSpontan bewerben",
-        "fr": "Accueil Emplois Ingénieur informatique 80-100% (h/f/d)\nIngénieur de sécurité informatique 80-100% (h/f/d)\nRégion Berne - Vous assurez que l'environnement numérique de votre nouvel employeur reste sécurisé même en cas d'attaques!\nVous veillez à ce que l'environnement numérique de votre nouvel employeur reste sécurisé même en cas d'attaques!\n- Région Berne avec possibilité de bureau à domicile\n- Désormais ou par accord\n- 80–100%\n- Perpétuelle\nVotre travail\n- Il est de votre responsabilité de développer et de maintenir le Système de gestion de la sécurité de l'information (SGSI)\n- Vous analysez la situation de menace et dirigez si nécessaire. Mesures prises à partir des analyses de risques\n- Lors de la mise en œuvre des exigences de sécurité spécifiques, vous êtes activement impliqué\n- Vous coordonnez les incidents de sécurité et organisez le traitement\n- La formation des employés fait également partie de vos tâches\nEn outre,\n- fixer les exigences en matière de sécurité pour les projets et l'appui en matière de sécurité\n- s'occuper de l'organisation des mesures techniques\n- assumer la responsabilité des services de sécurité et de la gestion des lacunes en matière de sécurité\nVotre profil\n- Formation complète en informatique au niveau HF/FH ou Uni\n- Au moins 3 ans d'expérience professionnelle en ingénierie de la sécurité informatique\n- Connaissances dans MS Defender, réseau, terminaux et systèmes d'exploitation est d'un grand avantage\n- L'expérience en architecture de sécurité complète votre profil\n- Très bonne connaissance de l'allemand (esprit). C1 est un must\nVotre personnalité\n- Vous aimez analyser et atteindre le fond des choses\n- Vous travaillez organisé et structuré\n- Vous pensez stratégiquement et orienté vers la solution\n- Vous communiquez clairement et apportez des idées créatives\nVous brûlez pour la sécurité informatique et tuez les agresseurs? Alors vous êtes là!\nVotre nouvel employeur\n- Entreprise tournée vers l'avenir dans la grande région de Berne\n- Idéalement accessible par les transports publics\n- Conditions d'emploi modernes et avantages sociaux intéressants\n- Hiérarchies plates et échange ouvert\n- Dans une conversation personnelle, nous allons vous en dire plus!\nVotre profit\n- Milieu de travail familial avec atmosphère personnelle et interaction collégiale\n- Modèles de temps de travail flexibles – parfaits pour l'équilibre entre le travail et la vie privée\n- Appui aux bureaux à temps partiel et à domicile\n- Beaucoup de latitude créative: Vos idées seront entendues\n- Appui à la formation\n- Et bien plus encore!\nIntéressé? Faites votre demande dès maintenant et nous vous contacterons.\nPour des questions, Marcel est heureux d'être là pour vous.\nMarcel.zahnd@p3b.ch\n+41 79 335 28 61\nMais pas le bon boulot? Pas de problème.\nTravail suivant\nAperçu de l'emploi\nAppliquer spontanément"
-      },
-      "location": "Region Bern",
-      "canton": "BE",
-      "url": "https://www.p3b.ch/jobs/it-security-engineer-80-100-w-m-d",
-      "source": "p3b ag Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.360Z",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.p3b.ch/jobs/it-security-engineer-80-100-w-m-d",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch"
-        ],
-        "fr": [
-          "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T15:39:42.314Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3001",
-      "addressLocality": "Region Bern",
-      "streetAddress": "Region Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.360Z",
+      "validThrough": "2027-03-15T22:54:43.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -603,7 +523,7 @@
       "url": "https://www.p3b.ch/jobs/senior-system-engineer-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.359Z",
+      "crawledAt": "2026-12-25T22:54:43.079Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -649,7 +569,87 @@
       "addressLocality": "Raum Bern",
       "streetAddress": "Raum Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.359Z",
+      "validThrough": "2027-03-15T22:54:43.079Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "p3b-ch-624f9739a381",
+      "slug": "it-security-ingegnere-80-100-w-m-d-p3b-ag-bern",
+      "slugByLocale": {
+        "it": "it-security-ingegnere-80-100-w-m-d-p3b-ag-bern",
+        "en": "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch",
+        "de": "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch",
+        "fr": "it-security-ingenieur-80-100-w-m-d-p3b-ag-bern"
+      },
+      "company": "p3b ag",
+      "companyKey": "p3b-ch",
+      "companyDomain": "p3b.ch",
+      "title": "IT-Security Engineer 80-100% (w/m/d)",
+      "titleByLocale": {
+        "it": "IT-Security Ingegnere 80-100% (w/m/d)",
+        "en": "IT Security Engineer 80-100% (m/f/d)",
+        "de": "IT-Security Engineer 80-100% (w/m/d)",
+        "fr": "IT-Security Ingénieur 80-100% (w/m/d)"
+      },
+      "description": "Startseite Jobs IT-Security Engineer 80-100% (w/m/d)\nIT-Security Engineer 80-100% (w/m/d)\nRegion Bern - Du sorgst dafür, dass die digitale Umgebung deines neuen Arbeitgebenden auch im Falle von Angriffen sicher bleibt!\nDu sorgst dafür, dass die digitale Umgebung deines neuen Arbeitgebenden auch im Falle von Angriffen sicher bleibt!\n- Region Bern mit Möglichkeit für Homeoffice\n- Ab sofort oder nach Vereinbarung\n- 80–100%\n- Unbefristet\nDein Job\n- In deiner Verantwortung liegt die Entwicklung und Pflege des Informationssicherheits-Managementsystems (ISMS)\n- Du analysierst die Bedrohungslage und leitest ggf. Massnahmen aus Risikoanalysen ab\n- Bei der Umsetzung von konkreten Security-Anforderungen arbeitest du aktiv mit\n- Du koordinierst Sicherheitsvorfälle und organisierst die Bearbeitung\n- Auch Schulungen für Mitarbeitende gehören zu deinen Aufgaben\nAusserdem\n- legst du die Security-Vorgaben für Projekte fest und unterstützt bei Sicherheitsfragen\n- kümmerst dich um die Organisation von technische Massnahmen\n- übernimmst du die Verantwortung für Security-Services und Sicherheitslücken-Management\nDein Profil\n- Abgeschlossene Aus-/Weiterbildung in der Informatik auf Stufe HF/FH oder Uni\n- Mindestens 3 Jahre Berufserfahrung im IT-Security Engineering\n- Wissen in MS Defender , Netzwerk , Endpoints und Betriebssystemen ist von grossem Vorteil\n- Erfahrung in der Security‑Architektur rundet dein Profil ab\n- Sehr gute Deutschkenntnisse ( mind. C1 ) sind ein Muss\nDeine Persönlichkeit\n- Du analysierst gerne und gehst Dingen auf den Grund\n- Du arbeitest organisiert und strukturiert\n- Du denkst strategisch und lösungsorientiert\n- Du kommunizierst klar und bringst kreative Ideen ein\nDu brennst für IT-Security und bringst Angreifer:innen zur Strecke? Dann bist du hier richtig!\nDein neuer Arbeitgeber\n- Zukunftsorientiertes Unternehmen im Grossraum Bern\n- Optimal mit öffentlichen Verkehrsmitteln erreichbar\n- Moderne Anstellungsbedingungen sowie attraktive Sozialleistungen\n- Flache Hierarchien und offener Austausch\n- Bei einem persönlichen Gespräch erzählen wir dir mehr dazu!\nDein Gewinn\n- Familiäres Arbeitsumfeld mit persönlicher Atmosphäre und kollegialem Umgang\n- Flexible Arbeitszeitmodelle – perfekt für die Balance zwischen Beruf und Privatleben\n- Unterstützung von Teilzeit und Homeoffice\n- Viel Gestaltungsspielraum: Deine Ideen werden gehört\n- Unterstützung bei Weiterbildungen\n- Und vieles mehr!\nInteressiert? Bewirb dich jetzt und wir melden uns bei dir.\nBei Fragen ist Marcel gerne für dich da.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nDoch nicht der passende Job? Kein Problem.\nZum nächsten Job\nZur Jobübersicht\nSpontan bewerben",
+      "descriptionByLocale": {
+        "it": "Home Jobs IT-Security Engineer 80-100% (m/f/d)\nIT Security Engineer 80-100% (m/f/d)\nRegione Berna - Assicurarsi che l'ambiente digitale del vostro nuovo datore di lavoro rimane sicuro anche in caso di attacchi!\nAssicurarsi che l'ambiente digitale del vostro nuovo datore di lavoro rimane sicuro anche in caso di attacchi!\n- Regione Berna con possibilità di sede\n- D'ora in poi o d'accordo\n- 80–100%\n- Perpetuo\nIl tuo lavoro\n- È vostra responsabilità sviluppare e mantenere il sistema di gestione della sicurezza delle informazioni (ISMS)\n- Analizzi la situazione della minaccia e porti, se necessario. Misure di analisi dei rischi\n- Quando si implementano specifiche esigenze di sicurezza, si è attivamente coinvolti\n- Coordinate gli incidenti di sicurezza e organizzate l'elaborazione\n- La formazione per i dipendenti è anche parte dei vostri compiti\nInoltre,\n- impostare i requisiti di sicurezza per i progetti e il supporto con le questioni di sicurezza\n- prendersi cura dell'organizzazione di misure tecniche\n- assumersi la responsabilità dei servizi di sicurezza e della gestione del gap di sicurezza\nIl tuo profilo\n- Formazione completa in informatica a livello di HF/FH o Uni\n- Almeno 3 anni di esperienza professionale in ingegneria della sicurezza informatica\n- La conoscenza in MS Defender, rete, endpoint e sistemi operativi è di grande vantaggio\n- Esperienza nell'architettura di sicurezza completa il tuo profilo\n- Molto buona conoscenza del tedesco (mind). C1 è un must\nLa tua personalità\n- Ti piace analizzare e arrivare al fondo delle cose\n- Lavori organizzati e strutturati\n- Pensi strategicamente e orientata alla soluzione\n- Comunichi chiaramente e porti idee creative\nBruci per la sicurezza informatica e uccidi gli aggressori? Allora sei qui!\nIl tuo nuovo datore di lavoro\n- Azienda orientata al futuro nella zona maggiore di Berna\n- Accesso ottimale ai trasporti pubblici\n- Condizioni di lavoro moderne e benefici sociali attraenti\n- Gerarchie piatte e scambio aperto\n- In una conversazione personale, vi diremo di più su di esso!\nIl tuo profitto\n- Ambiente di lavoro familiare con atmosfera personale e interazione collegiale\n- Modelli di tempo di lavoro flessibili – perfetti per l'equilibrio tra lavoro e vita privata\n- Supporto per ufficio part-time e home\n- Un sacco di strada creativa: Le tue idee saranno ascoltate\n- Supporto per la formazione\n- E molto altro!\nInteressante? Applica ora e ti contatteremo.\nPer domande, Marcel è felice di essere lì per te.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nMa non il lavoro giusto? Nessun problema.\nProssimo lavoro\nPanoramica del lavoro\nApplicare spontaneamente",
+        "en": "Home Jobs IT-Security Engineer 80-100% (m/f/d)\nIT Security Engineer 80-100% (m/f/d)\nRegion Bern - You ensure that the digital environment of your new employer remains secure even in the event of attacks!\nYou ensure that your new employer’s digital environment remains secure even in the event of attacks!\n- Region Bern with possibility for home office\n- From now on or by agreement\n- 80–100%\n- Perpetual\nYour job\n- It is your responsibility to develop and maintain the Information Security Management System (ISMS)\n- You analyze the threat situation and lead if necessary. Measures from risk analyses\n- When implementing specific security requirements, you are actively involved\n- You coordinate security incidents and organize processing\n- Training for employees is also part of your tasks\nIn addition,\n- set the security requirements for projects and support with security issues\n- take care of the organization of technical measures\n- take responsibility for security services and security gap management\nYour profile\n- Completed training in computer science at the level of HF/FH or Uni\n- At least 3 years of professional experience in IT security engineering\n- Knowledge in MS Defender, network, endpoints and operating systems is of great advantage\n- Experience in security architecture rounds off your profile\n- Very good knowledge of German (mind). C1 is a must\nYour personality\n- You like to analyze and get to the bottom of things\n- You work organized and structured\n- You think strategically and solution-oriented\n- You communicate clearly and bring in creative ideas\nYou burn for IT security and kill attackers? Then you are right here!\nYour new employer\n- Future-oriented company in the greater Bern area\n- Optimally accessible by public transport\n- Modern employment conditions and attractive social benefits\n- Flat hierarchies and open exchange\n- In a personal conversation, we will tell you more about it!\nYour profit\n- Family working environment with personal atmosphere and collegial interaction\n- Flexible working time models – perfect for the balance between work and private life\n- Support for part-time and home office\n- Plenty of creative leeway: Your ideas will be heard\n- Training support\n- And much more!\nInterested? Apply now and we will contact you.\nFor questions, Marcel is happy to be there for you.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nBut not the right job? No problem.\nNext job\nJob overview\nApply spontaneously",
+        "de": "Startseite Jobs IT-Security Engineer 80-100% (w/m/d)\nIT-Security Engineer 80-100% (w/m/d)\nRegion Bern - Du sorgst dafür, dass die digitale Umgebung deines neuen Arbeitgebenden auch im Falle von Angriffen sicher bleibt!\nDu sorgst dafür, dass die digitale Umgebung deines neuen Arbeitgebenden auch im Falle von Angriffen sicher bleibt!\n- Region Bern mit Möglichkeit für Homeoffice\n- Ab sofort oder nach Vereinbarung\n- 80–100%\n- Unbefristet\nDein Job\n- In deiner Verantwortung liegt die Entwicklung und Pflege des Informationssicherheits-Managementsystems (ISMS)\n- Du analysierst die Bedrohungslage und leitest ggf. Massnahmen aus Risikoanalysen ab\n- Bei der Umsetzung von konkreten Security-Anforderungen arbeitest du aktiv mit\n- Du koordinierst Sicherheitsvorfälle und organisierst die Bearbeitung\n- Auch Schulungen für Mitarbeitende gehören zu deinen Aufgaben\nAusserdem\n- legst du die Security-Vorgaben für Projekte fest und unterstützt bei Sicherheitsfragen\n- kümmerst dich um die Organisation von technische Massnahmen\n- übernimmst du die Verantwortung für Security-Services und Sicherheitslücken-Management\nDein Profil\n- Abgeschlossene Aus-/Weiterbildung in der Informatik auf Stufe HF/FH oder Uni\n- Mindestens 3 Jahre Berufserfahrung im IT-Security Engineering\n- Wissen in MS Defender , Netzwerk , Endpoints und Betriebssystemen ist von grossem Vorteil\n- Erfahrung in der Security‑Architektur rundet dein Profil ab\n- Sehr gute Deutschkenntnisse ( mind. C1 ) sind ein Muss\nDeine Persönlichkeit\n- Du analysierst gerne und gehst Dingen auf den Grund\n- Du arbeitest organisiert und strukturiert\n- Du denkst strategisch und lösungsorientiert\n- Du kommunizierst klar und bringst kreative Ideen ein\nDu brennst für IT-Security und bringst Angreifer:innen zur Strecke? Dann bist du hier richtig!\nDein neuer Arbeitgeber\n- Zukunftsorientiertes Unternehmen im Grossraum Bern\n- Optimal mit öffentlichen Verkehrsmitteln erreichbar\n- Moderne Anstellungsbedingungen sowie attraktive Sozialleistungen\n- Flache Hierarchien und offener Austausch\n- Bei einem persönlichen Gespräch erzählen wir dir mehr dazu!\nDein Gewinn\n- Familiäres Arbeitsumfeld mit persönlicher Atmosphäre und kollegialem Umgang\n- Flexible Arbeitszeitmodelle – perfekt für die Balance zwischen Beruf und Privatleben\n- Unterstützung von Teilzeit und Homeoffice\n- Viel Gestaltungsspielraum: Deine Ideen werden gehört\n- Unterstützung bei Weiterbildungen\n- Und vieles mehr!\nInteressiert? Bewirb dich jetzt und wir melden uns bei dir.\nBei Fragen ist Marcel gerne für dich da.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nDoch nicht der passende Job? Kein Problem.\nZum nächsten Job\nZur Jobübersicht\nSpontan bewerben",
+        "fr": "Accueil Emplois Ingénieur informatique 80-100% (h/f/d)\nIngénieur de sécurité informatique 80-100% (h/f/d)\nRégion Berne - Vous assurez que l'environnement numérique de votre nouvel employeur reste sécurisé même en cas d'attaques!\nVous veillez à ce que l'environnement numérique de votre nouvel employeur reste sécurisé même en cas d'attaques!\n- Région Berne avec possibilité de bureau à domicile\n- Désormais ou par accord\n- 80–100%\n- Perpétuelle\nVotre travail\n- Il est de votre responsabilité de développer et de maintenir le Système de gestion de la sécurité de l'information (SGSI)\n- Vous analysez la situation de menace et dirigez si nécessaire. Mesures prises à partir des analyses de risques\n- Lors de la mise en œuvre des exigences de sécurité spécifiques, vous êtes activement impliqué\n- Vous coordonnez les incidents de sécurité et organisez le traitement\n- La formation des employés fait également partie de vos tâches\nEn outre,\n- fixer les exigences en matière de sécurité pour les projets et l'appui en matière de sécurité\n- s'occuper de l'organisation des mesures techniques\n- assumer la responsabilité des services de sécurité et de la gestion des lacunes en matière de sécurité\nVotre profil\n- Formation complète en informatique au niveau HF/FH ou Uni\n- Au moins 3 ans d'expérience professionnelle en ingénierie de la sécurité informatique\n- Connaissances dans MS Defender, réseau, terminaux et systèmes d'exploitation est d'un grand avantage\n- L'expérience en architecture de sécurité complète votre profil\n- Très bonne connaissance de l'allemand (esprit). C1 est un must\nVotre personnalité\n- Vous aimez analyser et atteindre le fond des choses\n- Vous travaillez organisé et structuré\n- Vous pensez stratégiquement et orienté vers la solution\n- Vous communiquez clairement et apportez des idées créatives\nVous brûlez pour la sécurité informatique et tuez les agresseurs? Alors vous êtes là!\nVotre nouvel employeur\n- Entreprise tournée vers l'avenir dans la grande région de Berne\n- Idéalement accessible par les transports publics\n- Conditions d'emploi modernes et avantages sociaux intéressants\n- Hiérarchies plates et échange ouvert\n- Dans une conversation personnelle, nous allons vous en dire plus!\nVotre profit\n- Milieu de travail familial avec atmosphère personnelle et interaction collégiale\n- Modèles de temps de travail flexibles – parfaits pour l'équilibre entre le travail et la vie privée\n- Appui aux bureaux à temps partiel et à domicile\n- Beaucoup de latitude créative: Vos idées seront entendues\n- Appui à la formation\n- Et bien plus encore!\nIntéressé? Faites votre demande dès maintenant et nous vous contacterons.\nPour des questions, Marcel est heureux d'être là pour vous.\nMarcel.zahnd@p3b.ch\n+41 79 335 28 61\nMais pas le bon boulot? Pas de problème.\nTravail suivant\nAperçu de l'emploi\nAppliquer spontanément"
+      },
+      "location": "Region Bern",
+      "canton": "BE",
+      "url": "https://www.p3b.ch/jobs/it-security-engineer-80-100-w-m-d",
+      "source": "p3b ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T22:54:43.079Z",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.p3b.ch/jobs/it-security-engineer-80-100-w-m-d",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch"
+        ],
+        "fr": [
+          "it-security-engineer-80-100-w-m-d-bern-p3b-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T15:39:42.314Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3001",
+      "addressLocality": "Region Bern",
+      "streetAddress": "Region Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T22:54:43.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -683,7 +683,7 @@
       "url": "https://www.p3b.ch/jobs/senior-requirements-engineer-w-m-d-60-100",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.358Z",
+      "crawledAt": "2026-12-25T22:54:43.078Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -729,7 +729,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.358Z",
+      "validThrough": "2027-03-15T22:54:43.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -763,7 +763,7 @@
       "url": "https://www.p3b.ch/jobs/senior-devops-engineer-w-m-d-80-100",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:15:21.356Z",
+      "crawledAt": "2026-12-25T22:54:43.074Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -809,7 +809,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:15:21.356Z",
+      "validThrough": "2027-03-15T22:54:43.074Z",
       "validThroughSource": "last-observed-window"
     }
   ]

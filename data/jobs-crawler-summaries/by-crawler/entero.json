@@ -1,7 +1,7 @@
 {
   "key": "entero",
   "label": "entero",
-  "generatedAt": "2026-12-24T11:19:24.594Z",
+  "generatedAt": "2026-12-25T22:36:16.782Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 4,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 4769,
-  "avgDurationMs": 4769,
+  "unchangedCount": 4,
+  "durationMs": 10806,
+  "avgDurationMs": 10806,
   "durationHistory": [
-    4769
+    10806
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "entero-2d25a530d43f",
       "slug": "psichiatria-hf-certificata-60-80-entero-neuenhof",
@@ -36,7 +38,7 @@
       "url": "https://www.entero.ch/de/karriere/diplomierte-pflegfachperson-hf-psychiatrie-60-80",
       "source": "entero Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:19:21.138Z",
+      "crawledAt": "2026-12-25T22:36:07.231Z",
       "addressLocality": "Neuenhof",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -59,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Neuenhof",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:19:21.138Z",
+      "validThrough": "2027-01-28T22:36:07.231Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -82,7 +84,7 @@
       "url": "https://www.entero.ch/de/karriere/dauernachtwache-dipl-pflegefachperson-hf-fh-100",
       "source": "entero Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:19:20.656Z",
+      "crawledAt": "2026-12-25T22:36:06.710Z",
       "addressLocality": "Neuenhof",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -105,7 +107,7 @@
       "salarySource": "estimated",
       "streetAddress": "Neuenhof",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:19:20.656Z",
+      "validThrough": "2027-01-28T22:36:06.710Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -127,7 +129,7 @@
       "url": "https://www.entero.ch/de/karriere/psycholog-in-psychotherapeut-in-80-neuenhof",
       "source": "entero Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:19:20.172Z",
+      "crawledAt": "2026-12-25T22:36:06.221Z",
       "addressLocality": "Neuenhof",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -150,7 +152,7 @@
       "salarySource": "estimated",
       "streetAddress": "Neuenhof",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:19:20.172Z",
+      "validThrough": "2027-03-07T22:36:06.221Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -172,7 +174,7 @@
       "url": "https://www.entero.ch/de/karriere/dipl-pflegefachperson-hf-fh-psychiatrie-60-100-niederlenz",
       "source": "entero Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:19:19.685Z",
+      "crawledAt": "2026-12-25T22:36:05.735Z",
       "addressLocality": "Niederlenz",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -195,7 +197,7 @@
       "salarySource": "estimated",
       "streetAddress": "Niederlenz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T11:19:19.685Z",
+      "validThrough": "2027-03-18T22:36:05.735Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -206,7 +208,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

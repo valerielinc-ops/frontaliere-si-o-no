@@ -1478,24 +1478,33 @@
     },
     "slugByLocale": {
       "it": "mpa-segretario-medico-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-3815a563",
-      "en": "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "en": "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-c93f3965",
       "de": "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3",
-      "fr": "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+      "fr": "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-450251a2"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-19T00:02:03.955Z",
     "previousSlugsByLocale": {
       "it": [
-        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3"
+        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3",
+        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       ],
       "en": [
-        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3"
+        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3",
+        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-c93f3965",
+        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       ],
       "fr": [
-        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3"
+        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3",
+        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-450251a2",
+        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       ],
       "de": [
-        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3"
+        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -1504,10 +1513,12 @@
         "mpa-segretario-medico-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-3815a563": "AR"
       },
       "en": {
-        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3": "AR"
+        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3": "AR",
+        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-c93f3965": "AR"
       },
       "fr": {
-        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3": "AR"
+        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3": "AR",
+        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-450251a2": "AR"
       },
       "de": {
         "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3": "AR"
@@ -1520,7 +1531,11 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://live.solique.ch/svar/job/details/4110315",
-    "firstSeenAt": "2026-12-03T09:16:23.173Z"
+    "firstSeenAt": "2026-12-03T09:16:23.173Z",
+    "previousSlugs": [
+      "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+    ]
   },
   {
     "id": "svar-spitalverbund-ar-21e51b912513",
@@ -2698,33 +2713,33 @@
       ],
       "en": [
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-fdbc180a",
-        "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "intern-in-corporate-communications-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "corporate-communications-intern-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-47683260",
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-948911b4",
         "internship-business-communication-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "intern-in-corporate-communication-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "stagiaire-en-communication-d-entreprise-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "corporate-communications-intern-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau"
       ],
       "fr": [
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-fdbc180a",
-        "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "stagiaire-en-h-f-d-de-communication-d-entreprise-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "stagiaire-en-communication-d-entreprise-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-15cfa11b",
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-948911b4",
         "stage-communication-d-entreprise-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "stage-en-communication-d-entreprise-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "corporate-communications-intern-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "stagiaire-en-communication-d-entreprise-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau"
       ],
       "de": [
-        "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-948911b4",
         "corporate-communications-intern-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "stagiaire-en-communication-d-entreprise-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        "stagiaire-en-communication-d-entreprise-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       ]
     },
     "postalCode": "9100",
@@ -2795,11 +2810,13 @@
         "internship-business-communication-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
         "intern-in-corporate-communication-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-fdbc180a": "AR",
-        "corporate-communications-intern-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-47683260": "AR"
+        "corporate-communications-intern-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-47683260": "AR",
+        "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-541c7bf3": "AR"
       },
       "de": {
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-948911b4": "AR",
-        "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-fdbc180a": "AR"
+        "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-fdbc180a": "AR",
+        "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-541c7bf3": "AR"
       },
       "fr": {
         "stagiaire-en-h-f-d-de-communication-d-entreprise-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
@@ -2807,7 +2824,8 @@
         "stage-communication-d-entreprise-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
         "stage-en-communication-d-entreprise-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
         "praktikant-in-unternehmenskommunikation-m-w-d-svar-spitalverbund-ar-herisau-fdbc180a": "AR",
-        "stagiaire-en-communication-d-entreprise-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-15cfa11b": "AR"
+        "stagiaire-en-communication-d-entreprise-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-15cfa11b": "AR",
+        "stagista-in-comunicazione-aziendale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-541c7bf3": "AR"
       }
     }
   },
@@ -4834,14 +4852,14 @@
       "nursing-specialist-hf-in-training-specialised-psychiatry-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "specialiste-des-soins-infirmiers-hf-en-formation-psychiatrie-specialisee-h-f-d-spitalverbund-appenzell-ausserrhoden-svar",
       "specialiste-des-soins-infirmiers-en-formation-psychiatrie-specialisee-m-f-d-spitalverbund-appenzell-ausserrhoden-svar",
+      "infermiere-a-diplomato-a-sss-in-formazione-specializzazione-in-psichiatria-m-f-d-spitalverbund-appenzell-2ed7a18f",
+      "trainee-higher-education-nurse-specialisation-in-psychiatry-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-7ff7aee4",
+      "infirmiere-infirmier-es-en-formation-specialisation-en-psychiatrie-h-f-d-spitalverbund-appenzell-ausserrhoden-5486f189",
       "infermiere-a-diplomato-a-sss-in-formazione-specializzazione-in-psichiatria-m-f-d-spitalverbund-appenzell-ausserrhoden",
       "trainee-higher-education-nurse-specialisation-in-psychiatry-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "infirmiere-infirmier-es-en-formation-specialisation-en-psychiatrie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar",
       "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar",
-      "infermiere-a-diplomato-a-sss-in-formazione-specializzazione-in-psichiatria-m-f-d-spitalverbund-appenzell-2ed7a18f",
-      "trainee-higher-education-nurse-specialisation-in-psychiatry-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-7ff7aee4",
-      "infirmiere-infirmier-es-en-formation-specialisation-en-psychiatrie-h-f-d-spitalverbund-appenzell-ausserrhoden-5486f189"
+      "pflegefachfrau-mann-hf-in-ausbildung-vertiefung-psychiatrie-m-w-d-svar-spitalverbund-ar"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -11537,13 +11555,13 @@
     "previousSlugs": [
       "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau-0a812c4c",
       "la-cura-della-piscina-dei-dipendenti-lavorando-come-si-adatta-alla-tua-vita-spitalverbund-appenzell-ausserrhoden-svar",
-      "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau",
       "employee-pool-care-working-as-it-fits-your-life-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "soins-de-piscine-pour-les-employes-travailler-comme-il-convient-a-votre-vie-spitalverbund-appenzell-ausserrhoden-svar"
+      "soins-de-piscine-pour-les-employes-travailler-comme-il-convient-a-votre-vie-spitalverbund-appenzell-ausserrhoden-svar",
+      "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau"
     ],
     "previousSlugCantonByLocale": {
       "de": {
-        "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau": "AR"
+        "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau-0a812c4c": "AR"
       },
       "fr": {
         "soins-de-piscine-pour-les-employes-travailler-comme-il-convient-a-votre-vie-spitalverbund-appenzell-ausserrhoden-svar": "AR"
@@ -11596,7 +11614,8 @@
       "dipl-ergotherapeut-in-fh-bsc-per-akutgeriatrie-e-gerontotraumatologie-m-w-d-spitalverbund-appenzell-3a13fd46",
       "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau-135dc911",
       "dipl-ergotherapeut-in-fh-bsc-per-akutgeriatrie-e-gerontotraumatologie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "dipl-ergotherapeut-in-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-9c5b99db"
+      "dipl-ergotherapeut-in-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-9c5b99db",
+      "dipl-ergotherapeut-in-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
     ],
     "previousSlugsByLocale": {
       "it": [

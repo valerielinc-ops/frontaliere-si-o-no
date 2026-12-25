@@ -179,6 +179,92 @@ describe('pre-prep canonical owners', () => {
       ('de', old, destination)).toBe(false);
   });
 
+  it('keeps the previous slug of a record that prep renamed when its URL names no single posting', () => {
+    // A PDF vacancy notice: the slice holds the broken slug, prep publishes a clean one.
+    const url = 'https://careers.example/dam/open-positions/platform%20assistant.pdf';
+    const broken = 'platform-object-object-assistant';
+    const source = { id: 'careers-pdf-01', url, canton: 'BE', slug: broken, slugByLocale: { it: broken },
+      title: 'Platform Assistant' };
+    const slugByLocale = { it: 'platform-assistant', en: 'platform-assistant-en',
+      de: 'platform-assistent', fr: 'assistant-plateforme' };
+    const previousSlugsByLocale = { it: [broken], en: [broken], de: [broken], fr: [broken] };
+    const final = { ...source, slug: slugByLocale.it, slugByLocale, previousSlugsByLocale };
+    const { root, slugmap, env } = setup([source], [final]);
+    const admit = loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!;
+    const bridges = buildActiveJobBridgePathPlan([final], {
+      winners: {}, reservedHubSlugs: new Set(), admitsHistoricalAlias: admit,
+    });
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      expect(bridges.bridgePaths).toContainEqual(expect.objectContaining({
+        path: buildCanonicalJobDetailPath(locale, 'BE', broken),
+        targetPath: buildCanonicalJobDetailPath(locale, 'BE', slugByLocale[locale]),
+        kind: 'previousSlug',
+      }));
+    }
+    // Redirects only: no physical copy is claimed on this weaker identity.
+    expect(loadJobCanonSourceOwners(root, env)!
+      .admitsPhysicalBridge(buildCanonicalJobDetailPath('de', 'BE', broken), final)).toBe(false);
+    // The same careers URL under another id proves nothing: the route stays held.
+    const rival = setup([source], [{ ...final, id: 'careers-pdf-02' }]);
+    expect(loadJobCanonActiveOwnerAdmission(rival.root, rival.slugmap, () => true, rival.env)!
+      ('de', broken, buildCanonicalJobDetailPath('de', 'BE', slugByLocale.de),
+        buildCanonicalJobDetailPath('de', 'BE', broken))).toBe(false);
+  });
+
+  it.each([
+    ['another trade on the same careers page', 'infermiere-di-reparto-acme-bern', 'Contabile', false],
+    ['the same trade renamed', 'infermiere-di-reparto-acme-bern', 'Infermiere di reparto', true],
+    ['a repaired placeholder slug', 'website-object-object-digital-platforms-assistant-lakeside-con-possibilita-di-lavoro',
+      'Website & Digital Platforms Assistant', true],
+    ['related trades that open with the same letters', 'verkaufer-acme-bern', 'Verkaufsberater', true],
+    ['an advert word shared with the title', 'stellenangebot-acme-bern', 'Stellenangebot Elektriker', false],
+    ['only advert words', 'offerta-lavoro-collaboratore-bern', 'Offerta di lavoro: collaboratore contabile', false],
+    ['nothing left after place and markers', 'bern-100-m-w-d', 'Elektriker Bern (m/w/d)', false],
+    ['another trade behind shared advert words', 'job-offer-electrician-bern', 'Job offer: plumber', false],
+  ])('asks the old slug of a postingless URL to name the current role: %s', (_name, previous, title, admitted) => {
+    const source = { id: 'careers-page-01', url: 'https://careers.example/jobs/open-position.pdf', canton: 'BE',
+      slug: previous, slugByLocale: { de: previous } };
+    const final = { ...source, title, titleByLocale: { de: title }, slugByLocale: { de: current },
+      company: previous.includes('lakeside') ? 'Lakeside Film Festival' : 'Acme',
+      location: previous.includes('lakeside') ? 'Lakeside (con possibilità di lavoro parziale da remoto)' : 'Bern',
+      previousSlugsByLocale: { de: [previous] } };
+    const { root, slugmap, env } = setup([source], [final]);
+    expect(loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!(
+      'de', previous, destination, buildCanonicalJobDetailPath('de', 'BE', previous),
+    )).toBe(admitted);
+  });
+
+  it.each([
+    ['the same posting listed twice', 'Infermiere di reparto', true],
+    ['two different postings', 'Contabile', false],
+  ])('refuses a repeated id on a postingless URL unless both rows are one posting: %s', (_name, second, admitted) => {
+    const previous = 'infermiere-di-reparto-acme-bern';
+    const source = { id: 'careers-page-02', url: 'https://careers.example/jobs/open-position.pdf', canton: 'BE',
+      slug: previous, slugByLocale: { de: previous } };
+    const row = (title: string) => ({ ...source, title, titleByLocale: { de: title }, slugByLocale: { de: current },
+      company: 'Acme', location: 'Bern', previousSlugsByLocale: { de: [previous] } });
+    // The row naming the role comes last: its words alone would admit the slug.
+    const { root, slugmap, env } = setup([source], [row(second), row('Infermiere di reparto')]);
+    expect(loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!(
+      'de', previous, destination, buildCanonicalJobDetailPath('de', 'BE', previous),
+    )).toBe(admitted);
+  });
+
+  it('redirects the master-slug address of a record whose URL names no single posting', () => {
+    const job = { id: 'careers-pdf-03', url: 'https://careers.example/dam/open-positions/notice.pdf',
+      canton: 'BE', slug: 'platform-assistant', slugByLocale: { de: 'platform-assistent' },
+      title: 'Platform Assistant', previousSlugsByLocale: { de: [] as string[] } };
+    const { root, slugmap, env } = setup([job], [job]);
+    const admit = loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!;
+    const emitted: string[] = [];
+    emitActiveJobCanonAliases([job], {
+      winners: {}, reservedHubSlugs: new Set(), entryForSlug: () => undefined,
+      admitsEarlyBridge: admit, admitDestination: admit,
+      emitAlias: (slug, locale) => { if (slug === job.slug) emitted.push(locale); },
+    });
+    expect(emitted).toContain('de');
+  });
+
   it('claims locale fallbacks and master bridges by exact identity while leaving verified history bridges live', () => {
     const masterBridgeJob = {
       ...original,

@@ -1,29 +1,30 @@
 {
   "key": "octapharma",
   "label": "Octapharma",
-  "generatedAt": "2026-12-24T09:46:19.552Z",
-  "total": 4,
+  "generatedAt": "2026-12-25T21:02:19.101Z",
+  "total": 2,
   "discovered": null,
-  "parsed": 3,
+  "parsed": 2,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 4,
+  "written": 2,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 4,
-  "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 4379,
-  "avgDurationMs": 4379,
+  "updatedCount": 0,
+  "removedCount": 1,
+  "unchangedCount": 2,
+  "durationMs": 10083,
+  "avgDurationMs": 10083,
   "durationHistory": [
-    4379
+    10083
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [
     {
       "id": "octapharma-bcf2f4b50027",
       "slug": "group-senior-analyst-quality-applications-octapharma-lachen",
@@ -61,6 +62,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T09:46:15.782Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T21:02:55.206Z",
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -68,7 +71,9 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "unchangedJobs": [
     {
       "id": "octapharma-18ebbb436c47",
       "slug": "gruppo-senior-manager-dati-ai-octapharma-lachen",
@@ -81,7 +86,7 @@
       "url": "https://careers.octapharma.com/job/Lachen-Group-Senior-Manager-Data-&-AI/1456437433/",
       "source": "Octapharma Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:46:15.428Z",
+      "crawledAt": "2026-12-25T21:02:09.112Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -104,7 +109,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:46:15.428Z",
+      "validThrough": "2027-02-09T21:02:09.112Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -126,7 +131,7 @@
       "url": "https://careers.octapharma.com/job/Lachen-Group-Senior-Manager-IT-Sales%2C-Marketing-&-Communications-Applications/1454562433/",
       "source": "Octapharma Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:46:15.047Z",
+      "crawledAt": "2026-12-25T21:02:08.746Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -149,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:46:15.047Z",
+      "validThrough": "2027-02-03T21:02:08.746Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -158,56 +163,7 @@
         "translation": 25,
         "completeness": 25
       }
-    },
-    {
-      "id": "octapharma-186c552b48e8",
-      "slug": "group-associate-specialista-servizio-clienti-octapharma-lachen",
-      "company": "Octapharma",
-      "companyKey": "octapharma",
-      "companyDomain": "octapharma.com",
-      "title": "Group Associate Specialist Customer Service",
-      "location": "Lachen",
-      "canton": "SZ",
-      "url": "https://careers.octapharma.com/job/Lachen-Group-Associate-Specialist-Customer-Service/1457604533/",
-      "source": "Octapharma Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:04:31.005Z",
-      "addressLocality": "Lachen",
-      "addressRegion": "SZ",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8853",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Farmaceutica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-16T00:00:00Z",
-      "postedDate": "2026-11-16T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.octapharma.com/talentcommunity/apply/1457604533/?locale=en_GB",
-      "firstSeenAt": "2026-11-21T21:36:32.115Z",
-      "salaryMin": 75000,
-      "salaryMax": 109500,
-      "salarySource": "estimated",
-      "streetAddress": "Lachen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T09:04:31.005Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:02:04.888Z",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

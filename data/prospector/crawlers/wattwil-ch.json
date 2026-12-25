@@ -1,0 +1,35 @@
+{
+  "companyKey": "wattwil-ch",
+  "companyName": "Gemeindeverwaltung, Politische Gemeinde Wattwil",
+  "companyHost": "wattwil.ch",
+  "verifiedEmployerDomain": "wattwil.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://www.wattwil.ch/offenestellen"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Mitarbeiterin oder Mitarbeiter Administration im Fachbereich Berufsbeistandschaft",
+    "KV-Praktikant oder KV-Praktikantin",
+    "Material- und Infrastrukturwartin oder Material- und Infrastrukturwart",
+    "Leiterin oder Leiter Soziale Dienste",
+    "Fachleitung Berufsbeistandschaft"
+  ],
+  "canton": "SG",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Wattwil",
+    "addressLocality": "Wattwil",
+    "addressRegion": "SG",
+    "addressCountry": "CH",
+    "postalCode": "9630"
+  },
+  "permanentApplications": [],
+  "sourceLang": "de",
+  "learnedAt": "2026-12-25T13:35:22.693Z",
+  "candidateKey": "gemeindeverwaltung-politische-gemeinde-wattwil@wattwil"
+}

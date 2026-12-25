@@ -28,6 +28,12 @@ export interface VehicleMetrics {
   electric: number;
   plugInHybrid: number;
   hybrid: number;
+  /**
+   * How the source file marks plug-ins: in the fuel name (complete), only with
+   * the OVC hybrid code (some stay under `hybrid`), or not at all. Absent on
+   * data saved before the two were told apart.
+   */
+  plugInSource?: "name" | "code" | "none";
   petrol: number;
   diesel: number;
   gas: number;
@@ -90,6 +96,11 @@ export interface MonthlyVehicleHistoryPoint {
 export interface AstraVehicleStatsData {
   schemaVersion: number;
   generatedAt: string;
+  /**
+   * Aggregates the worker keeps in the same document for reuse. Only the end
+   * of the NEUZU period is read here (`dd.mm.yyyy`).
+   */
+  datasets?: { neuzu?: { periodEnd?: string | null } };
   lastUpdated: string;
   daily: {
     dataAsOf: string | null;

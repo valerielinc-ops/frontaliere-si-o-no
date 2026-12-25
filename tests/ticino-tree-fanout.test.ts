@@ -445,6 +445,76 @@ describe('Ticino shard tree fan-out', () => {
     }
   });
 
+  it.each(['index', 'filesystem'])('publishes the same tree without measuring a registered section, and still measures the others (%s)', (mode) => {
+    const temp = mkdtempSync(join(tmpdir(), 'tree-fanout-registered-'));
+    const stageTool = join(temp, 'stage-tool.mjs');
+    const argsLog = join(temp, 'stage-args.txt');
+    try {
+      // The registry read is the only faked part: the layout change is the real one.
+      writeFileSync(stageTool, [
+        "import { appendFileSync } from 'node:fs';",
+        "import { execFileSync } from 'node:child_process';",
+        'const args = process.argv.slice(2);',
+        "if (args[0] === 'probe') process.exit(0);",
+        "appendFileSync(process.env.ARGS_LOG, args.join(' ') + '\\n');",
+        'const get = (name) => args[args.indexOf(name) + 1];',
+        "const registered = JSON.parse(process.env.SECTION_TREE_LAYOUT_SECTIONS_JSON).includes(get('--section'));",
+        'let moved = 0;',
+        "if (registered && get('--mode') === 'filesystem') execFileSync(process.execPath, [process.env.FANOUT_TOOL, 'fanout', `${get('--stage')}/${get('--sub')}`]);",
+        "if (registered && get('--mode') === 'index') moved = JSON.parse(execFileSync(process.execPath, [process.env.FANOUT_TOOL, 'index-layout', get('--stage'), get('--section'), get('--sub'), 'hash-v1'], { encoding: 'utf8' })).moved;",
+        "process.stdout.write(JSON.stringify({ decision: registered ? 'already' : 'keep', moved, sections: [] }) + '\\n');",
+        '',
+      ].join('\n'));
+      const run = (name: string, section: string, measureFirst: boolean) => {
+        const stage = join(temp, name);
+        const sub = `en/${section}`;
+        for (const page of ['a', 'b', 'c', 'dé']) {
+          mkdirSync(join(stage, sub, page), { recursive: true });
+          writeFileSync(join(stage, sub, page, 'index.html'), `<html>${page}</html>`);
+        }
+        rmSync(argsLog, { force: true });
+        const output = execFileSync('bash', ['-c', [
+          'set -euo pipefail',
+          'source scripts/lib/shard-git-helpers.sh',
+          'source "$1"',
+          'git init -q "$2"',
+          'if [ "$5" = index ]; then git -C "$2" add -A; fi',
+          'eval "real_$(declare -f section_tree_measure_unfanned_pct)"',
+          'section_tree_measure_unfanned_pct() { echo MEASURED >&2; real_section_tree_measure_unfanned_pct "$@"; }',
+          // What the publisher did before: measure, then change the layout.
+          'if [ "$6" = yes ]; then real_section_tree_measure_unfanned_pct "$2" "$3" "$4" "$5" old >/dev/null 2>&1; fi',
+          'section_tree_evaluate_and_apply "$3" en "$2" "$4" "$5" label 2>&1',
+          'if [ "$5" = filesystem ]; then git -C "$2" add -A; fi',
+          'echo "tree=$(git -C "$2" write-tree)"',
+        ].join('\n'), 'registered-tree-test', HELPER, stage, section, sub, mode, measureFirst ? 'yes' : 'no'], {
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            ARGS_LOG: argsLog,
+            FANOUT_TOOL: TOOL,
+            SECTION_TREE_LAYOUT_STAGE_TOOL: stageTool,
+            SECTION_TREE_LAYOUT_SECTIONS_JSON: '["ticino","zurigo","berna"]',
+          },
+        });
+        return { output, tree: output.match(/tree=([0-9a-f]+)/)?.[1], stageArgs: readFileSync(argsLog, 'utf8') };
+      };
+
+      const before = run('before', 'zurigo', true);
+      const after = run('after', 'zurigo', false);
+      expect(after.tree).toMatch(/^[0-9a-f]{40}$/);
+      expect(after.tree).toBe(before.tree);
+      expect(after.output).not.toContain('MEASURED');
+      expect(after.stageArgs).toContain('--registered-unmeasured');
+
+      const unregistered = run('unregistered', 'svizzera', false);
+      expect(unregistered.output).toContain('MEASURED');
+      expect(unregistered.stageArgs).not.toContain('--registered-unmeasured');
+      expect(unregistered.stageArgs).toMatch(/--pct \d+(\.\d+)? /);
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
+
   it('revalidates the Worker after measurement before applying the layout change', () => {
     const temp = mkdtempSync(join(tmpdir(), 'ticino-layout-post-measurement-'));
     const fakeStageTool = join(temp, 'stage-tool.mjs');

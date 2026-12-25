@@ -151,7 +151,7 @@ jobs:
             echo "| Latest week | \`$LATEST_WEEK\` |"
             echo "| Latest month | \`$LATEST_MONTH\` |"
             echo "| Ticino stock | $TICINO_STOCK |"
-            echo "| Ticino weekly registrations | $TICINO_WEEKLY |"
+            echo "| Ticino registrations year to date (weekly report) | $TICINO_WEEKLY |"
             echo "| Daily STNR changed | \`$DAILY_CHANGED\` |"
             echo "| Daily STNR registrations | $DAILY_TOTAL |"
             echo "| Daily STNR electric | $DAILY_ELECTRIC |"

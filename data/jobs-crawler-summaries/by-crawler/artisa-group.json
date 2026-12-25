@@ -1,21 +1,23 @@
 {
   "key": "artisa-group",
   "label": "Artisa Group",
-  "generatedAt": "2026-12-24T11:14:25.634Z",
+  "generatedAt": "2026-12-25T22:53:49.053Z",
   "total": 2,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": true,
   "newCount": 0,
-  "updatedCount": 2,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 2839,
-  "avgDurationMs": 2839,
+  "unchangedCount": 2,
+  "durationMs": 2700,
+  "avgDurationMs": 2700,
   "durationHistory": [
-    2839
+    2700
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Consulente vendita immobiliare (m/w)",
       "slug": "consulente-vendita-immobiliare-m-w-artisa-group-lugano",
@@ -37,7 +39,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T11:14:25.453Z",
+      "validThrough": "2027-01-24T22:53:48.874Z",
       "id": "artisa-group-602dc2ab62a9",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -51,7 +53,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T11:14:25.453Z",
+      "crawledAt": "2026-12-25T22:53:48.874Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -84,7 +86,7 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T11:14:25.453Z",
+      "validThrough": "2027-01-24T22:53:48.874Z",
       "id": "artisa-group-ce53cb93ea60",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -95,7 +97,7 @@
       "firstSeenAt": "2026-10-07T21:40:39.703Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T11:14:25.453Z",
+      "crawledAt": "2026-12-25T22:53:48.874Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://artisagroup.com/carriera",
       "_qualityScore": 95,
@@ -107,7 +109,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

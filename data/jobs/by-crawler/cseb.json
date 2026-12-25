@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cseb",
-  "assembledAt": "2026-12-24T09:26:52.567Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T21:39:25.806Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "cseb-bf1218661cbc",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "direttore-trice-bogn-engiadina-80-100-center-da-sanadad-engiadina-bassa-scuol",
         "en": "director-bogn-engiadina-80-100-center-da-sanadad-engiadina-bassa-scuol",
-        "de": "direktor-in-bogn-engiadina-80-100-cseb-ch",
+        "de": "direktor-in-bogn-engiadina-80-100-center-da-sanadad-engiadina-bassa-scuol",
         "fr": "directeur-trice-de-bogn-engiadina-80-100-center-da-sanadad-engiadina-bassa-scuol"
       },
       "company": "Center da Sanadad Engiadina Bassa",
@@ -34,7 +34,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/87fe3b9c-6d4b-d181-24b6-1f94f6336e07",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.612Z",
+      "crawledAt": "2026-12-25T21:39:14.206Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -57,24 +57,23 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "contactPerson": "Corsina Feuerstein Betschart",
+      "previousSlugs": [
+        "direktor-in-bogn-engiadina-80-100-cseb-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "direktor-in-bogn-engiadina-80-100-center-da-sanadad-engiadina-bassa-scuol"
-        ],
         "it": [
           "direktor-in-bogn-engiadina-80-100-cseb-ch"
         ],
         "en": [
           "direktor-in-bogn-engiadina-80-100-cseb-ch"
         ],
+        "de": [
+          "direktor-in-bogn-engiadina-80-100-cseb-ch"
+        ],
         "fr": [
           "direktor-in-bogn-engiadina-80-100-cseb-ch"
         ]
       },
-      "previousSlugs": [
-        "direktor-in-bogn-engiadina-80-100-cseb-ch",
-        "direktor-in-bogn-engiadina-80-100-center-da-sanadad-engiadina-bassa-scuol"
-      ],
       "firstSeenAt": "2026-12-21T23:38:14.098Z",
       "salaryMin": 109000,
       "salaryMax": 155000,
@@ -91,7 +90,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T09:26:46.612Z",
+      "validThrough": "2027-03-21T21:39:14.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -100,7 +99,7 @@
       "slugByLocale": {
         "it": "addetto-a-all-assistenza-domestica-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
         "en": "household-assistance-employee-at-the-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
-        "de": "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
+        "de": "mitarbeiter-in-haushilfe-in-der-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
         "fr": "employe-e-d-aide-a-domicile-en-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
       },
       "company": "Center da Sanadad Engiadina Bassa",
@@ -125,7 +124,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/dcf0d698-623e-3497-c50c-dc4a51ca5cad",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.609Z",
+      "crawledAt": "2026-12-25T21:39:14.205Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -178,10 +177,12 @@
       "pensumMax": 60,
       "pensum": "40 - 60%",
       "contactPerson": "Corsina Feuerstein Betschart",
+      "previousSlugs": [
+        "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
+        "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
+        "home-care-assistant-in-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "mitarbeiter-in-haushilfe-in-der-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
-        ],
         "it": [
           "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
           "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
@@ -190,16 +191,13 @@
           "home-care-assistant-in-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
           "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch"
         ],
+        "de": [
+          "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch"
+        ],
         "fr": [
           "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
-        "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
-        "home-care-assistant-in-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
-        "mitarbeiter-in-haushilfe-in-der-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
-      ],
       "firstSeenAt": "2026-12-15T11:05:46.233Z",
       "salaryMin": 48600,
       "salaryMax": 68700,
@@ -216,7 +214,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T09:26:46.609Z",
+      "validThrough": "2027-03-14T21:39:14.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -225,7 +223,7 @@
       "slugByLocale": {
         "it": "psicologo-a-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol",
         "en": "psychologist-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol",
-        "de": "psychologen-in-70-clinica-curativa-cseb-ch",
+        "de": "psychologen-in-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol",
         "fr": "psychologue-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol"
       },
       "company": "Center da Sanadad Engiadina Bassa",
@@ -250,7 +248,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/4bff1817-4362-0a50-8aac-290f65c2c29a",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.608Z",
+      "crawledAt": "2026-12-25T21:39:14.204Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -304,24 +302,23 @@
       "pensumMax": 70,
       "pensum": "70%",
       "contactPerson": "Corsina Feuerstein Betschart",
+      "previousSlugs": [
+        "psychologen-in-70-clinica-curativa-cseb-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "psychologen-in-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol"
-        ],
         "it": [
           "psychologen-in-70-clinica-curativa-cseb-ch"
         ],
         "en": [
           "psychologen-in-70-clinica-curativa-cseb-ch"
         ],
+        "de": [
+          "psychologen-in-70-clinica-curativa-cseb-ch"
+        ],
         "fr": [
           "psychologen-in-70-clinica-curativa-cseb-ch"
         ]
       },
-      "previousSlugs": [
-        "psychologen-in-70-clinica-curativa-cseb-ch",
-        "psychologen-in-70-clinica-curativa-center-da-sanadad-engiadina-bassa-scuol"
-      ],
       "firstSeenAt": "2026-12-15T11:05:46.230Z",
       "salaryMin": 56700,
       "salaryMax": 80200,
@@ -338,7 +335,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T09:26:46.608Z",
+      "validThrough": "2027-03-11T21:39:14.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -372,7 +369,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/83d87eb4-3acc-86af-0636-ef3cdee84024",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.606Z",
+      "crawledAt": "2026-12-25T21:39:14.204Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -434,7 +431,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:26:46.606Z",
+      "validThrough": "2027-01-28T21:39:14.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +465,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/a9ca581b-8d0a-0482-de04-bf3dc66b811a",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.604Z",
+      "crawledAt": "2026-12-25T21:39:14.203Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -528,94 +525,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.604Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "cseb-2fc6aed46f6d",
-      "slug": "co-responsabile-delle-cure-70-100-center-da-sanadad-engiadina-bassa-scuol",
-      "slugByLocale": {
-        "it": "co-responsabile-delle-cure-70-100-center-da-sanadad-engiadina-bassa-scuol",
-        "en": "co-division-manager-nursing-70-100-center-da-sanadad-engiadina-bassa-scuol",
-        "de": "co-bereichsleiter-in-pflege-70-100-cseb-ch",
-        "fr": "co-responsable-des-soins-70-100-center-da-sanadad-engiadina-bassa-scuol"
-      },
-      "company": "Center da Sanadad Engiadina Bassa",
-      "companyKey": "cseb",
-      "companyDomain": "cseb.ch",
-      "title": "Co-Bereichsleiter/-in Pflege (70%-100%)",
-      "titleByLocale": {
-        "it": "Co-responsabile delle cure (70%-100%)",
-        "en": "Co-division manager nursing (70%-100%)",
-        "de": "Co-Bereichsleiter/-in Pflege (70%-100%)",
-        "fr": "Co-responsable des soins (70 %- 100 %)"
-      },
-      "description": "Wir suchen für das Pflegeheim Chasa Puntota, per 1. Januar 2027 oder nach Vereinbarung eine/-n\n\nAufgaben:\nHauptaufgaben\n\n• Personelle, fachliche und organisatorische Führung des Pflegeteams mit gut 20 Mitarbeitenden, gemeinsam mit der Co-Bereichsleiterin\n\n• Mitverantwortung für die Umsetzung und Weiterentwicklung eine ganzheitliche, bedürfnisorientierten und professionellen Pflege und Betreuung der 33 Bewohnenden\n\n• Aktive Mitarbeit in der Pflege und Betreuung der Bewohnenden\n\n• Leitung bzw. Mitarbeit in übergeordneten betrieblichen Projekten\n\nAnforderungen:\nAnforderungsprofil\n\n• Führungserfahrung und Führungsausbildung von Vorteil, aber nicht Voraussetzung\n\n• Fähigkeit, die Mitarbeitenden mit Leadership zu begeistern\n\n• Abgeschlossene Ausbildung als diplomierte Pflegefachperson HF/FH oder als Fachfrau/Fachmann Gesundheit\n\n• Erfahrung im Bereich Langzeitpflege sowie Freude daran, das Fachgebiet laufend weiter zu entwickeln\n\n• Hohe Sozialkompetenz, Team- und Kommunikationsfähigkeit\n\nWir bieten:\nDas erwartet Dich\n\nDu bist eingebettet in ein Führungsteam, welches eine offene und wertschätzende Zusammenarbeit pflegt. Daher eignet sich die Funktion sowohl für erfahrene Führungspersonen, ist aber gleichzeitig auch eine gute Chance für geeignete Fachpersonen, welche den Einstieg in eine Führungsfunktion wagen möchten.\n\nBei uns findest Du ein breit abgestütztes, spannendes und innovatives Arbeitsumfeld, welches Du gemeinsam mit Deiner Kollegin und mit Deinem Team weiter entwickeln kannst. Dabei wirst Du vom Pflegekader und den Fachverantwortlichen Pflege unterstützt. Dich erwarten zudem vielfältige Weiterbildungsmöglichkeiten, berufliche Perspektiven sowie faire Arbeits- und Anstellungsbedingungen.\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Sie eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\nDie Langzeitpflege im Unterengadin richtet sich nach einem ganzheitlichen und dezentralen Pflege- und Betreuungsmodell, bei welchem die bedürftigen Menschen im Zentrum stehen. Die Chüra-Betriebe umfassen zwei Pflegeheime in Scuol und je eine Pflegegruppe in Zernez und Samnaun mit insgesamt 95 Betten sowie eine Spitex und eine Beratungsstelle.\n\nEine engagierte und offene Co-Bereichsleiterin und ihr motiviertes Team freuen sich auf Dich!\n\nFür Auskünfte steht Dir Herr Uwe Höllrigl, Leiter Chasa Puntota, Tel. +41 81 861 21 81 gerne zur Verfügung.\n\nWir freuen uns auf Deine Online-Bewerbung",
-      "descriptionByLocale": {
-        "it": "Siamo alla ricerca di cura casa Chasa Puntota, a partire dal 1 gennaio 2027 o su appuntamento a /- n\n\nCompiti:\nPrincipali compiti\n\n• Gestione del personale, professionale e organizzativa del team di assistenza con più di 20 dipendenti, insieme al direttore di co-dipartimento\n\n• Co-responsabilità per l'attuazione e l'ulteriore sviluppo di una cura e cura olistica, orientata alle esigenze e professionale dei 33 residenti\n\n• Partecipazione attiva alla cura e alla cura dei residenti\n\n• Conduit, cioè Collaborazione in progetti operativi di alto livello\n\nRequisiti\nProfilo di richiesta\n\n• Esperienza di leadership e formazione di leadership benefica ma non un prerequisito\n\n• Capacità di ispirare i dipendenti con la leadership\n\n• Formazione completa come infermiera certificata HF/FH o come specialista in salute\n\n• Esperienza nel campo della cura a lungo termine e del piacere nello sviluppo continuo del campo\n\n• Alta capacità sociale, competenze di squadra e capacità di comunicazione\n\nOffriamo:\nQuesto è ciò che vi aspetta\n\nSei incorporato in un team di leadership che mantiene una cooperazione aperta e apprezzata. Pertanto, la funzione è adatta sia per i leader esperti, ma allo stesso tempo è anche una buona opportunità per i professionisti adatti che vogliono entrare in una funzione di leadership.\n\nCon noi troverete un ambiente di lavoro ampio, emozionante e innovativo, che potrete sviluppare insieme al vostro collega e al vostro team. Sarete sostenuti dal cadre di cura e dalla cura specialistica. Si può anche aspettare una vasta gamma di ulteriori opportunità di istruzione, prospettive professionali e condizioni di lavoro equo e di lavoro.\n\nSotto l'ombrello \"Center da sandà Engiadina Bassa\" (CSEB) / \"Health Center Unterengadin\" principali fornitori regionali nelle aree di assistenza sanitaria e benessere stanno prendendo un percorso comune. Nella regione del parco nazionale, un ambiente meraviglioso vi aspetta con versatili opportunità ricreative e sportive.\n\nLa cura a lungo termine nella Bassa Engadina si basa su un modello olistico e decentralizzato di cura e cura, in cui le persone bisognose sono al centro. Le operazioni di Chüra comprendono due case di cura a Scuol e un gruppo di cura a Zernez e Samnaun con un totale di 95 posti letto, nonché uno Spitex e un centro di consulenza.\n\nUn co-manager impegnato e aperto e il suo team motivato vi aspettano!\n\nPer informazioni, è disponibile il Sig. Uwe Höllrigl, Capo di Chasa Puntota, Tel. +41 861 21 81.\n\nAttendiamo con ansia la vostra applicazione online",
-        "en": "We are looking for care home Chasa Puntota, as of January 1, 2027 or by appointment a /- n\n\nTasks:\nMain tasks\n\n• Personnel, professional and organizational management of the care team with more than 20 employees, together with the co-department manager\n\n• Co-responsibility for the implementation and further development of a holistic, needs-oriented and professional care and care of the 33 residents\n\n• Active participation in the care and care of residents\n\n• Conduit, i.e. Collaboration in higher-level operational projects\n\nRequirements\nRequirement profile\n\n• Leadership experience and leadership training beneficial but not a prerequisite\n\n• Ability to inspire employees with leadership\n\n• Completed training as a certified nurse HF/FH or as a specialist in health\n\n• Experience in the field of long-term care and pleasure in continuously developing the field\n\n• High social skills, team skills and communication skills\n\nWe offer:\nThis is what awaits you\n\nYou are embedded in a leadership team that maintains an open and appreciative cooperation. Therefore, the function is suitable both for experienced leaders, but at the same time is also a good opportunity for suitable professionals who want to enter a leadership function.\n\nWith us you will find a broadly based, exciting and innovative working environment, which you can develop together with your colleague and your team. You will be supported by the nursing cadre and the specialist care. You can also expect a wide range of further education opportunities, professional prospects and fair working and employment conditions.\n\nUnder the umbrella \"Center da sandà Engiadina Bassa\" (CSEB) / \"Health Center Unterengadin\" key regional providers in the areas of health care and wellness are taking a common path. In the national park region, a wonderful environment awaits you with versatile recreation and sports opportunities.\n\nLong-term care in Lower Engadin is based on a holistic and decentralized model of care and care, in which the needy people are at the center. The Chüra operations comprise two nursing homes in Scuol and a nursing group in Zernez and Samnaun with a total of 95 beds, as well as a Spitex and a counselling centre.\n\nA committed and open co-manager and her motivated team are looking forward to you!\n\nFor information, Mr. Uwe Höllrigl, Head of Chasa Puntota, Tel. +41 81 861 21 81 is available.\n\nWe look forward to your online application",
-        "de": "Wir suchen für das Pflegeheim Chasa Puntota, per 1. Januar 2027 oder nach Vereinbarung eine/-n\n\nAufgaben:\nHauptaufgaben\n\n• Personelle, fachliche und organisatorische Führung des Pflegeteams mit gut 20 Mitarbeitenden, gemeinsam mit der Co-Bereichsleiterin\n\n• Mitverantwortung für die Umsetzung und Weiterentwicklung eine ganzheitliche, bedürfnisorientierten und professionellen Pflege und Betreuung der 33 Bewohnenden\n\n• Aktive Mitarbeit in der Pflege und Betreuung der Bewohnenden\n\n• Leitung bzw. Mitarbeit in übergeordneten betrieblichen Projekten\n\nAnforderungen:\nAnforderungsprofil\n\n• Führungserfahrung und Führungsausbildung von Vorteil, aber nicht Voraussetzung\n\n• Fähigkeit, die Mitarbeitenden mit Leadership zu begeistern\n\n• Abgeschlossene Ausbildung als diplomierte Pflegefachperson HF/FH oder als Fachfrau/Fachmann Gesundheit\n\n• Erfahrung im Bereich Langzeitpflege sowie Freude daran, das Fachgebiet laufend weiter zu entwickeln\n\n• Hohe Sozialkompetenz, Team- und Kommunikationsfähigkeit\n\nWir bieten:\nDas erwartet Dich\n\nDu bist eingebettet in ein Führungsteam, welches eine offene und wertschätzende Zusammenarbeit pflegt. Daher eignet sich die Funktion sowohl für erfahrene Führungspersonen, ist aber gleichzeitig auch eine gute Chance für geeignete Fachpersonen, welche den Einstieg in eine Führungsfunktion wagen möchten.\n\nBei uns findest Du ein breit abgestütztes, spannendes und innovatives Arbeitsumfeld, welches Du gemeinsam mit Deiner Kollegin und mit Deinem Team weiter entwickeln kannst. Dabei wirst Du vom Pflegekader und den Fachverantwortlichen Pflege unterstützt. Dich erwarten zudem vielfältige Weiterbildungsmöglichkeiten, berufliche Perspektiven sowie faire Arbeits- und Anstellungsbedingungen.\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Sie eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\nDie Langzeitpflege im Unterengadin richtet sich nach einem ganzheitlichen und dezentralen Pflege- und Betreuungsmodell, bei welchem die bedürftigen Menschen im Zentrum stehen. Die Chüra-Betriebe umfassen zwei Pflegeheime in Scuol und je eine Pflegegruppe in Zernez und Samnaun mit insgesamt 95 Betten sowie eine Spitex und eine Beratungsstelle.\n\nEine engagierte und offene Co-Bereichsleiterin und ihr motiviertes Team freuen sich auf Dich!\n\nFür Auskünfte steht Dir Herr Uwe Höllrigl, Leiter Chasa Puntota, Tel. +41 81 861 21 81 gerne zur Verfügung.\n\nWir freuen uns auf Deine Online-Bewerbung",
-        "fr": "Nous recherchons la maison de soins Chasa Puntota, à partir du 1er janvier 2027 ou sur rendez-vous a /- n\n\nTâches :\nPrincipales tâches\n\n• Personnel, gestion professionnelle et organisationnelle de l'équipe de soins comptant plus de 20 employés, avec le gestionnaire du co-département\n\n• Coresponsabilité dans la mise en œuvre et le développement d ' un système de soins et de soins holistiques, axés sur les besoins et professionnels pour les 33 résidents\n\n• Participation active aux soins et aux soins des résidents\n\n• Conduit, c'est-à-dire collaboration dans des projets opérationnels de plus haut niveau\n\nExigences\nProfil des besoins\n\n• Expérience en leadership et formation en leadership bénéfiques mais pas une condition préalable\n\n• Capacité d'inspirer les employés avec leadership\n\n• Formation complète en tant qu'infirmière HF/FH certifiée ou spécialiste de la santé\n\n• Expérience dans le domaine des soins de longue durée et du plaisir dans le développement continu du domaine\n\n• Compétences sociales élevées, compétences en équipe et compétences en communication\n\nNous offrons:\nC'est ce qui vous attend\n\nVous êtes intégré dans une équipe de leadership qui maintient une coopération ouverte et reconnaissante. Par conséquent, la fonction est adaptée à la fois aux dirigeants expérimentés, mais en même temps est également une bonne occasion pour les professionnels appropriés qui veulent entrer dans une fonction de leadership.\n\nAvec nous, vous trouverez un environnement de travail vaste, passionnant et innovant, que vous pouvez développer avec votre collègue et votre équipe. Vous serez soutenu par le personnel infirmier et les soins spécialisés. Vous pouvez également vous attendre à un large éventail de possibilités d'éducation, de perspectives professionnelles et de conditions de travail et d'emploi équitables.\n\nSous le parapluie \"Center da sandà Engiadina Bassa\" (CSEB) / \"Health Center Unterengadin\" les principaux fournisseurs régionaux dans les domaines des soins de santé et du bien-être prennent un chemin commun. Dans la région du parc national, un environnement merveilleux vous attend avec des possibilités récréatives et sportives polyvalentes.\n\nLes soins de longue durée à Lower Engadin sont basés sur un modèle holistique et décentralisé de soins et de soins, dans lequel les personnes nécessiteuses sont au centre. Les opérations de Chüra comprennent deux maisons de soins infirmiers à Scuol et un groupe de soins infirmiers à Zernez et Samnaun avec un total de 95 lits, ainsi qu'un Spitex et un centre de conseil.\n\nUn co-gestionnaire engagé et ouvert et son équipe motivée vous attendent avec impatience !\n\nPour information, M. Uwe Höllrigl, Chef de Chasa Punota, tél. +41 81 861 21 81 est disponible.\n\nNous attendons avec impatience votre candidature en ligne"
-      },
-      "location": "Scuol",
-      "canton": "GR",
-      "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/483a1989-909c-f906-1dee-ab44b41e4e1a",
-      "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.602Z",
-      "addressLocality": "Scuol",
-      "postalCode": "7550",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Infermieristica",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-28",
-      "postedDate": "2026-09-28",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.cseb.ch/application-process/d9c5a048-f665-4e64-a2c7-cdd8231bac77/483a1989-909c-f906-1dee-ab44b41e4e1a",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "streetAddress": "Via da la Dmura 421",
-      "pensumMin": 70,
-      "pensumMax": 70,
-      "pensum": "70%",
-      "contactPerson": "Corsina Feuerstein Betschart",
-      "previousSlugs": [
-        "co-bereichsleiter-in-pflege-70-100-cseb-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "co-bereichsleiter-in-pflege-70-100-cseb-ch"
-        ],
-        "en": [
-          "co-bereichsleiter-in-pflege-70-100-cseb-ch"
-        ],
-        "fr": [
-          "co-bereichsleiter-in-pflege-70-100-cseb-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-28T21:24:04.059Z",
-      "salaryMin": 81000,
-      "salaryMax": 114500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81000,
-          "maxValue": 114500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.602Z",
+      "validThrough": "2027-01-24T21:39:14.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -649,7 +559,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/0cff7fb9-949b-90f2-ec4e-0c777297d67b",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.600Z",
+      "crawledAt": "2026-12-25T21:39:14.202Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -702,7 +612,94 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.600Z",
+      "validThrough": "2027-01-24T21:39:14.202Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "cseb-2fc6aed46f6d",
+      "slug": "co-responsabile-delle-cure-70-100-center-da-sanadad-engiadina-bassa-scuol",
+      "slugByLocale": {
+        "it": "co-responsabile-delle-cure-70-100-center-da-sanadad-engiadina-bassa-scuol",
+        "en": "co-division-manager-nursing-70-100-center-da-sanadad-engiadina-bassa-scuol",
+        "de": "co-bereichsleiter-in-pflege-70-100-cseb-ch",
+        "fr": "co-responsable-des-soins-70-100-center-da-sanadad-engiadina-bassa-scuol"
+      },
+      "company": "Center da Sanadad Engiadina Bassa",
+      "companyKey": "cseb",
+      "companyDomain": "cseb.ch",
+      "title": "Co-Bereichsleiter/-in Pflege (70%-100%)",
+      "titleByLocale": {
+        "it": "Co-responsabile delle cure (70%-100%)",
+        "en": "Co-division manager nursing (70%-100%)",
+        "de": "Co-Bereichsleiter/-in Pflege (70%-100%)",
+        "fr": "Co-responsable des soins (70 %- 100 %)"
+      },
+      "description": "Wir suchen für das Pflegeheim Chasa Puntota, per 1. Januar 2027 oder nach Vereinbarung eine/-n\n\nAufgaben:\nHauptaufgaben\n\n• Personelle, fachliche und organisatorische Führung des Pflegeteams mit gut 20 Mitarbeitenden, gemeinsam mit der Co-Bereichsleiterin\n\n• Mitverantwortung für die Umsetzung und Weiterentwicklung eine ganzheitliche, bedürfnisorientierten und professionellen Pflege und Betreuung der 33 Bewohnenden\n\n• Aktive Mitarbeit in der Pflege und Betreuung der Bewohnenden\n\n• Leitung bzw. Mitarbeit in übergeordneten betrieblichen Projekten\n\nAnforderungen:\nAnforderungsprofil\n\n• Führungserfahrung und Führungsausbildung von Vorteil, aber nicht Voraussetzung\n\n• Fähigkeit, die Mitarbeitenden mit Leadership zu begeistern\n\n• Abgeschlossene Ausbildung als diplomierte Pflegefachperson HF/FH oder als Fachfrau/Fachmann Gesundheit\n\n• Erfahrung im Bereich Langzeitpflege sowie Freude daran, das Fachgebiet laufend weiter zu entwickeln\n\n• Hohe Sozialkompetenz, Team- und Kommunikationsfähigkeit\n\nWir bieten:\nDas erwartet Dich\n\nDu bist eingebettet in ein Führungsteam, welches eine offene und wertschätzende Zusammenarbeit pflegt. Daher eignet sich die Funktion sowohl für erfahrene Führungspersonen, ist aber gleichzeitig auch eine gute Chance für geeignete Fachpersonen, welche den Einstieg in eine Führungsfunktion wagen möchten.\n\nBei uns findest Du ein breit abgestütztes, spannendes und innovatives Arbeitsumfeld, welches Du gemeinsam mit Deiner Kollegin und mit Deinem Team weiter entwickeln kannst. Dabei wirst Du vom Pflegekader und den Fachverantwortlichen Pflege unterstützt. Dich erwarten zudem vielfältige Weiterbildungsmöglichkeiten, berufliche Perspektiven sowie faire Arbeits- und Anstellungsbedingungen.\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Sie eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\nDie Langzeitpflege im Unterengadin richtet sich nach einem ganzheitlichen und dezentralen Pflege- und Betreuungsmodell, bei welchem die bedürftigen Menschen im Zentrum stehen. Die Chüra-Betriebe umfassen zwei Pflegeheime in Scuol und je eine Pflegegruppe in Zernez und Samnaun mit insgesamt 95 Betten sowie eine Spitex und eine Beratungsstelle.\n\nEine engagierte und offene Co-Bereichsleiterin und ihr motiviertes Team freuen sich auf Dich!\n\nFür Auskünfte steht Dir Herr Uwe Höllrigl, Leiter Chasa Puntota, Tel. +41 81 861 21 81 gerne zur Verfügung.\n\nWir freuen uns auf Deine Online-Bewerbung",
+      "descriptionByLocale": {
+        "it": "Siamo alla ricerca di cura casa Chasa Puntota, a partire dal 1 gennaio 2027 o su appuntamento a /- n\n\nCompiti:\nPrincipali compiti\n\n• Gestione del personale, professionale e organizzativa del team di assistenza con più di 20 dipendenti, insieme al direttore di co-dipartimento\n\n• Co-responsabilità per l'attuazione e l'ulteriore sviluppo di una cura e cura olistica, orientata alle esigenze e professionale dei 33 residenti\n\n• Partecipazione attiva alla cura e alla cura dei residenti\n\n• Conduit, cioè Collaborazione in progetti operativi di alto livello\n\nRequisiti\nProfilo di richiesta\n\n• Esperienza di leadership e formazione di leadership benefica ma non un prerequisito\n\n• Capacità di ispirare i dipendenti con la leadership\n\n• Formazione completa come infermiera certificata HF/FH o come specialista in salute\n\n• Esperienza nel campo della cura a lungo termine e del piacere nello sviluppo continuo del campo\n\n• Alta capacità sociale, competenze di squadra e capacità di comunicazione\n\nOffriamo:\nQuesto è ciò che vi aspetta\n\nSei incorporato in un team di leadership che mantiene una cooperazione aperta e apprezzata. Pertanto, la funzione è adatta sia per i leader esperti, ma allo stesso tempo è anche una buona opportunità per i professionisti adatti che vogliono entrare in una funzione di leadership.\n\nCon noi troverete un ambiente di lavoro ampio, emozionante e innovativo, che potrete sviluppare insieme al vostro collega e al vostro team. Sarete sostenuti dal cadre di cura e dalla cura specialistica. Si può anche aspettare una vasta gamma di ulteriori opportunità di istruzione, prospettive professionali e condizioni di lavoro equo e di lavoro.\n\nSotto l'ombrello \"Center da sandà Engiadina Bassa\" (CSEB) / \"Health Center Unterengadin\" principali fornitori regionali nelle aree di assistenza sanitaria e benessere stanno prendendo un percorso comune. Nella regione del parco nazionale, un ambiente meraviglioso vi aspetta con versatili opportunità ricreative e sportive.\n\nLa cura a lungo termine nella Bassa Engadina si basa su un modello olistico e decentralizzato di cura e cura, in cui le persone bisognose sono al centro. Le operazioni di Chüra comprendono due case di cura a Scuol e un gruppo di cura a Zernez e Samnaun con un totale di 95 posti letto, nonché uno Spitex e un centro di consulenza.\n\nUn co-manager impegnato e aperto e il suo team motivato vi aspettano!\n\nPer informazioni, è disponibile il Sig. Uwe Höllrigl, Capo di Chasa Puntota, Tel. +41 861 21 81.\n\nAttendiamo con ansia la vostra applicazione online",
+        "en": "We are looking for care home Chasa Puntota, as of January 1, 2027 or by appointment a /- n\n\nTasks:\nMain tasks\n\n• Personnel, professional and organizational management of the care team with more than 20 employees, together with the co-department manager\n\n• Co-responsibility for the implementation and further development of a holistic, needs-oriented and professional care and care of the 33 residents\n\n• Active participation in the care and care of residents\n\n• Conduit, i.e. Collaboration in higher-level operational projects\n\nRequirements\nRequirement profile\n\n• Leadership experience and leadership training beneficial but not a prerequisite\n\n• Ability to inspire employees with leadership\n\n• Completed training as a certified nurse HF/FH or as a specialist in health\n\n• Experience in the field of long-term care and pleasure in continuously developing the field\n\n• High social skills, team skills and communication skills\n\nWe offer:\nThis is what awaits you\n\nYou are embedded in a leadership team that maintains an open and appreciative cooperation. Therefore, the function is suitable both for experienced leaders, but at the same time is also a good opportunity for suitable professionals who want to enter a leadership function.\n\nWith us you will find a broadly based, exciting and innovative working environment, which you can develop together with your colleague and your team. You will be supported by the nursing cadre and the specialist care. You can also expect a wide range of further education opportunities, professional prospects and fair working and employment conditions.\n\nUnder the umbrella \"Center da sandà Engiadina Bassa\" (CSEB) / \"Health Center Unterengadin\" key regional providers in the areas of health care and wellness are taking a common path. In the national park region, a wonderful environment awaits you with versatile recreation and sports opportunities.\n\nLong-term care in Lower Engadin is based on a holistic and decentralized model of care and care, in which the needy people are at the center. The Chüra operations comprise two nursing homes in Scuol and a nursing group in Zernez and Samnaun with a total of 95 beds, as well as a Spitex and a counselling centre.\n\nA committed and open co-manager and her motivated team are looking forward to you!\n\nFor information, Mr. Uwe Höllrigl, Head of Chasa Puntota, Tel. +41 81 861 21 81 is available.\n\nWe look forward to your online application",
+        "de": "Wir suchen für das Pflegeheim Chasa Puntota, per 1. Januar 2027 oder nach Vereinbarung eine/-n\n\nAufgaben:\nHauptaufgaben\n\n• Personelle, fachliche und organisatorische Führung des Pflegeteams mit gut 20 Mitarbeitenden, gemeinsam mit der Co-Bereichsleiterin\n\n• Mitverantwortung für die Umsetzung und Weiterentwicklung eine ganzheitliche, bedürfnisorientierten und professionellen Pflege und Betreuung der 33 Bewohnenden\n\n• Aktive Mitarbeit in der Pflege und Betreuung der Bewohnenden\n\n• Leitung bzw. Mitarbeit in übergeordneten betrieblichen Projekten\n\nAnforderungen:\nAnforderungsprofil\n\n• Führungserfahrung und Führungsausbildung von Vorteil, aber nicht Voraussetzung\n\n• Fähigkeit, die Mitarbeitenden mit Leadership zu begeistern\n\n• Abgeschlossene Ausbildung als diplomierte Pflegefachperson HF/FH oder als Fachfrau/Fachmann Gesundheit\n\n• Erfahrung im Bereich Langzeitpflege sowie Freude daran, das Fachgebiet laufend weiter zu entwickeln\n\n• Hohe Sozialkompetenz, Team- und Kommunikationsfähigkeit\n\nWir bieten:\nDas erwartet Dich\n\nDu bist eingebettet in ein Führungsteam, welches eine offene und wertschätzende Zusammenarbeit pflegt. Daher eignet sich die Funktion sowohl für erfahrene Führungspersonen, ist aber gleichzeitig auch eine gute Chance für geeignete Fachpersonen, welche den Einstieg in eine Führungsfunktion wagen möchten.\n\nBei uns findest Du ein breit abgestütztes, spannendes und innovatives Arbeitsumfeld, welches Du gemeinsam mit Deiner Kollegin und mit Deinem Team weiter entwickeln kannst. Dabei wirst Du vom Pflegekader und den Fachverantwortlichen Pflege unterstützt. Dich erwarten zudem vielfältige Weiterbildungsmöglichkeiten, berufliche Perspektiven sowie faire Arbeits- und Anstellungsbedingungen.\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Sie eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\nDie Langzeitpflege im Unterengadin richtet sich nach einem ganzheitlichen und dezentralen Pflege- und Betreuungsmodell, bei welchem die bedürftigen Menschen im Zentrum stehen. Die Chüra-Betriebe umfassen zwei Pflegeheime in Scuol und je eine Pflegegruppe in Zernez und Samnaun mit insgesamt 95 Betten sowie eine Spitex und eine Beratungsstelle.\n\nEine engagierte und offene Co-Bereichsleiterin und ihr motiviertes Team freuen sich auf Dich!\n\nFür Auskünfte steht Dir Herr Uwe Höllrigl, Leiter Chasa Puntota, Tel. +41 81 861 21 81 gerne zur Verfügung.\n\nWir freuen uns auf Deine Online-Bewerbung",
+        "fr": "Nous recherchons la maison de soins Chasa Puntota, à partir du 1er janvier 2027 ou sur rendez-vous a /- n\n\nTâches :\nPrincipales tâches\n\n• Personnel, gestion professionnelle et organisationnelle de l'équipe de soins comptant plus de 20 employés, avec le gestionnaire du co-département\n\n• Coresponsabilité dans la mise en œuvre et le développement d ' un système de soins et de soins holistiques, axés sur les besoins et professionnels pour les 33 résidents\n\n• Participation active aux soins et aux soins des résidents\n\n• Conduit, c'est-à-dire collaboration dans des projets opérationnels de plus haut niveau\n\nExigences\nProfil des besoins\n\n• Expérience en leadership et formation en leadership bénéfiques mais pas une condition préalable\n\n• Capacité d'inspirer les employés avec leadership\n\n• Formation complète en tant qu'infirmière HF/FH certifiée ou spécialiste de la santé\n\n• Expérience dans le domaine des soins de longue durée et du plaisir dans le développement continu du domaine\n\n• Compétences sociales élevées, compétences en équipe et compétences en communication\n\nNous offrons:\nC'est ce qui vous attend\n\nVous êtes intégré dans une équipe de leadership qui maintient une coopération ouverte et reconnaissante. Par conséquent, la fonction est adaptée à la fois aux dirigeants expérimentés, mais en même temps est également une bonne occasion pour les professionnels appropriés qui veulent entrer dans une fonction de leadership.\n\nAvec nous, vous trouverez un environnement de travail vaste, passionnant et innovant, que vous pouvez développer avec votre collègue et votre équipe. Vous serez soutenu par le personnel infirmier et les soins spécialisés. Vous pouvez également vous attendre à un large éventail de possibilités d'éducation, de perspectives professionnelles et de conditions de travail et d'emploi équitables.\n\nSous le parapluie \"Center da sandà Engiadina Bassa\" (CSEB) / \"Health Center Unterengadin\" les principaux fournisseurs régionaux dans les domaines des soins de santé et du bien-être prennent un chemin commun. Dans la région du parc national, un environnement merveilleux vous attend avec des possibilités récréatives et sportives polyvalentes.\n\nLes soins de longue durée à Lower Engadin sont basés sur un modèle holistique et décentralisé de soins et de soins, dans lequel les personnes nécessiteuses sont au centre. Les opérations de Chüra comprennent deux maisons de soins infirmiers à Scuol et un groupe de soins infirmiers à Zernez et Samnaun avec un total de 95 lits, ainsi qu'un Spitex et un centre de conseil.\n\nUn co-gestionnaire engagé et ouvert et son équipe motivée vous attendent avec impatience !\n\nPour information, M. Uwe Höllrigl, Chef de Chasa Punota, tél. +41 81 861 21 81 est disponible.\n\nNous attendons avec impatience votre candidature en ligne"
+      },
+      "location": "Scuol",
+      "canton": "GR",
+      "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/483a1989-909c-f906-1dee-ab44b41e4e1a",
+      "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T21:39:14.202Z",
+      "addressLocality": "Scuol",
+      "postalCode": "7550",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Infermieristica",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-28",
+      "postedDate": "2026-09-28",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.cseb.ch/application-process/d9c5a048-f665-4e64-a2c7-cdd8231bac77/483a1989-909c-f906-1dee-ab44b41e4e1a",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "streetAddress": "Via da la Dmura 421",
+      "pensumMin": 70,
+      "pensumMax": 70,
+      "pensum": "70%",
+      "contactPerson": "Corsina Feuerstein Betschart",
+      "previousSlugs": [
+        "co-bereichsleiter-in-pflege-70-100-cseb-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "co-bereichsleiter-in-pflege-70-100-cseb-ch"
+        ],
+        "en": [
+          "co-bereichsleiter-in-pflege-70-100-cseb-ch"
+        ],
+        "fr": [
+          "co-bereichsleiter-in-pflege-70-100-cseb-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-28T21:24:04.059Z",
+      "salaryMin": 81000,
+      "salaryMax": 114500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81000,
+          "maxValue": 114500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-24T21:39:14.202Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -736,7 +733,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/503105ab-ee65-b500-19e8-988c5592f6c5",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.599Z",
+      "crawledAt": "2026-12-25T21:39:14.201Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -798,7 +795,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.599Z",
+      "validThrough": "2027-01-24T21:39:14.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -832,7 +829,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/439cb41c-0371-94c9-6c59-909203c12844",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.597Z",
+      "crawledAt": "2026-12-25T21:39:14.200Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -892,7 +889,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.597Z",
+      "validThrough": "2027-01-24T21:39:14.200Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -926,7 +923,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/08090cea-a5af-e391-1b01-d1e40cf402a3",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.595Z",
+      "crawledAt": "2026-12-25T21:39:14.200Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -991,7 +988,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.595Z",
+      "validThrough": "2027-01-24T21:39:14.200Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1025,7 +1022,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/0aae7b8e-6401-ca9e-3f64-552a05cd547d",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.593Z",
+      "crawledAt": "2026-12-25T21:39:14.199Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1173,7 +1170,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.593Z",
+      "validThrough": "2027-01-24T21:39:14.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1207,7 +1204,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/18e63da7-2e49-eb9c-601d-b22238e3ef49",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.592Z",
+      "crawledAt": "2026-12-25T21:39:14.198Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1357,7 +1354,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.592Z",
+      "validThrough": "2027-01-24T21:39:14.198Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1391,7 +1388,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/14b338b2-6622-bade-427a-7760f0bba7f7",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.590Z",
+      "crawledAt": "2026-12-25T21:39:14.197Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1495,10 +1492,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-srk-oder-sozialbetreuer-in-50-90-cseb",
-          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-4553dd59",
-          "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-8e51cce4",
-          "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-5f9c81e2",
           "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-0c6721ac",
           "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-f52a780b",
           "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-942c6d82",
@@ -1514,7 +1507,11 @@
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-2ff53524",
           "analista-biomedico-in-hf-med-techn-assistente-di-laboratorio-in-mtla-80-100-center-da-sanadad-engiadina-bassa-15d99a50",
           "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-2216afb0",
-          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-e741f2c6"
+          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-e741f2c6",
+          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-srk-oder-sozialbetreuer-in-50-90-cseb",
+          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-4553dd59",
+          "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-8e51cce4",
+          "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-5f9c81e2"
         ],
         "en": [
           "assistent-in-gesundheit-und-soziales-pflegehelfer-in-srk-oder-sozialbetreuer-in-50-90-cseb"
@@ -1543,7 +1540,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.590Z",
+      "validThrough": "2027-01-24T21:39:14.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1577,7 +1574,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/a356d4be-f8e0-8a97-0c2c-121cd5f89c14",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.588Z",
+      "crawledAt": "2026-12-25T21:39:14.196Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1731,7 +1728,190 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.588Z",
+      "validThrough": "2027-01-24T21:39:14.196Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "cseb-62814af0ac8f",
+      "slug": "apprendistato-come-assistentin-assistent-gesundheit-e-soziales-afp-ags-center-da-sanadad-engiadina-bassa-scuol",
+      "slugByLocale": {
+        "it": "apprendistato-come-assistentin-assistent-gesundheit-e-soziales-afp-ags-center-da-sanadad-engiadina-bassa-scuol",
+        "en": "apprentice-health-and-social-care-assistant-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
+        "de": "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch",
+        "fr": "apprentissage-a-titre-d-adjoint-assistante-en-sante-et-en-affaires-sociales-eba-ags-center-da-sanadad-engiadina-bassa"
+      },
+      "company": "Center da Sanadad Engiadina Bassa",
+      "companyKey": "cseb",
+      "companyDomain": "cseb.ch",
+      "title": "Lehrstelle als Assistentin / Assistent Gesundheit und Soziales EBA (AGS)",
+      "titleByLocale": {
+        "it": "Assistente/Assistente Sanità e Assistenza Sociale EBA (AGS)",
+        "en": "Assistant/Assistant Health and Social Care EBA (AGS)",
+        "de": "Lehrstelle als Assistentin / Assistent Gesundheit und Soziales EBA (AGS)",
+        "fr": "Assistant(e) Santé et Soins Sociaux EBA (AGS)"
+      },
+      "description": "Wir bieten im Bereich Chüra (stationär) und Spitex per 1. August 2028 eine\n\nAufgaben:\nAusbildungsinhalte und Dauer\n\nDie Assistentin oder der Assistent Gesundheit und Soziales EBA (AGS) begleitet und betreut hilfsbedürftige Menschen. Sie unterstützen sie bei der Bewältigung des Alltags.\n\nDie Ausbildung dauert zwei Jahre. Nach bestandener Attestprüfung wird das eidgenössische Berufsattestat EBA „Assistentin / Assistent Gesundheit und Soziales“ erteilt.\n\nAnforderungen:\nAnforderungsprofil\n\n• Du hast eine abgeschlossene obligatorische Schulzeit\n\n• Du hast Freude am Umgang mit Menschen\n\n• Du arbeitest gerne im Team\n\n• Du schätzt flexible Arbeitszeiten\n\nWir bieten:\nUnser Angebot\n\n• Interessantes und abwechslungsreiches Aufgabengebiet\n\n• Den Ausbildungsanforderungen angepasst, arbeitest Du in der Langzeitpflege und in der Spitex\n\n• Ein attraktives, motiviertes Arbeitsumfeld\n\n• Gutes Arbeitsklima\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Dich eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\n​​​​​​​\n\nFür weitere Auskünfte stehen Dir Frau Sonja Schmidt, Tel. 081 861 12 24 und Frau Anita Noggler, Tel. 081 861 26 63, Bildungsverantwortliche Pflege CSEB, gerne zur Verfügung.\n\nWir freuen uns auf Deine schriftliche oder Online-Bewerbung mit allfälligen Schnupperbeurteilungen und Praktikumszeugnissen an:",
+      "descriptionByLocale": {
+        "it": "Dal 1° agosto 2027 offriamo compiti nell'area Chüra e Spitex: contenuto e durata della formazione L'assistente sanitario e sociale EBA (AGS) accompagna e si prende cura delle persone bisognose di aiuto. Ti supportano nell'affrontare la vita di tutti i giorni. La formazione dura due anni. Dopo aver superato l’esame di certificazione, viene rilasciato il certificato professionale federale EBA “Assistente per la sanità e gli affari sociali”. Requisiti: Profilo dei requisiti\n• Avere terminato la scuola dell'obbligo\n• Amate il contatto con le persone\n• Amate lavorare in squadra\n• Apprezzate orari di lavoro flessibili Offriamo: Cosa offriamo\n• Aree di responsabilità interessanti e diversificate\n• Adeguati alle esigenze formative, lavorate nell'assistenza a lungo termine e in Spitex\n• Un ambiente di lavoro attraente e motivato\n• Buon clima di lavoro Sotto l'egida del “Center da sandà Engiadina Bassa” (CSEB) / “Centro Salute Bassa Engadina”, importanti fornitori regionali nel campo della sanità e il benessere stanno seguendo un percorso comune. Nella regione del Parco Nazionale vi aspetta un ambiente meraviglioso con una vasta gamma di opportunità ricreative e sportive. ​​​​​​​ Per ulteriori informazioni rivolgersi alla Sig.ra Sonja Schmidt, tel. 081 861 12 24 e la signora Anita Noggler, tel. 081 861 26 63, responsabile della formazione del CSEB. Saremo lieti di ricevere la tua candidatura scritta o online con eventuali valutazioni di prova e certificati di stage per:",
+        "en": "We are offering tasks in the Chüra and Spitex area as of August 1, 2027: Training content and duration The Health and Social EBA (AGS) assistant accompanies and looks after people in need of help. They support you in coping with everyday life. The training lasts two years. After passing the certificate examination, the federal professional certificate EBA “Assistant for Health and Social Affairs” is issued. Requirements: Requirements profile\n• You have completed compulsory schooling\n• You enjoy dealing with people\n• You enjoy working in a team\n• You appreciate flexible working hours We offer: What we offer\n• Interesting and varied areas of responsibility\n• Adapted to the training requirements, you work in long-term care and in Spitex\n• An attractive, motivated working environment\n• Good working atmosphere Under the umbrella of “Center da sandà Engiadina Bassa” (CSEB) / “Health Center Lower Engadin”, important regional providers in the areas of health care and wellness are following a common path. A wonderful environment with a wide range of recreational and sporting opportunities awaits you in the national park region. ​​​​​​​ For further information, please contact Ms. Sonja Schmidt, Tel. 081 861 12 24, and Ms. Anita Noggler, Tel. 081 861 26 63, responsible for education at CSEB. We look forward to receiving your written or online application with any trial assessments and internship certificates to:",
+        "de": "Wir bieten im Bereich Chüra (stationär) und Spitex per 1. August 2028 eine\n\nAufgaben:\nAusbildungsinhalte und Dauer\n\nDie Assistentin oder der Assistent Gesundheit und Soziales EBA (AGS) begleitet und betreut hilfsbedürftige Menschen. Sie unterstützen sie bei der Bewältigung des Alltags.\n\nDie Ausbildung dauert zwei Jahre. Nach bestandener Attestprüfung wird das eidgenössische Berufsattestat EBA „Assistentin / Assistent Gesundheit und Soziales“ erteilt.\n\nAnforderungen:\nAnforderungsprofil\n\n• Du hast eine abgeschlossene obligatorische Schulzeit\n\n• Du hast Freude am Umgang mit Menschen\n\n• Du arbeitest gerne im Team\n\n• Du schätzt flexible Arbeitszeiten\n\nWir bieten:\nUnser Angebot\n\n• Interessantes und abwechslungsreiches Aufgabengebiet\n\n• Den Ausbildungsanforderungen angepasst, arbeitest Du in der Langzeitpflege und in der Spitex\n\n• Ein attraktives, motiviertes Arbeitsumfeld\n\n• Gutes Arbeitsklima\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Dich eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\n​​​​​​​\n\nFür weitere Auskünfte stehen Dir Frau Sonja Schmidt, Tel. 081 861 12 24 und Frau Anita Noggler, Tel. 081 861 26 63, Bildungsverantwortliche Pflege CSEB, gerne zur Verfügung.\n\nWir freuen uns auf Deine schriftliche oder Online-Bewerbung mit allfälligen Schnupperbeurteilungen und Praktikumszeugnissen an:",
+        "fr": "Nous proposons des missions dans le domaine de la Chüra et du Spitex à partir du 1er août 2027 : Contenu et durée de la formation L'assistante de l'ABE Sanitaire et Sociale (AGS) accompagne et prend en charge les personnes dans le besoin. Ils vous aident à faire face au quotidien. La formation dure deux ans. Après avoir réussi l'examen de certificat, le certificat professionnel fédéral EBA «Assistant aux affaires sanitaires et sociales» est délivré. Exigences : Profil d'exigences\n• Vous avez terminé l'école obligatoire\n• Vous aimez le contact avec les gens\n• Vous aimez travailler en équipe\n• Vous appréciez les horaires de travail flexibles Nous offrons : Ce que nous proposons\n• Des domaines de responsabilité intéressants et variés\n• Adapté aux exigences de formation, vous travaillez dans les soins de longue durée et au Spitex\n• Un environnement de travail attrayant et motivé\n• Bonne ambiance de travail Sous l'égide du « Centre da sandà Engiadina Bassa » (CSEB) / « Centre de santé Basse-Engadine », d'importants prestataires régionaux dans les domaines de la santé et du bien-être suivent un chemin commun. Un environnement merveilleux offrant une panoplie de possibilités récréatives et sportives vous attend dans la région du parc national. ​​​​​​​ Pour de plus amples informations, veuillez contacter Mme Sonja Schmidt, tél. 081 861 12 24, et Mme Anita Noggler, Tél. 081 861 26 63, responsable de l'enseignement au CSEB. Nous attendons avec impatience de recevoir votre candidature écrite ou en ligne accompagnée d'éventuelles évaluations d'essai et attestations de stage pour :"
+      },
+      "location": "Scuol",
+      "canton": "GR",
+      "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/4fd73428-f73e-6f49-2855-8204b00cbdc0",
+      "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T21:39:14.195Z",
+      "addressLocality": "Scuol",
+      "postalCode": "7550",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Formazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "intern",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2025-11-12",
+      "postedDate": "2025-11-12",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.cseb.ch/application-process/d9c5a048-f665-4e64-a2c7-cdd8231bac77/4fd73428-f73e-6f49-2855-8204b00cbdc0",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "streetAddress": "Via da l'Ospidal 280",
+      "contactPerson": "Corsina Feuerstein Betschart",
+      "previousSlugs": [
+        "apprendista-assistente-sanita-e-sociale-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
+        "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
+        "apprenti-assistant-sante-et-social-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
+        "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-f570e823",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-daaadceb",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-06e51548",
+        "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-33e863cf",
+        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-9c380b3f",
+        "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-dfcafe2c",
+        "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-2d0c5c8b",
+        "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-7cbdb9f1",
+        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-6602a0ca",
+        "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-7dc2508b",
+        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-301ad591",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-18ed9be4",
+        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-d8c6c3be",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-9007edd1",
+        "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-96d12fd2",
+        "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-0cbce546",
+        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-5776eacc",
+        "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch",
+        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-f4d32d67",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-e069f609",
+        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-7dac25df",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-026aec3d",
+        "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-de75f72c",
+        "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-323228ec",
+        "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch-fe47adc0",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-048e21c4",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-c258c83f",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-72b280d5",
+        "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-bf2ef666",
+        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-c2ab929e",
+        "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-1fd898fc",
+        "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-6b1461c3",
+        "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-934b95cf",
+        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-0e3150f0",
+        "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-aa4a35db",
+        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-5f78c164",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-533b4405",
+        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-5a0d9850",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-29f372af",
+        "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-32f6653d",
+        "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-7aaea89b",
+        "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch-36dedb89",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-e8acc71e",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-24731542",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-b204e524",
+        "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-5d3e3da6",
+        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-f2476e6d",
+        "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-d883de56",
+        "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-279d60b9",
+        "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-118bfe71",
+        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-2fb43a45",
+        "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-2b22235f",
+        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-cab6c694",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-e7206ea4",
+        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-3c5556a1",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-09559484",
+        "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-96f80ce0",
+        "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-224613cc",
+        "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch-0a5cabd2",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-e3ac3553",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-9f07f305",
+        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-fca9ea85",
+        "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-3e99315d",
+        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-5ad34290",
+        "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-9e18d070",
+        "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-405ca553",
+        "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-06972db6",
+        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-81a4882e",
+        "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-a8baaa59",
+        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-2df3a9d5",
+        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-65584a8e",
+        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-279f709c"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprendista-assistente-sanita-e-sociale-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
+          "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch",
+          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-f570e823",
+          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-daaadceb",
+          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-06e51548",
+          "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-33e863cf",
+          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-9c380b3f",
+          "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-dfcafe2c",
+          "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-2d0c5c8b",
+          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-7cbdb9f1",
+          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-6602a0ca",
+          "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-7dc2508b",
+          "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-301ad591",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-18ed9be4",
+          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-d8c6c3be",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-9007edd1",
+          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-96d12fd2",
+          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-0cbce546",
+          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
+          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-5776eacc"
+        ],
+        "en": [
+          "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch"
+        ],
+        "de": [
+          "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-center-da-sanadad-engiadina-bassa-scuol"
+        ],
+        "fr": [
+          "apprenti-assistant-sante-et-social-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
+          "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch"
+        ]
+      },
+      "firstSeenAt": "2026-04-13T10:23:37.991Z",
+      "salaryMin": 8900,
+      "salaryMax": 11900,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 8900,
+          "maxValue": 11900,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-24T21:39:14.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1765,7 +1945,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/9789088f-9f3e-b7a4-bf69-6d9c765dbea3",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.586Z",
+      "crawledAt": "2026-12-25T21:39:14.195Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1915,190 +2095,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.586Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "cseb-62814af0ac8f",
-      "slug": "apprendistato-come-assistentin-assistent-gesundheit-e-soziales-afp-ags-center-da-sanadad-engiadina-bassa-scuol",
-      "slugByLocale": {
-        "it": "apprendistato-come-assistentin-assistent-gesundheit-e-soziales-afp-ags-center-da-sanadad-engiadina-bassa-scuol",
-        "en": "apprentice-health-and-social-care-assistant-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
-        "de": "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch",
-        "fr": "apprentissage-a-titre-d-adjoint-assistante-en-sante-et-en-affaires-sociales-eba-ags-center-da-sanadad-engiadina-bassa"
-      },
-      "company": "Center da Sanadad Engiadina Bassa",
-      "companyKey": "cseb",
-      "companyDomain": "cseb.ch",
-      "title": "Lehrstelle als Assistentin / Assistent Gesundheit und Soziales EBA (AGS)",
-      "titleByLocale": {
-        "it": "Assistente/Assistente Sanità e Assistenza Sociale EBA (AGS)",
-        "en": "Assistant/Assistant Health and Social Care EBA (AGS)",
-        "de": "Lehrstelle als Assistentin / Assistent Gesundheit und Soziales EBA (AGS)",
-        "fr": "Assistant(e) Santé et Soins Sociaux EBA (AGS)"
-      },
-      "description": "Wir bieten im Bereich Chüra (stationär) und Spitex per 1. August 2028 eine\n\nAufgaben:\nAusbildungsinhalte und Dauer\n\nDie Assistentin oder der Assistent Gesundheit und Soziales EBA (AGS) begleitet und betreut hilfsbedürftige Menschen. Sie unterstützen sie bei der Bewältigung des Alltags.\n\nDie Ausbildung dauert zwei Jahre. Nach bestandener Attestprüfung wird das eidgenössische Berufsattestat EBA „Assistentin / Assistent Gesundheit und Soziales“ erteilt.\n\nAnforderungen:\nAnforderungsprofil\n\n• Du hast eine abgeschlossene obligatorische Schulzeit\n\n• Du hast Freude am Umgang mit Menschen\n\n• Du arbeitest gerne im Team\n\n• Du schätzt flexible Arbeitszeiten\n\nWir bieten:\nUnser Angebot\n\n• Interessantes und abwechslungsreiches Aufgabengebiet\n\n• Den Ausbildungsanforderungen angepasst, arbeitest Du in der Langzeitpflege und in der Spitex\n\n• Ein attraktives, motiviertes Arbeitsumfeld\n\n• Gutes Arbeitsklima\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Dich eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\n​​​​​​​\n\nFür weitere Auskünfte stehen Dir Frau Sonja Schmidt, Tel. 081 861 12 24 und Frau Anita Noggler, Tel. 081 861 26 63, Bildungsverantwortliche Pflege CSEB, gerne zur Verfügung.\n\nWir freuen uns auf Deine schriftliche oder Online-Bewerbung mit allfälligen Schnupperbeurteilungen und Praktikumszeugnissen an:",
-      "descriptionByLocale": {
-        "it": "Dal 1° agosto 2027 offriamo compiti nell'area Chüra e Spitex: contenuto e durata della formazione L'assistente sanitario e sociale EBA (AGS) accompagna e si prende cura delle persone bisognose di aiuto. Ti supportano nell'affrontare la vita di tutti i giorni. La formazione dura due anni. Dopo aver superato l’esame di certificazione, viene rilasciato il certificato professionale federale EBA “Assistente per la sanità e gli affari sociali”. Requisiti: Profilo dei requisiti\n• Avere terminato la scuola dell'obbligo\n• Amate il contatto con le persone\n• Amate lavorare in squadra\n• Apprezzate orari di lavoro flessibili Offriamo: Cosa offriamo\n• Aree di responsabilità interessanti e diversificate\n• Adeguati alle esigenze formative, lavorate nell'assistenza a lungo termine e in Spitex\n• Un ambiente di lavoro attraente e motivato\n• Buon clima di lavoro Sotto l'egida del “Center da sandà Engiadina Bassa” (CSEB) / “Centro Salute Bassa Engadina”, importanti fornitori regionali nel campo della sanità e il benessere stanno seguendo un percorso comune. Nella regione del Parco Nazionale vi aspetta un ambiente meraviglioso con una vasta gamma di opportunità ricreative e sportive. ​​​​​​​ Per ulteriori informazioni rivolgersi alla Sig.ra Sonja Schmidt, tel. 081 861 12 24 e la signora Anita Noggler, tel. 081 861 26 63, responsabile della formazione del CSEB. Saremo lieti di ricevere la tua candidatura scritta o online con eventuali valutazioni di prova e certificati di stage per:",
-        "en": "We are offering tasks in the Chüra and Spitex area as of August 1, 2027: Training content and duration The Health and Social EBA (AGS) assistant accompanies and looks after people in need of help. They support you in coping with everyday life. The training lasts two years. After passing the certificate examination, the federal professional certificate EBA “Assistant for Health and Social Affairs” is issued. Requirements: Requirements profile\n• You have completed compulsory schooling\n• You enjoy dealing with people\n• You enjoy working in a team\n• You appreciate flexible working hours We offer: What we offer\n• Interesting and varied areas of responsibility\n• Adapted to the training requirements, you work in long-term care and in Spitex\n• An attractive, motivated working environment\n• Good working atmosphere Under the umbrella of “Center da sandà Engiadina Bassa” (CSEB) / “Health Center Lower Engadin”, important regional providers in the areas of health care and wellness are following a common path. A wonderful environment with a wide range of recreational and sporting opportunities awaits you in the national park region. ​​​​​​​ For further information, please contact Ms. Sonja Schmidt, Tel. 081 861 12 24, and Ms. Anita Noggler, Tel. 081 861 26 63, responsible for education at CSEB. We look forward to receiving your written or online application with any trial assessments and internship certificates to:",
-        "de": "Wir bieten im Bereich Chüra (stationär) und Spitex per 1. August 2028 eine\n\nAufgaben:\nAusbildungsinhalte und Dauer\n\nDie Assistentin oder der Assistent Gesundheit und Soziales EBA (AGS) begleitet und betreut hilfsbedürftige Menschen. Sie unterstützen sie bei der Bewältigung des Alltags.\n\nDie Ausbildung dauert zwei Jahre. Nach bestandener Attestprüfung wird das eidgenössische Berufsattestat EBA „Assistentin / Assistent Gesundheit und Soziales“ erteilt.\n\nAnforderungen:\nAnforderungsprofil\n\n• Du hast eine abgeschlossene obligatorische Schulzeit\n\n• Du hast Freude am Umgang mit Menschen\n\n• Du arbeitest gerne im Team\n\n• Du schätzt flexible Arbeitszeiten\n\nWir bieten:\nUnser Angebot\n\n• Interessantes und abwechslungsreiches Aufgabengebiet\n\n• Den Ausbildungsanforderungen angepasst, arbeitest Du in der Langzeitpflege und in der Spitex\n\n• Ein attraktives, motiviertes Arbeitsumfeld\n\n• Gutes Arbeitsklima\n\nUnter dem Dach «Center da sandà Engiadina Bassa» (CSEB) / «Gesundheitszentrum Unterengadin» gehen wichtige regionale Anbieter in den Bereichen Gesundheitsversorgung und Wellness einen gemeinsamen Weg. In der Nationalparkregion erwartet Dich eine wunderbare Umgebung mit vielseitigen Erholungs- und Sportmöglichkeiten.\n\n​​​​​​​\n\nFür weitere Auskünfte stehen Dir Frau Sonja Schmidt, Tel. 081 861 12 24 und Frau Anita Noggler, Tel. 081 861 26 63, Bildungsverantwortliche Pflege CSEB, gerne zur Verfügung.\n\nWir freuen uns auf Deine schriftliche oder Online-Bewerbung mit allfälligen Schnupperbeurteilungen und Praktikumszeugnissen an:",
-        "fr": "Nous proposons des missions dans le domaine de la Chüra et du Spitex à partir du 1er août 2027 : Contenu et durée de la formation L'assistante de l'ABE Sanitaire et Sociale (AGS) accompagne et prend en charge les personnes dans le besoin. Ils vous aident à faire face au quotidien. La formation dure deux ans. Après avoir réussi l'examen de certificat, le certificat professionnel fédéral EBA «Assistant aux affaires sanitaires et sociales» est délivré. Exigences : Profil d'exigences\n• Vous avez terminé l'école obligatoire\n• Vous aimez le contact avec les gens\n• Vous aimez travailler en équipe\n• Vous appréciez les horaires de travail flexibles Nous offrons : Ce que nous proposons\n• Des domaines de responsabilité intéressants et variés\n• Adapté aux exigences de formation, vous travaillez dans les soins de longue durée et au Spitex\n• Un environnement de travail attrayant et motivé\n• Bonne ambiance de travail Sous l'égide du « Centre da sandà Engiadina Bassa » (CSEB) / « Centre de santé Basse-Engadine », d'importants prestataires régionaux dans les domaines de la santé et du bien-être suivent un chemin commun. Un environnement merveilleux offrant une panoplie de possibilités récréatives et sportives vous attend dans la région du parc national. ​​​​​​​ Pour de plus amples informations, veuillez contacter Mme Sonja Schmidt, tél. 081 861 12 24, et Mme Anita Noggler, Tél. 081 861 26 63, responsable de l'enseignement au CSEB. Nous attendons avec impatience de recevoir votre candidature écrite ou en ligne accompagnée d'éventuelles évaluations d'essai et attestations de stage pour :"
-      },
-      "location": "Scuol",
-      "canton": "GR",
-      "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/4fd73428-f73e-6f49-2855-8204b00cbdc0",
-      "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.583Z",
-      "addressLocality": "Scuol",
-      "postalCode": "7550",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Formazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2025-11-12",
-      "postedDate": "2025-11-12",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.cseb.ch/application-process/d9c5a048-f665-4e64-a2c7-cdd8231bac77/4fd73428-f73e-6f49-2855-8204b00cbdc0",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "streetAddress": "Via da l'Ospidal 280",
-      "contactPerson": "Corsina Feuerstein Betschart",
-      "previousSlugs": [
-        "apprendista-assistente-sanita-e-sociale-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
-        "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
-        "apprenti-assistant-sante-et-social-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
-        "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-f570e823",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-daaadceb",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-06e51548",
-        "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-33e863cf",
-        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-9c380b3f",
-        "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-dfcafe2c",
-        "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-2d0c5c8b",
-        "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-7cbdb9f1",
-        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-6602a0ca",
-        "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-7dc2508b",
-        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-301ad591",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-18ed9be4",
-        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-d8c6c3be",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-9007edd1",
-        "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-96d12fd2",
-        "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-0cbce546",
-        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-5776eacc",
-        "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch",
-        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-f4d32d67",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-e069f609",
-        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-7dac25df",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-026aec3d",
-        "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-de75f72c",
-        "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-323228ec",
-        "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch-fe47adc0",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-048e21c4",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-c258c83f",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-72b280d5",
-        "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-bf2ef666",
-        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-c2ab929e",
-        "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-1fd898fc",
-        "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-6b1461c3",
-        "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-934b95cf",
-        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-0e3150f0",
-        "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-aa4a35db",
-        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-5f78c164",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-533b4405",
-        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-5a0d9850",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-29f372af",
-        "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-32f6653d",
-        "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-7aaea89b",
-        "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch-36dedb89",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-e8acc71e",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-24731542",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-b204e524",
-        "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-5d3e3da6",
-        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-f2476e6d",
-        "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-d883de56",
-        "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-279d60b9",
-        "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-118bfe71",
-        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-2fb43a45",
-        "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-2b22235f",
-        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-cab6c694",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-e7206ea4",
-        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-3c5556a1",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-09559484",
-        "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-96f80ce0",
-        "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-224613cc",
-        "spontanbewerbung-pflegeberufe-langzeitpflege-cseb-ch-0a5cabd2",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-e3ac3553",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-9f07f305",
-        "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-fca9ea85",
-        "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-3e99315d",
-        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-5ad34290",
-        "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-9e18d070",
-        "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-405ca553",
-        "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-06972db6",
-        "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-81a4882e",
-        "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-a8baaa59",
-        "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-2df3a9d5",
-        "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-65584a8e",
-        "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-279f709c"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprendista-assistente-sanita-e-sociale-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
-          "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch",
-          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-cseb-ch-f570e823",
-          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-daaadceb",
-          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-06e51548",
-          "spontanbewerbung-pflegeberufe-langzeitpflege-center-da-sanadad-engiadina-bassa-scuol-33e863cf",
-          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-9c380b3f",
-          "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-dfcafe2c",
-          "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-2d0c5c8b",
-          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-7cbdb9f1",
-          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-6602a0ca",
-          "psychologiepraktikant-in-clinica-curativa-60-100-center-da-sanadad-engiadina-bassa-scuol-7dc2508b",
-          "assistent-in-gesundheit-e-soziales-pflegehelfer-in-sozialbetreuer-in-cpo-50-100-center-da-sanadad-engiadina-301ad591",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-18ed9be4",
-          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-cseb-ch-d8c6c3be",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-da-sanadad-engiadina-9007edd1",
-          "spontaneous-application-for-nursing-professions-long-term-care-center-da-sanadad-engiadina-bassa-scuol-96d12fd2",
-          "candidature-spontanee-pour-les-professions-infirmieres-soins-a-long-terme-center-da-sanadad-engiadina-bassa-0cbce546",
-          "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol",
-          "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-5776eacc"
-        ],
-        "en": [
-          "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch"
-        ],
-        "de": [
-          "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-center-da-sanadad-engiadina-bassa-scuol"
-        ],
-        "fr": [
-          "apprenti-assistant-sante-et-social-eba-ags-center-da-sanadad-engiadina-bassa-scuol",
-          "lehrstelle-als-assistentin-assistent-gesundheit-und-soziales-eba-ags-cseb-ch"
-        ]
-      },
-      "firstSeenAt": "2026-04-13T10:23:37.991Z",
-      "salaryMin": 8900,
-      "salaryMax": 11900,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 8900,
-          "maxValue": 11900,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.583Z",
+      "validThrough": "2027-01-24T21:39:14.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2132,7 +2129,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/1ef3689c-79c6-eae7-139e-1ad10eb84ac7",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.581Z",
+      "crawledAt": "2026-12-25T21:39:14.193Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2282,7 +2279,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.581Z",
+      "validThrough": "2027-01-24T21:39:14.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2316,7 +2313,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/e9f51ab1-b60e-a609-9b43-ea1cde468af8",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.579Z",
+      "crawledAt": "2026-12-25T21:39:14.192Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2468,7 +2465,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.579Z",
+      "validThrough": "2027-01-24T21:39:14.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2502,7 +2499,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/9b888521-c84d-59c9-4222-e9cc2d551af6",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.577Z",
+      "crawledAt": "2026-12-25T21:39:14.191Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2656,7 +2653,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.577Z",
+      "validThrough": "2027-01-24T21:39:14.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2690,7 +2687,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/b572e71d-482e-bc3a-6aef-b24595f38cb4",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.575Z",
+      "crawledAt": "2026-12-25T21:39:14.190Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2843,7 +2840,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.575Z",
+      "validThrough": "2027-01-24T21:39:14.190Z",
       "validThroughSource": "last-observed-window"
     }
   ]

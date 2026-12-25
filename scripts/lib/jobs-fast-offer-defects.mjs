@@ -1,15 +1,25 @@
 /**
- * One defective offer (missing logo, moved route, failing render) must not stop
- * the fast lane for the others: it is deferred alone and retried with backoff.
- * Failures that touch many employers in the same run stay fail-closed.
+ * One defective offer (missing logo, failing render) must not stop the fast lane
+ * for the others: it is deferred alone and retried with backoff. Failures that
+ * touch many employers in the same run stay fail-closed. An offer that only
+ * waits (new address not published yet) is held the same way but is no defect.
  */
 
 /**
  * Declared systemic threshold: a run with defective offers from more employers
  * than this publishes nothing. Employers, not offers: one missing logo hits every
- * offer of that employer, and a single employer can fill half a batch.
+ * offer of that employer, and a single employer can fill half a batch. The limit
+ * holds for a batch of 50 offers and grows with it: at a fixed 3, the usual few
+ * defects of a larger batch would look systemic, and the next run would pick the
+ * same batch again. So in a batch of 200, 4 to 12 defective employers are held and
+ * the rest is published, where a batch of 50 would stop.
  */
 export const MAX_DEFECTIVE_EMPLOYERS_PER_RUN = 3;
+const DEFECT_LIMIT_BATCH = 50;
+
+export function defectiveEmployerLimit(batchSize) {
+  return Math.ceil((MAX_DEFECTIVE_EMPLOYERS_PER_RUN * Math.max(batchSize, DEFECT_LIMIT_BATCH)) / DEFECT_LIMIT_BATCH);
+}
 /** Waits after each failure: 1h, 2h, 4h, 8h, 16h, then one retry a day. */
 export const OFFER_RETRY_BASE_MS = 3_600_000;
 export const OFFER_BACKOFF_STEPS = 5;
@@ -56,11 +66,14 @@ export function splitHeldOffers(candidates, holds, now, hashFor) {
 /**
  * Collects the defects of one run. A defect is saved as soon as it is found, also
  * if the run fails later: otherwise the next run would pick the same batch and
- * fail the same way. A systemic run saves nothing and undoes what it saved: a
- * missing logo folder must not put healthy offers on hold.
+ * fail the same way. A systemic run saves no defect and undoes those it saved: a
+ * missing logo folder must not put healthy offers on hold. `heldIds` are the
+ * offers whose hold was written.
  */
-export function createOfferDefects({ employerForId, save, undo }) {
+export function createOfferDefects({ employerForId, save, undo, batchSize = 0 }) {
+  const employerLimit = defectiveEmployerLimit(batchSize);
   const reasons = new Map();
+  const heldIds = new Set();
   let saved = [];
   const quietly = async (action) => {
     try {
@@ -69,15 +82,34 @@ export function createOfferDefects({ employerForId, save, undo }) {
       console.error(`[jobs-fast] defective offer holds NOT updated: ${error?.message || error}`);
     }
   };
+  const hold = (entries) => quietly(async () => {
+    await save(entries);
+    for (const { id } of entries) heldIds.add(id);
+  });
   const undoSaved = async (why) => {
     const ids = saved;
     saved = [];
     if (ids.length === 0) return;
     await quietly(() => undo(ids));
+    for (const id of ids) heldIds.delete(id);
     console.warn(`[jobs-fast] undone holds=${ids.length} reason=${why}`);
   };
   return {
+    heldIds,
     undoSaved,
+    /**
+     * Offers that are fine but cannot be published yet. Each waits with the same
+     * backoff as a defect, does not count towards the employer limit and keeps
+     * its wait if the run turns systemic.
+     */
+    async postpone(waiting, stage) {
+      const entries = [...waiting].map(([id, detail]) => ({ id, reason: `${stage}: ${detail}` }));
+      if (entries.length === 0) return;
+      for (const [id, detail] of waiting)
+        console.warn(`[jobs-fast] waiting offer id=${id} reason=${stage} detail=${detail}`);
+      console.warn(`[jobs-fast] waiting offers=${entries.length} reason=${stage}`);
+      await hold(entries);
+    },
     async defer(defects, stage, errorProps = {}) {
       const entries = [];
       for (const [id, detail] of defects) {
@@ -88,15 +120,15 @@ export function createOfferDefects({ employerForId, save, undo }) {
       }
       if (entries.length === 0) return;
       const employers = new Set([...reasons.keys()].map((id) => employerForId(id)));
-      if (employers.size > MAX_DEFECTIVE_EMPLOYERS_PER_RUN) {
+      if (employers.size > employerLimit) {
         await undoSaved("systemic-failure");
         throw Object.assign(new Error(
-          `[jobs-fast] systemic failure: ${reasons.size} defective offers from ${employers.size} employers (limit ${MAX_DEFECTIVE_EMPLOYERS_PER_RUN}): ${[...reasons.values()].slice(0, 8).join("; ")}`,
+          `[jobs-fast] systemic failure: ${reasons.size} defective offers from ${employers.size} employers (limit ${employerLimit}): ${[...reasons.values()].slice(0, 8).join("; ")}`,
         ), errorProps);
       }
       // Counted before the write: a failed write may still have been applied.
       saved.push(...entries.map(({ id }) => id));
-      await quietly(() => save(entries));
+      await hold(entries);
     },
   };
 }

@@ -1,7 +1,7 @@
 {
   "key": "csl-immobilien-ag",
   "label": "CSL Immobilien AG",
-  "generatedAt": "2026-12-24T11:06:24.891Z",
+  "generatedAt": "2026-12-25T22:27:17.734Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -39,16 +39,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 11905,
-  "avgDurationMs": 11905,
+  "unchangedCount": 1,
+  "durationMs": 11543,
+  "avgDurationMs": 11543,
   "durationHistory": [
-    11905
+    11543
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "csl-immobilien-ag-321088b388a5",
       "slug": "responsabile-it-cdo-m-w-d-100-csl-immobilien-ag-zurich",
@@ -61,7 +63,7 @@
       "url": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/5219fa3e-4986-cce5-0ea1-7900b1d7a7c0?jp=ABACUS",
       "source": "CSL Immobilien AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:06:15.667Z",
+      "crawledAt": "2026-12-25T22:27:08.743Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -84,7 +86,7 @@
       "salaryMax": 209500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:06:15.667Z",
+      "validThrough": "2027-03-18T22:27:08.743Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -95,7 +97,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

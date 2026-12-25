@@ -1,21 +1,23 @@
 {
   "key": "board-international",
   "label": "board",
-  "generatedAt": "2026-12-24T11:09:17.931Z",
+  "generatedAt": "2026-12-25T22:51:36.772Z",
   "total": 3,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": false,
   "newCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 3479,
-  "avgDurationMs": 3479,
+  "unchangedCount": 3,
+  "durationMs": 2212,
+  "avgDurationMs": 2212,
   "durationHistory": [
-    3479
+    2212
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Cloud Architect",
       "slug": "cloud-architetto-board-international-chiasso-ticino-switzerland",
@@ -46,7 +48,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6830",
-      "crawledAt": "2026-12-24T11:09:17.625Z",
+      "crawledAt": "2026-12-25T22:51:36.578Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
@@ -94,7 +96,7 @@
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-24T11:09:17.625Z",
+      "crawledAt": "2026-12-25T22:51:36.578Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/ip3ojxtnya/senior-genai-engineer",
       "_qualityScore": 99,
@@ -139,7 +141,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-02T21:49:51.090Z",
-      "crawledAt": "2026-12-24T11:09:17.625Z",
+      "crawledAt": "2026-12-25T22:51:36.578Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/agso9lcexd/senior-software-engineer",
       "_qualityScore": 99,
@@ -151,7 +153,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

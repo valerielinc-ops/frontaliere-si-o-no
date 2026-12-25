@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "kind": "job",
+  "slotDay": "2026-12-24",
+  "builtAt": "2026-12-25T08:33:44.520Z",
+  "script": {
+    "version": 1,
+    "id": "job-2026-12-24",
+    "kind": "job",
+    "day": "2026-12-24",
+    "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/cuoco-grotto-pedemonte-verscio-e5d01db0/",
+    "sourceLabel": "frontaliereticino.ch · offerte di lavoro",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Quali offerte di lavoro sono più viste ieri? Ecco la classifica delle offerte.",
+        "show": {
+          "kicker": "LAVORO IN SVIZZERA",
+          "title": "Quali offerte di lavoro sono più viste ieri?"
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Il conto alla rovescia, dal quinto posto. Quinto: ausiliario logistica, a Castel San Pietro. Quarto: impiegato di pulizie, a Lugano. Terzo: ausiliario logistica, a Manno. Secondo: impiegato di ristorazione, a Orselina. Primo: cuoco, a Verscio.",
+        "show": {
+          "title": "Le più viste di ieri",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Cuoco",
+              "subtitle": "Grotto Pedemonte · Verscio"
+            },
+            {
+              "rank": 2,
+              "title": "Impiegato di ristorazione",
+              "subtitle": "Hotel Stella · Orselina"
+            },
+            {
+              "rank": 3,
+              "title": "Ausiliario logistica",
+              "subtitle": "JOB Ticino · Manno"
+            },
+            {
+              "rank": 4,
+              "title": "Impiegato di pulizie",
+              "subtitle": "Flexsis SA, succursale di Lugano"
+            },
+            {
+              "rank": 5,
+              "title": "Ausiliario logistica",
+              "subtitle": "Flexsis · Castel San Pietro"
+            }
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "In cima c'è questo annuncio. Al primo posto, Grotto Pedemonte, a Verscio: cerca un cuoco. È il più visto ieri. Guarda bene i requisiti prima di candidarti.",
+        "show": {
+          "title": "Cuoco",
+          "lines": [
+            "Grotto Pedemonte",
+            "a Verscio"
+          ],
+          "stamp": "1° posto"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Il primo posto ha avuto 16 visite ieri.",
+        "show": {
+          "label": "Visite ieri al primo posto",
+          "value": 16,
+          "unit": "visite"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Salvalo e segui il profilo per le nuove offerte di lavoro.",
+        "show": {
+          "text": "Ogni giorno le offerte più viste"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, ecco il podio da ricordare.",
+        "show": {
+          "title": "Il podio",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Cuoco"
+            },
+            {
+              "badge": "2",
+              "text": "Impiegato di ristorazione"
+            },
+            {
+              "badge": "3",
+              "text": "Ausiliario logistica"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi cerca lavoro. Trovi le offerte sul sito. Il link è in bio.",
+        "show": {
+          "question": "Mandalo a chi cerca lavoro",
+          "cta": "Tutte le offerte: link in bio"
+        }
+      }
+    ],
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "hashtags": [
+      "#frontalieri",
+      "#ticino",
+      "#offertedilavoro"
+    ],
+    "summary": "Le 5 offerte di lavoro più viste ieri."
+  },
+  "ledgerItems": [
+    {
+      "id": "cuoco-grotto-pedemonte-verscio-e5d01db0",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/cuoco-grotto-pedemonte-verscio-e5d01db0/",
+      "views": 16
+    },
+    {
+      "id": "impiegato-di-ristorazione-hotel-stella-orselina-d52223d1",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/impiegato-di-ristorazione-hotel-stella-orselina-d52223d1/",
+      "views": 16
+    },
+    {
+      "id": "ausiliario-logistica-job-ticino-sa-manno-4d687199",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/ausiliario-logistica-job-ticino-sa-manno-4d687199/",
+      "views": 15
+    },
+    {
+      "id": "impiegato-di-pulizie-flexsis-sa-succursale-di-lugano-lugano-088f60bc",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/impiegato-di-pulizie-flexsis-sa-succursale-di-lugano-lugano-088f60bc/",
+      "views": 15
+    },
+    {
+      "id": "ausiliario-logistica-flexsis-sa-castel-san-pietro-2310132e",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/ausiliario-logistica-flexsis-sa-castel-san-pietro-2310132e/",
+      "views": 14
+    }
+  ],
+  "lines": [
+    "1. Cuoco — Grotto Pedemonte",
+    "2. Impiegato di ristorazione — Hotel Stella",
+    "3. Ausiliario logistica — JOB Ticino",
+    "4. Impiegato di pulizie — Flexsis SA, succursale di Lugano",
+    "5. Ausiliario logistica — Flexsis"
+  ],
+  "video": {
+    "bytes": 11693378,
+    "sha256": "44df74f7ed9c54b3083757aab5c6caa538f0a3bde30572384dd09c386e2d0710",
+    "durationMs": 50066,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "jobs",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "theme": "attuale",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-24.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-24-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-24.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-24-0.jpg"
+    }
+  }
+}

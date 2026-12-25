@@ -416,6 +416,7 @@ const SPEC_FETCH_METADATA_KEYS = [
   'freeTextRejectedReasons',
   'freeTextContractVersion',
   'listingCompletion',
+  'listedVacancyUrls',
 ];
 
 /**
@@ -741,7 +742,8 @@ function declaredOfferLocation(record = {}) {
 
 function rowNeedsOfficialEmployerLocation(row = {}) {
   const decision = resolveDetailOrListingSwissGeography({}, row);
-  return !decision.geography && !decision.explicitlyForeign && !decision.hasDeclaredLocation;
+  return !decision.geography && !decision.explicitlyForeign
+    && (!decision.hasDeclaredLocation || decision.declaredMacroRegion === true);
 }
 
 function officialEmployerSeedUrls(domain = '') {
@@ -1730,6 +1732,10 @@ export function normalizeSpecPagination(spec) {
     : [];
   const selfNextIsTerminal = raw.selfNextIsTerminal === true;
   const countDuplicateRowsForCoverage = raw.countDuplicateRowsForCoverage === true;
+  const nextHrefAttribute = /^data-[a-z-]+$/.test(String(raw.nextHrefAttribute || ''))
+    ? raw.nextHrefAttribute
+    : '';
+  const pageUrlTemplate = String(raw.pageUrlTemplate || '').includes('{page}') ? String(raw.pageUrlTemplate) : '';
   return {
     maxPages,
     minCoverage,
@@ -1741,6 +1747,8 @@ export function normalizeSpecPagination(spec) {
     pageStateParams,
     selfNextIsTerminal,
     countDuplicateRowsForCoverage,
+    nextHrefAttribute,
+    pageUrlTemplate,
   };
 }
 
@@ -1923,7 +1931,48 @@ export function findNextListingPageUrl(html, pageUrl, pagination) {
     if (samePageFragment) continue;
     return next.href;
   }
-  return findNumberedNextListingPageUrl(html, current.href, pagination);
+  return findDeclaredNextListingPageUrl(html, current, pagination)
+    || findCountedNextListingPageUrl(html, current, pagination)
+    || findNumberedNextListingPageUrl(html, current.href, pagination);
+}
+
+/**
+ * The next address of a load-more listing that links no page: the source
+ * declares how many there are (`declaredPageCountPattern`) and answers on
+ * addresses built from the number (`pagination.pageUrlTemplate`).
+ */
+function findCountedNextListingPageUrl(html, current, pagination) {
+  if (!pagination?.pageUrlTemplate) return null;
+  const [prefix, suffix] = pagination.pageUrlTemplate.split('{page}');
+  const inside = current.href.startsWith(prefix) && current.href.endsWith(suffix)
+    ? current.href.slice(prefix.length, current.href.length - suffix.length)
+    : '';
+  const page = /^\d+$/.test(inside) ? Number(inside) : 1;
+  const total = readDeclaredListingPageCount(html, pagination);
+  if (total === null || page >= total) return null;
+  const next = new URL(pagination.pageUrlTemplate.replace('{page}', String(page + 1)), current);
+  return next.origin === current.origin ? next.href : null;
+}
+
+/**
+ * The next address a source keeps in a `data-` attribute instead of a link
+ * (`pagination.nextHrefAttribute`, Umantis tables). Their last page still
+ * declares one, which leads back to the first: the listing ends once the rows
+ * shown reach the table's `TableTotalLines` (absent on page one).
+ */
+function findDeclaredNextListingPageUrl(html, current, pagination) {
+  if (!pagination?.nextHrefAttribute) return null;
+  const shown = Number(/\bdata-pagination-to\s*=\s*"(\d+)"/i.exec(String(html || ''))?.[1]);
+  const total = Number(/\bTableTotalLines&quot;:&quot;(\d+)/.exec(String(html || ''))?.[1]);
+  if (shown >= total) return null;
+  const target = new RegExp(`\\b${pagination.nextHrefAttribute}\\s*=\\s*"([^"]+)"`, 'i')
+    .exec(String(html || ''))?.[1];
+  if (!target) return null;
+  let next;
+  try { next = new URL(target.replace(/&amp;/g, '&'), current); } catch { return null; }
+  if (next.origin !== current.origin) return null;
+  next.hash = '';
+  return next.href === current.href ? null : next.href;
 }
 
 /**
@@ -2720,6 +2769,13 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
             + `ha ${pageCoverageRows} righe source ma nessun URL distinto nuovo`,
           ), bySlug.size);
         }
+        // An address built from a page number can answer with an earlier page
+        // again: the walk stops there, and the part read is not the listing.
+        if (pagination.pageUrlTemplate && pageDistinctRows === 0) {
+          throw markSpecListingFailure(new Error(
+            `[prospector:${spec.companyKey}] listing troncata: la pagina ${pageUrl} non porta nessun URL nuovo`,
+          ), bySlug.size);
+        }
         html = body;
         currentPageCandidateCount = nextCandidates.length;
         nextUrl = findNextListingPageUrl(body, pageUrl, pagination);
@@ -3026,10 +3082,14 @@ export async function runSpecInProduction(spec, runtime = {}) {
       };
       let sourceBackedLocationCount = 0;
       const geographyDropReasons = {};
+      // Rows placed abroad are the source saying «not ours»; every other listed
+      // row is still open, whether or not this run can publish it.
+      const listedVacancyUrls = [];
       const safeRows = rows.flatMap((row) => {
         const decision = resolveDetailOrListingSwissGeography({}, row, {
           officialEmployerSiteLocation,
         });
+        if (!decision.explicitlyForeign && row.url) listedVacancyUrls.push(row.url);
         const fields = geographyFieldsForDecision(
           decision,
           {
@@ -3115,6 +3175,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
         fetchReceipt: completedReceipt,
         detailDrop: observation.detailDrop,
         discoveredCount: rows.length,
+        listedVacancyUrls,
         expectedFilterCount: observation.expectedFilterCount,
         expectedFilters: observation.expectedFilters,
         ...(detailPagesByUrl ? { observedDetailsByUrl: detailPagesByUrl } : {}),
@@ -3168,6 +3229,9 @@ export async function runSpecInProduction(spec, runtime = {}) {
     let titleDrops = 0;
     let sourceBackedLocationCount = 0;
     const geographyDropReasons = {};
+    // Listed rows the source itself disowns: a page gone (404/410), a place
+    // abroad, another employer. Every other listed row is still open.
+    const disownedRows = new Set();
     let next = 0;
     const worker = async () => {
       while (next < rows.length) {
@@ -3232,6 +3296,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
           // detail discriminator when the detail response omits that evidence.
           const detailCandidate = { ...detail };
           const tenantIdentity = detailCandidateIdentityState(spec, detailCandidate, row, decision);
+          if (tenantIdentity === 'mismatch' || decision.explicitlyForeign) disownedRows.add(row);
           if (tenantIdentity !== 'matched') {
             if (tenantIdentity === 'mismatch') detailTenantMismatches++;
             else detailTenantMissing++;
@@ -3310,6 +3375,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
           });
         } catch (err) {
           if (err?.antiBotExhausted) detailAntiBotFailures++;
+          if ((err?.status === 404 || err?.status === 410) && !err?.antiBotExhausted) disownedRows.add(row);
           // Some indexes keep withdrawn vacancy URLs in their listing for a
           // while. A definitive 404 is an expected source filter only when the
           // spec explicitly declares that contract; all other detail failures
@@ -3520,6 +3586,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
     }
     const output = copySpecFetchMetadata(outputRows, rows);
     copySpecFetchMetadata(output, {
+      listedVacancyUrls: rows.filter((row) => !disownedRows.has(row)).map((row) => row.url).filter(Boolean),
       fetchReceipt: completedReceipt,
       detailDrop,
       discoveredCount: rows.length,

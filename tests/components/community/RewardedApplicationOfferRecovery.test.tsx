@@ -494,3 +494,114 @@ describe('RewardedApplicationOffer — Funding Choices still loading', () => {
     ]);
   });
 });
+
+describe('RewardedApplicationOffer — a release of this session already ran out', () => {
+  type Options = {
+    onReleased?: () => void;
+    onAppearTimeout?: (info: { elapsedMs: number }) => unknown;
+    onShown?: (info: { shownMs: number; root: string }) => void;
+  };
+  const release = () => mocks.releaseHeldOfferwall.mock.calls[0][0] as Options;
+
+  /** A click whose released Offerwall ends in its appear timeout. */
+  const timedOutRelease = () => {
+    mocks.status = 'held';
+    consent('granted');
+    const view = render(<RewardedApplicationOffer {...props()} />);
+    act(() => {
+      release().onAppearTimeout?.({ elapsedMs: 6000 });
+    });
+    return view;
+  };
+
+  const nextClick = (status: typeof mocks.status, jobId = 'job-1') => {
+    mocks.status = status;
+    consent('granted');
+    const p = { ...props(), jobId };
+    render(<RewardedApplicationOffer {...p} />);
+    return p;
+  };
+
+  it('sends the next click on the released page to the employer instead of reloading', () => {
+    timedOutRelease().unmount();
+    mocks.trackAssistedApplicationEvent.mockClear();
+    const p = nextClick('released');
+
+    expect(p.onReload).not.toHaveBeenCalled();
+    expect(p.onUnavailable).toHaveBeenCalledExactlyOnceWith('offerwall_timed_out_before');
+    expect(tracked('rewarded_offerwall_reload')).toEqual([]);
+    expect(tracked('rewarded_offerwall_not_shown')).toEqual([
+      expect.objectContaining({ reason: 'already_released' }),
+    ]);
+    expect(takeOfferwallResume('job-1')).toBeNull();
+  });
+
+  it('reloads as before for another job', () => {
+    timedOutRelease().unmount();
+    const p = nextClick('released', 'job-2');
+
+    expect(p.onReload).toHaveBeenCalledTimes(1);
+    expect(p.onUnavailable).not.toHaveBeenCalled();
+  });
+
+  it.each([[9, 0], [11, 1]])('keeps the memory for ten minutes (%i min later: %i reload)', (minutes, reloads) => {
+    vi.useFakeTimers();
+    timedOutRelease().unmount();
+    vi.advanceTimersByTime(minutes * 60_000);
+
+    expect(nextClick('released').onReload).toHaveBeenCalledTimes(reloads);
+  });
+
+  it('still reloads for the other causes', () => {
+    timedOutRelease().unmount();
+    const p = nextClick('off_board');
+
+    expect(p.onReload).toHaveBeenCalledTimes(1);
+    expect(p.onUnavailable).not.toHaveBeenCalled();
+  });
+
+  it('forgets the timeout once an Offerwall comes on screen after all', () => {
+    const view = timedOutRelease();
+    act(() => {
+      release().onShown?.({ shownMs: 6500, root: 'fc-message-root' });
+    });
+    view.unmount();
+
+    expect(nextClick('released').onReload).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps reloading when session storage cannot be read', () => {
+    const real = window.sessionStorage;
+    const unreadable = {
+      getItem: (key: string) => {
+        if (key.includes('timed_out')) throw new DOMException('denied', 'SecurityError');
+        return real.getItem(key);
+      },
+      setItem: (key: string, value: string) => real.setItem(key, value),
+      removeItem: (key: string) => real.removeItem(key),
+    } as unknown as Storage;
+    Object.defineProperty(window, 'sessionStorage', { value: unreadable, configurable: true });
+    try {
+      expect(nextClick('released').onReload).toHaveBeenCalledTimes(1);
+    } finally {
+      Object.defineProperty(window, 'sessionStorage', { value: real, configurable: true });
+    }
+  });
+});
+
+describe('RewardedApplicationOffer — AdSense automatic video', () => {
+  type AdSenseWindow = Window & { google_reactive_ads_global_state?: { wasAutoRewardedContentGateShown?: boolean } };
+
+  afterEach(() => {
+    delete (window as AdSenseWindow).google_reactive_ads_global_state;
+  });
+
+  it.each([[false, 0], [true, 1]] as const)('reports on the Offerwall events whether it was shown (%s)', (shown, expected) => {
+    if (shown) (window as AdSenseWindow).google_reactive_ads_global_state = { wasAutoRewardedContentGateShown: true };
+    mocks.status = 'held';
+    consent('granted');
+    render(<RewardedApplicationOffer {...props()} />);
+
+    expect(tracked('rewarded_offerwall_released')).toEqual([expect.objectContaining({ auto_rewarded_shown: expected })]);
+  });
+});

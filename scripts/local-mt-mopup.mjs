@@ -59,6 +59,17 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import { descriptionSlotDefect, getRetranslationLocales } from './lib/translation-incomplete.mjs';
+import { functionWordLanguage } from './lib/function-word-language.mjs';
+import { languageRefreshSlots } from './lib/translation-language-refresh.mjs';
+import {
+  REFRESH_TEXT_REJECTIONS,
+  clearRefreshAttempt,
+  pruneRefreshAttempts,
+  recordRefreshAttempt,
+  refreshAttemptState,
+  refreshWorkerFailures,
+  storedRefreshAttempts,
+} from './lib/language-refresh-attempts.mjs';
 import { hasMojibake, repairMojibakeText } from './lib/repair-mojibake.mjs';
 import { isIncomplete, reconcileRetranslationState } from './relocalize-pending-jobs.mjs';
 import {
@@ -274,6 +285,7 @@ function readNegativeCache() {
   return {
     version: NEGATIVE_CACHE_VERSION,
     entries: value.entries && typeof value.entries === 'object' ? value.entries : {},
+    ...storedRefreshAttempts(value),
   };
 }
 
@@ -691,6 +703,71 @@ export function orderMopupRequestsTitleFirst(
   return [...sourceCopyDescriptions, ...titles, ...overwriteTitles, ...others];
 }
 
+/** Wrong-language bodies retranslated per pass (LOCAL_MT_LANGUAGE_REFRESH_MAX_SLOTS). */
+const LANGUAGE_REFRESH_MAX_SLOTS = Number(process.env.LOCAL_MT_LANGUAGE_REFRESH_MAX_SLOTS ?? 60);
+
+/**
+ * The requests of the language refresh, most read jobs first, registered in
+ * `targets`. A slot the main queue already holds is not asked twice.
+ */
+export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets, negativeCache, now, nextId = 0, allSlicesSeen = false }) {
+  const taken = new Set([...targets.values()]
+    .map((target) => `${target.file}#${target.jobIdx}#${target.locale}#${target.field}`));
+  const byJob = new Map(candidates.map((candidate) => [candidate.job, candidate]));
+  const ordered = maxSlots > 0
+    ? orderMopupJobsByTraffic(candidates.map((candidate) => candidate.job), popularity, candidates.length).selected
+    : [];
+  const slotKey = (job, { locale, field, sourceLang }) => {
+    const view = { ...job, sourceLang };
+    const source = mopupSourceText(view, field, MIN_DESC_CHARS);
+    const negativeCacheKey = negativeMopupCacheKey({
+      text: prepareArgosRequestText(source, sourceLang, field),
+      from: sourceLang,
+      to: locale,
+      field,
+      existing: String(job.descriptionByLocale?.[locale] || '').trim(),
+    });
+    return { view, source, negativeCacheKey };
+  };
+  // A count that matches no slot belongs to nothing any more, but only when
+  // `candidates` covers every slice: a slice left unread keeps its counts.
+  const pruned = allSlicesSeen && negativeCache?.attempts
+    ? pruneRefreshAttempts(negativeCache, new Set(candidates.flatMap(
+      ({ job, slots }) => slots.map((slot) => slotKey(job, slot).negativeCacheKey),
+    )))
+    : 0;
+  const requests = [];
+  const jobs = [];
+  let id = nextId;
+  let deferred = maxSlots > 0 ? 0 : candidates.reduce((sum, candidate) => sum + candidate.slots.length, 0);
+  let waiting = 0;
+  let exhausted = 0;
+  for (const job of ordered) {
+    const { file, jobIdx, slots } = byJob.get(job);
+    for (const { locale, field, sourceLang } of slots) {
+      if (taken.has(`${file}#${jobIdx}#${locale}#${field}`)) continue;
+      const { view, source, negativeCacheKey } = slotKey(job, { locale, field, sourceLang });
+      const attempts = refreshAttemptState(negativeCache, negativeCacheKey, now);
+      if (attempts === 'exhausted') { exhausted += 1; continue; }
+      if (attempts === 'waiting') { waiting += 1; continue; }
+      if (negativeCacheHas(negativeCache, negativeCacheKey, now)) continue;
+      if (requests.length >= maxSlots) {
+        deferred += 1;
+        continue;
+      }
+      const requestId = `r${id++}`;
+      const { request, protectedTokens } = buildMopupRequest({ id: requestId, text: source, from: sourceLang, to: locale, field });
+      requests.push(request);
+      targets.set(requestId, {
+        file, jobIdx, job: view, locale, field, request, protectedTokens, negativeCacheKey,
+        overwrite: false, sourceCopyDescription: false, languageRefresh: true, refreshSourceLang: sourceLang,
+      });
+      jobs.push({ file, jobIdx });
+    }
+  }
+  return { requests, jobs, deferred, waiting, exhausted, pruned };
+}
+
 /**
  * Quanta della coorte fresca (<24h) la corsia freschezza vede davvero.
  *
@@ -955,6 +1032,18 @@ export function recordOverwriteRollback(runStartMs, status, markerPath = ROLLBAC
   }
 }
 
+/** A replacement this much shorter than its source has lost part of the ad. */
+const REFRESH_MIN_LENGTH_RATIO = 0.6;
+
+function languageRefreshDefect({ job, locale, incoming, sourceText }) {
+  if (functionWordLanguage(incoming) !== locale) return 'wrong-language';
+  if (incoming.length < REFRESH_MIN_LENGTH_RATIO * sourceText.length) return 'truncated';
+  return descriptionSlotDefect({
+    ...job,
+    descriptionByLocale: { ...job.descriptionByLocale, [locale]: incoming },
+  }, locale);
+}
+
 /**
  * The structural half of the write guard: empty-raw → finalize-empty →
  * source-copy → existing-good → language arm. It answers "is this candidate
@@ -972,6 +1061,7 @@ export function classifyMopupStructure({
   rawText,
   protectedTokens = [],
   langAware = true,
+  languageRefresh = false,
 }) {
   const srcLang = mopupSourceLang(job, field);
   const bag = field === 'title' ? 'titleByLocale' : 'descriptionByLocale';
@@ -1012,6 +1102,18 @@ export function classifyMopupStructure({
 
   if (field === 'description' && normalizedSourceTexts.some((source) => isStructureFlattenedCopy(source, incoming))) {
     return { ...base, incoming, decision: 'skip:structure-flattened' };
+  }
+
+  // LANGUAGE REFRESH (lib/translation-language-refresh.mjs): a published body,
+  // long enough and not a copy, written in another language. It goes only when
+  // the candidate reads as the target language and would not be queued again.
+  if (languageRefresh) {
+    const found = functionWordLanguage(existing);
+    if (!found || found === locale) return { ...base, incoming, decision: 'skip:existing-good' };
+    const defect = languageRefreshDefect({ job, locale, incoming, sourceText: normalizedSourceText });
+    return defect
+      ? { ...base, incoming, decision: 'skip:candidate-incomplete', reason: defect, languageDriven: true }
+      : { ...base, incoming, decision: 'write', reason: 'function-words', languageDriven: true };
   }
 
   // Don't overwrite an already-good translation (one that isn't a source copy
@@ -1386,6 +1488,7 @@ export async function rescueMopupRejects({
       field: target.field,
       rawText,
       protectedTokens: target.protectedTokens,
+      languageRefresh: target.languageRefresh === true,
     });
     decisionTally[opus.decision] = (decisionTally[opus.decision] || 0) + 1;
     attempted++;
@@ -1604,6 +1707,8 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   const candidates = []; // { file, jobIdx, job, slots }
   let scannedJobs = 0;
   let unsupportedSourceFallbacks = 0;
+  const refreshCandidates = []; // published bodies in the wrong language
+  let unreadSlices = 0;
   // Misura la copertura della coorte <24h nella scansione che stiamo gia'
   // facendo — la corsia freschezza ordina `candidates`, non la coda pending
   // (issue #7362). Stesso `now` per tutta la passata, cosi' la finestra non
@@ -1613,7 +1718,10 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   for (const file of sliceFiles) {
     const filePath = path.join(BY_CRAWLER_DIR, file);
     const data = readJson(filePath);
-    if (!data || !Array.isArray(data.jobs)) continue;
+    if (!data || !Array.isArray(data.jobs)) {
+      unreadSlices += 1;
+      continue;
+    }
 
     // Argos has no Romansh model and the Codex title lane historically only
     // admitted non-empty slots. Apply only the reviewed source-title mappings
@@ -1633,6 +1741,8 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     for (let jobIdx = 0; jobIdx < data.jobs.length; jobIdx++) {
       scannedJobs++;
       const job = data.jobs[jobIdx];
+      const refresh = languageRefreshSlots(job);
+      if (refresh.length > 0) refreshCandidates.push({ file, jobIdx, job, slots: refresh });
       if (!needsWork(job)) {
         freshMeter.observe(job, { inScope: false });
         continue;
@@ -1763,6 +1873,27 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     }
   }
 
+  // Published bodies in the wrong language: after every new or incomplete ad,
+  // on their own small budget. Each write replaces a served text, so they
+  // follow the overwrite switch, the run rollback and the semantic cap.
+  const refresh = queueLanguageRefresh({
+    candidates: refreshCandidates,
+    popularity,
+    maxSlots: rollout.overwritesEnabled && !earlierRollback ? LANGUAGE_REFRESH_MAX_SLOTS : 0,
+    targets,
+    negativeCache,
+    now: negativeCacheNow,
+    nextId,
+    allSlicesSeen: unreadSlices === 0,
+  });
+  requests.push(...refresh.requests);
+  if (refresh.pruned > 0) negativeCacheChanged = true;
+  for (const { file, jobIdx } of refresh.jobs) {
+    const key = `${file}#${jobIdx}`;
+    if (!jobSeen.has(key)) { jobSeen.add(key); jobsInScope.push({ file, jobIdx }); }
+  }
+  console.log(`   🌐 Language refresh: ${refreshCandidates.length} job(s) with a body in the wrong language · ${refresh.requests.length} slot(s) queued last, ${refresh.deferred} for a later pass, ${refresh.waiting} waiting for a retry, ${refresh.exhausted} given up after repeated failures.`);
+
   console.log(`📊 [local-mt] Scanned ${scannedJobs} jobs across ${sliceFiles.length} slices · ${candidates.length} candidates in the queue.`);
   if (unsupportedSourceFallbacks > 0) {
     console.log(`   🧩 ${unsupportedSourceFallbacks} unsupported-source title slot(s) repaired from reviewed mappings.`);
@@ -1787,6 +1918,8 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   // (see orderMopupRequestsTitleFirst): the worker is FIFO and a timeout kill
   // keeps only completed requests. Overwrite titles go after the fills and
   // repairs of empty or broken slots.
+  // The language refresh was appended to `requests` after every other one and is
+  // a plain description, so it stays at the end of the last group.
   const orderedRequests = orderMopupRequestsTitleFirst(
     requests,
     (r) => targets.get(r.id)?.field,
@@ -1845,6 +1978,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
 
   // Parse JSONL responses.
   const results = new Map(); // id -> translated text
+  const answered = new Set();
   let okCount = 0;
   let errCount = 0;
   for (const line of (proc.stdout || '').split('\n')) {
@@ -1852,6 +1986,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     if (!trimmed) continue;
     let res;
     try { res = JSON.parse(trimmed); } catch { continue; }
+    if (res?.id) answered.add(res.id);
     if (res && res.id && typeof res.text === 'string' && res.text.trim()) {
       results.set(res.id, res.text);
       okCount++;
@@ -1864,6 +1999,21 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   // translations this step still exits 0 and leaves the slices untouched, so the
   // run would stay green. Record the verdict inputs for the job's final step.
   recordOutcome({ requests: requests.length, ok: okCount, failed: errCount, reason: timedOut ? 'timeout' : 'completed' });
+
+  // A refresh slot that failed on its own text costs it one of its attempts.
+  // Output cut by the buffer limit says nothing about any single text.
+  if (!bufOverflow) {
+    for (const { id, reason } of refreshWorkerFailures({
+      requests: orderedRequests,
+      answered,
+      translated: new Set(results.keys()),
+      timedOut,
+      isRefresh: (requestId) => targets.get(requestId)?.languageRefresh === true,
+    })) {
+      recordRefreshAttempt(negativeCache, targets.get(id).negativeCacheKey, reason);
+      negativeCacheChanged = true;
+    }
+  }
 
   if (okCount === 0) {
     console.log('⚠️  [local-mt] Zero successful translations — leaving slices untouched.');
@@ -1929,9 +2079,12 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     const touchedJobs = new Set();
     const semanticCandidates = [];
 
-    for (const { id, jobIdx, locale, field, text, protectedTokens, negativeCacheKey } of edits) {
-      const job = data.jobs[jobIdx];
-      if (!job) continue;
+    for (const { id, jobIdx, locale, field, text, protectedTokens, negativeCacheKey, languageRefresh, refreshSourceLang } of edits) {
+      const stored = data.jobs[jobIdx];
+      if (!stored) continue;
+      // A refresh may translate from a language other than the declared one.
+      // The copy shares the locale bags, so a write lands on the stored job.
+      const job = languageRefresh ? { ...stored, sourceLang: refreshSourceLang } : stored;
       const srcLang = mopupSourceLang(job, field);
       if (locale === srcLang) continue; // never write the source locale
 
@@ -1986,6 +2139,9 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
           finalCandidate.decision,
         );
         negativeCacheChanged = true;
+        if (languageRefresh && finalCandidate.decision !== 'skip:no-op') {
+          recordRefreshAttempt(negativeCache, negativeCacheKey, finalCandidate.decision);
+        }
       }
       if (!shouldApplyMopupWrite({
         decision: finalCandidate.decision,
@@ -2040,7 +2196,10 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
       // bootstrap value and the overwrite cutoff rests on a small synthetic
       // dataset, so a cached verdict would park the slot for a week on a
       // provisional number.
-      semanticCandidates.push({ job, jobIdx, locale, field, candidate: finalCandidate, languageDriven });
+      semanticCandidates.push({
+        job, jobIdx, locale, field, candidate: finalCandidate, languageDriven,
+        refreshKey: languageRefresh ? negativeCacheKey : null,
+      });
     }
 
     for (const semanticBlock of semanticCandidateBlocks(semanticCandidates)) {
@@ -2059,7 +2218,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
         console.warn(`⚠️  [local-mt] Semantic embedding warm-up unavailable (${error?.message || 'unknown error'}); falling back to one-text judge calls.`);
       }
 
-      for (const { job, jobIdx, locale, field, candidate, languageDriven } of semanticBlock) {
+      for (const { job, jobIdx, locale, field, candidate, languageDriven, refreshKey } of semanticBlock) {
         const committed = await commitMopupCandidate({
           job,
           locale,
@@ -2079,7 +2238,12 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
           written: committed.written,
         });
         if (candidateEntry) candidateRecorder?.record(candidateEntry);
+        if (refreshKey && REFRESH_TEXT_REJECTIONS.has(committed.decision)) {
+          recordRefreshAttempt(negativeCache, refreshKey, committed.decision);
+          negativeCacheChanged = true;
+        }
         if (!committed.written) continue;
+        if (refreshKey && clearRefreshAttempt(negativeCache, refreshKey)) negativeCacheChanged = true;
 
         fileChanged = true;
         fieldsFilled++;

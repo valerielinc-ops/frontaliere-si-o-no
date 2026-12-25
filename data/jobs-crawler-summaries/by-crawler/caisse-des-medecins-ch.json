@@ -1,10 +1,10 @@
 {
   "key": "caisse-des-medecins-ch",
   "label": "Caisse des médecins",
-  "generatedAt": "2026-12-24T11:08:05.576Z",
-  "total": 1,
+  "generatedAt": "2026-12-25T22:29:49.989Z",
+  "total": 2,
   "discovered": 2,
-  "parsed": 1,
+  "parsed": 2,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "caisse-des-medecins-ch",
@@ -55,7 +55,7 @@
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 1,
+  "written": 2,
   "detailCandidates": 2,
   "detailGone": 0,
   "detailRejected": 0,
@@ -63,16 +63,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 15423,
-  "avgDurationMs": 15423,
+  "unchangedCount": 2,
+  "durationMs": 21821,
+  "avgDurationMs": 21821,
   "durationHistory": [
-    15423
+    21821
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "caisse-des-medecins-ch-04bfdad46a12",
       "slug": "senior-software-ingegnere-m-w-100-caisse-des-medecins-thonex",
@@ -85,7 +87,7 @@
       "url": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:08:01.999Z",
+      "crawledAt": "2026-12-25T22:29:40.053Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -108,7 +110,52 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T11:08:01.999Z",
+      "validThrough": "2027-02-02T22:29:40.053Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 23
+      }
+    },
+    {
+      "id": "caisse-des-medecins-ch-3bc662d15643",
+      "slug": "servizio-di-assistenza-agente-scrivania-1-livello-m-f-100-cdd-10-mesi-caisse-des-medecins-thonex-ge",
+      "company": "Caisse des médecins",
+      "companyKey": "caisse-des-medecins-ch",
+      "companyDomain": "caisse-des-medecins.ch",
+      "title": "Agent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)",
+      "location": "Thônex (GE)",
+      "canton": "GE",
+      "url": "https://caisse-des-medecins.ch/job/agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois/",
+      "source": "Caisse des médecins Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:29:40.052Z",
+      "addressLocality": "Thônex (GE)",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "tech",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://caisse-des-medecins.ch/job/agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois/",
+      "firstSeenAt": "2026-12-24T22:39:53.581Z",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
+      "salarySource": "estimated",
+      "postalCode": "1226",
+      "streetAddress": "Thônex (GE)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-25T22:29:40.052Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -119,7 +166,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

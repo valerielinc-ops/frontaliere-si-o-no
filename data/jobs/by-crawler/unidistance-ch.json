@@ -1,7 +1,7 @@
 {
   "crawlerKey": "unidistance-ch",
-  "assembledAt": "2026-12-24T11:08:26.938Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T22:30:08.306Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "unidistance-ch-a0fe6cb42cc1",
@@ -34,7 +34,7 @@
       "url": "https://fernuni.ch/jobs/mehr/faculty-manager-geschichte-befristet",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:21.565Z",
+      "crawledAt": "2026-12-25T22:29:57.670Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T11:08:21.565Z",
+      "validThrough": "2027-02-07T22:29:57.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -97,7 +97,7 @@
       "slugByLocale": {
         "it": "3-dottorandi-in-storia-unidistance-suisse-brig",
         "en": "3-doctoral-candidates-in-history-unidistance-suisse-brig",
-        "de": "3-doktorand-innen-in-geschichte-brig-schweiz-unidistance-ch-ch",
+        "de": "3-doktorand-innen-in-geschichte-unidistance-suisse-brig",
         "fr": "3-doctorants-en-histoire-unidistance-suisse-brig"
       },
       "company": "UniDistance Suisse",
@@ -122,7 +122,7 @@
       "url": "https://fernuni.ch/jobs/mehr/3-doktorandinnen-in-geschichte",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:21.562Z",
+      "crawledAt": "2026-12-25T22:29:57.668Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -157,24 +157,23 @@
           "copies of your Master's degrees;"
         ]
       },
+      "previousSlugs": [
+        "3-doktorand-innen-in-geschichte-brig-schweiz-unidistance-ch-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "3-doktorand-innen-in-geschichte-unidistance-suisse-brig"
-        ],
         "it": [
           "3-doktorand-innen-in-geschichte-brig-schweiz-unidistance-ch-ch"
         ],
         "en": [
           "3-doktorand-innen-in-geschichte-brig-schweiz-unidistance-ch-ch"
         ],
+        "de": [
+          "3-doktorand-innen-in-geschichte-brig-schweiz-unidistance-ch-ch"
+        ],
         "fr": [
           "3-doktorand-innen-in-geschichte-brig-schweiz-unidistance-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "3-doktorand-innen-in-geschichte-brig-schweiz-unidistance-ch-ch",
-        "3-doktorand-innen-in-geschichte-unidistance-suisse-brig"
-      ],
       "firstSeenAt": "2026-12-14T22:54:37.003Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -190,7 +189,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:08:21.562Z",
+      "validThrough": "2027-03-15T22:29:57.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +198,7 @@
       "slugByLocale": {
         "it": "assistente-alla-didattica-e-alla-ricerca-diritto-costituzionale-e-amministrativo-60-80-unidistance-suisse-brig",
         "en": "teaching-and-research-assistant-constitutional-and-administrative-law-60-80-unidistance-suisse-brig",
-        "de": "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-75-100-brig-teilweise",
+        "de": "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-75-100-unidistance-suisse-brig",
         "fr": "assistant-a-l-enseignement-et-a-la-recherche-droit-constitutionnel-et-administratif-60-80-unidistance-suisse-brig"
       },
       "company": "UniDistance Suisse",
@@ -224,7 +223,7 @@
       "url": "https://fernuni.ch/jobs/mehr/lehr-forschungsassistent-staats-verwaltungsrecht",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:21.559Z",
+      "crawledAt": "2026-12-25T22:29:57.667Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -244,13 +243,13 @@
       "applyUrl": "https://fernuni.ch/jobs/mehr/lehr-forschungsassistent-staats-verwaltungsrecht",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-brig-teilweise",
+        "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-unidistance-suisse-brig",
+        "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-75-100-brig-teilweise",
+        "lehr-e-forschungsassistent-in-staats-e-verwaltungsrecht-60-80-unidistance-suisse-brig"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "lehr-e-forschungsassistent-in-staats-e-verwaltungsrecht-60-80-unidistance-suisse-brig",
-          "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-brig-teilweise",
-          "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-unidistance-suisse-brig",
-          "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-75-100-unidistance-suisse-brig"
-        ],
         "it": [
           "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-brig-teilweise",
           "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-75-100-brig-teilweise",
@@ -262,6 +261,12 @@
           "lehr-e-forschungsassistent-in-staats-e-verwaltungsrecht-60-80-unidistance-suisse-brig",
           "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-unidistance-suisse-brig"
         ],
+        "de": [
+          "lehr-e-forschungsassistent-in-staats-e-verwaltungsrecht-60-80-unidistance-suisse-brig",
+          "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-brig-teilweise",
+          "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-unidistance-suisse-brig",
+          "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-75-100-brig-teilweise"
+        ],
         "fr": [
           "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-brig-teilweise",
           "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-75-100-brig-teilweise",
@@ -269,13 +274,6 @@
           "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-unidistance-suisse-brig"
         ]
       },
-      "previousSlugs": [
-        "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-brig-teilweise",
-        "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-60-80-unidistance-suisse-brig",
-        "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-75-100-brig-teilweise",
-        "lehr-e-forschungsassistent-in-staats-e-verwaltungsrecht-60-80-unidistance-suisse-brig",
-        "lehr-und-forschungsassistent-in-staats-und-verwaltungsrecht-75-100-unidistance-suisse-brig"
-      ],
       "firstSeenAt": "2026-12-22T11:32:27.270Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -291,7 +289,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T11:08:21.559Z",
+      "validThrough": "2027-03-22T22:29:57.667Z",
       "validThroughSource": "last-observed-window"
     }
   ]

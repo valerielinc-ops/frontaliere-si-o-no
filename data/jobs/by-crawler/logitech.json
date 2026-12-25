@@ -1,7 +1,7 @@
 {
   "crawlerKey": "logitech",
-  "assembledAt": "2026-12-24T09:05:55.961Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T21:04:20.913Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "logitech-c190e7c48090",
@@ -34,7 +34,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Audio-Machine-Learning-Data-Engineer_148005",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:44.678Z",
+      "crawledAt": "2026-12-25T21:04:08.659Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -83,7 +83,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:05:44.678Z",
+      "validThrough": "2027-01-24T21:04:08.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/DTX-Data-Analytics---Insights-Manager_147018",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:43.975Z",
+      "crawledAt": "2026-12-25T21:04:07.958Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -166,7 +166,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:05:43.975Z",
+      "validThrough": "2027-01-24T21:04:07.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Marketing-and-GTM-Intern_148542",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:43.271Z",
+      "crawledAt": "2026-12-25T21:04:07.255Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -249,7 +249,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:05:43.271Z",
+      "validThrough": "2027-01-24T21:04:07.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Senior-Product-Manager---PWS-New-Ventures_148611",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:42.568Z",
+      "crawledAt": "2026-12-25T21:04:06.553Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -332,7 +332,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:05:42.568Z",
+      "validThrough": "2027-02-02T21:04:06.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,11 +366,11 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Technology-Strategy-Lead_144950",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:41.864Z",
+      "crawledAt": "2026-12-25T21:04:05.850Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -398,16 +398,16 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:45:43.666Z",
-      "salaryMin": 81500,
-      "salaryMax": 122000,
+      "salaryMin": 119500,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 122000,
+          "minValue": 119500,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
@@ -415,7 +415,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T09:05:41.864Z",
+      "validThrough": "2027-02-07T21:04:05.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -449,7 +449,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Senior-Hardware-Product-User-Experience-Designer_146581",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:41.161Z",
+      "crawledAt": "2026-12-25T21:04:05.147Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -501,7 +501,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:05:41.161Z",
+      "validThrough": "2027-03-08T21:04:05.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -535,7 +535,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Retail-Business-Development-Manager_148788",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:40.458Z",
+      "crawledAt": "2026-12-25T21:04:04.446Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -584,7 +584,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:05:40.458Z",
+      "validThrough": "2027-03-09T21:04:04.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -618,7 +618,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Senior-Hardware-Engineer--New-Ventures-R-D_148965",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:39.755Z",
+      "crawledAt": "2026-12-25T21:04:03.743Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -667,7 +667,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:05:39.755Z",
+      "validThrough": "2027-03-22T21:04:03.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -701,7 +701,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Senior-Program-Manager--New-Ventures-R-D-_148963",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:39.050Z",
+      "crawledAt": "2026-12-25T21:04:03.040Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -750,7 +750,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:05:39.050Z",
+      "validThrough": "2027-03-22T21:04:03.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -784,7 +784,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Senior-AI-ML-Engineer--Technology-Innovation_148966",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:38.345Z",
+      "crawledAt": "2026-12-25T21:04:02.338Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -833,7 +833,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:05:38.345Z",
+      "validThrough": "2027-03-22T21:04:02.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -867,7 +867,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Senior-Embedded-Software-Engineer--New-Ventures-R-D_148964",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:37.642Z",
+      "crawledAt": "2026-12-25T21:04:01.635Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -916,7 +916,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:05:37.642Z",
+      "validThrough": "2027-03-22T21:04:01.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -950,7 +950,7 @@
       "url": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Logi-Intern-Short-Term_148953",
       "source": "Logitech Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:05:36.936Z",
+      "crawledAt": "2026-12-25T21:04:00.930Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -967,7 +967,9 @@
       "applyUrl": "https://logitech.wd5.myworkdayjobs.com/en/Logitech/job/Lausanne-Switzerland/Logi-Intern-Short-Term_148953",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-23T22:39:55.168Z",
+      "previousSlugs": [
+        "logi-intern-short-term-logitech-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "logi-intern-short-term-logitech-ch"
@@ -979,9 +981,7 @@
           "logi-intern-short-term-logitech-ch"
         ]
       },
-      "previousSlugs": [
-        "logi-intern-short-term-logitech-ch"
-      ],
+      "firstSeenAt": "2026-12-23T22:39:55.168Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
       "salarySource": "estimated",
@@ -999,7 +999,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:05:36.936Z",
+      "validThrough": "2027-03-23T21:04:00.930Z",
       "validThroughSource": "last-observed-window"
     }
   ]

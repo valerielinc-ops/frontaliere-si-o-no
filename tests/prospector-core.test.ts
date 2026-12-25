@@ -3293,7 +3293,7 @@ describe('production spec runtime', () => {
       // A structured spread is stricter than the legacy location-only call:
       // the shared resolver also sees country, canton and postal evidence.
       expect(source, name).toMatch(
-        /resolveSourceBackedSwissGeography\(\s*(?:listing(?:\.location)?|\{\s*\.\.\.listing(?:\s*[,}]))/,
+        /resolve(?:SpecRow|SourceBacked)SwissGeography\(\s*(?:listing(?:\.location)?|\{\s*\.\.\.listing(?:\s*[,}]))/,
       );
       expect(source, name).toContain('listing.addressLocality');
       expect(source, name).toMatch(/listing\.addressRegion|addressRegion:\s*(?:geography\.)?canton/);

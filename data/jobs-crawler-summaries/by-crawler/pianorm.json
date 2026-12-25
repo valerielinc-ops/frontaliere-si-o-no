@@ -1,7 +1,7 @@
 {
   "key": "pianorm",
   "label": "pianorm",
-  "generatedAt": "2026-12-24T09:09:20.734Z",
+  "generatedAt": "2026-12-25T21:10:25.044Z",
   "total": 3,
   "discovered": 4,
   "parsed": 3,
@@ -47,20 +47,24 @@
   "detailCandidates": 4,
   "detailGone": 0,
   "detailRejected": 1,
+  "listedUnpublishedCount": 1,
+  "listedRetainedCount": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 8942,
-  "avgDurationMs": 8942,
+  "unchangedCount": 3,
+  "durationMs": 14920,
+  "avgDurationMs": 14920,
   "durationHistory": [
-    8942
+    14920
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "pianorm-717860a2d1f6",
       "slug": "project-manager-avor-m-f-100-pianorm-illnau",
@@ -73,7 +77,7 @@
       "url": "https://www.pianorm.ch/job/projektleiter-avor-m-w-100-2-2/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:09:16.446Z",
+      "crawledAt": "2026-12-25T21:10:14.632Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -96,7 +100,7 @@
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:09:16.446Z",
+      "validThrough": "2027-01-24T21:10:14.632Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -118,7 +122,7 @@
       "url": "https://www.pianorm.ch/job/cnc-maschinist-m-w-100/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:09:16.445Z",
+      "crawledAt": "2026-12-25T21:10:14.631Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -141,7 +145,7 @@
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:09:16.445Z",
+      "validThrough": "2027-01-24T21:10:14.631Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -163,7 +167,7 @@
       "url": "https://www.pianorm.ch/job/kalkulator-verkaeufer-m-w-100-2-2-2/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:09:16.444Z",
+      "crawledAt": "2026-12-25T21:10:14.629Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -186,7 +190,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T09:09:16.444Z",
+      "validThrough": "2027-02-02T21:10:14.629Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -197,7 +201,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

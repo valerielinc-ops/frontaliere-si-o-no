@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sympajobs-reinach-bl",
-  "assembledAt": "2026-12-24T09:08:26.607Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T21:07:31.513Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "sympajobs-reinach-bl-d34e84f36262",
@@ -35,7 +35,7 @@
       "url": "https://sympajobs.ch/job/flachdach-vorarbeiter-baufuehrer-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:08:22.020Z",
+      "crawledAt": "2026-12-25T21:07:18.995Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -83,7 +83,76 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.020Z",
+      "validThrough": "2027-01-24T21:07:18.995Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sympajobs-reinach-bl-529b9f1da27e",
+      "slug": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d",
+      "slugByLocale": {
+        "it": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d",
+        "en": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d",
+        "de": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d",
+        "fr": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d"
+      },
+      "slugDisambiguator": "529b9f1d",
+      "company": "Sympajobs AG",
+      "companyKey": "sympajobs-reinach-bl",
+      "companyDomain": "sympajobs.ch",
+      "title": "Zimmermann (M/W/D)",
+      "titleByLocale": {
+        "it": "Zimmermann (M/F/D)",
+        "en": "Zimmermann (M/F/D)",
+        "de": "Zimmermann (M/W/D)",
+        "fr": "Zimmermann (H/F/D)"
+      },
+      "description": "Derzeit suchen wir im Auftrag von verschiedenen Zimmereibetrieben motivierte und zuverlässige Zimmermänner (M/W/D) , die auf der Suche nach einer neuen und spannenden Herausforderung sind.\nDeine Aufgaben\n- Allgemeine Zimmereiarbeiten\n- Abbund und Aufrichten\n- Elementbau\n- Innenausbau\n- Treppenbau\n- Allgemeine Dachsanierungen\nWir erwarten\n- Abgeschlossene Lehre oder Anlehre als Zimmermann oder einige Jahre Berufserfahrung\n- Zuverlässigkeit\n- Saubere und Selbständige Arbeitsweise\n- Sehr gute Deutschkenntnisse\n- Führerschein KL. B wünschenswert\nWir bieten\n- Gute Einarbeitung in ein bestehendes und erfahrenes Team\n- Zeitgemässe Entlohnung\n- Professionelle Betreuung\nFühlst Du dich angesprochen? Dann freuen wir uns auf Deine Bewerbung\nPer E-Mail bewerben | Per WhatsApp bewerben | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nBitte beachte, dass wir Bewerbungen per Post sehr gerne berücksichtigen, aus administrativen Gründen jedoch nicht zurückschicken können.",
+      "descriptionByLocale": {
+        "it": "Siamo attualmente alla ricerca di carpentieri motivati e affidabili (M/F/D) che stanno cercando una nuova ed emozionante sfida.\nI tuoi compiti\n- Lavori di carpenteria generale\n- Combinazione e erezione\n- Costruzione elementare\n- Rivestimento interno\n- Lavori di costruzione di scale\n- Ristrutturazioni generali del tetto\nCi aspettiamo\n- Apprendistato completo o apprendistato come falegname o qualche anno di esperienza professionale\n- Affidabilità\n- Lavoro pulito e autonomo\n- Molto buona conoscenza del tedesco\n- Patente di guida KL B auspicabile\nOffriamo\n- Buona formazione in un team esistente ed esperto\n- Retribuzione contemporanea\n- Cura professionale\nTi senti indirizzato? Attendiamo con ansia la vostra applicazione.\nApplicare via email | Applicare da WhatsApp | Tel: 061 690 93 93 | Mobile: 079 705 99 97\nSympajobs AG\nSeewweg 6\n4153 Reinserimento\nSi prega di notare che siamo felici di considerare le applicazioni per posta, ma non possono restituirle per motivi amministrativi.",
+        "en": "We are currently looking for motivated and reliable carpenters (M/F/D) who are looking for a new and exciting challenge.\nYour tasks\n- General carpentry work\n- Combination and erection\n- Elemental construction\n- Interior fitting\n- Stair construction work\n- General roof renovations\nWe expect\n- Completed apprenticeship or apprenticeship as carpenter or some years of professional experience\n- Reliability\n- Clean and self-employed work\n- Very good knowledge of German\n- Driving licence KL B desirable\nWe offer\n- Good training in an existing and experienced team\n- Contemporary remuneration\n- Professional care\nDo you feel addressed? We look forward to your application.\nApply by email | Apply by WhatsApp | Tel.: 061 690 93 93 | Mobile: 079 705 99 97\nSympajobs AG\nSeewweg 6\n4153 Reinach\nPlease note that we are happy to consider applications by post, but cannot return them for administrative reasons.",
+        "de": "Derzeit suchen wir im Auftrag von verschiedenen Zimmereibetrieben motivierte und zuverlässige Zimmermänner (M/W/D) , die auf der Suche nach einer neuen und spannenden Herausforderung sind.\nDeine Aufgaben\n- Allgemeine Zimmereiarbeiten\n- Abbund und Aufrichten\n- Elementbau\n- Innenausbau\n- Treppenbau\n- Allgemeine Dachsanierungen\nWir erwarten\n- Abgeschlossene Lehre oder Anlehre als Zimmermann oder einige Jahre Berufserfahrung\n- Zuverlässigkeit\n- Saubere und Selbständige Arbeitsweise\n- Sehr gute Deutschkenntnisse\n- Führerschein KL. B wünschenswert\nWir bieten\n- Gute Einarbeitung in ein bestehendes und erfahrenes Team\n- Zeitgemässe Entlohnung\n- Professionelle Betreuung\nFühlst Du dich angesprochen? Dann freuen wir uns auf Deine Bewerbung\nPer E-Mail bewerben | Per WhatsApp bewerben | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nBitte beachte, dass wir Bewerbungen per Post sehr gerne berücksichtigen, aus administrativen Gründen jedoch nicht zurückschicken können.",
+        "fr": "Nous recherchons actuellement des charpentiers motivés et fiables (H/F/D) qui recherchent un nouveau défi passionnant.\nVos tâches\n- Travaux généraux de menuiserie\n- Combinaison et érection\n- Construction élémentaire\n- Aménagement intérieur\n- Travaux de construction d'escaliers\n- Rénovation générale du toit\nNous attendons\n- Apprentissage ou apprentissage en tant que menuisier ou quelques années d'expérience professionnelle\n- Fiabilité\n- Travail propre et travail indépendant\n- Très bonne connaissance de l'allemand\n- Permis de conduire KL B souhaitable\nNous offrons\n- Bonne formation dans une équipe existante et expérimentée\n- Rémunération contemporaine\n- Soins professionnels\nVous sentez-vous adressé? Nous attendons avec impatience votre candidature.\nPostulez par email.\nSympajobs AG\nVoir 6\n4153 Reinach\nVeuillez noter que nous sommes heureux d'examiner les demandes par la poste, mais que nous ne pouvons pas les renvoyer pour des raisons administratives."
+      },
+      "location": "Baselland",
+      "canton": "BL",
+      "url": "https://sympajobs.ch/job/zimmermann-m-w-d-2/",
+      "source": "Sympajobs Official Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T21:07:18.994Z",
+      "addressLocality": "Baselland",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "employmentType": "OTHER",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://sympajobs.ch/job/zimmermann-m-w-d-2/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-10-19T09:25:37.404Z",
+      "category": "engineering",
+      "salaryMin": 70000,
+      "salaryMax": 102500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70000,
+          "maxValue": 102500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Baselland",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T21:07:18.994Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +187,7 @@
       "url": "https://sympajobs.ch/job/flachdachisoleur-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:08:22.019Z",
+      "crawledAt": "2026-12-25T21:07:18.993Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -168,76 +237,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.019Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sympajobs-reinach-bl-529b9f1da27e",
-      "slug": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d",
-      "slugByLocale": {
-        "it": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d",
-        "en": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d",
-        "de": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d",
-        "fr": "zimmermann-m-w-d-baselland-sympajobs-ch-529b9f1d"
-      },
-      "slugDisambiguator": "529b9f1d",
-      "company": "Sympajobs AG",
-      "companyKey": "sympajobs-reinach-bl",
-      "companyDomain": "sympajobs.ch",
-      "title": "Zimmermann (M/W/D)",
-      "titleByLocale": {
-        "it": "Zimmermann (M/F/D)",
-        "en": "Zimmermann (M/F/D)",
-        "de": "Zimmermann (M/W/D)",
-        "fr": "Zimmermann (H/F/D)"
-      },
-      "description": "Derzeit suchen wir im Auftrag von verschiedenen Zimmereibetrieben motivierte und zuverlässige Zimmermänner (M/W/D) , die auf der Suche nach einer neuen und spannenden Herausforderung sind.\nDeine Aufgaben\n- Allgemeine Zimmereiarbeiten\n- Abbund und Aufrichten\n- Elementbau\n- Innenausbau\n- Treppenbau\n- Allgemeine Dachsanierungen\nWir erwarten\n- Abgeschlossene Lehre oder Anlehre als Zimmermann oder einige Jahre Berufserfahrung\n- Zuverlässigkeit\n- Saubere und Selbständige Arbeitsweise\n- Sehr gute Deutschkenntnisse\n- Führerschein KL. B wünschenswert\nWir bieten\n- Gute Einarbeitung in ein bestehendes und erfahrenes Team\n- Zeitgemässe Entlohnung\n- Professionelle Betreuung\nFühlst Du dich angesprochen? Dann freuen wir uns auf Deine Bewerbung\nPer E-Mail bewerben | Per WhatsApp bewerben | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nBitte beachte, dass wir Bewerbungen per Post sehr gerne berücksichtigen, aus administrativen Gründen jedoch nicht zurückschicken können.",
-      "descriptionByLocale": {
-        "it": "Siamo attualmente alla ricerca di carpentieri motivati e affidabili (M/F/D) che stanno cercando una nuova ed emozionante sfida.\nI tuoi compiti\n- Lavori di carpenteria generale\n- Combinazione e erezione\n- Costruzione elementare\n- Rivestimento interno\n- Lavori di costruzione di scale\n- Ristrutturazioni generali del tetto\nCi aspettiamo\n- Apprendistato completo o apprendistato come falegname o qualche anno di esperienza professionale\n- Affidabilità\n- Lavoro pulito e autonomo\n- Molto buona conoscenza del tedesco\n- Patente di guida KL B auspicabile\nOffriamo\n- Buona formazione in un team esistente ed esperto\n- Retribuzione contemporanea\n- Cura professionale\nTi senti indirizzato? Attendiamo con ansia la vostra applicazione.\nApplicare via email | Applicare da WhatsApp | Tel: 061 690 93 93 | Mobile: 079 705 99 97\nSympajobs AG\nSeewweg 6\n4153 Reinserimento\nSi prega di notare che siamo felici di considerare le applicazioni per posta, ma non possono restituirle per motivi amministrativi.",
-        "en": "We are currently looking for motivated and reliable carpenters (M/F/D) who are looking for a new and exciting challenge.\nYour tasks\n- General carpentry work\n- Combination and erection\n- Elemental construction\n- Interior fitting\n- Stair construction work\n- General roof renovations\nWe expect\n- Completed apprenticeship or apprenticeship as carpenter or some years of professional experience\n- Reliability\n- Clean and self-employed work\n- Very good knowledge of German\n- Driving licence KL B desirable\nWe offer\n- Good training in an existing and experienced team\n- Contemporary remuneration\n- Professional care\nDo you feel addressed? We look forward to your application.\nApply by email | Apply by WhatsApp | Tel.: 061 690 93 93 | Mobile: 079 705 99 97\nSympajobs AG\nSeewweg 6\n4153 Reinach\nPlease note that we are happy to consider applications by post, but cannot return them for administrative reasons.",
-        "de": "Derzeit suchen wir im Auftrag von verschiedenen Zimmereibetrieben motivierte und zuverlässige Zimmermänner (M/W/D) , die auf der Suche nach einer neuen und spannenden Herausforderung sind.\nDeine Aufgaben\n- Allgemeine Zimmereiarbeiten\n- Abbund und Aufrichten\n- Elementbau\n- Innenausbau\n- Treppenbau\n- Allgemeine Dachsanierungen\nWir erwarten\n- Abgeschlossene Lehre oder Anlehre als Zimmermann oder einige Jahre Berufserfahrung\n- Zuverlässigkeit\n- Saubere und Selbständige Arbeitsweise\n- Sehr gute Deutschkenntnisse\n- Führerschein KL. B wünschenswert\nWir bieten\n- Gute Einarbeitung in ein bestehendes und erfahrenes Team\n- Zeitgemässe Entlohnung\n- Professionelle Betreuung\nFühlst Du dich angesprochen? Dann freuen wir uns auf Deine Bewerbung\nPer E-Mail bewerben | Per WhatsApp bewerben | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nBitte beachte, dass wir Bewerbungen per Post sehr gerne berücksichtigen, aus administrativen Gründen jedoch nicht zurückschicken können.",
-        "fr": "Nous recherchons actuellement des charpentiers motivés et fiables (H/F/D) qui recherchent un nouveau défi passionnant.\nVos tâches\n- Travaux généraux de menuiserie\n- Combinaison et érection\n- Construction élémentaire\n- Aménagement intérieur\n- Travaux de construction d'escaliers\n- Rénovation générale du toit\nNous attendons\n- Apprentissage ou apprentissage en tant que menuisier ou quelques années d'expérience professionnelle\n- Fiabilité\n- Travail propre et travail indépendant\n- Très bonne connaissance de l'allemand\n- Permis de conduire KL B souhaitable\nNous offrons\n- Bonne formation dans une équipe existante et expérimentée\n- Rémunération contemporaine\n- Soins professionnels\nVous sentez-vous adressé? Nous attendons avec impatience votre candidature.\nPostulez par email.\nSympajobs AG\nVoir 6\n4153 Reinach\nVeuillez noter que nous sommes heureux d'examiner les demandes par la poste, mais que nous ne pouvons pas les renvoyer pour des raisons administratives."
-      },
-      "location": "Baselland",
-      "canton": "BL",
-      "url": "https://sympajobs.ch/job/zimmermann-m-w-d-2/",
-      "source": "Sympajobs Official Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:08:22.019Z",
-      "addressLocality": "Baselland",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://sympajobs.ch/job/zimmermann-m-w-d-2/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-10-19T09:25:37.404Z",
-      "category": "engineering",
-      "salaryMin": 70000,
-      "salaryMax": 102500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 102500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Baselland",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.019Z",
+      "validThrough": "2027-01-24T21:07:18.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -272,7 +272,7 @@
       "url": "https://sympajobs.ch/job/spengler-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:08:22.018Z",
+      "crawledAt": "2026-12-25T21:07:18.992Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -320,7 +320,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.018Z",
+      "validThrough": "2027-01-24T21:07:18.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -355,7 +355,7 @@
       "url": "https://sympajobs.ch/job/landschaftsgaertner-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:08:22.017Z",
+      "crawledAt": "2026-12-25T21:07:18.991Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -402,7 +402,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.017Z",
+      "validThrough": "2027-01-24T21:07:18.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -437,7 +437,7 @@
       "url": "https://sympajobs.ch/job/gaertner-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:08:22.017Z",
+      "crawledAt": "2026-12-25T21:07:18.991Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -484,7 +484,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.017Z",
+      "validThrough": "2027-01-24T21:07:18.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -519,7 +519,7 @@
       "url": "https://sympajobs.ch/job/kranfuehrer-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:08:22.016Z",
+      "crawledAt": "2026-12-25T21:07:18.989Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -567,7 +567,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.016Z",
+      "validThrough": "2027-01-24T21:07:18.989Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -602,7 +602,7 @@
       "url": "https://sympajobs.ch/job/schreiner-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:08:22.015Z",
+      "crawledAt": "2026-12-25T21:07:18.988Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -650,7 +650,76 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.015Z",
+      "validThrough": "2027-01-24T21:07:18.988Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sympajobs-reinach-bl-6cd0cfad1e45",
+      "slug": "couvreur-ferblantier-h-f-d-baselland-sympajobs-ch-6cd0cfad",
+      "slugByLocale": {
+        "it": "couvreur-ferblantier-h-f-d-baselland-sympajobs-ch-6cd0cfad",
+        "en": "coverer-ferblantier-m-f-d-sympajobs-ag-baselland-6cd0cfad",
+        "de": "coverer-ferblantier-m-w-d-sympajobs-ag-baselland-6cd0cfad",
+        "fr": "couvreur-ferblantier-h-f-d-baselland-sympajobs-ch-6cd0cfad"
+      },
+      "slugDisambiguator": "6cd0cfad",
+      "company": "Sympajobs AG",
+      "companyKey": "sympajobs-reinach-bl",
+      "companyDomain": "sympajobs.ch",
+      "title": "Couvreur/ Ferblantier (H/F/D)",
+      "titleByLocale": {
+        "it": "Couvreur/ Ferblantier (f/m/d)",
+        "en": "Coverer/ Ferblantier (M/F/D)",
+        "de": "Coverer/Ferblantier (M/W/D)",
+        "fr": "Couvreur/ Ferblantier (H/F/D)"
+      },
+      "description": "Nous recherchons pour divers clients de la région de Bâle, de suite ou à convenir, un ou plusieurs Couvreur/ Ferblantier expérimentés .\nDescription du poste\n- Expérience dans le domaine ferblanterie et de la couverture\n- Autonomie complète\n- Vous connaissez les règles de sécurité\n- Capacité de travail en équipe et de manière autonome\n- Bonne forme physique\n- Travaille en hauteur\n- Poser des systèmes de protection contre la foudre\n- Pose de revêtements métalliques, matières synthétiques, sous couverture et tuiles\n- Découpage et façonnage de la tôle et du cuivre\n- Relever des mesures sur place\n- Poser des couches d’étanchéité\n- Monter des revêtements et des éléments de couverture\n- Travaux de couverture\nCompétences\n- Formation terminée et longue expérience\n- Permis de conduire Cat. B\n- Autonomie / Travail en équipe / Sens de l’organisation\n- Bonne compréhension du travail et des plans\n- Notions en Allemand ou en Anglais\nNous offrons\n- Excellente intégration au sein d’une équipe expérimentée\n- Rémunération conforme au marché\n- Suivi personnalisé & professionnel\nTu te reconnais dans ce profil ? Alors nous nous réjouissons de recevoir ta candidature.\nPostuler par e-mail | Postuler via WhatsApp | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nTu peux bien sûr nous envoyer ta candidature par courrier. Note cependant que, pour des raisons administratives, nous ne pourrons pas te renvoyer ton dossier.",
+      "descriptionByLocale": {
+        "it": "Siamo alla ricerca di diversi clienti nella regione di Basilea, o immediatamente o da concordare, uno o più esperti Couverur/ Ferblantier .\nDescrizione del post\n- Esperienza nella zona di ferro e copertura\n- Piena autonomia\n- Conosci le regole di sicurezza.\n- Team e capacità autonoma\n- Buon fitness\n- Lavoro in altezza\n- Installare sistemi di protezione dei fulmini\n- Installazione di rivestimenti metallici, materiali sintetici, sottocopertura e piastrelle\n- Taglio e sagomatura di lamiera e rame\n- Misurazioni sul posto\n- Strati di tenuta dei laici\n- Rivestimenti e rivestimenti\n- Lavori di copertura\nCompetenze\n- Formazione completata e lunga esperienza\n- Patente di guida Cat. B\n- Autonomia / Lavoro di squadra / senso organizzativo\n- Buona comprensione del lavoro e dei piani\n- Termini in tedesco o inglese\nOffriamo\n- Ottima integrazione in un team esperto\n- Remunerazione secondo il contratto\n- Tracciamento personalizzato e professionale\nTi riconosci in questo profilo? Quindi non vediamo l'ora di ricevere la vostra domanda.\nApplicare via e-mail\nSympajobs AG\nSeewenweg 6\n4153 Reinserimento\nNaturalmente potete inviarci la vostra richiesta via mail. Nota, tuttavia, che per motivi amministrativi non saremo in grado di restituire il tuo file a te.",
+        "en": "We are looking for various customers in the Basel region, either immediately or to be agreed, one or more experienced Couverur/ Ferblantier .\nDescription of post\n- Experience in the area of iron and roofing\n- Full autonomy\n- You know the security rules.\n- Team and autonomous capacity\n- Good fitness\n- Work in height\n- Install lightning protection systems\n- Installation of metal coatings, synthetic materials, undercover and tiles\n- Cutting and shaping of sheet metal and copper\n- On-the-spot measurements\n- Lay sealing layers\n- Mount coatings and coverings\n- Cover work\nCompetences\n- Training completed and long experience\n- Driver's licence Cat. B\n- Autonomy / Teamwork / Organizational sense\n- Good understanding of work and plans\n- Terms in German or English\nWe offer\n- Excellent integration into an experienced team\n- Remuneration in accordance with the contract\n- Custom & Professional Tracking\nDo you recognize yourself in this profile? So we look forward to receiving your application.\nApply by e-mail\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nOf course you can send us your application by mail. Note, however, that for administrative reasons we will not be able to return your file to you.",
+        "de": "Wir suchen verschiedene Kunden in der Region Basel, entweder sofort oder zu vereinbaren, ein oder mehrere erfahrene Couverur / Ferblantier .\nBeschreibung der Post\n- Erfahrung im Bereich Eisen und Dach\n- Vollständige Autonomie\n- Sie kennen die Sicherheitsregeln.\n- Team und autonome Kapazität\n- Gute Fitness\n- Arbeiten in der Höhe\n- Blitzschutzsysteme installieren\n- Installation von Metallbeschichtungen, synthetischen Materialien, Undercover und Fliesen\n- Schneiden und Formen von Blechen und Kupfer\n- Messungen vor Ort\n- Siegelschichten\n- Montagebeschichtungen und -verkleidungen\n- Deckungsarbeiten\nKompetenzen\n- Ausbildung abgeschlossen und langjährige Erfahrung\n- Führerschein Kat. B\n- Autonomie / Teamwork / Organisationssinn\n- Gutes Verständnis von Arbeit und Plänen\n- Begriffe in Deutsch oder Englisch\nWir bieten\n- Hervorragende Integration in ein erfahrenes Team\n- Vergütung gemäß Vertrag\n- Custom & Professional Tracking\nErkennen Sie sich selbst in diesem Profil? Wir freuen uns auf Ihre Bewerbung.\nBewerben Sie sich per E-Mail\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nSelbstverständlich können Sie uns Ihre Bewerbung per Post zusenden. Beachten Sie jedoch, dass wir aus administrativen Gründen Ihre Datei nicht an Sie zurücksenden können.",
+        "fr": "Nous recherchons pour divers clients de la région de Bâle, de suite ou à convenir, un ou plusieurs Couvreur/ Ferblantier expérimentés .\nDescription du poste\n- Expérience dans le domaine ferblanterie et de la couverture\n- Autonomie complète\n- Vous connaissez les règles de sécurité\n- Capacité de travail en équipe et de manière autonome\n- Bonne forme physique\n- Travaille en hauteur\n- Poser des systèmes de protection contre la foudre\n- Pose de revêtements métalliques, matières synthétiques, sous couverture et tuiles\n- Découpage et façonnage de la tôle et du cuivre\n- Relever des mesures sur place\n- Poser des couches d’étanchéité\n- Monter des revêtements et des éléments de couverture\n- Travaux de couverture\nCompétences\n- Formation terminée et longue expérience\n- Permis de conduire Cat. B\n- Autonomie / Travail en équipe / Sens de l’organisation\n- Bonne compréhension du travail et des plans\n- Notions en Allemand ou en Anglais\nNous offrons\n- Excellente intégration au sein d’une équipe expérimentée\n- Rémunération conforme au marché\n- Suivi personnalisé & professionnel\nTu te reconnais dans ce profil ? Alors nous nous réjouissons de recevoir ta candidature.\nPostuler par e-mail | Postuler via WhatsApp | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nTu peux bien sûr nous envoyer ta candidature par courrier. Note cependant que, pour des raisons administratives, nous ne pourrons pas te renvoyer ton dossier."
+      },
+      "location": "Baselland",
+      "canton": "BL",
+      "url": "https://sympajobs.ch/job/couvreur-ferblantier-h-f-d-2/",
+      "source": "Sympajobs Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T21:07:18.985Z",
+      "addressLocality": "Baselland",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "employmentType": "OTHER",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://sympajobs.ch/job/couvreur-ferblantier-h-f-d-2/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-10-19T09:25:37.396Z",
+      "category": "engineering",
+      "salaryMin": 70000,
+      "salaryMax": 102500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70000,
+          "maxValue": 102500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Baselland",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T21:07:18.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -685,7 +754,7 @@
       "url": "https://sympajobs.ch/job/platrier-h-f-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:08:22.013Z",
+      "crawledAt": "2026-12-25T21:07:18.984Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -727,76 +796,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.013Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sympajobs-reinach-bl-6cd0cfad1e45",
-      "slug": "couvreur-ferblantier-h-f-d-baselland-sympajobs-ch-6cd0cfad",
-      "slugByLocale": {
-        "it": "couvreur-ferblantier-h-f-d-baselland-sympajobs-ch-6cd0cfad",
-        "en": "coverer-ferblantier-m-f-d-sympajobs-ag-baselland-6cd0cfad",
-        "de": "coverer-ferblantier-m-w-d-sympajobs-ag-baselland-6cd0cfad",
-        "fr": "couvreur-ferblantier-h-f-d-baselland-sympajobs-ch-6cd0cfad"
-      },
-      "slugDisambiguator": "6cd0cfad",
-      "company": "Sympajobs AG",
-      "companyKey": "sympajobs-reinach-bl",
-      "companyDomain": "sympajobs.ch",
-      "title": "Couvreur/ Ferblantier (H/F/D)",
-      "titleByLocale": {
-        "it": "Couvreur/ Ferblantier (f/m/d)",
-        "en": "Coverer/ Ferblantier (M/F/D)",
-        "de": "Coverer/Ferblantier (M/W/D)",
-        "fr": "Couvreur/ Ferblantier (H/F/D)"
-      },
-      "description": "Nous recherchons pour divers clients de la région de Bâle, de suite ou à convenir, un ou plusieurs Couvreur/ Ferblantier expérimentés .\nDescription du poste\n- Expérience dans le domaine ferblanterie et de la couverture\n- Autonomie complète\n- Vous connaissez les règles de sécurité\n- Capacité de travail en équipe et de manière autonome\n- Bonne forme physique\n- Travaille en hauteur\n- Poser des systèmes de protection contre la foudre\n- Pose de revêtements métalliques, matières synthétiques, sous couverture et tuiles\n- Découpage et façonnage de la tôle et du cuivre\n- Relever des mesures sur place\n- Poser des couches d’étanchéité\n- Monter des revêtements et des éléments de couverture\n- Travaux de couverture\nCompétences\n- Formation terminée et longue expérience\n- Permis de conduire Cat. B\n- Autonomie / Travail en équipe / Sens de l’organisation\n- Bonne compréhension du travail et des plans\n- Notions en Allemand ou en Anglais\nNous offrons\n- Excellente intégration au sein d’une équipe expérimentée\n- Rémunération conforme au marché\n- Suivi personnalisé & professionnel\nTu te reconnais dans ce profil ? Alors nous nous réjouissons de recevoir ta candidature.\nPostuler par e-mail | Postuler via WhatsApp | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nTu peux bien sûr nous envoyer ta candidature par courrier. Note cependant que, pour des raisons administratives, nous ne pourrons pas te renvoyer ton dossier.",
-      "descriptionByLocale": {
-        "it": "Siamo alla ricerca di diversi clienti nella regione di Basilea, o immediatamente o da concordare, uno o più esperti Couverur/ Ferblantier .\nDescrizione del post\n- Esperienza nella zona di ferro e copertura\n- Piena autonomia\n- Conosci le regole di sicurezza.\n- Team e capacità autonoma\n- Buon fitness\n- Lavoro in altezza\n- Installare sistemi di protezione dei fulmini\n- Installazione di rivestimenti metallici, materiali sintetici, sottocopertura e piastrelle\n- Taglio e sagomatura di lamiera e rame\n- Misurazioni sul posto\n- Strati di tenuta dei laici\n- Rivestimenti e rivestimenti\n- Lavori di copertura\nCompetenze\n- Formazione completata e lunga esperienza\n- Patente di guida Cat. B\n- Autonomia / Lavoro di squadra / senso organizzativo\n- Buona comprensione del lavoro e dei piani\n- Termini in tedesco o inglese\nOffriamo\n- Ottima integrazione in un team esperto\n- Remunerazione secondo il contratto\n- Tracciamento personalizzato e professionale\nTi riconosci in questo profilo? Quindi non vediamo l'ora di ricevere la vostra domanda.\nApplicare via e-mail\nSympajobs AG\nSeewenweg 6\n4153 Reinserimento\nNaturalmente potete inviarci la vostra richiesta via mail. Nota, tuttavia, che per motivi amministrativi non saremo in grado di restituire il tuo file a te.",
-        "en": "We are looking for various customers in the Basel region, either immediately or to be agreed, one or more experienced Couverur/ Ferblantier .\nDescription of post\n- Experience in the area of iron and roofing\n- Full autonomy\n- You know the security rules.\n- Team and autonomous capacity\n- Good fitness\n- Work in height\n- Install lightning protection systems\n- Installation of metal coatings, synthetic materials, undercover and tiles\n- Cutting and shaping of sheet metal and copper\n- On-the-spot measurements\n- Lay sealing layers\n- Mount coatings and coverings\n- Cover work\nCompetences\n- Training completed and long experience\n- Driver's licence Cat. B\n- Autonomy / Teamwork / Organizational sense\n- Good understanding of work and plans\n- Terms in German or English\nWe offer\n- Excellent integration into an experienced team\n- Remuneration in accordance with the contract\n- Custom & Professional Tracking\nDo you recognize yourself in this profile? So we look forward to receiving your application.\nApply by e-mail\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nOf course you can send us your application by mail. Note, however, that for administrative reasons we will not be able to return your file to you.",
-        "de": "Wir suchen verschiedene Kunden in der Region Basel, entweder sofort oder zu vereinbaren, ein oder mehrere erfahrene Couverur / Ferblantier .\nBeschreibung der Post\n- Erfahrung im Bereich Eisen und Dach\n- Vollständige Autonomie\n- Sie kennen die Sicherheitsregeln.\n- Team und autonome Kapazität\n- Gute Fitness\n- Arbeiten in der Höhe\n- Blitzschutzsysteme installieren\n- Installation von Metallbeschichtungen, synthetischen Materialien, Undercover und Fliesen\n- Schneiden und Formen von Blechen und Kupfer\n- Messungen vor Ort\n- Siegelschichten\n- Montagebeschichtungen und -verkleidungen\n- Deckungsarbeiten\nKompetenzen\n- Ausbildung abgeschlossen und langjährige Erfahrung\n- Führerschein Kat. B\n- Autonomie / Teamwork / Organisationssinn\n- Gutes Verständnis von Arbeit und Plänen\n- Begriffe in Deutsch oder Englisch\nWir bieten\n- Hervorragende Integration in ein erfahrenes Team\n- Vergütung gemäß Vertrag\n- Custom & Professional Tracking\nErkennen Sie sich selbst in diesem Profil? Wir freuen uns auf Ihre Bewerbung.\nBewerben Sie sich per E-Mail\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nSelbstverständlich können Sie uns Ihre Bewerbung per Post zusenden. Beachten Sie jedoch, dass wir aus administrativen Gründen Ihre Datei nicht an Sie zurücksenden können.",
-        "fr": "Nous recherchons pour divers clients de la région de Bâle, de suite ou à convenir, un ou plusieurs Couvreur/ Ferblantier expérimentés .\nDescription du poste\n- Expérience dans le domaine ferblanterie et de la couverture\n- Autonomie complète\n- Vous connaissez les règles de sécurité\n- Capacité de travail en équipe et de manière autonome\n- Bonne forme physique\n- Travaille en hauteur\n- Poser des systèmes de protection contre la foudre\n- Pose de revêtements métalliques, matières synthétiques, sous couverture et tuiles\n- Découpage et façonnage de la tôle et du cuivre\n- Relever des mesures sur place\n- Poser des couches d’étanchéité\n- Monter des revêtements et des éléments de couverture\n- Travaux de couverture\nCompétences\n- Formation terminée et longue expérience\n- Permis de conduire Cat. B\n- Autonomie / Travail en équipe / Sens de l’organisation\n- Bonne compréhension du travail et des plans\n- Notions en Allemand ou en Anglais\nNous offrons\n- Excellente intégration au sein d’une équipe expérimentée\n- Rémunération conforme au marché\n- Suivi personnalisé & professionnel\nTu te reconnais dans ce profil ? Alors nous nous réjouissons de recevoir ta candidature.\nPostuler par e-mail | Postuler via WhatsApp | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nTu peux bien sûr nous envoyer ta candidature par courrier. Note cependant que, pour des raisons administratives, nous ne pourrons pas te renvoyer ton dossier."
-      },
-      "location": "Baselland",
-      "canton": "BL",
-      "url": "https://sympajobs.ch/job/couvreur-ferblantier-h-f-d-2/",
-      "source": "Sympajobs Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:08:22.013Z",
-      "addressLocality": "Baselland",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://sympajobs.ch/job/couvreur-ferblantier-h-f-d-2/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-10-19T09:25:37.396Z",
-      "category": "engineering",
-      "salaryMin": 70000,
-      "salaryMax": 102500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 102500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Baselland",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.013Z",
+      "validThrough": "2027-01-24T21:07:18.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -831,7 +831,7 @@
       "url": "https://sympajobs.ch/job/peintre-h-f-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:08:22.012Z",
+      "crawledAt": "2026-12-25T21:07:18.983Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -873,7 +873,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.012Z",
+      "validThrough": "2027-01-24T21:07:18.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -908,7 +908,7 @@
       "url": "https://sympajobs.ch/job/grutier-h-f-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:08:22.011Z",
+      "crawledAt": "2026-12-25T21:07:18.982Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -942,7 +942,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:08:22.011Z",
+      "validThrough": "2027-01-24T21:07:18.982Z",
       "validThroughSource": "last-observed-window"
     }
   ]

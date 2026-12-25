@@ -1477,6 +1477,11 @@ interface ClusterMatchOptions {
   readonly stopWhenAtLeast?: number;
   /** Cantons the query names: a FILTER on the job's canton, never a content token. */
   readonly cantonCodes?: ReadonlySet<string>;
+  /**
+   * An ascending list that holds every job `accept` can accept. It only says
+   * where to start reading; `accept` still decides.
+   */
+  readonly within?: readonly number[];
 }
 
 export class TokenIndex {
@@ -1490,6 +1495,7 @@ export class TokenIndex {
   }>();
   private readonly scratchScores: Uint8Array;
   private readonly touchedIdx: number[] = [];
+  private readonly cantonByJob: Array<string | null | undefined> = [];
   private readonly jobs: ReadonlyArray<RawJob>;
 
   constructor(jobs: ReadonlyArray<RawJob>) {
@@ -1516,6 +1522,13 @@ export class TokenIndex {
     for (const { token, list } of entries) {
       perLocale.set(token, list);
     }
+  }
+
+  /** resolveKnownJobCanton of the job, resolved once: queries ask it per match. */
+  private jobCanton(idx: number): string | null {
+    const known = this.cantonByJob[idx];
+    if (known !== undefined) return known;
+    return (this.cantonByJob[idx] = resolveKnownJobCanton(this.jobs[idx]));
   }
 
   /** Posting list for (locale, token), sorted ascending by jobIdx (corpus order). */
@@ -1562,7 +1575,7 @@ export class TokenIndex {
       const inner = accept;
       const codes = options.cantonCodes;
       accept = (job, idx) => {
-        const canton = resolveKnownJobCanton(job);
+        const canton = this.jobCanton(idx);
         return canton !== null && codes.has(canton) && inner(job, idx);
       };
     }
@@ -1578,19 +1591,16 @@ export class TokenIndex {
       ? maxJobs
       : Math.min(maxJobs, options.stopWhenAtLeast);
 
+    const andLists = options.within ? [...lists, options.within] : lists;
     if (lists.length === 1) {
       const __tSingle = profileStart();
-      const out: RawJob[] = [];
-      for (const idx of lists[0]) {
-        if (accept(this.jobs[idx], idx)) out.push(this.jobs[idx]);
-        if (out.length >= resultLimit) break;
-      }
+      const single = this.firstAndMatches(andLists, resultLimit, accept);
       profileRecord('bc:mj-single', __tSingle);
-      return out;
+      return single.map((idx) => this.jobs[idx]);
     }
 
     const __tAnd = profileStart();
-    const matchingIdx = this.firstAndMatches(lists, resultLimit, accept);
+    const matchingIdx = this.firstAndMatches(andLists, resultLimit, accept);
     profileRecord('bc:mj-and', __tAnd);
     if (matchingIdx.length < resultLimit) {
       const __tOr = profileStart();
@@ -1602,6 +1612,7 @@ export class TokenIndex {
         minOrScore,
         accept,
         options.stopWhenAtLeast,
+        options.within,
       );
       profileRecord('bc:mj-or', __tOr);
     }
@@ -1625,7 +1636,8 @@ export class TokenIndex {
     const accept: JobAcceptance = rolePostings.length === 1
       ? (_job, jobIdx) => binaryIncludes(rolePostings[0], jobIdx)
       : (_job, jobIdx) => rolePostings.every((posting) => binaryIncludes(posting, jobIdx));
-    return this.matchingJobs(locale, tokens, maxJobs, minOrScore, accept, options);
+    const within = rolePostings.reduce((a, b) => (b.length < a.length ? b : a));
+    return this.matchingJobs(locale, tokens, maxJobs, minOrScore, accept, { ...options, within });
   }
 
   /**
@@ -1708,6 +1720,7 @@ export class TokenIndex {
     this.postingsByLocale.clear();
     this.gramPostingsByLocale.clear();
     this.touchedIdx.length = 0;
+    this.cantonByJob.length = 0;
   }
 
   private getHaystacks(locale: Locale): string[] {
@@ -1821,6 +1834,7 @@ export class TokenIndex {
     minScore: number,
     accept: JobAcceptance,
     stopWhenAtLeast?: number,
+    within?: readonly number[],
   ): void {
     const scores = this.scratchScores;
     const touched = this.touchedIdx;
@@ -1871,29 +1885,52 @@ export class TokenIndex {
       }
     }
 
-    if (stopWhenAtLeast === undefined) {
-      for (const list of lists) {
+    // Below the floor: the exact pass recounts from zero.
+    clearScratch();
+
+    // A job that reaches `minScore` is in at least one of the shortest
+    // `lists.length - minScore + 1` lists, so only those bring candidates in.
+    // The longest ones (a generic word is in most jobs) only add to the score
+    // of a job already found, by binary search when that reads less.
+    const byLength = [...lists].sort((a, b) => a.length - b.length);
+    const bringing = lists.length - Math.max(1, minScore) + 1;
+    let brought = 0;
+    for (let i = 0; i < bringing; i++) brought += byLength[i].length;
+    // Reading the acceptable jobs directly costs one search per list for each.
+    const fromWithin = within !== undefined
+      && within.length * lists.length * Math.log2(scores.length + 1) < brought;
+    if (fromWithin) {
+      for (const idx of within) {
+        for (const list of lists) if (binaryIncludes(list, idx)) scores[idx]++;
+        if (scores[idx] !== 0) touched.push(idx);
+      }
+    } else for (let i = 0; i < byLength.length; i++) {
+      const list = byLength[i];
+      if (i < bringing) {
         for (const idx of list) {
           if (scores[idx] === 0) touched.push(idx);
           scores[idx]++;
         }
+      } else if (touched.length * Math.log2(list.length + 1) < list.length) {
+        for (const idx of touched) if (binaryIncludes(list, idx)) scores[idx]++;
+      } else {
+        for (const idx of list) if (scores[idx] !== 0) scores[idx]++;
       }
     }
 
     if (touched.length === 0) return;
 
-    // The old full Uint8Array scan was faster when an OR merge touched most
-    // of the corpus, but it made every sparse merge O(jobs.length): the new
-    // occupation predicate leaves many candidates below the AND cap, so a
-    // 349k-candidate build could scan the whole corpus several times per
-    // candidate. Keep corpus-order output by sorting the touched indexes only
-    // when that is cheaper than scanning every job; retain the dense scan for
-    // genuinely dense merges. The score buckets and accept predicate are
-    // unchanged, so this is an execution-plan fix, not a ranking change.
-    const touchedSortCost = touched.length > 1 ? Math.ceil(Math.log2(touched.length)) : 0;
-    const useTouchedOrder =
-      touched.length * (scoreLevels + touchedSortCost) < scores.length * scoreLevels;
-    const orderedTouched = useTouchedOrder ? touched.sort((a, b) => a - b) : null;
+    // Corpus order inside each score, in one pass: sort the few touched
+    // indexes, or scan every job when the merge touched many. A scan reads one
+    // byte per job, a sort compares each index ~log2(n) times.
+    const byScore: number[][] = Array.from({ length: scoreLevels }, () => []);
+    const place = (idx: number): void => {
+      const level = scores[idx] - minScore;
+      if (level >= 0 && level < scoreLevels) byScore[level].push(idx);
+    };
+    if (touched.length * 32 < scores.length) for (const idx of touched.sort((a, b) => a - b)) place(idx);
+    else for (let idx = 0; idx < scores.length; idx++) place(idx);
+    clearScratch();
     // `minScore` is the relevance floor: OR-fill only appends jobs matching at
     // least this many query tokens. For multi-token *content* queries it is 2,
     // so a job matching only the generic role word ("responsabile") but not the
@@ -1901,20 +1938,12 @@ export class TokenIndex {
     // OR-fill is what flooded "Responsabile Neurologia" with Chef de Rang / Spa
     // / Vendite listings. For single-content-token queries (e.g. "koch davos",
     // where the city token is droppable) it stays 1 to preserve recovery.
-    for (let score = fullScore - 1; score >= minScore && out.length < maxJobs; score--) {
-      if (orderedTouched) {
-        for (const idx of orderedTouched) {
-          if (out.length >= maxJobs) break;
-          if (scores[idx] === score && accept(this.jobs[idx], idx)) out.push(idx);
-        }
-      } else {
-        for (let idx = 0; idx < scores.length && out.length < maxJobs; idx++) {
-          if (scores[idx] === score && accept(this.jobs[idx], idx)) out.push(idx);
-        }
+    for (let level = scoreLevels - 1; level >= 0; level--) {
+      for (const idx of byScore[level]) {
+        if (out.length >= maxJobs) return;
+        if (accept(this.jobs[idx], idx)) out.push(idx);
       }
     }
-
-    clearScratch();
   }
 
   private occupationPostingForRole(locale: Locale, role: string): readonly number[] {
@@ -6239,7 +6268,7 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
           1,
           Number(process.env.RELATED_SEARCH_PREPASS_CONCURRENCY) || 2,
         );
-        // Sparse gram index + full 3-gram intersection before `includes`
+        // Tokens looked up in the distinct words of the corpus
         // (relatedSearchPostingsCore.mjs): identical entries, less work.
         // Repository-variable opt-in; unset keeps the dense path.
         const prepassSparse = process.env.RELATED_SEARCH_POSTINGS_SPARSE === '1';

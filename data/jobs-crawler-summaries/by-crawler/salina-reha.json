@@ -1,7 +1,7 @@
 {
   "key": "salina-reha",
   "label": "Salina Rehaklinik Rheinfelden",
-  "generatedAt": "2026-12-24T09:50:30.778Z",
+  "generatedAt": "2026-12-25T22:06:10.822Z",
   "total": 9,
   "discovered": null,
   "parsed": 9,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 9,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 14507,
-  "avgDurationMs": 14507,
+  "unchangedCount": 9,
+  "durationMs": 21215,
+  "avgDurationMs": 21215,
   "durationHistory": [
-    14507
+    21215
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "salina-reha-29fb7e41bea4",
       "slug": "dermatologia-medica-specialistica-salina-rehaklinik-rheinfelden-rheinfelden",
@@ -36,7 +38,7 @@
       "url": "https://link.ostendis.com/publication/facharzt-aerztin-dermatologie/ndcmis5jbkwlmmyh6nj6w25ymykch9ut7bmtvh8ezvsqm3lmdqincv7brsfqjadl",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:50:26.335Z",
+      "crawledAt": "2026-12-25T22:06:00.121Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -60,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:50:26.335Z",
+      "validThrough": "2027-02-17T22:06:00.121Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -82,7 +84,7 @@
       "url": "https://link.ostendis.com/publication/physiotherapeut-in-stationaer/g6wckeprdbkl28epaic6dqysaunbxphfh42npqi06nubiz36a5o3eru4h40nujkj",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:50:25.617Z",
+      "crawledAt": "2026-12-25T22:05:59.325Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -106,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:50:25.617Z",
+      "validThrough": "2027-01-24T22:05:59.325Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -128,7 +130,7 @@
       "url": "https://link.ostendis.com/publication/pflegefachperson-hf-inhouse-spitex-pool/l2xrmwc8znoqzxjxlua8ghdt87wxcf02326qktur4ceej3dxse41uwqnut2qelkt",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:50:24.880Z",
+      "crawledAt": "2026-12-25T22:05:58.515Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -151,7 +153,7 @@
       "salarySource": "estimated",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:50:24.880Z",
+      "validThrough": "2027-02-24T22:05:58.515Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -173,7 +175,7 @@
       "url": "https://link.ostendis.com/publication/med-praxisassistenz/tvmeqiyi73ovrob3hxq33bqeeg660hg0fqe5wzrl7xsiy11ypdqpsgdxs6oqi6pr",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:50:24.102Z",
+      "crawledAt": "2026-12-25T22:05:57.687Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -197,7 +199,7 @@
       "salarySource": "estimated",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:50:24.102Z",
+      "validThrough": "2027-02-25T22:05:57.687Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -219,7 +221,7 @@
       "url": "https://link.ostendis.com/publication/psychotherapeut-in/busy2qktsvis75ecdf8xwhe1tpdb7bg3ejrbltowe83y40uy5nylbe38wthkei25",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:50:23.379Z",
+      "crawledAt": "2026-12-25T22:05:56.947Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -242,7 +244,7 @@
       "salarySource": "estimated",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:50:23.379Z",
+      "validThrough": "2027-01-24T22:05:56.947Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -264,7 +266,7 @@
       "url": "https://link.ostendis.com/publication/pflegehilfe-assistenz-gesundheit-und-soziales-pool/rz5q7ciu6k7y7wj6wdezxnwi6uz4ts79qab1rfoe8wf2n7warsnxp4568rzqq2q8",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:50:22.674Z",
+      "crawledAt": "2026-12-25T22:05:56.189Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -288,7 +290,7 @@
       "salarySource": "estimated",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:50:22.674Z",
+      "validThrough": "2027-03-03T22:05:56.189Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -310,7 +312,7 @@
       "url": "https://link.ostendis.com/publication/ergotherapeut-in/ghmo1nji3nkcy0ey1p3pwmnh8o0kqsokzywheisp4yu41agpp0jlx30lhsdseoep",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:50:21.931Z",
+      "crawledAt": "2026-12-25T22:05:55.422Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -333,7 +335,7 @@
       "salarySource": "estimated",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:50:21.931Z",
+      "validThrough": "2027-03-03T22:05:55.422Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -355,7 +357,7 @@
       "url": "https://link.ostendis.com/publication/fachfrau-mann-gesundheit-efz/ysarqnqrdjk3lih20bz7oh3eb2quh7tc5ire3wotguptfismoefz0uptc4om424n",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:50:21.199Z",
+      "crawledAt": "2026-12-25T22:05:54.672Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -378,7 +380,7 @@
       "salarySource": "estimated",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:50:21.199Z",
+      "validThrough": "2027-03-17T22:05:54.672Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -400,7 +402,7 @@
       "url": "https://link.ostendis.com/publication/mitarbeiter-in-technischer-dienst/msbpp6odv00cqa9il39bv6b9i306zzmlwnkyj4rqrizm0jisf2qded5yco2kcsb8",
       "source": "Salina Rehaklinik Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:50:20.419Z",
+      "crawledAt": "2026-12-25T22:05:53.792Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -423,7 +425,7 @@
       "salarySource": "estimated",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:50:20.419Z",
+      "validThrough": "2027-02-04T22:05:53.792Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -434,7 +436,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

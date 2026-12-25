@@ -6672,6 +6672,17 @@ export function eocContinuityKey(job = {}) {
   return `eoc:${slug}|${title}|${location}`;
 }
 
+function arca24PostingKey(rawUrl) {
+  try {
+    const url = new URL(rawUrl);
+    if (!/\/job\/view-job\.php$/i.test(url.pathname)) return '';
+    const id = /^\d+(?=-|$)/.exec(url.searchParams.get('id') || '')?.[0];
+    return id ? `id|${normalizeHost(url.hostname)}|arca24:${id}` : '';
+  } catch {
+    return '';
+  }
+}
+
 export function dedupHeuristicKey(job) {
   const identity = extractJobIdentityFromUrl(job?.url || '');
   if (identity) {
@@ -6687,6 +6698,13 @@ export function dedupHeuristicKey(job) {
     if (fp && fp.startsWith('id|')) return fp;
     return `id|${identity}`;
   }
+
+  // Arca24 names the posting in `?id=<number>-<slug>`. Two openings with the
+  // same title and text are two postings (PKB ids 32 and 33): merging them
+  // failed the crawler's source coverage. For this pass only, so the stored
+  // fingerprint and its slug stay as they are.
+  const arca24Id = arca24PostingKey(job?.url);
+  if (arca24Id) return arca24Id;
 
   const domain = registrableDomain(hostOf(job?.url || '')) || normalizeSpace(job?.company).toLowerCase();
   const company = normalizeSpace(job?.company || '').toLowerCase().replace(/\s+/g, ' ');

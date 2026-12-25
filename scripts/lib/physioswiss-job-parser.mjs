@@ -20,8 +20,8 @@ import { extractLinks } from './prospector/careers-trail.mjs';
 import { normalizePhysioswissListingTitle } from './prospector/detail-extract.mjs';
 import { isGenericVacancyTitle } from './prospector/production-title.mjs';
 import {
-  resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
+  resolveSpecRowSwissGeography,
 } from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -188,7 +188,7 @@ export async function fetchAllPhysioswissJobs() {
       postalCode: listing.postalCode,
       streetAddress: listing.streetAddress,
     };
-    const resolvedGeography = resolveSourceBackedSwissGeography(listing);
+    const resolvedGeography = resolveSpecRowSwissGeography(listing);
     const geography = resolvedGeography
       && (typeof sourceBackedSwissGeographyFields === 'function'
         ? sourceBackedSwissGeographyFields(sourceGeographyEvidence, resolvedGeography)

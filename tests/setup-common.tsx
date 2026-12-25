@@ -24,6 +24,11 @@ if (typeof globalThis.fetch === 'function' && !(globalThis.fetch as GuardedFetch
   globalThis.fetch = guardedFetch;
 }
 
+// The crawler pipeline reads the pages of ads gone from a listing before it
+// retires them (scripts/lib/unlisted-closure-check.mjs): a test that wants it
+// sets the variable back and stubs `fetch`.
+process.env.CRAWLER_CLOSURE_CHECK ??= '0';
+
 // JSDOM does not implement ResizeObserver; mock it to prevent error-boundary crashes.
 if (HAS_DOM) {
   global.ResizeObserver = class ResizeObserver {

@@ -1,7 +1,7 @@
 {
   "key": "huntsman",
   "label": "Huntsman Corporation",
-  "generatedAt": "2026-12-24T09:04:41.175Z",
+  "generatedAt": "2026-12-25T21:05:43.169Z",
   "total": 10,
   "discovered": null,
   "parsed": 10,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 10,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 6827,
-  "avgDurationMs": 6827,
+  "unchangedCount": 10,
+  "durationMs": 12843,
+  "avgDurationMs": 12843,
   "durationHistory": [
-    6827
+    12843
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "huntsman-24b5023af669",
       "slug": "tecnologia-di-misura-dell-ingegnere-prova-elettrica-e-fisica-delle-materie-plastiche-huntsman-corporation-basel",
@@ -50,7 +52,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Basel/Measurement-Engineer_J-019405",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:04:36.803Z",
+      "crawledAt": "2026-12-25T21:05:32.665Z",
       "jobReqId": "J-019405",
       "firstSeenAt": "2026-04-13T10:44:47.716Z",
       "salaryMin": 70000,
@@ -60,7 +62,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:04:36.803Z",
+      "validThrough": "2027-01-24T21:05:32.665Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -96,7 +98,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Electricien-ou-automaticien--Mtrologie-_J-019937",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:04:36.500Z",
+      "crawledAt": "2026-12-25T21:05:32.363Z",
       "jobReqId": "J-019937",
       "firstSeenAt": "2026-06-26T22:07:54.096Z",
       "salaryMin": 69000,
@@ -106,7 +108,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:04:36.500Z",
+      "validThrough": "2027-01-24T21:05:32.363Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -142,7 +144,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Production-Operator_J-019940",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:04:36.196Z",
+      "crawledAt": "2026-12-25T21:05:32.061Z",
       "jobReqId": "J-019940",
       "firstSeenAt": "2026-11-09T09:49:08.674Z",
       "salaryMin": 69000,
@@ -152,7 +154,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:04:36.196Z",
+      "validThrough": "2027-02-04T21:05:32.061Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -188,7 +190,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Chemical-Technician_J-020479",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:04:35.891Z",
+      "crawledAt": "2026-12-25T21:05:31.760Z",
       "jobReqId": "J-020479",
       "firstSeenAt": "2026-11-18T09:50:59.459Z",
       "salaryMin": 69000,
@@ -198,7 +200,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:04:35.891Z",
+      "validThrough": "2027-02-15T21:05:31.760Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -234,7 +236,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Chimiste-de-Production_J-020476-1",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:04:35.587Z",
+      "crawledAt": "2026-12-25T21:05:31.458Z",
       "jobReqId": "J-020476",
       "firstSeenAt": "2026-12-18T23:03:24.290Z",
       "salaryMin": 69000,
@@ -244,7 +246,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:04:35.587Z",
+      "validThrough": "2027-02-24T21:05:31.458Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -280,7 +282,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Senior-Procurement-Specialist_J-020336",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:04:35.283Z",
+      "crawledAt": "2026-12-25T21:05:31.157Z",
       "jobReqId": "J-020336",
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-13T21:51:09.962Z",
@@ -291,7 +293,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T09:04:35.283Z",
+      "validThrough": "2027-02-11T21:05:31.157Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -327,7 +329,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Quality-Manager_J-020344",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:04:34.979Z",
+      "crawledAt": "2026-12-25T21:05:30.856Z",
       "jobReqId": "J-020344",
       "firstSeenAt": "2026-12-18T23:03:23.666Z",
       "salaryMin": 67000,
@@ -337,7 +339,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:04:34.979Z",
+      "validThrough": "2027-03-09T21:05:30.856Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -373,7 +375,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Agent-Technique_J-020477-1",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:04:34.672Z",
+      "crawledAt": "2026-12-25T21:05:30.555Z",
       "jobReqId": "J-020477",
       "firstSeenAt": "2026-11-13T21:51:10.600Z",
       "salaryMin": 69000,
@@ -383,7 +385,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T09:04:34.672Z",
+      "validThrough": "2027-02-11T21:05:30.555Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -419,7 +421,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/EHS-Manager_J-020546",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:04:34.366Z",
+      "crawledAt": "2026-12-25T21:05:30.252Z",
       "jobReqId": "J-020546",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:03:22.996Z",
@@ -430,7 +432,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:04:34.366Z",
+      "validThrough": "2027-03-10T21:05:30.252Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -466,7 +468,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Un-e--Laborantin-e-_J-019785",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:04:34.044Z",
+      "crawledAt": "2026-12-25T21:05:29.946Z",
       "jobReqId": "J-019785",
       "firstSeenAt": "2026-12-19T22:21:34.153Z",
       "salaryMin": 61000,
@@ -476,7 +478,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:04:34.044Z",
+      "validThrough": "2027-03-18T21:05:29.946Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -487,7 +489,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

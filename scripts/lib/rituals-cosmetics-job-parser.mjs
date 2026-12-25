@@ -735,10 +735,10 @@ export async function fetchAllRitualsCosmeticsJobs({
       console.log(`  ⏭️  Skipped location without a Swiss canton: ${rawLocation || '(none)'} — ${title}`);
       continue;
     }
-    const employmentType = detectEmploymentType(
-      `${listing.timeType || ''} ${detail.employmentType || ''}`,
-      title,
-    );
+    // The work time is read from the posting's own text: the listing card and the
+    // detail page's field together, so either one can say part-time.
+    listing.timeType = `${listing.timeType || ''} ${detail.employmentType || ''}`;
+    const employmentType = detectEmploymentType(listing.timeType || '', title);
     await new Promise((resolve) => setTimeout(resolve, 250));
 
     // Only the posting's own text is published (issue 5253). A detail page

@@ -564,6 +564,26 @@ describe('spec.pagination', () => {
     });
   });
 
+  it('con gli indirizzi costruiti dal numero, una pagina senza annunci nuovi ferma la lettura', async () => {
+    const card = (id: string) => `<div class="job"><h2><a href="${ORIGIN}/job/${id}/">Posizione ${id} a Lugano</a></h2></div>`;
+    const page = (ids: string[]) => `<html><body>${ids.map(card).join('')}<button data-max-pages="3">Mehr</button></body></html>`;
+    const pagination = {
+      pageUrlTemplate: `${ORIGIN}/page/{page}/`,
+      declaredPageCountPattern: 'data-max-pages="(\\d+)"',
+      maxPages: 30,
+    };
+    const read = (third: string[]) => collect(specWith({ pagination }), {
+      [`${ORIGIN}/`]: page(['sa1']),
+      [`${ORIGIN}/page/2/`]: page(['sa2']),
+      [`${ORIGIN}/page/3/`]: page(third),
+    });
+    await expect(read(['sa3'])).resolves.toBeDefined();
+    await expect(read(['sa2'])).rejects.toMatchObject({
+      specListingFailure: true,
+      message: expect.stringMatching(/non porta nessun URL nuovo/),
+    });
+  });
+
   it('fallisce chiuso quando maxPages si esaurisce con un next ancora presente', async () => {
     const pages = {
       [`${ORIGIN}/`]: listingPage({ ids: ['sa1'], page: 1, total: 3, next: `${ORIGIN}/?sf_paged=2` }),
@@ -804,6 +824,20 @@ describe('spec.pagination', () => {
 });
 
 describe('helper di paginazione', () => {
+  it('costruisce la pagina successiva dal conteggio dichiarato quando la fonte non ne collega nessuna', () => {
+    const pagination = normalizeSpecPagination({ pagination: {
+      pageUrlTemplate: `${ORIGIN}/offene-jobs/page/{page}/`,
+      declaredPageCountPattern: 'data-max-pages="(\\d+)"',
+      maxPages: 30,
+    } });
+    const html = '<button class="load-more" data-max-pages="3">Mehr</button>';
+    expect(findNextListingPageUrl(html, `${ORIGIN}/offene-jobs/`, pagination)).toBe(`${ORIGIN}/offene-jobs/page/2/`);
+    expect(findNextListingPageUrl(html, `${ORIGIN}/offene-jobs/page/2/`, pagination)).toBe(`${ORIGIN}/offene-jobs/page/3/`);
+    expect(findNextListingPageUrl(html, `${ORIGIN}/offene-jobs/page/3/`, pagination)).toBeNull();
+    expect(findNextListingPageUrl('<p>senza conteggio</p>', `${ORIGIN}/offene-jobs/`, pagination)).toBeNull();
+    expect(findNextListingPageUrl(html, 'https://altro.example.ch/offene-jobs/', pagination)).toBeNull();
+  });
+
   it('trova solo un next dello stesso origin, con rel multiplo e &amp;', () => {
     expect(findNextListingPageUrl('<a rel="nofollow next" href="/list?a=1&amp;page=2#top">»</a>', `${ORIGIN}/list`))
       .toBe(`${ORIGIN}/list?a=1&page=2`);

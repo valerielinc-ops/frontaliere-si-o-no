@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pdgr",
-  "assembledAt": "2026-12-24T11:09:12.025Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T22:51:26.999Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "pdgr-389768d42bee",
@@ -34,7 +34,7 @@
       "url": "https://www.pdgr.ch/jobs/fachfrau-fachmann-hauswirtschaft-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:06.452Z",
+      "crawledAt": "2026-12-25T22:51:14.972Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:09:06.452Z",
+      "validThrough": "2027-01-24T22:51:14.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://www.pdgr.ch/jobs/koechin-koch-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:05.548Z",
+      "crawledAt": "2026-12-25T22:51:14.053Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -143,11 +143,14 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "kauffrau-kaufmann-efz-psychiatrische-dienste-graubunden-cazis-chur-rothenbrunnen",
+        "kauffrau-kaufmann-efz-pdgr-ch",
+        "kochin-koch-efz-pdgr-ch",
+        "kochin-koch-cfc-psychiatrische-dienste-graubunden-cazis-chur-rothenbrunnen",
+        "kochin-koch-cfc-psychiatrische-dienste-graubunden-cazis"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "kauffrau-kaufmann-efz-pdgr-ch",
-          "kochin-koch-efz-pdgr-ch"
-        ],
         "it": [
           "kauffrau-kaufmann-efz-psychiatrische-dienste-graubunden-cazis-chur-rothenbrunnen",
           "kauffrau-kaufmann-efz-pdgr-ch",
@@ -158,18 +161,15 @@
         "en": [
           "kochin-koch-efz-pdgr-ch"
         ],
+        "de": [
+          "kauffrau-kaufmann-efz-pdgr-ch",
+          "kochin-koch-efz-pdgr-ch"
+        ],
         "fr": [
           "kauffrau-kaufmann-efz-psychiatrische-dienste-graubunden-cazis-chur-rothenbrunnen",
           "kochin-koch-efz-pdgr-ch"
         ]
       },
-      "previousSlugs": [
-        "kauffrau-kaufmann-efz-psychiatrische-dienste-graubunden-cazis-chur-rothenbrunnen",
-        "kauffrau-kaufmann-efz-pdgr-ch",
-        "kochin-koch-efz-pdgr-ch",
-        "kochin-koch-cfc-psychiatrische-dienste-graubunden-cazis-chur-rothenbrunnen",
-        "kochin-koch-cfc-psychiatrische-dienste-graubunden-cazis"
-      ],
       "firstSeenAt": "2026-07-29T22:40:25.836Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -187,7 +187,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:09:05.548Z",
+      "validThrough": "2027-01-24T22:51:14.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +221,7 @@
       "url": "https://www.pdgr.ch/jobs/praktikantin-praktikanten-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:04.651Z",
+      "crawledAt": "2026-12-25T22:51:13.158Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -244,11 +244,14 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "praktikant-in-psychiatrische-dienste-graubunden-chur",
+        "internship-psychiatrische-dienste-graubunden-cazis-chur",
+        "stages-psychiatrische-dienste-graubunden-cazis-chur",
+        "intern-psychiatrische-dienste-graubunden-chur",
+        "praktikant-in-pdgr-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "praktikant-in-psychiatrische-dienste-graubunden-chur",
-          "praktikant-in-pdgr-ch"
-        ],
         "it": [
           "praktikant-in-psychiatrische-dienste-graubunden-chur",
           "intern-psychiatrische-dienste-graubunden-chur",
@@ -258,18 +261,15 @@
           "internship-psychiatrische-dienste-graubunden-cazis-chur",
           "praktikant-in-pdgr-ch"
         ],
+        "de": [
+          "praktikant-in-psychiatrische-dienste-graubunden-chur",
+          "praktikant-in-pdgr-ch"
+        ],
         "fr": [
           "stages-psychiatrische-dienste-graubunden-cazis-chur",
           "praktikant-in-pdgr-ch"
         ]
       },
-      "previousSlugs": [
-        "praktikant-in-psychiatrische-dienste-graubunden-chur",
-        "internship-psychiatrische-dienste-graubunden-cazis-chur",
-        "stages-psychiatrische-dienste-graubunden-cazis-chur",
-        "intern-psychiatrische-dienste-graubunden-chur",
-        "praktikant-in-pdgr-ch"
-      ],
       "firstSeenAt": "2026-05-17T10:52:11.554Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -287,7 +287,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:09:04.651Z",
+      "validThrough": "2027-01-24T22:51:13.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -321,7 +321,7 @@
       "url": "https://www.pdgr.ch/jobs/fachpsychologe-in-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:03.758Z",
+      "crawledAt": "2026-12-25T22:51:12.309Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -375,10 +375,11 @@
       "pensumMin": 50,
       "pensumMax": 100,
       "pensum": "50 - 100%",
+      "previousSlugs": [
+        "specialista-psicologo-psychiatrische-dienste-graubunden-chur",
+        "fachpsychologe-in-pdgr-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachpsychologe-in-pdgr-ch"
-        ],
         "it": [
           "specialista-psicologo-psychiatrische-dienste-graubunden-chur",
           "fachpsychologe-in-pdgr-ch"
@@ -386,14 +387,13 @@
         "en": [
           "fachpsychologe-in-pdgr-ch"
         ],
+        "de": [
+          "fachpsychologe-in-pdgr-ch"
+        ],
         "fr": [
           "fachpsychologe-in-pdgr-ch"
         ]
       },
-      "previousSlugs": [
-        "specialista-psicologo-psychiatrische-dienste-graubunden-chur",
-        "fachpsychologe-in-pdgr-ch"
-      ],
       "firstSeenAt": "2026-04-14T10:28:30.371Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -422,7 +422,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:09:03.758Z",
+      "validThrough": "2027-01-24T22:51:12.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -456,7 +456,7 @@
       "url": "https://www.pdgr.ch/jobs/unterassistent-in/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:02.810Z",
+      "crawledAt": "2026-12-25T22:51:11.422Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -479,10 +479,13 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
+      "previousSlugs": [
+        "assistente-medico-psychiatrische-dienste-graubunden-cazis-chur",
+        "unterassistent-in-pdgr-ch",
+        "junior-physician-psychiatrische-dienste-graubunden-cazis-chur",
+        "medecin-stagiaire-psychiatrische-dienste-graubunden-cazis-chur"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "unterassistent-in-pdgr-ch"
-        ],
         "it": [
           "assistente-medico-psychiatrische-dienste-graubunden-cazis-chur",
           "unterassistent-in-pdgr-ch"
@@ -491,17 +494,14 @@
           "junior-physician-psychiatrische-dienste-graubunden-cazis-chur",
           "unterassistent-in-pdgr-ch"
         ],
+        "de": [
+          "unterassistent-in-pdgr-ch"
+        ],
         "fr": [
           "medecin-stagiaire-psychiatrische-dienste-graubunden-cazis-chur",
           "unterassistent-in-pdgr-ch"
         ]
       },
-      "previousSlugs": [
-        "assistente-medico-psychiatrische-dienste-graubunden-cazis-chur",
-        "unterassistent-in-pdgr-ch",
-        "junior-physician-psychiatrische-dienste-graubunden-cazis-chur",
-        "medecin-stagiaire-psychiatrische-dienste-graubunden-cazis-chur"
-      ],
       "firstSeenAt": "2026-05-17T10:52:08.282Z",
       "salaryMin": 70000,
       "salaryMax": 99500,
@@ -519,7 +519,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:09:02.810Z",
+      "validThrough": "2027-01-24T22:51:11.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -553,7 +553,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-10/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:01.696Z",
+      "crawledAt": "2026-12-25T22:51:10.502Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -576,12 +576,14 @@
       "pensumMin": 20,
       "pensumMax": 100,
       "pensum": "20 - 100%",
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-pdgr-ch",
+        "dipl-pflegefachperson-hf-pdgr-ch-2",
+        "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
+        "dipl-soins-professionnels-hf-psychiatrische-dienste-graubunden-cazis",
+        "infermiere-dipl-sss-psychiatrische-dienste-graubunden-cazis-chur"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-pdgr-ch",
-          "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
-          "infermiere-dipl-sss-psychiatrische-dienste-graubunden-cazis-chur"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-pdgr-ch",
           "dipl-pflegefachperson-hf-pdgr-ch-2",
@@ -593,6 +595,11 @@
           "dipl-pflegefachperson-hf-pdgr-ch",
           "infermiere-dipl-sss-psychiatrische-dienste-graubunden-cazis-chur"
         ],
+        "de": [
+          "dipl-pflegefachperson-hf-pdgr-ch",
+          "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
+          "infermiere-dipl-sss-psychiatrische-dienste-graubunden-cazis-chur"
+        ],
         "fr": [
           "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
           "dipl-soins-professionnels-hf-psychiatrische-dienste-graubunden-cazis",
@@ -600,13 +607,6 @@
           "infermiere-dipl-sss-psychiatrische-dienste-graubunden-cazis-chur"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-pdgr-ch",
-        "dipl-pflegefachperson-hf-pdgr-ch-2",
-        "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
-        "dipl-soins-professionnels-hf-psychiatrische-dienste-graubunden-cazis",
-        "infermiere-dipl-sss-psychiatrische-dienste-graubunden-cazis-chur"
-      ],
       "firstSeenAt": "2026-05-17T10:52:07.219Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -624,7 +624,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:09:01.696Z",
+      "validThrough": "2027-01-24T22:51:10.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -658,7 +658,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-4__trashed/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:00.763Z",
+      "crawledAt": "2026-12-25T22:51:09.591Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -681,6 +681,16 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "previousSlugs": [
+        "dipl-professionista-hf-fh-psychiatrische-dienste-graubunden-cazis",
+        "dipl-care-professional-hf-fh-psychiatrische-dienste-graubunden-cazis",
+        "dipl-soins-professionnels-hf-fh-psychiatrische-dienste-graubunden-cazis",
+        "dipl-pflegefachperson-hf-fh-pdgr-ch",
+        "dipl-pflegefachperson-hf-fh-pdgr-ch-dilxs8",
+        "dipl-pflegefachperson-hf-fh-o-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur",
+        "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur",
+        "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-pdgr-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-professionista-hf-fh-psychiatrische-dienste-graubunden-cazis",
@@ -703,16 +713,6 @@
           "dipl-pflegefachperson-hf-fh-pdgr-ch"
         ]
       },
-      "previousSlugs": [
-        "dipl-professionista-hf-fh-psychiatrische-dienste-graubunden-cazis",
-        "dipl-care-professional-hf-fh-psychiatrische-dienste-graubunden-cazis",
-        "dipl-soins-professionnels-hf-fh-psychiatrische-dienste-graubunden-cazis",
-        "dipl-pflegefachperson-hf-fh-pdgr-ch",
-        "dipl-pflegefachperson-hf-fh-pdgr-ch-dilxs8",
-        "dipl-pflegefachperson-hf-fh-o-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur",
-        "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur",
-        "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-pdgr-ch"
-      ],
       "firstSeenAt": "2026-04-14T10:28:30.371Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -730,7 +730,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:09:00.763Z",
+      "validThrough": "2027-01-24T22:51:09.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -764,7 +764,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-8-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:58.960Z",
+      "crawledAt": "2026-12-25T22:51:07.810Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -822,7 +822,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:58.960Z",
+      "validThrough": "2027-01-24T22:51:07.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -856,7 +856,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-5-6/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:58.025Z",
+      "crawledAt": "2026-12-25T22:51:06.832Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -921,7 +921,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:08:58.025Z",
+      "validThrough": "2027-01-24T22:51:06.832Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -955,7 +955,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-6-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:56.137Z",
+      "crawledAt": "2026-12-25T22:51:05.003Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "addressCountry": "CH",
@@ -978,10 +978,13 @@
       "pensumMin": 60,
       "pensumMax": 100,
       "pensum": "60 - 100%",
+      "previousSlugs": [
+        "oberarztin-oberarzt-pdgr-ch-t5tufv",
+        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-ilanz",
+        "oberarztin-oberarzt-pdgr-ch",
+        "medico-senior-psychiatrische-dienste-graubunden-ilanz"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "oberarztin-oberarzt-pdgr-ch"
-        ],
         "it": [
           "oberarztin-oberarzt-pdgr-ch-t5tufv",
           "oberarztin-oberarzt-psychiatrische-dienste-graubunden-ilanz",
@@ -991,16 +994,13 @@
         "en": [
           "oberarztin-oberarzt-pdgr-ch"
         ],
+        "de": [
+          "oberarztin-oberarzt-pdgr-ch"
+        ],
         "fr": [
           "oberarztin-oberarzt-pdgr-ch"
         ]
       },
-      "previousSlugs": [
-        "oberarztin-oberarzt-pdgr-ch-t5tufv",
-        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-ilanz",
-        "oberarztin-oberarzt-pdgr-ch",
-        "medico-senior-psychiatrische-dienste-graubunden-ilanz"
-      ],
       "firstSeenAt": "2026-04-14T10:28:30.371Z",
       "salaryMin": 109000,
       "salaryMax": 155000,
@@ -1018,7 +1018,7 @@
       "addressRegion": "GR",
       "streetAddress": "Ilanz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:56.137Z",
+      "validThrough": "2027-01-24T22:51:05.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1052,7 +1052,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-11/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:55.108Z",
+      "crawledAt": "2026-12-25T22:51:04.110Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1118,7 +1118,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:08:55.108Z",
+      "validThrough": "2027-01-24T22:51:04.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1152,7 +1152,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-9-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:54.146Z",
+      "crawledAt": "2026-12-25T22:51:03.150Z",
       "addressLocality": "Samedan / Scuol",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -1212,7 +1212,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan / Scuol",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:54.146Z",
+      "validThrough": "2027-01-24T22:51:03.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1246,7 +1246,7 @@
       "url": "https://www.pdgr.ch/jobs/nachtaerztin-nachtarzt-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:53.200Z",
+      "crawledAt": "2026-12-25T22:51:02.254Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1311,7 +1311,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:08:53.200Z",
+      "validThrough": "2027-01-24T22:51:02.254Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1345,7 +1345,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-5-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:52.288Z",
+      "crawledAt": "2026-12-25T22:51:01.174Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -1401,7 +1401,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:52.288Z",
+      "validThrough": "2027-01-24T22:51:01.174Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1435,7 +1435,7 @@
       "url": "https://www.pdgr.ch/jobs/assistenz-oder-fachpsychologe-in-7/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:50.408Z",
+      "crawledAt": "2026-12-25T22:50:59.302Z",
       "addressLocality": "Samedan",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -1491,7 +1491,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:50.408Z",
+      "validThrough": "2027-01-24T22:50:59.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1525,7 +1525,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-6-9/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:49.498Z",
+      "crawledAt": "2026-12-25T22:50:58.336Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1590,7 +1590,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:08:49.498Z",
+      "validThrough": "2027-01-24T22:50:58.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1624,7 +1624,7 @@
       "url": "https://www.pdgr.ch/jobs/logopaede-in/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:48.565Z",
+      "crawledAt": "2026-12-25T22:50:57.425Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1688,7 +1688,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:08:48.565Z",
+      "validThrough": "2027-01-24T22:50:57.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1722,7 +1722,7 @@
       "url": "https://www.pdgr.ch/jobs/mitarbeiter-in-roomservice/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:47.646Z",
+      "crawledAt": "2026-12-25T22:50:56.552Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -1775,7 +1775,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:47.646Z",
+      "validThrough": "2027-01-24T22:50:56.552Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1809,7 +1809,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-oder-dipl-sozialpaedagogen-in-hf-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:46.638Z",
+      "crawledAt": "2026-12-25T22:50:55.669Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -1863,7 +1863,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:46.638Z",
+      "validThrough": "2027-01-24T22:50:55.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1897,7 +1897,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-8-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:45.662Z",
+      "crawledAt": "2026-12-25T22:50:54.738Z",
       "addressLocality": "Samedan / Scuol",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -1955,7 +1955,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan / Scuol",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:45.662Z",
+      "validThrough": "2027-01-24T22:50:54.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1989,7 +1989,7 @@
       "url": "https://www.pdgr.ch/jobs/assistenzaerztin-assistenzarzt-2-10/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:44.733Z",
+      "crawledAt": "2026-12-25T22:50:53.814Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2063,7 +2063,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:08:44.733Z",
+      "validThrough": "2027-01-24T22:50:53.814Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2097,7 +2097,7 @@
       "url": "https://www.pdgr.ch/jobs/mitarbeiter-in-raumpflege-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:43.818Z",
+      "crawledAt": "2026-12-25T22:50:52.918Z",
       "addressLocality": "Rothenbrunnen",
       "postalCode": "7405",
       "addressCountry": "CH",
@@ -2158,7 +2158,7 @@
       "addressRegion": "GR",
       "streetAddress": "Rothenbrunnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:43.818Z",
+      "validThrough": "2027-01-24T22:50:52.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2192,7 +2192,7 @@
       "url": "https://www.pdgr.ch/jobs/chefaerztin-chefarzt-privatklinik-mentalva/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:42.918Z",
+      "crawledAt": "2026-12-25T22:50:51.973Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2250,7 +2250,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T11:08:42.918Z",
+      "validThrough": "2027-01-24T22:50:51.973Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2284,7 +2284,7 @@
       "url": "https://www.pdgr.ch/jobs/assistenz-oder-fachpsychologe-in-3-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:41.993Z",
+      "crawledAt": "2026-12-25T22:50:51.021Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -2344,7 +2344,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:08:41.993Z",
+      "validThrough": "2027-01-25T22:50:51.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2378,7 +2378,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fh-7/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:41.054Z",
+      "crawledAt": "2026-12-25T22:50:50.080Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2444,7 +2444,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T11:08:41.054Z",
+      "validThrough": "2027-01-26T22:50:50.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2478,7 +2478,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fuer-die-nachtwache-2-13/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:40.110Z",
+      "crawledAt": "2026-12-25T22:50:49.144Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2575,7 +2575,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T11:08:40.110Z",
+      "validThrough": "2027-01-28T22:50:49.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2609,7 +2609,7 @@
       "url": "https://www.pdgr.ch/jobs/sporttherapeut-in-3/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:39.203Z",
+      "crawledAt": "2026-12-25T22:50:48.230Z",
       "addressLocality": "Cazis / Chur",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2666,7 +2666,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T11:08:39.203Z",
+      "validThrough": "2027-02-03T22:50:48.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2700,7 +2700,7 @@
       "url": "https://www.pdgr.ch/jobs/pflege-standortleitung/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:38.287Z",
+      "crawledAt": "2026-12-25T22:50:47.243Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "addressCountry": "CH",
@@ -2761,7 +2761,7 @@
       "addressRegion": "GR",
       "streetAddress": "Thusis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T11:08:38.287Z",
+      "validThrough": "2027-02-03T22:50:47.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2795,7 +2795,7 @@
       "url": "https://www.pdgr.ch/jobs/mitarbeiter-in-raumpflege-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:37.360Z",
+      "crawledAt": "2026-12-25T22:50:46.345Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2858,7 +2858,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T11:08:37.360Z",
+      "validThrough": "2027-02-10T22:50:46.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2892,7 +2892,7 @@
       "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-4-8/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:36.468Z",
+      "crawledAt": "2026-12-25T22:50:45.427Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2957,7 +2957,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T11:08:36.468Z",
+      "validThrough": "2027-02-10T22:50:45.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2991,7 +2991,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fh-oder-dipl-sozialpaedagoge-in-hf-fh-7/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:35.535Z",
+      "crawledAt": "2026-12-25T22:50:44.547Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3060,7 +3060,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-14T11:08:35.535Z",
+      "validThrough": "2027-02-14T22:50:44.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3094,7 +3094,7 @@
       "url": "https://www.pdgr.ch/jobs/fachspezialist-in-hr-entwicklung/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:34.598Z",
+      "crawledAt": "2026-12-25T22:50:43.658Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3162,7 +3162,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-18T11:08:34.598Z",
+      "validThrough": "2027-02-18T22:50:43.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3196,7 +3196,7 @@
       "url": "https://www.pdgr.ch/jobs/koechin-koch-3-4/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:33.684Z",
+      "crawledAt": "2026-12-25T22:50:42.686Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -3253,7 +3253,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:08:33.684Z",
+      "validThrough": "2027-02-22T22:50:42.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3287,7 +3287,7 @@
       "url": "https://www.pdgr.ch/jobs/assistenz-oder-fachpsychologe-in-4-2/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:32.740Z",
+      "crawledAt": "2026-12-25T22:50:41.693Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -3350,7 +3350,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:08:32.740Z",
+      "validThrough": "2027-02-22T22:50:41.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3384,7 +3384,7 @@
       "url": "https://www.pdgr.ch/jobs/ict-system-engineer-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:31.839Z",
+      "crawledAt": "2026-12-25T22:50:40.777Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3452,7 +3452,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T11:08:31.839Z",
+      "validThrough": "2027-02-25T22:50:40.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3486,7 +3486,7 @@
       "url": "https://www.pdgr.ch/jobs/lehrperson-fuer-die-mittelstufe/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:30.815Z",
+      "crawledAt": "2026-12-25T22:50:39.818Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3554,7 +3554,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-01T11:08:30.815Z",
+      "validThrough": "2027-03-01T22:50:39.818Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3588,7 +3588,7 @@
       "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-2-9/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:29.909Z",
+      "crawledAt": "2026-12-25T22:50:38.918Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -3649,7 +3649,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:08:29.909Z",
+      "validThrough": "2027-03-03T22:50:38.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3683,7 +3683,7 @@
       "url": "https://www.pdgr.ch/jobs/leiter-in-heimzentrum/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:29.018Z",
+      "crawledAt": "2026-12-25T22:50:37.983Z",
       "addressLocality": "Landquart",
       "postalCode": "7302",
       "addressCountry": "CH",
@@ -3763,7 +3763,7 @@
       "addressRegion": "GR",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T11:08:29.018Z",
+      "validThrough": "2027-03-10T22:50:37.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3797,7 +3797,7 @@
       "url": "https://www.pdgr.ch/jobs/ergotherapeut-in-5/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:28.102Z",
+      "crawledAt": "2026-12-25T22:50:37.094Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3862,7 +3862,7 @@
       },
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T11:08:28.102Z",
+      "validThrough": "2027-03-17T22:50:37.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3896,7 +3896,7 @@
       "url": "https://www.pdgr.ch/jobs/fachpsychologe-in-2-4/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:27.015Z",
+      "crawledAt": "2026-12-25T22:50:36.192Z",
       "addressLocality": "Samedan",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -3950,7 +3950,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:08:27.015Z",
+      "validThrough": "2027-03-18T22:50:36.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3984,7 +3984,7 @@
       "url": "https://www.pdgr.ch/jobs/allrounder-in/",
       "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:26.068Z",
+      "crawledAt": "2026-12-25T22:50:35.278Z",
       "addressLocality": "Rothenbrunnen",
       "postalCode": "7405",
       "addressCountry": "CH",
@@ -4038,7 +4038,7 @@
       "addressRegion": "GR",
       "streetAddress": "Rothenbrunnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:08:26.068Z",
+      "validThrough": "2027-03-18T22:50:35.278Z",
       "validThroughSource": "last-observed-window"
     }
   ]

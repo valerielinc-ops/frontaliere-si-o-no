@@ -259,6 +259,31 @@ export function isExplicitlyForeign(value, addressCountry = '') {
   return hasUncorroboratedTerminalCountryCode(value, codes, withoutCodes);
 }
 
+// Areas an ad names instead of a town. Closed lists: any other value stays
+// unreadable. The first lie in one canton; the second span several.
+const SINGLE_CANTON_AREAS = new Map([
+  ['berner oberland', 'BE'], ['berner jura', 'BE'], ['emmental', 'BE'], ['oberaargau', 'BE'],
+  ['zurcher oberland', 'ZH'], ['zurcher unterland', 'ZH'], ['zurcher weinland', 'ZH'],
+  ['freiamt', 'AG'], ['fricktal', 'AG'],
+  ['toggenburg', 'SG'], ['furstenland', 'SG'], ['sarganserland', 'SG'],
+  ['engadin', 'GR'], ['oberengadin', 'GR'], ['unterengadin', 'GR'], ['prattigau', 'GR'],
+  ['baselbiet', 'BL'], ['oberbaselbiet', 'BL'],
+  ['sopraceneri', 'TI'], ['sottoceneri', 'TI'], ['luganese', 'TI'], ['locarnese', 'TI'], ['mendrisiotto', 'TI'],
+]);
+
+const MULTI_CANTON_AREA_RX = /^(?:mittelland|ostschweiz|zentralschweiz|innerschweiz|nordwestschweiz|westschweiz|deutschschweiz|deutsche schweiz|romandie|suisse romande|suisse orientale|suisse centrale|svizzera interna|svizzera tedesca|svizzera orientale|svizzera centrale|rheintal|linthgebiet|seeland|ganze schweiz|schweizweit|tutta la svizzera|toute la suisse)$/;
+
+function namedAreaKey(value = '') {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/\s+/g, ' ').trim()
+    .replace(/^(?:region|regione|raum|grossraum|agglomeration) /, '');
+}
+
+/** True when the value is the name of an area that spans several cantons. */
+export function isSwissMultiCantonArea(value = '') {
+  return MULTI_CANTON_AREA_RX.test(namedAreaKey(value));
+}
+
 /**
  * Accept geography only when the crawler extracted a non-empty location and
  * that value identifies a Swiss canton. The location is kept verbatim because
@@ -290,6 +315,12 @@ export function resolveSourceBackedSwissGeography(value, addressCountry = '') {
   // explicit terminal country segment from the source outranks that fuzzy
   // token match. Multi-location rows that also name Switzerland remain valid.
   if (isExplicitlyForeign(location, country) || hasUncorroboratedForeignSubdivision(location)) return null;
+  const areaCanton = SINGLE_CANTON_AREAS.get(namedAreaKey(location));
+  if (areaCanton
+    && (!addressRegion || normalizeSwissCantonCode(addressRegion) === areaCanton)
+    && (!addressLocality || SINGLE_CANTON_AREAS.get(namedAreaKey(addressLocality)) === areaCanton)) {
+    return { location, canton: areaCanton, ...(country ? { addressCountry: country } : {}) };
+  }
   const structuredCanton = normalizeSwissCantonCode(addressRegion);
   const hasStructuredLocalityEvidence = Boolean(addressLocality
     && structuredCanton
@@ -469,6 +500,33 @@ export function sourceBackedSwissJobAddressFields(value, resolved = null) {
     || String(cantonFallback?.city || '').trim();
 
   return { ...fields, postalCode, streetAddress };
+}
+
+/**
+ * The second geography check of a parser fed by the spec runtime. A row the
+ * runtime placed carries its verdict (`locationEvidence` + `canton`): judging
+ * it again can only disagree with the first check and drop, without a trace, a
+ * vacancy the source lists (a region name has no municipality to verify).
+ * A row without that verdict is judged on `evidence`, as before.
+ *
+ * @param {any} row a listing row
+ * @param {unknown} [evidence] what to resolve when the runtime gave no verdict
+ * @returns {{location: string, canton: string, addressCountry?: string, postalCode?: string, streetAddress?: string}|null}
+ */
+export function resolveSpecRowSwissGeography(row, evidence = row) {
+  const canton = row?.locationEvidence ? normalizeSwissCantonCode(row.canton) : '';
+  const location = String(row?.location || '').replace(/\s+/g, ' ').trim();
+  if (!canton || !location) return resolveSourceBackedSwissGeography(evidence);
+  const addressCountry = String(row.addressCountry || row.country || '').trim();
+  const postalCode = String(row.postalCode || '').trim();
+  const streetAddress = String(row.streetAddress || '').trim();
+  return {
+    location,
+    canton,
+    ...(addressCountry ? { addressCountry } : {}),
+    ...(postalCode ? { postalCode } : {}),
+    ...(streetAddress ? { streetAddress } : {}),
+  };
 }
 
 /**
@@ -823,30 +881,56 @@ export function variablePostalGeography(candidates = [], boilerplate = null) {
  */
 const WORKPLACE_LINE_RX = /^[ \t]*(?:[•·▪●*–-][ \t]*)?(?:arbeitsorte?|arbeitsregion|einsatzorte?|einsatzregion|lieux? de travail|luog(?:o|hi) di lavoro|sede di lavoro|place of work|work location)(?:[ \t]*\/[ \t]*region)?[ \t]*(?::|[ \t][-–—])[ \t]*(\S[^\n]{0,79}?)[ \t]*$/gimu;
 
-// Parts of Switzerland that span several cantons: a readable declaration with no
-// canton to publish. Closed list, so that garbage after a label stays a defect.
-const SWISS_MACRO_REGION_RX = /^(?:region[ \t]+)?(?:mittelland|ostschweiz|zentralschweiz|innerschweiz|nordwestschweiz|westschweiz|deutschschweiz|deutsche schweiz|romandie|suisse romande|svizzera interna|svizzera tedesca)$/i;
+// Separators between several places on one workplace line (`Bern - Zürich`).
+// A bare slash is left alone: `Biel/Bienne` is one town.
+const SEVERAL_PLACES_RX = /[ \t]+[-–—/&][ \t]+|[ \t]+(?:und|oder)[ \t]+/i;
+
+const declaredSeveralCantons = (declaredRegion) => ({
+  ...noGeography(), hasDeclaredLocation: true, declaredMacroRegion: true, declaredRegion,
+});
+
+/**
+ * One workplace line: a canton, a region spanning cantons (no canton of its
+ * own), or nothing readable (`Homeoffice`, `nach Vereinbarung`).
+ */
+function workplaceValueDecision(value) {
+  const read = (place) => evaluateSourceBackedSwissGeography([{ location: place, addressCountry: '' }]);
+  const places = value.split(SEVERAL_PLACES_RX).map((place) => place.trim()).filter(Boolean);
+  if (places.length > 1) {
+    const cantons = new Set(places.map((place) => read(place).geography?.canton).filter(Boolean));
+    if (cantons.size > 1 || places.some(isSwissMultiCantonArea)) return declaredSeveralCantons(value);
+  }
+  const decision = read(value);
+  if (decision.geography || decision.explicitlyForeign) return { ...decision, hasDeclaredLocation: true };
+  return isSwissMultiCantonArea(value) ? declaredSeveralCantons(value) : null;
+}
 
 /**
  * Only a plain place name decides. A street address or a composite value is not
  * read here, because its street words can point at another canton; a value the
- * resolver cannot read (`Homeoffice`, `nach Vereinbarung`) declares nothing.
+ * resolver cannot read declares nothing.
  */
 function labelledWorkplaceDecision(...descriptions) {
   const places = new Map();
+  const written = [];
   for (const description of descriptions) {
     for (const [, value] of String(description || '').matchAll(WORKPLACE_LINE_RX)) {
       if (/[\d,|]/.test(value)) continue;
-      const decision = evaluateSourceBackedSwissGeography([{ location: value, addressCountry: '' }]);
-      const macro = !decision.geography && SWISS_MACRO_REGION_RX.test(value);
-      if (!decision.geography && !decision.explicitlyForeign && !macro) continue;
+      const decision = workplaceValueDecision(value);
+      if (!decision) continue;
       const key = decision.geography?.canton || value.toLowerCase();
-      places.set(key, { ...decision, hasDeclaredLocation: true, ...(macro ? { declaredMacroRegion: true } : {}) });
+      if (!places.has(key)) written.push(value);
+      places.set(key, decision);
     }
   }
   if (places.size === 0) return noGeography();
   const [first] = places.values();
-  return places.size === 1 ? first : { ...noGeography(), hasDeclaredLocation: true };
+  if (places.size === 1) return first;
+  // Several lines naming different places: none of them is picked.
+  const readings = [...places.values()];
+  return readings.some((decision) => decision.explicitlyForeign)
+    ? { ...noGeography(), hasDeclaredLocation: true }
+    : declaredSeveralCantons(written.join(' - '));
 }
 
 /**
@@ -905,10 +989,27 @@ export function resolveDetailOrListingSwissGeography(detail = {}, listing = {}, 
       candidate: official.candidate,
     };
   }
+  // A region spanning cantons is a real workplace with no canton of its own.
+  // The employer's site supplies canton and address; the location shown stays
+  // the ad's own words.
+  const declaredRegion = labelDecision.declaredRegion
+    || [...locationEvidenceCandidates(detail), ...locationEvidenceCandidates(listing)]
+      .map((candidate) => String(candidate?.location || '').trim())
+      .find(isSwissMultiCantonArea)
+    || '';
+  if (declaredRegion && official?.geography && official?.candidate) {
+    return {
+      geography: { ...official.geography, location: declaredRegion },
+      explicitlyForeign: false,
+      hasDeclaredLocation: true,
+      declaredRegion,
+      candidate: { ...official.candidate, location: declaredRegion },
+    };
+  }
   return {
     ...listingDecision,
-    hasDeclaredLocation: offerDeclared,
-    ...(labelDecision.declaredMacroRegion ? { declaredMacroRegion: true } : {}),
+    hasDeclaredLocation: offerDeclared || Boolean(declaredRegion),
+    ...(declaredRegion ? { declaredMacroRegion: true, declaredRegion } : {}),
   };
 }
 

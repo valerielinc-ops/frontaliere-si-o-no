@@ -1,7 +1,7 @@
 {
   "key": "air-zermatt",
   "label": "Air Zermatt AG",
-  "generatedAt": "2026-12-24T11:11:33.879Z",
+  "generatedAt": "2026-12-25T22:49:33.610Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 2,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 3237,
-  "avgDurationMs": 3237,
+  "unchangedCount": 2,
+  "durationMs": 16615,
+  "avgDurationMs": 16615,
   "durationHistory": [
-    3237
+    16615
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "air-zermatt-dfbbe85d1afb",
       "slug": "borsa-di-studio-atc-swiss-sherpa-foundation-air-zermatt-ag-raron",
@@ -51,7 +53,7 @@
       "applyUrl": "https://www.air-zermatt.ch/de/service/offene-stellen/stipendium-atc-amp-swiss-sherpa-foundation-442",
       "source": "Air Zermatt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:11:31.307Z",
+      "crawledAt": "2026-12-25T22:49:17.997Z",
       "firstSeenAt": "2026-04-13T09:52:19.659Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -59,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:11:31.307Z",
+      "validThrough": "2027-01-24T22:49:17.997Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -96,7 +98,7 @@
       "applyUrl": "https://www.air-zermatt.ch/de/service/offene-stellen/flughelferin-saisonnier-100--641",
       "source": "Air Zermatt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:11:31.180Z",
+      "crawledAt": "2026-12-25T22:49:17.685Z",
       "firstSeenAt": "2026-12-04T09:25:07.007Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -104,7 +106,7 @@
       "salarySource": "estimated",
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:11:31.180Z",
+      "validThrough": "2027-03-04T22:49:17.685Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -115,7 +117,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

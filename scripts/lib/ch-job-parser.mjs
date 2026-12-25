@@ -19,8 +19,8 @@ import { copySpecFetchMetadata, createSpecUrlPolicy, fetchRuntimePage, loadSpec,
 import { extractDetailFields, jsonLdBlocks } from './prospector/extract.mjs';
 import { readExpiredSliceRows } from './expired-slice-store.mjs';
 import {
-  resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
+  resolveSpecRowSwissGeography,
 } from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -261,7 +261,7 @@ export async function fetchAllChJobs({ existingJobs, expiredSliceDir, ...runtime
       postalCode: listing.postalCode,
       streetAddress: listing.streetAddress,
     };
-    const resolvedGeography = resolveSourceBackedSwissGeography(listing);
+    const resolvedGeography = resolveSpecRowSwissGeography(listing);
     const geography = resolvedGeography
       && (typeof sourceBackedSwissGeographyFields === 'function'
         ? sourceBackedSwissGeographyFields(sourceGeographyEvidence, resolvedGeography)

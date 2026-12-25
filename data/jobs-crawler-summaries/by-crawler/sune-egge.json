@@ -1,7 +1,7 @@
 {
   "key": "sune-egge",
   "label": "Fachspital Sune-Egge",
-  "generatedAt": "2026-12-24T09:23:13.991Z",
+  "generatedAt": "2026-12-25T21:36:44.869Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 2,
-  "removedCount": 2,
-  "unchangedCount": 1,
-  "durationMs": 4247,
-  "avgDurationMs": 4247,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 3,
+  "durationMs": 12380,
+  "avgDurationMs": 12380,
   "durationHistory": [
-    4247
+    12380
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "sune-egge-ed9abf7c66ee",
       "slug": "assistente-spirituale-ospedaliero-a-60-100-fachspital-sune-egge-zurich",
@@ -36,7 +38,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2947453",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:23:09.617Z",
+      "crawledAt": "2026-12-25T21:36:32.339Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:23:09.617Z",
+      "validThrough": "2027-03-23T21:36:32.339Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -82,7 +84,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2904410",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:23:09.514Z",
+      "crawledAt": "2026-12-25T21:36:32.211Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -106,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:23:09.514Z",
+      "validThrough": "2027-03-02T21:36:32.211Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -115,106 +117,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [
-    {
-      "id": "sune-egge-7c8cadfd59a2",
-      "slug": "dipl-infermiera-infermiera-hf-60-100-servizio-notturno-fachspital-sune-egge-zurich",
-      "company": "Fachspital Sune-Egge",
-      "companyKey": "sune-egge",
-      "companyDomain": "swsieber.ch",
-      "title": "Dipl. Pflegefachfrau / Pflegefachmann HF 60–100% Nachtdienst",
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://swsieber.jobs.personio.com/job/2814735",
-      "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:48:51.333Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Sanità",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-25",
-      "postedDate": "2026-09-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://swsieber.jobs.personio.com/job/2814735",
-      "firstSeenAt": "2026-09-25T14:56:13.976Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:48:51.333Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T13:12:51.001Z",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
     },
-    {
-      "id": "sune-egge-ddb878d6f929",
-      "slug": "infermiere-a-dipl-hf-60-100-turno-diurno-fachspital-sune-egge-zurich",
-      "company": "Fachspital Sune-Egge",
-      "companyKey": "sune-egge",
-      "companyDomain": "swsieber.ch",
-      "title": "Dipl. Pflegefachfrau / Pflegefachmann HF 60 - 100 % Tagdienst",
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://swsieber.jobs.personio.com/job/2610155",
-      "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:48:51.114Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Sanità",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-22",
-      "postedDate": "2026-09-22",
-      "postingDateSource": "reported",
-      "applyUrl": "https://swsieber.jobs.personio.com/job/2610155",
-      "needsRetranslation": false,
-      "firstSeenAt": "2026-05-20T06:03:29.945Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:48:51.114Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T13:12:51.001Z",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
-  "unchangedJobs": [
     {
       "id": "sune-egge-affdfbd381b4",
       "slug": "trainee-health-professional-trainee-health-professional-fachspital-sune-egge-zurich",
@@ -227,7 +130,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2763228",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:23:09.392Z",
+      "crawledAt": "2026-12-25T21:36:32.043Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -251,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:23:09.392Z",
+      "validThrough": "2027-01-24T21:36:32.043Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -262,5 +165,5 @@
       }
     }
   ],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

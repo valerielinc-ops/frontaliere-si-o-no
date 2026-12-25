@@ -39,7 +39,8 @@ import { buildJobPostingFaqPairs, type BuildJobPostingFaqOptions } from '../buil
 import { resolveJobApplicationUrl } from './jobApplicationDestination';
 import { getCantonDisplayName } from '../build-plugins/shared/cantonDisplay';
 import { resolveJobCanton } from '../build-plugins/shared/cantonSection';
-import { buildTitleWithBrand, buildJobTitleWithLocation, clampMetaDescription, truncateHeadline, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS } from '../build-plugins/shared/titleSuffix';
+import { articleDescriptionBudget, hasStaticNoDescFiller } from '../packages/articles/engine/shared/descriptionFiller';
+import { buildTitleWithBrand, buildJobTitleWithLocation, clampMetaDescription, META_DESCRIPTION_MAX_CHARS, truncateHeadline, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS } from '../build-plugins/shared/titleSuffix';
 import { resolveGuideLocaleSeo } from '../build-plugins/shared/guideLocaleSeo';
 import { resolveFiscoLocaleSeo } from '../build-plugins/shared/fiscoLocaleSeo';
 import { ROBOTS_INDEX_ENHANCED_CONTENT } from '../build-plugins/shared/robotsDirective';
@@ -2069,7 +2070,15 @@ export async function updateMetaTags(section: string): Promise<void> {
  // runs in the static emit (build-plugins/htmlTemplate.ts) so the JS-rendered
  // DOM and the static HTML expose an identical, non-truncated snippet.
  // Closes SearchAtlas audit 141162 meta_desc_invalid_length (487 SSG pages).
- const clampedMetaDescription = clampMetaDescription(metaDescription, undefined, locale);
+ // Se il build ha scritto che questa descrizione non si allunga (lutti e
+ // incidenti), qui si legge quel verdetto: niente riclassificazione.
+ const clampedMetaDescription = clampMetaDescription(
+   metaDescription,
+   isBlogArticle
+     ? articleDescriptionBudget(metaDescription, META_DESCRIPTION_MAX_CHARS, hasStaticNoDescFiller(document, blogArticleId))
+     : undefined,
+   locale,
+ );
  const metaOgDescription = clampedMetaDescription;
  const metaKeywords = jobSeo
  ? jobSeo.keywords

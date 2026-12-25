@@ -71,7 +71,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     pillar3: {
       title: '3rd Pillar Simulator',
-      description: 'Pillar 3a for cross-border workers: tax deductions, 2026 limits, best providers and retirement savings strategies.',
+      description: 'Pillar 3a for cross-border workers: 2026 limits, when payments can be deducted (not automatically) and retirement savings.',
     },
     quiz: {
       title: 'Cross-Border Tax Quiz',
@@ -126,7 +126,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     pillar3: {
       title: 'Simulator für die 3. Säule',
-      description: 'Säule 3a für Grenzgänger: Steuerabzüge, Grenzen 2026, beste Anbieter und Vorsorge-Sparstrategien.',
+      description: 'Säule 3a für Grenzgänger: Grenzen 2026, wann ein Abzug möglich ist (nicht automatisch) und Vorsorgesparen.',
     },
     quiz: {
       title: 'Steuerquiz für Grenzgänger',
@@ -181,7 +181,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     pillar3: {
       title: 'Simulateur du 3e pilier',
-      description: "3e pilier pour frontaliers : déductions fiscales, limites 2026, meilleurs prestataires et stratégies d'épargne retraite.",
+      description: "3e pilier pour frontaliers : limites 2026, quand un versement est déductible (pas automatiquement) et épargne retraite.",
     },
     quiz: {
       title: 'Quiz fiscal pour frontaliers',

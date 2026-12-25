@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { resolve } from 'node:path';
@@ -171,6 +171,27 @@ describe('publisher pack paths — independent shrink guard (issue #6283)', () =
     const members = execFileSync('tar', ['-tf', tarPath], { encoding: 'utf8' })
       .split('\n').filter((member) => member && !member.endsWith('/'));
     expect(members).toHaveLength(20);
+  });
+
+  it.each([false, true])('IT publisher hands the tar over for upload without rewriting it (link fails: %s)', (linkFails) => {
+    const start = IT_GROUP_HELPER.indexOf('  result_tar="$RUNNER_TEMP/it-shard-results/');
+    const end = IT_GROUP_HELPER.indexOf('  publish_disk_log "$section-it-after-tar"', start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const runnerTemp = mkdtempSync(join(tmpdir(), 'pack-it-result-'));
+    tmpDirs.push(runnerTemp);
+    mkdirSync(join(runnerTemp, 'it-shard-results'));
+    const tarPath = join(runnerTemp, 'ticino-dist-it.tar');
+    writeFileSync(tarPath, 'tar bytes');
+    execFileSync('bash', ['-euc', [
+      linkFails ? 'ln() { return 1; }' : '',
+      'section=ticino; fail=0; tar_path="$RUNNER_TEMP/ticino-dist-it.tar"',
+      IT_GROUP_HELPER.slice(start, end),
+      'exit "$fail"',
+    ].join('\n')], { env: { ...process.env, RUNNER_TEMP: runnerTemp }, stdio: 'pipe' });
+    const result = join(runnerTemp, 'it-shard-results', 'ticino-dist-it.tar');
+    expect(readFileSync(result, 'utf8')).toBe('tar bytes');
+    expect(statSync(result).ino === statSync(tarPath).ino).toBe(!linkFails);
   });
 
   it('non-IT-leg: refuses to pack when the staged tree shrank after push-section-shard.sh persisted its count', () => {

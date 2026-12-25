@@ -3460,7 +3460,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ -s "${RUNNER_TEMP}/tests-pipeline/launcher.pid" ]; then
-            bash scripts/ci/wait-pipeline-phase.sh vitest_related 1500
+            # A broad diff selects over 1,100 files: 1,401 s on one runner, and on
+            # a slower one all green and still cut at 1,500 s (run 51829597032).
+            bash scripts/ci/wait-pipeline-phase.sh vitest_related 2700
             exit $?
           fi
           case "$ASSEMBLE_REQUIRED" in

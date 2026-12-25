@@ -1,7 +1,7 @@
 {
   "key": "ferrari-industria",
   "label": "Ferrari Industria",
-  "generatedAt": "2026-12-24T10:31:39.703Z",
+  "generatedAt": "2026-12-25T22:39:51.880Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 14334,
-  "avgDurationMs": 14334,
+  "unchangedCount": 1,
+  "durationMs": 14280,
+  "avgDurationMs": 14280,
   "durationHistory": [
-    14334
+    14280
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "ferrari-industria-ec8c83a912c7fc8f",
       "slug": "venditore-consulente-commerciale-ferrari-industria-ticino",
@@ -40,11 +42,11 @@
       "applyUrl": "https://www.ferrari-industria.ch/it/lavora-con-noi/?jobid=5b5856345b093f9c#:~:text=Venditore%20%2F%20Consulente%20commerciale",
       "source": "ferrari-industria-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T10:31:36.342Z",
+      "crawledAt": "2026-12-25T22:39:48.289Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-21T10:31:36.342Z",
+      "validThrough": "2027-03-21T22:39:48.289Z",
       "firstSeenAt": "2026-12-20T22:59:19.575Z",
       "category": "sales",
       "experienceLevel": "junior",
@@ -67,7 +69,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "talan",
-  "assembledAt": "2026-12-24T10:50:40.939Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T22:42:26.589Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "talan-2ad20298aef5",
@@ -35,7 +35,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:50:29.787Z",
+      "crawledAt": "2026-12-25T22:42:13.097Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -82,92 +82,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T10:50:29.787Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-74ebb6ef5b23",
-      "slug": "data-protection-anonymisation-ingegnere-talan-geneva",
-      "slugByLocale": {
-        "it": "data-protection-anonymisation-ingegnere-talan-geneva",
-        "en": "data-protection-anonymization-engineer-talan-geneva",
-        "de": "data-protection-anonymisation-ingenieur-talan-geneva",
-        "fr": "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Data Protection & Anonymisation Engineer",
-      "titleByLocale": {
-        "it": "Data Protection & Anonymisation Ingegnere",
-        "en": "Data Protection & Anonymization Engineer",
-        "de": "Data Protection & Anonymisation Ingenieur",
-        "fr": "Data Protection & Anonymisation Engineer"
-      },
-      "description": "Contexte de la mission\n Dans le cadre de projets de transformation et de modernisation de son système d'information, notre client recherche un Data Protection & Anonymisation Engineer afin de renforcer la sécurisation de l'utilisation des données au sein de ses différents environnements informatiques.\n Le consultant interviendra sur la conception, l'évaluation et la mise en œuvre de solutions permettant de protéger les données sensibles, notamment dans les environnements de développement, de test, de recette, d'analyse ainsi que dans les architectures Cloud.\n Il sera responsable de proposer des approches techniques adaptées aux contraintes d'architecture, de sécurité, de conformité et d'exploitation, tout en garantissant la préservation de l'exploitabilité des données.\n Au-delà de son expertise technique, le candidat devra être force de proposition, capable de challenger les architectures et pratiques existantes, de comparer différentes solutions et d'accompagner les parties prenantes dans leurs décisions technologiques.\n Vos responsabilités\n Protection et anonymisation des données\n\n• Concevoir, recommander et mettre en œuvre des mécanismes d'anonymisation, de pseudonymisation, de masquage et de tokenisation des données.\n\n• Identifier les données sensibles et définir les stratégies de protection adaptées aux différents cas d'usage.\n\n• Évaluer les solutions techniques existantes et proposer des alternatives pertinentes.\n\n• Garantir la protection des données tout au long de leur cycle de vie, notamment lors de leur utilisation dans les environnements hors production.\n\n• Veiller à préserver l'intégrité et l'exploitabilité des données après transformation.\n Architecture et sécurité des données\n\n• Analyser les architectures de données existantes et identifier les risques liés à l'exposition des informations sensibles.\n\n• Concevoir des solutions de protection adaptées aux contraintes techniques et aux spécificités du système d'information.\n\n• Anticiper les impacts des mécanismes de protection sur les architectures, les applications et les processus d'exploitation.\n\n• Garantir la cohérence des solutions avec les exigences de sécurité et les standards d'architecture.\n\n• Prendre en compte les spécificités des environnements Cloud et des architectures distribuées.\n Conseil et accompagnement\n\n• Conseiller les équipes techniques et les interlocuteurs métiers sur les stratégies de protection des données.\n\n• Challenger les choix technologiques et les pratiques existantes en formulant des recommandations argumentées.\n\n• Comparer les différentes approches et solutions disponibles afin d'identifier celles répondant le mieux aux besoins.\n\n• Accompagner les équipes dans la définition des bonnes pratiques et leur mise en œuvre.\n\n• Contribuer aux décisions d'architecture en intégrant les enjeux de sécurité, de conformité, de performance et d'exploitation.\n\nVous disposez d'une expérience significative dans la protection des données et maîtrisez les différentes techniques permettant de sécuriser leur utilisation au sein d'environnements informatiques complexes.\n Vous possédez une solide compréhension des architectures de données et êtes capable d'intervenir aussi bien sur les aspects techniques et opérationnels que sur les problématiques d'architecture et de conseil.\n Vous êtes notamment reconnu pour votre capacité à analyser des problématiques complexes, à challenger les solutions existantes et à défendre des recommandations techniques auprès de différents interlocuteurs.\n Compétences techniques attendues\n\n• Expérience concrète en anonymisation , pseudonymisation et/ou tokenisation des données.\n\n• Bonne maîtrise des architectures de données.\n\n• Solides connaissances en sécurité des données et protection des informations sensibles.\n\n• Capacité à concevoir et intégrer des solutions de protection des données dans un système d'information existant.\n\n• Compréhension des enjeux liés à l'exploitation des données dans les environnements de développement, de test, de recette et Cloud.\n\n• Langues : Anglais et Français niveau professionnel requis.\n Compétences complémentaires appréciées\n\n• Expérience dans le secteur bancaire ou financier.\n\n• Connaissance des réglementations et exigences en matière de protection des données et de sécurité de l'information, notamment la LPD (Suisse), le RGPD et les exigences de la FINMA .\n\n• Expérience dans des environnements Cloud et des architectures complexes.\n\n• Connaissance de solutions spécialisées en Data Masking , Data Privacy ou Data Protection .\n Qualités personnelles\n\n• Esprit analytique et capacité à appréhender des problématiques techniques complexes.\n\n• Autonomie et capacité à prendre des initiatives.\n\n• Force de proposition et aptitude à challenger l'existant.\n\n• Excellent relationnel et capacité à communiquer avec des interlocuteurs techniques et métiers.\n\n• Capacité à argumenter et défendre des recommandations techniques.\n\n• Sensibilité aux enjeux de sécurité, de confidentialité et de conformité.\n\n.",
-      "descriptionByLocale": {
-        "it": "contesto missionario\nNell'ambito di progetti per trasformare e modernizzare il proprio sistema informativo, il nostro cliente sta cercando un Data Protection & Anonymous Engineer per rafforzare la sicurezza dell'uso dei dati all'interno dei suoi diversi ambienti IT.\nIl consulente sarà coinvolto nella progettazione, valutazione e implementazione di soluzioni per proteggere i dati sensibili, tra cui lo sviluppo, il test, la ricetta, l'analisi e l'architettura cloud.\nSarà responsabile di proporre approcci tecnici adattati ai vincoli di architettura, sicurezza, conformità e funzionamento, garantendo al tempo stesso la conservazione della fruibilità dei dati.\nOltre alla sua competenza tecnica, il candidato dovrà essere in grado di sfidare architetture e pratiche esistenti, confrontare diverse soluzioni e sostenere gli stakeholder nelle loro decisioni tecnologiche.\nLe tue responsabilità\nProtezione dei dati e anonimizzazione\n\n• Progettazione, consigliare e implementare meccanismi di anonimizzazione, pseudonimizzazione, mascheramento e tokenizzazione dei dati.\n\n• Identificare i dati sensibili e definire strategie di protezione adattate a diversi casi di utilizzo.\n\n• Valutare le soluzioni tecniche esistenti e proporre alternative rilevanti.\n\n• Assicurare la protezione dei dati durante il loro ciclo di vita, soprattutto quando utilizzato in ambienti non produttivi.\n\n• Assicurare l'integrità e l'usabilità dei dati dopo la trasformazione.\nArchitettura e sicurezza dei dati\n\n• Analizzare le architetture di dati esistenti e identificare i rischi associati all'esposizione di informazioni sensibili.\n\n• Sviluppare soluzioni di protezione adattate ai vincoli tecnici e alle specificità del sistema informativo.\n\n• Impatto anticipato dei meccanismi di protezione su architetture, applicazioni e processi operativi.\n\n• Assicurare la coerenza delle soluzioni con requisiti di sicurezza e standard di architettura.\n\n• Tenere conto delle specificità degli ambienti cloud e delle architetture distribuite.\nConsulenza e supporto\n\n• Consigliare team tecnici e interlocutori aziendali sulle strategie di protezione dei dati.\n\n• Sfida le scelte e le pratiche tecnologiche esistenti facendo raccomandazioni motivate.\n\n• Confronta i diversi approcci e soluzioni disponibili per identificare quelli più adatti alle esigenze.\n\n• Sostenere i team nella definizione di buone pratiche e la loro attuazione.\n\n• Contribuire alle decisioni architettoniche integrando la sicurezza, la conformità, le prestazioni e le questioni operative.\n\nHai una significativa esperienza nella protezione dei dati e padroneggia le varie tecniche per garantire il loro utilizzo in ambienti di calcolo complessi.\nHai una forte comprensione delle architetture dei dati e sei in grado di intervenire sia su aspetti tecnici che operativi, sia su questioni architettoniche e di consulenza.\nIn particolare, siete riconosciuti per la vostra capacità di analizzare questioni complesse, sfidare le soluzioni esistenti e difendere raccomandazioni tecniche da diversi interlocutori.\nEsperienza tecnica prevista\n\n• Esperienza concreta in anonimizzazione, pseudonimizzazione e/o tokenizzazione dei dati.\n\n• Buon controllo delle architetture dati.\n\n• Forte conoscenza della sicurezza dei dati e della protezione delle informazioni sensibili.\n\n• Capacità di progettare e integrare le soluzioni di protezione dei dati in un sistema informativo esistente.\n\n• Comprendere i problemi relativi allo sfruttamento dei dati in ambienti di sviluppo, test, ricetta e cloud.\n\n• Lingue: Inglese e francese livello professionale richiesto.\nComplementari competenze apprezzate\n\n• Esperienza nel settore bancario o finanziario.\n\n• Conoscenza delle normative e dei requisiti in materia di protezione dei dati e di sicurezza delle informazioni, compresi i requisiti LPD (Svizzera), GDPR e FINMA.\n\n• Esperienza in ambienti cloud e architetture complesse.\n\n• Conoscenza di soluzioni specializzate in Data Masking, Data Privacy o Data Protection.\nidoneità personale\n\n• La mente analitica e la capacità di comprendere problemi tecnici complessi.\n\n• Autonomia e capacità di prendere iniziative.\n\n• Proposizione forza e capacità di sfidare esistente.\n\n• Eccellente rapporto e capacità di comunicare con partner tecnici e commerciali.\n\n• Capacità di discutere e difendere le raccomandazioni tecniche.\n\n• Sensibilità ai problemi di sicurezza, riservatezza e conformità.\n\n.",
-        "en": "Mission context\nAs part of projects to transform and modernise its information system, our client is looking for a Data Protection & Anonymous Engineer in order to strengthen the security of the use of data within its different IT environments.\nThe consultant will be involved in the design, evaluation and implementation of solutions to protect sensitive data, including in development, testing, recipe, analysis and cloud architecture environments.\nIt will be responsible for proposing technical approaches adapted to the constraints of architecture, security, compliance and operation, while ensuring the preservation of data exploitability.\nIn addition to its technical expertise, the candidate will have to be able to challenge existing architectures and practices, compare different solutions and support stakeholders in their technological decisions.\nYour responsibilities\nData protection and anonymisation\n\n• Design, recommend and implement mechanisms of anonymization, pseudonymization, masking and tokenization of data.\n\n• Identify sensitive data and define protection strategies adapted to different use cases.\n\n• Evaluate existing technical solutions and propose relevant alternatives.\n\n• Ensure data protection throughout their life cycle, especially when used in non-production environments.\n\n• Ensure the integrity and usability of data after transformation.\nArchitecture and data security\n\n• Analyze existing data architectures and identify risks associated with exposure of sensitive information.\n\n• Develop protection solutions adapted to the technical constraints and specificities of the information system.\n\n• Anticipate impacts of protection mechanisms on architectures, applications and operating processes.\n\n• Ensure consistency of solutions with security requirements and architecture standards.\n\n• Take into account the specificities of cloud environments and distributed architectures.\nAdvice and support\n\n• Advise technical teams and business interlocutors on data protection strategies.\n\n• Challenge existing technological choices and practices by making reasoned recommendations.\n\n• Compare the different approaches and solutions available to identify those best suited to the needs.\n\n• Support the teams in defining good practices and their implementation.\n\n• Contribute to architectural decisions by integrating safety, compliance, performance and operational issues.\n\nYou have significant experience in data protection and master the various techniques to secure their use in complex computing environments.\nYou have a strong understanding of data architectures and are able to intervene on both technical and operational aspects as well as architectural and advisory issues.\nIn particular, you are recognized for your ability to analyze complex issues, challenge existing solutions and defend technical recommendations from different interlocutors.\nExpected technical expertise\n\n• Concrete experience in anonymization, pseudonymization and/or tokenization of data.\n\n• Good control of data architectures.\n\n• Strong knowledge of data security and protection of sensitive information.\n\n• Ability to design and integrate data protection solutions into an existing information system.\n\n• Understanding the issues related to data exploitation in development, testing, recipe and cloud environments.\n\n• Languages: English and French professional level required.\nComplementary competences appreciated\n\n• Experience in the banking or financial sector.\n\n• Knowledge of data protection and information security regulations and requirements, including the LPD (Switzerland), GDPR and FINMA requirements.\n\n• Experience in cloud environments and complex architectures.\n\n• Knowledge of solutions specialized in Data Masking, Data Privacy or Data Protection.\nPersonal suitability\n\n• Analytical mind and ability to understand complex technical issues.\n\n• Autonomy and ability to take initiatives.\n\n• Proposition strength and ability to challenge existing.\n\n• Excellent relationship and ability to communicate with technical and trade partners.\n\n• Ability to argue and defend technical recommendations.\n\n• Sensitivity to security, confidentiality and compliance issues.\n\n.",
-        "de": "Missionskontext\nIm Rahmen von Projekten zur Transformation und Modernisierung seines Informationssystems sucht unser Kunde einen Datenschutz- und Anonymen Ingenieur, um die Sicherheit der Datennutzung in seinen verschiedenen IT-Umgebungen zu stärken.\nDer Berater wird an der Gestaltung, Bewertung und Implementierung von Lösungen zum Schutz sensibler Daten beteiligt sein, einschließlich in Entwicklungs-, Test-, Rezept-, Analyse- und Cloud-Architekturumgebungen.\nEs wird dafür verantwortlich sein, technische Ansätze vorzuschlagen, die an die Zwänge der Architektur, der Sicherheit, der Compliance und des Betriebs angepasst sind, während gleichzeitig die Datenverwertbarkeit gewahrt bleibt.\nZusätzlich zu seiner technischen Expertise muss der Kandidat in der Lage sein, bestehende Architekturen und Praktiken herauszufordern, verschiedene Lösungen zu vergleichen und Interessengruppen bei ihren technologischen Entscheidungen zu unterstützen.\nIhre Verantwortung\nDatenschutz und Anonymisierung\n\n• Design, Empfehlung und Implementierung von Mechanismen der Anonymisierung, Pseudonymisierung, Maskierung und Tokenisierung von Daten.\n\n• Identifizieren Sie sensible Daten und definieren Sie Schutzstrategien, die an verschiedene Anwendungsfälle angepasst sind.\n\n• Bewertung bestehender technischer Lösungen und Vorschlag relevanter Alternativen.\n\n• Gewährleistung des Datenschutzes während des gesamten Lebenszyklus, insbesondere bei Verwendung in Nicht-Produktionsumgebungen.\n\n• Gewährleistung der Integrität und Nutzbarkeit der Daten nach der Transformation.\nArchitektur und Datensicherheit\n\n• Analysieren Sie vorhandene Datenarchitekturen und identifizieren Sie Risiken, die mit der Offenlegung sensibler Informationen verbunden sind.\n\n• Entwicklung von Schutzlösungen, die an die technischen Gegebenheiten und Besonderheiten des Informationssystems angepasst sind.\n\n• Antizipieren Sie die Auswirkungen von Schutzmechanismen auf Architekturen, Anwendungen und Betriebsprozesse.\n\n• Gewährleistung der Konsistenz der Lösungen mit Sicherheitsanforderungen und Architekturstandards.\n\n• Berücksichtigen Sie die Besonderheiten von Cloud-Umgebungen und verteilten Architekturen.\nBeratung und Unterstützung\n\n• Beraten Sie technische Teams und Geschäftsgesprächspartner zu Datenschutzstrategien.\n\n• Fordern Sie bestehende technologische Entscheidungen und Praktiken durch begründete Empfehlungen heraus.\n\n• Vergleichen Sie die verschiedenen verfügbaren Ansätze und Lösungen, um diejenigen zu identifizieren, die am besten zu den Bedürfnissen passen.\n\n• Unterstützen Sie die Teams bei der Definition guter Praktiken und deren Umsetzung.\n\n• Tragen Sie zu architektonischen Entscheidungen bei, indem Sie Sicherheits-, Compliance-, Leistungs- und Betriebsfragen integrieren.\n\nSie verfügen über umfangreiche Erfahrung im Datenschutz und beherrschen die verschiedenen Techniken, um ihre Verwendung in komplexen Computerumgebungen zu sichern.\nSie haben ein starkes Verständnis für Datenarchitekturen und können sowohl in technische und betriebliche Aspekte als auch in architektonische und beratende Fragen eingreifen.\nInsbesondere werden Sie für Ihre Fähigkeit anerkannt, komplexe Probleme zu analysieren, bestehende Lösungen in Frage zu stellen und technische Empfehlungen verschiedener Gesprächspartner zu verteidigen.\nErwartete technische Expertise\n\n• Konkrete Erfahrung in der Anonymisierung, Pseudonymisierung und/oder Tokenisierung von Daten.\n\n• Gute Kontrolle von Datenarchitekturen.\n\n• Ein fundiertes Wissen über Datensicherheit und Schutz sensibler Informationen.\n\n• Fähigkeit, Datenschutzlösungen in ein bestehendes Informationssystem zu konzipieren und zu integrieren.\n\n• Verständnis der Probleme im Zusammenhang mit der Datennutzung in Entwicklungs-, Test-, Rezept- und Cloud-Umgebungen.\n\n• Sprachen: Englisch und Französisch Berufsniveau erforderlich.\nKomplementäre Kompetenzen geschätzt\n\n• Erfahrung im Banken- oder Finanzsektor.\n\n• Kenntnis der Datenschutz- und Informationssicherheitsvorschriften und -anforderungen, einschließlich der LPD (Schweiz), der DSGVO und der FINMA.\n\n• Erfahrung in Cloud-Umgebungen und komplexen Architekturen.\n\n• Kenntnis der auf Data Masking, Data Privacy oder Data Protection spezialisierten Lösungen.\nPersönliche Eignung\n\n• Analytischer Verstand und Fähigkeit, komplexe technische Probleme zu verstehen.\n\n• Autonomie und Fähigkeit, Initiativen zu ergreifen.\n\n• Proposition Stärke und Fähigkeit, bestehende herauszufordern.\n\n• Ausgezeichnete Beziehung und Fähigkeit, mit technischen und Handelspartnern zu kommunizieren.\n\n• Fähigkeit, technische Empfehlungen zu argumentieren und zu verteidigen.\n\n• Empfindlichkeit gegenüber Sicherheits-, Vertraulichkeits- und Compliance-Fragen.\n\n.",
-        "fr": "Contexte de la mission\nDans le cadre de projets de transformation et de modernisation de son système d'information, notre client recherche un Data Protection & Anonymisation Engineer afin de renforcer la sécurisation de l'utilisation des données au sein de ses différents environnements informatiques.\nLe consultant interviendra sur la conception, l'évaluation et la mise en œuvre de solutions permettant de protéger les données sensibles, notamment dans les environnements de développement, de test, de recette, d'analyse ainsi que dans les architectures Cloud.\nIl sera responsable de proposer des approches techniques adaptées aux contraintes d'architecture, de sécurité, de conformité et d'exploitation, tout en garantissant la préservation de l'exploitabilité des données.\nAu-delà de son expertise technique, le candidat devra être force de proposition, capable de challenger les architectures et pratiques existantes, de comparer différentes solutions et d'accompagner les parties prenantes dans leurs décisions technologiques.\nVos responsabilités\nProtection et anonymisation des données\n\n• Concevoir, recommander et mettre en œuvre des mécanismes d'anonymisation, de pseudonymisation, de masquage et de tokenisation des données.\n\n• Identifier les données sensibles et définir les stratégies de protection adaptées aux différents cas d'usage.\n\n• Évaluer les solutions techniques existantes et proposer des alternatives pertinentes.\n\n• Garantir la protection des données tout au long de leur cycle de vie, notamment lors de leur utilisation dans les environnements hors production.\n\n• Veiller à préserver l'intégrité et l'exploitabilité des données après transformation.\nArchitecture et sécurité des données\n\n• Analyser les architectures de données existantes et identifier les risques liés à l'exposition des informations sensibles.\n\n• Concevoir des solutions de protection adaptées aux contraintes techniques et aux spécificités du système d'information.\n\n• Anticiper les impacts des mécanismes de protection sur les architectures, les applications et les processus d'exploitation.\n\n• Garantir la cohérence des solutions avec les exigences de sécurité et les standards d'architecture.\n\n• Prendre en compte les spécificités des environnements Cloud et des architectures distribuées.\nConseil et accompagnement\n\n• Conseiller les équipes techniques et les interlocuteurs métiers sur les stratégies de protection des données.\n\n• Challenger les choix technologiques et les pratiques existantes en formulant des recommandations argumentées.\n\n• Comparer les différentes approches et solutions disponibles afin d'identifier celles répondant le mieux aux besoins.\n\n• Accompagner les équipes dans la définition des bonnes pratiques et leur mise en œuvre.\n\n• Contribuer aux décisions d'architecture en intégrant les enjeux de sécurité, de conformité, de performance et d'exploitation.\n\nVous disposez d'une expérience significative dans la protection des données et maîtrisez les différentes techniques permettant de sécuriser leur utilisation au sein d'environnements informatiques complexes.\nVous possédez une solide compréhension des architectures de données et êtes capable d'intervenir aussi bien sur les aspects techniques et opérationnels que sur les problématiques d'architecture et de conseil.\nVous êtes notamment reconnu pour votre capacité à analyser des problématiques complexes, à challenger les solutions existantes et à défendre des recommandations techniques auprès de différents interlocuteurs.\nCompétences techniques attendues\n\n• Expérience concrète en anonymisation , pseudonymisation et/ou tokenisation des données.\n\n• Bonne maîtrise des architectures de données.\n\n• Solides connaissances en sécurité des données et protection des informations sensibles.\n\n• Capacité à concevoir et intégrer des solutions de protection des données dans un système d'information existant.\n\n• Compréhension des enjeux liés à l'exploitation des données dans les environnements de développement, de test, de recette et Cloud.\n\n• Langues : Anglais et Français niveau professionnel requis.\nCompétences complémentaires appréciées\n\n• Expérience dans le secteur bancaire ou financier.\n\n• Connaissance des réglementations et exigences en matière de protection des données et de sécurité de l'information, notamment la LPD (Suisse), le RGPD et les exigences de la FINMA .\n\n• Expérience dans des environnements Cloud et des architectures complexes.\n\n• Connaissance de solutions spécialisées en Data Masking , Data Privacy ou Data Protection .\nQualités personnelles\n\n• Esprit analytique et capacité à appréhender des problématiques techniques complexes.\n\n• Autonomie et capacité à prendre des initiatives.\n\n• Force de proposition et aptitude à challenger l'existant.\n\n• Excellent relationnel et capacité à communiquer avec des interlocuteurs techniques et métiers.\n\n• Capacité à argumenter et défendre des recommandations techniques.\n\n• Sensibilité aux enjeux de sécurité, de confidentialité et de conformité.\n\n."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:50:29.785Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-15T15:16:49.738Z",
-      "postedDate": "2026-12-15T15:16:49.738Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
-      "jobReqId": "744000167243401",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-        ],
-        "en": [
-          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:57.022Z",
-      "salaryMin": 75500,
-      "salaryMax": 130500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 130500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:50:29.785Z",
+      "validThrough": "2027-03-07T22:42:13.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +116,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167378297-data-engineer-socle-microsoft-fabric-et-architecture?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:50:29.783Z",
+      "crawledAt": "2026-12-25T22:42:13.096Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "postalCode": "1003",
@@ -251,7 +166,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:50:29.783Z",
+      "validThrough": "2027-03-16T22:42:13.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +201,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:50:29.781Z",
+      "crawledAt": "2026-12-25T22:42:13.095Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -333,7 +248,92 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:50:29.781Z",
+      "validThrough": "2027-03-18T22:42:13.095Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-74ebb6ef5b23",
+      "slug": "data-protection-anonymisation-ingegnere-talan-geneva",
+      "slugByLocale": {
+        "it": "data-protection-anonymisation-ingegnere-talan-geneva",
+        "en": "data-protection-anonymization-engineer-talan-geneva",
+        "de": "data-protection-anonymisation-ingenieur-talan-geneva",
+        "fr": "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Data Protection & Anonymisation Engineer",
+      "titleByLocale": {
+        "it": "Data Protection & Anonymisation Ingegnere",
+        "en": "Data Protection & Anonymization Engineer",
+        "de": "Data Protection & Anonymisation Ingenieur",
+        "fr": "Data Protection & Anonymisation Engineer"
+      },
+      "description": "Contexte de la mission\n Dans le cadre de projets de transformation et de modernisation de son système d'information, notre client recherche un Data Protection & Anonymisation Engineer afin de renforcer la sécurisation de l'utilisation des données au sein de ses différents environnements informatiques.\n Le consultant interviendra sur la conception, l'évaluation et la mise en œuvre de solutions permettant de protéger les données sensibles, notamment dans les environnements de développement, de test, de recette, d'analyse ainsi que dans les architectures Cloud.\n Il sera responsable de proposer des approches techniques adaptées aux contraintes d'architecture, de sécurité, de conformité et d'exploitation, tout en garantissant la préservation de l'exploitabilité des données.\n Au-delà de son expertise technique, le candidat devra être force de proposition, capable de challenger les architectures et pratiques existantes, de comparer différentes solutions et d'accompagner les parties prenantes dans leurs décisions technologiques.\n Vos responsabilités\n Protection et anonymisation des données\n\n• Concevoir, recommander et mettre en œuvre des mécanismes d'anonymisation, de pseudonymisation, de masquage et de tokenisation des données.\n\n• Identifier les données sensibles et définir les stratégies de protection adaptées aux différents cas d'usage.\n\n• Évaluer les solutions techniques existantes et proposer des alternatives pertinentes.\n\n• Garantir la protection des données tout au long de leur cycle de vie, notamment lors de leur utilisation dans les environnements hors production.\n\n• Veiller à préserver l'intégrité et l'exploitabilité des données après transformation.\n Architecture et sécurité des données\n\n• Analyser les architectures de données existantes et identifier les risques liés à l'exposition des informations sensibles.\n\n• Concevoir des solutions de protection adaptées aux contraintes techniques et aux spécificités du système d'information.\n\n• Anticiper les impacts des mécanismes de protection sur les architectures, les applications et les processus d'exploitation.\n\n• Garantir la cohérence des solutions avec les exigences de sécurité et les standards d'architecture.\n\n• Prendre en compte les spécificités des environnements Cloud et des architectures distribuées.\n Conseil et accompagnement\n\n• Conseiller les équipes techniques et les interlocuteurs métiers sur les stratégies de protection des données.\n\n• Challenger les choix technologiques et les pratiques existantes en formulant des recommandations argumentées.\n\n• Comparer les différentes approches et solutions disponibles afin d'identifier celles répondant le mieux aux besoins.\n\n• Accompagner les équipes dans la définition des bonnes pratiques et leur mise en œuvre.\n\n• Contribuer aux décisions d'architecture en intégrant les enjeux de sécurité, de conformité, de performance et d'exploitation.\n\nVous disposez d'une expérience significative dans la protection des données et maîtrisez les différentes techniques permettant de sécuriser leur utilisation au sein d'environnements informatiques complexes.\n Vous possédez une solide compréhension des architectures de données et êtes capable d'intervenir aussi bien sur les aspects techniques et opérationnels que sur les problématiques d'architecture et de conseil.\n Vous êtes notamment reconnu pour votre capacité à analyser des problématiques complexes, à challenger les solutions existantes et à défendre des recommandations techniques auprès de différents interlocuteurs.\n Compétences techniques attendues\n\n• Expérience concrète en anonymisation , pseudonymisation et/ou tokenisation des données.\n\n• Bonne maîtrise des architectures de données.\n\n• Solides connaissances en sécurité des données et protection des informations sensibles.\n\n• Capacité à concevoir et intégrer des solutions de protection des données dans un système d'information existant.\n\n• Compréhension des enjeux liés à l'exploitation des données dans les environnements de développement, de test, de recette et Cloud.\n\n• Langues : Anglais et Français niveau professionnel requis.\n Compétences complémentaires appréciées\n\n• Expérience dans le secteur bancaire ou financier.\n\n• Connaissance des réglementations et exigences en matière de protection des données et de sécurité de l'information, notamment la LPD (Suisse), le RGPD et les exigences de la FINMA .\n\n• Expérience dans des environnements Cloud et des architectures complexes.\n\n• Connaissance de solutions spécialisées en Data Masking , Data Privacy ou Data Protection .\n Qualités personnelles\n\n• Esprit analytique et capacité à appréhender des problématiques techniques complexes.\n\n• Autonomie et capacité à prendre des initiatives.\n\n• Force de proposition et aptitude à challenger l'existant.\n\n• Excellent relationnel et capacité à communiquer avec des interlocuteurs techniques et métiers.\n\n• Capacité à argumenter et défendre des recommandations techniques.\n\n• Sensibilité aux enjeux de sécurité, de confidentialité et de conformité.\n\n.",
+      "descriptionByLocale": {
+        "it": "contesto missionario\nNell'ambito di progetti per trasformare e modernizzare il proprio sistema informativo, il nostro cliente sta cercando un Data Protection & Anonymous Engineer per rafforzare la sicurezza dell'uso dei dati all'interno dei suoi diversi ambienti IT.\nIl consulente sarà coinvolto nella progettazione, valutazione e implementazione di soluzioni per proteggere i dati sensibili, tra cui lo sviluppo, il test, la ricetta, l'analisi e l'architettura cloud.\nSarà responsabile di proporre approcci tecnici adattati ai vincoli di architettura, sicurezza, conformità e funzionamento, garantendo al tempo stesso la conservazione della fruibilità dei dati.\nOltre alla sua competenza tecnica, il candidato dovrà essere in grado di sfidare architetture e pratiche esistenti, confrontare diverse soluzioni e sostenere gli stakeholder nelle loro decisioni tecnologiche.\nLe tue responsabilità\nProtezione dei dati e anonimizzazione\n\n• Progettazione, consigliare e implementare meccanismi di anonimizzazione, pseudonimizzazione, mascheramento e tokenizzazione dei dati.\n\n• Identificare i dati sensibili e definire strategie di protezione adattate a diversi casi di utilizzo.\n\n• Valutare le soluzioni tecniche esistenti e proporre alternative rilevanti.\n\n• Assicurare la protezione dei dati durante il loro ciclo di vita, soprattutto quando utilizzato in ambienti non produttivi.\n\n• Assicurare l'integrità e l'usabilità dei dati dopo la trasformazione.\nArchitettura e sicurezza dei dati\n\n• Analizzare le architetture di dati esistenti e identificare i rischi associati all'esposizione di informazioni sensibili.\n\n• Sviluppare soluzioni di protezione adattate ai vincoli tecnici e alle specificità del sistema informativo.\n\n• Impatto anticipato dei meccanismi di protezione su architetture, applicazioni e processi operativi.\n\n• Assicurare la coerenza delle soluzioni con requisiti di sicurezza e standard di architettura.\n\n• Tenere conto delle specificità degli ambienti cloud e delle architetture distribuite.\nConsulenza e supporto\n\n• Consigliare team tecnici e interlocutori aziendali sulle strategie di protezione dei dati.\n\n• Sfida le scelte e le pratiche tecnologiche esistenti facendo raccomandazioni motivate.\n\n• Confronta i diversi approcci e soluzioni disponibili per identificare quelli più adatti alle esigenze.\n\n• Sostenere i team nella definizione di buone pratiche e la loro attuazione.\n\n• Contribuire alle decisioni architettoniche integrando la sicurezza, la conformità, le prestazioni e le questioni operative.\n\nHai una significativa esperienza nella protezione dei dati e padroneggia le varie tecniche per garantire il loro utilizzo in ambienti di calcolo complessi.\nHai una forte comprensione delle architetture dei dati e sei in grado di intervenire sia su aspetti tecnici che operativi, sia su questioni architettoniche e di consulenza.\nIn particolare, siete riconosciuti per la vostra capacità di analizzare questioni complesse, sfidare le soluzioni esistenti e difendere raccomandazioni tecniche da diversi interlocutori.\nEsperienza tecnica prevista\n\n• Esperienza concreta in anonimizzazione, pseudonimizzazione e/o tokenizzazione dei dati.\n\n• Buon controllo delle architetture dati.\n\n• Forte conoscenza della sicurezza dei dati e della protezione delle informazioni sensibili.\n\n• Capacità di progettare e integrare le soluzioni di protezione dei dati in un sistema informativo esistente.\n\n• Comprendere i problemi relativi allo sfruttamento dei dati in ambienti di sviluppo, test, ricetta e cloud.\n\n• Lingue: Inglese e francese livello professionale richiesto.\nComplementari competenze apprezzate\n\n• Esperienza nel settore bancario o finanziario.\n\n• Conoscenza delle normative e dei requisiti in materia di protezione dei dati e di sicurezza delle informazioni, compresi i requisiti LPD (Svizzera), GDPR e FINMA.\n\n• Esperienza in ambienti cloud e architetture complesse.\n\n• Conoscenza di soluzioni specializzate in Data Masking, Data Privacy o Data Protection.\nidoneità personale\n\n• La mente analitica e la capacità di comprendere problemi tecnici complessi.\n\n• Autonomia e capacità di prendere iniziative.\n\n• Proposizione forza e capacità di sfidare esistente.\n\n• Eccellente rapporto e capacità di comunicare con partner tecnici e commerciali.\n\n• Capacità di discutere e difendere le raccomandazioni tecniche.\n\n• Sensibilità ai problemi di sicurezza, riservatezza e conformità.\n\n.",
+        "en": "Mission context\nAs part of projects to transform and modernise its information system, our client is looking for a Data Protection & Anonymous Engineer in order to strengthen the security of the use of data within its different IT environments.\nThe consultant will be involved in the design, evaluation and implementation of solutions to protect sensitive data, including in development, testing, recipe, analysis and cloud architecture environments.\nIt will be responsible for proposing technical approaches adapted to the constraints of architecture, security, compliance and operation, while ensuring the preservation of data exploitability.\nIn addition to its technical expertise, the candidate will have to be able to challenge existing architectures and practices, compare different solutions and support stakeholders in their technological decisions.\nYour responsibilities\nData protection and anonymisation\n\n• Design, recommend and implement mechanisms of anonymization, pseudonymization, masking and tokenization of data.\n\n• Identify sensitive data and define protection strategies adapted to different use cases.\n\n• Evaluate existing technical solutions and propose relevant alternatives.\n\n• Ensure data protection throughout their life cycle, especially when used in non-production environments.\n\n• Ensure the integrity and usability of data after transformation.\nArchitecture and data security\n\n• Analyze existing data architectures and identify risks associated with exposure of sensitive information.\n\n• Develop protection solutions adapted to the technical constraints and specificities of the information system.\n\n• Anticipate impacts of protection mechanisms on architectures, applications and operating processes.\n\n• Ensure consistency of solutions with security requirements and architecture standards.\n\n• Take into account the specificities of cloud environments and distributed architectures.\nAdvice and support\n\n• Advise technical teams and business interlocutors on data protection strategies.\n\n• Challenge existing technological choices and practices by making reasoned recommendations.\n\n• Compare the different approaches and solutions available to identify those best suited to the needs.\n\n• Support the teams in defining good practices and their implementation.\n\n• Contribute to architectural decisions by integrating safety, compliance, performance and operational issues.\n\nYou have significant experience in data protection and master the various techniques to secure their use in complex computing environments.\nYou have a strong understanding of data architectures and are able to intervene on both technical and operational aspects as well as architectural and advisory issues.\nIn particular, you are recognized for your ability to analyze complex issues, challenge existing solutions and defend technical recommendations from different interlocutors.\nExpected technical expertise\n\n• Concrete experience in anonymization, pseudonymization and/or tokenization of data.\n\n• Good control of data architectures.\n\n• Strong knowledge of data security and protection of sensitive information.\n\n• Ability to design and integrate data protection solutions into an existing information system.\n\n• Understanding the issues related to data exploitation in development, testing, recipe and cloud environments.\n\n• Languages: English and French professional level required.\nComplementary competences appreciated\n\n• Experience in the banking or financial sector.\n\n• Knowledge of data protection and information security regulations and requirements, including the LPD (Switzerland), GDPR and FINMA requirements.\n\n• Experience in cloud environments and complex architectures.\n\n• Knowledge of solutions specialized in Data Masking, Data Privacy or Data Protection.\nPersonal suitability\n\n• Analytical mind and ability to understand complex technical issues.\n\n• Autonomy and ability to take initiatives.\n\n• Proposition strength and ability to challenge existing.\n\n• Excellent relationship and ability to communicate with technical and trade partners.\n\n• Ability to argue and defend technical recommendations.\n\n• Sensitivity to security, confidentiality and compliance issues.\n\n.",
+        "de": "Missionskontext\nIm Rahmen von Projekten zur Transformation und Modernisierung seines Informationssystems sucht unser Kunde einen Datenschutz- und Anonymen Ingenieur, um die Sicherheit der Datennutzung in seinen verschiedenen IT-Umgebungen zu stärken.\nDer Berater wird an der Gestaltung, Bewertung und Implementierung von Lösungen zum Schutz sensibler Daten beteiligt sein, einschließlich in Entwicklungs-, Test-, Rezept-, Analyse- und Cloud-Architekturumgebungen.\nEs wird dafür verantwortlich sein, technische Ansätze vorzuschlagen, die an die Zwänge der Architektur, der Sicherheit, der Compliance und des Betriebs angepasst sind, während gleichzeitig die Datenverwertbarkeit gewahrt bleibt.\nZusätzlich zu seiner technischen Expertise muss der Kandidat in der Lage sein, bestehende Architekturen und Praktiken herauszufordern, verschiedene Lösungen zu vergleichen und Interessengruppen bei ihren technologischen Entscheidungen zu unterstützen.\nIhre Verantwortung\nDatenschutz und Anonymisierung\n\n• Design, Empfehlung und Implementierung von Mechanismen der Anonymisierung, Pseudonymisierung, Maskierung und Tokenisierung von Daten.\n\n• Identifizieren Sie sensible Daten und definieren Sie Schutzstrategien, die an verschiedene Anwendungsfälle angepasst sind.\n\n• Bewertung bestehender technischer Lösungen und Vorschlag relevanter Alternativen.\n\n• Gewährleistung des Datenschutzes während des gesamten Lebenszyklus, insbesondere bei Verwendung in Nicht-Produktionsumgebungen.\n\n• Gewährleistung der Integrität und Nutzbarkeit der Daten nach der Transformation.\nArchitektur und Datensicherheit\n\n• Analysieren Sie vorhandene Datenarchitekturen und identifizieren Sie Risiken, die mit der Offenlegung sensibler Informationen verbunden sind.\n\n• Entwicklung von Schutzlösungen, die an die technischen Gegebenheiten und Besonderheiten des Informationssystems angepasst sind.\n\n• Antizipieren Sie die Auswirkungen von Schutzmechanismen auf Architekturen, Anwendungen und Betriebsprozesse.\n\n• Gewährleistung der Konsistenz der Lösungen mit Sicherheitsanforderungen und Architekturstandards.\n\n• Berücksichtigen Sie die Besonderheiten von Cloud-Umgebungen und verteilten Architekturen.\nBeratung und Unterstützung\n\n• Beraten Sie technische Teams und Geschäftsgesprächspartner zu Datenschutzstrategien.\n\n• Fordern Sie bestehende technologische Entscheidungen und Praktiken durch begründete Empfehlungen heraus.\n\n• Vergleichen Sie die verschiedenen verfügbaren Ansätze und Lösungen, um diejenigen zu identifizieren, die am besten zu den Bedürfnissen passen.\n\n• Unterstützen Sie die Teams bei der Definition guter Praktiken und deren Umsetzung.\n\n• Tragen Sie zu architektonischen Entscheidungen bei, indem Sie Sicherheits-, Compliance-, Leistungs- und Betriebsfragen integrieren.\n\nSie verfügen über umfangreiche Erfahrung im Datenschutz und beherrschen die verschiedenen Techniken, um ihre Verwendung in komplexen Computerumgebungen zu sichern.\nSie haben ein starkes Verständnis für Datenarchitekturen und können sowohl in technische und betriebliche Aspekte als auch in architektonische und beratende Fragen eingreifen.\nInsbesondere werden Sie für Ihre Fähigkeit anerkannt, komplexe Probleme zu analysieren, bestehende Lösungen in Frage zu stellen und technische Empfehlungen verschiedener Gesprächspartner zu verteidigen.\nErwartete technische Expertise\n\n• Konkrete Erfahrung in der Anonymisierung, Pseudonymisierung und/oder Tokenisierung von Daten.\n\n• Gute Kontrolle von Datenarchitekturen.\n\n• Ein fundiertes Wissen über Datensicherheit und Schutz sensibler Informationen.\n\n• Fähigkeit, Datenschutzlösungen in ein bestehendes Informationssystem zu konzipieren und zu integrieren.\n\n• Verständnis der Probleme im Zusammenhang mit der Datennutzung in Entwicklungs-, Test-, Rezept- und Cloud-Umgebungen.\n\n• Sprachen: Englisch und Französisch Berufsniveau erforderlich.\nKomplementäre Kompetenzen geschätzt\n\n• Erfahrung im Banken- oder Finanzsektor.\n\n• Kenntnis der Datenschutz- und Informationssicherheitsvorschriften und -anforderungen, einschließlich der LPD (Schweiz), der DSGVO und der FINMA.\n\n• Erfahrung in Cloud-Umgebungen und komplexen Architekturen.\n\n• Kenntnis der auf Data Masking, Data Privacy oder Data Protection spezialisierten Lösungen.\nPersönliche Eignung\n\n• Analytischer Verstand und Fähigkeit, komplexe technische Probleme zu verstehen.\n\n• Autonomie und Fähigkeit, Initiativen zu ergreifen.\n\n• Proposition Stärke und Fähigkeit, bestehende herauszufordern.\n\n• Ausgezeichnete Beziehung und Fähigkeit, mit technischen und Handelspartnern zu kommunizieren.\n\n• Fähigkeit, technische Empfehlungen zu argumentieren und zu verteidigen.\n\n• Empfindlichkeit gegenüber Sicherheits-, Vertraulichkeits- und Compliance-Fragen.\n\n.",
+        "fr": "Contexte de la mission\nDans le cadre de projets de transformation et de modernisation de son système d'information, notre client recherche un Data Protection & Anonymisation Engineer afin de renforcer la sécurisation de l'utilisation des données au sein de ses différents environnements informatiques.\nLe consultant interviendra sur la conception, l'évaluation et la mise en œuvre de solutions permettant de protéger les données sensibles, notamment dans les environnements de développement, de test, de recette, d'analyse ainsi que dans les architectures Cloud.\nIl sera responsable de proposer des approches techniques adaptées aux contraintes d'architecture, de sécurité, de conformité et d'exploitation, tout en garantissant la préservation de l'exploitabilité des données.\nAu-delà de son expertise technique, le candidat devra être force de proposition, capable de challenger les architectures et pratiques existantes, de comparer différentes solutions et d'accompagner les parties prenantes dans leurs décisions technologiques.\nVos responsabilités\nProtection et anonymisation des données\n\n• Concevoir, recommander et mettre en œuvre des mécanismes d'anonymisation, de pseudonymisation, de masquage et de tokenisation des données.\n\n• Identifier les données sensibles et définir les stratégies de protection adaptées aux différents cas d'usage.\n\n• Évaluer les solutions techniques existantes et proposer des alternatives pertinentes.\n\n• Garantir la protection des données tout au long de leur cycle de vie, notamment lors de leur utilisation dans les environnements hors production.\n\n• Veiller à préserver l'intégrité et l'exploitabilité des données après transformation.\nArchitecture et sécurité des données\n\n• Analyser les architectures de données existantes et identifier les risques liés à l'exposition des informations sensibles.\n\n• Concevoir des solutions de protection adaptées aux contraintes techniques et aux spécificités du système d'information.\n\n• Anticiper les impacts des mécanismes de protection sur les architectures, les applications et les processus d'exploitation.\n\n• Garantir la cohérence des solutions avec les exigences de sécurité et les standards d'architecture.\n\n• Prendre en compte les spécificités des environnements Cloud et des architectures distribuées.\nConseil et accompagnement\n\n• Conseiller les équipes techniques et les interlocuteurs métiers sur les stratégies de protection des données.\n\n• Challenger les choix technologiques et les pratiques existantes en formulant des recommandations argumentées.\n\n• Comparer les différentes approches et solutions disponibles afin d'identifier celles répondant le mieux aux besoins.\n\n• Accompagner les équipes dans la définition des bonnes pratiques et leur mise en œuvre.\n\n• Contribuer aux décisions d'architecture en intégrant les enjeux de sécurité, de conformité, de performance et d'exploitation.\n\nVous disposez d'une expérience significative dans la protection des données et maîtrisez les différentes techniques permettant de sécuriser leur utilisation au sein d'environnements informatiques complexes.\nVous possédez une solide compréhension des architectures de données et êtes capable d'intervenir aussi bien sur les aspects techniques et opérationnels que sur les problématiques d'architecture et de conseil.\nVous êtes notamment reconnu pour votre capacité à analyser des problématiques complexes, à challenger les solutions existantes et à défendre des recommandations techniques auprès de différents interlocuteurs.\nCompétences techniques attendues\n\n• Expérience concrète en anonymisation , pseudonymisation et/ou tokenisation des données.\n\n• Bonne maîtrise des architectures de données.\n\n• Solides connaissances en sécurité des données et protection des informations sensibles.\n\n• Capacité à concevoir et intégrer des solutions de protection des données dans un système d'information existant.\n\n• Compréhension des enjeux liés à l'exploitation des données dans les environnements de développement, de test, de recette et Cloud.\n\n• Langues : Anglais et Français niveau professionnel requis.\nCompétences complémentaires appréciées\n\n• Expérience dans le secteur bancaire ou financier.\n\n• Connaissance des réglementations et exigences en matière de protection des données et de sécurité de l'information, notamment la LPD (Suisse), le RGPD et les exigences de la FINMA .\n\n• Expérience dans des environnements Cloud et des architectures complexes.\n\n• Connaissance de solutions spécialisées en Data Masking , Data Privacy ou Data Protection .\nQualités personnelles\n\n• Esprit analytique et capacité à appréhender des problématiques techniques complexes.\n\n• Autonomie et capacité à prendre des initiatives.\n\n• Force de proposition et aptitude à challenger l'existant.\n\n• Excellent relationnel et capacité à communiquer avec des interlocuteurs techniques et métiers.\n\n• Capacité à argumenter et défendre des recommandations techniques.\n\n• Sensibilité aux enjeux de sécurité, de confidentialité et de conformité.\n\n."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:42:13.095Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-15T15:16:49.738Z",
+      "postedDate": "2026-12-15T15:16:49.738Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
+      "jobReqId": "744000167243401",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+        ],
+        "en": [
+          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:57.022Z",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 75500,
+          "maxValue": 130500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-15T22:42:13.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +368,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:50:29.779Z",
+      "crawledAt": "2026-12-25T22:42:13.094Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -415,7 +415,89 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:50:29.779Z",
+      "validThrough": "2027-03-18T22:42:13.094Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-b25f0cf8abd4",
+      "slug": "consulente-e-sap-sac-planning-senior-talan-geneva",
+      "slugByLocale": {
+        "it": "consulente-e-sap-sac-planning-senior-talan-geneva",
+        "en": "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland",
+        "de": "berater-e-sap-sac-planning-senior-talan-geneva",
+        "fr": "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Consultant.e SAP SAC Planning Senior",
+      "titleByLocale": {
+        "it": "Consulente.e SAP SAC Planning Senior",
+        "en": "Senior SAP SAC Planning Consultant",
+        "de": "Berater.e SAP SAC Planning Senior",
+        "fr": "Consultant.e SAP SAC Planning Senior"
+      },
+      "description": "Dans le cadre de projets de transformation des fonctions Finance et de modernisation des systèmes de pilotage de la performance, nous recherchons un.e Consultant.e SAP SAC Planning Senior.\n Vous interviendrez auprès de nos clients dans la conception, l'implémentation et l'évolution de solutions de planification financière basées sur SAP Analytics Cloud (SAC).\n Vous jouerez un rôle clé dans la traduction des besoins métiers en solutions fonctionnelles et techniques, en accompagnant les équipes Finance dans l'évolution de leurs processus budgétaires et prévisionnels.\n Vos responsabilités\n\n• Analyser les processus de planification financière existants et recueillir les besoins auprès des équipes Finance et Controlling.\n\n• Concevoir et mettre en œuvre des solutions SAP SAC Planning adaptées aux enjeux de pilotage de la performance.\n\n• Construire et faire évoluer les modèles de planification, les dimensions, les versions et les scénarios budgétaires.\n\n• Développer des applications de planification et des tableaux de bord interactifs.\n\n• Mettre en place les règles de calcul, allocations, formules et logiques de planification.\n\n• Concevoir et optimiser les flux d'intégration entre SAP SAC et les systèmes sources, notamment SAP S/4HANA, SAP BW ou d'autres environnements de données.\n\n• Participer aux phases de tests, de recette, de déploiement et de mise en production.\n\n• Accompagner les utilisateurs dans la prise en main de la solution et assurer le transfert de connaissances.\n\n• Contribuer à l'amélioration continue des solutions et des processus de planification.\n\n• Formation supérieure en informatique, systèmes d'information, finance ou domaine équivalent.\n\n• Minimum 7 ans d'expérience dans le conseil ou l'implémentation de solutions EPM / Corporate Performance Management.\n\n• Expérience confirmée sur SAP Analytics Cloud Planning , idéalement sur plusieurs projets d'implémentation.\n\n• Bonne compréhension des processus financiers : budget, forecast, rolling forecast, planification financière et reporting.\n\n• Maîtrise de la modélisation dans SAP SAC Planning et de ses principales fonctionnalités.\n\n• Connaissance des environnements SAP, notamment S/4HANA et/ou BW.\n\n• Capacité à faire le lien entre les enjeux métiers Finance et les solutions technologiques.\n\n• Autonomie, esprit analytique et excellent relationnel.\n\n• Français et anglais professionnels.\n\n• Expérience sur des projets SAC Planning de bout en bout.\n\n• Connaissance des environnements SAP BPC ou d'autres solutions EPM.\n\n• Maîtrise des problématiques d'intégration et de transformation des données.\n\n• Expérience dans des environnements Finance complexes ou internationaux.\n\n• Capacité à intervenir en tant que référent.e fonctionnel.le ou technique auprès des clients.",
+      "descriptionByLocale": {
+        "it": "Nell'ambito di progetti per trasformare le funzioni Finance e modernizzare i sistemi di gestione delle prestazioni, stiamo cercando un consulente.e SAP SAC Planning Senior.\nInterverrete con i nostri clienti nella progettazione, implementazione e evoluzione di soluzioni di pianificazione finanziaria basate su SAP Analytics Cloud (SAC).\nSi svolgerà un ruolo chiave nel tradurre le esigenze aziendali in soluzioni funzionali e tecniche, accompagnando i team di finanza nell'evoluzione dei loro processi di budget e previsioni.\nLe tue responsabilità\n\n• Analizzare i processi di pianificazione finanziaria esistenti e raccogliere le esigenze dei team Finance e Controlling.\n\n• Progettazione e realizzazione di soluzioni SAP SAC Planning adattate alle problematiche di gestione delle prestazioni.\n\n• Costruire ed evolvere modelli di pianificazione, dimensioni, versioni e scenari di budget.\n\n• Sviluppa applicazioni di pianificazione interattiva e dashboard.\n\n• Stabilire regole di calcolo, allocazioni, formule e logica di pianificazione.\n\n• Progettazione e ottimizzazione dei flussi di integrazione tra SAP SAC e sistemi sorgente, tra cui SAP S/4HANA, SAP BW o altri ambienti dati.\n\n• Partecipa alle fasi di test, ricetta, distribuzione e produzione.\n\n• Sostenere gli utenti nella gestione della soluzione e garantire il trasferimento delle conoscenze.\n\n• Contribuisci al miglioramento continuo delle soluzioni e dei processi di pianificazione.\n\n• Istruzione superiore in informatica, sistemi informativi, finanza o equivalente.\n\n• Esperienza minima di 7 anni nella consulenza o nell'attuazione delle soluzioni EPM / Corporate Performance Management.\n\n• Esperienza confermata su SAP Analytics Cloud Planning, idealmente su diversi progetti di implementazione.\n\n• Buona comprensione dei processi finanziari: budget, previsioni, rollingcast, pianificazione finanziaria e reporting.\n\n• Mastering modellazione in SAP SAC Planning e le sue principali caratteristiche.\n\n• Conoscenza degli ambienti SAP, tra cui S/4HANA e/o BW.\n\n• Capacità di collegare le questioni aziendali Finanza con soluzioni tecnologiche.\n\n• Autonomia, spirito analitico ed eccellente relazionale.\n\n• Inglese professionale e francese.\n\n• Esperienza su progetti di pianificazione SAC da fine a fine.\n\n• Conoscenza degli ambienti SAP PCB o di altre soluzioni EPM.\n\n• Controllo dei problemi di integrazione e trasformazione dei dati.\n\n• Esperienza in ambienti finanziari complessi o internazionali.\n\n• Capacità di agire come riferimento funzionale o tecnico ai clienti.",
+        "en": "As part of projects to transform Finance functions and modernize performance management systems, we are looking for a consultant.e SAP SAC Planning Senior.\nYou will intervene with our clients in the design, implementation and evolution of SAP Analytics Cloud (SAC)-based financial planning solutions.\nYou will play a key role in translating business needs into functional and technical solutions, by accompanying Finance teams in the evolution of their budget and forecasting processes.\nYour responsibilities\n\n• Analyze existing financial planning processes and collect needs from Finance and Controlling teams.\n\n• Design and implement SAP SAC Planning solutions adapted to performance management issues.\n\n• Build and evolve planning models, dimensions, versions and budget scenarios.\n\n• Develop interactive planning applications and dashboards.\n\n• Establish calculation rules, allocations, formulas and planning logic.\n\n• Design and optimize integration flows between SAP SAC and source systems, including SAP S/4HANA, SAP BW or other data environments.\n\n• Participate in testing, recipe, deployment and production phases.\n\n• Support users in the management of the solution and ensure knowledge transfer.\n\n• Contribute to continuous improvement of planning solutions and processes.\n\n• Higher education in computer science, information systems, finance or equivalent.\n\n• Minimum 7 years experience in consulting or implementing EPM / Corporate Performance Management solutions.\n\n• Experience confirmed on SAP Analytics Cloud Planning, ideally on several implementation projects.\n\n• Good understanding of financial processes: budget, forecast, rollingcast, financial planning and reporting.\n\n• Mastering modeling in SAP SAC Planning and its main features.\n\n• Knowledge of SAP environments, including S/4HANA and/or BW.\n\n• Ability to link business issues Finance with technological solutions.\n\n• Autonomy, analytical spirit and excellent relational.\n\n• Professional English and French.\n\n• Experience on SAC Planning projects from end to end.\n\n• Knowledge of SAP PCB environments or other EPM solutions.\n\n• Control of data integration and transformation issues.\n\n• Experience in complex or international finance environments.\n\n• Ability to act as functional or technical reference to clients.",
+        "de": "Im Rahmen von Projekten zur Transformation von Finanzfunktionen und zur Modernisierung von Performance Management Systemen suchen wir einen Consultant.e SAP SAC Planning Senior.\nSie werden mit unseren Kunden in die Gestaltung, Implementierung und Weiterentwicklung von SAP Analytics Cloud (SAC)-basierten Finanzplanungslösungen eingreifen.\nSie spielen eine Schlüsselrolle bei der Übersetzung von Geschäftsanforderungen in funktionale und technische Lösungen, indem Sie Finanzteams bei der Entwicklung ihrer Budget- und Prognoseprozesse begleiten.\nIhre Verantwortung\n\n• Analysieren Sie bestehende Finanzplanungsprozesse und sammeln Sie den Bedarf von Finanz- und Controlling-Teams.\n\n• Entwerfen und Implementieren von SAP SAC Planning-Lösungen, die an Performance-Management-Probleme angepasst sind.\n\n• Erstellen und Entwickeln von Planungsmodellen, Dimensionen, Versionen und Budgetszenarien.\n\n• Entwicklung interaktiver Planungsanwendungen und Dashboards.\n\n• Erstellen Sie Berechnungsregeln, Allokationen, Formeln und Planungslogik.\n\n• Konzipieren und optimieren Sie Integrationsflüsse zwischen SAP SAC und Quellsystemen, einschließlich SAP S/4HANA, SAP BW oder anderen Datenumgebungen.\n\n• Beteiligen Sie sich an Test-, Rezeptur-, Bereitstellungs- und Produktionsphasen.\n\n• Unterstützen Sie die Benutzer bei der Verwaltung der Lösung und sorgen Sie für den Wissenstransfer.\n\n• Beitrag zur kontinuierlichen Verbesserung von Planungslösungen und -prozessen.\n\n• Hochschulbildung in Informatik, Informationssystemen, Finanzen oder gleichwertigem Bereich.\n\n• Mindestens 7 Jahre Erfahrung in der Beratung oder Implementierung von EPM / Corporate Performance Management-Lösungen.\n\n• Erfahrungen mit SAP Analytics Cloud Planning bestätigt, idealerweise bei mehreren Implementierungsprojekten.\n\n• Gutes Verständnis der Finanzprozesse: Budget, Prognose, Rollcast, Finanzplanung und Berichterstattung.\n\n• Mastering Modellierung in SAP SAC Planung und seine Hauptmerkmale.\n\n• Kenntnisse von SAP-Umgebungen, einschließlich S/4HANA und/oder BW.\n\n• Fähigkeit, Geschäftsfragen Finanzen mit technologischen Lösungen zu verknüpfen.\n\n• Autonomie, analytischer Geist und ausgezeichnete Beziehung.\n\n• Englisch und Französisch.\n\n• Erfahrung in SAC Planungsprojekten von Ende bis Ende.\n\n• Kenntnisse von SAP PCB-Umgebungen oder anderen EPM-Lösungen.\n\n• Kontrolle von Datenintegrations- und Transformationsproblemen.\n\n• Erfahrung in komplexen oder internationalen Finanzumgebungen.\n\n• Fähigkeit, als funktionale oder technische Referenz für Kunden zu handeln.",
+        "fr": "Dans le cadre de projets de transformation des fonctions Finance et de modernisation des systèmes de pilotage de la performance, nous recherchons un.e Consultant.e SAP SAC Planning Senior.\nVous interviendrez auprès de nos clients dans la conception, l'implémentation et l'évolution de solutions de planification financière basées sur SAP Analytics Cloud (SAC).\nVous jouerez un rôle clé dans la traduction des besoins métiers en solutions fonctionnelles et techniques, en accompagnant les équipes Finance dans l'évolution de leurs processus budgétaires et prévisionnels.\nVos responsabilités\n\n• Analyser les processus de planification financière existants et recueillir les besoins auprès des équipes Finance et Controlling.\n\n• Concevoir et mettre en œuvre des solutions SAP SAC Planning adaptées aux enjeux de pilotage de la performance.\n\n• Construire et faire évoluer les modèles de planification, les dimensions, les versions et les scénarios budgétaires.\n\n• Développer des applications de planification et des tableaux de bord interactifs.\n\n• Mettre en place les règles de calcul, allocations, formules et logiques de planification.\n\n• Concevoir et optimiser les flux d'intégration entre SAP SAC et les systèmes sources, notamment SAP S/4HANA, SAP BW ou d'autres environnements de données.\n\n• Participer aux phases de tests, de recette, de déploiement et de mise en production.\n\n• Accompagner les utilisateurs dans la prise en main de la solution et assurer le transfert de connaissances.\n\n• Contribuer à l'amélioration continue des solutions et des processus de planification.\n\n• Formation supérieure en informatique, systèmes d'information, finance ou domaine équivalent.\n\n• Minimum 7 ans d'expérience dans le conseil ou l'implémentation de solutions EPM / Corporate Performance Management.\n\n• Expérience confirmée sur SAP Analytics Cloud Planning , idéalement sur plusieurs projets d'implémentation.\n\n• Bonne compréhension des processus financiers : budget, forecast, rolling forecast, planification financière et reporting.\n\n• Maîtrise de la modélisation dans SAP SAC Planning et de ses principales fonctionnalités.\n\n• Connaissance des environnements SAP, notamment S/4HANA et/ou BW.\n\n• Capacité à faire le lien entre les enjeux métiers Finance et les solutions technologiques.\n\n• Autonomie, esprit analytique et excellent relationnel.\n\n• Français et anglais professionnels.\n\n• Expérience sur des projets SAC Planning de bout en bout.\n\n• Connaissance des environnements SAP BPC ou d'autres solutions EPM.\n\n• Maîtrise des problématiques d'intégration et de transformation des données.\n\n• Expérience dans des environnements Finance complexes ou internationaux.\n\n• Capacité à intervenir en tant que référent.e fonctionnel.le ou technique auprès des clients."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167899639-consultant-e-sap-sac-planning-senior-?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:42:13.093Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:32:12.156Z",
+      "postedDate": "2026-12-18T14:32:12.156Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167899639-consultant-e-sap-sac-planning-senior-?oga=true",
+      "jobReqId": "744000167899639",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:56.980Z",
+      "salaryMin": 97500,
+      "salaryMax": 168000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 168000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T22:42:13.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +532,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167896709-consultant-e-sap-autorisations-senior-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:50:29.777Z",
+      "crawledAt": "2026-12-25T22:42:13.092Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -500,89 +582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:50:29.777Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-b25f0cf8abd4",
-      "slug": "consulente-e-sap-sac-planning-senior-talan-geneva",
-      "slugByLocale": {
-        "it": "consulente-e-sap-sac-planning-senior-talan-geneva",
-        "en": "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland",
-        "de": "berater-e-sap-sac-planning-senior-talan-geneva",
-        "fr": "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Consultant.e SAP SAC Planning Senior",
-      "titleByLocale": {
-        "it": "Consulente.e SAP SAC Planning Senior",
-        "en": "Senior SAP SAC Planning Consultant",
-        "de": "Berater.e SAP SAC Planning Senior",
-        "fr": "Consultant.e SAP SAC Planning Senior"
-      },
-      "description": "Dans le cadre de projets de transformation des fonctions Finance et de modernisation des systèmes de pilotage de la performance, nous recherchons un.e Consultant.e SAP SAC Planning Senior.\n Vous interviendrez auprès de nos clients dans la conception, l'implémentation et l'évolution de solutions de planification financière basées sur SAP Analytics Cloud (SAC).\n Vous jouerez un rôle clé dans la traduction des besoins métiers en solutions fonctionnelles et techniques, en accompagnant les équipes Finance dans l'évolution de leurs processus budgétaires et prévisionnels.\n Vos responsabilités\n\n• Analyser les processus de planification financière existants et recueillir les besoins auprès des équipes Finance et Controlling.\n\n• Concevoir et mettre en œuvre des solutions SAP SAC Planning adaptées aux enjeux de pilotage de la performance.\n\n• Construire et faire évoluer les modèles de planification, les dimensions, les versions et les scénarios budgétaires.\n\n• Développer des applications de planification et des tableaux de bord interactifs.\n\n• Mettre en place les règles de calcul, allocations, formules et logiques de planification.\n\n• Concevoir et optimiser les flux d'intégration entre SAP SAC et les systèmes sources, notamment SAP S/4HANA, SAP BW ou d'autres environnements de données.\n\n• Participer aux phases de tests, de recette, de déploiement et de mise en production.\n\n• Accompagner les utilisateurs dans la prise en main de la solution et assurer le transfert de connaissances.\n\n• Contribuer à l'amélioration continue des solutions et des processus de planification.\n\n• Formation supérieure en informatique, systèmes d'information, finance ou domaine équivalent.\n\n• Minimum 7 ans d'expérience dans le conseil ou l'implémentation de solutions EPM / Corporate Performance Management.\n\n• Expérience confirmée sur SAP Analytics Cloud Planning , idéalement sur plusieurs projets d'implémentation.\n\n• Bonne compréhension des processus financiers : budget, forecast, rolling forecast, planification financière et reporting.\n\n• Maîtrise de la modélisation dans SAP SAC Planning et de ses principales fonctionnalités.\n\n• Connaissance des environnements SAP, notamment S/4HANA et/ou BW.\n\n• Capacité à faire le lien entre les enjeux métiers Finance et les solutions technologiques.\n\n• Autonomie, esprit analytique et excellent relationnel.\n\n• Français et anglais professionnels.\n\n• Expérience sur des projets SAC Planning de bout en bout.\n\n• Connaissance des environnements SAP BPC ou d'autres solutions EPM.\n\n• Maîtrise des problématiques d'intégration et de transformation des données.\n\n• Expérience dans des environnements Finance complexes ou internationaux.\n\n• Capacité à intervenir en tant que référent.e fonctionnel.le ou technique auprès des clients.",
-      "descriptionByLocale": {
-        "it": "Nell'ambito di progetti per trasformare le funzioni Finance e modernizzare i sistemi di gestione delle prestazioni, stiamo cercando un consulente.e SAP SAC Planning Senior.\nInterverrete con i nostri clienti nella progettazione, implementazione e evoluzione di soluzioni di pianificazione finanziaria basate su SAP Analytics Cloud (SAC).\nSi svolgerà un ruolo chiave nel tradurre le esigenze aziendali in soluzioni funzionali e tecniche, accompagnando i team di finanza nell'evoluzione dei loro processi di budget e previsioni.\nLe tue responsabilità\n\n• Analizzare i processi di pianificazione finanziaria esistenti e raccogliere le esigenze dei team Finance e Controlling.\n\n• Progettazione e realizzazione di soluzioni SAP SAC Planning adattate alle problematiche di gestione delle prestazioni.\n\n• Costruire ed evolvere modelli di pianificazione, dimensioni, versioni e scenari di budget.\n\n• Sviluppa applicazioni di pianificazione interattiva e dashboard.\n\n• Stabilire regole di calcolo, allocazioni, formule e logica di pianificazione.\n\n• Progettazione e ottimizzazione dei flussi di integrazione tra SAP SAC e sistemi sorgente, tra cui SAP S/4HANA, SAP BW o altri ambienti dati.\n\n• Partecipa alle fasi di test, ricetta, distribuzione e produzione.\n\n• Sostenere gli utenti nella gestione della soluzione e garantire il trasferimento delle conoscenze.\n\n• Contribuisci al miglioramento continuo delle soluzioni e dei processi di pianificazione.\n\n• Istruzione superiore in informatica, sistemi informativi, finanza o equivalente.\n\n• Esperienza minima di 7 anni nella consulenza o nell'attuazione delle soluzioni EPM / Corporate Performance Management.\n\n• Esperienza confermata su SAP Analytics Cloud Planning, idealmente su diversi progetti di implementazione.\n\n• Buona comprensione dei processi finanziari: budget, previsioni, rollingcast, pianificazione finanziaria e reporting.\n\n• Mastering modellazione in SAP SAC Planning e le sue principali caratteristiche.\n\n• Conoscenza degli ambienti SAP, tra cui S/4HANA e/o BW.\n\n• Capacità di collegare le questioni aziendali Finanza con soluzioni tecnologiche.\n\n• Autonomia, spirito analitico ed eccellente relazionale.\n\n• Inglese professionale e francese.\n\n• Esperienza su progetti di pianificazione SAC da fine a fine.\n\n• Conoscenza degli ambienti SAP PCB o di altre soluzioni EPM.\n\n• Controllo dei problemi di integrazione e trasformazione dei dati.\n\n• Esperienza in ambienti finanziari complessi o internazionali.\n\n• Capacità di agire come riferimento funzionale o tecnico ai clienti.",
-        "en": "As part of projects to transform Finance functions and modernize performance management systems, we are looking for a consultant.e SAP SAC Planning Senior.\nYou will intervene with our clients in the design, implementation and evolution of SAP Analytics Cloud (SAC)-based financial planning solutions.\nYou will play a key role in translating business needs into functional and technical solutions, by accompanying Finance teams in the evolution of their budget and forecasting processes.\nYour responsibilities\n\n• Analyze existing financial planning processes and collect needs from Finance and Controlling teams.\n\n• Design and implement SAP SAC Planning solutions adapted to performance management issues.\n\n• Build and evolve planning models, dimensions, versions and budget scenarios.\n\n• Develop interactive planning applications and dashboards.\n\n• Establish calculation rules, allocations, formulas and planning logic.\n\n• Design and optimize integration flows between SAP SAC and source systems, including SAP S/4HANA, SAP BW or other data environments.\n\n• Participate in testing, recipe, deployment and production phases.\n\n• Support users in the management of the solution and ensure knowledge transfer.\n\n• Contribute to continuous improvement of planning solutions and processes.\n\n• Higher education in computer science, information systems, finance or equivalent.\n\n• Minimum 7 years experience in consulting or implementing EPM / Corporate Performance Management solutions.\n\n• Experience confirmed on SAP Analytics Cloud Planning, ideally on several implementation projects.\n\n• Good understanding of financial processes: budget, forecast, rollingcast, financial planning and reporting.\n\n• Mastering modeling in SAP SAC Planning and its main features.\n\n• Knowledge of SAP environments, including S/4HANA and/or BW.\n\n• Ability to link business issues Finance with technological solutions.\n\n• Autonomy, analytical spirit and excellent relational.\n\n• Professional English and French.\n\n• Experience on SAC Planning projects from end to end.\n\n• Knowledge of SAP PCB environments or other EPM solutions.\n\n• Control of data integration and transformation issues.\n\n• Experience in complex or international finance environments.\n\n• Ability to act as functional or technical reference to clients.",
-        "de": "Im Rahmen von Projekten zur Transformation von Finanzfunktionen und zur Modernisierung von Performance Management Systemen suchen wir einen Consultant.e SAP SAC Planning Senior.\nSie werden mit unseren Kunden in die Gestaltung, Implementierung und Weiterentwicklung von SAP Analytics Cloud (SAC)-basierten Finanzplanungslösungen eingreifen.\nSie spielen eine Schlüsselrolle bei der Übersetzung von Geschäftsanforderungen in funktionale und technische Lösungen, indem Sie Finanzteams bei der Entwicklung ihrer Budget- und Prognoseprozesse begleiten.\nIhre Verantwortung\n\n• Analysieren Sie bestehende Finanzplanungsprozesse und sammeln Sie den Bedarf von Finanz- und Controlling-Teams.\n\n• Entwerfen und Implementieren von SAP SAC Planning-Lösungen, die an Performance-Management-Probleme angepasst sind.\n\n• Erstellen und Entwickeln von Planungsmodellen, Dimensionen, Versionen und Budgetszenarien.\n\n• Entwicklung interaktiver Planungsanwendungen und Dashboards.\n\n• Erstellen Sie Berechnungsregeln, Allokationen, Formeln und Planungslogik.\n\n• Konzipieren und optimieren Sie Integrationsflüsse zwischen SAP SAC und Quellsystemen, einschließlich SAP S/4HANA, SAP BW oder anderen Datenumgebungen.\n\n• Beteiligen Sie sich an Test-, Rezeptur-, Bereitstellungs- und Produktionsphasen.\n\n• Unterstützen Sie die Benutzer bei der Verwaltung der Lösung und sorgen Sie für den Wissenstransfer.\n\n• Beitrag zur kontinuierlichen Verbesserung von Planungslösungen und -prozessen.\n\n• Hochschulbildung in Informatik, Informationssystemen, Finanzen oder gleichwertigem Bereich.\n\n• Mindestens 7 Jahre Erfahrung in der Beratung oder Implementierung von EPM / Corporate Performance Management-Lösungen.\n\n• Erfahrungen mit SAP Analytics Cloud Planning bestätigt, idealerweise bei mehreren Implementierungsprojekten.\n\n• Gutes Verständnis der Finanzprozesse: Budget, Prognose, Rollcast, Finanzplanung und Berichterstattung.\n\n• Mastering Modellierung in SAP SAC Planung und seine Hauptmerkmale.\n\n• Kenntnisse von SAP-Umgebungen, einschließlich S/4HANA und/oder BW.\n\n• Fähigkeit, Geschäftsfragen Finanzen mit technologischen Lösungen zu verknüpfen.\n\n• Autonomie, analytischer Geist und ausgezeichnete Beziehung.\n\n• Englisch und Französisch.\n\n• Erfahrung in SAC Planungsprojekten von Ende bis Ende.\n\n• Kenntnisse von SAP PCB-Umgebungen oder anderen EPM-Lösungen.\n\n• Kontrolle von Datenintegrations- und Transformationsproblemen.\n\n• Erfahrung in komplexen oder internationalen Finanzumgebungen.\n\n• Fähigkeit, als funktionale oder technische Referenz für Kunden zu handeln.",
-        "fr": "Dans le cadre de projets de transformation des fonctions Finance et de modernisation des systèmes de pilotage de la performance, nous recherchons un.e Consultant.e SAP SAC Planning Senior.\nVous interviendrez auprès de nos clients dans la conception, l'implémentation et l'évolution de solutions de planification financière basées sur SAP Analytics Cloud (SAC).\nVous jouerez un rôle clé dans la traduction des besoins métiers en solutions fonctionnelles et techniques, en accompagnant les équipes Finance dans l'évolution de leurs processus budgétaires et prévisionnels.\nVos responsabilités\n\n• Analyser les processus de planification financière existants et recueillir les besoins auprès des équipes Finance et Controlling.\n\n• Concevoir et mettre en œuvre des solutions SAP SAC Planning adaptées aux enjeux de pilotage de la performance.\n\n• Construire et faire évoluer les modèles de planification, les dimensions, les versions et les scénarios budgétaires.\n\n• Développer des applications de planification et des tableaux de bord interactifs.\n\n• Mettre en place les règles de calcul, allocations, formules et logiques de planification.\n\n• Concevoir et optimiser les flux d'intégration entre SAP SAC et les systèmes sources, notamment SAP S/4HANA, SAP BW ou d'autres environnements de données.\n\n• Participer aux phases de tests, de recette, de déploiement et de mise en production.\n\n• Accompagner les utilisateurs dans la prise en main de la solution et assurer le transfert de connaissances.\n\n• Contribuer à l'amélioration continue des solutions et des processus de planification.\n\n• Formation supérieure en informatique, systèmes d'information, finance ou domaine équivalent.\n\n• Minimum 7 ans d'expérience dans le conseil ou l'implémentation de solutions EPM / Corporate Performance Management.\n\n• Expérience confirmée sur SAP Analytics Cloud Planning , idéalement sur plusieurs projets d'implémentation.\n\n• Bonne compréhension des processus financiers : budget, forecast, rolling forecast, planification financière et reporting.\n\n• Maîtrise de la modélisation dans SAP SAC Planning et de ses principales fonctionnalités.\n\n• Connaissance des environnements SAP, notamment S/4HANA et/ou BW.\n\n• Capacité à faire le lien entre les enjeux métiers Finance et les solutions technologiques.\n\n• Autonomie, esprit analytique et excellent relationnel.\n\n• Français et anglais professionnels.\n\n• Expérience sur des projets SAC Planning de bout en bout.\n\n• Connaissance des environnements SAP BPC ou d'autres solutions EPM.\n\n• Maîtrise des problématiques d'intégration et de transformation des données.\n\n• Expérience dans des environnements Finance complexes ou internationaux.\n\n• Capacité à intervenir en tant que référent.e fonctionnel.le ou technique auprès des clients."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167899639-consultant-e-sap-sac-planning-senior-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:50:29.773Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T14:32:12.156Z",
-      "postedDate": "2026-12-18T14:32:12.156Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167899639-consultant-e-sap-sac-planning-senior-?oga=true",
-      "jobReqId": "744000167899639",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "consultant-e-sap-sac-planning-senior-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:56.980Z",
-      "salaryMin": 97500,
-      "salaryMax": 168000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 168000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:50:29.773Z",
+      "validThrough": "2027-03-18T22:42:13.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -617,7 +617,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:50:29.771Z",
+      "crawledAt": "2026-12-25T22:42:13.090Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -664,7 +664,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:50:29.771Z",
+      "validThrough": "2027-03-18T22:42:13.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -699,7 +699,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:50:29.765Z",
+      "crawledAt": "2026-12-25T22:42:13.087Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -746,95 +746,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:50:29.765Z",
+      "validThrough": "2027-03-18T22:42:13.087Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-62caf13b258a",
-      "slug": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
-      "slugByLocale": {
-        "it": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
-        "en": "aig3-talan-geneva-ge-switzerland",
-        "de": "spezialist-in-fur-ki-implementierung-talan-geneva-ge-switzerland",
-        "fr": "ai-deployment-specialist-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "AI Deployment Specialist",
-      "titleByLocale": {
-        "it": "Specialista di implementazione dell’IA",
-        "en": "AIG3",
-        "de": "Spezialist:in für KI-Implementierung",
-        "fr": "AI Deployment Specialist"
-      },
-      "description": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution.",
-      "descriptionByLocale": {
-        "it": "🎯 Le tue principali missioni\n\nNell'ambito dello sviluppo delle sue attività digitali e dell'accelerazione del suo programma di intelligenza artificiale, il team Digital Innovation è alla ricerca di uno/a AI Deployment Specialist\n\nLavorerai all'intersezione tra business e tecnologia per trasformare le sperimentazioni di intelligenza artificiale generativa in soluzioni concrete, operative e implementabili su larga scala.\n\n- Analisi delle esigenze aziendali: identificare i flussi di lavoro, i processi e le problematiche operative per individuare opportunità di automazione e ottimizzazione grazie all'IA.\n- Identificazione dei casi d'uso: tradurre le esigenze aziendali in casi d'uso dell'IA pertinenti e definire i relativi requisiti funzionali e tecnici.\n- Progettazione e prototipazione: progettare e sviluppare prototipi di agenti IA e flussi di lavoro agentici che integrino in particolare meccanismi di Tool Use, RAG, API e orchestrazione.\n- Soluzioni tecnologiche: lavorare con ambienti e tecnologie quali Mistral AI, AWS AgentCore e Databricks.\n- Test e valutazione: valutare le soluzioni sviluppate in termini di qualità, affidabilità, prestazioni e pertinenza aziendale.\n- Implementazione: accompagnare il passaggio dai prototipi a soluzioni operative, riutilizzabili e implementabili su larga scala.\n- Documentazione: formalizzare le soluzioni sviluppate, condividere le buone pratiche e contribuire alla creazione di componenti e modelli riutilizzabili.\n- Supporto agli utenti: organizzare dimostrazioni, raccogliere i feedback dei team aziendali e migliorare continuamente le soluzioni proposte.\n\n👤 Profilo ricercato:\n\nHai da 3 a 6 anni di esperienza in uno dei seguenti ambiti:\n\n- Intelligenza artificiale\n- Dati.\n- Ingegneria delle soluzioni.\n- Consulenza tecnologica.\n- Trasformazione digitale.\n\nPossiedi le seguenti competenze:\n\n- Buona comprensione dell'intelligenza artificiale generativa, degli LLM e delle architetture agentiche.\n- Capacità di progettare e prototipare soluzioni di IA in autonomia, senza necessariamente essere uno sviluppatore specializzato.\n- Capacità di comprendere le esigenze aziendali e tradurle in soluzioni tecnologiche concrete.\n- Solide competenze analitiche e capacità di risolvere problemi.\n- Eccellenti doti comunicative e capacità di lavorare con team multidisciplinari.\n- Inglese fluente, sia scritto che parlato.\n\n⭐ Competenze aggiuntive gradite\n\n- Esperienza pratica con Mistral AI, AWS AgentCore e/o Databricks.\n- Curiosità, autonomia e pragmatismo.\n- Capacità di operare in un ambiente tecnologico innovativo e in continua evoluzione.",
-        "en": "🎯 Your main responsibilities\n\nAs part of the development of its digital activities and the acceleration of its artificial intelligence program, the Digital Innovation team is looking for an AI Deployment Specialist\n\nYou will work at the intersection of business and technology to transform generative artificial intelligence experiments into concrete, operational solutions that can be deployed at scale.\n\n- Business needs analysis: identify workflows, processes and operational issues to detect opportunities for automation and optimization through AI.\n- Use case identification: translate business needs into relevant AI use cases and define the associated functional and technical requirements.\n- Design and prototyping: design and develop prototypes of AI agents and agentic workflows, incorporating mechanisms such as Tool Use, RAG, APIs and orchestration.\n- Technology solutions: work with environments and technologies such as Mistral AI, AWS AgentCore and Databricks.\n- Testing and evaluation: evaluate the solutions developed in terms of quality, reliability, performance and business relevance.\n- Deployment: support the transition from prototypes to operational, reusable solutions that can be deployed at scale.\n- Documentation: document the solutions developed, share best practices and contribute to the creation of reusable components and models.\n- User support: organize demonstrations, gather feedback from business teams and continuously improve the proposed solutions.\n\n👤 Desired profile:\n\nYou have 3 to 6 years of experience in one of the following areas:\n\n- Artificial intelligence\n- Data.\n- Solution Engineering.\n- Technology consulting.\n- Digital transformation.\n\nYou have the following skills:\n\n- Good understanding of generative artificial intelligence, LLMs and agentic architectures.\n- Ability to independently design and prototype AI solutions, without necessarily being a specialized developer.\n- Ability to understand business challenges and translate them into concrete technology solutions.\n- Strong analytical and problem-solving skills.\n- Excellent communication skills and ability to work with multidisciplinary teams.\n- Fluent English, both written and spoken.\n\n⭐ Additional skills considered an asset\n\n- Practical experience with Mistral AI, AWS AgentCore and/or Databricks.\n- Curiosity, autonomy and pragmatism.\n- Ability to thrive in an innovative and constantly evolving technology environment.",
-        "de": "🎯 Ihre Hauptaufgaben\n\nIm Rahmen des Ausbaus ihrer digitalen Aktivitäten und der Beschleunigung ihres Programms für künstliche Intelligenz sucht das Team Digital Innovation eine Fachkraft für KI-Deployment.\n\nSie werden an der Schnittstelle zwischen Fachbereichen und Technologie tätig sein, um Experimente mit generativer künstlicher Intelligenz in konkrete, operative und in großem Maßstab einsetzbare Lösungen umzuwandeln.\n\n- Analyse der Geschäftsanforderungen: Identifizierung der Workflows, Prozesse und operativen Herausforderungen, um Möglichkeiten zur Automatisierung und Optimierung mithilfe von KI zu erkennen.\n- Identifizierung von Anwendungsfällen: Übersetzung der Geschäftsanforderungen in relevante KI-Anwendungsfälle und Definition der damit verbundenen funktionalen und technischen Anforderungen.\n- Konzeption und Prototyping: Konzeption und Entwicklung von Prototypen für KI-Agenten und agentische Workflows, die insbesondere Mechanismen für Tool Use, RAG, APIs und Orchestrierung integrieren.\n- Technologische Lösungen: Arbeit mit Umgebungen und Technologien wie Mistral AI, AWS AgentCore und Databricks.\n- Tests und Bewertung: Bewertung der entwickelten Lösungen hinsichtlich Qualität, Zuverlässigkeit, Leistung und fachlicher Relevanz.\n- Bereitstellung: Begleitung des Übergangs von Prototypen zu operativen, wiederverwendbaren und in großem Maßstab einsetzbaren Lösungen.\n- Dokumentation: die entwickelten Lösungen formalisieren, Best Practices teilen und zur Erstellung wiederverwendbarer Komponenten und Vorlagen beitragen.\n- Unterstützung der Nutzer: Demonstrationen organisieren, Rückmeldungen der Fachabteilungen einholen und die vorgeschlagenen Lösungen kontinuierlich verbessern.\n\n👤 Gesuchtes Profil:\n\nSie verfügen über 3 bis 6 Jahre Erfahrung in einem der folgenden Bereiche:\n\n- Künstliche Intelligenz\n- Daten.\n- Lösungsentwicklung.\n- Technologische Beratung.\n- Digitale Transformation.\n\nSie verfügen über folgende Kompetenzen:\n\n- Gutes Verständnis von generativer künstlicher Intelligenz, LLMs und agentischen Architekturen.\n- Fähigkeit, eigenständig KI-Lösungen zu konzipieren und Prototypen zu erstellen, ohne notwendigerweise als spezialisierter Entwickler tätig zu sein.\n- Fähigkeit, geschäftliche Herausforderungen zu verstehen und in konkrete technologische Lösungen zu übersetzen.\n- Ausgeprägte analytische Fähigkeiten und Problemlösungskompetenz.\n- Hervorragende Kommunikationsfähigkeiten und Fähigkeit, mit interdisziplinären Teams zusammenzuarbeiten.\n- Fließende Englischkenntnisse in Wort und Schrift.\n\n⭐ Zusätzliche Kompetenzen von Vorteil\n\n- Praktische Erfahrung mit Mistral AI, AWS AgentCore und/oder Databricks.\n- Neugier, Selbstständigkeit und Pragmatismus.\n- Fähigkeit, sich in einem innovativen und sich ständig weiterentwickelnden technologischen Umfeld zu bewegen.",
-        "fr": "🎯 Vos principales missions\nDans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\nVous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\nVos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\nVous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:42:27.067Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-03T16:07:23.909Z",
-      "postedDate": "2026-12-03T16:07:23.909Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
-      "jobReqId": "744000165080995",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ai-deployment-specialist-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ai-deployment-specialist-talan-geneva-ge-switzerland"
-        ],
-        "en": [
-          "ai-deployment-specialist-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "ai-deployment-specialist-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-03T21:18:26.061Z",
-      "salaryMin": 75500,
-      "salaryMax": 130500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 130500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T14:42:27.067Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T23:01:58.445Z"
     }
   ]
 }

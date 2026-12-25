@@ -245,9 +245,15 @@ function fieldReferencesObject(text, objectName) {
  * ricrea esattamente il passaggio che il contratto deve rendere visibile.
  */
 function* sourceGeographyProjectionViolations(masked) {
-  const resolverRe = /(?<![\w$])(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*resolveSourceBackedSwissGeography\s*\(/g;
+  const resolverRe = /(?<![\w$])(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*resolve(SourceBacked|SpecRow)SwissGeography\s*\(/g;
   for (const resolver of masked.matchAll(resolverRe)) {
-    const argument = expressionAt(masked, resolver.index + resolver[0].length).text.trim();
+    let expression = expressionAt(masked, resolver.index + resolver[0].length);
+    // resolveSpecRowSwissGeography(row, evidence): the evidence is what was read.
+    if (resolver[2] === 'SpecRow' && expression.terminator === ',') {
+      const evidence = expressionAt(masked, expression.end + 1);
+      if (evidence.text.trim()) expression = evidence;
+    }
+    const argument = expression.text.trim();
     if (!SIMPLE_IDENTIFIER_RE.test(argument)) continue;
     const resultName = resolver[1];
     const destructureRe = new RegExp(
@@ -294,8 +300,10 @@ function* sourceCantonHqPostalViolations(masked) {
 function* cantonMarkerBypassViolations(masked) {
   const markerRe = /(?<![\w$])(?:const|let|var)\s+locationCanton\s*=\s*cantonNamedByLocation\s*\(/g;
   for (const marker of masked.matchAll(markerRe)) {
-    const resolverOffset = masked.indexOf('resolveSourceBackedSwissGeography', marker.index + marker[0].length);
-    if (resolverOffset === -1) continue;
+    const after = marker.index + marker[0].length;
+    const relative = masked.slice(after).search(/resolve(?:SourceBacked|SpecRow)SwissGeography/);
+    if (relative === -1) continue;
+    const resolverOffset = after + relative;
     // Il resolver deve essere quello della stessa funzione: non attraversare
     // il corpo di un helper precedente solo perche' il file contiene un altro
     // resolver piu' avanti. Le forme del finding stanno nello stesso blocco,

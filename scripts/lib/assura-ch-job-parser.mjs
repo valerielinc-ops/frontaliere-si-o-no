@@ -17,8 +17,8 @@ import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import {
-  resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
+  resolveSpecRowSwissGeography,
 } from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -152,7 +152,7 @@ export async function fetchAllAssuraChJobs() {
       postalCode: listing.postalCode,
       streetAddress: listing.streetAddress,
     };
-    const resolvedGeography = resolveSourceBackedSwissGeography(listing);
+    const resolvedGeography = resolveSpecRowSwissGeography(listing);
     const geography = resolvedGeography
       && (typeof sourceBackedSwissGeographyFields === 'function'
         ? sourceBackedSwissGeographyFields(sourceGeographyEvidence, resolvedGeography)

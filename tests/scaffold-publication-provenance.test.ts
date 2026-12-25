@@ -9,6 +9,7 @@ import { canonicalizeJobUrl } from '../scripts/lib/dedicated-crawler-common.mjs'
 import { constPrefix, pascalIdentifier } from '../scripts/lib/crawler-identifier.mjs';
 import {
   resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
   sourceBackedSwissJobAddressFields,
 } from '../scripts/lib/prospector/location-evidence.mjs';
 import { mergeSourcePostingDates, sourcePostingDateFields } from '../scripts/lib/source-posting-date.mjs';
@@ -55,7 +56,7 @@ async function generatedJobs(tier: string, input: Record<string, unknown>) {
     detectSuccessFactorsKind: () => 'html-career', SuccessFactorsAuthError: Error,
     fetchSuccessFactorsJobs: async function* () { yield listing; },
     copySpecFetchMetadata, loadSpec: () => ({}), runSpecInProduction: async () => [listing],
-    resolveSourceBackedSwissGeography, sourceBackedSwissJobAddressFields,
+    resolveSourceBackedSwissGeography, resolveSpecRowSwissGeography, sourceBackedSwissJobAddressFields,
   };
   return await vm.runInNewContext(`${code}\nfetchAllFixtureEmployerJobs()`, context) as Array<Record<string, unknown>>;
 }

@@ -24,6 +24,7 @@ import {
   MAX_SITEMAP_REMOVALS_PER_RUN,
   prepareSitemapUpdates,
   formatSitemapRemovals,
+  holdUnpublishedRouteChanges,
   publishPreparedFastBatch,
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
@@ -32,6 +33,7 @@ import {
   renderFastBatchWithinCap,
   runShardPushes,
   FAST_LANE_HISTORY_CAP,
+  MAX_FILLED_PAGES_PER_RUN,
   SHARD_PUSH_CONCURRENCY,
   startLeaseHeartbeat,
   validateFirstPartyAssets,
@@ -39,6 +41,7 @@ import {
   writeDryRunParityDiff,
 } from "../scripts/publish-jobs-fast.mjs";
 import { discoverFastPublishJobs } from "../scripts/lib/jobs-fast-publish-state.mjs";
+import { createOfferDefects } from "../scripts/lib/jobs-fast-offer-defects.mjs";
 import { dedupeListingInventoryById } from "../scripts/lib/listing-inventory-identity.mjs";
 import { compareActiveJobsByStableOrder } from "../build-plugins/shared/activeJobOrder.mjs";
 import { filterFastLaneHubInventory } from "../build-plugins/shared/fastLaneHubInventory";
@@ -134,6 +137,67 @@ describe("jobs fast-publish parity diagnostics", () => {
     expect(changed.live).not.toBe(changed.rendered);
     const unmarked = normalizeJobHtmlForParity(live, rendered.replace(' data-relevant-articles=1', ''), expected);
     expect(unmarked.live).not.toBe(unmarked.rendered);
+  });
+
+  describe("Cloudflare email obfuscation on the served page", () => {
+    // Cloudflare's encoding: one key byte, then every character XORed with it.
+    const cf = (text: string, key = 0x5a) =>
+      [key, ...Array.from(text, (ch) => ch.charCodeAt(0) ^ key)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const hidden = "[email&#160;protected]";
+    const plain = (address: string) =>
+      `<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="${cf(address)}">${hidden}</a>`;
+    const span = (address: string) => `<span class="__cf_email__" data-cfemail="${cf(address)}">${hidden}</span>`;
+    const decoder = '<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>';
+    const page = (body: string, tail = "") =>
+      `<html><head><meta charset=utf-8></head><body>${body}${tail}<script type="module" src="/assets/index.js"></script></body></html>`;
+    // The served page also carries the edge bootstrap, which the comparison adds to the rendered one.
+    const compare = (served: string, rendered: string) =>
+      normalizeJobHtmlForParity(served.replace("<head>", "<head>" + articlesApiBaseScriptTag()), rendered, []);
+    const same = (served: string, rendered: string) => {
+      const comparison = compare(served, rendered);
+      return comparison.live === comparison.rendered;
+    };
+    const address = "Selezione.Personale@esempio.ch";
+    const rendered = page(`<p>Scrivi a ${address} entro venerdì.</p>`);
+    const served = page(`<p>Scrivi a ${plain(address)} entro venerdì.</p>`, decoder);
+
+    it("matches the served page when the address is the same, keeping its case", () => {
+      expect(same(served, rendered)).toBe(true);
+      expect(compare(served, rendered).live).toContain(address);
+    });
+
+    it("matches a mailto link, quoted or left unquoted by the minifier", () => {
+      const link = `<a href="/cdn-cgi/l/email-protection#${cf(address, 0x21)}">${span(address)}</a>`;
+      const servedLink = page(`<p>${link}</p>`, decoder);
+      expect(same(servedLink, page(`<p><a href=mailto:${address}>${address}</a></p>`))).toBe(true);
+      expect(same(servedLink, page(`<p><a href="mailto:${address}">${address}</a></p>`))).toBe(true);
+      expect(same(servedLink, page(`<p><a href=mailto:altro@esempio.ch>${address}</a></p>`))).toBe(false);
+    });
+
+    it("matches a mailto link with a query", () => {
+      const target = `${address}?subject=Posto%2012&body=Salve`;
+      const link = `<a href="/cdn-cgi/l/email-protection#${cf(target)}">Candidati</a>`;
+      expect(same(page(link, decoder), page(`<a href="mailto:${target.replace("&", "&amp;")}">Candidati</a>`))).toBe(true);
+    });
+
+    it("still fails when the served address differs from the rendered one", () => {
+      for (const other of ["altro@esempio.ch", address.toLowerCase()]) {
+        expect(same(page(`<p>Scrivi a ${plain(other)} entro venerdì.</p>`, decoder), rendered)).toBe(false);
+      }
+    });
+
+    it("leaves any other shape in place, so parity fails", () => {
+      for (const altered of [
+        plain(address).replace('class="__cf_email__"', 'class="__cf_email__ x"'),
+        plain(address).replace(hidden, "[email protected]"),
+        plain("non un indirizzo"),
+        `${plain(address)}<script src="/cdn-cgi/scripts/altro.js"></script>`,
+      ]) {
+        const comparison = compare(page(`<p>Scrivi a ${altered} entro venerdì.</p>`, decoder), rendered);
+        expect(comparison.live).toContain("/cdn-cgi/");
+        expect(comparison.live).not.toBe(comparison.rendered);
+      }
+    });
   });
 
   it("reports the first UTF-8 byte, contextual snippets and changed blocks, and saves both versions", () => {
@@ -352,6 +416,88 @@ describe("jobs fast-publish writer admission", () => {
     expect(batch.leaseSet).toBeNull();
     expect([...batch.deferredIds]).toEqual(["busy", "free"]);
     expect(acquire).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("jobs fast-publish offers whose address moved", () => {
+  const MOVED = 57;
+  // The batch of 2026-12-25: 188 offers, 57 with a new address, from 15 employers.
+  const candidates = Array.from({ length: 188 }, (_, i) => ({
+    id: `offer-${i}`,
+    previousPaths: [i < MOVED ? `/zurigo/offer-${i}/` : `/ticino/offer-${i}/`],
+  }));
+  const receipt = {
+    pages: candidates.map(({ id }) => ({ id, path: `/ticino/${id}/`, relatedHrefs: [] })),
+    sitemapEntries: candidates.map(({ id }) => ({ id })),
+    hubUpdates: [
+      { path: "/ticino/", grid: '<a href="/ticino/offer-187/">unmoved</a>' },
+      { path: "/zurigo/", grid: '<a href="/ticino/offer-0/">moved</a>' },
+    ],
+  };
+  const save = vi.fn(async (_entries: { id: string; reason: string }[]) => {});
+  const ledger = () => createOfferDefects({
+    batchSize: candidates.length,
+    employerForId: (id: string) => `employer-${Number(id.split("-")[1]) % 15}`,
+    save,
+    undo: vi.fn(),
+  });
+  const hold = (defects: ReturnType<typeof ledger>) => holdUnpublishedRouteChanges(receipt, candidates, {
+    defects,
+    scopeForRoute: (route: string) => ({ section: route.split("/")[1], locale: "it" }),
+    readRendered: () => "<body>new</body>",
+  });
+  // Through the real live read: only a 404 or another page means "not published".
+  const liveAnswers = (answer: () => Promise<Response>) => vi.stubGlobal("fetch", vi.fn(answer));
+
+  beforeEach(() => {
+    save.mockClear();
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it.each([
+    ["is missing", () => new Response("", { status: 404 })],
+    ["is another page", () => new Response("<body>old</body>")],
+  ])("publishes the 131 others and holds the 57 whose new address %s", async (_, answer) => {
+    liveAnswers(async () => answer());
+    const defects = ledger();
+    const rest = await hold(defects);
+    expect(rest.receipt.pages).toEqual(receipt.pages.slice(MOVED));
+    expect(rest.receipt.sitemapEntries).toEqual(receipt.sitemapEntries.slice(MOVED));
+    expect(rest.receipt.hubUpdates).toEqual([receipt.hubUpdates[0]]);
+    expect(rest.deferredIds.size).toBe(MOVED);
+    expect(defects.heldIds.size).toBe(MOVED);
+    expect(save).toHaveBeenCalledOnce();
+    expect(save.mock.calls[0][0][0]).toEqual({
+      id: "offer-0",
+      reason: "route-not-published: canonical route changed and full deploy has not published /ticino/offer-0/",
+    });
+  });
+
+  it.each([
+    ["HTTP 503", async () => new Response("", { status: 503 }), "returned HTTP 503"],
+    ["HTTP 403", async () => new Response("", { status: 403 }), "returned HTTP 403"],
+    ["no answer", async () => { throw new TypeError("fetch failed"); }, "fetch failed"],
+  ])("stops the run and holds nothing when the check cannot read the site: %s", async (_, answer, message) => {
+    liveAnswers(answer);
+    const defects = ledger();
+    await expect(hold(defects)).rejects.toThrow(message);
+    expect(save).not.toHaveBeenCalled();
+    expect(defects.heldIds.size).toBe(0);
+  });
+
+  it("recognises a published page behind what the edge adds to it", async () => {
+    // Every served page carries this per-request script: a byte comparison never passes.
+    const challenge = '<script>(function(){window.__CF$cv$params={r:"1"};var a="/cdn-cgi/challenge-platform/scripts/jsd/main.js";})();</script>';
+    liveAnswers(async () => new Response(`<body>new${challenge}</body>`));
+    const rest = await hold(ledger());
+    expect(rest.receipt.pages).toEqual(receipt.pages);
+    expect(rest.deferredIds.size).toBe(0);
+    expect(save).not.toHaveBeenCalled();
   });
 });
 
@@ -875,7 +1021,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     const blocked = Array.from({ length: 30 }, (_, i) => ({
       id: `blocked-${i}`, job: { section: "vallese" },
     }));
-    const free = Array.from({ length: 30 }, (_, i) => ({
+    const free = Array.from({ length: 300 }, (_, i) => ({
       id: `free-${i}`, job: { section: "ticino" },
     }));
     const readHistory = vi.fn(async ({ section }: { section: string }) => section === "vallese" ? 50 : 49);
@@ -894,8 +1040,8 @@ describe("jobs fast-publish HTML asset contract", () => {
           scopeForRoute: (section: string) => ({ section, locale: "de" }),
         },
       );
-      expect(selected).toEqual(free.slice(0, 28));
-      expect(selected.length * pagesPerOffer + hubPages.length).toBe(200);
+      expect(selected).toEqual(free.slice(0, 178));
+      expect(selected.length * pagesPerOffer + hubPages.length).toBe(MAX_FILLED_PAGES_PER_RUN);
       expect(readHistory.mock.calls).toEqual([
         [{ section: "vallese", locale: "de" }],
         [{ section: "ticino", locale: "de" }],
@@ -928,10 +1074,42 @@ describe("jobs fast-publish HTML asset contract", () => {
           },
         },
       );
-      expect(selected).toEqual(free.slice(0, 50));
+      expect(selected).toEqual(free);
       expect(log).toHaveBeenCalledWith(
         "[jobs-fast] skipped-at-selection offers=37 reason=shard-writer-busy shards=zurigo-en",
       );
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  // Run 51511532144 published 46 offers with 1654 new ones queued. More offers on
+  // the same shards need no other lease, push or Pages build.
+  it("fills the batch with offers on the shards it already opens, and opens no other", async () => {
+    // Newest first: one new Bern offer every two, then one from a different canton.
+    const bern = Array.from({ length: 400 }, (_, i) => ({ id: `be-${i}`, job: { section: "berna" }, recentNew: true }));
+    const others = Array.from({ length: 400 }, (_, i) => ({
+      id: `other-${i}`, job: { section: `shard-${i}` }, recentNew: true,
+    }));
+    const queue = bern.flatMap((offer, i) => [offer, others[i]]);
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const selected = await selectBatch(queue, () => 4, () => [], {
+        cap: 50,
+        readHistory: async () => 1,
+        routesForCandidate: ({ job }: (typeof queue)[number]) => ACTIVE_JOB_PAGE_LOCALES.map((locale) => `${job.section}:${locale}`),
+        scopeForRoute: (route: string) => {
+          const [section, locale] = route.split(":");
+          return { section, locale };
+        },
+      });
+      // The first 50 offers are the ones the lane has always taken.
+      expect(selected.slice(0, 50)).toEqual(queue.slice(0, 50));
+      expect(selected.slice(50)).toEqual(bern.slice(25, 175));
+      expect(selected.length * 4).toBe(MAX_FILLED_PAGES_PER_RUN);
+      expect(log).toHaveBeenCalledWith(expect.stringContaining(
+        "batch-split offers=200 recent_new=200 backlog=0 backlog_share_pct=0 filled_on_open_shards=150 ",
+      ));
     } finally {
       log.mockRestore();
     }
@@ -1025,7 +1203,7 @@ describe("jobs fast-publish HTML asset contract", () => {
         expect(old / size).toBeGreaterThanOrEqual(0.2);
       }
       expect(logs).toContain(
-        "[jobs-fast] batch-split offers=50 recent_new=40 backlog=10 backlog_share_pct=20 queued_recent_new=500 queued_backlog=500",
+        "[jobs-fast] batch-split offers=50 recent_new=40 backlog=10 backlog_share_pct=20 filled_on_open_shards=0 queued_recent_new=500 queued_backlog=500",
       );
     });
 
@@ -1044,8 +1222,9 @@ describe("jobs fast-publish HTML asset contract", () => {
           [/^old-1?\d$/u.test(id) ? "full" : "free"],
         scopeForRoute: (section: string) => ({ section, locale: "it" }),
       });
-      expect(recent).toHaveLength(40);
-      expect(backlog).toEqual(Array.from({ length: 10 }, (_, i) => `old-${i + 20}`));
+      // The offers that fill the batch keep the same share.
+      expect(recent).toHaveLength(160);
+      expect(backlog).toEqual(Array.from({ length: 40 }, (_, i) => `old-${i + 20}`));
     });
   });
 
@@ -1335,7 +1514,7 @@ describe("fast publisher output cap", () => {
   it("passes only the oldest fitting render to publication", async () => {
     const candidates = ["oldest", "middle", "newest"].map((id) => ({ id }));
     const render = vi.fn(async (batch: typeof candidates) => ({
-      pages: batch.flatMap(({ id }) => Array.from({ length: 80 }, () => ({ id }))),
+      pages: batch.flatMap(({ id }) => Array.from({ length: 300 }, () => ({ id }))),
       hubUpdates: [{}],
     }));
     const publish = vi.fn();
@@ -1345,15 +1524,15 @@ describe("fast publisher output cap", () => {
     expect(render.mock.calls.map(([attempt]) => attempt.map(({ id }) => id))).toEqual([
       ["oldest", "middle", "newest"], ["oldest"],
     ]);
-    expect(pageCount).toBe(81);
+    expect(pageCount).toBe(301);
     expect(publish).toHaveBeenCalledExactlyOnceWith(receipt, [candidates[0]]);
     expect(candidates.map(({ id }) => id)).toEqual(["oldest", "middle", "newest"]);
   });
 
   it("fails when the actual singleton still exceeds the cap", async () => {
-    const render = vi.fn(async () => ({ pages: Array(200), hubUpdates: [{}] }));
+    const render = vi.fn(async () => ({ pages: Array(MAX_FILLED_PAGES_PER_RUN), hubUpdates: [{}] }));
     await expect(renderFastBatchWithinCap([{ id: "oldest" }], render))
-      .rejects.toThrow("output page cap exceeded (201 > 200)");
+      .rejects.toThrow("output page cap exceeded (801 > 800)");
     expect(render).toHaveBeenCalledOnce();
   });
 });

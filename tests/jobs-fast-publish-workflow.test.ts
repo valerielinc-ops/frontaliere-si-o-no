@@ -157,3 +157,28 @@ describe("active jobs fast-publish workflow", () => {
     expect(workflowText).toContain("environment: shard-secrets-overflow");
   });
 });
+
+describe("adoption measure and relaunch wiring", () => {
+  const parsed = () => parse(read(".github/workflows/jobs-fast-publish.yml")) as any;
+
+  it("measures adoption only on a manual dry run that asks for it", () => {
+    const workflow = parsed();
+    expect(workflow.on.workflow_dispatch.inputs.adopt_dry_run.default).toBe(false);
+    const render = workflow.jobs.publish.steps.find((step: any) => step.id === "fast-publish");
+    expect(render.env.JOBS_FAST_ADOPT_DRY_RUN).toContain("inputs.dry_run == true && inputs.adopt_dry_run == true");
+  });
+
+  it("starts the next run only when the publisher asked for it, from main, with a publishing dispatch", () => {
+    const workflow = parsed();
+    expect(workflow.on.workflow_dispatch.inputs.relaunch_depth.default).toBe(0);
+    expect(workflow.jobs.publish.outputs.relaunch_depth).toBe("${{ steps.fast-publish.outputs.relaunch_depth }}");
+    const job = workflow.jobs.relaunch;
+    expect(job.needs).toBe("publish");
+    // No always(): a failed publish job skips it.
+    expect(job.if).toBe("needs.publish.outputs.relaunch_depth != '' && github.ref == 'refs/heads/main'");
+    expect(job.permissions).toEqual({ actions: "write" });
+    expect(job.steps).toHaveLength(1);
+    expect(job.steps[0].run).toContain("gh workflow run jobs-fast-publish.yml --ref main -f dry_run=false -f relaunch_depth=");
+    expect(read("scripts/publish-jobs-fast.mjs")).toContain("relaunch_depth=${relaunch.relaunch ? relaunch.depth : ''}");
+  });
+});

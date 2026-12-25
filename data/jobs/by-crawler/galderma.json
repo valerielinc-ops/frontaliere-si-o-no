@@ -1,7 +1,7 @@
 {
   "crawlerKey": "galderma",
-  "assembledAt": "2026-12-24T09:06:41.023Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T21:17:38.206Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "galderma-80dfba1c11f4",
@@ -35,12 +35,12 @@
       "url": "https://galderma.wd3.myworkdayjobs.com/en-US/External/job/Zug/Head-of-Global-Business-Services--GBS-_JR021691-1",
       "source": "Galderma Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:37.614Z",
+      "crawledAt": "2026-12-25T21:17:28.516Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "admin",
+      "category": "Altro",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
@@ -96,7 +96,7 @@
       },
       "streetAddress": "Zählerweg 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T09:06:37.614Z",
+      "validThrough": "2027-02-11T21:17:28.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -130,7 +130,7 @@
       "url": "https://galderma.wd3.myworkdayjobs.com/en-US/External/job/Zug/Account-Manager-Aesthetics_JR021955",
       "source": "Galderma Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:37.254Z",
+      "crawledAt": "2026-12-25T21:17:28.164Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -188,7 +188,7 @@
       },
       "streetAddress": "Zählerweg 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-28T09:06:37.254Z",
+      "validThrough": "2027-02-28T21:17:28.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "url": "https://galderma.wd3.myworkdayjobs.com/en-US/External/job/Zug/Customer-Service-Specialist_JR021258-1",
       "source": "Galderma Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:06:36.881Z",
+      "crawledAt": "2026-12-25T21:17:27.803Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -288,7 +288,7 @@
       },
       "streetAddress": "Zählerweg 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T09:06:36.881Z",
+      "validThrough": "2027-01-25T21:17:27.803Z",
       "validThroughSource": "last-observed-window"
     }
   ]

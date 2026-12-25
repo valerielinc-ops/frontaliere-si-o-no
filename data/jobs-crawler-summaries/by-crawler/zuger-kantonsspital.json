@@ -1,15 +1,15 @@
 {
   "key": "zuger-kantonsspital",
   "label": "Zuger Kantonsspital",
-  "generatedAt": "2026-12-20T08:28:49.427Z",
+  "generatedAt": "2026-12-25T10:47:02.966Z",
   "total": 0,
   "discovered": null,
-  "parsed": 0,
-  "lastFetchOutcome": null,
+  "parsed": null,
+  "lastFetchOutcome": "connection_error",
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "no-jobs-parsed",
+  "abortKind": "connection-level-fetch",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -21,5 +21,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "c58a2d5c34a711da96ba71d70799241d01ea6608"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

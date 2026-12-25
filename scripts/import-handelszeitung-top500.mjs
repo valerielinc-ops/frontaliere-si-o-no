@@ -54,7 +54,6 @@ const OUTPUT_PATH = resolve(REPO_ROOT, 'data', 'marquee-companies-list.json');
 const MARQUEE_COMPANIES = [
   // ── Banking & Finance ──
   { name: 'UBS Switzerland',         slug_suggestion: 'ubs',                   hq_canton: 'ZH', hq_city: 'Zurich',          sector: 'banking',     size_bucket: 'XL', ats_hint: 'Workday' },
-  { name: 'Credit Suisse (UBS Group AG)', slug_suggestion: 'credit-suisse',    hq_canton: 'ZH', hq_city: 'Zurich',          sector: 'banking',     size_bucket: 'XL', ats_hint: 'Workday' },
   { name: 'Raiffeisen Schweiz',      slug_suggestion: 'raiffeisen-schweiz',    hq_canton: 'SG', hq_city: 'St. Gallen',      sector: 'banking',     size_bucket: 'XL', ats_hint: 'SAP SuccessFactors' },
   { name: 'PostFinance',             slug_suggestion: 'postfinance',           hq_canton: 'BE', hq_city: 'Bern',            sector: 'banking',     size_bucket: 'L',  ats_hint: '?' },
   { name: 'Zürcher Kantonalbank',    slug_suggestion: 'zkb',                   hq_canton: 'ZH', hq_city: 'Zurich',          sector: 'banking',     size_bucket: 'L',  ats_hint: '?' },

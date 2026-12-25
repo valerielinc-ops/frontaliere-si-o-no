@@ -9599,10 +9599,11 @@
       "vendeur-vendeur-k-kiosque-10-heures-valora-group-bern-8ca505d4",
       "seller-seller-k-kiosk-10-hours-valora-group-bern",
       "vendeur-vendeur-k-kiosque-10-heures-valora-group-bern",
-      "venditore-venditore-k-kiosk-10-ore-valora-group-bern",
       "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2",
       "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-3cc6d50f",
-      "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd"
+      "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd",
+      "venditore-venditore-k-kiosk-10-ore-valora-group-bern-a603983d",
+      "venditore-venditore-k-kiosk-10-ore-valora-group-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -10158,7 +10159,7 @@
         "seller-seller-k-kiosk-10-hours-valora-group-bern-e2a8adbb",
         "seller-seller-k-kiosk-8-6-hours-valora-group-bern-57e4c266",
         "seller-seller-k-kiosk-10-hours-valora-group-bern-3556c878",
-        "venditore-venditore-k-kiosk-10-ore-valora-group-bern",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern-a603983d",
         "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-30b34fca",
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-53f0bed8",
         "venditore-venditore-k-chiosco-8-6-ore-valora-group-bern",
@@ -10323,7 +10324,8 @@
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-d8a0d007",
         "seller-seller-k-kiosk-8-6-hours-valora-group-bern",
         "seller-seller-k-kiosk-10-hours-valora-group-bern-94f592aa",
-        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd"
+        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern"
       ],
       "fr": [
         "vendeur-vendeur-k-kiosque-8-6-heures-valora-group-bern-991a4f57",
@@ -10446,7 +10448,7 @@
         "vendeur-vendeur-k-kiosque-10-heures-valora-group-bern-f4b75de7",
         "vendeur-vendeur-k-kiosque-8-6-heures-valora-group-bern-b20dd4d3",
         "vendeur-vendeur-k-kiosque-10-heures-valora-group-bern-81bac74e",
-        "venditore-venditore-k-kiosk-10-ore-valora-group-bern",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern-a603983d",
         "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-30b34fca",
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-53f0bed8",
         "venditore-venditore-k-chiosco-8-6-ore-valora-group-bern",
@@ -10611,7 +10613,8 @@
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-d8a0d007",
         "vendeur-vendeur-k-kiosque-8-6-heures-valora-group-bern",
         "vendeur-vendeur-k-kiosque-10-heures-valora-group-bern-8ca505d4",
-        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd"
+        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern"
       ],
       "de": [
         "verkauferin-verkaufer-k-kiosk-32-std-valora-bern",
@@ -10678,7 +10681,7 @@
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-e5cf2220",
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-22e174e6",
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-ee9bfd89",
-        "venditore-venditore-k-kiosk-10-ore-valora-group-bern",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern-a603983d",
         "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-0d722246",
         "venditore-venditore-k-chiosco-8-6-ore-valora-group-bern",
         "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2",
@@ -10742,7 +10745,8 @@
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-b31a4ab7",
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-27933450",
         "verkauferin-verkaufer-k-kiosk-10-std-valora-bern-d8a0d007",
-        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-3cc6d50f"
+        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-3cc6d50f",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern"
       ]
     },
     "postalCode": "3004",
@@ -10784,16 +10788,20 @@
     "previousSlugCantonByLocale": {
       "it": {
         "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-3cc6d50f": "BE",
-        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd": "BE"
+        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd": "BE",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern-0fd76a53": "BE"
       },
       "en": {
-        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd": "BE"
+        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd": "BE",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern-a603983d": "BE"
       },
       "de": {
-        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-3cc6d50f": "BE"
+        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-3cc6d50f": "BE",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern-a603983d": "BE"
       },
       "fr": {
-        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd": "BE"
+        "verkauferin-verkaufer-k-kiosk-8-6-std-valora-bern-2-bc0402dd": "BE",
+        "venditore-venditore-k-kiosk-10-ore-valora-group-bern-a603983d": "BE"
       }
     }
   },

@@ -1,0 +1,27 @@
+{
+  "companyKey": "go4hr-ch",
+  "companyName": "Go4HR AG",
+  "companyHost": "go4hr.ch",
+  "verifiedEmployerDomain": "go4hr.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.go4hr.ch/jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 11,
+  "sampleTitles": [
+    "HR- und Payroll-Allrounder:in 60% mit Option auf Festanstellung - exklusiv",
+    "Routinierte:r HR Generalist:in 80%",
+    "Spezialist:in Payrolling (60% – 80%) in Zug - EXKLUSIV",
+    "Payroll Specialist mit Systemflair (50 – 80%) & Sinn für Verantwortung",
+    "HR Abacus Berater:in I Nur 1 Tag in Zürich I 70 bis 80%"
+  ],
+  "canton": "ZG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-25T13:53:38.023Z",
+  "candidateKey": "go4hr@baar"
+}

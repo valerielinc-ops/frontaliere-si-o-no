@@ -61,12 +61,8 @@ describe("jobs fast lane: one defective offer does not stop the batch", () => {
 
   it("defers only the offers whose new route the full deploy has not published", async () => {
     const receipt = {
-      pages: [
-        { id: "moved-missing", path: "/ticino/moved-missing/" },
-        { id: "moved-stale", path: "/ticino/moved-stale/" },
-        { id: "moved-live", path: "/ticino/moved-live/" },
-        { id: "unmoved", path: "/ticino/unmoved/" },
-      ],
+      pages: ["moved-missing", "moved-stale", "moved-live", "unmoved"]
+        .map((id) => ({ id, path: `/ticino/${id}/`, relatedHrefs: [] })),
       sitemapEntries: [],
       hubUpdates: [
         { path: "/ticino/", grid: '<a href="/ticino/unmoved/">ok</a>' },
@@ -248,6 +244,44 @@ describe("jobs fast lane: one defective offer does not stop the batch", () => {
     expect(console.warn).toHaveBeenCalledWith(
       "[jobs-fast] defective offer id=one-more:1 reason=route-not-published detail=moved",
     );
+  });
+
+  // A systemic run undoes its holds, so the next one would pick the same batch.
+  it("accepts in a larger batch the same proportion of defective employers", async () => {
+    const run = (batchSize: number, employers: number) =>
+      createOfferDefects({ employerForId: (id: string) => id, save: vi.fn(), undo: vi.fn(), batchSize })
+        .defer(new Map(offers(employers).map(({ id }) => [id, "logo 404"])), "asset-unavailable");
+    await expect(run(50, 3)).resolves.toBeUndefined();
+    await expect(run(50, 4)).rejects.toThrow("(limit 3)");
+    await expect(run(200, 12)).resolves.toBeUndefined();
+    await expect(run(200, 13)).rejects.toThrow("(limit 12)");
+  });
+
+  it("does not count an offer that only waits towards the employer limit, and keeps its wait", async () => {
+    const save = vi.fn();
+    const undo = vi.fn();
+    const defects = createOfferDefects({ employerForId: (id: string) => id, save, undo, batchSize: 188 });
+    const logos = (from: number, to: number) =>
+      new Map(Array.from({ length: to - from }, (_, i) => [`logo-${from + i}`, "logo 404"]));
+    await defects.defer(logos(0, 12), "asset-unavailable");
+    const waiting = new Map(offers(57).map(({ id }) => [id, "not published"]));
+    await defects.postpone(waiting, "route-not-published");
+    expect(defects.heldIds.size).toBe(69);
+    expect(undo).not.toHaveBeenCalled();
+    // Thirteen employers with a missing logo are still a systemic failure.
+    await expect(defects.defer(logos(12, 13), "asset-unavailable"))
+      .rejects.toThrow("systemic failure: 13 defective offers from 13 employers (limit 12)");
+    expect(undo.mock.calls).toEqual([[[...logos(0, 12).keys()]]]);
+    expect([...defects.heldIds]).toEqual([...waiting.keys()]);
+  });
+
+  it("counts as held only what was saved", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const save = vi.fn().mockRejectedValue(new Error("firestore unavailable"));
+    const defects = createOfferDefects({ employerForId: (id: string) => id, save, undo: vi.fn() });
+    await defects.postpone(new Map([["a", "not published"]]), "route-not-published");
+    expect(save).toHaveBeenCalledOnce();
+    expect(defects.heldIds.size).toBe(0);
   });
 
   it("saves each deferral once and does not fail the batch when saving fails", async () => {

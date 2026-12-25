@@ -587,7 +587,7 @@ const translations: Record<string, string> = {
  'shopping.methodologyText2': "L'indice di convenienza per zona tiene conto del risparmio medio sul carrello tipo (€200 di spesa), del costo del carburante per il tragitto andata/ritorno e del livello medio di traffico al valico. I dati sul traffico sono basati sulle rilevazioni della Polizia Cantonale e dell'USTRA.",
  'shopping.faqTitle': 'Domande Frequenti sulla Spesa di Frontiera',
  'shopping.faq1Q': 'Quanto si risparmia facendo la spesa in Italia?',
- 'shopping.faq1A': 'In media, un carrello tipo di prodotti alimentari costa il 35-42% in meno in Italia rispetto alla Svizzera. I risparmi maggiori si registrano su carne, latticini e prodotti per la casa. La zona Chiasso-Como offre il miglior rapporto qualità-prezzo considerando la vicinanza al confine.',
+ 'shopping.faq1A': 'Nell’indice Eurostat 2024 dei livelli dei prezzi (media UE=100), alimentari e bevande analcoliche sono a 159,6 in Svizzera e 100,8 in Italia. È un confronto nazionale, non dei supermercati di confine, e non dice quanto risparmia una famiglia.',
  'shopping.faq2Q': 'Quali sono i limiti doganali per la spesa in Italia?',
  'shopping.faq2A': 'La franchigia è di 150 franchi a persona al giorno e vale anche per i bambini. Se il totale supera 150 franchi, l\'IVA svizzera si paga su tutto il valore: 2,6% per gli alimenti, 8,1% per il resto. Ci sono anche limiti di quantità a persona: 1 kg di carne, 1 kg o litro di burro e panna, 5 litri di bevande fino a 18% vol e 1 litro oltre 18% vol. Oltre queste quantità si paga il dazio.',
  'shopping.faq3Q': 'Qual è il supermercato più economico vicino al confine?',
@@ -621,7 +621,7 @@ const translations: Record<string, string> = {
  'costOfLiving.transport': 'Trasporto pubblico',
  'costOfLiving.health': 'Assicurazione sanitaria',
  'costOfLiving.frontaliereTipTitle': 'Consiglio per frontalieri',
- 'costOfLiving.frontaliereTip': 'La maggior parte dei frontalieri vive in Italia e lavora in Svizzera: guadagna in CHF e spende in EUR, ottenendo il meglio di entrambi i mondi. Gli affitti al confine italiano sono 40-60% più bassi rispetto al Ticino.',
+ 'costOfLiving.frontaliereTip': 'La maggior parte dei frontalieri vive in Italia e lavora in Svizzera: guadagna in CHF e spende in EUR, ottenendo il meglio di entrambi i mondi. Confronta gli affitti reali delle zone che ti interessano sui due lati del confine.',
  'costOfLiving.sourcesTitle': 'Fonti dati',
  'costOfLiving.disclaimer': 'Prezzi indicativi basati su dati medi da portali immobiliari e Numbeo. I prezzi effettivi possono variare.',
 

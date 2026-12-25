@@ -8,7 +8,6 @@ import {
 } from '../seniorenzentrum-engelhof-job-parser.mjs';
 import { isGmoExpectedDetailFilter } from '../gmo-job-parser.mjs';
 import { isMedimeoExpectedDetailFilter } from '../medimeo-job-parser.mjs';
-import { isMedimeoChExpectedDetailFilter } from '../medimeo-ch-job-parser.mjs';
 import { extractP3bChDetailFields, isP3bChExpectedDetailFilter } from '../p3b-ch-job-parser.mjs';
 import { extractP4bChDetailFields, isP4bChExpectedDetailFilter } from '../p4b-ch-job-parser.mjs';
 import { extractApleonaDetailFields } from '../apleona-schweiz-ag-job-parser.mjs';
@@ -92,7 +91,6 @@ const PRODUCTION_RUNTIME_OPTIONS = Object.freeze({
   'opacc-software-ag': Object.freeze({ detailExtractor: extractOpaccSoftwareAgDetailFields }),
   gmo: Object.freeze({ isExpectedDetailFilter: isGmoExpectedDetailFilter }),
   medimeo: Object.freeze({ isExpectedDetailFilter: isMedimeoExpectedDetailFilter }),
-  'medimeo-ch': Object.freeze({ isExpectedDetailFilter: isMedimeoChExpectedDetailFilter }),
   'p3b-ch': Object.freeze({
     detailExtractor: extractP3bChDetailFields,
     isExpectedDetailFilter: isP3bChExpectedDetailFilter,

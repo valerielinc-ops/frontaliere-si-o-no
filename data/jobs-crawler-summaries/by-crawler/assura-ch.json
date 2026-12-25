@@ -1,29 +1,31 @@
 {
   "key": "assura-ch",
   "label": "Assura, l’assicurazione malattie al suo fianco",
-  "generatedAt": "2026-12-24T11:08:34.001Z",
-  "total": 1,
+  "generatedAt": "2026-12-25T22:30:19.640Z",
+  "total": 2,
   "discovered": null,
   "parsed": 1,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 1,
+  "written": 2,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
-  "removedCount": 1,
-  "unchangedCount": 0,
-  "durationMs": 13361,
-  "avgDurationMs": 13361,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 2,
+  "durationMs": 20433,
+  "avgDurationMs": 20433,
   "durationHistory": [
-    13361
+    20433
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "assura-ch-61a711846da3",
       "slug": "infermiera-consulente-esperto-in-psichiatria-e-cura-della-casa-assura-l-assicurazione-malattie-al-suo-fianco-le-mont-sur",
@@ -36,7 +38,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/infirmier-conseil-psy-ma",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:08:30.013Z",
+      "crawledAt": "2026-12-25T22:30:08.866Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -59,7 +61,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T11:08:30.013Z",
+      "validThrough": "2027-02-06T22:30:08.866Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -68,9 +70,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [
+    },
     {
       "id": "assura-ch-3bbdf9f3a33f",
       "slug": "business-analista-80-100-assura-l-assicurazione-malattie-al-suo-fianco-lausanne",
@@ -101,8 +101,8 @@
       "applyUrl": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/business-anali-lausanne",
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-08T09:38:59.311Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "postalCode": "1003",
       "streetAddress": "Lausanne",
@@ -110,8 +110,8 @@
       "validThrough": "2027-02-06T23:58:36.549Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 2,
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T15:06:41.195Z",
+      "crawlerUnlistedSince": "2026-12-25T22:30:15.598Z",
+      "crawlerClosureCheckedAt": "2026-12-25T22:30:15.598Z",
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -121,6 +121,5 @@
       }
     }
   ],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

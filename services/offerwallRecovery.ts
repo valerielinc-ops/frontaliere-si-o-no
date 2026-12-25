@@ -171,6 +171,37 @@ export function waitForOfferwallGate(
   });
 }
 
+const TIMED_OUT_STORAGE_KEY = 'frontaliere_offerwall_timed_out_v1';
+/** How long a timed-out release spares the same job's next click its reload. */
+export const OFFERWALL_TIMEOUT_MEMORY_MS = 10 * 60_000;
+
+/**
+ * Remember that a released Offerwall ended in its appear timeout for this job
+ * (`false`: one came on screen after all). The reload of a soon-after click on
+ * a `released` gate would not bring a video either: that click goes to the
+ * employer. Without session storage nothing is remembered.
+ */
+export function rememberOfferwallTimeout(timedOut: boolean, jobId: string, win: Window = window): void {
+  try {
+    if (timedOut) win.sessionStorage.setItem(TIMED_OUT_STORAGE_KEY, JSON.stringify({ jobId, at: Date.now() }));
+    else win.sessionStorage.removeItem(TIMED_OUT_STORAGE_KEY);
+  } catch {
+    // Private mode or blocked storage: the click reloads as before.
+  }
+}
+
+export function offerwallTimedOutRecently(jobId: string, win: Window = window): boolean {
+  try {
+    const marker = JSON.parse(win.sessionStorage.getItem(TIMED_OUT_STORAGE_KEY) ?? 'null') as
+      { jobId?: unknown; at?: unknown } | null;
+    if (marker?.jobId !== jobId || typeof marker.at !== 'number') return false;
+    const age = Date.now() - marker.at;
+    return age >= 0 && age <= OFFERWALL_TIMEOUT_MEMORY_MS;
+  } catch {
+    return false;
+  }
+}
+
 const RESUME_STORAGE_KEY = 'frontaliere_offerwall_resume_v1';
 /** A resume marker older than this is ignored: the reload did not follow the click. */
 export const OFFERWALL_RESUME_MAX_AGE_MS = 60_000;

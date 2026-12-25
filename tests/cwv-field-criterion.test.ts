@@ -194,6 +194,37 @@ describe('lab configs stay anti-regression guards, not acceptance criteria', () 
     },
   );
 
+  // Lighthouse passes the in-page bot gate (emulated phone UA, no webdriver), so
+  // its visits reached GA4 as visitors, experiments included: about a quarter of
+  // direct sessions on 17-24/12/2026. The hits are dropped on the network, so the
+  // audited page stays the one people load.
+  it.each(['lighthouserc.json', 'lighthouserc.desktop.json'])('%s sends no measurement hits', (file) => {
+    const blocked: string[] = read(file).ci.collect.settings.blockedUrlPatterns;
+    // Chrome matches these as substrings with `*` as the only wildcard.
+    const hits = (url: string) => blocked.some((pattern) => new RegExp(
+      pattern.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*'),
+    ).test(url));
+    for (const url of [
+      'https://www.google-analytics.com/g/collect?v=2&tid=G-X',
+      'https://region1.google-analytics.com/g/collect?v=2',
+      'https://frontaliereticino.ch/cdn-cgi/rum?',
+      'https://t.frontaliereticino.ch/e/?ip=0',
+      'https://t.frontaliereticino.ch/s/?compression=gzip',
+      'https://t.frontaliereticino.ch/i/v0/e/',
+    ]) expect(hits(url), url).toBe(true);
+    // What the page itself loads stays, or the audit would measure another page.
+    for (const url of [
+      'https://frontaliereticino.ch/',
+      'https://frontaliereticino.ch/gtag-init.js',
+      'https://cdn.frontaliereticino.ch/assets/index.js',
+      'https://www.googletagmanager.com/gtag/js?id=G-X',
+      'https://t.frontaliereticino.ch/array/phc_x/config.js',
+      'https://t.frontaliereticino.ch/static/array.js',
+      'https://static.cloudflareinsights.com/beacon.min.js',
+      'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',
+    ]) expect(hits(url), url).toBe(false);
+  });
+
   it('runs the deciding leg on mobile — the form factor Google ranks on', () => {
     const mobile = read('lighthouserc.json');
     expect(mobile.ci.collect.settings.formFactor).toBe('mobile');

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gemeinde-st-moritz",
-  "assembledAt": "2026-12-24T11:19:04.179Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:53:15.770Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "gemeinde-st-moritz-26220aaafb72",
@@ -34,7 +34,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/gemeindepolizist-100-m-w-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:59.933Z",
+      "crawledAt": "2026-12-24T22:53:03.988Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -52,32 +52,6 @@
       "applyUrl": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/gemeindepolizist-100-m-w-1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "de": [
-          "gemeindepolizist-100-m-w-d-gemeinde-st-moritz",
-          "gemeindepolizist-100-m-w-gemeinde-st-moritz-ch"
-        ],
-        "it": [
-          "wichtige-kontakte-gemeinde-st-moritz-ch-2",
-          "contatti-importanti-gemeinde-st-moritz-st-moritz-7714b9",
-          "wichtige-kontakte-gemeinde-st-moritz-ch",
-          "gemeindepolizist-100-m-w-gemeinde-st-moritz-ch"
-        ],
-        "en": [
-          "important-contacts-gemeinde-st-moritz-st-moritz",
-          "important-contacts-gemeinde-st-moritz-st-moritz-7714b9",
-          "gemeindepolizist-100-m-w-d-gemeinde-st-moritz",
-          "municipal-police-100-m-f-gemeinde-st-moritz-st-moritz",
-          "gemeindepolizist-100-m-w-gemeinde-st-moritz-ch"
-        ],
-        "fr": [
-          "contacts-importants-gemeinde-st-moritz-st-moritz",
-          "contacts-importants-gemeinde-st-moritz-st-moritz-7714b9",
-          "gemeindepolizist-100-m-w-d-gemeinde-st-moritz",
-          "police-municipale-100-h-f-gemeinde-st-moritz-st-moritz",
-          "gemeindepolizist-100-m-w-gemeinde-st-moritz-ch"
-        ]
-      },
       "previousSlugs": [
         "wichtige-kontakte-gemeinde-st-moritz-ch-2",
         "important-contacts-gemeinde-st-moritz-st-moritz",
@@ -91,6 +65,32 @@
         "police-municipale-100-h-f-gemeinde-st-moritz-st-moritz",
         "gemeindepolizist-100-m-w-gemeinde-st-moritz-ch"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "wichtige-kontakte-gemeinde-st-moritz-ch-2",
+          "contatti-importanti-gemeinde-st-moritz-st-moritz-7714b9",
+          "wichtige-kontakte-gemeinde-st-moritz-ch",
+          "gemeindepolizist-100-m-w-gemeinde-st-moritz-ch"
+        ],
+        "en": [
+          "important-contacts-gemeinde-st-moritz-st-moritz",
+          "important-contacts-gemeinde-st-moritz-st-moritz-7714b9",
+          "gemeindepolizist-100-m-w-d-gemeinde-st-moritz",
+          "municipal-police-100-m-f-gemeinde-st-moritz-st-moritz",
+          "gemeindepolizist-100-m-w-gemeinde-st-moritz-ch"
+        ],
+        "de": [
+          "gemeindepolizist-100-m-w-d-gemeinde-st-moritz",
+          "gemeindepolizist-100-m-w-gemeinde-st-moritz-ch"
+        ],
+        "fr": [
+          "contacts-importants-gemeinde-st-moritz-st-moritz",
+          "contacts-importants-gemeinde-st-moritz-st-moritz-7714b9",
+          "gemeindepolizist-100-m-w-d-gemeinde-st-moritz",
+          "police-municipale-100-h-f-gemeinde-st-moritz-st-moritz",
+          "gemeindepolizist-100-m-w-gemeinde-st-moritz-ch"
+        ]
+      },
       "firstSeenAt": "2026-05-17T10:17:01.704Z",
       "salaryMin": 58000,
       "salaryMax": 86500,
@@ -108,7 +108,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:59.933Z",
+      "validThrough": "2027-01-23T22:53:03.988Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -142,7 +142,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:58.364Z",
+      "crawledAt": "2026-12-24T22:53:02.349Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -193,41 +193,41 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:18:58.364Z",
+      "validThrough": "2027-03-02T22:53:02.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "gemeinde-st-moritz-220720ed57e6",
-      "slug": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch",
+      "slug": "pulizia-dei-dipendenti-50-m-f-d-gemeinde-st-moritz-st-moritz",
       "slugByLocale": {
+        "it": "pulizia-dei-dipendenti-50-m-f-d-gemeinde-st-moritz-st-moritz",
+        "en": "employee-cleaning-50-m-f-d-gemeinde-st-moritz-st-moritz",
         "de": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch",
-        "it": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch",
-        "en": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch",
-        "fr": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+        "fr": "nettoyage-des-employes-50-h-f-d-gemeinde-st-moritz-st-moritz"
       },
       "company": "Gemeinde St. Moritz",
       "companyKey": "gemeinde-st-moritz",
       "companyDomain": "gemeinde-stmoritz.ch",
       "title": "Mitarbeitende Reinigung 50% (m/w/d)",
       "titleByLocale": {
+        "it": "Pulizia dei dipendenti 50% (m/f/d)",
+        "en": "Employee cleaning 50% (m/f/d)",
         "de": "Mitarbeitende Reinigung 50% (m/w/d)",
-        "it": "Mitarbeitende Reinigung 50% (m/w/d)",
-        "en": "Mitarbeitende Reinigung 50% (m/w/d)",
-        "fr": "Mitarbeitende Reinigung 50% (m/w/d)"
+        "fr": "Nettoyage des employés 50% (h/f/d)"
       },
       "description": "St. Moritz ist einer der bekanntesten Ferienorte der Welt. Sein Name ist als Qualitätsmarke geschützt und steht weltweit für Stil, Eleganz und Klasse. Er bietet Einheimischen und Gästen höchste Lebensqualität. Im OVAVERVA Hallenbad, Spa & Sportzentrum, Ihrer Quelle für Power Spass und Wohlbefinden können Sie sportlich und gesundheitlich aus dem Vollen schöpfen! Für das OVAVERVA Hallenbad, Spa & Sportzentrum suchen wir ab 01. Februar oder nach Vereinbarung\n\nIhre Aufgaben\n- Sicherstellen der Hygiene, Sauberkeit und Ordnung in den Garderoben, WC-Anlagen, Zugangswegen, Aussenbereichen usw.\n- Betreuung der Gäste\n\nWir erwarten\n- Erfahrung in der Reinigung von Wellness-, Freizeit- oder Sportanlagen von Vorteil\n- Technisches Verständnis erwünscht\n- Bereitschaft zu unregelmässiger Arbeitszeit (am Abend, an Wochenenden und Feiertagen)\n- Effiziente, selbständige Arbeitsweise\n- Freundliches Auftreten und Teamfähigkeit\n- Gute Deutschkenntnisse\n\nWir bieten\n- Eine selbständige, vielseitige Tätigkeit in einem lebhaften, sportlichen Betrieb\n- Die Möglichkeit, Ihre Kenntnisse und Ihr Wissen einzubringen und an der Weiterentwicklung von Produkten und Dienstleistungen mitzuwirken\n- Einen Arbeitsplatz in einem modernen Umfeld\n- Attraktive Arbeitsbedingungen",
       "descriptionByLocale": {
+        "it": "St. Moritz è una delle località più famose del mondo. Il suo nome è protetto come marchio di qualità e si distingue per stile, eleganza e classe in tutto il mondo. Offre ai locali e agli ospiti la più alta qualità di vita. Nella piscina coperta OVAVERVA, centro spa & sport, la vostra fonte di divertimento di potere e benessere, è possibile disegnare sul pieno sport e salute! Per il OVAVERVA Hallenbad, Spa & Sports Centre cerchiamo dal 1 febbraio o su appuntamento\n\nI loro compiti\n- Assicurare igiene, pulizia e ordine nei armadi, servizi igienici, percorsi di accesso, aree esterne, ecc.\n- Servizio di assistenza agli ospiti\n\nCi aspettiamo\n- L'esperienza nella pulizia del benessere, del tempo libero o delle strutture sportive è vantaggiosa\n- Competenza tecnica desiderata\n- Volontà di lavorare irregolarmente (la sera, nei fine settimana e nei giorni festivi)\n- Metodi di lavoro efficienti e indipendenti\n- Amichevole aspetto e lavoro di squadra\n- Buona conoscenza del tedesco\n\nOffriamo\n- Un'attività indipendente e versatile in un'azienda vivace e sportiva\n- L'opportunità di contribuire alla vostra conoscenza e di partecipare all'ulteriore sviluppo di prodotti e servizi\n- Un posto di lavoro in un ambiente moderno\n- Condizioni di lavoro interessanti",
+        "en": "St. Moritz is one of the most famous resorts in the world. Its name is protected as a quality brand and stands for style, elegance and class worldwide. It offers locals and guests the highest quality of life. In the OVAVERVA indoor pool, spa & sports center, your source of power fun and well-being, you can draw on the full sporting and health! For the OVAVERVA Hallenbad, Spa & Sports Centre we search from February 1 or by appointment\n\nTheir tasks\n- Ensure hygiene, cleanliness and order in the wardrobes, toilet facilities, access routes, outdoor areas, etc.\n- Guest care services\n\nWe expect\n- Experience in cleaning wellness, leisure or sports facilities is advantageous\n- Technical understanding desired\n- Willingness to work irregularly (in the evening, on weekends and public holidays)\n- Efficient, independent working methods\n- Friendly appearance and teamwork\n- Good knowledge of German\n\nWe offer\n- An independent, versatile activity in a lively, sporty company\n- The opportunity to contribute your knowledge and to participate in the further development of products and services\n- A workplace in a modern environment\n- Attractive working conditions",
         "de": "St. Moritz ist einer der bekanntesten Ferienorte der Welt. Sein Name ist als Qualitätsmarke geschützt und steht weltweit für Stil, Eleganz und Klasse. Er bietet Einheimischen und Gästen höchste Lebensqualität. Im OVAVERVA Hallenbad, Spa & Sportzentrum, Ihrer Quelle für Power Spass und Wohlbefinden können Sie sportlich und gesundheitlich aus dem Vollen schöpfen! Für das OVAVERVA Hallenbad, Spa & Sportzentrum suchen wir ab 01. Februar oder nach Vereinbarung\n\nIhre Aufgaben\n- Sicherstellen der Hygiene, Sauberkeit und Ordnung in den Garderoben, WC-Anlagen, Zugangswegen, Aussenbereichen usw.\n- Betreuung der Gäste\n\nWir erwarten\n- Erfahrung in der Reinigung von Wellness-, Freizeit- oder Sportanlagen von Vorteil\n- Technisches Verständnis erwünscht\n- Bereitschaft zu unregelmässiger Arbeitszeit (am Abend, an Wochenenden und Feiertagen)\n- Effiziente, selbständige Arbeitsweise\n- Freundliches Auftreten und Teamfähigkeit\n- Gute Deutschkenntnisse\n\nWir bieten\n- Eine selbständige, vielseitige Tätigkeit in einem lebhaften, sportlichen Betrieb\n- Die Möglichkeit, Ihre Kenntnisse und Ihr Wissen einzubringen und an der Weiterentwicklung von Produkten und Dienstleistungen mitzuwirken\n- Einen Arbeitsplatz in einem modernen Umfeld\n- Attraktive Arbeitsbedingungen",
-        "it": "St. Moritz ist einer der bekanntesten Ferienorte der Welt. Sein Name ist als Qualitätsmarke geschützt und steht weltweit für Stil, Eleganz und Klasse. Er bietet Einheimischen und Gästen höchste Lebensqualität. Im OVAVERVA Hallenbad, Spa & Sportzentrum, Ihrer Quelle für Power Spass und Wohlbefinden können Sie sportlich und gesundheitlich aus dem Vollen schöpfen! Für das OVAVERVA Hallenbad, Spa & Sportzentrum suchen wir ab 01. Februar oder nach Vereinbarung\n\nIhre Aufgaben\n- Sicherstellen der Hygiene, Sauberkeit und Ordnung in den Garderoben, WC-Anlagen, Zugangswegen, Aussenbereichen usw.\n- Betreuung der Gäste\n\nWir erwarten\n- Erfahrung in der Reinigung von Wellness-, Freizeit- oder Sportanlagen von Vorteil\n- Technisches Verständnis erwünscht\n- Bereitschaft zu unregelmässiger Arbeitszeit (am Abend, an Wochenenden und Feiertagen)\n- Effiziente, selbständige Arbeitsweise\n- Freundliches Auftreten und Teamfähigkeit\n- Gute Deutschkenntnisse\n\nWir bieten\n- Eine selbständige, vielseitige Tätigkeit in einem lebhaften, sportlichen Betrieb\n- Die Möglichkeit, Ihre Kenntnisse und Ihr Wissen einzubringen und an der Weiterentwicklung von Produkten und Dienstleistungen mitzuwirken\n- Einen Arbeitsplatz in einem modernen Umfeld\n- Attraktive Arbeitsbedingungen",
-        "en": "St. Moritz ist einer der bekanntesten Ferienorte der Welt. Sein Name ist als Qualitätsmarke geschützt und steht weltweit für Stil, Eleganz und Klasse. Er bietet Einheimischen und Gästen höchste Lebensqualität. Im OVAVERVA Hallenbad, Spa & Sportzentrum, Ihrer Quelle für Power Spass und Wohlbefinden können Sie sportlich und gesundheitlich aus dem Vollen schöpfen! Für das OVAVERVA Hallenbad, Spa & Sportzentrum suchen wir ab 01. Februar oder nach Vereinbarung\n\nIhre Aufgaben\n- Sicherstellen der Hygiene, Sauberkeit und Ordnung in den Garderoben, WC-Anlagen, Zugangswegen, Aussenbereichen usw.\n- Betreuung der Gäste\n\nWir erwarten\n- Erfahrung in der Reinigung von Wellness-, Freizeit- oder Sportanlagen von Vorteil\n- Technisches Verständnis erwünscht\n- Bereitschaft zu unregelmässiger Arbeitszeit (am Abend, an Wochenenden und Feiertagen)\n- Effiziente, selbständige Arbeitsweise\n- Freundliches Auftreten und Teamfähigkeit\n- Gute Deutschkenntnisse\n\nWir bieten\n- Eine selbständige, vielseitige Tätigkeit in einem lebhaften, sportlichen Betrieb\n- Die Möglichkeit, Ihre Kenntnisse und Ihr Wissen einzubringen und an der Weiterentwicklung von Produkten und Dienstleistungen mitzuwirken\n- Einen Arbeitsplatz in einem modernen Umfeld\n- Attraktive Arbeitsbedingungen",
-        "fr": "St. Moritz ist einer der bekanntesten Ferienorte der Welt. Sein Name ist als Qualitätsmarke geschützt und steht weltweit für Stil, Eleganz und Klasse. Er bietet Einheimischen und Gästen höchste Lebensqualität. Im OVAVERVA Hallenbad, Spa & Sportzentrum, Ihrer Quelle für Power Spass und Wohlbefinden können Sie sportlich und gesundheitlich aus dem Vollen schöpfen! Für das OVAVERVA Hallenbad, Spa & Sportzentrum suchen wir ab 01. Februar oder nach Vereinbarung\n\nIhre Aufgaben\n- Sicherstellen der Hygiene, Sauberkeit und Ordnung in den Garderoben, WC-Anlagen, Zugangswegen, Aussenbereichen usw.\n- Betreuung der Gäste\n\nWir erwarten\n- Erfahrung in der Reinigung von Wellness-, Freizeit- oder Sportanlagen von Vorteil\n- Technisches Verständnis erwünscht\n- Bereitschaft zu unregelmässiger Arbeitszeit (am Abend, an Wochenenden und Feiertagen)\n- Effiziente, selbständige Arbeitsweise\n- Freundliches Auftreten und Teamfähigkeit\n- Gute Deutschkenntnisse\n\nWir bieten\n- Eine selbständige, vielseitige Tätigkeit in einem lebhaften, sportlichen Betrieb\n- Die Möglichkeit, Ihre Kenntnisse und Ihr Wissen einzubringen und an der Weiterentwicklung von Produkten und Dienstleistungen mitzuwirken\n- Einen Arbeitsplatz in einem modernen Umfeld\n- Attraktive Arbeitsbedingungen"
+        "fr": "St. Moritz est l'une des stations les plus célèbres au monde. Son nom est protégé comme une marque de qualité et représente le style, l'élégance et la classe mondiale. Il offre aux habitants et aux invités la meilleure qualité de vie. Dans la piscine intérieure OVAVERVA, spa & centre sportif, votre source de plaisir de puissance et de bien-être, vous pouvez profiter de l'ensemble sportif et de la santé! Pour le Centre OVAVERVA Hallenbad, Spa & Sports, nous recherchons à partir du 1er février ou sur rendez-vous\n\nLeurs tâches\n- Assurer l'hygiène, la propreté et l'ordre dans les armoires, les toilettes, les voies d'accès, les espaces extérieurs, etc.\n- Services de soins aux clients\n\nNous attendons\n- Expérience dans le nettoyage de bien-être, de loisirs ou d'installations sportives est avantageux\n- Compréhension technique souhaitée\n- Volonté de travailler irrégulièrement (le soir, le week-end et les jours fériés)\n- Méthodes de travail efficaces et indépendantes\n- Aspect amical et travail d'équipe\n- Bonne connaissance de l'allemand\n\nNous offrons\n- Une activité indépendante et polyvalente dans une entreprise animée et sportive\n- L'occasion de contribuer à vos connaissances et de participer au développement de produits et de services\n- Un lieu de travail dans un environnement moderne\n- Conditions de travail attrayantes"
       },
       "location": "St. Moritz",
       "canton": "GR",
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/praktikantin-touristische-infrastrukturen-100-befristet-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:56.741Z",
+      "crawledAt": "2026-12-24T22:53:00.314Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -244,10 +244,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/praktikantin-touristische-infrastrukturen-100-befristet-1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+        ],
+        "en": [
+          "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+        ],
+        "fr": [
+          "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+        ]
       },
-      "needsRetranslation": true,
+      "previousSlugs": [
+        "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+      ],
+      "firstSeenAt": "2026-12-24T11:18:56.741Z",
       "salaryMin": 29000,
       "salaryMax": 43300,
       "salarySource": "estimated",
@@ -264,9 +276,8 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T11:18:56.741Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:18:56.741Z"
+      "validThrough": "2027-03-24T22:53:00.314Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

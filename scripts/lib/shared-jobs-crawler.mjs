@@ -160,7 +160,9 @@ import {
   BORDER_PROXIMITY_KEYWORDS,
   TICINO_CITIES,
   inferAnyCanton,
+  inferAnyCantonFromProse,
   inferSwissTargetCanton,
+  inferSwissTargetCantonFromProse,
   isTargetSwissLocation,
   isTicinoRelevant,
   isGrigioniRelevant,
@@ -4277,7 +4279,7 @@ async function crawlWorkdayJobs(
         ? recoveredPlace.canton
         : requireConcreteLocation
           ? inferAnyCanton(location)
-          : inferAnyCanton(location) || inferAnyCanton(`${title} ${descriptionSeed}`)) || '';
+          : inferAnyCanton(location) || inferAnyCantonFromProse(`${title} ${descriptionSeed}`)) || '';
       if (!inferredCanton) { console.warn(`  ⚠️ Skipping job with unknown canton: "${title}" (location: ${location})`); continue; }
       collected.push({
         id: '',
@@ -4352,7 +4354,7 @@ async function crawlGreenhouseJobs(company, source) {
     const location = normalizeSpace(j?.location?.name || j?.location || company.city || 'Ticino');
     if (!isTargetSwissLocation(location)) continue;
     const description = cleanDescription(j?.content || j?.description || `${title}. ${location}`);
-    const inferredCanton = inferSwissTargetCanton(location) || inferSwissTargetCanton(`${title} ${description}`) || '';
+    const inferredCanton = inferSwissTargetCanton(location) || inferSwissTargetCantonFromProse(`${title} ${description}`) || '';
     if (!inferredCanton) { console.warn(`  ⚠️ Skipping job with unknown canton: "${title}" (location: ${location})`); continue; }
     out.push({
       id: '',
@@ -4410,7 +4412,7 @@ async function crawlLeverJobs(company, source) {
     const location = normalizeSpace(j?.categories?.location || j?.workplaceType || company.city || 'Ticino');
     if (!isTargetSwissLocation(location)) continue;
     const description = cleanDescription(j?.descriptionPlain || j?.description || `${title}. ${location}`);
-    const inferredCanton = inferSwissTargetCanton(location) || inferSwissTargetCanton(`${title} ${description}`) || '';
+    const inferredCanton = inferSwissTargetCanton(location) || inferSwissTargetCantonFromProse(`${title} ${description}`) || '';
     if (!inferredCanton) { console.warn(`  ⚠️ Skipping job with unknown canton: "${title}" (location: ${location})`); continue; }
     out.push({
       id: '',
@@ -4461,7 +4463,7 @@ async function crawlSmartRecruitersJobs(company, source) {
     const location = normalizeSpace(j?.location?.city || j?.location?.region || company.city || 'Ticino');
     if (!isTargetSwissLocation(location)) continue;
     const description = cleanDescription(`${title}. ${location}. ${normalizeSpace(j?.releasedDate || '')}`);
-    const inferredCanton = inferSwissTargetCanton(location) || inferSwissTargetCanton(`${title} ${description}`) || '';
+    const inferredCanton = inferSwissTargetCanton(location) || inferSwissTargetCantonFromProse(`${title} ${description}`) || '';
     if (!inferredCanton) { console.warn(`  ⚠️ Skipping job with unknown canton: "${title}" (location: ${location})`); continue; }
     out.push({
       id: '',
@@ -4668,7 +4670,7 @@ async function crawlTeaserApiJobs(company, apiUrl) {
       source: 'Company Careers Crawler',
     };
     if (!isTargetSwissLocation(`${merged.title} ${merged.location} ${merged.description}`)) continue;
-    merged.canton = inferSwissTargetCanton(merged.location) || inferSwissTargetCanton(`${merged.title} ${merged.description}`) || merged.canton || '';
+    merged.canton = inferSwissTargetCanton(merged.location) || inferSwissTargetCantonFromProse(`${merged.title} ${merged.description}`) || merged.canton || '';
     if (!merged.canton) {
       console.warn(`  ⚠️ Skipping job with unknown canton: "${merged.title}" (location: ${merged.location || 'unknown'})`);
       continue;
@@ -4868,7 +4870,7 @@ function toJobFromJsonLd(node, fallbackCompany, sourcePageUrl, options = {}) {
     inferSwissTargetCanton(seedMeta?.preferWorkplaceLocation
       ? normalizedLocation
       : `${normalizedLocation || location} ${addressRegion}`) ||
-    inferSwissTargetCanton(`${title} ${description}`) ||
+    inferSwissTargetCantonFromProse(`${title} ${description}`) ||
     '';
   // The selected city/address is stronger than stale adapter metadata: keep
   // the canton coherent with the location we are about to publish.
@@ -5141,7 +5143,7 @@ function toJobFromHtmlFallback(html, pageUrl, companyName, companyCity, options 
   if (!isTargetSwissLocation(geoSignalExplicit) && !seedMetaRelevant) return { job: null, reason: 'html_not_target_relevant' };
   const inferredHtmlCanton =
     inferSwissTargetCanton(locationMatch || '') ||
-    inferSwissTargetCanton(`${title} ${description} ${pageUrl}`) ||
+    inferSwissTargetCantonFromProse(`${title} ${description} ${pageUrl}`) ||
     '';
 
   // Use Migros structured data for requirements/contract when available

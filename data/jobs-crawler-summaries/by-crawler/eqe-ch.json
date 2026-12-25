@@ -1,7 +1,7 @@
 {
   "key": "eqe-ch",
   "label": "eqe AG",
-  "generatedAt": "2026-12-24T11:06:46.750Z",
+  "generatedAt": "2026-12-25T22:28:02.025Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -39,16 +39,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 5080,
-  "avgDurationMs": 5080,
+  "unchangedCount": 1,
+  "durationMs": 10902,
+  "avgDurationMs": 10902,
   "durationHistory": [
-    5080
+    10902
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "eqe-ch-cd2550fe8716",
       "slug": "costruttore-di-impianti-e-apparecchiature-saldatore-m-f-d-grado-di-occupazione-100-per-saperne-di-piu-eqe-ag-olten",
@@ -61,7 +63,7 @@
       "url": "https://eqe.ch/unternehmen-2/offene-stellen/anlagen-und-apparatebauer-schweisser-w-m-d-pensum-100",
       "source": "eqe AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:06:43.928Z",
+      "crawledAt": "2026-12-25T22:27:53.218Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -84,7 +86,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T11:06:43.928Z",
+      "validThrough": "2027-02-20T22:27:53.218Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -95,7 +97,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

@@ -14,6 +14,16 @@ on:
         required: false
         default: true
         type: boolean
+      adopt_dry_run:
+        description: "With dry_run: also measure how many queued offers are already live. Writes nothing."
+        required: false
+        default: false
+        type: boolean
+      relaunch_depth:
+        description: "Set by the lane when it starts itself again. Leave 0."
+        required: false
+        default: 0
+        type: number
 
 # The durable Firestore delta makes replacing an older pending run safe: the
 # next run sees all active changes since the last verified publish.
@@ -34,6 +44,7 @@ jobs:
     outputs:
       outcome: ${{ steps.fast-publish.outputs.outcome }}
       blocked_sitemap_removals: ${{ steps.fast-publish.outputs.blocked_sitemap_removals }}
+      relaunch_depth: ${{ steps.fast-publish.outputs.relaunch_depth }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -98,6 +109,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           JOBS_SKIP_URL_VALIDATION: '1'
+          NODE_OPTIONS: --max-semi-space-size=64
         run: node scripts/cleanup-jobs.mjs
 
       - name: Render and publish active-job delta
@@ -206,6 +218,8 @@ jobs:
           SHARD_ZURIGO_DE_DEPLOY_KEY: ${{ secrets.SHARD_ZURIGO_DE_DEPLOY_KEY }}
           SHARD_ZURIGO_FR_DEPLOY_KEY: ${{ secrets.SHARD_ZURIGO_FR_DEPLOY_KEY }}
           MANUAL_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
+          JOBS_FAST_ADOPT_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true && inputs.adopt_dry_run == true }}
+          JOBS_FAST_RELAUNCH_DEPTH: ${{ inputs.relaunch_depth || 0 }}
           JOBS_FAST_DIST_DIR: ${{ runner.temp }}/jobs-fast-dist
           JOBS_FAST_PARITY_ARTIFACT_DIR: ${{ runner.temp }}/jobs-fast-parity
           JOBS_FAST_PRIORITY_FILE: ${{ runner.temp }}/jobs-fast-priority.json
@@ -345,6 +359,24 @@ jobs:
             --exact-title \
             --workflow "${{ github.workflow }}" \
             --run-url "$RUN_URL"
+
+  # The next run starts from main when this one ends (same concurrency group). The
+  # conditions to stop are in scripts/lib/jobs-fast-relaunch.mjs; a failed run
+  # skips this job.
+  relaunch:
+    needs: publish
+    if: needs.publish.outputs.relaunch_depth != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start the next fast publish run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          DEPTH: ${{ needs.publish.outputs.relaunch_depth }}
+        run: gh workflow run jobs-fast-publish.yml --ref main -f dry_run=false -f relaunch_depth="$DEPTH"
 
   indexing-top-up:
     needs: publish

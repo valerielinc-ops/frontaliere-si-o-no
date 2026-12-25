@@ -1,19 +1,21 @@
 {
   "key": "grace-la-margna",
   "label": "grace",
-  "generatedAt": "2026-12-24T09:22:18.947Z",
+  "generatedAt": "2026-12-25T21:35:35.708Z",
   "total": 1,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 801,
-  "avgDurationMs": 801,
+  "unchangedCount": 1,
+  "durationMs": 851,
+  "avgDurationMs": 851,
   "durationHistory": [
-    801
+    851
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Events Coordinator - be the spark behind every celebration",
       "slug": "events-coordinatore-be-the-spark-behind-every-celebration-grace-la-margna-st-moritz-st-moritz",
@@ -37,9 +39,9 @@
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-22T09:22:17.680Z",
+      "validThrough": "2027-03-22T21:35:34.332Z",
       "source": "dedicated-crawler",
-      "crawledAt": "2026-12-24T09:22:17.680Z",
+      "crawledAt": "2026-12-25T21:35:34.332Z",
       "id": "grace-la-margna-27dff5e1a0e2",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -59,7 +61,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

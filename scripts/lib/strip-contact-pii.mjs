@@ -184,4 +184,110 @@ export function stripContactPII(text) {
   return out;
 }
 
+// ─── Personal e-mail addresses ─────────────────────────────────────────────
+// «vorname.nachname@…» (or «v.nachname@…») names one person; «bewerbung@…» or
+// «jobs.pflege@…» is a mailbox of the employer and stays. A single word
+// («nachname@…») is a person only when the ad names someone so.
+const EMAIL_RX = /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu;
+const PERSON_LOCAL_PART_RX = /^\p{L}+(?:-\p{L}+)*(?:[._]\p{L}{2,}(?:-\p{L}+)*){1,2}\d{0,4}$/u;
+const SINGLE_WORD_LOCAL_PART_RX = /^\p{L}{3,}\d{0,4}$/u;
+// «name.initial@…»: a person only when the ad writes the name too.
+const TRAILING_INITIAL_LOCAL_PART_RX = /^\p{L}{2,}(?:-\p{L}+)*[._]\p{L}\d{0,4}$/u;
+// Written without accents: the address part is folded before the lookup.
+const MAILBOX_WORDS = new Set((
+  // de
+  'admin administration anmeldung arzt ausbildung beratung bereich betrieb bewerben bewerbung bewerbungen '
+  + 'buero buro dienst direktion dispo disposition einsatzplanung empfang finanzen geschaeftsleitung geschaftsleitung '
+  + 'geschaeftsstelle geschaftsstelle hallo hauswirtschaft heim info karriere klinik kontakt lehre lehrstellen leitung '
+  + 'mail notfall pdl personal personalabteilung pflege pflegedienst pflegeteam post praktikum praxis praxisteam '
+  + 'recruiting recruitment rekrutierung sekretariat selektion spital spitex standort station stellen stiftung '
+  + 'teamleitung therapie verwaltung zentrale zentrum zukunft '
+  // fr
+  + 'accueil administratif admission bureau cabinet candidature candidatures contact direction emploi emplois '
+  + 'equipe inscription medical postulation reception recrutement ressources rh secretariat service soins urgence urgences '
+  // it
+  + 'accettazione amministrazione assistenza candidatura candidature contatto cure direzione emergenza lavoro medico '
+  + 'infermieri personale prenotazioni ricezione risorse segreteria selezione studio ufficio umane urgenza '
+  // en
+  + 'application apply career careers hello hr job jobs office people talent team welcome work'
+).split(' '));
+const EMAIL_PLACEHOLDER = {
+  de: 'die im Originalinserat genannte E-Mail-Adresse',
+  en: 'the e-mail address given in the original posting',
+  fr: 'l’adresse e-mail indiquée dans l’annonce d’origine',
+  it: 'l’indirizzo e-mail indicato nell’annuncio originale',
+};
+
+const fold = (value) => value.toLowerCase()
+  .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+  .normalize('NFD').replace(/\p{M}/gu, '');
+
+// The names a text gives to a person: after a form of address, or two
+// capitalised words followed by their role or by an offer to help.
+const PERSON_WORD = '\\p{Lu}[\\p{Ll}’\'-]+';
+const ADDRESSED_PERSON_RX = new RegExp(
+  `(?<![\\p{L}])(?:Frau|Herrn?|Madame|Monsieur|Mme|Mrs?\\.?|Ms\\.?|Signora|Signor|Sig\\.ra|Sig\\.|Dr\\.)[ \\t]+((?:${PERSON_WORD}[ \\t]+){0,2}${PERSON_WORD})`,
+  'gu',
+);
+const INTRODUCED_PERSON_RX = new RegExp(
+  `(?<![\\p{L}])(${PERSON_WORD}[ \\t]+${PERSON_WORD})(?=[ \\t]*(?:\\(|\\||,[ \\t]*(?:Leiter|Leitung|Team|Bereich|Gesch|HR|Standort|Zentrum|Pflege|Ausbildung|Bildung|Personal|Betrieb|Co-|Stv|Fach|responsable|responsabile|directeur|directrice|chef|[Hh]ead|[Mm]anager))|[ \\t]+(?:gerne|gibt|hilft|steht|zur[ \\t]+Verfügung|will|se[ \\t]+fera|sarà)(?![\\p{L}]))`,
+  'gu',
+);
+
+function personNames(text) {
+  const names = new Set();
+  for (const rx of [ADDRESSED_PERSON_RX, INTRODUCED_PERSON_RX]) {
+    for (const [, person] of text.matchAll(rx)) {
+      const parts = person.split(/[ \t]+/u).map(fold);
+      for (const part of parts) {
+        names.add(part);
+        // «pmuster», «musterp»
+        for (const other of parts) if (other !== part) names.add(other[0] + part).add(part + other[0]);
+      }
+    }
+  }
+  return names;
+}
+
+// «Ruth Lang» or «Lang Ruth» for ruth.l, with or without a cue around it.
+function writesNameWithInitial(text, name, initial) {
+  const pairs = text.matchAll(new RegExp(`(?<![\\p{L}])(${PERSON_WORD})(?=[ \\t]+(${PERSON_WORD}|\\p{Lu}\\.))`, 'gu'));
+  for (const [, first, second] of pairs) {
+    const [one, two] = [fold(first), fold(second)];
+    if ((one === name && two.startsWith(initial)) || (two === name && one.startsWith(initial))) return true;
+  }
+  return false;
+}
+
+function namesOnePerson(address, names, text) {
+  const [local, domain] = address.toLowerCase().split('@');
+  const words = local.replace(/\d+$/u, '').split(/[._-]/u).map(fold);
+  // A mailbox word, or a word the domain repeats (the town of
+  // «aarau.nord@spitex-aarau.ch»), makes it the employer's own address.
+  if (words.some((word) => MAILBOX_WORDS.has(word) || (word.length > 2 && fold(domain).includes(word)))) return false;
+  if (PERSON_LOCAL_PART_RX.test(local)) return true;
+  if (TRAILING_INITIAL_LOCAL_PART_RX.test(local)) {
+    return names.has(words[0]) || writesNameWithInitial(text, words[0], words[1]);
+  }
+  return SINGLE_WORD_LOCAL_PART_RX.test(local) && names.has(words[0]);
+}
+
+/**
+ * Replace the personal e-mail addresses of a description with a pointer to the
+ * original posting, so the sentence around them still reads.
+ *
+ * @param {string} text
+ * @param {string} [lang] language of the text (de, en, fr, it)
+ * @returns {string}
+ */
+export function stripPersonEmails(text, lang = 'de') {
+  if (typeof text !== 'string' || !text) return text;
+  const placeholder = EMAIL_PLACEHOLDER[lang] || EMAIL_PLACEHOLDER.de;
+  let names;
+  return text.replace(EMAIL_RX, (address) => {
+    names ||= personNames(text);
+    return namesOnePerson(address, names, text) ? placeholder : address;
+  });
+}
+
 export default stripContactPII;

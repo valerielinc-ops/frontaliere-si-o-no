@@ -20,6 +20,9 @@ import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-sl
 /** `aliases`: how many keys still point at the record. */
 type Entry = { offset: number; length: number; recency: number; aliases: number };
 
+/** A record averages 16 KB, but one with a long history reaches megabytes. */
+const READ_AHEAD_MAX_BYTES = 32 * 1024 * 1024;
+
 /** Disk-backed long tail: retain alias/recency metadata, not every description. */
 export class ExpiredSliceOverflow<T> {
   private entries = new Map<string, Entry>();
@@ -36,13 +39,15 @@ export class ExpiredSliceOverflow<T> {
   private parseMsTotal = 0;
   private bytesReadTotal = 0;
   private closed = false;
+  // Bytes read by readAhead() and not yet asked for by get().
+  private ahead = new Map<Entry, Buffer>();
 
   constructor(private readonly tempRoot = os.tmpdir()) {}
 
   get size(): number { return this.entries.size; }
   get cacheMissCount(): number { return this.cacheMisses; }
   get diskReadCount(): number { return this.diskReads; }
-  /** Time inside readSync, apart from decoding and parsing the record. */
+  /** Time waiting for the disk, apart from decoding and parsing the record. */
   get readMs(): number { return this.readMsTotal; }
   get parseMs(): number { return this.parseMsTotal; }
   get bytesRead(): number { return this.bytesReadTotal; }
@@ -57,6 +62,7 @@ export class ExpiredSliceOverflow<T> {
     if (!entry) return;
     this.entries.delete(slug);
     entry.aliases--;
+    if (entry.aliases === 0) this.ahead.delete(entry);
     if (entry.aliases === 0 || this.parsedBudget === 0) this.dropParsed(entry);
   }
 
@@ -75,6 +81,7 @@ export class ExpiredSliceOverflow<T> {
    * cache, so no row handed out before it is handed out again.
    */
   keepParsed(budgetBytes: number): void {
+    this.ahead.clear();
     this.parsed.clear();
     this.parsedBytes = 0;
     this.parsedBudget = budgetBytes;
@@ -132,6 +139,41 @@ export class ExpiredSliceOverflow<T> {
     for (const slug of missing) this.entries.set(slug, entry);
   }
 
+  /**
+   * Read together the records the next get() calls will ask for. Only a hint:
+   * the bytes of the previous call are dropped, and a record missing here (never
+   * announced, evicted, past `maxBytes` or not readable) is read by get() as
+   * before.
+   */
+  async readAhead(slugs: readonly string[], maxBytes = READ_AHEAD_MAX_BYTES): Promise<void> {
+    this.ahead.clear();
+    const fd = this.fd;
+    if (fd === undefined) return;
+    const wanted = new Set<Entry>();
+    let wantedBytes = 0;
+    for (const slug of slugs) {
+      const entry = this.entries.get(slug);
+      if (!entry || this.parsed.has(entry) || wanted.has(entry)) continue;
+      wantedBytes += entry.length;
+      if (wantedBytes > maxBytes) break;
+      wanted.add(entry);
+    }
+    if (wanted.size === 0) return;
+    const startedAt = performance.now();
+    await Promise.all([...wanted].map((entry) => new Promise<void>((resolve) => {
+      const bytes = Buffer.allocUnsafe(entry.length);
+      fs.read(fd, bytes, 0, entry.length, entry.offset, (error, count) => {
+        this.diskReads++;
+        if (!error && count === entry.length) {
+          this.ahead.set(entry, bytes);
+          this.bytesReadTotal += count;
+        }
+        resolve();
+      });
+    })));
+    this.readMsTotal += performance.now() - startedAt;
+  }
+
   get(slug: string): T | undefined {
     const entry = this.entries.get(slug);
     if (!entry) return undefined;
@@ -144,8 +186,10 @@ export class ExpiredSliceOverflow<T> {
     }
     if (this.fd === undefined) throw new Error('Expired slice overflow is unavailable');
     this.cacheMisses++;
-    const bytes = Buffer.allocUnsafe(entry.length);
-    let read = 0;
+    const readyBytes = this.ahead.get(entry);
+    this.ahead.delete(entry);
+    const bytes = readyBytes ?? Buffer.allocUnsafe(entry.length);
+    let read = readyBytes ? bytes.length : 0;
     const readStartedAt = performance.now();
     while (read < bytes.length) {
       const count = fs.readSync(this.fd, bytes, read, bytes.length - read, entry.offset + read);
@@ -157,7 +201,7 @@ export class ExpiredSliceOverflow<T> {
     const job = JSON.parse(bytes.toString('utf8')) as T;
     this.parseMsTotal += performance.now() - parseStartedAt;
     this.readMsTotal += parseStartedAt - readStartedAt;
-    this.bytesReadTotal += read;
+    if (!readyBytes) this.bytesReadTotal += read;
     this.rememberParsed(entry, job);
     return job;
   }
@@ -662,8 +706,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   }
 
   private haveDistinctVerifiedRoutes(left: T, right: T, slug: string): boolean {
-    if (!hasRecordedJobIdentity(left) || !hasRecordedJobIdentity(right)
-        || !this.locationVerified(left, slug) || !this.locationVerified(right, slug)) return false;
+    if (!hasRecordedJobIdentity(left) || !hasRecordedJobIdentity(right)) return false;
     const routesFor = (job: T): Map<string, string> => {
       const claims = this.verifiedRouteClaims(job, slug);
       if (claims.length === 0 || claims.some((claim) => !claim.resolved || !claim.path)) return new Map();
@@ -673,7 +716,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     const rightRoutes = routesFor(right);
     if (leftRoutes.size === 0 || rightRoutes.size === 0) return false;
     for (const route of leftRoutes.keys()) if (rightRoutes.has(route)) return false;
-    return true;
+    // Last: reading a place costs far more than comparing the routes, and two
+    // rows of one slug nearly always share a route.
+    return this.locationVerified(left, slug) && this.locationVerified(right, slug);
   }
 
   private addPathScopedRecord(job: T, slug: string, identity: number, rank: number): void {

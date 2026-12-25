@@ -811,7 +811,7 @@ describe('runHreflangIndexManifest is byte-identical to the two-pass reference',
     const single = await prepass(dist, 'm0', owned, 0);
     expect(single.summary.phaseMs).toHaveProperty('walk');
     expect(single.records.length).toBeGreaterThan(0);
-    for (const workers of [1, 3]) {
+    for (const workers of [1, 3, 12]) {
       const scanned = await prepass(dist, `m${workers}`, owned, workers);
       expect(scanned.summary.phaseMs).toHaveProperty('scan');
       expect(scanned.summary.scanDetail.fallback).toBeNull();

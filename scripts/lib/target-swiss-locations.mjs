@@ -21,8 +21,17 @@ function normalizeToken(value = '') {
     .trim();
 }
 
+// One location is compared with the 26 cantons in a row.
+let lastLocationText = '';
+let lastLocationNormalized = '';
+
 export function normalizeSwissTargetLocationText(text = '') {
-  return normalizeToken(text);
+  if (typeof text !== 'string') return normalizeToken(text);
+  if (text !== lastLocationText) {
+    lastLocationNormalized = normalizeToken(text);
+    lastLocationText = text;
+  }
+  return lastLocationNormalized;
 }
 
 // MUNICIPALITY_DATA is a static JSON import (see top of file) — this makes
@@ -307,16 +316,63 @@ const BORDER_PROXIMITY_BY_CANTON = {
 
 // ─── Token matching ────────────────────────────────────────────────────────
 
-function hasToken(tokens = [], lower = '') {
-  return tokens.some((token) => {
-    // Multi-word tokens (e.g. "canton ticino", "svizzera italiana") — substring match
-    // is safe because the multi-word phrase is already specific enough.
-    if (token.includes(' ')) return lower.includes(token);
-    // Single-word tokens — ALWAYS use word boundary to prevent false positives
-    // like "wallis" matching inside "wallisellen" or "bern" inside "bernina".
-    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp(`\\b${escaped}\\b`, 'i').test(lower);
-  });
+// Every text here is normalized: words of [a-z0-9] with one space between them.
+// A one-word name is therefore in the text exactly when it is one of its words,
+// and the thousands of municipalities need no RegExp each.
+let lastWordsText = '';
+let lastWords = new Set();
+function wordsOf(lower) {
+  if (lower !== lastWordsText) {
+    lastWords = new Set(lower.split(' '));
+    lastWordsText = lower;
+  }
+  return lastWords;
+}
+
+const PLAIN_WORD = /^[a-z0-9]+$/;
+const tokenGroups = new WeakMap();
+/** The tokens of a list by how they are searched. Lists are never edited. */
+function groupTokens(tokens) {
+  let groups = tokenGroups.get(tokens);
+  if (!groups) {
+    groups = { words: new Set(), phrases: [], patterns: [] };
+    for (const token of tokens) {
+      // Multi-word tokens (e.g. "canton ticino", "svizzera italiana") — substring match
+      // is safe because the multi-word phrase is already specific enough.
+      if (token.includes(' ')) groups.phrases.push(token);
+      else if (PLAIN_WORD.test(token)) groups.words.add(token);
+      // Single-word tokens — ALWAYS use word boundary to prevent false positives
+      // like "wallis" matching inside "wallisellen" or "bern" inside "bernina".
+      else groups.patterns.push(new RegExp(`\\b${token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'));
+    }
+    tokenGroups.set(tokens, groups);
+  }
+  return groups;
+}
+
+/** @param {readonly string[] | ReadonlySet<string>} tokens a list that lives as long as the module */
+function hasToken(tokens, lower = '') {
+  const { words, phrases, patterns } = groupTokens(tokens);
+  for (const word of wordsOf(lower)) if (words.has(word)) return true;
+  return phrases.some((phrase) => lower.includes(phrase))
+    || patterns.some((pattern) => pattern.test(lower));
+}
+
+const NO_TOKENS = Object.freeze([]);
+
+const codePatterns = new Map();
+/** "(TI)", "CH TI", "6900 TI" */
+function cantonCodePatterns(codeLower) {
+  let patterns = codePatterns.get(codeLower);
+  if (!patterns) {
+    patterns = {
+      parenthesized: new RegExp(`\\(${codeLower}\\)`, 'i'),
+      afterCountry: new RegExp(`\\bch ${codeLower}\\b`, 'i'),
+      afterPostalCode: new RegExp(`\\d{4}\\s+${codeLower}\\b`, 'i'),
+    };
+    codePatterns.set(codeLower, patterns);
+  }
+  return patterns;
 }
 
 // ─── Canton code patterns for text matching ────────────────────────────────
@@ -342,9 +398,9 @@ export function isCantonRelevant(text = '', cantonCode = '', {
   const code = cantonCode.toUpperCase();
 
   // 1. Static tokens (canton names from SWISS_CANTONS + sub-region tokens)
-  const cantonNames = SWISS_CANTONS[code]?.names || [];
-  const staticTokens = CANTON_STATIC_TOKENS[code] || [];
-  if (hasToken([...cantonNames, ...staticTokens], lower)) return true;
+  const cantonNames = SWISS_CANTONS[code]?.names || NO_TOKENS;
+  const staticTokens = CANTON_STATIC_TOKENS[code] || NO_TOKENS;
+  if (hasToken(cantonNames, lower) || hasToken(staticTokens, lower)) return true;
 
   // 2. Municipality + alias tokens from BFS JSON
   const cityTokens = getCantonCityTokens(code);
@@ -358,19 +414,18 @@ export function isCantonRelevant(text = '', cantonCode = '', {
   // has already supplied the disambiguating source evidence.
   if (includeOfficialLocality) {
     const officialLocalityTokens = getOfficialLocalityTokens(code, { includeAmbiguous: true });
-    if (officialLocalityTokens.size > 0 && hasToken([...officialLocalityTokens], lower)) return true;
+    if (officialLocalityTokens.size > 0 && hasToken(officialLocalityTokens, lower)) return true;
   }
 
   // 3. Canton code patterns: "(TI)", "CH TI", "6900 TI"
   const codeLower = code.toLowerCase();
-  if (new RegExp(`\\(${codeLower}\\)`, 'i').test(lower)) return true;
-  if (new RegExp(`\\bch ${codeLower}\\b`, 'i').test(lower)) return true;
-  if (new RegExp(`\\d{4}\\s+${codeLower}\\b`, 'i').test(lower)) return true;
+  const patterns = cantonCodePatterns(codeLower);
+  if (patterns.parenthesized.test(lower)) return true;
+  if (patterns.afterCountry.test(lower)) return true;
+  if (patterns.afterPostalCode.test(lower)) return true;
 
   // 4. Bare word-boundary code match (only for unambiguous codes)
-  if (SAFE_WORD_BOUNDARY_CODES.has(code)) {
-    if (new RegExp(`\\b${codeLower}\\b`).test(lower)) return true;
-  }
+  if (SAFE_WORD_BOUNDARY_CODES.has(code) && wordsOf(lower).has(codeLower)) return true;
 
   // 5. Border proximity keywords (only for cantons that have them).
   // These are FOREIGN towns near the border (Como, Varese, Evian, …) — useful
@@ -463,6 +518,17 @@ const CANTON_EXPLICIT_NAMES = {
   ZH: ['zürich', 'zurich', 'zuerich', 'zurigo'],
 };
 
+const normalizedCantonTokens = new Map();
+/** Only the curated names of this module come here, so the map stays small. */
+function normalizedCantonToken(token) {
+  let normalized = normalizedCantonTokens.get(token);
+  if (normalized === undefined) {
+    normalized = normalizeSwissTargetLocationText(token);
+    normalizedCantonTokens.set(token, normalized);
+  }
+  return normalized;
+}
+
 // A canton NAME/CODE match (isCantonRelevant steps 1/3/4) is a curated,
 // author-relevant signal — but (see hasExplicitCantonSuffix above) it can
 // itself collide with another canton’s trailing-code suffix, so it ranks
@@ -471,14 +537,13 @@ const CANTON_EXPLICIT_NAMES = {
 function tokenMatchSpecificity(tokens = [], lower = '') {
   let best = 0;
   for (const token of tokens) {
-    const normalized = normalizeSwissTargetLocationText(token);
+    const normalized = normalizedCantonToken(token);
     if (!normalized) continue;
     if (normalized.includes(' ')) {
       if (lower.includes(normalized)) best = Math.max(best, normalized.length);
       continue;
     }
-    const escaped = normalized.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (new RegExp(`\\b${escaped}\\b`, 'i').test(lower)) {
+    if (wordsOf(lower).has(normalized)) {
       best = Math.max(best, normalized.length);
     }
   }
@@ -497,8 +562,8 @@ function strongCantonSignalScore(text = '', code = '') {
   const cantonNames = SWISS_CANTONS[upperCode]?.names || [];
   const staticTokens = CANTON_STATIC_TOKENS[upperCode] || [];
   const codeLower = upperCode.toLowerCase();
-  if (new RegExp(`\\bch ${codeLower}\\b`, 'i').test(lower)) return 1_000;
-  if (new RegExp(`\\d{4}\\s+${codeLower}\\b`, 'i').test(lower)) return 1_000;
+  const patterns = cantonCodePatterns(codeLower);
+  if (patterns.afterCountry.test(lower) || patterns.afterPostalCode.test(lower)) return 1_000;
   const explicitNameScore = tokenMatchSpecificity([
     ...(CANTON_EXPLICIT_NAMES[upperCode] || []),
     ...staticTokens,
@@ -537,6 +602,53 @@ export function inferSwissTargetCanton(text = '') {
     if (isCantonRelevant(text, code)) return code;
   }
   return '';
+}
+
+/**
+ * Drop from prose the everyday uses of the words TEXT_RESCUE_AMBIGUOUS_TOKENS
+ * lists, so a canton is not inferred from one of them: "alle" is in almost
+ * every German ad and shipped a JYSK posting for Spreitenbach (AG) as Jura.
+ * Several of those words are real municipalities ("Arbeitsort: Meilen",
+ * "Standort Laufen"), so only these go:
+ *   - a word written in lower case ("alle", the verb "laufen");
+ *   - «Alle Filialen», «Fully remote», where the capital is the sentence's;
+ *   - the German noun in «in dieser Rolle», «eine leitende Rolle»;
+ *   - a company that carries a village's name.
+ * Any other capitalised word still counts. E-mail addresses and URLs are
+ * left alone. For title and description text; a location field keeps
+ * inferSwissTargetCanton as is.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function withoutProseAmbiguousPlaceWords(text = '') {
+  return String(text || '')
+    // No lookbehind: this module reaches the browser (older WebKit).
+    .replace(/(^|[^\p{L}])(?:Hoffmann[\s-]+La[\s-]+Roche|Bühler[\s-]+(?:Group|AG)|[Ll]e[\s-]+lieu|[Ll]a[\s-]+roche)(?![\p{L}])/gu, '$1 · ')
+    .replace(/\S+/g, (chunk, at, whole) => (IDENTIFIER_RE.test(chunk)
+      ? chunk
+      : chunk.replace(/[\p{L}\p{M}]+/gu, (word, offset) => {
+        const token = foldFreeTextWord(word);
+        if (!TEXT_RESCUE_AMBIGUOUS_TOKENS.has(token)) return word;
+        if (/^\p{Ll}/u.test(word)) return '·';
+        if (token === 'rolle' && ROLE_NOUN_LEAD_RE.test(whole.slice(0, at + offset))) return '·';
+        const opensSentence = SENTENCE_OPENER_TOKENS.has(token)
+          && /^[ \t]+\p{L}/u.test(whole.slice(at + offset + word.length));
+        return opensSentence ? '·' : word;
+      })));
+}
+
+// Determiner and adverb: capitalised before another word they are no place.
+const SENTENCE_OPENER_TOKENS = new Set(['alle', 'fully']);
+// An article, possessive or participle right before «Rolle»: the role.
+const ROLE_NOUN_LEAD_RE = /(?:^|[^\p{L}])(?:der|die|eine[rn]?|deine[rn]?|ihre[rn]?|diese[rn]?|neue[rn]?|\p{L}+ende[rn]?)[ \t]+$/iu;
+
+export function inferSwissTargetCantonFromProse(text = '') {
+  return inferSwissTargetCanton(withoutProseAmbiguousPlaceWords(text));
+}
+
+export function inferAnyCantonFromProse(text = '') {
+  return inferAnyCanton(withoutProseAmbiguousPlaceWords(text));
 }
 
 /**

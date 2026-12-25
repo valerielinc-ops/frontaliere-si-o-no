@@ -49,7 +49,6 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       'JOBS_SEO_REUSE_VERIFY_SAMPLE',
       'JOBS_SEO_SAMPLE',
       'JOBS_SEO_SECTOR_MEMO',
-      'JOBS_SEO_SLUG_INFO_FAST',
       'MID_PLUGINS_FAST',
       'PHASE_CPU_PROFILE',
       'POST_WALK_INCREMENTAL',
@@ -414,8 +413,14 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       V8_HEAP_DIAGNOSTICS_FILE: '/tmp/build-v8-heap.json',
     });
     const build = steps.find((step) => String(step.name).startsWith('Build ('));
-    expect(build?.run).toContain('./node_modules/.bin/vite build --minify esbuild');
-    expect(build?.run).toContain('--cpu-prof');
+    // Always the two-process build of production: one process would keep the
+    // Rollup graph alive under the emitters and run out of heap.
+    expect(build?.run).toContain('npm run build:ci:stage 2>&1');
+    expect(build?.run).toContain('npm run build:ci 2>&1');
+    expect(build?.run).not.toMatch(/bin\/vite\b/);
+    expect(build?.run).toContain('export BUILD_EXTRA_NODE_OPTIONS="${BUILD_EXTRA_NODE_OPTIONS:-}"');
+    expect(readFileSync(resolve(ROOT, 'package.json'), 'utf8')).toContain('${BUILD_EXTRA_NODE_OPTIONS:-}');
+    expect(build?.run).toContain('BUILD_EXTRA_NODE_OPTIONS="$BUILD_EXTRA_NODE_OPTIONS --cpu-prof');
     expect(build?.run).toContain('--cpu-prof-dir=/tmp/cpuprof');
     expect(build?.run).toContain('--heap-prof-dir=/tmp/heap-profile');
     expect(build?.run).toContain('NODE_OPTIONS');

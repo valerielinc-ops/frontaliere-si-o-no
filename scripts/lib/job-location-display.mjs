@@ -77,6 +77,8 @@
  * to print a contradiction.
  */
 
+import { foreignWorkSite, foreignWorkSiteLabel } from './foreign-work-sites.mjs';
+
 /** Canonical ISO code → every spelling of the canton name we have seen in crawled locations. */
 const CANTON_NAMES = Object.freeze(/** @type {Readonly<Record<string, readonly string[]>>} */ ({
   AG: ['Aargau', 'Argovie', 'Argovia'],
@@ -477,9 +479,13 @@ export function preferLocationEncodedCanton(location, stampedCanton) {
 /**
  * @param {string | null | undefined} location
  * @param {string | null | undefined} canton
+ * @param {string} [locale] used only for a work site abroad, to name the country
  * @returns {string}
  */
-export function formatJobLocation(location, canton) {
+export function formatJobLocation(location, canton, locale) {
+  // A town abroad has no canton, whatever the record files it under.
+  const abroad = foreignWorkSite(location);
+  if (abroad) return foreignWorkSiteLabel(abroad, locale);
   const { city, canton: code } = splitJobLocation(location, canton);
   if (!city) return code ? code : '';
   return code ? `${city} (${code})` : city;

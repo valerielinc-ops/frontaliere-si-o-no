@@ -1,19 +1,21 @@
 {
   "key": "ibsa-institut-biochimique",
   "label": "IBSA",
-  "generatedAt": "2026-12-24T09:45:54.072Z",
+  "generatedAt": "2026-12-25T21:01:44.286Z",
   "total": 6,
   "newCount": 0,
-  "updatedCount": 5,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 13799,
-  "avgDurationMs": 13799,
+  "unchangedCount": 6,
+  "durationMs": 13100,
+  "avgDurationMs": 13100,
   "durationHistory": [
-    13799
+    13100
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "company-uxcw7b",
       "slug": "sr-drug-safety-specialista-deputy-qppv-ibsa-institut-biochimique-collina-d-oro",
@@ -102,6 +104,55 @@
       "validThrough": "2026-12-27T21:34:18.405Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://career.ibsagroup.com/job/collina-d'oro-international-sales-specialist-ti-6926/1376748455",
+      "_qualityScore": 100,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 25,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "company-20ma0l",
+      "slug": "microbiological-laboratory-supervisor-ibsa-institut-biochimique-lamone-ti-20ma0l",
+      "company": "IBSA Institut Biochimique",
+      "title": "Microbiological Laboratory Supervisor",
+      "location": "Lamone",
+      "canton": "TI",
+      "category": "health",
+      "contract": "temporary",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-03T00:00:00Z",
+      "postedDate": "2026-11-03T00:00:00Z",
+      "postingDateSource": "reported",
+      "url": "https://career.ibsagroup.com/job/Lamone-Microbiological-Laboratory-Supervisor-TI-6814/1375511855/",
+      "applyUrl": "https://career.ibsagroup.com/job/Lamone-Microbiological-Laboratory-Supervisor-TI-6814/1375511855/",
+      "source": "Company Careers Crawler",
+      "_targetScope": {
+        "type": "adapter_seed_meta",
+        "location": "Lamone",
+        "canton": "TI"
+      },
+      "companyKey": "ibsa-institut-biochimique",
+      "companyDomain": "ibsa.ch",
+      "crawledAt": "2026-11-26T21:34:18.405Z",
+      "firstSeenAt": "2026-11-04T09:24:24.785Z",
+      "sourceLang": "it",
+      "addressLocality": "Lamone",
+      "addressRegion": "TI",
+      "postalCode": "6814",
+      "country": "CH",
+      "salaryMin": 49500,
+      "salaryMax": 75000,
+      "salarySource": "reported",
+      "employmentType": "FULL_TIME",
+      "streetAddress": "Lamone",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2026-12-26T21:34:18.405Z",
+      "validThroughSource": "last-observed-window",
+      "sourceIdentity": "url:https://career.ibsagroup.com/job/lamone-microbiological-laboratory-supervisor-ti-6814/1375511855",
+      "experienceLevel": "senior",
       "_qualityScore": 100,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -258,57 +309,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [
-    {
-      "id": "company-20ma0l",
-      "slug": "microbiological-laboratory-supervisor-ibsa-institut-biochimique-lamone-ti-20ma0l",
-      "company": "IBSA Institut Biochimique",
-      "title": "Microbiological Laboratory Supervisor",
-      "location": "Lamone",
-      "canton": "TI",
-      "category": "health",
-      "contract": "temporary",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-03T00:00:00Z",
-      "postedDate": "2026-11-03T00:00:00Z",
-      "postingDateSource": "reported",
-      "url": "https://career.ibsagroup.com/job/Lamone-Microbiological-Laboratory-Supervisor-TI-6814/1375511855/",
-      "applyUrl": "https://career.ibsagroup.com/job/Lamone-Microbiological-Laboratory-Supervisor-TI-6814/1375511855/",
-      "source": "Company Careers Crawler",
-      "_targetScope": {
-        "type": "adapter_seed_meta",
-        "location": "Lamone",
-        "canton": "TI"
-      },
-      "companyKey": "ibsa-institut-biochimique",
-      "companyDomain": "ibsa.ch",
-      "crawledAt": "2026-11-26T21:34:18.405Z",
-      "firstSeenAt": "2026-11-04T09:24:24.785Z",
-      "sourceLang": "it",
-      "addressLocality": "Lamone",
-      "addressRegion": "TI",
-      "postalCode": "6814",
-      "country": "CH",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
-      "salarySource": "reported",
-      "employmentType": "FULL_TIME",
-      "streetAddress": "Lamone",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-26T21:34:18.405Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://career.ibsagroup.com/job/lamone-microbiological-laboratory-supervisor-ti-6814/1375511855",
-      "experienceLevel": "senior",
-      "_qualityScore": 100,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 25,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

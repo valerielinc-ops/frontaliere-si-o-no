@@ -1,7 +1,7 @@
 {
   "key": "isotech-ticino",
   "label": "Isotech Ticino",
-  "generatedAt": "2026-12-24T11:12:15.786Z",
+  "generatedAt": "2026-12-25T22:52:30.333Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 4,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 54331,
-  "avgDurationMs": 54331,
+  "unchangedCount": 4,
+  "durationMs": 61042,
+  "avgDurationMs": 61042,
   "durationHistory": [
-    54331
+    61042
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "isotech-ticino-4b0708951508f941",
       "slug": "operaio-per-posa-pavimentazioni-sportive-per-palestre-in-poliuretano-isotech-ticino-ticino",
@@ -40,11 +42,11 @@
       "applyUrl": "https://www.isotech-ticino.ch/lavora-con-noi/operaio-per-posa-pavimentazioni-sportive-per-palestre-in-poliuretano/",
       "source": "isotech-ticino-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T11:12:12.552Z",
+      "crawledAt": "2026-12-25T22:52:20.302Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T11:12:12.552Z",
+      "validThrough": "2027-03-19T22:52:20.302Z",
       "firstSeenAt": "2026-12-19T21:45:12.017Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -81,11 +83,11 @@
       "applyUrl": "https://www.isotech-ticino.ch/lavora-con-noi/operaio-per-posa-pavimentazioni-sportive-in-erba-sintetica/",
       "source": "isotech-ticino-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T11:12:02.525Z",
+      "crawledAt": "2026-12-25T22:52:11.091Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T11:12:02.525Z",
+      "validThrough": "2027-03-19T22:52:11.091Z",
       "firstSeenAt": "2026-12-19T21:45:02.983Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -122,11 +124,11 @@
       "applyUrl": "https://www.isotech-ticino.ch/lavora-con-noi/operaio-specializzato-in-pavimentazioni-sportive-e-resine/",
       "source": "isotech-ticino-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T11:11:52.532Z",
+      "crawledAt": "2026-12-25T22:52:00.843Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T11:11:52.532Z",
+      "validThrough": "2027-03-19T22:52:00.843Z",
       "firstSeenAt": "2026-12-19T21:44:52.012Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -163,11 +165,11 @@
       "applyUrl": "https://www.isotech-ticino.ch/lavora-con-noi/conduttore-di-lavori-junior-edilizia-principale/",
       "source": "isotech-ticino-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T11:11:42.512Z",
+      "crawledAt": "2026-12-25T22:51:50.298Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T11:11:42.512Z",
+      "validThrough": "2027-03-19T22:51:50.298Z",
       "firstSeenAt": "2026-12-19T21:44:42.125Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -190,7 +192,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

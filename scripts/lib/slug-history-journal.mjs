@@ -118,6 +118,36 @@ export function recordSlugMutation({ jobId, locale, slug, action, source, reason
 }
 
 /**
+ * Give one locale of a record another active slug, when the one it has just
+ * been given belongs to a second posting (unique-slug-guard.mjs).
+ *
+ * The outgoing slug is journaled as `drop` and is NOT captured as history: it
+ * is the other posting's address, or one no run has written yet. `to` leaves
+ * the locale's history, being the live address again.
+ *
+ * @param {object} job
+ * @param {string} locale
+ * @param {string} to
+ * @param {{source?: string, reason?: string}} [options]
+ * @returns {boolean} whether the slug changed
+ */
+export function moveActiveLocaleSlug(job, locale, to, {
+  source = 'moveActiveLocaleSlug',
+  reason = 'the slug belongs to another posting',
+} = {}) {
+  const from = job?.slugByLocale?.[locale];
+  if (!from || !to || from === to) return false;
+  job.slugByLocale[locale] = to;
+  if (job.slug === from) job.slug = to;
+  const history = job.previousSlugsByLocale?.[locale];
+  if (Array.isArray(history)) {
+    job.previousSlugsByLocale[locale] = history.filter((entry) => entry !== to);
+  }
+  recordSlugMutation({ jobId: job.id || '<unkeyed>', locale, slug: from, action: 'drop', source, reason });
+  return true;
+}
+
+/**
  * Remove previous-slug routes only at the shared journaling boundary.
  * `routes` may be a Set/array of slugs or a Map from slug to its proven owner.
  * Both the locale-aware history and the legacy flat view are filtered so they

@@ -1692,6 +1692,13 @@ export const Analytics = {
  // GA4's window.
  const classifiableMessage = decodedMessage.replace(/^\[[^\]]*\]\s*/, '');
 
+ // React #185 is thrown by whichever setState runs next and decodeReactError
+ // drops the `[context]` prefix, so the catching point is the only lead on the
+ // looping component. Ahead of the text, so GA4's ~100-char cap keeps it.
+ const loopPoint = info.apiEndpoint && classifiableMessage.startsWith('React#185:')
+  ? `@${truncate(info.apiEndpoint, 60)} `
+  : '';
+
  // GA4 recommended exception event — include error_type and error_message
  // so the Data API can query them regardless of which event name is used.
  log('exception', {
@@ -1709,7 +1716,7 @@ export const Analytics = {
  // prefix and drops the variable-length `[Component:Name]` annotation so
  // the classification-relevant text has the same truncation headroom
  // `error_message` already gets.
- description: truncate(`[${type}] ${classifiableMessage}`, 150),
+ description: truncate(`[${type}] ${loopPoint}${classifiableMessage}`, 150),
  fatal: info.fatal ?? false,
  error_type: type,
  error_message: truncate(classifiableMessage, 100),
@@ -2592,8 +2599,11 @@ export const Analytics = {
  variant?: string;
  experimentId?: string;
  jobSlug?: string | null;
+ /** A provider's error code on `auth_fail` (never a message or an address). */
+ errorCode?: string;
  }
  ) => {
+  const errorCode = truncate(details?.errorCode || '', 60) || undefined;
   const safeDetails = {
    method: details?.method,
    category: truncate(details?.category || '', 60) || undefined,
@@ -2603,8 +2613,10 @@ export const Analytics = {
    variant: truncate(details?.variant || '', 40) || undefined,
    experiment_id: truncate(details?.experimentId || '', 60) || undefined,
    job_slug: truncate(details?.jobSlug || '', 180) || undefined,
+   // `details` is the registered GA4 dimension: `error_code` alone is not queryable.
+   ...(errorCode ? { error_code: errorCode, details: errorCode } : {}),
   };
-  const legacyDetails = details || {};
+  const { errorCode: _errorCode, ...legacyDetails } = details || {};
 
   // Preserve the historical PostHog stream without making it the GA4 source.
   logPostHogOnly('job_auth_funnel', {

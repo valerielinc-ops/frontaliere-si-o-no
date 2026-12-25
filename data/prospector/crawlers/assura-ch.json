@@ -20,5 +20,9 @@
   "canton": "VD",
   "sourceLang": "fr",
   "learnedAt": "2026-11-06T13:08:31.081Z",
-  "candidateKey": "assura@lausanne"
+  "candidateKey": "assura@lausanne",
+  "closureCheck": {
+    "enabled": true,
+    "reason": "La pagina di un posto chiuso si svuota: titolo generico e nessun testo nel JobPosting (misura del 24-12)."
+  }
 }

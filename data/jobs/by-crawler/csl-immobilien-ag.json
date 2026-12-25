@@ -1,7 +1,7 @@
 {
   "crawlerKey": "csl-immobilien-ag",
-  "assembledAt": "2026-12-24T11:06:24.431Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T22:27:17.285Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "csl-immobilien-ag-321088b388a5",
@@ -34,7 +34,7 @@
       "url": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/5219fa3e-4986-cce5-0ea1-7900b1d7a7c0?jp=ABACUS",
       "source": "CSL Immobilien AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:06:15.667Z",
+      "crawledAt": "2026-12-25T22:27:08.743Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:06:15.667Z",
+      "validThrough": "2027-03-18T22:27:08.743Z",
       "validThroughSource": "last-observed-window"
     }
   ]

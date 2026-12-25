@@ -1,23 +1,25 @@
 {
   "key": "usi-universita-della-svizzera-italiana",
   "label": "USI",
-  "generatedAt": "2026-12-24T10:34:42.833Z",
+  "generatedAt": "2026-12-25T22:35:47.702Z",
   "total": 8,
   "discovered": 14,
   "parsed": 8,
   "written": 8,
   "lastFetchOutcome": "ok",
   "newCount": 0,
-  "updatedCount": 8,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 8580,
-  "avgDurationMs": 8580,
+  "unchangedCount": 8,
+  "durationMs": 10874,
+  "avgDurationMs": 10874,
   "durationHistory": [
-    8580
+    10874
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "url": "https://content.usi.ch/sites/default/files/storage/attachments/hru/hru-docenza-diritto-tributario-2026.pdf",
       "applyUrl": "https://content.usi.ch/sites/default/files/storage/attachments/hru/hru-docenza-diritto-tributario-2026.pdf",
@@ -34,7 +36,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:34:34.185Z",
+      "crawledAt": "2026-12-25T22:35:36.767Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -54,7 +56,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:34:34.185Z",
+      "validThrough": "2027-01-24T22:35:36.767Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -80,7 +82,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:34:34.248Z",
+      "crawledAt": "2026-12-25T22:35:36.861Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -100,7 +102,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:34:34.248Z",
+      "validThrough": "2027-01-24T22:35:36.861Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -120,13 +122,13 @@
       "canton": "TI",
       "country": "CH",
       "sourceLang": "en",
-      "slug": "bando-di-selezione-per-un-posto-di-docente-a-contratto-in-economia-e-progettazione-del-mercato-usi-lugano",
+      "slug": "invito-a-presentare-candidature-per-una-posizione-di-docente-a-contratto-in-economia-e-pro",
       "department": "Faculty of Economics",
       "category": "staff",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:34:34.287Z",
+      "crawledAt": "2026-12-25T22:35:36.926Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -146,7 +148,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:34:34.287Z",
+      "validThrough": "2027-03-15T22:35:36.926Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -172,7 +174,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:34:34.369Z",
+      "crawledAt": "2026-12-25T22:35:37.080Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -192,7 +194,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:34:34.369Z",
+      "validThrough": "2027-03-15T22:35:37.080Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -218,7 +220,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:34:34.462Z",
+      "crawledAt": "2026-12-25T22:35:37.282Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -238,7 +240,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:34:34.462Z",
+      "validThrough": "2027-03-15T22:35:37.282Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -264,7 +266,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:34:34.528Z",
+      "crawledAt": "2026-12-25T22:35:37.400Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -274,7 +276,6 @@
         "location": "Lugano"
       },
       "id": "usi-universita-della-svizzera-italiana-156fddc85629",
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-23T13:03:20.959Z",
       "salaryMin": 54500,
       "salaryMax": 87500,
@@ -285,7 +286,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T10:34:34.528Z",
+      "validThrough": "2027-03-23T22:35:37.400Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -311,7 +312,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:34:34.588Z",
+      "crawledAt": "2026-12-25T22:35:37.497Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -331,7 +332,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:34:34.588Z",
+      "validThrough": "2027-03-19T22:35:37.497Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -357,7 +358,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:34:34.657Z",
+      "crawledAt": "2026-12-25T22:35:37.623Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -377,7 +378,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:34:34.657Z",
+      "validThrough": "2027-03-15T22:35:37.623Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -388,7 +389,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

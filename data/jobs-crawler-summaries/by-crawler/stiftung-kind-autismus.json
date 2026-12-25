@@ -1,7 +1,7 @@
 {
   "key": "stiftung-kind-autismus",
   "label": "Stiftung Kind und Autismus",
-  "generatedAt": "2026-12-24T09:22:15.476Z",
+  "generatedAt": "2026-12-25T21:35:25.077Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3858,
-  "avgDurationMs": 3858,
+  "unchangedCount": 2,
+  "durationMs": 9840,
+  "avgDurationMs": 9840,
   "durationHistory": [
-    3858
+    9840
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "stiftung-kind-autismus-a8888267502c",
       "slug": "psicomotricita-terapeuta-stiftung-kind-und-autismus-urdorf",
@@ -36,7 +38,7 @@
       "url": "https://app.reflinejobs.io/2044/0108/pub/102/index.html",
       "source": "Stiftung Kind und Autismus Dedicated Parser (Refline 2044)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:22:11.649Z",
+      "crawledAt": "2026-12-25T21:35:15.210Z",
       "addressLocality": "Urdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -74,7 +76,7 @@
       },
       "streetAddress": "Bergstrasse 28",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T09:22:11.649Z",
+      "validThrough": "2027-01-24T21:35:15.210Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -83,10 +85,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "stiftung-kind-autismus-30a978247924",
       "slug": "apprendistato-professionale-industria-alberghiera-efz-stiftung-kind-und-autismus-urdorf",
@@ -99,7 +98,7 @@
       "url": "https://app.reflinejobs.io/2044/0105/pub/101/index.html",
       "source": "Stiftung Kind und Autismus Dedicated Parser (Refline 2044)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:22:11.227Z",
+      "crawledAt": "2026-12-25T21:35:14.788Z",
       "addressLocality": "Urdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -137,7 +136,7 @@
       },
       "streetAddress": "Bergstrasse 28",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T09:22:11.227Z",
+      "validThrough": "2027-01-24T21:35:14.788Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -148,5 +147,5 @@
       }
     }
   ],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }
