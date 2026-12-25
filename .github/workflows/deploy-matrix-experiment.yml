@@ -861,7 +861,8 @@ jobs:
           # flags to it. A direct `vite build` keeps the ~6 GB Rollup graph
           # alive under the SSG emitters: runs 51753898309, 51754516644 and
           # 51754607193 ran out of heap that way, measuring nothing.
-          export BUILD_EXTRA_NODE_OPTIONS=''
+          # A variant may already carry its own flags.
+          export BUILD_EXTRA_NODE_OPTIONS="${BUILD_EXTRA_NODE_OPTIONS:-}"
           # freeze_clock: every variant sees the same "now" (the run build id),
           # so wall-clock instants printed into pages cannot differ between
           # variants built hours apart and compare_variants stays a RAW

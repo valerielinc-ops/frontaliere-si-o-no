@@ -419,7 +419,7 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
     expect(build?.run).toContain('npm run build:ci:stage 2>&1');
     expect(build?.run).toContain('npm run build:ci 2>&1');
     expect(build?.run).not.toMatch(/bin\/vite\b/);
-    expect(build?.run).toContain('export BUILD_EXTRA_NODE_OPTIONS=');
+    expect(build?.run).toContain('export BUILD_EXTRA_NODE_OPTIONS="${BUILD_EXTRA_NODE_OPTIONS:-}"');
     expect(readFileSync(resolve(ROOT, 'package.json'), 'utf8')).toContain('${BUILD_EXTRA_NODE_OPTIONS:-}');
     expect(build?.run).toContain('BUILD_EXTRA_NODE_OPTIONS="$BUILD_EXTRA_NODE_OPTIONS --cpu-prof');
     expect(build?.run).toContain('--cpu-prof-dir=/tmp/cpuprof');
