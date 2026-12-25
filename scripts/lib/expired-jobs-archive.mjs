@@ -369,6 +369,7 @@ function chooseCollisionReplacement(entry, route, locale, routePath, routeHolder
 
 /** After a record was repaired, bring the holder counts in line with the routes it serves now. */
 function syncRouteHolders(holders, before, after) {
+  if (before === after) return;
   for (const key of before) {
     if (after.has(key)) continue;
     const count = holders.get(key) || 0;
@@ -447,18 +448,17 @@ export function repairExpiredRoutesAgainstActive(expiredJobs, activeJobs, {
   // index and are read on demand, avoiding a full active-route map clone for
   // every archived crawler slice.
   const routeHolders = new Map();
-  for (const expiredJob of expiredJobs) {
-    addRouteHolders(routeHolders, localeRouteKeys(expiredJob, { expired: true }));
-  }
+  const routeKeys = createExpiredRouteKeys();
+  for (const expiredJob of expiredJobs) addRouteHolders(routeHolders, routeKeys.of(expiredJob));
 
   let changed = 0;
   let repairedRoutes = 0;
   const details = [];
   for (const expiredJob of expiredJobs) {
     if (!expiredJob || typeof expiredJob !== 'object') continue;
-    const initialKeys = localeRouteKeys(expiredJob, { expired: true });
+    const initialKeys = routeKeys.of(expiredJob);
     for (let round = 0; round < MAX_REPAIR_ROUNDS; round += 1) {
-      const ownKeys = localeRouteKeys(expiredJob, { expired: true });
+      const ownKeys = routeKeys.of(expiredJob);
       const conflictingRouteKeys = [...ownKeys].filter((routeKey) => {
         if (routeKey.startsWith('unresolved:')) return false;
         const owners = routeOwners.get(routeKey);
@@ -485,6 +485,7 @@ export function repairExpiredRoutesAgainstActive(expiredJobs, activeJobs, {
           expiredJob, route, locale, routeKey, routeHolders, ownKeys, routeOwners,
         );
 
+        routeKeys.clear();
         if (!replaceSlugRouteEverywhere(expiredJob, route, replacement, {
           source: 'expired-jobs-archive.repairExpiredRoutesAgainstActive',
           reason: 'route collides with a distinct active posting',
@@ -504,7 +505,7 @@ export function repairExpiredRoutesAgainstActive(expiredJobs, activeJobs, {
       }
       if (!progressed) break;
     }
-      syncRouteHolders(routeHolders, initialKeys, localeRouteKeys(expiredJob, { expired: true }));
+    syncRouteHolders(routeHolders, initialKeys, routeKeys.of(expiredJob));
   }
 
   return { entries: expiredJobs, changed, repairedRoutes, details };
@@ -634,6 +635,7 @@ function repairExpiredRoutesWithinArchiveObserved(
     sourceIdentityOnly = false,
   } = {},
   beforeFirstMutation = null,
+  routeKeys = createExpiredRouteKeys(),
 ) {
   if (!Array.isArray(entries) || entries.length < 2) {
     return {
@@ -649,7 +651,7 @@ function repairExpiredRoutesWithinArchiveObserved(
   const routeHolders = new Map();
   for (const entry of ordered) {
     if (entry && typeof entry === 'object') {
-      addRouteHolders(routeHolders, localeRouteKeys(entry, { expired: true }));
+      addRouteHolders(routeHolders, routeKeys.of(entry));
     }
   }
   let changed = 0;
@@ -667,11 +669,11 @@ function repairExpiredRoutesWithinArchiveObserved(
 
     // The keys only change when the record is mutated below, so they are
     // recomputed after a mutation attempt and reused otherwise.
-    const initialKeys = localeRouteKeys(entry, { expired: true });
+    const initialKeys = routeKeys.of(entry);
     let currentKeys = initialKeys;
     let mutationAttempted = false;
     for (let round = 0; round < MAX_REPAIR_ROUNDS; round += 1) {
-      if (mutationAttempted) currentKeys = localeRouteKeys(entry, { expired: true });
+      if (mutationAttempted) currentKeys = routeKeys.of(entry);
       mutationAttempted = false;
       const ownKeys = currentKeys;
       const conflictingRouteKeys = [];
@@ -717,6 +719,7 @@ function repairExpiredRoutesWithinArchiveObserved(
           beforeFirstMutation = null;
           notify();
         }
+        routeKeys.clear();
         if (!replaceSlugRouteEverywhere(entry, route, replacement, {
           source,
           reason: 'route collides with a distinct expired posting',
@@ -737,8 +740,8 @@ function repairExpiredRoutesWithinArchiveObserved(
       }
       if (!progressed) break;
     }
-    const finalKeys = mutationAttempted ? localeRouteKeys(entry, { expired: true }) : currentKeys;
-    if (finalKeys !== initialKeys) syncRouteHolders(routeHolders, initialKeys, finalKeys);
+    const finalKeys = mutationAttempted ? routeKeys.of(entry) : currentKeys;
+    syncRouteHolders(routeHolders, initialKeys, finalKeys);
 
     for (const routeKey of finalKeys) {
       if (routeKey.startsWith('unresolved:')) continue;
@@ -1668,6 +1671,26 @@ export function localeRouteKeys(job = {}, options = {}) {
 }
 
 /**
+ * `localeRouteKeys` of expired records, derived once per state of the record.
+ * Repairing and collapsing an archive asks for the same records several times
+ * and mutates very few of them. Two records can share a nested slug map, so
+ * whoever mutates one calls `clear`, not a removal of that record alone.
+ */
+function createExpiredRouteKeys() {
+  const byEntry = new Map();
+  return {
+    of(entry) {
+      let keys = byEntry.get(entry);
+      if (!keys) byEntry.set(entry, (keys = localeRouteKeys(entry, { expired: true })));
+      return keys;
+    },
+    clear() {
+      byEntry.clear();
+    },
+  };
+}
+
+/**
  * Archive jobs removed by a publication-time filter.
  *
  * Unlike a source-slice disappearance, a Swiss gate drop happens after the
@@ -2186,11 +2209,15 @@ function compareArchiveEntries(a, b) {
  * is no posting for either of them to contaminate, and the retired-alias
  * repairs this function exists for are almost all of that shape.
  */
-function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-dedup' } = {}) {
+function collapseDuplicateRouteEntriesOnce(
+  entries,
+  { source = 'expired-archive-dedup' } = {},
+  routeKeys = createExpiredRouteKeys(),
+) {
   // Every route an entry holds, namespaced by company. Used to decide whether
   // a route a survivor would GAIN is already somebody else's.
   const namespaced = (entry) => (entry?.companyKey
-    ? [...localeRouteKeys(entry, { expired: true })].map((route) => `${entry.companyKey}::${route}`)
+    ? Array.from(routeKeys.of(entry), (route) => `${entry.companyKey}::${route}`)
     : []);
   // The routes an entry may MERGE through. The companyKey namespace is what
   // keeps two companies apart (a component never spans two companyKeys); the
@@ -2205,12 +2232,10 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
     }
     return cls;
   };
-  // `keys` lets the main loop compute an entry's locale routes once for all of
-  // its lookups; the entry is not mutated between them.
-  const mergeRoutesOfClass = (entry, cls, keys = null) => (entry?.companyKey
-    ? [...(keys ?? localeRouteKeys(entry, { expired: true }))].map((route) => `${entry.companyKey}::${cls}::${route}`)
+  const mergeRoutesOfClass = (entry, cls) => (entry?.companyKey
+    ? Array.from(routeKeys.of(entry), (route) => `${entry.companyKey}::${cls}::${route}`)
     : []);
-  const mergeRoutes = (entry, keys = null) => mergeRoutesOfClass(entry, identityClass(entry), keys);
+  const mergeRoutes = (entry) => mergeRoutesOfClass(entry, identityClass(entry));
   const otherClass = (entry) => (identityClass(entry) === 'named' ? 'unnamed' : 'named');
   let identityRefused = 0;
   // Entries are visited in a CANONICAL order, not the caller's. The collapse is
@@ -2273,11 +2298,10 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
   for (const entry of input) {
     // A shared route with an entry of the other identity class is left as it
     // is: counted here so the refusal is visible in the archive reports.
-    const entryKeys = entry?.companyKey ? localeRouteKeys(entry, { expired: true }) : null;
-    if (mergeRoutesOfClass(entry, otherClass(entry), entryKeys).some((route) => owners.has(route))) {
+    if (mergeRoutesOfClass(entry, otherClass(entry)).some((route) => owners.has(route))) {
       identityRefused += 1;
     }
-    const entryRoutes = mergeRoutes(entry, entryKeys);
+    const entryRoutes = mergeRoutes(entry);
     const claimed = new Set(entryRoutes.map((route) => owners.get(route)).filter(Boolean));
     if (claimed.size === 0) {
       keep(entry, { routes: entryRoutes });
@@ -2316,7 +2340,7 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
         capRefused += 1;
         capRefusedScopes.push({
           entries: new Set(component),
-          routes: new Set(component.flatMap((member) => [...localeRouteKeys(member, { expired: true })])),
+          routes: new Set(component.flatMap((member) => [...routeKeys.of(member)])),
         });
       } else {
         throw error;
@@ -2413,7 +2437,11 @@ function archiveEntriesSignature(entries) {
 }
 
 export function collapseDuplicateRouteEntries(entries, options = {}) {
-  const routeRepair = repairExpiredRoutesWithinArchive(entries, options);
+  // `collapseDuplicateRouteEntriesOnce` never writes to its input and asks for a
+  // survivor's keys only once its history is complete, so one set of keys serves
+  // every pass.
+  const routeKeys = createExpiredRouteKeys();
+  const routeRepair = repairExpiredRoutesWithinArchiveObserved(entries, options, null, routeKeys);
   let current = entries;
   // The initial state is hashed only when a pass needs it. Nothing mutates a
   // record between here and the first mutation of the post-collapse repair
@@ -2433,7 +2461,7 @@ export function collapseDuplicateRouteEntries(entries, options = {}) {
   const repairDetails = [...routeRepair.details];
 
   for (let pass = 0; pass < MAX_COLLAPSE_PASSES; pass += 1) {
-    const result = collapseDuplicateRouteEntriesOnce(current, options);
+    const result = collapseDuplicateRouteEntriesOnce(current, options, routeKeys);
     const { capRefusedScopes = [], ...resultSummary } = result;
     if (pass === 0) firstPassCapRefused = result.capRefused;
     collapsed += result.collapsed;
@@ -2471,7 +2499,7 @@ export function collapseDuplicateRouteEntries(entries, options = {}) {
       }, () => {
         repairMutated = true;
         hashInitialState();
-      });
+      }, routeKeys);
     repairedRoutes += postCollapseRepair.repairedRoutes;
     if (repairDetails.length < 20) {
       repairDetails.push(...postCollapseRepair.details.slice(0, 20 - repairDetails.length));

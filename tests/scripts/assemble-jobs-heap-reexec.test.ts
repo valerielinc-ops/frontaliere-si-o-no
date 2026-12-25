@@ -208,6 +208,6 @@ console.log('imported', process.pid);
   it('gives the deploy prep assemble step an explicit 8 GB heap', () => {
     const workflow = YAML.parse(fs.readFileSync(path.join(ROOT, '.github/workflows/deploy.yml'), 'utf8'));
     const step = workflow.jobs.prep.steps.find((s: { id?: string }) => s.id === 'assemble_jobs');
-    expect(step.env.NODE_OPTIONS).toBe('--max-old-space-size=8192');
+    expect(step.env.NODE_OPTIONS).toMatch(/^--max-old-space-size=8192( |$)/);
   });
 });

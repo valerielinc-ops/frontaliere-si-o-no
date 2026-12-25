@@ -420,7 +420,9 @@ jobs:
       - name: Assemble jobs dataset from per-crawler slices
         id: assemble_jobs
         env:
-          NODE_OPTIONS: --max-old-space-size=8192
+          # 64 MB of young space, as in the build: 20-37 s less garbage
+          # collection here, at a lower peak (run 51789654000).
+          NODE_OPTIONS: --max-old-space-size=8192 --max-semi-space-size=64
         run: node scripts/assemble-jobs-dataset.mjs --stats
       - name: Save assemble-jobs cache
         if: ${{ steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && steps.assemble_cache.outputs.cache-hit != 'true' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' }}
@@ -461,6 +463,7 @@ jobs:
       - name: Housekeeping (cross-crawler dedup + locale hardening)
         env:
           JOBS_SKIP_URL_VALIDATION: '1'
+          NODE_OPTIONS: --max-semi-space-size=64
         run: node scripts/cleanup-jobs.mjs
       - name: Refresh employer-profiles snapshot and weekly-employers link list
         # Both only read data/jobs.json, each writes its own file and neither
@@ -474,11 +477,16 @@ jobs:
           bash scripts/ci/background-step.sh wait weekly-employers || rc=$?
           exit "$rc"
       - name: Mine all job slugs for 404 coverage
+        # The slug registry and its canton migration only write the registry;
+        # the related-search summary below only reads the jobs and its own
+        # candidates. They overlap: 225 s instead of 313 with the same bytes,
+        # and 4.6 GB of the 16 still free (run 51785130729). The migration step
+        # further down joins them and fails with their exit code.
         env:
-          NODE_OPTIONS: --max-old-space-size=12288
-        run: node scripts/mine-all-job-slugs.mjs
-      - name: Canton-aware migration of slug registry
-        run: node scripts/migrate-all-known-job-slugs-canton-aware.mjs
+          NODE_OPTIONS: --max-old-space-size=12288 --max-semi-space-size=64
+        run: >-
+          bash scripts/ci/background-step.sh start job-slugs -- bash -ec
+          'node scripts/mine-all-job-slugs.mjs; node scripts/migrate-all-known-job-slugs-canton-aware.mjs'
       - name: Join responsive image thumbnails
         run: bash scripts/ci/background-step.sh wait thumbnails
       - name: Cleanup stale news sitemap entries
@@ -500,6 +508,8 @@ jobs:
           RELATED_SEARCH_CLUSTERS_SUMMARY_OUT: data/related-search-clusters-summary.json
           NODE_OPTIONS: '--max-old-space-size=14336 --expose-gc'
         run: ./node_modules/.bin/tsx scripts/generate-related-search-clusters-summary.ts
+      - name: Canton-aware migration of slug registry
+        run: bash scripts/ci/background-step.sh wait job-slugs
       - name: Freeze article-link input mode
         id: article_mirror_mode
         env:
@@ -810,8 +820,27 @@ jobs:
             echo "GIT_SSL_CAPATH=/etc/ssl/certs"
           } >> "$GITHUB_ENV"
 
+      # Without the directories that "Restore prepared snapshot" brings from
+      # prep: they are two thirds of the repository and git served them at
+      # 20 MB/s only to be overwritten (183 s of checkout against 49 s, run
+      # 51784895339). The small files of data/ stay: the steps before the
+      # snapshot can read them. A blob outside the filter is fetched on demand.
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/data/all-known-job-slugs/
+            !/data/jobs/
+            !/data/jobs-snapshots-history/
+            !/data/jobs-stats-history/
+            !/data/orphan-enriched-data/
+            !/data/prospector/
+            !/data/seo-404-compat/
+            !/data/url-first-seen/
+            !/data/url-first-seen.json
 
       # I build-locale morivano exit 134 sul muro V8 (12288 MB) con l'host
       # ancora largo (~2 GB MemAvailable, ~3 GB SwapFree — run 32319344037):
@@ -1355,6 +1384,10 @@ jobs:
           BUILD_STAGE_HANDOFF_DIR: ${{ runner.temp }}/build-stage-handoff
         run: |
           set -o pipefail
+
+          # The runners differ in speed by a fifth or more: without the model, two
+          # builds cannot be compared.
+          echo "[runner-cpu] $(lscpu | sed -n 's/^Model name: *//p') x$(nproc)"
 
           # Host-memory sampler. The builds that die report only
           # "The runner has received a shutdown signal" and exit 143, which

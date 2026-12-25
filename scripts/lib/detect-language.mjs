@@ -77,54 +77,64 @@ export function languageDetectionMemoStats() {
   return { size: languageMemo.size, enabled: languageMemoEnabled(), max: LANGUAGE_MEMO_MAX };
 }
 
-/**
- * Build a trigram frequency map from text.
- */
-function buildTrigramMap(text) {
-  const map = new Map();
-  const clean = text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '') // strip diacritics for matching
-    .replace(/[^a-z\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  for (let i = 0; i < clean.length - 2; i++) {
-    const tri = clean.substring(i, i + 3);
-    if (tri.includes(' ')) continue;
-    map.set(tri, (map.get(tri) || 0) + 1);
-  }
-  return map;
-}
+// Trigrams of a-z letters as numbers: the detector runs on every localized text
+// of the dataset, and a string per position was most of its cost.
+const LETTERS = 26;
+const FIRST_LETTER = 97;
+const trigramCounts = new Uint32Array(LETTERS ** 3);
 
 /**
- * Score text against a language's trigram profile.
- * Returns a similarity score (higher = more likely that language).
+ * Count the trigrams of the words of `text`, letters without diacritics, in
+ * `trigramCounts`. Everything that is not a letter ends a word.
  */
-function scoreLanguage(trigramMap, profileTrigrams) {
-  let score = 0;
-  const len = profileTrigrams.length;
-  for (let i = 0; i < len; i++) {
-    const tri = profileTrigrams[i]
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-    const count = trigramMap.get(tri) || 0;
-    if (count > 0) {
-      // Weight higher-ranked trigrams more (rank 0 = weight 50, rank 49 = weight 1)
-      score += count * (len - i);
+function countTrigrams(text) {
+  trigramCounts.fill(0);
+  const clean = text.toLowerCase().normalize('NFD');
+  let trigram = 0;
+  let letters = 0;
+  for (let i = 0; i < clean.length; i++) {
+    const code = clean.charCodeAt(i);
+    if (code >= 0x300 && code <= 0x36f) continue; // a diacritic does not end the word
+    const letter = code - FIRST_LETTER;
+    if (letter < 0 || letter >= LETTERS) {
+      letters = 0;
+      continue;
     }
+    trigram = (trigram * LETTERS + letter) % trigramCounts.length;
+    if (++letters >= 3) trigramCounts[trigram]++;
   }
+}
+
+/** Trigram number and weight: rank 0 weighs most, the last one 1. */
+const PROFILE_WEIGHTS = Object.fromEntries(Object.entries(TRIGRAM_PROFILES).map(([locale, profile]) => [
+  locale,
+  profile.flatMap((entry, rank) => {
+    const trigram = entry.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (!/^[a-z]{3}$/.test(trigram)) return []; // the text has no such trigram
+    const [a, b, c] = [...trigram].map((letter) => letter.charCodeAt(0) - FIRST_LETTER);
+    return [[(a * LETTERS + b) * LETTERS + c, profile.length - rank]];
+  }),
+]));
+
+/** Score the counted text against a language's profile (higher = more likely). */
+function scoreLanguage(locale) {
+  let score = 0;
+  for (const [trigram, weight] of PROFILE_WEIGHTS[locale]) score += trigramCounts[trigram] * weight;
   return score;
 }
+
+const allMatches = (patterns) => Object.fromEntries(
+  Object.entries(patterns).map(([locale, pattern]) => [locale, new RegExp(pattern.source, 'gi')]),
+);
+const MARKER_WORDS_ALL = allMatches(MARKER_WORDS);
+const STRONG_MARKERS_ALL = allMatches(STRONG_MARKERS);
 
 /**
  * Count marker word hits for a language.
  */
 function countMarkerHits(text, locale) {
-  const pattern = MARKER_WORDS[locale];
-  if (!pattern) return 0;
-  const matches = text.match(new RegExp(pattern.source, 'gi'));
-  return matches ? matches.length : 0;
+  const pattern = MARKER_WORDS_ALL[locale];
+  return pattern ? (text.match(pattern)?.length ?? 0) : 0;
 }
 
 /**
@@ -146,9 +156,9 @@ function detectLanguageWithConfidenceUncached(text = '', fallback = 'en') {
   // ── Phase 1: Strong marker short-circuit for very short text ──
   if (t.length < 80) {
     for (const locale of locales) {
-      const strong = STRONG_MARKERS[locale];
+      const strong = STRONG_MARKERS_ALL[locale];
       if (strong) {
-        const strongMatches = t.match(new RegExp(strong.source, 'gi'));
+        const strongMatches = t.match(strong);
         if (strongMatches && strongMatches.length >= 2) {
           return { lang: locale, confidence: 0.85, scores: {} };
         }
@@ -157,13 +167,13 @@ function detectLanguageWithConfidenceUncached(text = '', fallback = 'en') {
   }
 
   // ── Phase 2: Combined trigram + marker word scoring ──
-  const trigramMap = buildTrigramMap(t);
+  countTrigrams(t);
   const scores = {};
   let maxScore = 0;
   let maxLang = fallback;
 
   for (const locale of locales) {
-    const trigramScore = scoreLanguage(trigramMap, TRIGRAM_PROFILES[locale]);
+    const trigramScore = scoreLanguage(locale);
     const markerHits = countMarkerHits(t, locale);
     // Weight: 70% trigrams, 30% marker words (marker words are stronger signal for job postings)
     const combined = trigramScore + markerHits * 15;
