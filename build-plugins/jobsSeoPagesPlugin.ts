@@ -2554,13 +2554,15 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   return size;
  };
 
- const jobsSeoMemDetails = (phaseDetails: BuildMemDetails = {}): BuildMemDetails => {
+ // `countTracking: false` for the sweep's own markers: walking the 1.1 M registry
+ // rows took about 0.9 s at each of the 50 lines.
+ const jobsSeoMemDetails = (phaseDetails: BuildMemDetails = {}, { countTracking = true } = {}): BuildMemDetails => {
   const trafficStats = trafficFilter.memoryStats();
   return {
    validJobs: jobsSeoMemContext.validJobs?.length ?? 0,
    ...stringMapMemoryDetails(jobsSeoMemContext.jobHtmlCache, 'jobHtmlCache'),
    ...stringMapMemoryDetails(jobsSeoMemContext.expiredSoftLandingCache, 'expiredSoftLandingCache'),
-   ...trackingMemoryDetails(jobsSeoMemContext.tracking),
+   ...(countTracking ? trackingMemoryDetails(jobsSeoMemContext.tracking) : {}),
    expiredBySlug: jobsSeoMemContext.expiredBySlug?.size ?? 0,
    orphanGscData: jobsSeoMemContext.orphanGscData?.size ?? 0,
    relatedJobsByCategory: jobsSeoMemContext.relatedJobsByCategory?.size ?? 0,
@@ -15773,9 +15775,9 @@ ${staticAnalyticsHtml}
   // An empty slot used to bypass the memory marker as well as the drain.
   // Preserve that slot's GC cadence even under JOBS_SEO_MEM_GC=1.
   if (sampleOnly) {
-   logBuildMem('jobsSeoPages: expired-sweep-progress', collector, jobsSeoMemDetails(details), { forceGc: false });
+   logBuildMem('jobsSeoPages: expired-sweep-progress', collector, jobsSeoMemDetails(details, { countTracking: false }), { forceGc: false });
   } else {
-   logJobsSeoMem('expired-sweep-progress', details);
+   logBuildMem('jobsSeoPages: expired-sweep-progress', collector, jobsSeoMemDetails(details, { countTracking: false }), jobsSeoMemOptions);
   }
   expiredSweepTiming = newExpiredSweepTiming();
  };
@@ -16146,7 +16148,17 @@ ${staticAnalyticsHtml}
  expiredSweepTiming = newExpiredSweepTiming();
  expiredSweepClock = new ExpiredSweepClock();
  const sweepStartCounters = expiredSweepTiming;
+ // Records read together, before the sweep needs them: one at a time, each of
+ // the 241,000 reads of a leg blocked the only render thread for 1.3 ms.
+ const EXPIRED_SWEEP_READ_AHEAD = 64;
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
+ if (expiredSlugIndex % EXPIRED_SWEEP_READ_AHEAD === 0) {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
+  await archiveOverflow.readAhead(expiredSweepTasks
+   .slice(expiredSlugIndex, expiredSlugIndex + EXPIRED_SWEEP_READ_AHEAD)
+   .filter((task) => task.slug && !task.blocked && task.owner == null && !task.pathScoped)
+   .map((task) => task.slug));
+ }
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.rest);
  const sweepTask = expiredSweepTasks[expiredSlugIndex];
  const slug = sweepTask.slug;
@@ -16757,8 +16769,12 @@ ${staticAnalyticsHtml}
  // goes live before the shard push and must still answer for it meanwhile.
  // Add the edge copy before considering static suppression. The exact same
  // successful writer call is required by `shouldSkipExpiredJobStaticPage`.
+ // With no requested section the Worker never asks the dataset (its manifest
+ // lists no active section): 770,000 records per language were a rehearsal that
+ // cost 7.6 minutes of the sweep and 1.6 of upload in run 51710809723. The build
+ // that requests a section writes all of its records before the shard push.
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.edgeRecord);
- if (expiredJobEdgeSelected || expiredJobEdgeRequestedSections.length > 0) {
+ if (expiredJobEdgeRequestedSections.length > 0) {
   const pathSection = expiredJobEdgeSectionForPath(relPath, locale);
   const section = expiredJobEdgeSelected || (pathSection && expiredJobEdgeRequestedSections.includes(pathSection))
    ? pathSection
