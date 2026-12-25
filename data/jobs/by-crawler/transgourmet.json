@@ -1,7 +1,7 @@
 {
   "crawlerKey": "transgourmet",
-  "assembledAt": "2026-12-24T22:00:40.735Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T10:16:13.748Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "transgourmet-7566d307-512",
@@ -34,7 +34,7 @@
       "url": "https://jobs.transgourmet.ch/postes-vacantes/collaboratrice-collaborateur-service-clients/7566d307-5124-40a5-b3ca-73ffc6a6d14f",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T21:56:31.039Z",
+      "crawledAt": "2026-12-25T10:10:20.901Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -105,7 +105,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:56:31.039Z",
+      "validThrough": "2027-02-25T10:10:20.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -139,7 +139,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-getraenke/7cbf3c38-70bf-4fe7-b7ef-3924d5b84817",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.038Z",
+      "crawledAt": "2026-12-25T10:10:20.900Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -205,7 +205,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:56:31.038Z",
+      "validThrough": "2027-02-24T10:10:20.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -239,7 +239,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-kasse-check-in-und-checkout/26650ca0-112f-4ef3-a174-f7d7cf0d9ca3",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.037Z",
+      "crawledAt": "2026-12-25T10:10:20.899Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -305,7 +305,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:56:31.037Z",
+      "validThrough": "2027-03-03T10:10:20.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -339,7 +339,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-warenannahme-non-food/67f05f80-517e-43f7-9e0d-35e6802dc2c6",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.037Z",
+      "crawledAt": "2026-12-25T10:10:20.899Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -405,7 +405,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T21:56:31.037Z",
+      "validThrough": "2027-01-24T10:10:20.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -439,7 +439,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/ict-supporterin-ict-supporter/818de515-1ad6-4992-847f-afa87659dad4",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.036Z",
+      "crawledAt": "2026-12-25T10:10:20.898Z",
       "addressLocality": "Moosseedorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -508,7 +508,101 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T21:56:31.036Z",
+      "validThrough": "2027-01-31T10:10:20.898Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "transgourmet-aaae60a5-5c5",
+      "slug": "mitarbeiterin-addetto-a-alle-vendite-chauffeur-warenannahme-dubendorf-80-100-transgourmet-dubendorf",
+      "slugByLocale": {
+        "it": "mitarbeiterin-addetto-a-alle-vendite-chauffeur-warenannahme-dubendorf-80-100-transgourmet-dubendorf",
+        "en": "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet",
+        "de": "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet",
+        "fr": "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet"
+      },
+      "company": "Transgourmet",
+      "companyKey": "transgourmet",
+      "companyDomain": "transgourmet.ch",
+      "title": "Mitarbeiterin / Mitarbeiter Verkauf Chauffeur, Warenannahme, Dübendorf, 80-100%",
+      "titleByLocale": {
+        "it": "Addetta / Addetto alle vendite, autista, ricezione merci, Dübendorf, 80-100%",
+        "en": "Sales Associate / Driver, Goods Receiving, Dübendorf, 80-100%",
+        "de": "Mitarbeiterin / Mitarbeiter Verkauf Chauffeur, Warenannahme, Dübendorf, 80-100%",
+        "fr": "Employée / Employé de vente, chauffeur, réception des marchandises, Dübendorf, 80-100%"
+      },
+      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du schaffst ein Umfeld, in dem sich unsere Kund/-innen gut zurechtfinden und gerne einkaufen und auf Augenhöhe mit Fachpersonen kommunizieren\n• Du sorgst für die Einhaltung der vorgegebenen internen und gesetzlichen QS- und ASIB Richtlinien\n• Du gewährleistest die ständige Verfügbarkeit unserer Produkte und führst regelmässig Inventaraufnahmen durch\n• Du nimmst Reklamationen professionell entgegen und leitest diese entsprechend weiter\n• Am Check-out scannst du die Ware\n• Du belädst dein Fahrzeug und sicherst die Ladung professionell\n\n## Anforderungen\n• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Bäcker, Detailhandel, Metzger)\n• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten\n• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus\n• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert\n• Du besitzt einen Führerausweis der Kategorie B\n• Du hast die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
+      "descriptionByLocale": {
+        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Si crea un ambiente in cui i nostri clienti trovano la loro strada intorno bene e come fare acquisti e comunicare a livello degli occhi con gli esperti\n• Garantisci il rispetto delle linee guida QS e ASIB interne e legali\n• Garantisci la costante disponibilità dei nostri prodotti e effettua regolarmente inventari\n• Prendere reclami professionalmente e trasmetterli di conseguenza\n• Al check-out si esegue la scansione della merce\n• Caricate il vostro veicolo e assicurate il carico professionalmente\n\n## Requisiti\n• Hai completato la formazione nel settore alimentare (cook, panettiere, rivenditore, macellaio)\n• Ti piace offrire ai nostri clienti una grande esperienza di shopping\n• Si distingue il vostro metodo di lavoro altamente affidabile ed efficiente\n• Sei un team capace personalità che è entusiasta di nuove sfide\n• Hai una patente di guida di categoria B\n• Hai completato l'allenamento del camion e/o del drawbar (standard SUVA)\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nVendita di cibo\nLuogo di lavoro\nCompiti\nRequisiti",
+        "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss supply and pick-up wholesale trade and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retailers).\n\n## Tasks\n• You create an environment in which our customers find their way around well and like to shop and communicate at eye level with experts\n• You ensure compliance with the internal and legal QS and ASIB guidelines\n• You ensure the constant availability of our products and regularly carry out inventories\n• You take complaints professionally and forward them accordingly\n• At the check-out you scan the goods\n• You load your vehicle and secure the cargo professionally\n\n## Requirements\n• You have completed training in the food industry (cook, baker, retailer, butcher)\n• You enjoy offering our customers a great shopping experience\n• You distinguish your highly reliable and efficient work method\n• You are a team capable personality who is enthusiastic about new challenges\n• You have a category B driving licence\n• You have completed the truck and/or drawbar training (SUVA standard)\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nPerpetual\nJob opening: immediately or by agreement\n\n## Specialisation\nSale of food\nPlace of work\nTasks\nRequirements",
+        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du schaffst ein Umfeld, in dem sich unsere Kund/-innen gut zurechtfinden und gerne einkaufen und auf Augenhöhe mit Fachpersonen kommunizieren\n• Du sorgst für die Einhaltung der vorgegebenen internen und gesetzlichen QS- und ASIB Richtlinien\n• Du gewährleistest die ständige Verfügbarkeit unserer Produkte und führst regelmässig Inventaraufnahmen durch\n• Du nimmst Reklamationen professionell entgegen und leitest diese entsprechend weiter\n• Am Check-out scannst du die Ware\n• Du belädst dein Fahrzeug und sicherst die Ladung professionell\n\n## Anforderungen\n• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Bäcker, Detailhandel, Metzger)\n• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten\n• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus\n• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert\n• Du besitzt einen Führerausweis der Kategorie B\n• Du hast die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
+        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâches\n• Vous créez un environnement dans lequel nos clients trouvent leur chemin et aiment acheter et communiquer au niveau des yeux avec des experts\n• Vous veillez au respect des lignes directrices internes et légales QS et ASIB\n• Vous assurez la disponibilité constante de nos produits et effectuez régulièrement des inventaires\n• Vous prenez des plaintes professionnellement et les transmettez en conséquence\n• Au check-out, vous balayez les marchandises\n• Vous chargez votre véhicule et sécurisez la cargaison professionnellement\n\n## Exigences\n• Vous avez suivi une formation dans l'industrie alimentaire (cuisson, boulanger, détaillant, boucher)\n• Vous aimez offrir à nos clients une excellente expérience d'achat\n• Vous distinguez votre méthode de travail hautement fiable et efficace\n• Vous êtes une personnalité capable d'équipe qui est enthousiaste face aux nouveaux défis\n• Vous avez un permis de conduire de catégorie B\n• Vous avez suivi la formation de camion et/ou de timon (norme SUVA)\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nVente de produits alimentaires\nLieu de travail\nTâches\nExigences"
+      },
+      "location": "Dübendorf",
+      "canton": "ZH",
+      "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-duebendorf/aaae60a5-5c51-43cc-8c61-6b14451be91b",
+      "source": "Transgourmet Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:10:20.897Z",
+      "addressLocality": "Dübendorf",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8600",
+      "streetAddress": "Neugutstrasse 90",
+      "category": "Commerciale",
+      "contract": "permanent",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Commercio all'ingrosso alimentare",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "pensum": "80-100%",
+      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=170902",
+      "requirements": [
+        "• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Bäcker, Detailhandel, Metzger)",
+        "• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten",
+        "• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus",
+        "• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert",
+        "• Du besitzt einen Führerausweis der Kategorie B",
+        "• Du hast die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Bäcker, Detailhandel, Metzger)",
+          "• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten",
+          "• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus",
+          "• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert",
+          "• Du besitzt einen Führerausweis der Kategorie B",
+          "• Du hast die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet"
+        ]
+      },
+      "firstSeenAt": "2026-10-30T09:35:49.070Z",
+      "salaryMin": 84000,
+      "salaryMax": 131000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 131000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-28T10:10:20.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -542,7 +636,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-getraenke/1393a068-3191-4847-99b7-93e65bc788ce",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.035Z",
+      "crawledAt": "2026-12-25T10:10:20.897Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -607,7 +701,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:56:31.035Z",
+      "validThrough": "2027-03-03T10:10:20.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -641,7 +735,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/senior-system-engineer-plattform-management/90746f2a-52fd-46df-b015-1be19beb0290",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.034Z",
+      "crawledAt": "2026-12-25T10:10:20.896Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -693,101 +787,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T21:56:31.034Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "transgourmet-aaae60a5-5c5",
-      "slug": "mitarbeiterin-addetto-a-alle-vendite-chauffeur-warenannahme-dubendorf-80-100-transgourmet-dubendorf",
-      "slugByLocale": {
-        "it": "mitarbeiterin-addetto-a-alle-vendite-chauffeur-warenannahme-dubendorf-80-100-transgourmet-dubendorf",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet",
-        "de": "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet"
-      },
-      "company": "Transgourmet",
-      "companyKey": "transgourmet",
-      "companyDomain": "transgourmet.ch",
-      "title": "Mitarbeiterin / Mitarbeiter Verkauf Chauffeur, Warenannahme, Dübendorf, 80-100%",
-      "titleByLocale": {
-        "it": "Addetta / Addetto alle vendite, autista, ricezione merci, Dübendorf, 80-100%",
-        "en": "Sales Associate / Driver, Goods Receiving, Dübendorf, 80-100%",
-        "de": "Mitarbeiterin / Mitarbeiter Verkauf Chauffeur, Warenannahme, Dübendorf, 80-100%",
-        "fr": "Employée / Employé de vente, chauffeur, réception des marchandises, Dübendorf, 80-100%"
-      },
-      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du schaffst ein Umfeld, in dem sich unsere Kund/-innen gut zurechtfinden und gerne einkaufen und auf Augenhöhe mit Fachpersonen kommunizieren\n• Du sorgst für die Einhaltung der vorgegebenen internen und gesetzlichen QS- und ASIB Richtlinien\n• Du gewährleistest die ständige Verfügbarkeit unserer Produkte und führst regelmässig Inventaraufnahmen durch\n• Du nimmst Reklamationen professionell entgegen und leitest diese entsprechend weiter\n• Am Check-out scannst du die Ware\n• Du belädst dein Fahrzeug und sicherst die Ladung professionell\n\n## Anforderungen\n• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Bäcker, Detailhandel, Metzger)\n• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten\n• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus\n• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert\n• Du besitzt einen Führerausweis der Kategorie B\n• Du hast die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
-      "descriptionByLocale": {
-        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Si crea un ambiente in cui i nostri clienti trovano la loro strada intorno bene e come fare acquisti e comunicare a livello degli occhi con gli esperti\n• Garantisci il rispetto delle linee guida QS e ASIB interne e legali\n• Garantisci la costante disponibilità dei nostri prodotti e effettua regolarmente inventari\n• Prendere reclami professionalmente e trasmetterli di conseguenza\n• Al check-out si esegue la scansione della merce\n• Caricate il vostro veicolo e assicurate il carico professionalmente\n\n## Requisiti\n• Hai completato la formazione nel settore alimentare (cook, panettiere, rivenditore, macellaio)\n• Ti piace offrire ai nostri clienti una grande esperienza di shopping\n• Si distingue il vostro metodo di lavoro altamente affidabile ed efficiente\n• Sei un team capace personalità che è entusiasta di nuove sfide\n• Hai una patente di guida di categoria B\n• Hai completato l'allenamento del camion e/o del drawbar (standard SUVA)\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nVendita di cibo\nLuogo di lavoro\nCompiti\nRequisiti",
-        "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss supply and pick-up wholesale trade and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retailers).\n\n## Tasks\n• You create an environment in which our customers find their way around well and like to shop and communicate at eye level with experts\n• You ensure compliance with the internal and legal QS and ASIB guidelines\n• You ensure the constant availability of our products and regularly carry out inventories\n• You take complaints professionally and forward them accordingly\n• At the check-out you scan the goods\n• You load your vehicle and secure the cargo professionally\n\n## Requirements\n• You have completed training in the food industry (cook, baker, retailer, butcher)\n• You enjoy offering our customers a great shopping experience\n• You distinguish your highly reliable and efficient work method\n• You are a team capable personality who is enthusiastic about new challenges\n• You have a category B driving licence\n• You have completed the truck and/or drawbar training (SUVA standard)\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nPerpetual\nJob opening: immediately or by agreement\n\n## Specialisation\nSale of food\nPlace of work\nTasks\nRequirements",
-        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du schaffst ein Umfeld, in dem sich unsere Kund/-innen gut zurechtfinden und gerne einkaufen und auf Augenhöhe mit Fachpersonen kommunizieren\n• Du sorgst für die Einhaltung der vorgegebenen internen und gesetzlichen QS- und ASIB Richtlinien\n• Du gewährleistest die ständige Verfügbarkeit unserer Produkte und führst regelmässig Inventaraufnahmen durch\n• Du nimmst Reklamationen professionell entgegen und leitest diese entsprechend weiter\n• Am Check-out scannst du die Ware\n• Du belädst dein Fahrzeug und sicherst die Ladung professionell\n\n## Anforderungen\n• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Bäcker, Detailhandel, Metzger)\n• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten\n• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus\n• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert\n• Du besitzt einen Führerausweis der Kategorie B\n• Du hast die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
-        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâches\n• Vous créez un environnement dans lequel nos clients trouvent leur chemin et aiment acheter et communiquer au niveau des yeux avec des experts\n• Vous veillez au respect des lignes directrices internes et légales QS et ASIB\n• Vous assurez la disponibilité constante de nos produits et effectuez régulièrement des inventaires\n• Vous prenez des plaintes professionnellement et les transmettez en conséquence\n• Au check-out, vous balayez les marchandises\n• Vous chargez votre véhicule et sécurisez la cargaison professionnellement\n\n## Exigences\n• Vous avez suivi une formation dans l'industrie alimentaire (cuisson, boulanger, détaillant, boucher)\n• Vous aimez offrir à nos clients une excellente expérience d'achat\n• Vous distinguez votre méthode de travail hautement fiable et efficace\n• Vous êtes une personnalité capable d'équipe qui est enthousiaste face aux nouveaux défis\n• Vous avez un permis de conduire de catégorie B\n• Vous avez suivi la formation de camion et/ou de timon (norme SUVA)\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nNeugutstrasse 90\n8600 Dübendorf\nDübendorf\n80–100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nVente de produits alimentaires\nLieu de travail\nTâches\nExigences"
-      },
-      "location": "Dübendorf",
-      "canton": "ZH",
-      "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-duebendorf/aaae60a5-5c51-43cc-8c61-6b14451be91b",
-      "source": "Transgourmet Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.034Z",
-      "addressLocality": "Dübendorf",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8600",
-      "streetAddress": "Neugutstrasse 90",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Commercio all'ingrosso alimentare",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "80-100%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=170902",
-      "requirements": [
-        "• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Bäcker, Detailhandel, Metzger)",
-        "• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten",
-        "• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus",
-        "• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert",
-        "• Du besitzt einen Führerausweis der Kategorie B",
-        "• Du hast die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Bäcker, Detailhandel, Metzger)",
-          "• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten",
-          "• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus",
-          "• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert",
-          "• Du besitzt einen Führerausweis der Kategorie B",
-          "• Du hast die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert"
-        ]
-      },
-      "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiterin-mitarbeiter-verkauf-chauffeur-warenannahme-dubendorf-80-100-transgourmet"
-        ]
-      },
-      "firstSeenAt": "2026-10-30T09:35:49.070Z",
-      "salaryMin": 84000,
-      "salaryMax": 131000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 131000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:56:31.034Z",
+      "validThrough": "2027-01-24T10:10:20.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -821,7 +821,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in/0402aa48-0be7-409b-9e47-c80c2fe1c9d5",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.033Z",
+      "crawledAt": "2026-12-25T10:10:20.895Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -887,7 +887,106 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:56:31.033Z",
+      "validThrough": "2027-03-09T10:10:20.895Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "transgourmet-fb7c9639-5c9",
+      "slug": "coordinatrice-coordinatore-vendite-kam-service-transgourmet-moosseedorf",
+      "slugByLocale": {
+        "it": "coordinatrice-coordinatore-vendite-kam-service-transgourmet-moosseedorf",
+        "en": "sales-coordinator-sales-coordinator-kam-service-transgourmet-moosseedorf",
+        "de": "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf",
+        "fr": "coordinatrice-coordinateur-des-ventes-kam-service-transgourmet-moosseedorf"
+      },
+      "company": "Transgourmet",
+      "companyKey": "transgourmet",
+      "companyDomain": "transgourmet.ch",
+      "title": "Verkaufskoordinatorin / Verkaufskoordinator KAM Service",
+      "titleByLocale": {
+        "it": "Coordinatrice / coordinatore vendite KAM Service",
+        "en": "Sales Coordinator / Sales Coordinator KAM Service",
+        "de": "Verkaufskoordinatorin / Verkaufskoordinator KAM Service",
+        "fr": "Coordinatrice / Coordinateur des ventes KAM Service"
+      },
+      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du führst eigenständig die internen Dossiers der dir zugewiesenen Key Accounts und betreust deine Kunden individuell und stellst eine professionelle Kommunikation sicher\n• Du unterstützt bei Artikellistungen, Artikelabgleichen, Abtauschen sowie bei der allgemeinen Sortimentspflege\n• Du pflegst Kundenstammdaten und bist für die Eröffnung von Neukunden verantwortlich\n• Du erstellst Monats- und Quartalsauswertungen sowie Ad-hoc-Reportings\n• Du überprüfst die Verfügbarkeiten in den Regionallagern und unterstützt bei der Forecast-Planung\n• Du prüfst zentrale Kundenbeanstandungen, klärst diese ab und stellst eine entsprechende Kommunikation gegenüber der Zentrale sicher\n• Du kontrollierst Fakturen, nimmst notwendige Korrekturen vor und bearbeitest Preiskorrekturen\n• Du bereitest Artikeldaten in Zusammenarbeit mit dem Category Management, beispielsweise zu Herkunft, Labels, Preisen und Artikelneuheiten auf und stellst deren termingerechten Kommunikation sicher\n\n## Anforderungen\n• Du bringst mehrjährige Berufserfahrung (> 3 Jahre) mit\n• Du verfügst über eine höhere betriebswirtschaftliche Aus - / Weiterbildung auf Stufe FH/HF oder vergleichbar\n• Du überzeugst durch analytische Fähigkeiten im Umgang mit Zahlen, Prozessen, Schnittstellen und Kennzahlen\n• Du zeichnest dich durch logisches, analytisches und vernetztes Denkvermögen sowie eine hohe Dienstleistungsorientierung\n• Du verfügst über gute IT und MS Office Kenntnisse, insbesondere Excel\n• Du hast Deutsch oder Französisch als Muttersprache mit sehr guten Kenntnissen der anderen Sprache\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nAdministration / Verwaltung\nArbeitsort\nAufgaben\nAnforderungen",
+      "descriptionByLocale": {
+        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Gestisci in modo indipendente i dossier interni dei conti chiave assegnati e badi individualmente ai tuoi clienti e assicurati una comunicazione professionale\n• Supporti con elenchi di articoli, confronti di articoli, scambi e assistenza generale di assortimento\n• Mantenere i dati del cliente master e sono responsabili dell'apertura di nuovi clienti\n• Prepari relazioni mensili e trimestrali, nonché relazioni ad hoc\n• Controlla la disponibilità nei campi regionali e il supporto con la pianificazione delle previsioni\n• Controllare i reclami dei clienti centrali, chiarirli e garantire una comunicazione appropriata con il quartier generale\n• Controllare le fatture, effettuare correzioni necessarie e le correzioni dei prezzi di processo\n• Si preparano i dati dell'articolo in collaborazione con la gestione della categoria, ad esempio su origine, etichette, prezzi e notizie dell'articolo e assicurano la loro comunicazione tempestiva\n\n## Requisiti\n• Porti diversi anni di esperienza professionale (> 3 anni)\n• Hai una formazione aziendale superiore / ulteriore istruzione a livello FH/HF o paragonabile\n• Convinci le competenze analitiche nel trattare numeri, processi, interfacce e figure chiave\n• Sei caratterizzato da capacità di pensiero logico, analitico e in rete, nonché da un alto orientamento di servizio\n• Hai buone conoscenze IT e MS Office, in particolare Excel\n• Hai tedesco o francese come tua lingua madre con una conoscenza molto buona dell'altra lingua\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nPercorso perforato 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nAmministrazione / Amministrazione\nLuogo di lavoro\nCompiti\nRequisiti",
+        "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss supply and pick-up wholesale trade and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retailers).\n\n## Tasks\n• You independently manage the internal dossiers of the assigned key accounts and individually look after your customers and ensure professional communication\n• You support with article listings, article comparisons, exchanges and general assortment care\n• You maintain customer master data and are responsible for opening new customers\n• You prepare monthly and quarterly reports as well as ad hoc reports\n• You check the availability in the regional camps and support with forecast planning\n• You check central customer complaints, clarify them and ensure appropriate communication with the headquarters\n• You control invoices, make necessary corrections and process price corrections\n• You prepare article data in cooperation with category management, for example on origin, labels, prices and article news and ensure their timely communication\n\n## Requirements\n• You bring several years of professional experience (> 3 years)\n• You have a higher business education / further education at FH/HF level or comparable\n• You convince with analytical skills in dealing with numbers, processes, interfaces and key figures\n• You are characterized by logical, analytical and networked thinking skills as well as a high service orientation\n• You have good IT and MS Office knowledge, especially Excel\n• You have German or French as your mother tongue with very good knowledge of the other language\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nPerforated path 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetual\nJob opening: immediately or by agreement\n\n## Specialisation\nAdministration / Administration\nPlace of work\nTasks\nRequirements",
+        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du führst eigenständig die internen Dossiers der dir zugewiesenen Key Accounts und betreust deine Kunden individuell und stellst eine professionelle Kommunikation sicher\n• Du unterstützt bei Artikellistungen, Artikelabgleichen, Abtauschen sowie bei der allgemeinen Sortimentspflege\n• Du pflegst Kundenstammdaten und bist für die Eröffnung von Neukunden verantwortlich\n• Du erstellst Monats- und Quartalsauswertungen sowie Ad-hoc-Reportings\n• Du überprüfst die Verfügbarkeiten in den Regionallagern und unterstützt bei der Forecast-Planung\n• Du prüfst zentrale Kundenbeanstandungen, klärst diese ab und stellst eine entsprechende Kommunikation gegenüber der Zentrale sicher\n• Du kontrollierst Fakturen, nimmst notwendige Korrekturen vor und bearbeitest Preiskorrekturen\n• Du bereitest Artikeldaten in Zusammenarbeit mit dem Category Management, beispielsweise zu Herkunft, Labels, Preisen und Artikelneuheiten auf und stellst deren termingerechten Kommunikation sicher\n\n## Anforderungen\n• Du bringst mehrjährige Berufserfahrung (> 3 Jahre) mit\n• Du verfügst über eine höhere betriebswirtschaftliche Aus - / Weiterbildung auf Stufe FH/HF oder vergleichbar\n• Du überzeugst durch analytische Fähigkeiten im Umgang mit Zahlen, Prozessen, Schnittstellen und Kennzahlen\n• Du zeichnest dich durch logisches, analytisches und vernetztes Denkvermögen sowie eine hohe Dienstleistungsorientierung\n• Du verfügst über gute IT und MS Office Kenntnisse, insbesondere Excel\n• Du hast Deutsch oder Französisch als Muttersprache mit sehr guten Kenntnissen der anderen Sprache\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nAdministration / Verwaltung\nArbeitsort\nAufgaben\nAnforderungen",
+        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâches\n• Vous gérez indépendamment les dossiers internes des comptes clés assignés et vous occupez individuellement de vos clients et assurez la communication professionnelle\n• Vous soutenez avec des listes d'articles, des comparaisons d'articles, des échanges et des soins d'assortiment généraux\n• Vous maintenez les données du client et êtes responsable de l'ouverture de nouveaux clients\n• Vous préparez des rapports mensuels et trimestriels ainsi que des rapports ad hoc\n• Vous vérifiez la disponibilité dans les camps régionaux et le soutien avec la planification prévisionnelle\n• Vous vérifiez les plaintes centrales des clients, les éclaircissez et assurez une communication appropriée avec le siège\n• Vous contrôlez les factures, apportez les corrections nécessaires et traitez les corrections de prix\n• Vous préparez des données d'article en coopération avec la gestion de catégorie, par exemple sur l'origine, les étiquettes, les prix et les nouvelles d'article et assurez leur communication en temps opportun\n\n## Exigences\n• Vous apportez plusieurs années d'expérience professionnelle (> 3 ans)\n• Vous avez un enseignement supérieur en entreprise / enseignement supérieur au niveau FH/HF ou comparable\n• Vous convainquez avec des compétences analytiques dans le traitement des nombres, des processus, des interfaces et des chiffres clés\n• Vous êtes caractérisé par des compétences logiques, analytiques et en réseau ainsi qu'une orientation de service élevé\n• Vous avez de bonnes connaissances IT et MS Office, en particulier Excel\n• Vous avez l'allemand ou le français comme langue maternelle avec une très bonne connaissance de l'autre langue\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nVoie perforée 5\n3302 Mooseedorf\nMousseedorf\n80–100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nAdministration / Administration\nLieu de travail\nTâches\nExigences"
+      },
+      "location": "Moosseedorf",
+      "canton": "BE",
+      "url": "https://jobs.transgourmet.ch/offene-stellen/verkaufskoordinatorin-verkaufskoordinator-kam-service/fb7c9639-5c92-4a32-9ba6-c19167447c44",
+      "source": "Transgourmet Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:10:20.894Z",
+      "addressLocality": "Moosseedorf",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3302",
+      "streetAddress": "Lochackerweg 5",
+      "category": "Commerciale",
+      "contract": "permanent",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Commercio all'ingrosso alimentare",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "pensum": "80-100%",
+      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171644",
+      "requirements": [
+        "• Du bringst mehrjährige Berufserfahrung (> 3 Jahre) mit",
+        "• Du verfügst über eine höhere betriebswirtschaftliche Aus - / Weiterbildung auf Stufe FH/HF oder vergleichbar",
+        "• Du überzeugst durch analytische Fähigkeiten im Umgang mit Zahlen, Prozessen, Schnittstellen und Kennzahlen",
+        "• Du zeichnest dich durch logisches, analytisches und vernetztes Denkvermögen sowie eine hohe Dienstleistungsorientierung",
+        "• Du verfügst über gute IT und MS Office Kenntnisse, insbesondere Excel",
+        "• Du hast Deutsch oder Französisch als Muttersprache mit sehr guten Kenntnissen der anderen Sprache"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "• Du bringst mehrjährige Berufserfahrung (> 3 Jahre) mit",
+          "• Du verfügst über eine höhere betriebswirtschaftliche Aus - / Weiterbildung auf Stufe FH/HF oder vergleichbar",
+          "• Du überzeugst durch analytische Fähigkeiten im Umgang mit Zahlen, Prozessen, Schnittstellen und Kennzahlen",
+          "• Du verfügst über gute IT und MS Office Kenntnisse, insbesondere Excel",
+          "• Du hast Deutsch oder Französisch als Muttersprache mit sehr guten Kenntnissen der anderen Sprache"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
+        ],
+        "en": [
+          "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
+        ]
+      },
+      "firstSeenAt": "2026-12-18T02:09:36.761Z",
+      "salaryMin": 77500,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77500,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T10:10:20.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -921,7 +1020,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/chauffeuse-chauffeur-kat-c/03356c1c-cc37-44d6-8453-ea3a1ea82a1a",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.032Z",
+      "crawledAt": "2026-12-25T10:10:20.894Z",
       "addressLocality": "Transgourmet Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -987,106 +1086,7 @@
       "postalCode": "8001",
       "streetAddress": "Transgourmet Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:56:31.032Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "transgourmet-fb7c9639-5c9",
-      "slug": "coordinatrice-coordinatore-vendite-kam-service-transgourmet-moosseedorf",
-      "slugByLocale": {
-        "it": "coordinatrice-coordinatore-vendite-kam-service-transgourmet-moosseedorf",
-        "en": "sales-coordinator-sales-coordinator-kam-service-transgourmet-moosseedorf",
-        "de": "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf",
-        "fr": "coordinatrice-coordinateur-des-ventes-kam-service-transgourmet-moosseedorf"
-      },
-      "company": "Transgourmet",
-      "companyKey": "transgourmet",
-      "companyDomain": "transgourmet.ch",
-      "title": "Verkaufskoordinatorin / Verkaufskoordinator KAM Service",
-      "titleByLocale": {
-        "it": "Coordinatrice / coordinatore vendite KAM Service",
-        "en": "Sales Coordinator / Sales Coordinator KAM Service",
-        "de": "Verkaufskoordinatorin / Verkaufskoordinator KAM Service",
-        "fr": "Coordinatrice / Coordinateur des ventes KAM Service"
-      },
-      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du führst eigenständig die internen Dossiers der dir zugewiesenen Key Accounts und betreust deine Kunden individuell und stellst eine professionelle Kommunikation sicher\n• Du unterstützt bei Artikellistungen, Artikelabgleichen, Abtauschen sowie bei der allgemeinen Sortimentspflege\n• Du pflegst Kundenstammdaten und bist für die Eröffnung von Neukunden verantwortlich\n• Du erstellst Monats- und Quartalsauswertungen sowie Ad-hoc-Reportings\n• Du überprüfst die Verfügbarkeiten in den Regionallagern und unterstützt bei der Forecast-Planung\n• Du prüfst zentrale Kundenbeanstandungen, klärst diese ab und stellst eine entsprechende Kommunikation gegenüber der Zentrale sicher\n• Du kontrollierst Fakturen, nimmst notwendige Korrekturen vor und bearbeitest Preiskorrekturen\n• Du bereitest Artikeldaten in Zusammenarbeit mit dem Category Management, beispielsweise zu Herkunft, Labels, Preisen und Artikelneuheiten auf und stellst deren termingerechten Kommunikation sicher\n\n## Anforderungen\n• Du bringst mehrjährige Berufserfahrung (> 3 Jahre) mit\n• Du verfügst über eine höhere betriebswirtschaftliche Aus - / Weiterbildung auf Stufe FH/HF oder vergleichbar\n• Du überzeugst durch analytische Fähigkeiten im Umgang mit Zahlen, Prozessen, Schnittstellen und Kennzahlen\n• Du zeichnest dich durch logisches, analytisches und vernetztes Denkvermögen sowie eine hohe Dienstleistungsorientierung\n• Du verfügst über gute IT und MS Office Kenntnisse, insbesondere Excel\n• Du hast Deutsch oder Französisch als Muttersprache mit sehr guten Kenntnissen der anderen Sprache\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nAdministration / Verwaltung\nArbeitsort\nAufgaben\nAnforderungen",
-      "descriptionByLocale": {
-        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Gestisci in modo indipendente i dossier interni dei conti chiave assegnati e badi individualmente ai tuoi clienti e assicurati una comunicazione professionale\n• Supporti con elenchi di articoli, confronti di articoli, scambi e assistenza generale di assortimento\n• Mantenere i dati del cliente master e sono responsabili dell'apertura di nuovi clienti\n• Prepari relazioni mensili e trimestrali, nonché relazioni ad hoc\n• Controlla la disponibilità nei campi regionali e il supporto con la pianificazione delle previsioni\n• Controllare i reclami dei clienti centrali, chiarirli e garantire una comunicazione appropriata con il quartier generale\n• Controllare le fatture, effettuare correzioni necessarie e le correzioni dei prezzi di processo\n• Si preparano i dati dell'articolo in collaborazione con la gestione della categoria, ad esempio su origine, etichette, prezzi e notizie dell'articolo e assicurano la loro comunicazione tempestiva\n\n## Requisiti\n• Porti diversi anni di esperienza professionale (> 3 anni)\n• Hai una formazione aziendale superiore / ulteriore istruzione a livello FH/HF o paragonabile\n• Convinci le competenze analitiche nel trattare numeri, processi, interfacce e figure chiave\n• Sei caratterizzato da capacità di pensiero logico, analitico e in rete, nonché da un alto orientamento di servizio\n• Hai buone conoscenze IT e MS Office, in particolare Excel\n• Hai tedesco o francese come tua lingua madre con una conoscenza molto buona dell'altra lingua\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nPercorso perforato 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nAmministrazione / Amministrazione\nLuogo di lavoro\nCompiti\nRequisiti",
-        "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss supply and pick-up wholesale trade and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retailers).\n\n## Tasks\n• You independently manage the internal dossiers of the assigned key accounts and individually look after your customers and ensure professional communication\n• You support with article listings, article comparisons, exchanges and general assortment care\n• You maintain customer master data and are responsible for opening new customers\n• You prepare monthly and quarterly reports as well as ad hoc reports\n• You check the availability in the regional camps and support with forecast planning\n• You check central customer complaints, clarify them and ensure appropriate communication with the headquarters\n• You control invoices, make necessary corrections and process price corrections\n• You prepare article data in cooperation with category management, for example on origin, labels, prices and article news and ensure their timely communication\n\n## Requirements\n• You bring several years of professional experience (> 3 years)\n• You have a higher business education / further education at FH/HF level or comparable\n• You convince with analytical skills in dealing with numbers, processes, interfaces and key figures\n• You are characterized by logical, analytical and networked thinking skills as well as a high service orientation\n• You have good IT and MS Office knowledge, especially Excel\n• You have German or French as your mother tongue with very good knowledge of the other language\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nPerforated path 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetual\nJob opening: immediately or by agreement\n\n## Specialisation\nAdministration / Administration\nPlace of work\nTasks\nRequirements",
-        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du führst eigenständig die internen Dossiers der dir zugewiesenen Key Accounts und betreust deine Kunden individuell und stellst eine professionelle Kommunikation sicher\n• Du unterstützt bei Artikellistungen, Artikelabgleichen, Abtauschen sowie bei der allgemeinen Sortimentspflege\n• Du pflegst Kundenstammdaten und bist für die Eröffnung von Neukunden verantwortlich\n• Du erstellst Monats- und Quartalsauswertungen sowie Ad-hoc-Reportings\n• Du überprüfst die Verfügbarkeiten in den Regionallagern und unterstützt bei der Forecast-Planung\n• Du prüfst zentrale Kundenbeanstandungen, klärst diese ab und stellst eine entsprechende Kommunikation gegenüber der Zentrale sicher\n• Du kontrollierst Fakturen, nimmst notwendige Korrekturen vor und bearbeitest Preiskorrekturen\n• Du bereitest Artikeldaten in Zusammenarbeit mit dem Category Management, beispielsweise zu Herkunft, Labels, Preisen und Artikelneuheiten auf und stellst deren termingerechten Kommunikation sicher\n\n## Anforderungen\n• Du bringst mehrjährige Berufserfahrung (> 3 Jahre) mit\n• Du verfügst über eine höhere betriebswirtschaftliche Aus - / Weiterbildung auf Stufe FH/HF oder vergleichbar\n• Du überzeugst durch analytische Fähigkeiten im Umgang mit Zahlen, Prozessen, Schnittstellen und Kennzahlen\n• Du zeichnest dich durch logisches, analytisches und vernetztes Denkvermögen sowie eine hohe Dienstleistungsorientierung\n• Du verfügst über gute IT und MS Office Kenntnisse, insbesondere Excel\n• Du hast Deutsch oder Französisch als Muttersprache mit sehr guten Kenntnissen der anderen Sprache\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nAdministration / Verwaltung\nArbeitsort\nAufgaben\nAnforderungen",
-        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâches\n• Vous gérez indépendamment les dossiers internes des comptes clés assignés et vous occupez individuellement de vos clients et assurez la communication professionnelle\n• Vous soutenez avec des listes d'articles, des comparaisons d'articles, des échanges et des soins d'assortiment généraux\n• Vous maintenez les données du client et êtes responsable de l'ouverture de nouveaux clients\n• Vous préparez des rapports mensuels et trimestriels ainsi que des rapports ad hoc\n• Vous vérifiez la disponibilité dans les camps régionaux et le soutien avec la planification prévisionnelle\n• Vous vérifiez les plaintes centrales des clients, les éclaircissez et assurez une communication appropriée avec le siège\n• Vous contrôlez les factures, apportez les corrections nécessaires et traitez les corrections de prix\n• Vous préparez des données d'article en coopération avec la gestion de catégorie, par exemple sur l'origine, les étiquettes, les prix et les nouvelles d'article et assurez leur communication en temps opportun\n\n## Exigences\n• Vous apportez plusieurs années d'expérience professionnelle (> 3 ans)\n• Vous avez un enseignement supérieur en entreprise / enseignement supérieur au niveau FH/HF ou comparable\n• Vous convainquez avec des compétences analytiques dans le traitement des nombres, des processus, des interfaces et des chiffres clés\n• Vous êtes caractérisé par des compétences logiques, analytiques et en réseau ainsi qu'une orientation de service élevé\n• Vous avez de bonnes connaissances IT et MS Office, en particulier Excel\n• Vous avez l'allemand ou le français comme langue maternelle avec une très bonne connaissance de l'autre langue\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nVoie perforée 5\n3302 Mooseedorf\nMousseedorf\n80–100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nAdministration / Administration\nLieu de travail\nTâches\nExigences"
-      },
-      "location": "Moosseedorf",
-      "canton": "BE",
-      "url": "https://jobs.transgourmet.ch/offene-stellen/verkaufskoordinatorin-verkaufskoordinator-kam-service/fb7c9639-5c92-4a32-9ba6-c19167447c44",
-      "source": "Transgourmet Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.031Z",
-      "addressLocality": "Moosseedorf",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3302",
-      "streetAddress": "Lochackerweg 5",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Commercio all'ingrosso alimentare",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "80-100%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171644",
-      "requirements": [
-        "• Du bringst mehrjährige Berufserfahrung (> 3 Jahre) mit",
-        "• Du verfügst über eine höhere betriebswirtschaftliche Aus - / Weiterbildung auf Stufe FH/HF oder vergleichbar",
-        "• Du überzeugst durch analytische Fähigkeiten im Umgang mit Zahlen, Prozessen, Schnittstellen und Kennzahlen",
-        "• Du zeichnest dich durch logisches, analytisches und vernetztes Denkvermögen sowie eine hohe Dienstleistungsorientierung",
-        "• Du verfügst über gute IT und MS Office Kenntnisse, insbesondere Excel",
-        "• Du hast Deutsch oder Französisch als Muttersprache mit sehr guten Kenntnissen der anderen Sprache"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Du bringst mehrjährige Berufserfahrung (> 3 Jahre) mit",
-          "• Du verfügst über eine höhere betriebswirtschaftliche Aus - / Weiterbildung auf Stufe FH/HF oder vergleichbar",
-          "• Du überzeugst durch analytische Fähigkeiten im Umgang mit Zahlen, Prozessen, Schnittstellen und Kennzahlen",
-          "• Du verfügst über gute IT und MS Office Kenntnisse, insbesondere Excel",
-          "• Du hast Deutsch oder Französisch als Muttersprache mit sehr guten Kenntnissen der anderen Sprache"
-        ]
-      },
-      "previousSlugs": [
-        "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
-        ],
-        "en": [
-          "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
-        ],
-        "fr": [
-          "verkaufskoordinatorin-verkaufskoordinator-kam-service-transgourmet-moosseedorf"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T02:09:36.761Z",
-      "salaryMin": 77500,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:56:31.031Z",
+      "validThrough": "2027-03-18T10:10:20.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1120,7 +1120,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-frische/151e1efc-9943-450c-8b0f-f54b960a02c6",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.030Z",
+      "crawledAt": "2026-12-25T10:10:20.893Z",
       "addressLocality": "Wilderswil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1188,101 +1188,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:56:31.030Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "transgourmet-6728156e-a1d",
-      "slug": "mitarbeiterin-addetto-a-alle-vendite-frischeprodukte-transgourmet-winterthur",
-      "slugByLocale": {
-        "it": "mitarbeiterin-addetto-a-alle-vendite-frischeprodukte-transgourmet-winterthur",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur",
-        "de": "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur"
-      },
-      "company": "Transgourmet",
-      "companyKey": "transgourmet",
-      "companyDomain": "transgourmet.ch",
-      "title": "Mitarbeiterin / Mitarbeiter Verkauf Frischeprodukte",
-      "titleByLocale": {
-        "it": "Addetta / Addetto alla vendita di prodotti freschi",
-        "en": "Fresh Products Sales Associate",
-        "de": "Mitarbeiterin / Mitarbeiter Verkauf Frischeprodukte",
-        "fr": "Collaboratrice / collaborateur de vente, produits frais"
-      },
-      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du schaffst ein Umfeld, in dem sich unsere Kund/-innen gut zurechtfinden und gerne einkaufen und auf Augenhöhe mit Fachpersonen kommunizieren\n• Du sorgst für die Einhaltung der vorgegebenen internen und gesetzlichen QS- und ASIB Richtlinien\n• Nebst der Sicherstellung der Frische und Warenpräsentation, bist du verantwortlich für eine korrekten Beschriftung\n• Du gewährleistest die ständige Verfügbarkeit unserer Produkte und führst regelmässig Inventaraufnahmen durch\n• Du nimmst Kundenanliegen professionell entgegen und leitest diese entsprechend weiter\n• Am Check-out scannst du die Ware\n\n## Anforderungen\n• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Detailhandel, Metzger)\n• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten\n• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus\n• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert\n• Du kommunizierst einwandfrei in Deutsch\n• Von Vorteil hast du bereits die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nWinterthur\n80–100%\nunbefristet Sofort oder nach Vereinbarung\nStellenantritt: 01.01.2027\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
-      "descriptionByLocale": {
-        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Si crea un ambiente in cui i nostri clienti trovano la loro strada intorno bene e come fare acquisti e comunicare a livello degli occhi con gli esperti\n• Garantisci il rispetto delle linee guida QS e ASIB interne e legali\n• Oltre a garantire la freschezza e la presentazione delle merci, sei responsabile di una corretta etichettatura\n• Garantisci la costante disponibilità dei nostri prodotti e effettua regolarmente inventari\n• Prendere le preoccupazioni del cliente professionalmente e trasmetterle di conseguenza\n• Al check-out si esegue la scansione della merce\n\n## Requisiti\n• Hai completato la formazione nel settore alimentare (chef, retailer, macellaio)\n• Ti piace offrire ai nostri clienti una grande esperienza di shopping\n• Si distingue il vostro metodo di lavoro altamente affidabile ed efficiente\n• Sei un team capace personalità che è entusiasta di nuove sfide\n• Comunichi perfettamente in tedesco\n• Vantaggiosamente, avete già completato il camion e/o la formazione del carrello (standard SUVA)\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nInverno\n80–100%\nIndefinire Immediatamente o con accordo\nApertura del lavoro: 01.01.2027\n\n## Specializzazione\nVendita di cibo\nLuogo di lavoro\nCompiti\nRequisiti",
-        "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss supply and pick-up wholesale trade and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retailers).\n\n## Tasks\n• You create an environment in which our customers find their way around well and like to shop and communicate at eye level with experts\n• You ensure compliance with the internal and legal QS and ASIB guidelines\n• In addition to ensuring the freshness and presentation of goods, you are responsible for a correct labeling\n• You ensure the constant availability of our products and regularly carry out inventories\n• You take customer concerns professionally and forward them accordingly\n• At the check-out you scan the goods\n\n## Requirements\n• You have completed training in the food industry (chef, retailer, butcher)\n• You enjoy offering our customers a great shopping experience\n• You distinguish your highly reliable and efficient work method\n• You are a team capable personality who is enthusiastic about new challenges\n• You communicate perfectly in German\n• Advantageously, you have already completed the truck and/or drawbar training (SUVA standard)\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nWinterthur\n80–100%\nIndefinite Immediately or by agreement\nJob opening: 01.01.2027\n\n## Specialisation\nSale of food\nPlace of work\nTasks\nRequirements",
-        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du schaffst ein Umfeld, in dem sich unsere Kund/-innen gut zurechtfinden und gerne einkaufen und auf Augenhöhe mit Fachpersonen kommunizieren\n• Du sorgst für die Einhaltung der vorgegebenen internen und gesetzlichen QS- und ASIB Richtlinien\n• Nebst der Sicherstellung der Frische und Warenpräsentation, bist du verantwortlich für eine korrekten Beschriftung\n• Du gewährleistest die ständige Verfügbarkeit unserer Produkte und führst regelmässig Inventaraufnahmen durch\n• Du nimmst Kundenanliegen professionell entgegen und leitest diese entsprechend weiter\n• Am Check-out scannst du die Ware\n\n## Anforderungen\n• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Detailhandel, Metzger)\n• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten\n• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus\n• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert\n• Du kommunizierst einwandfrei in Deutsch\n• Von Vorteil hast du bereits die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nWinterthur\n80–100%\nunbefristet Sofort oder nach Vereinbarung\nStellenantritt: 01.01.2027\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
-        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâches\n• Vous créez un environnement dans lequel nos clients trouvent leur chemin et aiment acheter et communiquer au niveau des yeux avec des experts\n• Vous veillez au respect des lignes directrices internes et légales QS et ASIB\n• En plus d'assurer la fraîcheur et la présentation des marchandises, vous êtes responsable d'un étiquetage correct\n• Vous assurez la disponibilité constante de nos produits et effectuez régulièrement des inventaires\n• Vous prenez les préoccupations du client professionnellement et les transmettez en conséquence\n• Au check-out, vous balayez les marchandises\n\n## Exigences\n• Vous avez suivi une formation dans l'industrie alimentaire (chef, détaillant, boucher)\n• Vous aimez offrir à nos clients une excellente expérience d'achat\n• Vous distinguez votre méthode de travail hautement fiable et efficace\n• Vous êtes une personnalité capable d'équipe qui est enthousiaste face aux nouveaux défis\n• Vous communiquez parfaitement en allemand\n• Avantageux, vous avez déjà terminé la formation de camion et/ou de timon (standard SUVA)\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nWinterthur\n80–100%\nIndéfini Immédiatement ou par accord\nOuverture de l'emploi: 01.01.2027\n\n## Spécialisation\nVente de produits alimentaires\nLieu de travail\nTâches\nExigences"
-      },
-      "location": "Winterthur",
-      "canton": "ZH",
-      "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-frischeprodukte/6728156e-a1df-428a-8294-a41a4f34fe7d",
-      "source": "Transgourmet Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.029Z",
-      "addressLocality": "Winterthur",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8400",
-      "streetAddress": "Stegackerstrasse 22",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Commercio all'ingrosso alimentare",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "80-100%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=169988",
-      "requirements": [
-        "• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Detailhandel, Metzger)",
-        "• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten",
-        "• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus",
-        "• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert",
-        "• Du kommunizierst einwandfrei in Deutsch",
-        "• Von Vorteil hast du bereits die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Detailhandel, Metzger)",
-          "• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten",
-          "• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus",
-          "• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert",
-          "• Du kommunizierst einwandfrei in Deutsch",
-          "• Von Vorteil hast du bereits die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert"
-        ]
-      },
-      "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur"
-        ]
-      },
-      "firstSeenAt": "2026-11-03T09:16:38.498Z",
-      "salaryMin": 84000,
-      "salaryMax": 131000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 131000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T21:56:31.029Z",
+      "validThrough": "2027-02-26T10:10:20.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,7 +1222,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-bereitstellung/09f6352a-c9c0-404e-8773-7392dd1feaa8",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.028Z",
+      "crawledAt": "2026-12-25T10:10:20.892Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1382,7 +1288,101 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:56:31.028Z",
+      "validThrough": "2027-03-18T10:10:20.892Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "transgourmet-6728156e-a1d",
+      "slug": "mitarbeiterin-addetto-a-alle-vendite-frischeprodukte-transgourmet-winterthur",
+      "slugByLocale": {
+        "it": "mitarbeiterin-addetto-a-alle-vendite-frischeprodukte-transgourmet-winterthur",
+        "en": "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur",
+        "de": "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur",
+        "fr": "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur"
+      },
+      "company": "Transgourmet",
+      "companyKey": "transgourmet",
+      "companyDomain": "transgourmet.ch",
+      "title": "Mitarbeiterin / Mitarbeiter Verkauf Frischeprodukte",
+      "titleByLocale": {
+        "it": "Addetta / Addetto alla vendita di prodotti freschi",
+        "en": "Fresh Products Sales Associate",
+        "de": "Mitarbeiterin / Mitarbeiter Verkauf Frischeprodukte",
+        "fr": "Collaboratrice / collaborateur de vente, produits frais"
+      },
+      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du schaffst ein Umfeld, in dem sich unsere Kund/-innen gut zurechtfinden und gerne einkaufen und auf Augenhöhe mit Fachpersonen kommunizieren\n• Du sorgst für die Einhaltung der vorgegebenen internen und gesetzlichen QS- und ASIB Richtlinien\n• Nebst der Sicherstellung der Frische und Warenpräsentation, bist du verantwortlich für eine korrekten Beschriftung\n• Du gewährleistest die ständige Verfügbarkeit unserer Produkte und führst regelmässig Inventaraufnahmen durch\n• Du nimmst Kundenanliegen professionell entgegen und leitest diese entsprechend weiter\n• Am Check-out scannst du die Ware\n\n## Anforderungen\n• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Detailhandel, Metzger)\n• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten\n• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus\n• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert\n• Du kommunizierst einwandfrei in Deutsch\n• Von Vorteil hast du bereits die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nWinterthur\n80–100%\nunbefristet Sofort oder nach Vereinbarung\nStellenantritt: 01.01.2027\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
+      "descriptionByLocale": {
+        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Si crea un ambiente in cui i nostri clienti trovano la loro strada intorno bene e come fare acquisti e comunicare a livello degli occhi con gli esperti\n• Garantisci il rispetto delle linee guida QS e ASIB interne e legali\n• Oltre a garantire la freschezza e la presentazione delle merci, sei responsabile di una corretta etichettatura\n• Garantisci la costante disponibilità dei nostri prodotti e effettua regolarmente inventari\n• Prendere le preoccupazioni del cliente professionalmente e trasmetterle di conseguenza\n• Al check-out si esegue la scansione della merce\n\n## Requisiti\n• Hai completato la formazione nel settore alimentare (chef, retailer, macellaio)\n• Ti piace offrire ai nostri clienti una grande esperienza di shopping\n• Si distingue il vostro metodo di lavoro altamente affidabile ed efficiente\n• Sei un team capace personalità che è entusiasta di nuove sfide\n• Comunichi perfettamente in tedesco\n• Vantaggiosamente, avete già completato il camion e/o la formazione del carrello (standard SUVA)\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nInverno\n80–100%\nIndefinire Immediatamente o con accordo\nApertura del lavoro: 01.01.2027\n\n## Specializzazione\nVendita di cibo\nLuogo di lavoro\nCompiti\nRequisiti",
+        "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss supply and pick-up wholesale trade and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retailers).\n\n## Tasks\n• You create an environment in which our customers find their way around well and like to shop and communicate at eye level with experts\n• You ensure compliance with the internal and legal QS and ASIB guidelines\n• In addition to ensuring the freshness and presentation of goods, you are responsible for a correct labeling\n• You ensure the constant availability of our products and regularly carry out inventories\n• You take customer concerns professionally and forward them accordingly\n• At the check-out you scan the goods\n\n## Requirements\n• You have completed training in the food industry (chef, retailer, butcher)\n• You enjoy offering our customers a great shopping experience\n• You distinguish your highly reliable and efficient work method\n• You are a team capable personality who is enthusiastic about new challenges\n• You communicate perfectly in German\n• Advantageously, you have already completed the truck and/or drawbar training (SUVA standard)\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nWinterthur\n80–100%\nIndefinite Immediately or by agreement\nJob opening: 01.01.2027\n\n## Specialisation\nSale of food\nPlace of work\nTasks\nRequirements",
+        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du schaffst ein Umfeld, in dem sich unsere Kund/-innen gut zurechtfinden und gerne einkaufen und auf Augenhöhe mit Fachpersonen kommunizieren\n• Du sorgst für die Einhaltung der vorgegebenen internen und gesetzlichen QS- und ASIB Richtlinien\n• Nebst der Sicherstellung der Frische und Warenpräsentation, bist du verantwortlich für eine korrekten Beschriftung\n• Du gewährleistest die ständige Verfügbarkeit unserer Produkte und führst regelmässig Inventaraufnahmen durch\n• Du nimmst Kundenanliegen professionell entgegen und leitest diese entsprechend weiter\n• Am Check-out scannst du die Ware\n\n## Anforderungen\n• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Detailhandel, Metzger)\n• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten\n• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus\n• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert\n• Du kommunizierst einwandfrei in Deutsch\n• Von Vorteil hast du bereits die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nWinterthur\n80–100%\nunbefristet Sofort oder nach Vereinbarung\nStellenantritt: 01.01.2027\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
+        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâches\n• Vous créez un environnement dans lequel nos clients trouvent leur chemin et aiment acheter et communiquer au niveau des yeux avec des experts\n• Vous veillez au respect des lignes directrices internes et légales QS et ASIB\n• En plus d'assurer la fraîcheur et la présentation des marchandises, vous êtes responsable d'un étiquetage correct\n• Vous assurez la disponibilité constante de nos produits et effectuez régulièrement des inventaires\n• Vous prenez les préoccupations du client professionnellement et les transmettez en conséquence\n• Au check-out, vous balayez les marchandises\n\n## Exigences\n• Vous avez suivi une formation dans l'industrie alimentaire (chef, détaillant, boucher)\n• Vous aimez offrir à nos clients une excellente expérience d'achat\n• Vous distinguez votre méthode de travail hautement fiable et efficace\n• Vous êtes une personnalité capable d'équipe qui est enthousiaste face aux nouveaux défis\n• Vous communiquez parfaitement en allemand\n• Avantageux, vous avez déjà terminé la formation de camion et/ou de timon (standard SUVA)\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nStegackerstrasse 22\n8409 Winterthur\nWinterthur\n80–100%\nIndéfini Immédiatement ou par accord\nOuverture de l'emploi: 01.01.2027\n\n## Spécialisation\nVente de produits alimentaires\nLieu de travail\nTâches\nExigences"
+      },
+      "location": "Winterthur",
+      "canton": "ZH",
+      "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-frischeprodukte/6728156e-a1df-428a-8294-a41a4f34fe7d",
+      "source": "Transgourmet Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:10:20.892Z",
+      "addressLocality": "Winterthur",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8400",
+      "streetAddress": "Stegackerstrasse 22",
+      "category": "Commerciale",
+      "contract": "permanent",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Commercio all'ingrosso alimentare",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "pensum": "80-100%",
+      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=169988",
+      "requirements": [
+        "• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Detailhandel, Metzger)",
+        "• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten",
+        "• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus",
+        "• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert",
+        "• Du kommunizierst einwandfrei in Deutsch",
+        "• Von Vorteil hast du bereits die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "• Du verfügst über eine abgeschlossene Ausbildung in der Lebensmittelbranche (Koch, Detailhandel, Metzger)",
+          "• Du hast Freude daran, unseren Kund/-innen ein tolles Einkaufserlebnis zu bieten",
+          "• Dich zeichnet deine äusserst zuverlässige und effiziente Arbeitsweise aus",
+          "• Du bist eine teamfähige Persönlichkeit, die sich für neue Herausforderungen begeistert",
+          "• Du kommunizierst einwandfrei in Deutsch",
+          "• Von Vorteil hast du bereits die Stapler- und/oder Deichselgerätausbildung (SUVA-Norm) absolviert"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-frischeprodukte-transgourmet-winterthur"
+        ]
+      },
+      "firstSeenAt": "2026-11-03T09:16:38.498Z",
+      "salaryMin": 84000,
+      "salaryMax": 131000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 131000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-01T10:10:20.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1416,7 +1416,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/kommissioniererin-kommissionierer/20dda70c-3711-49a1-ac77-e504df8399b9",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.025Z",
+      "crawledAt": "2026-12-25T10:10:20.891Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1482,7 +1482,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:56:31.025Z",
+      "validThrough": "2027-03-18T10:10:20.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1516,7 +1516,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/it-governance-risk-manager/4d526eaa-922e-4800-8de2-f28519c4f433",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.024Z",
+      "crawledAt": "2026-12-25T10:10:20.890Z",
       "addressLocality": "Moosseedorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1582,101 +1582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:56:31.024Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "transgourmet-d4ed19f0-334",
-      "slug": "responsabile-it-architettura-e-tecnologia-transgourmet-moosseedorf",
-      "slugByLocale": {
-        "it": "responsabile-it-architettura-e-tecnologia-transgourmet-moosseedorf",
-        "en": "it-architecture-amp-technology-manager-transgourmet-moosseedorf",
-        "de": "it-architecture-amp-technology-manager-transgourmet-moosseedorf",
-        "fr": "responsable-de-l-architecture-et-des-technologies-informatiques-transgourmet-moosseedorf"
-      },
-      "company": "Transgourmet",
-      "companyKey": "transgourmet",
-      "companyDomain": "transgourmet.ch",
-      "title": "IT Architecture & Technology Manager",
-      "titleByLocale": {
-        "it": "Responsabile IT Architettura e Tecnologia",
-        "en": "IT Architecture & Technology Manager",
-        "de": "IT Architecture & Technology Manager",
-        "fr": "Responsable de l’architecture et des technologies informatiques"
-      },
-      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du analysierst gemeinsam mit den IT-Teams die bestehende System- und Technologielandschaft und entwickelst daraus eine übergreifende Zielarchitektur\n• Du erarbeitest mit den IT-Teams Architekturprinzipien, technische Leitplanken und Empfehlungen zur technologischen Weiterentwicklung\n• Du bewertest neue Technologien und Lösungsansätze hinsichtlich Integration, Wirtschaftlichkeit, Sicherheit, Skalierbarkeit und Betriebsfähigkeit\n• Du unterstützt aktiv bei der Erarbeitung von technischen Konzepten, Anforderungen, Ausschreibungen und Entscheidungsgrundlagen\n• Du identifizierst technische Abhängigkeiten, Architekturbrüche und Handlungsbedarf bei bestehenden Systemen\n• Du arbeitest eng mit dem Infrastructure Architect, dem Lead Developer, den Product Ownern und den Projektleitern zusammen\n• Du bringst deine Expertise im Architecture & Governance Board ein und bist technischer Sparringspartner des CIO und der IT-Führungskräfte\n\n## Anforderungen\n• Höhere Ausbildung in Informatik oder Wirtschaftsinformatik (FH, HF, Universität) oder vergleichbare Qualifikation\n• Mindestens 7 Jahre Berufserfahrung in der IT, davon mehrere Jahre in Architektur, Engineering oder technischer Konzeption\n• Breites technisches Verständnis in Infrastruktur, Netzwerken, Cloud, Plattformen, Applikationsarchitektur, Schnittstellen und IT-Security\n• Ausgeprägte technische Neugier und Freude daran, dich auch ausserhalb deiner bisherigen Fachgebiete selbstständig und vertieft mit neuen Technologien und komplexen Fragestellungen auseinanderzusetzen\n• Praktische Erfahrung in der Konzeption und Bewertung komplexer IT-Lösungen sowie die Fähigkeit, bereichsübergreifende Zusammenhänge zu erkennen und verständlich darzustellen\n• Erfahrung in der Zusammenarbeit mit technischen Spezialisten, Projektleitern, Lieferanten und Führungskräften sowie die Fähigkeit, unterschiedliche Perspektiven zusammenzuführen\n• Selbstständige, analytische und lösungsorientierte Arbeitsweise, Bereitschaft, technische Details kritisch zu hinterfragen, sowie sehr gute Deutschkenntnisse\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nInformatik\nArbeitsort\nAufgaben\nAnforderungen",
-      "descriptionByLocale": {
-        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Insieme ai team IT, analizzerai il panorama esistente del sistema e della tecnologia e svilupperai un'architettura di destinazione sovrastante da esso.\n• Insieme ai team IT, svilupperai principi architettonici, linee guida tecniche e raccomandazioni per lo sviluppo tecnologico\n• Valutare nuove tecnologie e soluzioni in termini di integrazione, efficienza, sicurezza, scalabilità e funzionalità operative\n• Supporti attivamente lo sviluppo di concetti tecnici, requisiti, gare e basi decisionali\n• Identificare dipendenze tecniche, interruzioni architettoniche e necessità di azione nei sistemi esistenti\n• Lavori a stretto contatto con l'Architetto delle Infrastrutture, Lead Sviluppatore, Proprietari di Prodotto e Project Manager\n• Porti la tua esperienza al Consiglio di Architettura e Governance e sei un partner tecnico del CIO e dei dirigenti IT\n\n## Requisiti\n• Istruzione superiore in informatica o informatica aziendale (FH, HF, università) o qualificazione comparabile\n• Almeno 7 anni di esperienza professionale in IT, tra cui diversi anni in architettura, ingegneria o concezione tecnica\n• Ampia comprensione tecnica in infrastrutture, reti, cloud, piattaforme, architettura delle applicazioni, interfacce e sicurezza IT\n• Pronuncia la curiosità tecnica e il piacere di poter affrontare in modo indipendente le nuove tecnologie e le questioni complesse al di fuori delle precedenti aree di competenza\n• Esperienza pratica nella progettazione e nella valutazione di soluzioni IT complesse e la capacità di riconoscere le relazioni interdivisionali e presentarle in modo comprensibile\n• Esperienza di lavoro con specialisti tecnici, project manager, fornitori e dirigenti, nonché la capacità di riunire diverse prospettive\n• Metodo di lavoro indipendente, analitico e orientato alla soluzione, disponibilità a mettere in discussione dettagli tecnici critici, nonché una buona conoscenza del tedesco\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nPercorso perforato 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nScienza informatica\nLuogo di lavoro\nCompiti\nRequisiti",
-        "en": "Our heart beats for Swiss gastronomy. We are there for our customers with a lot of commitment. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist consulting and innovative services.\nTransgourmet Schweiz AG is a member of the international Transgourmet Group. The company is a leader in Swiss supply and pick-up wholesale and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retail).\n\nTasks\n• Together with the IT teams, you analyze the existing system and technology landscape and develop an overarching target architecture\n• You work with the IT teams on architectural principles, technical guidelines and recommendations for technological development\n• You evaluate new technologies and solutions in terms of integration, economy, safety, scalability and operational capability\n• You actively support the development of technical concepts, requirements, calls for tender and decision-making basis\n• You identify technical dependencies, architectural breaks and need for action in existing systems\n• You work closely with the Infrastructure Architect, the Lead Developer, the Product Ownern and the Project Managers\n• You will be a technical sparring partner of the CIO and IT managers on the Architecture & Governance Board\n\nRequirements\n• Higher education in computer science or business computer science (FH, HF, university) or comparable qualifications\n• At least 7 years of professional experience in IT, of which several years in architecture, engineering or technical design\n• Wide technical understanding in infrastructure, networks, cloud, platforms, application architecture, interfaces and IT security\n• Expressed technical curiosity and pleasure in dealing with new technologies and complex issues independently and in depth with you even outside your previous fields of expertise\n• Practical experience in the conception and evaluation of complex IT solutions and the ability to identify and understand cross-cutting relationships\n• Experience in cooperation with technical specialists, project managers, suppliers and managers, and the ability to bring together different perspectives\n• Self-employed, analytical and solution-oriented working methods, willingness to critically question technical details, and very good German knowledge\nWhat we offer\n\nPlace of work\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunlimited\nJob: by immediately or by agreement\n\nSubject\nComputer science\nPlace of work\nTasks\nRequirements",
-        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du analysierst gemeinsam mit den IT-Teams die bestehende System- und Technologielandschaft und entwickelst daraus eine übergreifende Zielarchitektur\n• Du erarbeitest mit den IT-Teams Architekturprinzipien, technische Leitplanken und Empfehlungen zur technologischen Weiterentwicklung\n• Du bewertest neue Technologien und Lösungsansätze hinsichtlich Integration, Wirtschaftlichkeit, Sicherheit, Skalierbarkeit und Betriebsfähigkeit\n• Du unterstützt aktiv bei der Erarbeitung von technischen Konzepten, Anforderungen, Ausschreibungen und Entscheidungsgrundlagen\n• Du identifizierst technische Abhängigkeiten, Architekturbrüche und Handlungsbedarf bei bestehenden Systemen\n• Du arbeitest eng mit dem Infrastructure Architect, dem Lead Developer, den Product Ownern und den Projektleitern zusammen\n• Du bringst deine Expertise im Architecture & Governance Board ein und bist technischer Sparringspartner des CIO und der IT-Führungskräfte\n\n## Anforderungen\n• Höhere Ausbildung in Informatik oder Wirtschaftsinformatik (FH, HF, Universität) oder vergleichbare Qualifikation\n• Mindestens 7 Jahre Berufserfahrung in der IT, davon mehrere Jahre in Architektur, Engineering oder technischer Konzeption\n• Breites technisches Verständnis in Infrastruktur, Netzwerken, Cloud, Plattformen, Applikationsarchitektur, Schnittstellen und IT-Security\n• Ausgeprägte technische Neugier und Freude daran, dich auch ausserhalb deiner bisherigen Fachgebiete selbstständig und vertieft mit neuen Technologien und komplexen Fragestellungen auseinanderzusetzen\n• Praktische Erfahrung in der Konzeption und Bewertung komplexer IT-Lösungen sowie die Fähigkeit, bereichsübergreifende Zusammenhänge zu erkennen und verständlich darzustellen\n• Erfahrung in der Zusammenarbeit mit technischen Spezialisten, Projektleitern, Lieferanten und Führungskräften sowie die Fähigkeit, unterschiedliche Perspektiven zusammenzuführen\n• Selbstständige, analytische und lösungsorientierte Arbeitsweise, Bereitschaft, technische Details kritisch zu hinterfragen, sowie sehr gute Deutschkenntnisse\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nInformatik\nArbeitsort\nAufgaben\nAnforderungen",
-        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâches\n• En collaboration avec les équipes informatiques, vous analyserez le système et le paysage technologique existants et développerez une architecture cible globale à partir de celui-ci.\n• En collaboration avec les équipes IT, vous développerez des principes architecturaux, des directives techniques et des recommandations pour le développement technologique\n• Vous évaluez les nouvelles technologies et solutions en termes d'intégration, d'efficacité, de sécurité, d'évolutivité et de capacité opérationnelle\n• Vous soutenez activement le développement de concepts techniques, exigences, appels d'offres et bases de décision\n• Vous identifiez les dépendances techniques, les ruptures architecturales et le besoin d'action dans les systèmes existants\n• Vous travaillez en étroite collaboration avec l'architecte en infrastructure, le concepteur principal, les propriétaires de produits et les gestionnaires de projets\n• Vous apportez votre expertise au Conseil d'Architecture et de Gouvernance et êtes un partenaire technique du CIO et des dirigeants IT\n\n## Exigences\n• Enseignement supérieur en informatique ou en informatique des entreprises (FH, HF, université) ou qualification comparable\n• Au moins 7 ans d'expérience professionnelle en informatique, y compris plusieurs années en architecture, en ingénierie ou en conception technique\n• Large compréhension technique des infrastructures, réseaux, cloud, plateformes, architecture d'application, interfaces et sécurité informatique\n• Curiosité technique et plaisir prononcés de pouvoir traiter de manière indépendante les nouvelles technologies et les questions complexes en dehors de vos domaines d'expertise précédents\n• Expérience pratique dans la conception et l'évaluation de solutions informatiques complexes ainsi que la capacité de reconnaître les relations interdivisions et de les présenter de manière compréhensible\n• Expérience de travail avec des spécialistes techniques, des gestionnaires de projets, des fournisseurs et des cadres, ainsi que la capacité de réunir différentes perspectives\n• Méthode de travail indépendante, analytique et orientée vers la solution, volonté de remettre en question critiquement les détails techniques, ainsi que très bonne connaissance de l'allemand\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nVoie perforée 5\n3302 Mooseedorf\nMousseedorf\n80–100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nInformatique\nLieu de travail\nTâches\nExigences"
-      },
-      "location": "Moosseedorf",
-      "canton": "BE",
-      "url": "https://jobs.transgourmet.ch/offene-stellen/it-architecture-technology-manager/d4ed19f0-3342-4c23-b0f4-0abd9d1e7dc9",
-      "source": "Transgourmet Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.022Z",
-      "addressLocality": "Moosseedorf",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3302",
-      "streetAddress": "Lochackerweg 5",
-      "category": "IT",
-      "contract": "permanent",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Commercio all'ingrosso alimentare",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "80-100%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171690",
-      "requirements": [
-        "• Höhere Ausbildung in Informatik oder Wirtschaftsinformatik (FH, HF, Universität) oder vergleichbare Qualifikation",
-        "• Mindestens 7 Jahre Berufserfahrung in der IT, davon mehrere Jahre in Architektur, Engineering oder technischer Konzeption",
-        "• Breites technisches Verständnis in Infrastruktur, Netzwerken, Cloud, Plattformen, Applikationsarchitektur, Schnittstellen und IT-Security",
-        "• Ausgeprägte technische Neugier und Freude daran, dich auch ausserhalb deiner bisherigen Fachgebiete selbstständig und vertieft mit neuen Technologien und komplexen Fragestellungen auseinanderzusetzen",
-        "• Praktische Erfahrung in der Konzeption und Bewertung komplexer IT-Lösungen sowie die Fähigkeit, bereichsübergreifende Zusammenhänge zu erkennen und verständlich darzustellen",
-        "• Erfahrung in der Zusammenarbeit mit technischen Spezialisten, Projektleitern, Lieferanten und Führungskräften sowie die Fähigkeit, unterschiedliche Perspektiven zusammenzuführen",
-        "• Selbstständige, analytische und lösungsorientierte Arbeitsweise, Bereitschaft, technische Details kritisch zu hinterfragen, sowie sehr gute Deutschkenntnisse"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Höhere Ausbildung in Informatik oder Wirtschaftsinformatik (FH, HF, Universität) oder vergleichbare Qualifikation"
-        ]
-      },
-      "previousSlugs": [
-        "it-architecture-amp-technology-manager-transgourmet-moosseedorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "it-architecture-amp-technology-manager-transgourmet-moosseedorf"
-        ],
-        "fr": [
-          "it-architecture-amp-technology-manager-transgourmet-moosseedorf"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-18T02:09:36.752Z",
-      "salaryMin": 87500,
-      "salaryMax": 151000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 87500,
-          "maxValue": 151000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:56:31.022Z",
+      "validThrough": "2027-03-18T10:10:20.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1710,7 +1616,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/abteilungsleiterin-abteilungsleiter-molkerei/6b041b07-0c10-4036-9540-ec097a3bb361",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.021Z",
+      "crawledAt": "2026-12-25T10:10:20.889Z",
       "addressLocality": "Moosseedorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1776,7 +1682,101 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:56:31.021Z",
+      "validThrough": "2027-03-18T10:10:20.889Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "transgourmet-d4ed19f0-334",
+      "slug": "responsabile-it-architettura-e-tecnologia-transgourmet-moosseedorf",
+      "slugByLocale": {
+        "it": "responsabile-it-architettura-e-tecnologia-transgourmet-moosseedorf",
+        "en": "it-architecture-amp-technology-manager-transgourmet-moosseedorf",
+        "de": "it-architecture-amp-technology-manager-transgourmet-moosseedorf",
+        "fr": "responsable-de-l-architecture-et-des-technologies-informatiques-transgourmet-moosseedorf"
+      },
+      "company": "Transgourmet",
+      "companyKey": "transgourmet",
+      "companyDomain": "transgourmet.ch",
+      "title": "IT Architecture & Technology Manager",
+      "titleByLocale": {
+        "it": "Responsabile IT Architettura e Tecnologia",
+        "en": "IT Architecture & Technology Manager",
+        "de": "IT Architecture & Technology Manager",
+        "fr": "Responsable de l’architecture et des technologies informatiques"
+      },
+      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du analysierst gemeinsam mit den IT-Teams die bestehende System- und Technologielandschaft und entwickelst daraus eine übergreifende Zielarchitektur\n• Du erarbeitest mit den IT-Teams Architekturprinzipien, technische Leitplanken und Empfehlungen zur technologischen Weiterentwicklung\n• Du bewertest neue Technologien und Lösungsansätze hinsichtlich Integration, Wirtschaftlichkeit, Sicherheit, Skalierbarkeit und Betriebsfähigkeit\n• Du unterstützt aktiv bei der Erarbeitung von technischen Konzepten, Anforderungen, Ausschreibungen und Entscheidungsgrundlagen\n• Du identifizierst technische Abhängigkeiten, Architekturbrüche und Handlungsbedarf bei bestehenden Systemen\n• Du arbeitest eng mit dem Infrastructure Architect, dem Lead Developer, den Product Ownern und den Projektleitern zusammen\n• Du bringst deine Expertise im Architecture & Governance Board ein und bist technischer Sparringspartner des CIO und der IT-Führungskräfte\n\n## Anforderungen\n• Höhere Ausbildung in Informatik oder Wirtschaftsinformatik (FH, HF, Universität) oder vergleichbare Qualifikation\n• Mindestens 7 Jahre Berufserfahrung in der IT, davon mehrere Jahre in Architektur, Engineering oder technischer Konzeption\n• Breites technisches Verständnis in Infrastruktur, Netzwerken, Cloud, Plattformen, Applikationsarchitektur, Schnittstellen und IT-Security\n• Ausgeprägte technische Neugier und Freude daran, dich auch ausserhalb deiner bisherigen Fachgebiete selbstständig und vertieft mit neuen Technologien und komplexen Fragestellungen auseinanderzusetzen\n• Praktische Erfahrung in der Konzeption und Bewertung komplexer IT-Lösungen sowie die Fähigkeit, bereichsübergreifende Zusammenhänge zu erkennen und verständlich darzustellen\n• Erfahrung in der Zusammenarbeit mit technischen Spezialisten, Projektleitern, Lieferanten und Führungskräften sowie die Fähigkeit, unterschiedliche Perspektiven zusammenzuführen\n• Selbstständige, analytische und lösungsorientierte Arbeitsweise, Bereitschaft, technische Details kritisch zu hinterfragen, sowie sehr gute Deutschkenntnisse\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nInformatik\nArbeitsort\nAufgaben\nAnforderungen",
+      "descriptionByLocale": {
+        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Insieme ai team IT, analizzerai il panorama esistente del sistema e della tecnologia e svilupperai un'architettura di destinazione sovrastante da esso.\n• Insieme ai team IT, svilupperai principi architettonici, linee guida tecniche e raccomandazioni per lo sviluppo tecnologico\n• Valutare nuove tecnologie e soluzioni in termini di integrazione, efficienza, sicurezza, scalabilità e funzionalità operative\n• Supporti attivamente lo sviluppo di concetti tecnici, requisiti, gare e basi decisionali\n• Identificare dipendenze tecniche, interruzioni architettoniche e necessità di azione nei sistemi esistenti\n• Lavori a stretto contatto con l'Architetto delle Infrastrutture, Lead Sviluppatore, Proprietari di Prodotto e Project Manager\n• Porti la tua esperienza al Consiglio di Architettura e Governance e sei un partner tecnico del CIO e dei dirigenti IT\n\n## Requisiti\n• Istruzione superiore in informatica o informatica aziendale (FH, HF, università) o qualificazione comparabile\n• Almeno 7 anni di esperienza professionale in IT, tra cui diversi anni in architettura, ingegneria o concezione tecnica\n• Ampia comprensione tecnica in infrastrutture, reti, cloud, piattaforme, architettura delle applicazioni, interfacce e sicurezza IT\n• Pronuncia la curiosità tecnica e il piacere di poter affrontare in modo indipendente le nuove tecnologie e le questioni complesse al di fuori delle precedenti aree di competenza\n• Esperienza pratica nella progettazione e nella valutazione di soluzioni IT complesse e la capacità di riconoscere le relazioni interdivisionali e presentarle in modo comprensibile\n• Esperienza di lavoro con specialisti tecnici, project manager, fornitori e dirigenti, nonché la capacità di riunire diverse prospettive\n• Metodo di lavoro indipendente, analitico e orientato alla soluzione, disponibilità a mettere in discussione dettagli tecnici critici, nonché una buona conoscenza del tedesco\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nPercorso perforato 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nScienza informatica\nLuogo di lavoro\nCompiti\nRequisiti",
+        "en": "Our heart beats for Swiss gastronomy. We are there for our customers with a lot of commitment. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist consulting and innovative services.\nTransgourmet Schweiz AG is a member of the international Transgourmet Group. The company is a leader in Swiss supply and pick-up wholesale and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retail).\n\nTasks\n• Together with the IT teams, you analyze the existing system and technology landscape and develop an overarching target architecture\n• You work with the IT teams on architectural principles, technical guidelines and recommendations for technological development\n• You evaluate new technologies and solutions in terms of integration, economy, safety, scalability and operational capability\n• You actively support the development of technical concepts, requirements, calls for tender and decision-making basis\n• You identify technical dependencies, architectural breaks and need for action in existing systems\n• You work closely with the Infrastructure Architect, the Lead Developer, the Product Ownern and the Project Managers\n• You will be a technical sparring partner of the CIO and IT managers on the Architecture & Governance Board\n\nRequirements\n• Higher education in computer science or business computer science (FH, HF, university) or comparable qualifications\n• At least 7 years of professional experience in IT, of which several years in architecture, engineering or technical design\n• Wide technical understanding in infrastructure, networks, cloud, platforms, application architecture, interfaces and IT security\n• Expressed technical curiosity and pleasure in dealing with new technologies and complex issues independently and in depth with you even outside your previous fields of expertise\n• Practical experience in the conception and evaluation of complex IT solutions and the ability to identify and understand cross-cutting relationships\n• Experience in cooperation with technical specialists, project managers, suppliers and managers, and the ability to bring together different perspectives\n• Self-employed, analytical and solution-oriented working methods, willingness to critically question technical details, and very good German knowledge\nWhat we offer\n\nPlace of work\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunlimited\nJob: by immediately or by agreement\n\nSubject\nComputer science\nPlace of work\nTasks\nRequirements",
+        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du analysierst gemeinsam mit den IT-Teams die bestehende System- und Technologielandschaft und entwickelst daraus eine übergreifende Zielarchitektur\n• Du erarbeitest mit den IT-Teams Architekturprinzipien, technische Leitplanken und Empfehlungen zur technologischen Weiterentwicklung\n• Du bewertest neue Technologien und Lösungsansätze hinsichtlich Integration, Wirtschaftlichkeit, Sicherheit, Skalierbarkeit und Betriebsfähigkeit\n• Du unterstützt aktiv bei der Erarbeitung von technischen Konzepten, Anforderungen, Ausschreibungen und Entscheidungsgrundlagen\n• Du identifizierst technische Abhängigkeiten, Architekturbrüche und Handlungsbedarf bei bestehenden Systemen\n• Du arbeitest eng mit dem Infrastructure Architect, dem Lead Developer, den Product Ownern und den Projektleitern zusammen\n• Du bringst deine Expertise im Architecture & Governance Board ein und bist technischer Sparringspartner des CIO und der IT-Führungskräfte\n\n## Anforderungen\n• Höhere Ausbildung in Informatik oder Wirtschaftsinformatik (FH, HF, Universität) oder vergleichbare Qualifikation\n• Mindestens 7 Jahre Berufserfahrung in der IT, davon mehrere Jahre in Architektur, Engineering oder technischer Konzeption\n• Breites technisches Verständnis in Infrastruktur, Netzwerken, Cloud, Plattformen, Applikationsarchitektur, Schnittstellen und IT-Security\n• Ausgeprägte technische Neugier und Freude daran, dich auch ausserhalb deiner bisherigen Fachgebiete selbstständig und vertieft mit neuen Technologien und komplexen Fragestellungen auseinanderzusetzen\n• Praktische Erfahrung in der Konzeption und Bewertung komplexer IT-Lösungen sowie die Fähigkeit, bereichsübergreifende Zusammenhänge zu erkennen und verständlich darzustellen\n• Erfahrung in der Zusammenarbeit mit technischen Spezialisten, Projektleitern, Lieferanten und Führungskräften sowie die Fähigkeit, unterschiedliche Perspektiven zusammenzuführen\n• Selbstständige, analytische und lösungsorientierte Arbeitsweise, Bereitschaft, technische Details kritisch zu hinterfragen, sowie sehr gute Deutschkenntnisse\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nInformatik\nArbeitsort\nAufgaben\nAnforderungen",
+        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâches\n• En collaboration avec les équipes informatiques, vous analyserez le système et le paysage technologique existants et développerez une architecture cible globale à partir de celui-ci.\n• En collaboration avec les équipes IT, vous développerez des principes architecturaux, des directives techniques et des recommandations pour le développement technologique\n• Vous évaluez les nouvelles technologies et solutions en termes d'intégration, d'efficacité, de sécurité, d'évolutivité et de capacité opérationnelle\n• Vous soutenez activement le développement de concepts techniques, exigences, appels d'offres et bases de décision\n• Vous identifiez les dépendances techniques, les ruptures architecturales et le besoin d'action dans les systèmes existants\n• Vous travaillez en étroite collaboration avec l'architecte en infrastructure, le concepteur principal, les propriétaires de produits et les gestionnaires de projets\n• Vous apportez votre expertise au Conseil d'Architecture et de Gouvernance et êtes un partenaire technique du CIO et des dirigeants IT\n\n## Exigences\n• Enseignement supérieur en informatique ou en informatique des entreprises (FH, HF, université) ou qualification comparable\n• Au moins 7 ans d'expérience professionnelle en informatique, y compris plusieurs années en architecture, en ingénierie ou en conception technique\n• Large compréhension technique des infrastructures, réseaux, cloud, plateformes, architecture d'application, interfaces et sécurité informatique\n• Curiosité technique et plaisir prononcés de pouvoir traiter de manière indépendante les nouvelles technologies et les questions complexes en dehors de vos domaines d'expertise précédents\n• Expérience pratique dans la conception et l'évaluation de solutions informatiques complexes ainsi que la capacité de reconnaître les relations interdivisions et de les présenter de manière compréhensible\n• Expérience de travail avec des spécialistes techniques, des gestionnaires de projets, des fournisseurs et des cadres, ainsi que la capacité de réunir différentes perspectives\n• Méthode de travail indépendante, analytique et orientée vers la solution, volonté de remettre en question critiquement les détails techniques, ainsi que très bonne connaissance de l'allemand\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nVoie perforée 5\n3302 Mooseedorf\nMousseedorf\n80–100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nInformatique\nLieu de travail\nTâches\nExigences"
+      },
+      "location": "Moosseedorf",
+      "canton": "BE",
+      "url": "https://jobs.transgourmet.ch/offene-stellen/it-architecture-technology-manager/d4ed19f0-3342-4c23-b0f4-0abd9d1e7dc9",
+      "source": "Transgourmet Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:10:20.889Z",
+      "addressLocality": "Moosseedorf",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3302",
+      "streetAddress": "Lochackerweg 5",
+      "category": "IT",
+      "contract": "permanent",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Commercio all'ingrosso alimentare",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "pensum": "80-100%",
+      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171690",
+      "requirements": [
+        "• Höhere Ausbildung in Informatik oder Wirtschaftsinformatik (FH, HF, Universität) oder vergleichbare Qualifikation",
+        "• Mindestens 7 Jahre Berufserfahrung in der IT, davon mehrere Jahre in Architektur, Engineering oder technischer Konzeption",
+        "• Breites technisches Verständnis in Infrastruktur, Netzwerken, Cloud, Plattformen, Applikationsarchitektur, Schnittstellen und IT-Security",
+        "• Ausgeprägte technische Neugier und Freude daran, dich auch ausserhalb deiner bisherigen Fachgebiete selbstständig und vertieft mit neuen Technologien und komplexen Fragestellungen auseinanderzusetzen",
+        "• Praktische Erfahrung in der Konzeption und Bewertung komplexer IT-Lösungen sowie die Fähigkeit, bereichsübergreifende Zusammenhänge zu erkennen und verständlich darzustellen",
+        "• Erfahrung in der Zusammenarbeit mit technischen Spezialisten, Projektleitern, Lieferanten und Führungskräften sowie die Fähigkeit, unterschiedliche Perspektiven zusammenzuführen",
+        "• Selbstständige, analytische und lösungsorientierte Arbeitsweise, Bereitschaft, technische Details kritisch zu hinterfragen, sowie sehr gute Deutschkenntnisse"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "• Höhere Ausbildung in Informatik oder Wirtschaftsinformatik (FH, HF, Universität) oder vergleichbare Qualifikation"
+        ]
+      },
+      "previousSlugs": [
+        "it-architecture-amp-technology-manager-transgourmet-moosseedorf"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "it-architecture-amp-technology-manager-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "it-architecture-amp-technology-manager-transgourmet-moosseedorf"
+        ]
+      },
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-18T02:09:36.752Z",
+      "salaryMin": 87500,
+      "salaryMax": 151000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 87500,
+          "maxValue": 151000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T10:10:20.889Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1810,7 +1810,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/kommissioniererin-kommissionierer/b871da0d-69e2-4e2e-ad7b-3df03611e72e",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.019Z",
+      "crawledAt": "2026-12-25T10:10:20.884Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1883,7 +1883,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:56:31.019Z",
+      "validThrough": "2027-01-24T10:10:20.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1917,7 +1917,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/sachbearbeiterin-sachbearbeiter-kundencenter/fdd6d091-f7ee-4d2d-964d-ea02edd3db91",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.018Z",
+      "crawledAt": "2026-12-25T10:10:20.882Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1985,7 +1985,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-19T21:56:31.018Z",
+      "validThrough": "2027-02-20T10:10:20.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2019,7 +2019,7 @@
       "url": "https://jobs.transgourmet.ch/postes-vacantes/cheffe-chef-de-departement-front-office/86085173-510b-4802-a7ba-b4b1d40b0d1f",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T21:56:31.017Z",
+      "crawledAt": "2026-12-25T10:10:20.881Z",
       "addressLocality": "Satigny",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2089,7 +2089,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:56:31.017Z",
+      "validThrough": "2027-03-18T10:10:20.881Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2123,7 +2123,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/test-engineer/09bedae6-22cd-4f62-aafe-1f9689fab119",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.015Z",
+      "crawledAt": "2026-12-25T10:10:20.880Z",
       "addressLocality": "Moosseedorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2189,7 +2189,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T21:56:31.015Z",
+      "validThrough": "2027-01-24T10:10:20.880Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2223,7 +2223,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-check-out/50fef9e2-2056-4f50-8182-8b99972853ed",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.014Z",
+      "crawledAt": "2026-12-25T10:10:20.878Z",
       "addressLocality": "Moosseedorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2287,7 +2287,107 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:56:31.014Z",
+      "validThrough": "2027-03-18T10:10:20.878Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "transgourmet-7bdf331f-b0d",
+      "slug": "responsabile-di-reparto-responsabile-di-reparto-frutta-e-verdura-transgourmet-moosseedorf",
+      "slugByLocale": {
+        "it": "responsabile-di-reparto-responsabile-di-reparto-frutta-e-verdura-transgourmet-moosseedorf",
+        "en": "department-manager-fruit-vegetables-transgourmet-moosseedorf",
+        "de": "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf",
+        "fr": "cheffe-de-departement-chef-de-departement-fruits-legumes-transgourmet-moosseedorf"
+      },
+      "company": "Transgourmet",
+      "companyKey": "transgourmet",
+      "companyDomain": "transgourmet.ch",
+      "title": "Abteilungsleiterin / Abteilungsleiter Früchte & Gemüse",
+      "titleByLocale": {
+        "it": "Responsabile di reparto / Responsabile di reparto frutta e verdura",
+        "en": "Department Manager, Fruit & Vegetables",
+        "de": "Abteilungsleiterin / Abteilungsleiter Früchte & Gemüse",
+        "fr": "Cheffe de département / Chef de département Fruits & Légumes"
+      },
+      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'700 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du führst operativ die Abteilung nach betriebswirtschaftlichen Grundsätzen und setzt die definierten Unternehmens- und Marktleistungsprozesse um\n• Du förderst und entwickelst die Mitarbeitenden, einschließlich der Umsetzung der Mitarbeiter- und Ferienplanung sowie horizontaler Förderung (TOJ)\n• Du stellst die Einhaltung der interner und gesetzlicher QS- und ASIB-Richtlinien sowie Umsetzung interner Reglemente und Weisungen sicher\n• Du pflegst den Informations- und Kommunikationsfluss innerhalb der Abteilung, des Marktes und zu MCM\n• Du baust ein Beziehungsnetz zu unseren Kunden auf\n• Du bist verantwortlich für die täglichen Verkaufsbereitschaft und Warenpräsentation, die Durchführung der Verkaufsaktivitäten gemäß jährlicher Verkaufsplanung und Sicherstellung der Warenverfügbarkeit\n\n## Anforderungen\n• Du hast bereits Führungserfahrung und bringst mehrjährige Erfahrung in vergleichbarer Funktion mit\n• Du hast Freude am aktiven Kundenkontakt\n• Du bist versiert mit der MS Office-Palette\n• Dich begeistern neue Herausforderungen\n• Du sprichst einwandfrei Deutsch\n• Von Vorteil hast du bereits den Stapler- und/oder Deichselgerätausbildung (SUVA-Norm)\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
+      "descriptionByLocale": {
+        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di consegna e pick-up svizzero e ha circa 2.700 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Si guida il reparto in modo operativo secondo i principi aziendali e implementare i processi di performance aziendali e di mercato definiti\n• Supporti e sviluppi i dipendenti, compresa l'implementazione della pianificazione dei dipendenti e delle vacanze, nonché il supporto orizzontale (TOJ)\n• L'utente garantisce il rispetto delle linee guida QS e ASIB interne e legali, nonché l'applicazione di normative e istruzioni interne\n• Mantenete il flusso di informazioni e comunicazione all'interno del reparto, del mercato e del MCM\n• Costruisci una rete di relazioni con i nostri clienti\n• Lei è responsabile della prontezza di vendita quotidiana e della presentazione delle merci, dell'attuazione delle attività di vendita secondo la pianificazione annuale delle vendite e della disponibilità delle merci\n\n## Requisiti\n• Hai già esperienza di leadership e portare diversi anni di esperienza in una funzione paragonabile\n• Ti piace il contatto con i clienti attivo\n• Sei ben diversificato con la gamma MS Office\n• emozionarti con nuove sfide\n• Parli perfetto tedesco\n• Hai già il vantaggio di forklift e/o drawbar training (standard SUVA)\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nPercorso perforato 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nVendita di cibo\nLuogo di lavoro\nCompiti\nRequisiti",
+        "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss delivery and pick-up wholesale trade and has around 2,700 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals and retailers).\n\n## Tasks\n• You lead the department operationally according to business principles and implement the defined company and market performance processes\n• You support and develop employees, including the implementation of employee and holiday planning as well as horizontal support (TOJ)\n• You ensure compliance with internal and legal QS and ASIB guidelines as well as implementation of internal regulations and instructions\n• You maintain the flow of information and communication within the department, market and MCM\n• You build a relationship network with our customers\n• You are responsible for the daily sales readiness and presentation of goods, the implementation of sales activities according to annual sales planning and ensuring the availability of goods\n\n## Requirements\n• You already have leadership experience and bring several years of experience in a comparable function\n• You enjoy active customer contact\n• You are well-versed with the MS Office range\n• Exciting yourself with new challenges\n• You speak perfect German\n• You already have the advantage of forklift and/or drawbar training (SUVA standard)\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nPerforated path 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetual\nJob opening: immediately or by agreement\n\n## Specialisation\nSale of food\nPlace of work\nTasks\nRequirements",
+        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'700 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du führst operativ die Abteilung nach betriebswirtschaftlichen Grundsätzen und setzt die definierten Unternehmens- und Marktleistungsprozesse um\n• Du förderst und entwickelst die Mitarbeitenden, einschließlich der Umsetzung der Mitarbeiter- und Ferienplanung sowie horizontaler Förderung (TOJ)\n• Du stellst die Einhaltung der interner und gesetzlicher QS- und ASIB-Richtlinien sowie Umsetzung interner Reglemente und Weisungen sicher\n• Du pflegst den Informations- und Kommunikationsfluss innerhalb der Abteilung, des Marktes und zu MCM\n• Du baust ein Beziehungsnetz zu unseren Kunden auf\n• Du bist verantwortlich für die täglichen Verkaufsbereitschaft und Warenpräsentation, die Durchführung der Verkaufsaktivitäten gemäß jährlicher Verkaufsplanung und Sicherstellung der Warenverfügbarkeit\n\n## Anforderungen\n• Du hast bereits Führungserfahrung und bringst mehrjährige Erfahrung in vergleichbarer Funktion mit\n• Du hast Freude am aktiven Kundenkontakt\n• Du bist versiert mit der MS Office-Palette\n• Dich begeistern neue Herausforderungen\n• Du sprichst einwandfrei Deutsch\n• Von Vorteil hast du bereits den Stapler- und/oder Deichselgerätausbildung (SUVA-Norm)\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
+        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. La société est leader dans le commerce de gros suisse de livraison et de ramassage et compte environ 2 700 employés et 100 000 clients (restaurants, hôtels, cantines, maisons, hôpitaux et détaillants).\n\n## Tâches\n• Vous dirigez le département selon les principes opérationnels et appliquez les processus définis de performance de l'entreprise et du marché\n• Vous aidez et développez les employés, y compris la mise en oeuvre de la planification des employés et des vacances ainsi que le soutien horizontal (TJ)\n• Vous veillez au respect des lignes directrices internes et légales QS et ASIB ainsi qu'à la mise en œuvre des règlements et instructions internes\n• Vous maintenez le flux d'information et de communication au sein du ministère, du marché et du MCM\n• Vous construisez un réseau de relations avec nos clients\n• Vous êtes responsable de l'état de préparation des ventes quotidiennes et de la présentation des marchandises, de la mise en œuvre des activités de vente selon la planification annuelle des ventes et de la garantie de la disponibilité des marchandises\n\n## Exigences\n• Vous avez déjà une expérience de leadership et apportez plusieurs années d'expérience dans une fonction comparable\n• Vous aimez les contacts clients actifs\n• Vous êtes bien informé avec la gamme MS Office\n• Se passionner avec de nouveaux défis\n• Vous parlez allemand parfait\n• Vous avez déjà l'avantage de l'entraînement au chariot élévateur et/ou au timon (standard SUVA)\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nVoie perforée 5\n3302 Mooseedorf\nMousseedorf\n80–100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nVente de produits alimentaires\nLieu de travail\nTâches\nExigences"
+      },
+      "location": "Moosseedorf",
+      "canton": "BE",
+      "url": "https://jobs.transgourmet.ch/offene-stellen/abteilungsleiterin-abteilungsleiter-fruechte-gemuese/7bdf331f-b0db-4516-8d51-c94d864d963d",
+      "source": "Transgourmet Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:10:20.877Z",
+      "addressLocality": "Moosseedorf",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3302",
+      "streetAddress": "Lochackerweg 5",
+      "category": "sales",
+      "contract": "permanent",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Commercio all'ingrosso alimentare",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "pensum": "80-100%",
+      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171810",
+      "requirements": [
+        "• Du hast bereits Führungserfahrung und bringst mehrjährige Erfahrung in vergleichbarer Funktion mit",
+        "• Du hast Freude am aktiven Kundenkontakt",
+        "• Du bist versiert mit der MS Office-Palette",
+        "• Dich begeistern neue Herausforderungen",
+        "• Du sprichst einwandfrei Deutsch",
+        "• Von Vorteil hast du bereits den Stapler- und/oder Deichselgerätausbildung (SUVA-Norm)"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "• Du hast bereits Führungserfahrung und bringst mehrjährige Erfahrung in vergleichbarer Funktion mit",
+          "• Du hast Freude am aktiven Kundenkontakt",
+          "• Du bist versiert mit der MS Office-Palette",
+          "• Dich begeistern neue Herausforderungen",
+          "• Du sprichst einwandfrei Deutsch",
+          "• Von Vorteil hast du bereits den Stapler- und/oder Deichselgerätausbildung (SUVA-Norm)"
+        ]
+      },
+      "previousSlugs": [
+        "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf"
+        ],
+        "en": [
+          "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf"
+        ]
+      },
+      "firstSeenAt": "2026-12-18T23:08:46.153Z",
+      "salaryMin": 77500,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77500,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-19T10:10:20.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2321,7 +2421,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/chauffeuse-chauffeur-kat-c-schlieren/1ce4ddfd-b104-4c3f-988e-3afdab9144d0",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.013Z",
+      "crawledAt": "2026-12-25T10:10:20.877Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2392,107 +2492,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T21:56:31.013Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "transgourmet-7bdf331f-b0d",
-      "slug": "responsabile-di-reparto-responsabile-di-reparto-frutta-e-verdura-transgourmet-moosseedorf",
-      "slugByLocale": {
-        "it": "responsabile-di-reparto-responsabile-di-reparto-frutta-e-verdura-transgourmet-moosseedorf",
-        "en": "department-manager-fruit-vegetables-transgourmet-moosseedorf",
-        "de": "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf",
-        "fr": "cheffe-de-departement-chef-de-departement-fruits-legumes-transgourmet-moosseedorf"
-      },
-      "company": "Transgourmet",
-      "companyKey": "transgourmet",
-      "companyDomain": "transgourmet.ch",
-      "title": "Abteilungsleiterin / Abteilungsleiter Früchte & Gemüse",
-      "titleByLocale": {
-        "it": "Responsabile di reparto / Responsabile di reparto frutta e verdura",
-        "en": "Department Manager, Fruit & Vegetables",
-        "de": "Abteilungsleiterin / Abteilungsleiter Früchte & Gemüse",
-        "fr": "Cheffe de département / Chef de département Fruits & Légumes"
-      },
-      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'700 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du führst operativ die Abteilung nach betriebswirtschaftlichen Grundsätzen und setzt die definierten Unternehmens- und Marktleistungsprozesse um\n• Du förderst und entwickelst die Mitarbeitenden, einschließlich der Umsetzung der Mitarbeiter- und Ferienplanung sowie horizontaler Förderung (TOJ)\n• Du stellst die Einhaltung der interner und gesetzlicher QS- und ASIB-Richtlinien sowie Umsetzung interner Reglemente und Weisungen sicher\n• Du pflegst den Informations- und Kommunikationsfluss innerhalb der Abteilung, des Marktes und zu MCM\n• Du baust ein Beziehungsnetz zu unseren Kunden auf\n• Du bist verantwortlich für die täglichen Verkaufsbereitschaft und Warenpräsentation, die Durchführung der Verkaufsaktivitäten gemäß jährlicher Verkaufsplanung und Sicherstellung der Warenverfügbarkeit\n\n## Anforderungen\n• Du hast bereits Führungserfahrung und bringst mehrjährige Erfahrung in vergleichbarer Funktion mit\n• Du hast Freude am aktiven Kundenkontakt\n• Du bist versiert mit der MS Office-Palette\n• Dich begeistern neue Herausforderungen\n• Du sprichst einwandfrei Deutsch\n• Von Vorteil hast du bereits den Stapler- und/oder Deichselgerätausbildung (SUVA-Norm)\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
-      "descriptionByLocale": {
-        "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di consegna e pick-up svizzero e ha circa 2.700 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Si guida il reparto in modo operativo secondo i principi aziendali e implementare i processi di performance aziendali e di mercato definiti\n• Supporti e sviluppi i dipendenti, compresa l'implementazione della pianificazione dei dipendenti e delle vacanze, nonché il supporto orizzontale (TOJ)\n• L'utente garantisce il rispetto delle linee guida QS e ASIB interne e legali, nonché l'applicazione di normative e istruzioni interne\n• Mantenete il flusso di informazioni e comunicazione all'interno del reparto, del mercato e del MCM\n• Costruisci una rete di relazioni con i nostri clienti\n• Lei è responsabile della prontezza di vendita quotidiana e della presentazione delle merci, dell'attuazione delle attività di vendita secondo la pianificazione annuale delle vendite e della disponibilità delle merci\n\n## Requisiti\n• Hai già esperienza di leadership e portare diversi anni di esperienza in una funzione paragonabile\n• Ti piace il contatto con i clienti attivo\n• Sei ben diversificato con la gamma MS Office\n• emozionarti con nuove sfide\n• Parli perfetto tedesco\n• Hai già il vantaggio di forklift e/o drawbar training (standard SUVA)\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nPercorso perforato 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nVendita di cibo\nLuogo di lavoro\nCompiti\nRequisiti",
-        "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss delivery and pick-up wholesale trade and has around 2,700 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals and retailers).\n\n## Tasks\n• You lead the department operationally according to business principles and implement the defined company and market performance processes\n• You support and develop employees, including the implementation of employee and holiday planning as well as horizontal support (TOJ)\n• You ensure compliance with internal and legal QS and ASIB guidelines as well as implementation of internal regulations and instructions\n• You maintain the flow of information and communication within the department, market and MCM\n• You build a relationship network with our customers\n• You are responsible for the daily sales readiness and presentation of goods, the implementation of sales activities according to annual sales planning and ensuring the availability of goods\n\n## Requirements\n• You already have leadership experience and bring several years of experience in a comparable function\n• You enjoy active customer contact\n• You are well-versed with the MS Office range\n• Exciting yourself with new challenges\n• You speak perfect German\n• You already have the advantage of forklift and/or drawbar training (SUVA standard)\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nPerforated path 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nPerpetual\nJob opening: immediately or by agreement\n\n## Specialisation\nSale of food\nPlace of work\nTasks\nRequirements",
-        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'700 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du führst operativ die Abteilung nach betriebswirtschaftlichen Grundsätzen und setzt die definierten Unternehmens- und Marktleistungsprozesse um\n• Du förderst und entwickelst die Mitarbeitenden, einschließlich der Umsetzung der Mitarbeiter- und Ferienplanung sowie horizontaler Förderung (TOJ)\n• Du stellst die Einhaltung der interner und gesetzlicher QS- und ASIB-Richtlinien sowie Umsetzung interner Reglemente und Weisungen sicher\n• Du pflegst den Informations- und Kommunikationsfluss innerhalb der Abteilung, des Marktes und zu MCM\n• Du baust ein Beziehungsnetz zu unseren Kunden auf\n• Du bist verantwortlich für die täglichen Verkaufsbereitschaft und Warenpräsentation, die Durchführung der Verkaufsaktivitäten gemäß jährlicher Verkaufsplanung und Sicherstellung der Warenverfügbarkeit\n\n## Anforderungen\n• Du hast bereits Führungserfahrung und bringst mehrjährige Erfahrung in vergleichbarer Funktion mit\n• Du hast Freude am aktiven Kundenkontakt\n• Du bist versiert mit der MS Office-Palette\n• Dich begeistern neue Herausforderungen\n• Du sprichst einwandfrei Deutsch\n• Von Vorteil hast du bereits den Stapler- und/oder Deichselgerätausbildung (SUVA-Norm)\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nVerkauf Food\nArbeitsort\nAufgaben\nAnforderungen",
-        "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. La société est leader dans le commerce de gros suisse de livraison et de ramassage et compte environ 2 700 employés et 100 000 clients (restaurants, hôtels, cantines, maisons, hôpitaux et détaillants).\n\n## Tâches\n• Vous dirigez le département selon les principes opérationnels et appliquez les processus définis de performance de l'entreprise et du marché\n• Vous aidez et développez les employés, y compris la mise en oeuvre de la planification des employés et des vacances ainsi que le soutien horizontal (TJ)\n• Vous veillez au respect des lignes directrices internes et légales QS et ASIB ainsi qu'à la mise en œuvre des règlements et instructions internes\n• Vous maintenez le flux d'information et de communication au sein du ministère, du marché et du MCM\n• Vous construisez un réseau de relations avec nos clients\n• Vous êtes responsable de l'état de préparation des ventes quotidiennes et de la présentation des marchandises, de la mise en œuvre des activités de vente selon la planification annuelle des ventes et de la garantie de la disponibilité des marchandises\n\n## Exigences\n• Vous avez déjà une expérience de leadership et apportez plusieurs années d'expérience dans une fonction comparable\n• Vous aimez les contacts clients actifs\n• Vous êtes bien informé avec la gamme MS Office\n• Se passionner avec de nouveaux défis\n• Vous parlez allemand parfait\n• Vous avez déjà l'avantage de l'entraînement au chariot élévateur et/ou au timon (standard SUVA)\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nVoie perforée 5\n3302 Mooseedorf\nMousseedorf\n80–100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nVente de produits alimentaires\nLieu de travail\nTâches\nExigences"
-      },
-      "location": "Moosseedorf",
-      "canton": "BE",
-      "url": "https://jobs.transgourmet.ch/offene-stellen/abteilungsleiterin-abteilungsleiter-fruechte-gemuese/7bdf331f-b0db-4516-8d51-c94d864d963d",
-      "source": "Transgourmet Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.012Z",
-      "addressLocality": "Moosseedorf",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3302",
-      "streetAddress": "Lochackerweg 5",
-      "category": "sales",
-      "contract": "permanent",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Commercio all'ingrosso alimentare",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "80-100%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171810",
-      "requirements": [
-        "• Du hast bereits Führungserfahrung und bringst mehrjährige Erfahrung in vergleichbarer Funktion mit",
-        "• Du hast Freude am aktiven Kundenkontakt",
-        "• Du bist versiert mit der MS Office-Palette",
-        "• Dich begeistern neue Herausforderungen",
-        "• Du sprichst einwandfrei Deutsch",
-        "• Von Vorteil hast du bereits den Stapler- und/oder Deichselgerätausbildung (SUVA-Norm)"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Du hast bereits Führungserfahrung und bringst mehrjährige Erfahrung in vergleichbarer Funktion mit",
-          "• Du hast Freude am aktiven Kundenkontakt",
-          "• Du bist versiert mit der MS Office-Palette",
-          "• Dich begeistern neue Herausforderungen",
-          "• Du sprichst einwandfrei Deutsch",
-          "• Von Vorteil hast du bereits den Stapler- und/oder Deichselgerätausbildung (SUVA-Norm)"
-        ]
-      },
-      "previousSlugs": [
-        "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf"
-        ],
-        "en": [
-          "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf"
-        ],
-        "fr": [
-          "abteilungsleiterin-abteilungsleiter-fruchte-amp-gemuse-transgourmet-moosseedorf"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T23:08:46.153Z",
-      "salaryMin": 77500,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T21:56:31.012Z",
+      "validThrough": "2027-03-19T10:10:20.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2526,7 +2526,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-non-food/b6e0f9d5-f975-4975-8384-3439b80b8101",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.011Z",
+      "crawledAt": "2026-12-25T10:10:20.876Z",
       "addressLocality": "Wilderswil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2593,8 +2593,101 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T21:56:31.011Z",
+      "validThrough": "2027-03-25T10:10:20.876Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "transgourmet-df111b9e-556",
+      "slug": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf",
+      "slugByLocale": {
+        "de": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf",
+        "it": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf",
+        "en": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf",
+        "fr": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf"
+      },
+      "company": "Transgourmet",
+      "companyKey": "transgourmet",
+      "companyDomain": "transgourmet.ch",
+      "title": "Assistant Kitchen & Service Mitarbeiterrestaurant Inside",
+      "titleByLocale": {
+        "it": "Assistant Kitchen & Service Mitarbeiterrestaurant Inside",
+        "en": "Assistant Kitchen & Service Mitarbeiterrestaurant Inside",
+        "fr": "Assistant Kitchen & Service Mitarbeiterrestaurant Inside",
+        "de": "Assistant Kitchen & Service Mitarbeiterrestaurant Inside"
+      },
+      "description": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du unterstützt bei der Vorbereitung (Mise en place) der täglichen Menüproduktion\n• Du bedienst die Kasse und betreust unsere Gäste während der Öffnungszeiten freundlich und kompetent\n• Du erstellst täglich eine korrekte Kassenabrechnung\n• Du reinigst die Küche, den Abwaschbereich, das Restaurant sowie den Marktplatz und sorgst für Ordnung und Sauberkeit\n• Du hilfst bei der Ausgabe der Gerichte während des Mittagsservices mit\n• Du stellst ein zeitgemässes Verpflegungs- und Snackangebot im Selbstbedienungskühlschrank auf dem Marktplatz sicher\n• Du unterstützt bei internen Anlässen und Sonderaktionen im Mitarbeiterrestaurant\n• Bei Bedarf hilfst du dem Team auch in weiteren Arbeitsbereichen\n\n## Anforderungen\n• Du bringst idealerweise Erfahrung in der Gastronomie, im Service oder in der Gemeinschaftsverpflegung mit\n• Du hast Freude am Umgang mit Gästen und bietest ihnen gerne einen guten Service\n• Du hast ein gepflegtes Auftreten und gehst freundlich mit unseren Gästen um\n• Du verfügst über gute Deutschkenntnisse\n• Du arbeitest zuverlässig, sorgfältig, selbstständig, organisiert und effizient\n• Du siehst, wo Arbeit anfällt, und packst selbstständig mit an\n• Du bist teamfähig, flexibel und behältst auch in hektischen Situationen die Ruhe\n• Du legst grossen Wert auf Qualität, Hygiene und Sauberkeit und kennst die Vorgaben zur Lebensmittelsicherheit\n• Du bist körperlich belastbar und gewohnt, im Stehen und in Bewegung zu arbeiten\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nGastronomie / Hotellerie\nArbeitsort\nAufgaben\nAnforderungen",
+      "descriptionByLocale": {
+        "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du unterstützt bei der Vorbereitung (Mise en place) der täglichen Menüproduktion\n• Du bedienst die Kasse und betreust unsere Gäste während der Öffnungszeiten freundlich und kompetent\n• Du erstellst täglich eine korrekte Kassenabrechnung\n• Du reinigst die Küche, den Abwaschbereich, das Restaurant sowie den Marktplatz und sorgst für Ordnung und Sauberkeit\n• Du hilfst bei der Ausgabe der Gerichte während des Mittagsservices mit\n• Du stellst ein zeitgemässes Verpflegungs- und Snackangebot im Selbstbedienungskühlschrank auf dem Marktplatz sicher\n• Du unterstützt bei internen Anlässen und Sonderaktionen im Mitarbeiterrestaurant\n• Bei Bedarf hilfst du dem Team auch in weiteren Arbeitsbereichen\n\n## Anforderungen\n• Du bringst idealerweise Erfahrung in der Gastronomie, im Service oder in der Gemeinschaftsverpflegung mit\n• Du hast Freude am Umgang mit Gästen und bietest ihnen gerne einen guten Service\n• Du hast ein gepflegtes Auftreten und gehst freundlich mit unseren Gästen um\n• Du verfügst über gute Deutschkenntnisse\n• Du arbeitest zuverlässig, sorgfältig, selbstständig, organisiert und effizient\n• Du siehst, wo Arbeit anfällt, und packst selbstständig mit an\n• Du bist teamfähig, flexibel und behältst auch in hektischen Situationen die Ruhe\n• Du legst grossen Wert auf Qualität, Hygiene und Sauberkeit und kennst die Vorgaben zur Lebensmittelsicherheit\n• Du bist körperlich belastbar und gewohnt, im Stehen und in Bewegung zu arbeiten\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nGastronomie / Hotellerie\nArbeitsort\nAufgaben\nAnforderungen",
+        "it": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du unterstützt bei der Vorbereitung (Mise en place) der täglichen Menüproduktion\n• Du bedienst die Kasse und betreust unsere Gäste während der Öffnungszeiten freundlich und kompetent\n• Du erstellst täglich eine korrekte Kassenabrechnung\n• Du reinigst die Küche, den Abwaschbereich, das Restaurant sowie den Marktplatz und sorgst für Ordnung und Sauberkeit\n• Du hilfst bei der Ausgabe der Gerichte während des Mittagsservices mit\n• Du stellst ein zeitgemässes Verpflegungs- und Snackangebot im Selbstbedienungskühlschrank auf dem Marktplatz sicher\n• Du unterstützt bei internen Anlässen und Sonderaktionen im Mitarbeiterrestaurant\n• Bei Bedarf hilfst du dem Team auch in weiteren Arbeitsbereichen\n\n## Anforderungen\n• Du bringst idealerweise Erfahrung in der Gastronomie, im Service oder in der Gemeinschaftsverpflegung mit\n• Du hast Freude am Umgang mit Gästen und bietest ihnen gerne einen guten Service\n• Du hast ein gepflegtes Auftreten und gehst freundlich mit unseren Gästen um\n• Du verfügst über gute Deutschkenntnisse\n• Du arbeitest zuverlässig, sorgfältig, selbstständig, organisiert und effizient\n• Du siehst, wo Arbeit anfällt, und packst selbstständig mit an\n• Du bist teamfähig, flexibel und behältst auch in hektischen Situationen die Ruhe\n• Du legst grossen Wert auf Qualität, Hygiene und Sauberkeit und kennst die Vorgaben zur Lebensmittelsicherheit\n• Du bist körperlich belastbar und gewohnt, im Stehen und in Bewegung zu arbeiten\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nGastronomie / Hotellerie\nArbeitsort\nAufgaben\nAnforderungen",
+        "en": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du unterstützt bei der Vorbereitung (Mise en place) der täglichen Menüproduktion\n• Du bedienst die Kasse und betreust unsere Gäste während der Öffnungszeiten freundlich und kompetent\n• Du erstellst täglich eine korrekte Kassenabrechnung\n• Du reinigst die Küche, den Abwaschbereich, das Restaurant sowie den Marktplatz und sorgst für Ordnung und Sauberkeit\n• Du hilfst bei der Ausgabe der Gerichte während des Mittagsservices mit\n• Du stellst ein zeitgemässes Verpflegungs- und Snackangebot im Selbstbedienungskühlschrank auf dem Marktplatz sicher\n• Du unterstützt bei internen Anlässen und Sonderaktionen im Mitarbeiterrestaurant\n• Bei Bedarf hilfst du dem Team auch in weiteren Arbeitsbereichen\n\n## Anforderungen\n• Du bringst idealerweise Erfahrung in der Gastronomie, im Service oder in der Gemeinschaftsverpflegung mit\n• Du hast Freude am Umgang mit Gästen und bietest ihnen gerne einen guten Service\n• Du hast ein gepflegtes Auftreten und gehst freundlich mit unseren Gästen um\n• Du verfügst über gute Deutschkenntnisse\n• Du arbeitest zuverlässig, sorgfältig, selbstständig, organisiert und effizient\n• Du siehst, wo Arbeit anfällt, und packst selbstständig mit an\n• Du bist teamfähig, flexibel und behältst auch in hektischen Situationen die Ruhe\n• Du legst grossen Wert auf Qualität, Hygiene und Sauberkeit und kennst die Vorgaben zur Lebensmittelsicherheit\n• Du bist körperlich belastbar und gewohnt, im Stehen und in Bewegung zu arbeiten\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nGastronomie / Hotellerie\nArbeitsort\nAufgaben\nAnforderungen",
+        "fr": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du unterstützt bei der Vorbereitung (Mise en place) der täglichen Menüproduktion\n• Du bedienst die Kasse und betreust unsere Gäste während der Öffnungszeiten freundlich und kompetent\n• Du erstellst täglich eine korrekte Kassenabrechnung\n• Du reinigst die Küche, den Abwaschbereich, das Restaurant sowie den Marktplatz und sorgst für Ordnung und Sauberkeit\n• Du hilfst bei der Ausgabe der Gerichte während des Mittagsservices mit\n• Du stellst ein zeitgemässes Verpflegungs- und Snackangebot im Selbstbedienungskühlschrank auf dem Marktplatz sicher\n• Du unterstützt bei internen Anlässen und Sonderaktionen im Mitarbeiterrestaurant\n• Bei Bedarf hilfst du dem Team auch in weiteren Arbeitsbereichen\n\n## Anforderungen\n• Du bringst idealerweise Erfahrung in der Gastronomie, im Service oder in der Gemeinschaftsverpflegung mit\n• Du hast Freude am Umgang mit Gästen und bietest ihnen gerne einen guten Service\n• Du hast ein gepflegtes Auftreten und gehst freundlich mit unseren Gästen um\n• Du verfügst über gute Deutschkenntnisse\n• Du arbeitest zuverlässig, sorgfältig, selbstständig, organisiert und effizient\n• Du siehst, wo Arbeit anfällt, und packst selbstständig mit an\n• Du bist teamfähig, flexibel und behältst auch in hektischen Situationen die Ruhe\n• Du legst grossen Wert auf Qualität, Hygiene und Sauberkeit und kennst die Vorgaben zur Lebensmittelsicherheit\n• Du bist körperlich belastbar und gewohnt, im Stehen und in Bewegung zu arbeiten\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n80%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nGastronomie / Hotellerie\nArbeitsort\nAufgaben\nAnforderungen"
+      },
+      "location": "Moosseedorf",
+      "canton": "BE",
+      "url": "https://jobs.transgourmet.ch/offene-stellen/assistant-kitchen-service-mitarbeiterrestaurant-inside/df111b9e-5563-4cf0-a7eb-943e28374ea8",
+      "source": "Transgourmet Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:10:20.875Z",
+      "addressLocality": "Moosseedorf",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3302",
+      "streetAddress": "Lochackerweg 5",
+      "category": "hospitality",
+      "contract": "permanent",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Commercio all'ingrosso alimentare",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "pensum": "80%",
+      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171758",
+      "requirements": [
+        "• Du bringst idealerweise Erfahrung in der Gastronomie, im Service oder in der Gemeinschaftsverpflegung mit",
+        "• Du hast Freude am Umgang mit Gästen und bietest ihnen gerne einen guten Service",
+        "• Du hast ein gepflegtes Auftreten und gehst freundlich mit unseren Gästen um",
+        "• Du verfügst über gute Deutschkenntnisse",
+        "• Du arbeitest zuverlässig, sorgfältig, selbstständig, organisiert und effizient",
+        "• Du siehst, wo Arbeit anfällt, und packst selbstständig mit an",
+        "• Du bist teamfähig, flexibel und behältst auch in hektischen Situationen die Ruhe",
+        "• Du legst grossen Wert auf Qualität, Hygiene und Sauberkeit und kennst die Vorgaben zur Lebensmittelsicherheit",
+        "• Du bist körperlich belastbar und gewohnt, im Stehen und in Bewegung zu arbeiten"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "• Du bringst idealerweise Erfahrung in der Gastronomie, im Service oder in der Gemeinschaftsverpflegung mit",
+          "• Du hast Freude am Umgang mit Gästen und bietest ihnen gerne einen guten Service",
+          "• Du hast ein gepflegtes Auftreten und gehst freundlich mit unseren Gästen um",
+          "• Du verfügst über gute Deutschkenntnisse",
+          "• Du arbeitest zuverlässig, sorgfältig, selbstständig, organisiert und effizient",
+          "• Du siehst, wo Arbeit anfällt, und packst selbstständig mit an",
+          "• Du bist teamfähig, flexibel und behältst auch in hektischen Situationen die Ruhe",
+          "• Du legst grossen Wert auf Qualität, Hygiene und Sauberkeit und kennst die Vorgaben zur Lebensmittelsicherheit",
+          "• Du bist körperlich belastbar und gewohnt, im Stehen und in Bewegung zu arbeiten"
+        ]
+      },
+      "needsRetranslation": true,
+      "salaryMin": 68500,
+      "salaryMax": 84500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 84500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-25T10:10:20.875Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-25T10:10:20.875Z"
     },
     {
       "id": "transgourmet-41373187-4ec",
@@ -2627,7 +2720,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-fruechte-gemuese/41373187-4ece-4b75-bd19-e27cab6e3bf9",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.009Z",
+      "crawledAt": "2026-12-25T10:10:20.873Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2700,7 +2793,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:56:31.009Z",
+      "validThrough": "2027-03-21T10:10:20.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2734,7 +2827,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-food/8dd82b27-bb38-493a-8e3e-53ba6aec7e90",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.008Z",
+      "crawledAt": "2026-12-25T10:10:20.872Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -2800,7 +2893,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:56:31.008Z",
+      "validThrough": "2027-03-23T10:10:20.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2834,7 +2927,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in/c67646e8-0c37-4f59-8734-2685d442991f",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.007Z",
+      "crawledAt": "2026-12-25T10:10:20.871Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -2900,7 +2993,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:56:31.007Z",
+      "validThrough": "2027-03-23T10:10:20.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2934,7 +3027,7 @@
       "url": "https://jobs.transgourmet.ch/postes-vacantes/cheffe-adjointe-chef-adjoint-de-rayon-non-food/4392bb5d-029c-4f87-a801-dbd03ee8c06b",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T21:56:31.006Z",
+      "crawledAt": "2026-12-25T10:10:20.870Z",
       "addressLocality": "Laténa",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -3004,7 +3097,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:56:31.006Z",
+      "validThrough": "2027-03-24T10:10:20.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3038,7 +3131,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/category-managerin-category-manager-spirituosen/fe9ade6a-2649-491a-a88f-edc319d6bc29",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.004Z",
+      "crawledAt": "2026-12-25T10:10:20.868Z",
       "addressLocality": "Moosseedorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3077,6 +3170,9 @@
           "• Sehr gute MS Office Kenntnisse, insbesondere Excel"
         ]
       },
+      "previousSlugs": [
+        "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf"
@@ -3088,9 +3184,6 @@
           "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf"
         ]
       },
-      "previousSlugs": [
-        "category-managerin-category-manager-spirituosen-transgourmet-moosseedorf"
-      ],
       "firstSeenAt": "2026-12-24T10:06:01.083Z",
       "salaryMin": 77500,
       "salaryMax": 121000,
@@ -3106,7 +3199,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T21:56:31.004Z",
+      "validThrough": "2027-03-24T10:10:20.868Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3140,7 +3233,7 @@
       "url": "https://jobs.transgourmet.ch/offene-stellen/mitarbeiterin-mitarbeiter-verkauf-food/a7ac66ce-23f8-4676-b1b2-eaacd0c73feb",
       "source": "Transgourmet Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:31.000Z",
+      "crawledAt": "2026-12-25T10:10:20.864Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3206,7 +3299,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T21:56:31.000Z",
+      "validThrough": "2027-03-24T10:10:20.864Z",
       "validThroughSource": "last-observed-window"
     }
   ]

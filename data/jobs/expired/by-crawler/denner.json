@@ -7381,7 +7381,33 @@
         "verkaufer-in-im-stundenlohn-denner-ag-wollerau-xz6mtm": "SZ",
         "vendeur-eusea-l-heure-denner-steinhausen": "ZG"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "venditore-con-retribuzione-oraria-denner-st-gallen-b4bfdd",
+        "path": "/cerca-lavoro-ticino/venditore-con-retribuzione-oraria-denner-st-gallen-b4bfdd",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "venditore-con-retribuzione-oraria-denner-st-gallen-b4bfdd",
+        "path": "/en/find-jobs-st-gallen/venditore-con-retribuzione-oraria-denner-st-gallen-b4bfdd",
+        "canton": "SG"
+      },
+      {
+        "locale": "de",
+        "slug": "venditore-con-retribuzione-oraria-denner-st-gallen-b4bfdd",
+        "path": "/de/jobs-in-st-gallen/venditore-con-retribuzione-oraria-denner-st-gallen-b4bfdd",
+        "canton": "SG"
+      },
+      {
+        "locale": "fr",
+        "slug": "venditore-con-retribuzione-oraria-denner-st-gallen-b4bfdd",
+        "path": "/fr/trouver-emploi-saint-gall/venditore-con-retribuzione-oraria-denner-st-gallen-b4bfdd",
+        "canton": "SG"
+      }
+    ]
   },
   {
     "slug": "studente-denner-renens",
@@ -97985,11 +98011,11 @@
       "vendeur-vendeuse-denner-lausanne-3f55e22156",
       "seller-seller-denner-lausanne",
       "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179",
+      "seller-seller-denner-chavannes-pres-renens-5bf24bf3",
+      "verkaufer-verkaufer-denner-chavannes-pres-renens-31267b9c",
       "seller-seller-denner-chavannes-pres-renens",
       "verkaufer-verkaufer-denner-chavannes-pres-renens",
-      "vendeur-vendeuse-denner-chavannes-pres-renens",
-      "seller-seller-denner-chavannes-pres-renens-5bf24bf3",
-      "verkaufer-verkaufer-denner-chavannes-pres-renens-31267b9c"
+      "vendeur-vendeuse-denner-chavannes-pres-renens"
     ],
     "previousSlugsByLocale": {
       "it": [
