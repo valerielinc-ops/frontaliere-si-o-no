@@ -52,15 +52,26 @@ jobs:
           sync
           drop() { sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
           t() { local n="$1"; shift; drop; local s=$(date +%s.%N); "$@" >/tmp/o.log 2>&1; local rc=$?; echo "BENCH $n rc=$rc wall_s=$(echo "$(date +%s.%N) - $s" | bc)"; [ $rc -eq 0 ] || tail -5 /tmp/o.log; }
-          mkdir -p old/scripts/ci old/scripts/lib; git fetch -q --depth=1 origin main; git archive FETCH_HEAD scripts build-plugins services infra packages types config | tar -xf - -C old
-          ln -s "$PWD/dist" old/dist
-          trio() { local d="$1"; ( cd "$d"
-            bash -c 's=$(date +%s.%N); node scripts/audit-no-dotfile-html.mjs; echo "BENCH '"$d"' dotfile $(echo "$(date +%s.%N) - $s" | bc)"' &
-            bash -c 's=$(date +%s.%N); node scripts/ci/measure-section-tree-layout-metrics.mjs --dist dist --locale en --source-run-id 1 --source-run-attempt 1 --source-sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --tree-limit 52428800 --out /tmp/m-'"$2"'.json; echo "BENCH '"$d"' section-tree $(echo "$(date +%s.%N) - $s" | bc)"' &
-            bash -c 's=$(date +%s.%N); BUILD_LOCALE=en NODE_OPTIONS=--max-old-space-size=6144 node scripts/ci/hreflang-index-manifest.mjs dist --manifest-dir m --dry-run --manifest-only >/tmp/h-'"$2"'.log 2>&1; echo "BENCH '"$d"' hreflang $(echo "$(date +%s.%N) - $s" | bc)"' &
-            wait ); }
-          # le sezioni vere, cosi' la misura degli alberi legge le cartelle finte
+          git fetch -q --depth=1 origin main || true
+          R="$PWD"
+          mk() { mkdir -p "$1"; cp -r scripts build-plugins services packages "$1"/ 2>/dev/null; cp package.json "$1"/; ln -s "$R/dist" "$1/dist"; }
+          mk old; for f in scripts/audit-no-dotfile-html.mjs scripts/ci/measure-section-tree-layout-metrics.mjs scripts/ci/hreflang-index-manifest.mjs; do git show "FETCH_HEAD:$f" > "old/$f"; done
+          v() { mk "$1"; sed -i "s/HREFLANG_SCAN_WORKERS = 12/HREFLANG_SCAN_WORKERS = $2/" "$1/scripts/ci/hreflang-index-manifest.mjs"; sed -i "s/DIR_WALK_WORKERS = 8/DIR_WALK_WORKERS = $3/" "$1/scripts/lib/parallel-dir-walk.mjs"; }
+          v n12-8 12 8; v n12-4 12 4; v n16-2 16 2; v n8-4 8 4; v n24-4 24 4
+          one() { local s=$(date +%s.%N); "${@:3}" >"/tmp/$1-$2.log" 2>&1; local rc=$?; echo "BENCH $1 $2 rc=$rc $(echo "$(date +%s.%N) - $s" | bc)"; }
+          export BUILD_LOCALE=en
+          trio() { cd "$R/$1"; local s=$(date +%s.%N)
+            one "$1" dotfile node scripts/audit-no-dotfile-html.mjs &
+            one "$1" section-tree node scripts/ci/measure-section-tree-layout-metrics.mjs --dist dist --locale en --source-run-id 1 --source-run-attempt 1 --source-sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --tree-limit 52428800 --out "/tmp/m-$1.json" &
+            one "$1" hreflang env NODE_OPTIONS=--max-old-space-size=6144 node scripts/ci/hreflang-index-manifest.mjs dist --manifest-dir m --dry-run --manifest-only &
+            wait; cd "$R"; echo "BENCH $1 TOTALE $(echo "$(date +%s.%N) - $s" | bc)"; }
+          # in fila: prima la scansione, poi i due controlli insieme sulle cartelle gia' lette
+          fila() { cd "$R/$1"; local s=$(date +%s.%N)
+            one "$1" F-hreflang env NODE_OPTIONS=--max-old-space-size=6144 node scripts/ci/hreflang-index-manifest.mjs dist --manifest-dir m --dry-run --manifest-only
+            one "$1" F-dotfile node scripts/audit-no-dotfile-html.mjs &
+            one "$1" F-section-tree node scripts/ci/measure-section-tree-layout-metrics.mjs --dist dist --locale en --source-run-id 1 --source-run-attempt 1 --source-sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --tree-limit 52428800 --out "/tmp/m2-$1.json" &
+            wait; cd "$R"; echo "BENCH $1 F-TOTALE $(echo "$(date +%s.%N) - $s" | bc)"; }
           node -e "const s=Object.entries(require('./scripts/lib/section-shard-slugs.json')).filter(([k])=>!k.startsWith('_')).map(([,v])=>v.en);for(let i=0;i<5;i++)require('fs').renameSync('dist/en/find-jobs-prova-'+i,'dist/en/'+s[i])"
-          for r in 1 2; do drop; trio old old; drop; trio . new; done
-          cmp /tmp/m-old.json /tmp/m-new.json && echo "BENCH metriche identiche"
-          grep -o '"scanDetail":{[^}]*}\|"memoryMB":{[^}]*}' /tmp/h-new.log
+          for r in 1 2; do for d in old n12-8 n12-4 n16-2 n8-4 n24-4; do drop; trio $d; done; drop; fila n16-2; drop; fila n12-8; done
+          cmp /tmp/m-old.json /tmp/m-n12-8.json && echo "BENCH metriche identiche"
+          tail -3 /tmp/old-hreflang.log | cut -c1-300
