@@ -11,7 +11,7 @@
     "https://ohws.prospective.ch/public/v1/medium/1000624/jobs?lang=it"
   ],
   "notes": "Confederazione Svizzera — CH-wide federal jobs (all 26 cantons). Fetches the unfiltered national listing from the Prospective.ch API (medium 1000624 — Stellenportal Bund / jobs.admin.ch) and keeps every job whose location resolves to a Swiss canton (inferAnyCanton); foreign \"Estero\" postings are dropped. Covers departments not handled by VTG or Agroscope crawlers: DATEC, DEFR/SECO, DFGP, TPF, etc. Includes apprenticeship and internship positions.",
-  "updatedAt": "2026-12-25T09:13:06.891Z",
+  "updatedAt": "2026-12-25T21:11:52.404Z",
   "seedMetaByUrl": {
     "https://jobs.admin.ch/posti-vacanti/chef-in-finanzen-personal-und-administration-in-der-internationalen-zusammenarbeit/5a863f14-8039-47f2-b8fa-a53048b8255c": {
       "location": "Einsatzorte: Niamey, N&#39;Djamena, Bujumbura, Damaskus und Kiew",
@@ -35,6 +35,14 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-24T08:04:17Z",
       "postedDate": "2026-12-24T08:04:17Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/assistenz-staatsanwaeltin-staatsanwalt-des-bundes-staatsschutz-und-kriminelle-organisationen/7efc6a85-d03c-4b34-86fd-106ce1099c6f": {
+      "location": "Bern",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-24T07:21:03Z",
+      "postedDate": "2026-12-24T07:21:03Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/jurist-in/054d103e-c23e-44ba-8ea9-da525a68ad4c": {
@@ -69,12 +77,20 @@
       "postedDate": "2026-12-24T07:53:03Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/assistenz-staatsanwaeltin-staatsanwalt-des-bundes-staatsschutz-und-kriminelle-organisationen/7efc6a85-d03c-4b34-86fd-106ce1099c6f": {
-      "location": "Bern",
-      "canton": "BE",
+    "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-ein-und-ausfuhrkontrolle/9ee91835-3a0c-430e-bc80-2514e45ba52d": {
+      "location": "Basel",
+      "canton": "BS",
       "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-24T07:21:03Z",
-      "postedDate": "2026-12-24T07:21:03Z",
+      "datePosted": "2026-12-24T06:16:04Z",
+      "postedDate": "2026-12-24T06:16:04Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/luftfahrzeugmechaniker-in-helikopter-loadmaster/d81febd2-c6c3-4682-9bfc-e40c292c22ca": {
+      "location": "Dübendorf",
+      "canton": "ZH",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-24T06:02:01Z",
+      "postedDate": "2026-12-24T06:02:01Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/ict-system-spezialist-in-modern-workplace/f104a643-87eb-4aae-8c80-be343f303673": {
@@ -93,36 +109,12 @@
       "postedDate": "2026-12-10T16:22:23Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-ein-und-ausfuhrkontrolle/9ee91835-3a0c-430e-bc80-2514e45ba52d": {
-      "location": "Basel",
-      "canton": "BS",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-24T06:16:04Z",
-      "postedDate": "2026-12-24T06:16:04Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/luftfahrzeugmechaniker-in-helikopter-loadmaster/d81febd2-c6c3-4682-9bfc-e40c292c22ca": {
-      "location": "Dübendorf",
-      "canton": "ZH",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-24T06:02:01Z",
-      "postedDate": "2026-12-24T06:02:01Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/2-3-kommissionsmitglieder/d132301a-746c-4cfb-990c-1b35d2ef504b": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-23T14:48:18Z",
       "postedDate": "2026-12-23T14:48:18Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/personal-und-sozialberater-in-der-bundesverwaltung-psb/9cf7b8b2-016d-4db1-bdad-d181e7a8256d": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-23T14:16:02Z",
-      "postedDate": "2026-12-23T14:16:02Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/contact-request-analyst-in-manager-in/d772b905-cb0d-4280-ac5c-fb5a4dca0ba8": {
@@ -139,6 +131,14 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-23T14:00:44Z",
       "postedDate": "2026-12-23T14:00:44Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/personal-und-sozialberater-in-der-bundesverwaltung-psb/9cf7b8b2-016d-4db1-bdad-d181e7a8256d": {
+      "location": "Bern",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-23T14:16:02Z",
+      "postedDate": "2026-12-23T14:16:02Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-mitarbeiter-in-sozialpolitik/11114f1d-6621-4d6a-890f-699289b1710a": {
@@ -221,20 +221,20 @@
       "postedDate": "2026-12-23T09:42:25Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/fachspezialist-in-verkehr-und-transporte/47ba5d13-ee78-40e7-ae4d-b8ad789aa85f": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-23T08:55:31Z",
-      "postedDate": "2026-12-23T08:55:31Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/jurist-in/08cf7eb9-6ea5-4df8-aafc-c2e3cb46ad3a": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-23T07:08:20Z",
       "postedDate": "2026-12-23T07:08:20Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/fachspezialist-in-verkehr-und-transporte/47ba5d13-ee78-40e7-ae4d-b8ad789aa85f": {
+      "location": "Bern",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-23T08:55:31Z",
+      "postedDate": "2026-12-23T08:55:31Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/spezialist-in-personal-friedensfoerderung/20ceac57-c782-48a9-a85d-f948fa83b918": {
@@ -277,20 +277,20 @@
       "postedDate": "2026-12-22T15:16:21Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/senior-network-automation-engineer-1399/40a51d9d-1791-47de-8e51-54bbe22e677b": {
-      "location": "Zollikofen",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-11-25T09:53:16Z",
-      "postedDate": "2026-11-25T09:53:16Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/network-security-spezialist-in-mit-fachverantwortung/0a38471e-c07e-4ecc-a2e3-b4f1b1bba5f7": {
       "location": "Zollikofen",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-22T14:32:45Z",
       "postedDate": "2026-12-22T14:32:45Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/senior-network-automation-engineer-1399/40a51d9d-1791-47de-8e51-54bbe22e677b": {
+      "location": "Zollikofen",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-11-25T09:53:16Z",
+      "postedDate": "2026-11-25T09:53:16Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/fachspezialist-in-transporte-gefahrgut-sowie-arbeits-und-ruhezeiten/26871c9d-4277-48c7-b837-00a27b9d0720": {
@@ -309,20 +309,20 @@
       "postedDate": "2026-12-22T12:51:33Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/fachspezialist-in-verwaltung-assistent-in-der-direktion/e281edb3-e247-4f28-aaa4-d691bfb99a7e": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-23T23:00:00Z",
-      "postedDate": "2026-12-23T23:00:00Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/leiter-in-governance-und-performance-management-gpm/c0e0d29d-a7b5-4c86-944b-f000a4782f7b": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-22T11:42:36Z",
       "postedDate": "2026-12-22T11:42:36Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/fachspezialist-in-verwaltung-assistent-in-der-direktion/e281edb3-e247-4f28-aaa4-d691bfb99a7e": {
+      "location": "Bern",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-23T23:00:00Z",
+      "postedDate": "2026-12-23T23:00:00Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-berater-in/e8fe2701-0845-472a-850c-a16b45ce78ef": {
@@ -397,14 +397,6 @@
       "postedDate": "2026-11-25T16:22:17Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/fachingenieur-in-kunstbauten/6f76c3ff-3962-41f4-b75a-661756f27a8c": {
-      "location": "Ittigen",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-21T13:49:53Z",
-      "postedDate": "2026-12-21T13:49:53Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/datenbank-spezialist-in-senior-1291/273e9448-4131-4694-b55e-26521d5c4b12": {
       "location": "Zollikofen",
       "canton": "BE",
@@ -419,6 +411,14 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-21T14:24:18Z",
       "postedDate": "2026-12-21T14:24:18Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/fachingenieur-in-kunstbauten/6f76c3ff-3962-41f4-b75a-661756f27a8c": {
+      "location": "Ittigen",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-21T13:49:53Z",
+      "postedDate": "2026-12-21T13:49:53Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/hochschulpraktikant-in-fuehrungsunterstuetzung-1423/c6f96042-4402-4ec0-8519-ba0c135f271a": {
@@ -461,14 +461,6 @@
       "postedDate": "2026-12-21T12:42:14Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-mitarbeiter-in-immaterielles-kulturerbe/c5596ea0-cec7-40ec-a6be-d6699a0f6400": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-21T23:00:00Z",
-      "postedDate": "2026-12-21T23:00:00Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/sachbearbeiter-in-hr-admin-2-stellvertretende-r-teamleiter-in/fbcf60c2-6782-4ec5-b4dc-260090571d9c": {
       "location": "Bern",
       "canton": "BE",
@@ -499,6 +491,14 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-21T11:49:03Z",
       "postedDate": "2026-12-21T11:49:03Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-mitarbeiter-in-immaterielles-kulturerbe/c5596ea0-cec7-40ec-a6be-d6699a0f6400": {
+      "location": "Bern",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-21T23:00:00Z",
+      "postedDate": "2026-12-21T23:00:00Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/cyber-engineer-professional-red-teamer/e7d4bfaf-cbe9-4451-9100-ebcac6c3d512": {
@@ -573,20 +573,20 @@
       "postedDate": "2026-12-18T23:00:00Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-projektleiter-in/7db4d9ec-7e26-471c-9d86-e05a102ec39b": {
-      "location": "Neuenburg",
-      "canton": "NE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-18T13:13:36Z",
-      "postedDate": "2026-12-18T13:13:36Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/operative-r-einkaeufer-in/82346f2c-5905-449f-beff-6e4b29c16c07": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-18T13:27:12Z",
       "postedDate": "2026-12-18T13:27:12Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-projektleiter-in/7db4d9ec-7e26-471c-9d86-e05a102ec39b": {
+      "location": "Neuenburg",
+      "canton": "NE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-18T13:13:36Z",
+      "postedDate": "2026-12-18T13:13:36Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-administration-abteilung-internationales/c043fadb-54a8-4d43-a4f2-ac5d6a28873f": {
@@ -669,20 +669,20 @@
       "postedDate": "2026-12-16T07:50:13Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/fachreferent-in/da88aea3-a48d-43ca-bd0a-070acd4d1d90": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-17T12:33:32Z",
-      "postedDate": "2026-12-17T12:33:32Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-mitarbeiter-in-ressourcenmanagement-bund-resmab/1531a6c9-0ca0-48c5-ad68-db8ea2d668c8": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-17T12:17:06Z",
       "postedDate": "2026-12-17T12:17:06Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/fachreferent-in/da88aea3-a48d-43ca-bd0a-070acd4d1d90": {
+      "location": "Bern",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-17T12:33:32Z",
+      "postedDate": "2026-12-17T12:33:32Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/hochschulpraktikant-in-internationale-verkehrspolitik/654e57e7-5a82-47af-b103-0771140672e2": {
@@ -733,20 +733,20 @@
       "postedDate": "2026-12-16T16:30:56Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/jurist-in-umweltrecht/322fdee2-7eab-4a86-bd53-28d6a86c0445": {
-      "location": "Ittigen",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-16T12:31:12Z",
-      "postedDate": "2026-12-16T12:31:12Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/service-owner-gever/c29b1e3a-5491-45bf-83d5-5892b1c34fc2": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-16T14:46:13Z",
       "postedDate": "2026-12-16T14:46:13Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/jurist-in-umweltrecht/322fdee2-7eab-4a86-bd53-28d6a86c0445": {
+      "location": "Ittigen",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-16T12:31:12Z",
+      "postedDate": "2026-12-16T12:31:12Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/steuerspezialist-in-rueckerstattung-verrechnungssteuer/4ef22a0c-e800-44ba-9b9a-cf6bf257f536": {
@@ -771,6 +771,22 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-01-09T10:07:15Z",
       "postedDate": "2026-01-09T10:07:15Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/hochschulpraktikant-in-risiko-und-qualitaetsmanagement/3b1dd15e-3ae8-42c5-aee7-4cc2c93ba6be": {
+      "location": "Ittigen",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-11T10:13:07Z",
+      "postedDate": "2026-12-11T10:13:07Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/integrationsmanager-in-und-ict-kundenberater-in/282294d2-f148-4061-9c13-ecf47d9d4256": {
+      "location": "Zollikofen BE",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-22T23:00:00Z",
+      "postedDate": "2026-12-22T23:00:00Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/motorgeraetemechaniker-in-hinwil/284c8ddb-25c2-4b70-a6c6-1fbf7ccf7db4": {
@@ -813,22 +829,6 @@
       "postedDate": "2026-12-16T11:48:55Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/hochschulpraktikant-in-risiko-und-qualitaetsmanagement/3b1dd15e-3ae8-42c5-aee7-4cc2c93ba6be": {
-      "location": "Ittigen",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-11T10:13:07Z",
-      "postedDate": "2026-12-11T10:13:07Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/integrationsmanager-in-und-ict-kundenberater-in/282294d2-f148-4061-9c13-ecf47d9d4256": {
-      "location": "Zollikofen BE",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-22T23:00:00Z",
-      "postedDate": "2026-12-22T23:00:00Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/zeitunteroffizier-in-chef-in-technisches-material/8f0344ff-c8c1-44a1-b5a9-69f564a66d51": {
       "location": "Oberdorf NW",
       "canton": "NW",
@@ -869,20 +869,20 @@
       "postedDate": "2026-12-16T10:33:35Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/kernprozessmanager-in-immobilien-verteidigung/eb3f4b11-3a02-4374-af0e-d1b3bf3c37ba": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-16T09:17:57Z",
-      "postedDate": "2026-12-16T09:17:57Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/projektleiter-in-e-id-vertrauensinfrastruktur-digitale-verwaltung-schweiz/864df0ee-16ce-44ac-80e9-fe20618d640c": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-16T09:18:53Z",
       "postedDate": "2026-12-16T09:18:53Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/kernprozessmanager-in-immobilien-verteidigung/eb3f4b11-3a02-4374-af0e-d1b3bf3c37ba": {
+      "location": "Bern",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-16T09:17:57Z",
+      "postedDate": "2026-12-16T09:17:57Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/ict-system-ingenieur-in-senior-1391/c6a3cab4-bcc1-4716-a831-ebe7a3034c9a": {
@@ -917,6 +917,22 @@
       "postedDate": "2026-12-16T08:34:06Z",
       "postingDateSource": "reported"
     },
+    "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-berater-in-internationale-raumfahrtangelegenheiten/7be8df0e-c029-4ece-bc68-b4ba41dfab9e": {
+      "location": "Bern",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-16T07:43:14Z",
+      "postedDate": "2026-12-16T07:43:14Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachmann-frau-betriebsunterhalt-efz/1f46af3a-10d0-4651-86ac-522022ea43fd": {
+      "location": "Tenero",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-14T12:29:23Z",
+      "postedDate": "2026-12-14T12:29:23Z",
+      "postingDateSource": "reported"
+    },
     "https://jobs.admin.ch/posti-vacanti/ict-system-ingenieur-senior-devsecops-engineer/d5cda1a8-eb66-453c-9fc9-307c9282d752": {
       "location": "Bern",
       "canton": "BE",
@@ -947,22 +963,6 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-16T07:00:42Z",
       "postedDate": "2026-12-16T07:00:42Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-berater-in-internationale-raumfahrtangelegenheiten/7be8df0e-c029-4ece-bc68-b4ba41dfab9e": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-16T07:43:14Z",
-      "postedDate": "2026-12-16T07:43:14Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachmann-frau-betriebsunterhalt-efz/1f46af3a-10d0-4651-86ac-522022ea43fd": {
-      "location": "Tenero",
-      "canton": "TI",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-14T12:29:23Z",
-      "postedDate": "2026-12-14T12:29:23Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/leiter-in-fachbereich-bau-und-immobilienmanagement-west/88068e11-ae68-4d35-ac22-9c32e7e39b67": {
@@ -1013,6 +1013,22 @@
       "postedDate": "2026-12-15T14:23:02Z",
       "postingDateSource": "reported"
     },
+    "https://jobs.admin.ch/posti-vacanti/senior-ict-system-spezialist-in-portal-middleware/0f5b3d28-28d4-4187-838a-0dde81a9b4b4": {
+      "location": "Zollikofen",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-15T13:28:15Z",
+      "postedDate": "2026-12-15T13:28:15Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-koch-koechin-efz/974028b7-7bfa-485e-b7a9-6d930a992abf": {
+      "location": "Tenero",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-15T13:46:54Z",
+      "postedDate": "2026-12-15T13:46:54Z",
+      "postingDateSource": "reported"
+    },
     "https://jobs.admin.ch/posti-vacanti/leiter-in-ressort-wissenschaft-und-innovation-raumfahrt/c3bab55d-9d91-4161-b197-d50275a22ec1": {
       "location": "Bern",
       "canton": "BE",
@@ -1035,22 +1051,6 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-14T15:38:34Z",
       "postedDate": "2026-12-14T15:38:34Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/senior-ict-system-spezialist-in-portal-middleware/0f5b3d28-28d4-4187-838a-0dde81a9b4b4": {
-      "location": "Zollikofen",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-15T13:28:15Z",
-      "postedDate": "2026-12-15T13:28:15Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/lernende-r-koch-koechin-efz/974028b7-7bfa-485e-b7a9-6d930a992abf": {
-      "location": "Tenero",
-      "canton": "TI",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-15T13:46:54Z",
-      "postedDate": "2026-12-15T13:46:54Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/hochschulpraktikant-in-strafrecht/cfabdf95-d5db-49d1-85ad-621946e8500c": {
@@ -1157,6 +1157,30 @@
       "postedDate": "2026-12-14T13:21:04Z",
       "postingDateSource": "reported"
     },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachmann-frau-hotellerie-hauswirtschaft-efz/0b21e748-a04a-4509-9309-cec5c627318b": {
+      "location": "Tenero",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-14T12:33:50Z",
+      "postedDate": "2026-12-14T12:33:50Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-landmaschinenmechaniker-in-efz/eeb4679b-f1f4-4cf2-9e77-24a3a2806ec6": {
+      "location": "Tenero",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-14T12:31:30Z",
+      "postedDate": "2026-12-14T12:31:30Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/stellvertretende-r-kommissariatsleiter-in/410e34bb-8264-4a97-9d24-893d495b0aa4": {
+      "location": "Zürich",
+      "canton": "ZH",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-14T12:00:48Z",
+      "postedDate": "2026-12-14T12:00:48Z",
+      "postingDateSource": "reported"
+    },
     "https://jobs.admin.ch/posti-vacanti/praktikant-in-hms-3-1/b6c59c45-7008-45ae-b051-e3a26d740f98": {
       "location": "Tenero",
       "canton": "TI",
@@ -1189,30 +1213,6 @@
       "postedDate": "2026-12-14T12:26:10Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachmann-frau-hotellerie-hauswirtschaft-efz/0b21e748-a04a-4509-9309-cec5c627318b": {
-      "location": "Tenero",
-      "canton": "TI",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-14T12:33:50Z",
-      "postedDate": "2026-12-14T12:33:50Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/lernende-r-landmaschinenmechaniker-in-efz/eeb4679b-f1f4-4cf2-9e77-24a3a2806ec6": {
-      "location": "Tenero",
-      "canton": "TI",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-14T12:31:30Z",
-      "postedDate": "2026-12-14T12:31:30Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/stellvertretende-r-kommissariatsleiter-in/410e34bb-8264-4a97-9d24-893d495b0aa4": {
-      "location": "Zürich",
-      "canton": "ZH",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-14T12:00:48Z",
-      "postedDate": "2026-12-14T12:00:48Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/product-owner-communication-1356/492a8173-8284-4473-a05a-743bd095c00d": {
       "location": "Bern",
       "canton": "BE",
@@ -1221,20 +1221,20 @@
       "postedDate": "2026-11-09T23:00:00Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/hochschulpraktikant-in-it-vorhaben-portfoliomanagement-1387/f9ce5c3e-a20c-43ea-8cfa-711bacdb453f": {
-      "location": "Zollikofen",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-14T09:41:03Z",
-      "postedDate": "2026-12-14T09:41:03Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/leiter-in-nachrichtendienstliche-analyse-kommando-cyber/671ffb05-c8df-4813-9ff3-9294cdf04160": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-14T09:42:57Z",
       "postedDate": "2026-12-14T09:42:57Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/hochschulpraktikant-in-it-vorhaben-portfoliomanagement-1387/f9ce5c3e-a20c-43ea-8cfa-711bacdb453f": {
+      "location": "Zollikofen",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-14T09:41:03Z",
+      "postedDate": "2026-12-14T09:41:03Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-gebaeudebetrieb/8670859a-5536-4306-9e98-f38ef1ebb9fc": {
@@ -1285,6 +1285,14 @@
       "postedDate": "2026-12-16T23:00:00Z",
       "postingDateSource": "reported"
     },
+    "https://jobs.admin.ch/posti-vacanti/gerichtsschreiberin-gerichtsschreiber-der-strafkammer/27cf995c-440f-428c-814e-dbcbe5e7d57b": {
+      "location": "Bellinzona",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-11T14:22:29Z",
+      "postedDate": "2026-12-11T14:22:29Z",
+      "postingDateSource": "reported"
+    },
     "https://jobs.admin.ch/posti-vacanti/sekretaerin-sekretaer-arbeitssprache-franzoesisch/8d54a7aa-4433-4186-9455-b1fe6e2d0606": {
       "location": "Bellinzona",
       "canton": "TI",
@@ -1293,12 +1301,12 @@
       "postedDate": "2026-12-11T14:56:42Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/gerichtsschreiberin-gerichtsschreiber-der-strafkammer/27cf995c-440f-428c-814e-dbcbe5e7d57b": {
-      "location": "Bellinzona",
-      "canton": "TI",
+    "https://jobs.admin.ch/posti-vacanti/zeitoffizier-in-zugfuehrer-in/8bd717ed-ce0d-4331-8be9-dd21f382a34b": {
+      "location": "Kloten",
+      "canton": "ZH",
       "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-11T14:22:29Z",
-      "postedDate": "2026-12-11T14:22:29Z",
+      "datePosted": "2026-12-11T10:52:18Z",
+      "postedDate": "2026-12-11T10:52:18Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/flugzeugmechaniker-in/c39b99c8-3616-41ce-abb3-d19440509aba": {
@@ -1325,12 +1333,12 @@
       "postedDate": "2026-12-11T10:44:50Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/zeitoffizier-in-zugfuehrer-in/8bd717ed-ce0d-4331-8be9-dd21f382a34b": {
-      "location": "Kloten",
-      "canton": "ZH",
+    "https://jobs.admin.ch/posti-vacanti/abteilungsleiter-in-ressourcen-und-sektionsleiter-in-finanzen-controlling/44d0aa93-0880-41cb-a632-cfa9e2e060dc": {
+      "location": "Ittigen",
+      "canton": "BE",
       "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-11T10:52:18Z",
-      "postedDate": "2026-12-11T10:52:18Z",
+      "datePosted": "2026-12-11T09:24:52Z",
+      "postedDate": "2026-12-11T09:24:52Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-personen-und-objektschutz-mitholz/8984cff5-bfdf-4388-8654-e8b389b5850c": {
@@ -1355,14 +1363,6 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-11T09:46:16Z",
       "postedDate": "2026-12-11T09:46:16Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/abteilungsleiter-in-ressourcen-und-sektionsleiter-in-finanzen-controlling/44d0aa93-0880-41cb-a632-cfa9e2e060dc": {
-      "location": "Ittigen",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-11T09:24:52Z",
-      "postedDate": "2026-12-11T09:24:52Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/staatssekretaer-in/f480f76f-9f66-4721-8983-54c5799ea859": {
@@ -2101,20 +2101,20 @@
       "postedDate": "2026-11-20T13:29:51Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/lernende-n-informatik-efz-oder-efz-+-berufsmaturitaet-schwerpunkt-applikationsentwicklung/bafda240-5286-4c3d-9d75-373d8cc9c294": {
-      "location": "Genf",
-      "canton": "GE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-11-24T14:45:50Z",
-      "postedDate": "2026-11-24T14:45:50Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/fachberater-in-elektrotechnik/2ae4e9b7-073c-456c-987c-71dfea392906": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-11-23T23:00:00Z",
       "postedDate": "2026-11-23T23:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-n-informatik-efz-oder-efz-+-berufsmaturitaet-schwerpunkt-applikationsentwicklung/bafda240-5286-4c3d-9d75-373d8cc9c294": {
+      "location": "Genf",
+      "canton": "GE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-11-24T14:45:50Z",
+      "postedDate": "2026-11-24T14:45:50Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/ict-system-ingenieur-in-expert-819/42e9b6f4-c738-4ce0-84f4-7a38b6026029": {
@@ -2301,14 +2301,6 @@
       "postedDate": "2026-11-12T23:00:00Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/ict-architekt-in-senior-973/a3e946d1-bafc-475c-b5b1-31c7324b7368": {
-      "location": "Zollikofen",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-11-12T12:39:36Z",
-      "postedDate": "2026-11-12T12:39:36Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/leiter-in-fachbereich-regionale-steuerung-und-standards-region-ost/ecde8a56-2b51-4b7b-b27f-c1efe5385502": {
       "location": "Zürich",
       "canton": "ZH",
@@ -2323,6 +2315,14 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-10-29T23:00:00Z",
       "postedDate": "2026-10-29T23:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/ict-architekt-in-senior-973/a3e946d1-bafc-475c-b5b1-31c7324b7368": {
+      "location": "Zollikofen",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-11-12T12:39:36Z",
+      "postedDate": "2026-11-12T12:39:36Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/hochschulpraktikant-in-afwa/7c0b4eb0-e911-4639-9fd9-6a165583de3b": {
@@ -2389,14 +2389,6 @@
       "postedDate": "2026-11-06T12:58:44Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/ict-devops-engineer-data-analytics-senior/ffbe73ab-fe35-4275-81de-67d1f8e048a8": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-11-06T09:22:14Z",
-      "postedDate": "2026-11-06T09:22:14Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/senior-ict-system-spezialist-in-cloud-infrastruktur/0087011b-c1ba-4bef-9607-8ef8be96b9a3": {
       "location": "Zollikofen",
       "canton": "BE",
@@ -2405,12 +2397,12 @@
       "postedDate": "2026-11-06T09:47:11Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/projektmanager-in-hlks-heizung-lueftung-klima-sanitaer/6858ec34-7100-48ba-aa1b-e12fc5f6540c": {
+    "https://jobs.admin.ch/posti-vacanti/ict-devops-engineer-data-analytics-senior/ffbe73ab-fe35-4275-81de-67d1f8e048a8": {
       "location": "Bern",
       "canton": "BE",
       "company": "Confederazione Svizzera",
-      "datePosted": "2026-11-05T11:25:36Z",
-      "postedDate": "2026-11-05T11:25:36Z",
+      "datePosted": "2026-11-06T09:22:14Z",
+      "postedDate": "2026-11-06T09:22:14Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/wissenschaftliche-r-mitarbeiter-in-resmab-product-owner-und-stakeholdermanager-in-ies-ng/1f65a2b9-0006-4c80-bd66-384d7092b880": {
@@ -2419,6 +2411,14 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-11-05T12:23:16Z",
       "postedDate": "2026-11-05T12:23:16Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/projektmanager-in-hlks-heizung-lueftung-klima-sanitaer/6858ec34-7100-48ba-aa1b-e12fc5f6540c": {
+      "location": "Bern",
+      "canton": "BE",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-11-05T11:25:36Z",
+      "postedDate": "2026-11-05T11:25:36Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/projektmanager-in-bauten/48d6b56b-8334-45d7-bfc1-f549fd41485f": {
@@ -2749,20 +2749,52 @@
       "postedDate": "2026-07-31T22:00:00Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/lernende-r-koch-koechin-efz/1a227faf-4e87-43d5-be12-2f71d29a3634": {
-      "location": "Payerne (VD)",
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-elektroniker-in-efz/ea005ce1-effe-4ebc-8aaa-ae297d901436": {
+      "location": "Lehrbeginn August 2024, Payerne",
       "canton": "VD",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2023-10-26T22:00:00Z",
+      "postedDate": "2023-10-26T22:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-strassentransportfachmann-frau-efz/e74b8566-5393-4e09-82a9-626eb999a984": {
+      "location": "Hinwil (ZH)",
+      "canton": "ZH",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-07-31T22:00:00Z",
       "postedDate": "2026-07-31T22:00:00Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/3-lernende-logistiker-innen-efz-fachrichtung-lager/c985f605-3a5e-481d-ad94-5e496af21298": {
-      "location": "Grolley (FR)",
-      "canton": "FR",
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst/403a0ed9-706f-4aa6-b20b-d6dac450a37f": {
+      "location": "Visp",
+      "canton": "VS",
       "company": "Confederazione Svizzera",
       "datePosted": "2026-07-31T22:00:00Z",
       "postedDate": "2026-07-31T22:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/infrastruktur-spezialist-in-sanitaer/6c4ff681-0325-4825-8334-1b476fa1b2c7": {
+      "location": "STANS-OBERDORF / AUSLAND",
+      "canton": "NW",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2020-06-04T22:00:00Z",
+      "postedDate": "2020-06-04T22:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/asyl-dolmetscher-in/0181eed7-a2b2-4b22-b148-139bd72659a4": {
+      "location": "alle Standorte des SEM",
+      "canton": "JU",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2025-04-07T22:00:00Z",
+      "postedDate": "2025-04-07T22:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/uebermittlungs-informatikspezialist-in/793bdd51-2d47-4b3e-a4e0-ca5d4ba656f5": {
+      "location": "STANS-OBERDORF / AUSLAND",
+      "canton": "NW",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2019-09-10T22:00:00Z",
+      "postedDate": "2019-09-10T22:00:00Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/ict-system-ingenieur-in-1229-1230-1232/5a4ee7a3-bd41-49cc-9f2c-de933cbfd876": {
@@ -2819,6 +2851,22 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-05-28T22:00:00Z",
       "postedDate": "2026-05-28T22:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-koch-koechin-efz/1a227faf-4e87-43d5-be12-2f71d29a3634": {
+      "location": "Payerne (VD)",
+      "canton": "VD",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-07-31T22:00:00Z",
+      "postedDate": "2026-07-31T22:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/3-lernende-logistiker-innen-efz-fachrichtung-lager/c985f605-3a5e-481d-ad94-5e496af21298": {
+      "location": "Grolley (FR)",
+      "canton": "FR",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-07-31T22:00:00Z",
+      "postedDate": "2026-07-31T22:00:00Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/militaerisches-kaderspersonal-m-w/6c59bb4d-6148-460e-a982-6d5eaab3d2d8": {

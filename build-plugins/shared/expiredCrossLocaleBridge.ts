@@ -12,7 +12,12 @@ export function hasNoindexRobotsMeta(html: string): boolean {
 }
 
 export function markJobBoardNoindexTargetHtml(html: string): string {
-  if (!hasNoindexRobotsMeta(html) || html.includes(JOB_BOARD_NOINDEX_TARGET_MARKER)) return html;
+  return hasNoindexRobotsMeta(html) ? insertJobBoardNoindexTargetMarker(html) : html;
+}
+
+/** For a page whose robots tag the caller knows to be `noindex`. */
+export function insertJobBoardNoindexTargetMarker(html: string): string {
+  if (html.includes(JOB_BOARD_NOINDEX_TARGET_MARKER)) return html;
   return html.replace('</head>', ' ' + JOB_BOARD_NOINDEX_TARGET_MARKER + '\n </head>');
 }
 

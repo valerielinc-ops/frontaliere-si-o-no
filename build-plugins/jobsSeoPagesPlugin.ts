@@ -97,7 +97,6 @@ function addRenderPreviousSlugForLocale(job: any, locale: string, slug: string):
 import np from 'node:path';
 import path from 'path';
 import os from 'node:os';
-import { Worker } from 'node:worker_threads';
 import type { Plugin } from 'vite';
 import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_REDIRECT_SCRIPT, robotsMetaForContent, ROBOTS_INDEX_ENHANCED, ROBOTS_NOINDEX_FOLLOW, robotsMetaEnhancedForContent, countHtmlBodyWords, MIN_INDEXABLE_WORDS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, FAVICON_LINKS, EARLY_BOOT_SCRIPT, CDN_PRECONNECT_HINT } from './constants';
 import { buildSimplePage, asyncCssHeadBlock, rootShell, esc as escHtml } from './htmlTemplate';
@@ -148,6 +147,7 @@ import {
  pushPaginationSitemapEntry,
 } from './shared/paginationIndexPolicy';
 import {
+ slugNamesRecordPlace,
  verifiedExpiredArchiveRoute,
  type ExpiredArchiveRecord,
  type ExpiredArchiveRecordWithIdentity,
@@ -157,6 +157,9 @@ import { hasRecordedJobIdentity } from './shared/jobArchiveEvidence';
 import { assertNoRetiredJobTitle } from './shared/retiredJobTitleGate';
 import { landingRoute, UnresolvedJobLandings, type UnresolvedJobLanding } from './shared/unresolvedJobLanding';
 import { withInferredCanton } from './shared/archivedRecordCanton';
+import { CanonicalFallbackPool, type CanonicalFallbackEntry, type CanonicalFallbackTuple } from './shared/canonicalFallbackPool';
+import { SlugPartIndex } from './shared/slugPartIndex';
+import { ExpiredRecordMemo } from './shared/expiredRecordMemo';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
@@ -293,6 +296,7 @@ import { JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER } from './shared/jobBoardEdit
 import { buildEditorialBelowFloorBridgeHtml } from './shared/editorialBelowFloorBridge';
 import {
  hasNoindexRobotsMeta,
+ insertJobBoardNoindexTargetMarker,
  markJobBoardNoindexTargetHtml,
  noindexJobAliasHtml,
  writeExpiredCrossLocaleBridgeHtml,
@@ -1990,6 +1994,11 @@ function replaceActiveJobSeed(html: string, seedJson: string): string {
  * origin). Estimated bands also reach the complete JobPosting contract, but
  * remain visibly labelled as estimates (owner decision 2026-10-24).
  */
+const SALARY_FORMATTERS = Object.fromEntries((['it', 'en', 'de', 'fr'] as const).map((locale) => [
+ locale,
+ new Intl.NumberFormat(`${locale}-CH`, { maximumFractionDigits: 0 }),
+])) as Record<'it' | 'en' | 'de' | 'fr', Intl.NumberFormat>;
+
 export function formatActiveJobSalaryText(
  locale: 'it' | 'en' | 'de' | 'fr',
  salaryMin: number,
@@ -1997,10 +2006,7 @@ export function formatActiveJobSalaryText(
  salaryCurrency: string,
  salarySource?: string | null,
 ): string {
- const salaryFormatter = new Intl.NumberFormat(
-  locale === 'de' ? 'de-CH' : locale === 'fr' ? 'fr-CH' : locale === 'en' ? 'en-CH' : 'it-CH',
-  { maximumFractionDigits: 0 },
- );
+ const salaryFormatter = SALARY_FORMATTERS[locale] ?? SALARY_FORMATTERS.it;
  if (Number.isFinite(salaryMin)) {
   const range = Number.isFinite(salaryMax) && salaryMax > salaryMin
    ? `${salaryCurrency} ${salaryFormatter.format(salaryMin)} - ${salaryFormatter.format(salaryMax)}`
@@ -4290,178 +4296,89 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   }
  }
 
- // ── Canonical-fallback worker batches ──────────────────────────────
+ // ── Canonical-fallback batches ─────────────────────────────────────
  //
- // `canonicalizeFallbackCleaned` is pure (regex + string passes, no I/O)
- // and runs once per UNIQUE (description, requirements) tuple. Run 26440498634
- // measured this as 91 % of per-page active-job render → ~500 s on the
- // sequential closeBundle. The 2-layer split already lets a single thread
- // dedup across locales; the worker pool parallelizes the remaining unique
- // work across the runner's vCPUs (GH free-tier = 2; self-hosted = up to N).
+ // `canonicalizeFallbackCleaned` is pure and runs once per unique
+ // (description, requirements) tuple: the longest step of an active job page.
+ // A background thread cleans the next batch while this one renders the
+ // current batch (shared/canonicalFallbackPool.ts), so its time disappears
+ // behind the render instead of adding to it.
  //
- // Pre-collect the unique tuples for one bounded active-job batch, dispatch
- // them to N workers, merge the results, and then render that same batch.
- // Keeping the worker result and cache bounded is important: pre-collecting
- // the full corpus briefly retained ~21k cleaned values before the active
- // loop could release them.
+ // Keeping the batches bounded is important: pre-collecting the full corpus
+ // briefly retained ~21k cleaned values, and one worker per CPU with the whole
+ // corpus reached 12.9 GiB (run 36148322951). At most four locale variants are
+ // emitted per job, so 512 jobs keep a batch at or below the 2,048-entry
+ // canonical cache cap, and two batches at most exist at the same time.
  //
- // Opt-out: set `JOBS_SEO_FALLBACK_WORKERS=0` to keep the inline single-
- // threaded path (useful for A/B timing or debugging worker overhead).
- // At most four locale variants are emitted per job, so 512 jobs keep each
- // pre-pass at or below the 2,048-entry canonical cache cap.
+ // JOBS_SEO_FALLBACK_WORKERS: how many threads (default 1). 0 cleans each text
+ // on this thread when its page asks for it, and so does a run too small to
+ // repay the start of a thread.
  const CANONICAL_FALLBACK_JOB_BATCH_SIZE = 512;
- const precomputeCanonicalFallbackWorkerBatch = async (
- batchJobs: any[],
- batchIndex: number,
- ): Promise<void> => {
- const optOut = process.env.JOBS_SEO_FALLBACK_WORKERS === '0';
- if (optOut) {
-  logJobsSeoMem('after-canonical-prepass', { canonicalPrepassSkipped: 1, canonicalPrepassBatch: batchIndex });
-  return;
- }
- // Every active-job batch is rendered immediately after this function. Drop
- // any unused values from the previous batch before spawning workers so the
- // bounded cache is also a hard bound between batches.
- canonicalCleanedCache.clear();
- const tStart = Date.now();
- // Phase 1: enumerate unique tuples (skip cache hits — usually none at
- // this point, but harmless to check).
- const tStartEnum = Date.now();
- const seen = new Set<string>();
- const tuples: Array<{ key: string; description: string; requirements: string[] }> = [];
- for (const job of batchJobs) {
-  await collector.awaitDrainSlot(6); // bound flush backlog (#1290)
- for (const locale of localeList) {
- // Per-locale shard build (BUILD_LOCALE): the cleaned canonical
- // description/requirements are consumed ONLY when rendering that locale's
- // pages (JSON-LD/body content) — which this shard skips for non-emitted
- // locales. So only enumerate tuples for the emitted locale → the worker
- // pool processes ~1/4 the tuples. No-op in the default all-locale build.
- if (!shouldEmitLocale(locale)) continue;
- const canonicalLocaleRaw = readCanonicalByLocale(job, locale);
- if (canonicalLocaleHasSignal(canonicalLocaleRaw)) continue;
- const { description, requirements } = fallbackCanonicalInput(job, locale);
- if (!description) continue;
- // Stessa chiave di `memoCanonicalCleaned` — e DEVE restare la stessa
- // funzione, non una copia: se le due espressioni divergono il pre-pass
- // popola chiavi che il ciclo principale non trova mai, e la cache passa
- // silenziosamente da 96,5 % di hit a 0 % (il costo tornerebbe inline, non
- // ci sarebbe nessun errore). Una definizione sola in
- // shared/canonicalCleanedKey.ts, che e' anche dove sta la ragione per cui
- // non e' piu' la concatenazione del testo.
- const key = canonicalCleanedKey(description, requirements);
- if ((canonicalFallbackUsesRemaining.get(key) || 0) === 0) continue;
- if (seen.has(key) || canonicalCleanedCache.has(key)) continue;
- seen.add(key);
- tuples.push({ key, description, requirements });
- }
- }
- const enumMs = Date.now() - tStartEnum;
- jobsSeoMemContext.canonical.tuples = tuples.length;
- jobsSeoMemContext.canonical.inputs = tuples.length;
- jobsSeoMemContext.canonical.chunks = 0;
- jobsSeoMemContext.canonical.results = 0;
- jobsSeoMemContext.canonical.resultEntries = 0;
- logJobsSeoMem('after-canonical-tuple-enumeration');
- if (tuples.length === 0) {
-  logJobsSeoMem('after-canonical-prepass');
-  return;
- }
+ const CANONICAL_FALLBACK_POOL_MIN_JOBS = 500;
+ const canonicalFallbackThreads = activeJobsToRender.length < CANONICAL_FALLBACK_POOL_MIN_JOBS
+  ? 0
+  : Math.min(intFromEnv('JOBS_SEO_FALLBACK_WORKERS', 1), Math.max(1, os.availableParallelism() - 1));
+ let canonicalFallbackPool = canonicalFallbackThreads > 0 ? new CanonicalFallbackPool(canonicalFallbackThreads) : null;
+ let canonicalFallbackNext: Promise<CanonicalFallbackEntry[] | Error> | null = null;
+ const canonicalFallbackStats = { batches: 0, tuples: 0, waitMs: 0, enumerateMs: 0 };
 
- // Phase 2: decide on parallelism. Below 500 unique tuples the worker
- // setup overhead (~500 ms × N for spawn + dynamic import) costs more
- // than running inline.
- const FALLBACK_WORKER_MIN_TUPLES = 500;
- const override = process.env.JOBS_SEO_FALLBACK_WORKERS;
- const overrideN = override ? Number.parseInt(override, 10) : 0;
- const detected = Math.max(
- typeof os.availableParallelism === 'function' ? os.availableParallelism() : 0,
- os.cpus()?.length ?? 0,
- 1,
- );
- const workerCount =
- overrideN > 0
- ? Math.min(overrideN, tuples.length)
- : tuples.length < FALLBACK_WORKER_MIN_TUPLES
- ? 1
- : Math.min(detected, tuples.length);
-
- if (workerCount <= 1) {
- // Inline single-threaded path — same code as the worker body.
- for (const t of tuples) {
- const cleaned = canonicalizeFallbackCleaned(t.description, t.requirements);
- cacheCanonicalCleaned(t.key, cleaned);
- }
- jobsSeoMemContext.canonical.chunks = 1;
- jobsSeoMemContext.canonical.results = 1;
- jobsSeoMemContext.canonical.resultEntries = tuples.length;
- logJobsSeoMem('after-canonical-prepass');
- // eslint-disable-next-line no-console
- console.log(
-  `[jobs-seo-profile] canonical-fallback-pre-pass batch=${batchIndex} tuples=${tuples.length} workers=1 wall_ms=${Date.now() - tStart}`,
- );
- return;
- }
-
- // Phase 3: round-robin chunk + dispatch. Round-robin balances
- // description length (shorter descriptions = faster parse) across
- // workers — slicing would give one worker all the heavy ones.
- const tStartChunk = Date.now();
- const chunks: Array<typeof tuples> = Array.from({ length: workerCount }, () => []);
- for (let i = 0; i < tuples.length; i++) {
- chunks[i % workerCount].push(tuples[i]);
- }
- const chunkMs = Date.now() - tStartChunk;
- const tStartDispatch = Date.now();
- const workerUrl = new URL('./canonicalFallbackWorker.mjs', import.meta.url);
- type WorkerResult = {
- entries: Array<{ key: string; cleaned: CleanedFallbackContent }>;
- profile: { importMs: number; workMs: number; count: number };
+ /** Send the batch that starts at `firstJob` to the pool; a failure is a value, read by the next call. */
+ const dispatchCanonicalFallbackBatch = (firstJob: number): Promise<CanonicalFallbackEntry[] | Error> | null => {
+  if (!canonicalFallbackPool || firstJob >= activeJobsToRender.length) return null;
+  const startedAt = performance.now();
+  const seen = new Set<string>();
+  const tuples: CanonicalFallbackTuple[] = [];
+  for (const job of activeJobsToRender.slice(firstJob, firstJob + CANONICAL_FALLBACK_JOB_BATCH_SIZE)) {
+   for (const locale of localeList) {
+    // A leg renders one language: the texts of the others have no reader here.
+    if (!shouldEmitLocale(locale)) continue;
+    if (canonicalLocaleHasSignal(readCanonicalByLocale(job, locale))) continue;
+    const { description, requirements } = fallbackCanonicalInput(job, locale);
+    if (!description) continue;
+    // The key of `memoCanonicalCleaned`, and it must stay the same function: a
+    // copy that drifts would fill keys nobody asks for, without any error.
+    const key = canonicalCleanedKey(description, requirements);
+    if ((canonicalFallbackUsesRemaining.get(key) || 0) === 0 || seen.has(key)) continue;
+    seen.add(key);
+    tuples.push({ key, description, requirements });
+   }
+  }
+  canonicalFallbackStats.batches++;
+  canonicalFallbackStats.tuples += tuples.length;
+  canonicalFallbackStats.enumerateMs += performance.now() - startedAt;
+  return canonicalFallbackPool.clean(tuples).catch((error: Error) => error);
  };
- const results = await Promise.all(
- chunks.map(
- (assignedTuples) =>
- new Promise<WorkerResult>((resolve, reject) => {
- const worker = new Worker(workerUrl, {
- workerData: { tuples: assignedTuples },
- execArgv: ['--import', 'tsx'],
- });
- worker.once('message', resolve);
- worker.once('error', reject);
- worker.once('exit', (code) => {
- if (code !== 0) reject(new Error(`canonicalFallbackWorker exited with code ${code}`));
- });
- }),
- ),
- );
- const dispatchMs = Date.now() - tStartDispatch;
 
- // Phase 4: merge — populate the same bounded cache used by the main loop.
- // A large corpus skips this phase above; for smaller inputs the cap is still
- // enforced so this optimization cannot silently become an unbounded retainer.
- const tStartMerge = Date.now();
- let canonicalResultEntries = 0;
- for (const r of results) {
- for (const entry of r.entries) {
- canonicalResultEntries++;
-   cacheCanonicalCleaned(entry.key, entry.cleaned);
- }
- }
- const mergeMs = Date.now() - tStartMerge;
- jobsSeoMemContext.canonical.tuples = tuples.length;
- jobsSeoMemContext.canonical.inputs = tuples.length;
- jobsSeoMemContext.canonical.chunks = chunks.length;
- jobsSeoMemContext.canonical.results = results.length;
- jobsSeoMemContext.canonical.resultEntries = canonicalResultEntries;
- logJobsSeoMem('after-canonical-worker-merge');
- const workerImportP99 = Math.max(...results.map((r) => r.profile.importMs));
- const workerWorkP99 = Math.max(...results.map((r) => r.profile.workMs));
- const workerWorkAvg = results.reduce((s, r) => s + r.profile.workMs, 0) / results.length;
- const workerWorkMin = Math.min(...results.map((r) => r.profile.workMs));
- // eslint-disable-next-line no-console
- console.log(
-  `[jobs-seo-profile] canonical-fallback-pre-pass batch=${batchIndex} tuples=${tuples.length} workers=${workerCount} wall_ms=${Date.now() - tStart} enum_ms=${enumMs} chunk_ms=${chunkMs} dispatch_ms=${dispatchMs} merge_ms=${mergeMs} worker_import_p99_ms=${workerImportP99.toFixed(0)} worker_work_min_ms=${workerWorkMin.toFixed(0)} worker_work_avg_ms=${workerWorkAvg.toFixed(0)} worker_work_p99_ms=${workerWorkP99.toFixed(0)}`,
- );
+ const closeCanonicalFallbackPool = async (): Promise<void> => {
+  const pool = canonicalFallbackPool;
+  canonicalFallbackPool = null;
+  canonicalFallbackNext = null;
+  await pool?.close();
+ };
+
+ /** Cleaned texts of the batch that starts at `firstJob`; the next batch starts in the background. */
+ const loadCanonicalFallbackBatch = async (firstJob: number): Promise<void> => {
+  if (!canonicalFallbackPool) return;
+  const batch = canonicalFallbackNext ?? dispatchCanonicalFallbackBatch(firstJob);
+  canonicalFallbackNext = dispatchCanonicalFallbackBatch(firstJob + CANONICAL_FALLBACK_JOB_BATCH_SIZE);
+  const startedAt = performance.now();
+  const entries = await batch;
+  canonicalFallbackStats.waitMs += performance.now() - startedAt;
+  // The previous batch is rendered: whatever nobody read leaves now, so the
+  // bounded cache is also a hard bound between batches.
+  canonicalCleanedCache.clear();
+  if (entries instanceof Error) {
+   // The pages are the same, cleaned here one by one: slower, not wrong.
+   console.warn(`::warning::[jobs-seo-pages] canonical-fallback threads unavailable, cleaning on the render thread: ${entries.message}`);
+   await closeCanonicalFallbackPool();
+   return;
+  }
+  for (const { key, cleaned } of entries ?? []) cacheCanonicalCleaned(key, cleaned);
+  jobsSeoMemContext.canonical = {
+   tuples: canonicalFallbackStats.tuples, inputs: canonicalFallbackStats.tuples,
+   chunks: canonicalFallbackThreads, results: canonicalFallbackStats.batches, resultEntries: entries?.length ?? 0,
+  };
+  logJobsSeoMem('after-canonical-batch');
  };
 
  // ── Evergreen employer hubs: hand the ad's authority to the page that
@@ -4549,12 +4466,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
 
  const fastLaneRenderedPages: Array<{ id: string; locale: string; path: string; relatedHrefs: string[] }> = [];
  for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++) {
-  if (activeJobIndex % CANONICAL_FALLBACK_JOB_BATCH_SIZE === 0) {
-   await precomputeCanonicalFallbackWorkerBatch(
-    activeJobsToRender.slice(activeJobIndex, activeJobIndex + CANONICAL_FALLBACK_JOB_BATCH_SIZE),
-    Math.floor(activeJobIndex / CANONICAL_FALLBACK_JOB_BATCH_SIZE),
-   );
-  }
+  if (activeJobIndex % CANONICAL_FALLBACK_JOB_BATCH_SIZE === 0) await loadCanonicalFallbackBatch(activeJobIndex);
   const job = activeJobsToRender[activeJobIndex];
   await collector.awaitDrainSlot(6); // bound flush backlog (#1290)
   if (activeHtmlPaths.size >= ACTIVE_HTML_CACHE_CHUNK_SIZE) await releaseActiveHtmlCacheChunk();
@@ -5954,6 +5866,12 @@ ${staticAnalyticsHtml}
  relatedJobSelector.clear();
  relatedJobsByCategory.clear();
  relatedJobsByLocation.clear();
+ if (canonicalFallbackStats.batches > 0) {
+  console.log(
+   `[jobs-seo-profile] canonical-fallback batches=${canonicalFallbackStats.batches} tuples=${canonicalFallbackStats.tuples} threads=${canonicalFallbackThreads} enumerate_ms=${canonicalFallbackStats.enumerateMs.toFixed(0)} wait_ms=${canonicalFallbackStats.waitMs.toFixed(0)} inline_misses=${_canonicalCleanedMisses}`,
+  );
+ }
+ await closeCanonicalFallbackPool();
 
  if (options.fastLane) {
   jobsSeoReuse?.release();
@@ -14775,15 +14693,10 @@ ${staticAnalyticsHtml}
   (a, b) => b[0].length - a[0].length,
  );
 
- // JOBS_SEO_SLUG_INFO_FAST=1: same matches, without the per-call work. The
- // historical loop compiled one RegExp per company for EVERY slug (thousands
- // of companies × every orphan slug: 168 s self + its garbage on the `de`
- // leg, run 40070147721) and concatenated `'-' + loc.slug` per location. The
- // fast path compiles each company pattern once, skips the regex when the
- // literal slug is not even a substring (a necessary condition of the
- // bounded pattern), and reads precomputed location probes. The loop order,
- // the first-match `break`s and every replacement are unchanged.
- const SLUG_INFO_FAST = process.env.JOBS_SEO_SLUG_INFO_FAST === '1';
+ // The first company, or place, of the list wins: SlugPartIndex finds it from
+ // the parts of the slug instead of trying the whole list on every orphan URL.
+ const companySlugIndex = new SlugPartIndex(companySlugMap.map((c) => c.slug));
+ const locationSlugIndex = new SlugPartIndex(locationSlugPairs.map((loc) => loc.slug));
  const companySlugRegexCache = new Map<string, RegExp>();
  const companySlugRegex = (companySlug: string): RegExp => {
   let re = companySlugRegexCache.get(companySlug);
@@ -14794,9 +14707,6 @@ ${staticAnalyticsHtml}
   }
   return re;
  };
- const locationMidProbes = SLUG_INFO_FAST
-  ? locationSlugPairs.map((loc) => `-${loc.slug}-`)
-  : [];
  const extractInfoFromSlug = (slug: string): { title: string; company: string; companyKey: string; location: string; postalCode: string } => {
  let remaining = slug;
  let company = '';
@@ -14807,40 +14717,31 @@ ${staticAnalyticsHtml}
  // 1. Match company (longest slug match first, word-boundary aware)
  // Use regex with hyphen/start/end boundaries to prevent false positives
  // e.g. "a-group" must not match inside "prada-group"
- for (const c of companySlugMap) {
- let re: RegExp;
- if (SLUG_INFO_FAST) {
-  if (!remaining.includes(c.slug)) continue;
-  re = companySlugRegex(c.slug);
- } else {
- const escaped = c.slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
- re = new RegExp(`(?:^|-)${escaped}(?:-|$)`);
- }
- if (re.test(remaining)) {
- company = c.name;
- companyKey = c.slug;
- remaining = remaining.replace(re, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
- break;
- }
+ const matchedCompany = companySlugMap[companySlugIndex.firstBounded(remaining)];
+ if (matchedCompany) {
+ company = matchedCompany.name;
+ companyKey = matchedCompany.slug;
+ remaining = remaining.replace(companySlugRegex(matchedCompany.slug), '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
  }
 
- // 2. Match location (longest name match first, at end of slug preferred)
- for (let locIndex = 0; locIndex < locationSlugPairs.length; locIndex++) {
- const loc = locationSlugPairs[locIndex];
- // `endsWith('-' + x)` implies `endsWith(x)`: the fast path tests only the
- // weaker condition, which is the whole disjunction.
- if (SLUG_INFO_FAST ? remaining.endsWith(loc.slug) : (remaining.endsWith(loc.slug) || remaining.endsWith('-' + loc.slug))) {
+ // 2. Match location (longest name match first, at end of slug preferred).
+ // A place in the middle of the slug is taken only while none is known, and
+ // the places after it in the list may still match at the end.
+ for (let from = 0; from < locationSlugPairs.length;) {
+ const atEnd = locationSlugIndex.firstSuffix(remaining, from);
+ const inside = location ? -1 : locationSlugIndex.firstInside(remaining, from);
+ if (atEnd < 0 && inside < 0) break;
+ const endsHere = atEnd >= 0 && (inside < 0 || atEnd <= inside);
+ const position = endsHere ? atEnd : inside;
+ const loc = locationSlugPairs[position];
  location = loc.name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
  postalCode = loc.postalCode;
+ if (endsHere) {
  remaining = remaining.replace(new RegExp('-?' + loc.slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), '');
  break;
  }
- // Also check if location appears mid-slug (common for e.g. "coop-mezzovico")
- if (!location && remaining.includes(SLUG_INFO_FAST ? locationMidProbes[locIndex] : '-' + loc.slug + '-')) {
- location = loc.name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
- postalCode = loc.postalCode;
  remaining = remaining.replace('-' + loc.slug + '-', '-').replace(/^-+|-+$/g, '');
- }
+ from = position + 1;
  }
 
  // Also check broader Swiss locations not in Ticino PLZ
@@ -15100,7 +15001,8 @@ ${staticAnalyticsHtml}
  const __tShellMinify = phaseTimer();
  const out = html.replace(/\n[ \t]+/g, '\n');
  recordPhase('ejp:shell:minify', __tShellMinify);
- return markJobBoardNoindexTargetHtml(out);
+ // The page carries exactly the robots tag of this call: no need to look for it.
+ return robotsTag.includes('noindex') ? insertJobBoardNoindexTargetMarker(out) : markJobBoardNoindexTargetHtml(out);
  };
 
  // Build one exact static-shell template per locale. The Worker fills only
@@ -16004,9 +15906,18 @@ ${staticAnalyticsHtml}
   const key = job ? expiredSweepClaimKeyByRow.get(job) : undefined;
   return key && job ? expiredSweepRouteClaims.claimsOf(key, job, slug) : undefined;
  };
+ // The verdict does not depend on the language, and the languages of one address
+ // ask for it in a row.
+ let placeVerdict: { job: object; slug: string; named: boolean } | undefined;
+ const slugNamesRecordPlaceOnce = (job: ExpiredArchiveRecord, slug: string): boolean => {
+  if (placeVerdict?.job !== job || placeVerdict.slug !== slug) {
+   placeVerdict = { job, slug, named: slugNamesRecordPlace(job, slug) };
+  }
+  return placeVerdict.named;
+ };
  const recordWasVerifiedForRoute = (job: ExpiredArchiveRecordWithIdentity | undefined, path: string, locale: string, slug: string, exactOnly = false): boolean => {
   const leaf = demandRouteSlug(path);
-  if (!verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly, expiredSweepClaimsOf(job, leaf))) return false;
+  if (!verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly, expiredSweepClaimsOf(job, leaf), slugNamesRecordPlaceOnce)) return false;
   if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);
   return leaf === slug || !expiredArchiveOwners.hasClaim(leaf) || expiredArchiveOwners.matches(job, leaf);
  };
@@ -16179,6 +16090,7 @@ ${staticAnalyticsHtml}
  // The sweep reads a disk record once per alias, and the aliases of one record
  // are scattered: keep the last parsed ones, within a budget of JSON bytes.
  archiveOverflow.keepParsed(intFromEnv('EXPIRED_SWEEP_PARSED_BYTES', 8_000_000));
+ const expiredRecordMemo = new ExpiredRecordMemo();
  expiredSweepTiming = newExpiredSweepTiming();
  expiredSweepClock = new ExpiredSweepClock();
  const sweepStartCounters = expiredSweepTiming;
@@ -16234,7 +16146,7 @@ ${staticAnalyticsHtml}
   }
   if (sweepTask.pathScoped) continue;
   if (trackedPath && demandRouteSlug(trackedPath) !== slug) continue;
-  if (!verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale, false, expiredRouteSlugClaims)) continue;
+  if (!verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale, false, expiredRouteSlugClaims, slugNamesRecordPlaceOnce)) continue;
   const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug, trackedPath, expiredRouteSlugClaims);
   if (routeCanton) {
    routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
@@ -16403,7 +16315,9 @@ ${staticAnalyticsHtml}
  // body. The IT shard only needs a decision-only render for locale paths that
  // can actually appear in its sitemap; unsafe, claimed, bridge and edge-owned
  // paths must stay excluded by the same shared predicate below.
- const expiredSitemapCandidateLocales = indexableLocalePageSet(
+ // Every reader also asks for `expiredDemandIndexable`: without it (19 jobs out
+ // of 20) there is nothing to compute.
+ const expiredSitemapCandidateLocales: ReadonlySet<typeof localeList[number]> = !expiredDemandIndexable ? new Set() : indexableLocalePageSet(
   localeList,
   (candidateLocale) => {
    const candidatePath = paths[candidateLocale];
@@ -16432,6 +16346,9 @@ ${staticAnalyticsHtml}
  // them once per slug instead of 4× saves ~50μs/iter × 58k = ~2-3 s
  // of redundant work across the expired-soft-landing build phase.
  const hasRealTitle = hasRecordedJobIdentity(ejData) || gscInfo?.recordedIdentity === true;
+ // Texts below that come from this record alone are the same on all the
+ // addresses of the posting. Another source on the page: nothing is shared.
+ const memoRecord = hasRealTitle && ejData && !gscInfo && !slugInfo ? ejData : undefined;
  const employerAttribution = ejData?.employerAttribution;
  const recordedEmployer = employerAttribution === 'verified' || employerAttribution === 'unverified';
  const unverifiedEmployer = employerAttribution === 'unverified';
@@ -16444,11 +16361,12 @@ ${staticAnalyticsHtml}
  const jobCanton = hasRealTitle ? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation }) : AGGREGATE_KEY;
  const jobSector = String(ejData?.sector || '');
  const jobContract = String(ejData?.contract || '');
- const jobDatePosted = resolveRolloutPostingDate(ejData || {}, () => String(ejData?.datePosted || '')) || '';
+ const jobDatePosted = expiredRecordMemo.get(memoRecord, 'datePosted',
+  () => resolveRolloutPostingDate(ejData || {}, () => String(ejData?.datePosted || '')) || '');
  const jobExpiredAt = String(ejData?.expiredAt || '');
  // The archive keeps the estimate of the day the listing closed; an
  // apprenticeship may still carry the pay of an employee there.
- const pay = withCurrentTrainingEstimate(ejData);
+ const pay = expiredRecordMemo.get(memoRecord, 'pay', () => withCurrentTrainingEstimate(ejData));
  const jobSalaryMin = typeof pay?.salaryMin === 'number' && Number.isFinite(pay.salaryMin) && pay.salaryMin > 0
   ? pay.salaryMin
   : typeof pay?.baseSalary?.value?.minValue === 'number' && Number.isFinite(pay.baseSalary.value.minValue) && pay.baseSalary.value.minValue > 0
@@ -16465,14 +16383,14 @@ ${staticAnalyticsHtml}
  // 2026-11-10); the original title stays the identity (`owner.title` below).
  const recordedTitleForLocale = (loc: string): string =>
   String(localizedJobDisplayTitle(ejData, loc) || localizedJobDisplayTitle(gscInfo, loc) || '');
- const recordedJobTitle = hasRealTitle
+ const recordedJobTitle = expiredRecordMemo.get(memoRecord, 'title', () => hasRealTitle
   ? stripLiteralMarkdownFromTitle(String(jobDisplayTitle(ejData) || jobDisplayTitle(gscInfo) || ''))
-  : '';
- const recordedJobTitleByLocale: Partial<Record<JobSeoLocale, string>> = recordedJobTitle
+  : '');
+ const recordedJobTitleByLocale = expiredRecordMemo.get(memoRecord, 'titleByLocale', (): Partial<Record<JobSeoLocale, string>> => recordedJobTitle
   ? Object.fromEntries(localeList.map((loc) => [loc, stripLiteralMarkdownFromTitle(recordedTitleForLocale(loc))]))
-  : {};
+  : {});
  // Headlines already composed for this record, shared by its locales.
- const __expiredTitleKeys: string[] = [];
+ const __expiredTitleKeys = expiredRecordMemo.get(memoRecord, 'titleKeys', (): string[] => []);
  const sameCompanyActiveJobs = jobCompany
  ? (companyActiveJobsMap.get(`${jobCanton}:${jobCompany.toLowerCase()}`) || [])
  : [];
@@ -16610,17 +16528,19 @@ ${staticAnalyticsHtml}
  // are NOT (they vary by locale — see note above the loop).
  const jobTitle = landing
   ? landing.heading
-  : stripLiteralMarkdownFromTitle(safeJobDisplayTitle(recordedTitleForLocale(locale), locale, ejData ?? gscInfo, copy.title));
+  : expiredRecordMemo.get(memoRecord, `heading:${locale}`,
+   () => stripLiteralMarkdownFromTitle(safeJobDisplayTitle(recordedTitleForLocale(locale), locale, ejData ?? gscInfo, copy.title)));
  const jobDescription = hasRealTitle ? stripLeadingSectionLabel(String(ejData?.descriptionByLocale?.[locale] || ejData?.descriptionByLocale?.it || ejData?.description || gscInfo?.descriptionByLocale?.[locale] || gscInfo?.descriptionByLocale?.it || '')) : '';
  // SERP title via the same composer as ACTIVE job pages, so an expired listing
  // reads like a job result ("Role — Company a Zell"), not like an archive
  // record. Candidate selection works on the RAW strings; only lengths are
  // measured escaped, because esc() is applied ONCE at the <title> call site.
  const __expiredMeasure = (s: string): number => esc(s).length;
- const __expiredRole = titleNamingRole(jobTitle, [recordedJobTitle, ...Object.values(recordedJobTitleByLocale)]);
- const __expiredLocaleQualifier = recordedJobTitle
+ const __expiredRole = expiredRecordMemo.get(memoRecord, `role:${locale}`,
+  () => titleNamingRole(jobTitle, [recordedJobTitle, ...Object.values(recordedJobTitleByLocale)]));
+ const __expiredLocaleQualifier = expiredRecordMemo.get(memoRecord, `qualifier:${locale}`, () => recordedJobTitle
   ? jobTitleLocaleQualifiers(recordedJobTitle, jobCompany, jobLocation, __expiredMeasure, recordedJobTitleByLocale, locale, __expiredTitleKeys)[locale]
-  : undefined;
+  : undefined);
  const __expiredCompose = (disambiguator?: string, replaces?: ReadonlySet<'company' | 'city'>): string => composeSerpJobTitle(
   __expiredRole,
   replaces?.has('company') ? '' : jobCompany,
@@ -16633,7 +16553,7 @@ ${staticAnalyticsHtml}
  );
  // A list of vacancies is noindex and shared by many URLs: its heading is the
  // title, without a token that would only pretend to tell them apart.
- const __expiredPlainTitle = landing ? landing.heading : __expiredCompose();
+ const __expiredPlainTitle = landing ? landing.heading : expiredRecordMemo.get(memoRecord, `plainTitle:${locale}`, () => __expiredCompose());
  const __expiredRepeatsHeading = !landing
   && titleCompareKey(__expiredPlainTitle) === titleCompareKey(composeJobPageH1(jobTitle, jobCompany));
  // One registry with the ACTIVE job pages: a re-posted twin (active page +
@@ -16672,14 +16592,14 @@ ${staticAnalyticsHtml}
   ? ` ${__descConnector} ${__descCity}${displayCanton && !__descSplit.conflict && displayCanton !== __descCity ? ` (${displayCanton})` : ''}`
   : '';
  const __descRelated = `. ${archiveRelatedLabel[locale] || archiveRelatedLabel.it}.`;
- const pageDesc = landing ? landing.description : `${jobMetaIntro({
+ const pageDesc = landing ? landing.description : expiredRecordMemo.get(memoRecord, `description:${locale}`, () => `${jobMetaIntro({
   locale,
   title: jobTitle,
   company: jobCompany,
   place: __descPlace,
   joiner: ' — ',
   maxChars: META_DESCRIPTION_MAX_CHARS - __descRelated.length,
- })}${__descRelated}`;
+ })}${__descRelated}`);
 
  // Seed expired job data as window global so the SPA can render
  // rich content (title, company, description) without depending on
@@ -16788,14 +16708,14 @@ ${staticAnalyticsHtml}
  : [...__slCandidatePaths, __slItLegacyMirror];
  const __slKeepProse = trafficFilter.hasTrafficEvidence(__slProsePaths);
  // Description and facts of this job, the same for the static page and the edge record.
- const composeExpiredCore = (): string[] => landing ? [landing.sectionsHtml] : composeExpiredJobCoreParts({
+ const composeExpiredCore = (): readonly string[] => landing ? [landing.sectionsHtml] : expiredRecordMemo.get(memoRecord, `core:${locale}`, () => composeExpiredJobCoreParts({
   locale, esc,
   jobTitle, jobCompany, jobLocation, displayCanton, jobDescription, jobRequirements,
   salaryText: jobSalaryMin !== undefined
    ? formatActiveJobSalaryText(locale, jobSalaryMin, jobSalaryMax ?? Number.NaN, jobSalaryCurrency, jobSalarySource)
    : '',
   jobContract, jobSector, jobDatePosted, jobExpiredAt,
- });
+ }));
  // Not decideMulti(...).reason === 'has-traffic': that returns 'no-pattern' for a class
  // with no approved pattern (soft-landing-expired has none) and so was always false.
  // In a requested section every expired page gets a record, also when it stays
@@ -17024,7 +16944,7 @@ ${staticAnalyticsHtml}
    title: hasRealTitle ? realTitle : undefined,
    sourceTitle: hasRealTitle ? ejData?.title : undefined,
    description: hasRealTitle
-    ? renderJobPostingDescription(jobDescription, locale, jobRequirements)
+    ? expiredRecordMemo.get(memoRecord, `schemaDescription:${locale}`, () => renderJobPostingDescription(jobDescription, locale, jobRequirements))
     : undefined,
    company: hasRealTitle ? realCompany : undefined,
    companyKey: recordedEmployer ? expiredCompanyKey : hasRealTitle ? ejData?.companyKey || slugInfo?.companyKey : undefined,
@@ -17513,6 +17433,7 @@ ${staticAnalyticsHtml}
  };
  expiredSweepRouteClaims.clear();
  archiveOverflow.keepParsed(0);
+ expiredRecordMemo.clear();
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sweep route claims: ${JSON.stringify(expiredSweepClaimStats)}`);
 
  // Release the final partial chunk before the retained-set checkpoint. The

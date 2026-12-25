@@ -482,8 +482,7 @@
       "pharmacist-kantonsspital-glarus-ksgl-glarus",
       "apotheker-in-ksgl-glarus",
       "pharmacienne-kantonsspital-glarus-ksgl-glarus",
-      "ernahrungsberater-in-kantonsspital-glarus-ksgl-glarus",
-      "ernahrungsberater-in-ksgl-glarus"
+      "ernahrungsberater-in-kantonsspital-glarus-ksgl-glarus"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -508,14 +507,12 @@
       "en": [
         "nutritionist-kantonsspital-glarus-ksgl-glarus",
         "ernahrungsberater-in-kantonsspital-glarus-ksgl-glarus",
-        "ernahrungsberater-in-ksgl-glarus-a7cb1ede",
-        "ernahrungsberater-in-ksgl-glarus"
+        "ernahrungsberater-in-ksgl-glarus-a7cb1ede"
       ],
       "fr": [
         "nutritionniste-kantonsspital-glarus-ksgl-glarus",
         "ernahrungsberater-in-kantonsspital-glarus-ksgl-glarus",
-        "ernahrungsberater-in-ksgl-glarus-a7cb1ede",
-        "ernahrungsberater-in-ksgl-glarus"
+        "ernahrungsberater-in-ksgl-glarus-a7cb1ede"
       ],
       "de": [
         "ernahrungsberater-in-ksgl-glarus-a7cb1ede"
@@ -2595,7 +2592,8 @@
         "praktikant-in-pflege-medizin-ksgl-glarus-4a526be5",
         "praktikant-in-pflege-medizin-ksgl-glarus-b6b63216",
         "praktikant-in-pflege-medizin-ksgl-glarus-10a28f99",
-        "praktikant-in-pflege-medizin-ksgl-glarus"
+        "praktikant-in-pflege-medizin-ksgl-glarus",
+        "tirocinante-cure-infermieristiche-medicina-kantonsspital-glarus-ksgl-glarus"
       ],
       "en": [
         "medical-care-assistant-intern-kantonsspital-glarus-ksgl-glarus",
@@ -2677,7 +2675,8 @@
         "praktikant-in-pflege-medizin-ksgl-glarus-4a526be5",
         "praktikant-in-pflege-medizin-ksgl-glarus-b6b63216",
         "praktikant-in-pflege-medizin-ksgl-glarus-10a28f99",
-        "praktikant-in-pflege-medizin-ksgl-glarus"
+        "praktikant-in-pflege-medizin-ksgl-glarus",
+        "nursing-intern-medicine-kantonsspital-glarus-ksgl-glarus"
       ],
       "fr": [
         "stagiaire-en-soins-infirmiers-kantonsspital-glarus-ksgl-glarus",
@@ -2759,7 +2758,8 @@
         "praktikant-in-pflege-medizin-ksgl-glarus-4a526be5",
         "praktikant-in-pflege-medizin-ksgl-glarus-b6b63216",
         "praktikant-in-pflege-medizin-ksgl-glarus-10a28f99",
-        "praktikant-in-pflege-medizin-ksgl-glarus"
+        "praktikant-in-pflege-medizin-ksgl-glarus",
+        "stagiaire-en-soins-medicaux-kantonsspital-glarus-ksgl-glarus"
       ],
       "de": [
         "praktikant-in-pflege-medizin-ksgl-glarus-0091ecbe",
@@ -2845,16 +2845,45 @@
       },
       "en": {
         "medical-care-assistant-intern-kantonsspital-glarus-ksgl-glarus": "GL",
-        "praktikant-in-pflege-medizin-ksgl-glarus": "GL"
+        "praktikant-in-pflege-medizin-ksgl-glarus": "GL",
+        "nursing-intern-medicine-kantonsspital-glarus-ksgl-glarus": "GL"
       },
       "de": {
         "praktikant-in-pflege-medizin-ksgl-glarus": "GL"
       },
       "fr": {
         "stagiaire-en-soins-infirmiers-kantonsspital-glarus-ksgl-glarus": "GL",
-        "praktikant-in-pflege-medizin-ksgl-glarus": "GL"
+        "praktikant-in-pflege-medizin-ksgl-glarus": "GL",
+        "stagiaire-en-soins-medicaux-kantonsspital-glarus-ksgl-glarus": "GL"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "tirocinante-cure-infermieristiche-medicina-kantonsspital-glarus-ksgl-glarus",
+        "path": "/cerca-lavoro-ticino/tirocinante-cure-infermieristiche-medicina-kantonsspital-glarus-ksgl-glarus",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "tirocinante-cure-infermieristiche-medicina-kantonsspital-glarus-ksgl-glarus",
+        "path": "/en/find-jobs-glarus/tirocinante-cure-infermieristiche-medicina-kantonsspital-glarus-ksgl-glarus",
+        "canton": "GL"
+      },
+      {
+        "locale": "de",
+        "slug": "tirocinante-cure-infermieristiche-medicina-kantonsspital-glarus-ksgl-glarus",
+        "path": "/de/jobs-in-glarus/tirocinante-cure-infermieristiche-medicina-kantonsspital-glarus-ksgl-glarus",
+        "canton": "GL"
+      },
+      {
+        "locale": "fr",
+        "slug": "tirocinante-cure-infermieristiche-medicina-kantonsspital-glarus-ksgl-glarus",
+        "path": "/fr/trouver-emploi-glaris/tirocinante-cure-infermieristiche-medicina-kantonsspital-glarus-ksgl-glarus",
+        "canton": "GL"
+      }
+    ],
+    "id": "ksgl-0d4db7b996f7"
   },
   {
     "slug": "dipl-expert-expert-cura-intensiva-nds-hf-kantonsspital-glarus-ksgl-glarus",
@@ -3224,10 +3253,7 @@
       "dipl-expertin-experte-anasthesiepflege-nds-hf-kantonsspital-glarus-ksgl-glarus-a6b293e7",
       "dipl-expertin-experte-anasthesiepflege-nds-hf-kantonsspital-glarus-ksgl-glarus",
       "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus-e572a5c4",
-      "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus-59b96bd0",
-      "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus",
-      "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus",
-      "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+      "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus-59b96bd0"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3570,9 +3596,7 @@
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-26bbffa0",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-kantonsspital-glarus-ksgl-glarus-a6b293e7",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-kantonsspital-glarus-ksgl-glarus",
-        "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus",
-        "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus",
-        "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus"
       ],
       "en": [
         "dipl-expertin-experte-intensivpflege-nds-hf-ksgl-glarus",
@@ -3744,9 +3768,7 @@
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-33303898",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-c6ee37b0",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-26bbffa0",
-        "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus",
-        "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus",
-        "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus"
       ],
       "fr": [
         "dipl-expertin-experte-intensivpflege-nds-hf-ksgl-glarus",
@@ -3918,10 +3940,7 @@
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-04710bc2",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-33303898",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-c6ee37b0",
-        "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-26bbffa0",
-        "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus",
-        "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus",
-        "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-26bbffa0"
       ],
       "de": [
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-cq1h2c",
@@ -4093,9 +4112,7 @@
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-33303898",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-c6ee37b0",
         "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus-26bbffa0",
-        "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus",
-        "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus",
-        "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus"
       ]
     },
     "postalCode": "8750",

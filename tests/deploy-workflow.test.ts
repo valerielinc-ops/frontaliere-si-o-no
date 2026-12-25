@@ -1489,11 +1489,8 @@ describe('deploy.yml — closeBundle serializzati in produzione (OOM run 3510058
   });
 });
 
-describe('deploy.yml — canonical fallback stays inline on the 16 GiB runner', () => {
-  it('caps the jobs SEO fallback pre-pass at one worker', () => {
-    // `JOBS_SEO_FALLBACK_WORKERS=1` selects the plugin's inline path: it keeps
-    // the output unchanged while avoiding one structured clone per worker of
-    // the full canonical tuple set.
+describe('deploy.yml — canonical fallback on the 16 GiB runner', () => {
+  it('cleans the job descriptions on one background thread', () => {
     expect(BUILD_LOCALE_ENV.JOBS_SEO_FALLBACK_WORKERS).toBe('1');
   });
 });
