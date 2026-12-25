@@ -57,10 +57,8 @@ export const ALLOWED_ENV_KEYS = Object.freeze([
   'POST_WALK_WALK_LANES',
   // Operazioni asincrone in volo per worker del post-walk (default 4).
   'POST_WALK_IN_FLIGHT',
-  // Output-neutral jobs SEO CPU flags: per-closeBundle sector-match memo,
-  // precompiled orphan-slug parsing.
+  // Output-neutral jobs SEO CPU flag: per-closeBundle sector-match memo.
   'JOBS_SEO_SECTOR_MEMO',
-  'JOBS_SEO_SLUG_INFO_FAST',
   // One-run memory canary compares the former Map with the compact native
   // route index on the same assembled snapshot. Production defaults compact.
   'JOBS_SEO_NATIVE_ROUTE_INDEX',

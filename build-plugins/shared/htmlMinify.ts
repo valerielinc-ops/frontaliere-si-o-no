@@ -78,10 +78,11 @@ const HTML_COMMENT_RX = /<!--[\s\S]*?-->/g;
 // this list — collapsing whitespace adjacent to them changes rendering.
 const BLOCK_TAGS =
   '(?:html|head|body|meta|link|nav|footer|header|main|aside|section|article|div|h[1-6]|p|ul|ol|li|dl|dt|dd|table|thead|tbody|tfoot|tr|td|th|figure|figcaption|blockquote|details|summary|address|hr|br|form|fieldset|legend|label|button|select|option|optgroup|datalist|output|video|audio|source|track|canvas|svg|iframe|noscript|template|picture|menu|dialog)';
-// `>WHITESPACE<` between two block-level tags — collapse to `><`.
-// We do this in a loop because each pass can expose new adjacencies.
+// `>WHITESPACE<` between two block-level tags — collapse to `><`. The second
+// tag is only looked at: it stays available as the first one of the next gap,
+// so one pass collapses a whole chain of tags.
 const BLOCK_GAP_RX = new RegExp(
-  `(<\\/?${BLOCK_TAGS}\\b[^>]*>)\\s+(<${BLOCK_TAGS}\\b)`,
+  `(<\\/?${BLOCK_TAGS}\\b[^>]*>)\\s+(?=<${BLOCK_TAGS}\\b)`,
   'gi',
 );
 
@@ -92,7 +93,8 @@ const CRLF_RX = /\r\n/g;                 // normalize CRLF → LF
 // Start tags only: attribute quote removal must never rewrite text nodes that
 // happen to contain foo="bar". Opaque <script>/<style>/<title>/... blocks are
 // masked before this pass, so JSON-LD and executable code stay byte-identical.
-const START_TAG_RX = /<\/?[A-Za-z][^<>]*>/g;
+// Only tags with an attribute value: the others have nothing to unquote.
+const START_TAG_RX = /<\/?[A-Za-z][^<>=]*=[^<>]*>/g;
 // HTML5 unquoted attribute values may not contain whitespace, quotes, `=`,
 // `<`, `>`, or backticks. We also keep trailing-slash URL values quoted to
 // avoid `<link href=https://example.com/>` self-close ambiguity.
@@ -105,13 +107,32 @@ const START_TAG_RX = /<\/?[A-Za-z][^<>]*>/g;
 // attributes as `attr="n"/>`, so this case is hit on every page emitting them.
 const SAFE_ATTR_VALUE_RX = /(\s[A-Za-z_:][A-Za-z0-9:._-]*)=(["'])([^"'<>=`\s]+)\2(?!\/)/g;
 
+// The pages of a family repeat the same tags (nav, footer, wrappers): keep the
+// result of the last ones. Emptied when full. The key is a copy, because a
+// matched tag is a slice that would keep its whole page in memory.
+const unquotedTags = new Map<string, string>();
+const UNQUOTED_TAGS_MAX = 4096;
+const UNQUOTED_TAG_MAX_CHARS = 256;
+
+function unquoteTag(tag: string): string {
+  const known = unquotedTags.get(tag);
+  if (known !== undefined) return known;
+  const unquoted = tag.replace(SAFE_ATTR_VALUE_RX, (match, name: string, _quote: string, value: string) => {
+    if (value.endsWith('/')) return match;
+    return `${name}=${value}`;
+  });
+  if (tag.length <= UNQUOTED_TAG_MAX_CHARS) {
+    const copy = Buffer.from(tag, 'latin1').toString('latin1');
+    if (copy === tag) {
+      if (unquotedTags.size >= UNQUOTED_TAGS_MAX) unquotedTags.clear();
+      unquotedTags.set(copy, unquoted === tag ? copy : unquoted);
+    }
+  }
+  return unquoted;
+}
+
 function unquoteSafeAttributes(html: string): string {
-  return html.replace(START_TAG_RX, (tag) =>
-    tag.replace(SAFE_ATTR_VALUE_RX, (match, name: string, _quote: string, value: string) => {
-      if (value.endsWith('/')) return match;
-      return `${name}=${value}`;
-    }),
-  );
+  return html.replace(START_TAG_RX, unquoteTag);
 }
 
 /**
@@ -170,15 +191,8 @@ export function minifyHtml(html: string): string {
     masked = masked.replace(/\n\n+/g, '\n');
   }
 
-  // --- Step 4: collapse whitespace between block-level tags. Loop until
-  // stable because the regex engine's lastIndex advances past the END of
-  // each match in the ORIGINAL string, so a chain `<a>\n<b>\n<c>` collapses
-  // only one gap per pass. Most pages converge in 1-2 iterations.
-  let prev: string;
-  do {
-    prev = masked;
-    masked = masked.replace(BLOCK_GAP_RX, '$1$2');
-  } while (masked !== prev);
+  // --- Step 4: collapse whitespace between block-level tags.
+  masked = masked.replace(BLOCK_GAP_RX, '$1');
 
   // --- Step 5: remove quotes from HTML5-safe attribute values.
   masked = unquoteSafeAttributes(masked);

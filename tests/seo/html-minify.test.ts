@@ -243,6 +243,13 @@ describe('minifyHtml — safe attribute-quote removal', () => {
     expect(out).toContain('{"@type":"Foo","key":"value"}');
   });
 
+  it('gives the same tag the same result, page after page', () => {
+    const page = (n: number) => `<div class="a b" id="x">\n  <p class="k">${n}</p>\n\n <a href="/p-${n}/">é</a> <a title="caffè" data-n="1">x</a></div>`;
+    const expected = (n: number) => `<div class="a b" id=x><p class=k>${n}</p>\n<a href="/p-${n}/">é</a> <a title=caffè data-n=1>x</a></div>`;
+    // More distinct tags than the minifier remembers.
+    for (let n = 0; n < 5000; n++) expect(minifyHtml(page(n))).toBe(expected(n));
+  });
+
   it('never touches content text that looks like attrs', () => {
     const out = minifyHtml('<p>foo="bar"</p>');
     expect(out).toContain('foo="bar"');
@@ -262,5 +269,13 @@ describe('minifyHtml — safe attribute-quote removal', () => {
     expect(out).toMatch(/<link\s+rel=["']?canonical["']?\s+href=["']?https:\/\/x\.test\/page["']?\s*>/);
     expect(out).toMatch(/<link\s+rel=["']?alternate["']?\s+hreflang=["']?en["']?\s+href=["']?https:\/\/x\.test\/en\/page["']?\s*>/);
     expect(out).toMatch(/<meta(?=[^>]*name=["']?robots["']?)(?=[^>]*content=["']?[^"'>]*noindex)/i);
+  });
+});
+
+describe('minifyHtml — whitespace between block tags', () => {
+  it('collapses a whole chain, and is stable on its own output', () => {
+    const out = minifyHtml('<ul>\n <li>\n  <p>\n   <br>\n  </p>\n </li>\n</ul>\n<div>\n</div> <span>a</span> <p>b</p>');
+    expect(out).toBe('<ul><li><p><br>\n</p>\n</li>\n</ul><div>\n</div> <span>a</span> <p>b</p>');
+    expect(minifyHtml(out)).toBe(out);
   });
 });

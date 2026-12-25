@@ -706,8 +706,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   }
 
   private haveDistinctVerifiedRoutes(left: T, right: T, slug: string): boolean {
-    if (!hasRecordedJobIdentity(left) || !hasRecordedJobIdentity(right)
-        || !this.locationVerified(left, slug) || !this.locationVerified(right, slug)) return false;
+    if (!hasRecordedJobIdentity(left) || !hasRecordedJobIdentity(right)) return false;
     const routesFor = (job: T): Map<string, string> => {
       const claims = this.verifiedRouteClaims(job, slug);
       if (claims.length === 0 || claims.some((claim) => !claim.resolved || !claim.path)) return new Map();
@@ -717,7 +716,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     const rightRoutes = routesFor(right);
     if (leftRoutes.size === 0 || rightRoutes.size === 0) return false;
     for (const route of leftRoutes.keys()) if (rightRoutes.has(route)) return false;
-    return true;
+    // Last: reading a place costs far more than comparing the routes, and two
+    // rows of one slug nearly always share a route.
+    return this.locationVerified(left, slug) && this.locationVerified(right, slug);
   }
 
   private addPathScopedRecord(job: T, slug: string, identity: number, rank: number): void {

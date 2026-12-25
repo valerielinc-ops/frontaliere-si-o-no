@@ -277,10 +277,10 @@ describe('recorded versus URL-inferred job identity', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     // Sweep: one switch, decided by the evidence guard, replaces title, body and schema.
     expect(source).toContain('const landing = hasRealTitle ? null : landingForRoute(locale, relPath, slugInfo?.company);');
-    expect(source).toContain('const __expiredPlainTitle = landing ? landing.heading : __expiredCompose();');
+    expect(source).toContain('const __expiredPlainTitle = landing ? landing.heading : expiredRecordMemo.get(memoRecord, `plainTitle:${locale}`, () => __expiredCompose());');
     // Its heading is the title as is: a list of vacancies never takes a token.
     expect(source).toMatch(/const pageTitleRaw = !landing && expiredDemandIndexable\s+\? claimDistinctTitle\(\{/);
-    expect(source).toContain('const pageDesc = landing ? landing.description : `${jobMetaIntro({');
+    expect(source).toContain('const pageDesc = landing ? landing.description : expiredRecordMemo.get(memoRecord, `description:${locale}`, () => `${jobMetaIntro({');
     expect(source).toMatch(/if \(landing\) \{\s+staticBodyParts\.push\(landingBodyHtml\(landing\)\);\s+\} else \{/);
     // Self-healing pass: without an archived payload no job page is composed.
     expect(source).toMatch(/const html = archive\s+\? buildHistoricalArchiveHtml\([^)]*\)\s+: buildOpenVacanciesHtml\(/);
