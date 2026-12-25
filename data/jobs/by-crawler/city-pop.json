@@ -1,7 +1,7 @@
 {
   "crawlerKey": "city-pop",
-  "assembledAt": "2026-12-24T11:14:44.428Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T22:54:08.626Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "city-pop-47302ecce4ab",
@@ -34,7 +34,7 @@
       "url": "https://www.jobs.ch/en/vacancies/detail/21e69afe-9b32-4875-b679-5278ef8d2e9b/",
       "source": "City Pop Dedicated Parser (jobs.ch)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:14:34.801Z",
+      "crawledAt": "2026-12-25T22:53:59.317Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bernerstrasse Süd 169",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T11:14:34.801Z",
+      "validThrough": "2027-02-25T22:53:59.317Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "averecura-holding-ag",
-  "assembledAt": "2026-12-24T11:09:48.031Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T22:52:37.866Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "averecura-holding-ag-5d0ad46bd7f5",
@@ -34,7 +34,7 @@
       "url": "https://app.reflinejobs.io/3034/0108/index.html",
       "source": "averecura holding ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:44.854Z",
+      "crawledAt": "2026-12-25T22:52:27.033Z",
       "addressLocality": "Hombrechtikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -92,7 +92,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:09:44.854Z",
+      "validThrough": "2027-01-24T22:52:27.033Z",
       "validThroughSource": "last-observed-window"
     }
   ]

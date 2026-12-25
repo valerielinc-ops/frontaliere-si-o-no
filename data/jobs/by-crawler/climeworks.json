@@ -1,7 +1,7 @@
 {
   "crawlerKey": "climeworks",
-  "assembledAt": "2026-12-25T10:34:42.114Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-25T22:33:45.445Z",
+  "runId": "179823794944403430",
   "jobs": [
     {
       "id": "climeworks-a116d3cd94bc",
@@ -34,7 +34,7 @@
       "url": "https://climeworks.recruitee.com/o/principal-design-engineer-mechanical-equipment-80-100-101",
       "source": "Climeworks Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:34:33.050Z",
+      "crawledAt": "2026-12-25T22:33:28.445Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -121,7 +121,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:34:33.050Z",
+      "validThrough": "2027-01-24T22:33:28.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -213,7 +213,9 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T10:34:33.047Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T22:33:28.453Z"
     },
     {
       "id": "climeworks-47b3e9a35b28",
@@ -316,7 +318,9 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T10:34:33.045Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T22:33:28.453Z"
     }
   ]
 }

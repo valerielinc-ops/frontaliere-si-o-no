@@ -1,7 +1,7 @@
 {
   "key": "climeco-ch",
   "label": "Climeco AG",
-  "generatedAt": "2026-12-25T11:06:29.199Z",
+  "generatedAt": "2026-12-25T22:51:29.492Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 9650,
-  "avgDurationMs": 9650,
+  "durationMs": 12448,
+  "avgDurationMs": 12448,
   "durationHistory": [
-    9650
+    12448
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://k-p.ch/job/bau-engineering/projektleiter-heizung-klima-kaelte-80-100-a",
       "source": "Climeco AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T11:06:20.523Z",
+      "crawledAt": "2026-12-25T22:51:17.974Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T11:06:20.523Z",
+      "validThrough": "2027-01-27T22:51:17.974Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

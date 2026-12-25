@@ -1,7 +1,7 @@
 {
   "key": "regazzi",
   "label": "Regazzi",
-  "generatedAt": "2026-12-25T10:21:01.771Z",
+  "generatedAt": "2026-12-25T21:44:41.814Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 12556,
-  "avgDurationMs": 12556,
+  "durationMs": 11989,
+  "avgDurationMs": 11989,
   "durationHistory": [
-    12556
+    11989
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.regazzi.ch/assets/Stellenangebote/202612187_Regazzi_Stelleninserat_Innendienst.pdf",
       "source": "regazzi-dedicated-crawler",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:20:51.716Z",
+      "crawledAt": "2026-12-25T21:44:32.245Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:20:51.716Z",
+      "validThrough": "2027-03-20T21:44:32.245Z",
       "firstSeenAt": "2026-12-20T09:19:58.972Z",
       "category": "sales",
       "salaryMin": 59000,
@@ -83,11 +83,11 @@
       "applyUrl": "https://www.regazzi.ch/assets/Stellenangebote/20261209_Tecnico-Manutentore-v2.pdf",
       "source": "regazzi-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-25T10:20:50.839Z",
+      "crawledAt": "2026-12-25T21:44:31.376Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:20:50.839Z",
+      "validThrough": "2027-03-20T21:44:31.376Z",
       "firstSeenAt": "2026-12-20T09:19:58.141Z",
       "category": "engineering",
       "experienceLevel": "senior",
@@ -110,5 +110,5 @@
       }
     }
   ],
-  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

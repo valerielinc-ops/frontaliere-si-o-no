@@ -1,7 +1,7 @@
 {
   "crawlerKey": "prodyna-com",
-  "assembledAt": "2026-12-25T10:55:44.303Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-25T22:31:58.391Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "prodyna-com-2ce1771155cb",
@@ -34,7 +34,7 @@
       "url": "https://www.prodyna.com/jobs/basel-software-engineer",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:55:32.873Z",
+      "crawledAt": "2026-12-25T22:31:44.649Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:55:32.873Z",
+      "validThrough": "2027-03-21T22:31:44.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://www.prodyna.com/jobs/zurich-full-stack",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:55:32.872Z",
+      "crawledAt": "2026-12-25T22:31:44.648Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:55:32.872Z",
+      "validThrough": "2027-03-21T22:31:44.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://www.prodyna.com/jobs/bern-full-stack",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:55:32.872Z",
+      "crawledAt": "2026-12-25T22:31:44.648Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -258,93 +258,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:55:32.872Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "prodyna-com-cc525db203a9",
-      "slug": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-zurich",
-      "slugByLocale": {
-        "it": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-zurich",
-        "en": "azure-platform-engineer-all-genders-prodyna-schweiz-ag-zurich",
-        "de": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-zurich",
-        "fr": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-zurich"
-      },
-      "company": "PRODYNA (Schweiz) AG",
-      "companyKey": "prodyna-com",
-      "companyDomain": "prodyna.com",
-      "title": "Azure Platform Engineer (all genders)",
-      "titleByLocale": {
-        "it": "Azure Platform Ingegnere (all genders)",
-        "en": "Azure Platform Engineer (all genders)",
-        "de": "Azure Platform Ingenieur (all genders)",
-        "fr": "Azure Platform Ingénieur (all genders)"
-      },
-      "description": "Join PRODYNA, a leading Microsoft partner, and empower clients to build and operate advanced Azure environments. We specialize in implementing Azure Landing Zones with a 100% Terraform/Terragrunt approach, extending our blueprint with deep integrations into GitHub Enterprise Cloud/Azure DevOps and Azure DevBoxes. We're seeking an engineer to guide clients through effective cloud adoption based on the Cloud Adoption Framework (CAF).\nYour tasks\n- Advise customers on implementing advanced Azure Landing Zones in line with Cloud Adoption Framework (CAF) principles, including deep integrations with GitHub Enterprise Cloud and Azure DevOps.\n- Implement and customise Azure Landing Zones using our Terraform/Terragrunt blueprint, including advanced developer productivity features.\n- Guide customer teams in the adoption and effective use of Azure Landing Zones, including CI/CD pipelines and development environments, for streamlined cloud operations.\n- Design and implement automated infrastructure and operational workflows, ensuring scalability and security.\n- Provide expert guidance on Azure networking, security, monitoring, and development environment strategies.\n- Troubleshoot and resolve complex Azure infrastructure and operational issues to ensure high availability and performance.\nYour profile\n- Minimum of 3 years expertise in Azure infrastructure design and implementation, with a focus on cloud adoption best practices.\n- Proven experience in implementing and managing Azure Landing Zones, ideally with a strong understanding of Terraform/Terragrunt and CI/CD integrations.\n- Strong understanding of the Cloud Adoption Framework (CAF) and its principles for cloud governance and operations.\n- Experience with GitHub Enterprise Cloud/Azure DevOps integrations within Azure environments, including build agents and managed identities.\n- Excellent consulting and communication skills, with the ability to effectively guide and train client teams.\n- Solid understanding of Linux, networking, and security best practices within cloud environments.\n- Fluent German and very good English skills.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
-      "descriptionByLocale": {
-        "it": "Unisciti a PRODYNA, un partner Microsoft leader, e consente ai client di costruire e gestire ambienti Azure avanzati. Siamo specializzati nell'implementazione di Azure Landing Zones con un approccio Terraform/Terragrunt al 100%, estendendo il nostro progetto con profonde integrazioni in GitHub Enterprise Cloud/Azure DevOps e Azure DevBoxes. Stiamo cercando un ingegnere per guidare i clienti attraverso un'efficace adozione cloud basata sul Cloud Adoption Framework (CAF).\nI tuoi compiti\n- Consiglia ai clienti di implementare le zone di atterraggio avanzate Azure in linea con i principi di Cloud Adoption Framework (CAF), comprese le integrazioni profonde con GitHub Enterprise Cloud e Azure DevOps.\n- Implementare e personalizzare Azure Landing Zones utilizzando il nostro modello Terraform/Terragrunt, comprese le funzionalità avanzate di produttività dello sviluppatore.\n- Guida i team dei clienti nell'adozione e nell'utilizzo efficace di Azure Landing Zones, comprese le tubazioni CI/CD e gli ambienti di sviluppo, per operazioni di cloud semplificate.\n- Progettare e implementare infrastrutture automatizzate e flussi di lavoro operativi, garantendo scalabilità e sicurezza.\n- Fornire una guida esperta sulle strategie ambientali Azure in rete, sicurezza, monitoraggio e sviluppo.\n- Risoluzione dei problemi e risoluzione di complesse infrastrutture Azure e problemi operativi per garantire elevata disponibilità e prestazioni.\nIl tuo profilo\n- Minimo 3 anni di esperienza nella progettazione e nell'implementazione delle infrastrutture Azure, con un focus sulle migliori pratiche per l'adozione del cloud.\n- Esperienza dimostrata nell'attuazione e nella gestione delle zone di atterraggio Azure, idealmente con una forte comprensione delle integrazioni Terraform/Terragrunt e CI/CD.\n- Forte comprensione del Cloud Adoption Framework (CAF) e dei suoi principi per la governance e le operazioni del cloud.\n- Esperienza con GitHub Enterprise Cloud/Azure DevOps integrazioni all'interno di ambienti Azure, tra cui agenti di costruzione e identità gestite.\n- Ottima capacità di consulenza e comunicazione, con la capacità di guidare efficacemente e formare i team dei clienti.\n- Solida comprensione delle migliori pratiche di Linux, networking e sicurezza in ambienti cloud.\n- Tedesco fluido e molto buone abilità inglesi.\nPerché PRODYNA\n- Per gli appassionati di tecnologia: pile di tecnologia Diverse, progetti e TechTalks\n- Scelta gratuita di hardware: Disponibile anche per uso personale\n- PRODYNA Academy: Formazione e certificazioni, iniziative cloud, o un programma di formazione dell'architetto software vi aspetta\n- Lavoro di squadra: gerarchie piatte, team di progetto mutevoli e regolari eventi di team building\n- Tempo per te: 25 giorni di vacanza, orari di lavoro flessibili e lavoro remoto\n- Località: I nostri uffici a Basilea, Zurigo e Berna sono in posizione centrale e moderna\n- Gli appassionati di sport: sfide sportive interne, allenamenti con il nostro Health Manager, o bouldering dopo il lavoro\n- Hai fame? Frutta fresca e verdura vi aspettano ogni giorno\n- Rete internazionale: collaborazione con diversi paesi, culture e lingue\n- Siamo dove sei: la tua PRODYNA Home Base può essere a Basilea, Zurigo o Berna\n- Non abbastanza? Quindi fai parte del nostro scambio tecnologico, ispirati ai nostri giorni di esperienza, o vai a fare escursioni, sciare o navigare con noi.\nNon vediamo l'ora di accogliervi!",
-        "en": "Join PRODYNA, a leading Microsoft partner, and empower clients to build and operate advanced Azure environments. We specialize in implementing Azure Landing Zones with a 100% Terraform/Terragrunt approach, extending our blueprint with deep integrations into GitHub Enterprise Cloud/Azure DevOps and Azure DevBoxes. We're seeking an engineer to guide clients through effective cloud adoption based on the Cloud Adoption Framework (CAF).\nYour tasks\n- Advise customers on implementing advanced Azure Landing Zones in line with Cloud Adoption Framework (CAF) principles, including deep integrations with GitHub Enterprise Cloud and Azure DevOps.\n- Implement and customise Azure Landing Zones using our Terraform/Terragrunt blueprint, including advanced developer productivity features.\n- Guide customer teams in the adoption and effective use of Azure Landing Zones, including CI/CD pipelines and development environments, for streamlined cloud operations.\n- Design and implement automated infrastructure and operational workflows, ensuring scalability and security.\n- Provide expert guidance on Azure networking, security, monitoring, and development environment strategies.\n- Troubleshoot and resolve complex Azure infrastructure and operational issues to ensure high availability and performance.\nYour profile\n- Minimum of 3 years expertise in Azure infrastructure design and implementation, with a focus on cloud adoption best practices.\n- Proven experience in implementing and managing Azure Landing Zones, ideally with a strong understanding of Terraform/Terragrunt and CI/CD integrations.\n- Strong understanding of the Cloud Adoption Framework (CAF) and its principles for cloud governance and operations.\n- Experience with GitHub Enterprise Cloud/Azure DevOps integrations within Azure environments, including build agents and managed identities.\n- Excellent consulting and communication skills, with the ability to effectively guide and train client teams.\n- Solid understanding of Linux, networking, and security best practices within cloud environments.\n- Fluent German and very good English skills.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
-        "de": "Treten Sie PRODYNA, einem führenden Microsoft-Partner, bei und befähigen Sie Kunden, fortschrittliche Azure-Umgebungen zu erstellen und zu betreiben. Wir sind spezialisiert auf die Implementierung von Azure Landing Zones mit einem 100% Terraform/Terragrunt-Ansatz und erweitern unseren Blueprint um tiefe Integrationen in GitHub Enterprise Cloud/Azure DevOps und Azure DevBoxen. Wir suchen einen Ingenieur, der Kunden durch eine effektive Cloud-Adoption auf Basis des Cloud Adoption Framework (CAF) führt.\nIhre Aufgaben\n- Beratung der Kunden bei der Implementierung fortschrittlicher Azure Landing Zones im Einklang mit den Grundsätzen des Cloud Adoption Framework (CAF), einschließlich tiefer Integrationen mit GitHub Enterprise Cloud und Azure DevOps.\n- Implementieren und anpassen Sie Azure Landing Zones mit unserem Terraform/Terragrunt-Blueprint, einschließlich fortschrittlicher Entwicklerproduktivitätsfunktionen.\n- Leiten Sie Kundenteams bei der Einführung und effektiven Nutzung von Azure Landing Zones, einschließlich CI/CD-Pipelines und Entwicklungsumgebungen, für optimierte Cloud-Operationen.\n- Konzipieren und implementieren Sie automatisierte Infrastruktur und operative Workflows, um Skalierbarkeit und Sicherheit zu gewährleisten.\n- Bereitstellung fachkundiger Beratung zu Azure-Netzwerk-, Sicherheits-, Überwachungs- und Entwicklungsumfeldstrategien.\n- Beheben und Beheben komplexer Azure-Infrastruktur- und Betriebsprobleme, um eine hohe Verfügbarkeit und Leistung zu gewährleisten.\nDein Profil\n- Mindestens 3 Jahre Erfahrung im Design und der Implementierung von Azure-Infrastrukturen mit Schwerpunkt auf Best Practices für die Cloud-Adoption.\n- Bewährte Erfahrung in der Implementierung und Verwaltung von Azure Landing Zones, idealerweise mit einem starken Verständnis von Terraform/Terragrunt und CI/CD-Integrationen.\n- Starkes Verständnis des Cloud Adoption Framework (CAF) und seiner Prinzipien für Cloud Governance und Betrieb.\n- Erfahrung mit GitHub Enterprise Cloud/Azure DevOps-Integrationen in Azure-Umgebungen, einschließlich Build-Agenten und verwalteten Identitäten.\n- Hervorragende Beratungs- und Kommunikationsfähigkeiten mit der Fähigkeit, Kundenteams effektiv zu führen und zu schulen.\n- Solides Verständnis von Linux, Netzwerken und Sicherheits-Best Practices in Cloud-Umgebungen.\n- Fließendes Deutsch und sehr gute Englischkenntnisse.\nWarum PRODYNA\n- Für Tech-Enthusiasten: Vielfältige Technologie-Stacks, Projekte und TechTalks\n- Freie Wahl der Hardware: Auch für den persönlichen Gebrauch verfügbar\n- PRODYNA Academy: Schulungen und Zertifizierungen, Cloud-Initiativen oder ein Software-Architekten-Trainingsprogramm erwarten Sie\n- Teamwork: Flache Hierarchien, wechselnde Projektteams und regelmäßige Teambuilding-Events\n- Zeit für sich selbst: 25 Tage Urlaub, flexible Arbeitszeiten und Remote-Arbeit\n- Standorte: Unsere Büros in Basel, Zürich und Bern sind zentral gelegen und modern\n- Sportbegeisterte: Inhouse-Sportherausforderungen, Workouts mit unserem Health Manager oder Bouldern nach der Arbeit\n- Hunger? Frisches Obst und Gemüse erwarten Sie jeden Tag\n- Internationales Netzwerk: Zusammenarbeit mit verschiedenen Ländern, Kulturen und Sprachen\n- Wir sind da, wo Sie sind: Ihre PRODYNA Home Base kann in Basel, Zürich oder Bern sein\n- Noch nicht genug? Dann nehmen Sie an unserem Technologieaustausch teil, lassen Sie sich bei unseren Experience Days inspirieren oder gehen Sie mit uns Wandern, Skifahren oder Segeln.\nWir freuen uns, Sie begrüßen zu dürfen!",
-        "fr": "Rejoignez PRODYNA, un partenaire de premier plan de Microsoft, et autonomisez les clients à construire et à exploiter des environnements Azure avancés. Nous nous spécialisons dans la mise en œuvre des zones d'atterrissage Azure avec une approche 100% Terraform/Terragrunt, en étendant notre plan avec des intégrations profondes dans GitHub Enterprise Cloud/Azure DevOps et Azure DevBoxes. Nous recherchons un ingénieur pour guider les clients grâce à l'adoption efficace du Cloud Adoption Framework (CAF).\nVos tâches\n- Conseiller les clients sur la mise en œuvre de zones d'atterrissage avancées Azure conformément aux principes du Cadre d'adoption du Cloud (CAF), y compris les intégrations profondes avec GitHub Enterprise Cloud et Azure DevOps.\n- Implémenter et personnaliser les zones d'atterrissage Azure en utilisant notre plan Terraform/Terragrunt, y compris les fonctions de productivité avancées des développeurs.\n- Guider les équipes clientes dans l'adoption et l'utilisation efficace des zones d'atterrissage d'Azure, y compris les pipelines CI/CD et les environnements de développement, pour rationaliser les opérations en nuage.\n- Concevoir et mettre en œuvre une infrastructure automatisée et des flux de travail opérationnels, en assurant l'évolutivité et la sécurité.\n- Fournir des conseils d'experts sur les stratégies environnementales de mise en réseau, de sécurité, de surveillance et de développement d'Azure.\n- Dépanner et résoudre des problèmes complexes d'infrastructure et d'exploitation Azure afin d'assurer une disponibilité et des performances élevées.\nVotre profil\n- Minimum de 3 ans d'expertise dans la conception et la mise en œuvre d'infrastructures Azure, en mettant l'accent sur les meilleures pratiques en matière d'adoption du cloud.\n- Expérience éprouvée dans la mise en œuvre et la gestion des zones d'atterrissage d'Azure, idéalement avec une bonne compréhension des intégrations Terraform/Terragrunt et CI/CD.\n- Une bonne compréhension du Cadre d'adoption des nuages (CAF) et de ses principes de gouvernance et d'exploitation des nuages.\n- Expérience avec les intégrations GitHub Enterprise Cloud/Azure DevOps dans les environnements Azure, y compris les agents de construction et les identités gérées.\n- Excellentes compétences en conseil et en communication, avec la capacité de guider et de former efficacement les équipes clientes.\n- Compréhension solide des meilleures pratiques de Linux, de réseautage et de sécurité dans les environnements cloud.\n- Bonne maîtrise de l'allemand et de l'anglais.\nPourquoi PRODYNA\n- Pour les passionnés de technologie: piles, projets et TechTalks\n- Libre choix du matériel: également disponible pour un usage personnel\n- PRODYNA Academy: Formation et certifications, initiatives en nuage, ou un programme de formation d'architecte de logiciels vous attendent\n- Travail d'équipe: Hiérarchies plates, équipes de projet changeantes et réunions régulières de renforcement d'équipes\n- Temps pour vous : 25 jours de vacances, horaires de travail flexibles et travail à distance\n- Lieux: Nos bureaux à Bâle, Zurich et Berne sont situés au centre et modernes\n- Amateurs de sport : défis sportifs internes, séances d'entraînement avec notre responsable de la santé, ou bloctage après le travail\n- Faim ? Des fruits et légumes frais vous attendent tous les jours\n- Réseau international: Collaboration avec différents pays, cultures et langues\n- Nous sommes là où vous êtes: Votre base PRODYNA Home Base peut être à Bâle, Zurich, ou Berne\n- Pas encore assez ? Faites ensuite partie de notre échange technologique, inspirez-vous lors de nos journées d'expérience ou partez à la randonnée, au ski ou à la voile avec nous.\nNous sommes impatients de vous accueillir!"
-      },
-      "location": "Zurich",
-      "canton": "ZH",
-      "url": "https://www.prodyna.com/jobs/zurich-azure-platform-engineer",
-      "source": "PRODYNA (Schweiz) AG Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:55:32.869Z",
-      "addressLocality": "Zurich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zurich",
-      "category": "Ingegneria",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.prodyna.com/jobs/zurich-azure-platform-engineer",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
-        ],
-        "en": [
-          "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
-        ],
-        "de": [
-          "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
-        ],
-        "fr": [
-          "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T23:24:18.762Z",
-      "salaryMin": 79000,
-      "salaryMax": 116000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 116000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:55:32.869Z",
+      "validThrough": "2027-03-21T22:31:44.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -378,7 +292,7 @@
       "url": "https://www.prodyna.com/jobs/bern-azure-platform-engineer",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:55:32.868Z",
+      "crawledAt": "2026-12-25T22:31:44.646Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -430,17 +344,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:55:32.868Z",
+      "validThrough": "2027-03-21T22:31:44.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "prodyna-com-a45f86339173",
-      "slug": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-basel",
+      "id": "prodyna-com-cc525db203a9",
+      "slug": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-zurich",
       "slugByLocale": {
-        "it": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-basel",
-        "en": "azure-platform-engineer-all-genders-prodyna-schweiz-ag-basel",
-        "de": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-basel",
-        "fr": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-basel"
+        "it": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-zurich",
+        "en": "azure-platform-engineer-all-genders-prodyna-schweiz-ag-zurich",
+        "de": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-zurich",
+        "fr": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-zurich"
       },
       "company": "PRODYNA (Schweiz) AG",
       "companyKey": "prodyna-com",
@@ -459,18 +373,18 @@
         "de": "Treten Sie PRODYNA, einem führenden Microsoft-Partner, bei und befähigen Sie Kunden, fortschrittliche Azure-Umgebungen zu erstellen und zu betreiben. Wir sind spezialisiert auf die Implementierung von Azure Landing Zones mit einem 100% Terraform/Terragrunt-Ansatz und erweitern unseren Blueprint um tiefe Integrationen in GitHub Enterprise Cloud/Azure DevOps und Azure DevBoxen. Wir suchen einen Ingenieur, der Kunden durch eine effektive Cloud-Adoption auf Basis des Cloud Adoption Framework (CAF) führt.\nIhre Aufgaben\n- Beratung der Kunden bei der Implementierung fortschrittlicher Azure Landing Zones im Einklang mit den Grundsätzen des Cloud Adoption Framework (CAF), einschließlich tiefer Integrationen mit GitHub Enterprise Cloud und Azure DevOps.\n- Implementieren und anpassen Sie Azure Landing Zones mit unserem Terraform/Terragrunt-Blueprint, einschließlich fortschrittlicher Entwicklerproduktivitätsfunktionen.\n- Leiten Sie Kundenteams bei der Einführung und effektiven Nutzung von Azure Landing Zones, einschließlich CI/CD-Pipelines und Entwicklungsumgebungen, für optimierte Cloud-Operationen.\n- Konzipieren und implementieren Sie automatisierte Infrastruktur und operative Workflows, um Skalierbarkeit und Sicherheit zu gewährleisten.\n- Bereitstellung fachkundiger Beratung zu Azure-Netzwerk-, Sicherheits-, Überwachungs- und Entwicklungsumfeldstrategien.\n- Beheben und Beheben komplexer Azure-Infrastruktur- und Betriebsprobleme, um eine hohe Verfügbarkeit und Leistung zu gewährleisten.\nDein Profil\n- Mindestens 3 Jahre Erfahrung im Design und der Implementierung von Azure-Infrastrukturen mit Schwerpunkt auf Best Practices für die Cloud-Adoption.\n- Bewährte Erfahrung in der Implementierung und Verwaltung von Azure Landing Zones, idealerweise mit einem starken Verständnis von Terraform/Terragrunt und CI/CD-Integrationen.\n- Starkes Verständnis des Cloud Adoption Framework (CAF) und seiner Prinzipien für Cloud Governance und Betrieb.\n- Erfahrung mit GitHub Enterprise Cloud/Azure DevOps-Integrationen in Azure-Umgebungen, einschließlich Build-Agenten und verwalteten Identitäten.\n- Hervorragende Beratungs- und Kommunikationsfähigkeiten mit der Fähigkeit, Kundenteams effektiv zu führen und zu schulen.\n- Solides Verständnis von Linux, Netzwerken und Sicherheits-Best Practices in Cloud-Umgebungen.\n- Fließendes Deutsch und sehr gute Englischkenntnisse.\nWarum PRODYNA\n- Für Tech-Enthusiasten: Vielfältige Technologie-Stacks, Projekte und TechTalks\n- Freie Wahl der Hardware: Auch für den persönlichen Gebrauch verfügbar\n- PRODYNA Academy: Schulungen und Zertifizierungen, Cloud-Initiativen oder ein Software-Architekten-Trainingsprogramm erwarten Sie\n- Teamwork: Flache Hierarchien, wechselnde Projektteams und regelmäßige Teambuilding-Events\n- Zeit für sich selbst: 25 Tage Urlaub, flexible Arbeitszeiten und Remote-Arbeit\n- Standorte: Unsere Büros in Basel, Zürich und Bern sind zentral gelegen und modern\n- Sportbegeisterte: Inhouse-Sportherausforderungen, Workouts mit unserem Health Manager oder Bouldern nach der Arbeit\n- Hunger? Frisches Obst und Gemüse erwarten Sie jeden Tag\n- Internationales Netzwerk: Zusammenarbeit mit verschiedenen Ländern, Kulturen und Sprachen\n- Wir sind da, wo Sie sind: Ihre PRODYNA Home Base kann in Basel, Zürich oder Bern sein\n- Noch nicht genug? Dann nehmen Sie an unserem Technologieaustausch teil, lassen Sie sich bei unseren Experience Days inspirieren oder gehen Sie mit uns Wandern, Skifahren oder Segeln.\nWir freuen uns, Sie begrüßen zu dürfen!",
         "fr": "Rejoignez PRODYNA, un partenaire de premier plan de Microsoft, et autonomisez les clients à construire et à exploiter des environnements Azure avancés. Nous nous spécialisons dans la mise en œuvre des zones d'atterrissage Azure avec une approche 100% Terraform/Terragrunt, en étendant notre plan avec des intégrations profondes dans GitHub Enterprise Cloud/Azure DevOps et Azure DevBoxes. Nous recherchons un ingénieur pour guider les clients grâce à l'adoption efficace du Cloud Adoption Framework (CAF).\nVos tâches\n- Conseiller les clients sur la mise en œuvre de zones d'atterrissage avancées Azure conformément aux principes du Cadre d'adoption du Cloud (CAF), y compris les intégrations profondes avec GitHub Enterprise Cloud et Azure DevOps.\n- Implémenter et personnaliser les zones d'atterrissage Azure en utilisant notre plan Terraform/Terragrunt, y compris les fonctions de productivité avancées des développeurs.\n- Guider les équipes clientes dans l'adoption et l'utilisation efficace des zones d'atterrissage d'Azure, y compris les pipelines CI/CD et les environnements de développement, pour rationaliser les opérations en nuage.\n- Concevoir et mettre en œuvre une infrastructure automatisée et des flux de travail opérationnels, en assurant l'évolutivité et la sécurité.\n- Fournir des conseils d'experts sur les stratégies environnementales de mise en réseau, de sécurité, de surveillance et de développement d'Azure.\n- Dépanner et résoudre des problèmes complexes d'infrastructure et d'exploitation Azure afin d'assurer une disponibilité et des performances élevées.\nVotre profil\n- Minimum de 3 ans d'expertise dans la conception et la mise en œuvre d'infrastructures Azure, en mettant l'accent sur les meilleures pratiques en matière d'adoption du cloud.\n- Expérience éprouvée dans la mise en œuvre et la gestion des zones d'atterrissage d'Azure, idéalement avec une bonne compréhension des intégrations Terraform/Terragrunt et CI/CD.\n- Une bonne compréhension du Cadre d'adoption des nuages (CAF) et de ses principes de gouvernance et d'exploitation des nuages.\n- Expérience avec les intégrations GitHub Enterprise Cloud/Azure DevOps dans les environnements Azure, y compris les agents de construction et les identités gérées.\n- Excellentes compétences en conseil et en communication, avec la capacité de guider et de former efficacement les équipes clientes.\n- Compréhension solide des meilleures pratiques de Linux, de réseautage et de sécurité dans les environnements cloud.\n- Bonne maîtrise de l'allemand et de l'anglais.\nPourquoi PRODYNA\n- Pour les passionnés de technologie: piles, projets et TechTalks\n- Libre choix du matériel: également disponible pour un usage personnel\n- PRODYNA Academy: Formation et certifications, initiatives en nuage, ou un programme de formation d'architecte de logiciels vous attendent\n- Travail d'équipe: Hiérarchies plates, équipes de projet changeantes et réunions régulières de renforcement d'équipes\n- Temps pour vous : 25 jours de vacances, horaires de travail flexibles et travail à distance\n- Lieux: Nos bureaux à Bâle, Zurich et Berne sont situés au centre et modernes\n- Amateurs de sport : défis sportifs internes, séances d'entraînement avec notre responsable de la santé, ou bloctage après le travail\n- Faim ? Des fruits et légumes frais vous attendent tous les jours\n- Réseau international: Collaboration avec différents pays, cultures et langues\n- Nous sommes là où vous êtes: Votre base PRODYNA Home Base peut être à Bâle, Zurich, ou Berne\n- Pas encore assez ? Faites ensuite partie de notre échange technologique, inspirez-vous lors de nos journées d'expérience ou partez à la randonnée, au ski ou à la voile avec nous.\nNous sommes impatients de vous accueillir!"
       },
-      "location": "Basel",
-      "canton": "BS",
-      "url": "https://www.prodyna.com/jobs/basel-azure-platform-engineer",
+      "location": "Zurich",
+      "canton": "ZH",
+      "url": "https://www.prodyna.com/jobs/zurich-azure-platform-engineer",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:55:32.867Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
+      "crawledAt": "2026-12-25T22:31:44.646Z",
+      "addressLocality": "Zurich",
+      "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "4001",
-      "streetAddress": "Basel",
+      "postalCode": "8001",
+      "streetAddress": "Zurich",
       "category": "Ingegneria",
       "contract": "other",
       "employmentType": "OTHER",
@@ -481,42 +395,42 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://www.prodyna.com/jobs/basel-azure-platform-engineer",
+      "applyUrl": "https://www.prodyna.com/jobs/zurich-azure-platform-engineer",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+        "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+          "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
         ],
         "en": [
-          "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+          "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
         ],
         "de": [
-          "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+          "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
         ],
         "fr": [
-          "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+          "azure-platform-engineer-all-genders-zurich-prodyna-com-ch"
         ]
       },
-      "firstSeenAt": "2026-12-20T23:24:18.758Z",
-      "salaryMin": 70000,
-      "salaryMax": 102500,
+      "firstSeenAt": "2026-12-20T23:24:18.762Z",
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 102500,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:55:32.867Z",
+      "validThrough": "2027-03-21T22:31:44.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -550,7 +464,7 @@
       "url": "https://www.prodyna.com/jobs/cloud-architect-basel",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:55:32.866Z",
+      "crawledAt": "2026-12-25T22:31:44.645Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -602,7 +516,93 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:55:32.866Z",
+      "validThrough": "2027-03-21T22:31:44.645Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "prodyna-com-a45f86339173",
+      "slug": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-basel",
+      "slugByLocale": {
+        "it": "azure-platform-ingegnere-all-genders-prodyna-schweiz-ag-basel",
+        "en": "azure-platform-engineer-all-genders-prodyna-schweiz-ag-basel",
+        "de": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-basel",
+        "fr": "azure-platform-ingenieur-all-genders-prodyna-schweiz-ag-basel"
+      },
+      "company": "PRODYNA (Schweiz) AG",
+      "companyKey": "prodyna-com",
+      "companyDomain": "prodyna.com",
+      "title": "Azure Platform Engineer (all genders)",
+      "titleByLocale": {
+        "it": "Azure Platform Ingegnere (all genders)",
+        "en": "Azure Platform Engineer (all genders)",
+        "de": "Azure Platform Ingenieur (all genders)",
+        "fr": "Azure Platform Ingénieur (all genders)"
+      },
+      "description": "Join PRODYNA, a leading Microsoft partner, and empower clients to build and operate advanced Azure environments. We specialize in implementing Azure Landing Zones with a 100% Terraform/Terragrunt approach, extending our blueprint with deep integrations into GitHub Enterprise Cloud/Azure DevOps and Azure DevBoxes. We're seeking an engineer to guide clients through effective cloud adoption based on the Cloud Adoption Framework (CAF).\nYour tasks\n- Advise customers on implementing advanced Azure Landing Zones in line with Cloud Adoption Framework (CAF) principles, including deep integrations with GitHub Enterprise Cloud and Azure DevOps.\n- Implement and customise Azure Landing Zones using our Terraform/Terragrunt blueprint, including advanced developer productivity features.\n- Guide customer teams in the adoption and effective use of Azure Landing Zones, including CI/CD pipelines and development environments, for streamlined cloud operations.\n- Design and implement automated infrastructure and operational workflows, ensuring scalability and security.\n- Provide expert guidance on Azure networking, security, monitoring, and development environment strategies.\n- Troubleshoot and resolve complex Azure infrastructure and operational issues to ensure high availability and performance.\nYour profile\n- Minimum of 3 years expertise in Azure infrastructure design and implementation, with a focus on cloud adoption best practices.\n- Proven experience in implementing and managing Azure Landing Zones, ideally with a strong understanding of Terraform/Terragrunt and CI/CD integrations.\n- Strong understanding of the Cloud Adoption Framework (CAF) and its principles for cloud governance and operations.\n- Experience with GitHub Enterprise Cloud/Azure DevOps integrations within Azure environments, including build agents and managed identities.\n- Excellent consulting and communication skills, with the ability to effectively guide and train client teams.\n- Solid understanding of Linux, networking, and security best practices within cloud environments.\n- Fluent German and very good English skills.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
+      "descriptionByLocale": {
+        "it": "Unisciti a PRODYNA, un partner Microsoft leader, e consente ai client di costruire e gestire ambienti Azure avanzati. Siamo specializzati nell'implementazione di Azure Landing Zones con un approccio Terraform/Terragrunt al 100%, estendendo il nostro progetto con profonde integrazioni in GitHub Enterprise Cloud/Azure DevOps e Azure DevBoxes. Stiamo cercando un ingegnere per guidare i clienti attraverso un'efficace adozione cloud basata sul Cloud Adoption Framework (CAF).\nI tuoi compiti\n- Consiglia ai clienti di implementare le zone di atterraggio avanzate Azure in linea con i principi di Cloud Adoption Framework (CAF), comprese le integrazioni profonde con GitHub Enterprise Cloud e Azure DevOps.\n- Implementare e personalizzare Azure Landing Zones utilizzando il nostro modello Terraform/Terragrunt, comprese le funzionalità avanzate di produttività dello sviluppatore.\n- Guida i team dei clienti nell'adozione e nell'utilizzo efficace di Azure Landing Zones, comprese le tubazioni CI/CD e gli ambienti di sviluppo, per operazioni di cloud semplificate.\n- Progettare e implementare infrastrutture automatizzate e flussi di lavoro operativi, garantendo scalabilità e sicurezza.\n- Fornire una guida esperta sulle strategie ambientali Azure in rete, sicurezza, monitoraggio e sviluppo.\n- Risoluzione dei problemi e risoluzione di complesse infrastrutture Azure e problemi operativi per garantire elevata disponibilità e prestazioni.\nIl tuo profilo\n- Minimo 3 anni di esperienza nella progettazione e nell'implementazione delle infrastrutture Azure, con un focus sulle migliori pratiche per l'adozione del cloud.\n- Esperienza dimostrata nell'attuazione e nella gestione delle zone di atterraggio Azure, idealmente con una forte comprensione delle integrazioni Terraform/Terragrunt e CI/CD.\n- Forte comprensione del Cloud Adoption Framework (CAF) e dei suoi principi per la governance e le operazioni del cloud.\n- Esperienza con GitHub Enterprise Cloud/Azure DevOps integrazioni all'interno di ambienti Azure, tra cui agenti di costruzione e identità gestite.\n- Ottima capacità di consulenza e comunicazione, con la capacità di guidare efficacemente e formare i team dei clienti.\n- Solida comprensione delle migliori pratiche di Linux, networking e sicurezza in ambienti cloud.\n- Tedesco fluido e molto buone abilità inglesi.\nPerché PRODYNA\n- Per gli appassionati di tecnologia: pile di tecnologia Diverse, progetti e TechTalks\n- Scelta gratuita di hardware: Disponibile anche per uso personale\n- PRODYNA Academy: Formazione e certificazioni, iniziative cloud, o un programma di formazione dell'architetto software vi aspetta\n- Lavoro di squadra: gerarchie piatte, team di progetto mutevoli e regolari eventi di team building\n- Tempo per te: 25 giorni di vacanza, orari di lavoro flessibili e lavoro remoto\n- Località: I nostri uffici a Basilea, Zurigo e Berna sono in posizione centrale e moderna\n- Gli appassionati di sport: sfide sportive interne, allenamenti con il nostro Health Manager, o bouldering dopo il lavoro\n- Hai fame? Frutta fresca e verdura vi aspettano ogni giorno\n- Rete internazionale: collaborazione con diversi paesi, culture e lingue\n- Siamo dove sei: la tua PRODYNA Home Base può essere a Basilea, Zurigo o Berna\n- Non abbastanza? Quindi fai parte del nostro scambio tecnologico, ispirati ai nostri giorni di esperienza, o vai a fare escursioni, sciare o navigare con noi.\nNon vediamo l'ora di accogliervi!",
+        "en": "Join PRODYNA, a leading Microsoft partner, and empower clients to build and operate advanced Azure environments. We specialize in implementing Azure Landing Zones with a 100% Terraform/Terragrunt approach, extending our blueprint with deep integrations into GitHub Enterprise Cloud/Azure DevOps and Azure DevBoxes. We're seeking an engineer to guide clients through effective cloud adoption based on the Cloud Adoption Framework (CAF).\nYour tasks\n- Advise customers on implementing advanced Azure Landing Zones in line with Cloud Adoption Framework (CAF) principles, including deep integrations with GitHub Enterprise Cloud and Azure DevOps.\n- Implement and customise Azure Landing Zones using our Terraform/Terragrunt blueprint, including advanced developer productivity features.\n- Guide customer teams in the adoption and effective use of Azure Landing Zones, including CI/CD pipelines and development environments, for streamlined cloud operations.\n- Design and implement automated infrastructure and operational workflows, ensuring scalability and security.\n- Provide expert guidance on Azure networking, security, monitoring, and development environment strategies.\n- Troubleshoot and resolve complex Azure infrastructure and operational issues to ensure high availability and performance.\nYour profile\n- Minimum of 3 years expertise in Azure infrastructure design and implementation, with a focus on cloud adoption best practices.\n- Proven experience in implementing and managing Azure Landing Zones, ideally with a strong understanding of Terraform/Terragrunt and CI/CD integrations.\n- Strong understanding of the Cloud Adoption Framework (CAF) and its principles for cloud governance and operations.\n- Experience with GitHub Enterprise Cloud/Azure DevOps integrations within Azure environments, including build agents and managed identities.\n- Excellent consulting and communication skills, with the ability to effectively guide and train client teams.\n- Solid understanding of Linux, networking, and security best practices within cloud environments.\n- Fluent German and very good English skills.\nWhy PRODYNA\n- For Tech Enthusiasts: Diverse technology stacks, projects, and TechTalks\n- Free choice of hardware: Also available for personal use\n- PRODYNA Academy: Training and certifications, cloud initiatives, or a software architect training program await you\n- Teamwork: Flat hierarchies, changing project teams, and regular team-building events\n- Time for yourself: 25 days of vacation, flexible working hours, and remote work\n- Locations: Our offices in Basel, Zurich, and Bern are centrally located and modern\n- Sports enthusiasts: In-house sports challenges, workouts with our Health Manager, or bouldering after work\n- Hungry? Fresh fruits and vegetables await you every day\n- International network: Collaboration with different countries, cultures, and languages\n- We are where you are: Your PRODYNA Home Base can be in Basel, Zurich, or Bern\n- Not enough yet? Then be part of our technology exchange, get inspired at our Experience Days, or go hiking, skiing, or sailing with us.\nWe look forward to welcoming you!",
+        "de": "Treten Sie PRODYNA, einem führenden Microsoft-Partner, bei und befähigen Sie Kunden, fortschrittliche Azure-Umgebungen zu erstellen und zu betreiben. Wir sind spezialisiert auf die Implementierung von Azure Landing Zones mit einem 100% Terraform/Terragrunt-Ansatz und erweitern unseren Blueprint um tiefe Integrationen in GitHub Enterprise Cloud/Azure DevOps und Azure DevBoxen. Wir suchen einen Ingenieur, der Kunden durch eine effektive Cloud-Adoption auf Basis des Cloud Adoption Framework (CAF) führt.\nIhre Aufgaben\n- Beratung der Kunden bei der Implementierung fortschrittlicher Azure Landing Zones im Einklang mit den Grundsätzen des Cloud Adoption Framework (CAF), einschließlich tiefer Integrationen mit GitHub Enterprise Cloud und Azure DevOps.\n- Implementieren und anpassen Sie Azure Landing Zones mit unserem Terraform/Terragrunt-Blueprint, einschließlich fortschrittlicher Entwicklerproduktivitätsfunktionen.\n- Leiten Sie Kundenteams bei der Einführung und effektiven Nutzung von Azure Landing Zones, einschließlich CI/CD-Pipelines und Entwicklungsumgebungen, für optimierte Cloud-Operationen.\n- Konzipieren und implementieren Sie automatisierte Infrastruktur und operative Workflows, um Skalierbarkeit und Sicherheit zu gewährleisten.\n- Bereitstellung fachkundiger Beratung zu Azure-Netzwerk-, Sicherheits-, Überwachungs- und Entwicklungsumfeldstrategien.\n- Beheben und Beheben komplexer Azure-Infrastruktur- und Betriebsprobleme, um eine hohe Verfügbarkeit und Leistung zu gewährleisten.\nDein Profil\n- Mindestens 3 Jahre Erfahrung im Design und der Implementierung von Azure-Infrastrukturen mit Schwerpunkt auf Best Practices für die Cloud-Adoption.\n- Bewährte Erfahrung in der Implementierung und Verwaltung von Azure Landing Zones, idealerweise mit einem starken Verständnis von Terraform/Terragrunt und CI/CD-Integrationen.\n- Starkes Verständnis des Cloud Adoption Framework (CAF) und seiner Prinzipien für Cloud Governance und Betrieb.\n- Erfahrung mit GitHub Enterprise Cloud/Azure DevOps-Integrationen in Azure-Umgebungen, einschließlich Build-Agenten und verwalteten Identitäten.\n- Hervorragende Beratungs- und Kommunikationsfähigkeiten mit der Fähigkeit, Kundenteams effektiv zu führen und zu schulen.\n- Solides Verständnis von Linux, Netzwerken und Sicherheits-Best Practices in Cloud-Umgebungen.\n- Fließendes Deutsch und sehr gute Englischkenntnisse.\nWarum PRODYNA\n- Für Tech-Enthusiasten: Vielfältige Technologie-Stacks, Projekte und TechTalks\n- Freie Wahl der Hardware: Auch für den persönlichen Gebrauch verfügbar\n- PRODYNA Academy: Schulungen und Zertifizierungen, Cloud-Initiativen oder ein Software-Architekten-Trainingsprogramm erwarten Sie\n- Teamwork: Flache Hierarchien, wechselnde Projektteams und regelmäßige Teambuilding-Events\n- Zeit für sich selbst: 25 Tage Urlaub, flexible Arbeitszeiten und Remote-Arbeit\n- Standorte: Unsere Büros in Basel, Zürich und Bern sind zentral gelegen und modern\n- Sportbegeisterte: Inhouse-Sportherausforderungen, Workouts mit unserem Health Manager oder Bouldern nach der Arbeit\n- Hunger? Frisches Obst und Gemüse erwarten Sie jeden Tag\n- Internationales Netzwerk: Zusammenarbeit mit verschiedenen Ländern, Kulturen und Sprachen\n- Wir sind da, wo Sie sind: Ihre PRODYNA Home Base kann in Basel, Zürich oder Bern sein\n- Noch nicht genug? Dann nehmen Sie an unserem Technologieaustausch teil, lassen Sie sich bei unseren Experience Days inspirieren oder gehen Sie mit uns Wandern, Skifahren oder Segeln.\nWir freuen uns, Sie begrüßen zu dürfen!",
+        "fr": "Rejoignez PRODYNA, un partenaire de premier plan de Microsoft, et autonomisez les clients à construire et à exploiter des environnements Azure avancés. Nous nous spécialisons dans la mise en œuvre des zones d'atterrissage Azure avec une approche 100% Terraform/Terragrunt, en étendant notre plan avec des intégrations profondes dans GitHub Enterprise Cloud/Azure DevOps et Azure DevBoxes. Nous recherchons un ingénieur pour guider les clients grâce à l'adoption efficace du Cloud Adoption Framework (CAF).\nVos tâches\n- Conseiller les clients sur la mise en œuvre de zones d'atterrissage avancées Azure conformément aux principes du Cadre d'adoption du Cloud (CAF), y compris les intégrations profondes avec GitHub Enterprise Cloud et Azure DevOps.\n- Implémenter et personnaliser les zones d'atterrissage Azure en utilisant notre plan Terraform/Terragrunt, y compris les fonctions de productivité avancées des développeurs.\n- Guider les équipes clientes dans l'adoption et l'utilisation efficace des zones d'atterrissage d'Azure, y compris les pipelines CI/CD et les environnements de développement, pour rationaliser les opérations en nuage.\n- Concevoir et mettre en œuvre une infrastructure automatisée et des flux de travail opérationnels, en assurant l'évolutivité et la sécurité.\n- Fournir des conseils d'experts sur les stratégies environnementales de mise en réseau, de sécurité, de surveillance et de développement d'Azure.\n- Dépanner et résoudre des problèmes complexes d'infrastructure et d'exploitation Azure afin d'assurer une disponibilité et des performances élevées.\nVotre profil\n- Minimum de 3 ans d'expertise dans la conception et la mise en œuvre d'infrastructures Azure, en mettant l'accent sur les meilleures pratiques en matière d'adoption du cloud.\n- Expérience éprouvée dans la mise en œuvre et la gestion des zones d'atterrissage d'Azure, idéalement avec une bonne compréhension des intégrations Terraform/Terragrunt et CI/CD.\n- Une bonne compréhension du Cadre d'adoption des nuages (CAF) et de ses principes de gouvernance et d'exploitation des nuages.\n- Expérience avec les intégrations GitHub Enterprise Cloud/Azure DevOps dans les environnements Azure, y compris les agents de construction et les identités gérées.\n- Excellentes compétences en conseil et en communication, avec la capacité de guider et de former efficacement les équipes clientes.\n- Compréhension solide des meilleures pratiques de Linux, de réseautage et de sécurité dans les environnements cloud.\n- Bonne maîtrise de l'allemand et de l'anglais.\nPourquoi PRODYNA\n- Pour les passionnés de technologie: piles, projets et TechTalks\n- Libre choix du matériel: également disponible pour un usage personnel\n- PRODYNA Academy: Formation et certifications, initiatives en nuage, ou un programme de formation d'architecte de logiciels vous attendent\n- Travail d'équipe: Hiérarchies plates, équipes de projet changeantes et réunions régulières de renforcement d'équipes\n- Temps pour vous : 25 jours de vacances, horaires de travail flexibles et travail à distance\n- Lieux: Nos bureaux à Bâle, Zurich et Berne sont situés au centre et modernes\n- Amateurs de sport : défis sportifs internes, séances d'entraînement avec notre responsable de la santé, ou bloctage après le travail\n- Faim ? Des fruits et légumes frais vous attendent tous les jours\n- Réseau international: Collaboration avec différents pays, cultures et langues\n- Nous sommes là où vous êtes: Votre base PRODYNA Home Base peut être à Bâle, Zurich, ou Berne\n- Pas encore assez ? Faites ensuite partie de notre échange technologique, inspirez-vous lors de nos journées d'expérience ou partez à la randonnée, au ski ou à la voile avec nous.\nNous sommes impatients de vous accueillir!"
+      },
+      "location": "Basel",
+      "canton": "BS",
+      "url": "https://www.prodyna.com/jobs/basel-azure-platform-engineer",
+      "source": "PRODYNA (Schweiz) AG Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-25T22:31:44.645Z",
+      "addressLocality": "Basel",
+      "addressRegion": "BS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4001",
+      "streetAddress": "Basel",
+      "category": "Ingegneria",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.prodyna.com/jobs/basel-azure-platform-engineer",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+        ],
+        "en": [
+          "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+        ],
+        "de": [
+          "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+        ],
+        "fr": [
+          "azure-platform-engineer-all-genders-basel-prodyna-com-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T23:24:18.758Z",
+      "salaryMin": 70000,
+      "salaryMax": 102500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70000,
+          "maxValue": 102500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-21T22:31:44.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -636,7 +636,7 @@
       "url": "https://www.prodyna.com/jobs/cloud-architect-zurich",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:55:32.865Z",
+      "crawledAt": "2026-12-25T22:31:44.643Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -688,7 +688,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:55:32.865Z",
+      "validThrough": "2027-03-21T22:31:44.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -722,7 +722,7 @@
       "url": "https://www.prodyna.com/jobs/cloud-architect-bern",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:55:32.863Z",
+      "crawledAt": "2026-12-25T22:31:44.642Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -774,7 +774,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:55:32.863Z",
+      "validThrough": "2027-03-21T22:31:44.642Z",
       "validThroughSource": "last-observed-window"
     }
   ]

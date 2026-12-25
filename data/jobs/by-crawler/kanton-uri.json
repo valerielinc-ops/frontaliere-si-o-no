@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kanton-uri",
-  "assembledAt": "2026-12-24T22:02:08.888Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T22:15:48.066Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "kanton-uri-4909",
@@ -19,7 +19,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:56.584Z",
+      "crawledAt": "2026-12-25T22:15:35.482Z",
       "title": "Disponentin / Disponent Einsatzzentrale 80 - 100 %",
       "titleByLocale": {
         "it": "Centro operativo 80 - 100%",
@@ -95,7 +95,7 @@
       },
       "streetAddress": "Flüelen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:56.584Z",
+      "validThrough": "2027-03-24T22:15:35.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:55.055Z",
+      "crawledAt": "2026-12-25T22:15:34.035Z",
       "title": "Fachspezialist/in KI (Künstliche Intelligenz)",
       "titleByLocale": {
         "it": "Specialista in AI (Intelligenza Artificiale)",
@@ -154,6 +154,9 @@
       "postingDateSource": "unknown",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c"
@@ -165,9 +168,6 @@
           "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c"
         ]
       },
-      "previousSlugs": [
-        "fachspezialist-in-ki-kunstliche-intelligenz-kanton-uri-altdorf-edcbd88c"
-      ],
       "firstSeenAt": "2026-12-24T10:36:55.229Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -184,7 +184,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:55.055Z",
+      "validThrough": "2027-03-24T22:15:34.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:53.566Z",
+      "crawledAt": "2026-12-25T22:15:32.498Z",
       "title": "Schulpsychologin/Schulpsychologe",
       "titleByLocale": {
         "it": "psicologo scolastico / psicologo scolastico",
@@ -243,6 +243,9 @@
       "postingDateSource": "unknown",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332"
@@ -254,9 +257,6 @@
           "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332"
         ]
       },
-      "previousSlugs": [
-        "schulpsychologin-schulpsychologe-kanton-uri-altdorf-f9ebe332"
-      ],
       "firstSeenAt": "2026-12-24T10:36:53.734Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -273,7 +273,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:53.566Z",
+      "validThrough": "2027-03-24T22:15:32.498Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +292,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:52.055Z",
+      "crawledAt": "2026-12-25T22:15:31.074Z",
       "title": "Ermittlerin / Ermittler der Kriminalpolizei, Schwerpunkt Wirtschaftskriminalität 80 - 100 %",
       "titleByLocale": {
         "it": "Investigatore / Investigatore della polizia criminale, concentrarsi sul crimine economico 80 - 100%",
@@ -332,6 +332,9 @@
       "postingDateSource": "unknown",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550"
@@ -343,9 +346,6 @@
           "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550"
         ]
       },
-      "previousSlugs": [
-        "ermittlerin-ermittler-der-kriminalpolizei-schwerpunkt-wirtschaftskriminalitat-80-100-1c3d7550"
-      ],
       "firstSeenAt": "2026-12-24T10:36:52.230Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -362,7 +362,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:52.055Z",
+      "validThrough": "2027-03-24T22:15:31.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -381,7 +381,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:50.636Z",
+      "crawledAt": "2026-12-25T22:15:29.553Z",
       "title": "Ermittlerin / Ermittler der Kriminalpolizei 80 - 100 %",
       "titleByLocale": {
         "it": "Investigatore / Investigatore della polizia criminale 80 - 100%",
@@ -421,6 +421,9 @@
       "postingDateSource": "unknown",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7"
@@ -432,9 +435,6 @@
           "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7"
         ]
       },
-      "previousSlugs": [
-        "ermittlerin-ermittler-der-kriminalpolizei-80-100-kanton-uri-altdorf-7a1a26d7"
-      ],
       "firstSeenAt": "2026-12-24T10:36:50.730Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -451,7 +451,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:50.636Z",
+      "validThrough": "2027-03-24T22:15:29.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -470,7 +470,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:49.089Z",
+      "crawledAt": "2026-12-25T22:15:28.035Z",
       "title": "kaufmännische Sachbearbeiterin / kaufmännischer Sachbearbeiter (80 - 100 %)",
       "titleByLocale": {
         "it": "Circolo commerciale (80 - 100 %)",
@@ -511,6 +511,9 @@
       "validThrough": "2027-01-15T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8"
@@ -522,9 +525,6 @@
           "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8"
         ]
       },
-      "previousSlugs": [
-        "kaufmannische-sachbearbeiterin-kaufmannischer-sachbearbeiter-80-100-kanton-uri-altdorf-54a30fe8"
-      ],
       "firstSeenAt": "2026-12-24T10:36:49.332Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -559,7 +559,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:47.589Z",
+      "crawledAt": "2026-12-25T22:15:26.537Z",
       "title": "Polizistin / Polizist 80 - 100 %",
       "titleByLocale": {
         "it": "Polizia / Polizia 80 - 100%",
@@ -598,6 +598,9 @@
       "postingDateSource": "unknown",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1"
@@ -609,9 +612,6 @@
           "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1"
         ]
       },
-      "previousSlugs": [
-        "polizistin-polizist-80-100-kanton-uri-altdorf-aa4455e1"
-      ],
       "firstSeenAt": "2026-12-24T10:36:47.848Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -628,7 +628,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:47.589Z",
+      "validThrough": "2027-03-24T22:15:26.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -647,7 +647,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:46.015Z",
+      "crawledAt": "2026-12-25T22:15:25.057Z",
       "title": "Berufsbeiständin/Berufsbeistand (80 %)",
       "titleByLocale": {
         "it": "Assistente professionale (80 %)",
@@ -686,6 +686,9 @@
       "postingDateSource": "unknown",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c"
@@ -697,9 +700,6 @@
           "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c"
         ]
       },
-      "previousSlugs": [
-        "berufsbeistandin-berufsbeistand-80-kanton-uri-altdorf-f9a7bc8c"
-      ],
       "firstSeenAt": "2026-12-24T10:36:46.257Z",
       "salaryMin": 60800,
       "salaryMax": 98000,
@@ -716,7 +716,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:46.015Z",
+      "validThrough": "2027-03-24T22:15:25.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -735,7 +735,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:44.507Z",
+      "crawledAt": "2026-12-25T22:15:23.543Z",
       "title": "Revisionsassistent/-in juristische Personen (befristetes 40 - 50 % Pensum)",
       "titleByLocale": {
         "it": "Assistente alla revisione contabile per entità giuridiche (carico di lavoro temporaneo 40 - 50%)",
@@ -774,6 +774,9 @@
       "postingDateSource": "unknown",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0"
@@ -785,9 +788,6 @@
           "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0"
         ]
       },
-      "previousSlugs": [
-        "revisionsassistent-in-juristische-personen-befristetes-40-50-pensum-kanton-uri-altdorf-303c90d0"
-      ],
       "firstSeenAt": "2026-12-24T10:36:44.804Z",
       "salaryMin": 38000,
       "salaryMax": 61300,
@@ -804,7 +804,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:01:44.507Z",
+      "validThrough": "2027-02-07T22:15:23.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -823,7 +823,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:43.047Z",
+      "crawledAt": "2026-12-25T22:15:21.982Z",
       "title": "Projektleiterin/Projektleiter Gewässerschutz und Entwässerung (80 - 90 %)",
       "titleByLocale": {
         "it": "Project Manager Protezione e Drenaggio delle Acque (80 - 90%)",
@@ -899,7 +899,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:43.047Z",
+      "validThrough": "2027-03-24T22:15:21.982Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -918,7 +918,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:41.598Z",
+      "crawledAt": "2026-12-25T22:15:20.559Z",
       "title": "Sachbearbeiterin / Sachbearbeiter Migrationsrecht (70 %)",
       "titleByLocale": {
         "it": "Diritto di migrazione del personale (70%)",
@@ -959,6 +959,9 @@
       "validThrough": "2026-12-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441"
@@ -970,9 +973,6 @@
           "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiterin-sachbearbeiter-migrationsrecht-70-kanton-uri-altdorf-96870441"
-      ],
       "firstSeenAt": "2026-12-24T10:36:41.861Z",
       "salaryMin": 53200,
       "salaryMax": 85800,
@@ -1007,7 +1007,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:40.177Z",
+      "crawledAt": "2026-12-25T22:15:19.038Z",
       "title": "Schulpsychologin/Schulpsychologe (Stellvertretung)",
       "titleByLocale": {
         "it": "psicologo scolastico (deputy)",
@@ -1047,6 +1047,9 @@
       "postingDateSource": "unknown",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178"
@@ -1058,9 +1061,6 @@
           "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178"
         ]
       },
-      "previousSlugs": [
-        "schulpsychologin-schulpsychologe-stellvertretung-kanton-uri-altdorf-c06f4178"
-      ],
       "firstSeenAt": "2026-12-24T10:36:40.229Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -1077,7 +1077,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:40.177Z",
+      "validThrough": "2027-03-24T22:15:19.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1096,7 +1096,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:38.587Z",
+      "crawledAt": "2026-12-25T22:15:17.524Z",
       "title": "Fachperson Mandats- und Rechnungsprüfung (40 - 100 %, idealerweise im Jobsharing)",
       "titleByLocale": {
         "it": "Specialista nella revisione di mandati e fatture (40 - 100%, idealmente in job sharing)",
@@ -1173,7 +1173,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:38.587Z",
+      "validThrough": "2027-03-24T22:15:17.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1192,7 +1192,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:37.068Z",
+      "crawledAt": "2026-12-25T22:15:16.029Z",
       "title": "Juristin/Jurist (50 - 70 %)",
       "titleByLocale": {
         "it": "Avvocato/avvocato (50 - 70 %)",
@@ -1232,6 +1232,9 @@
       "postingDateSource": "unknown",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83"
@@ -1243,9 +1246,6 @@
           "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83"
         ]
       },
-      "previousSlugs": [
-        "juristin-jurist-50-70-kanton-uri-altdorf-68f89a83"
-      ],
       "firstSeenAt": "2026-12-24T10:36:37.320Z",
       "salaryMin": 53200,
       "salaryMax": 85800,
@@ -1262,7 +1262,7 @@
       },
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:01:37.068Z",
+      "validThrough": "2027-03-24T22:15:16.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1281,7 +1281,7 @@
       "companyDomain": "ur.ch",
       "source": "Kanton Uri (www.ur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:35.728Z",
+      "crawledAt": "2026-12-25T22:15:14.656Z",
       "title": "Raumpflegerin / Raumpfleger am Stützpunkt Göschenen (im Stundenlohn)",
       "titleByLocale": {
         "it": "Infermiere in camera / infermiere in camera alla base Göschenen (in salari orari)",
@@ -1318,6 +1318,9 @@
       "validThrough": "2026-12-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e"
@@ -1329,9 +1332,6 @@
           "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e"
         ]
       },
-      "previousSlugs": [
-        "raumpflegerin-raumpfleger-am-stutzpunkt-goschenen-im-stundenlohn-kanton-uri-goschenen-2105fa3e"
-      ],
       "firstSeenAt": "2026-12-24T10:36:35.895Z",
       "salaryMin": 76000,
       "salaryMax": 122500,

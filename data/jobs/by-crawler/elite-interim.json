@@ -1,7 +1,7 @@
 {
   "crawlerKey": "elite-interim",
-  "assembledAt": "2026-12-24T09:56:36.740Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T21:17:21.149Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "elite-interim-3587",
@@ -35,7 +35,7 @@
       "applyUrl": "https://eliteinterim.ch/installateur-electricien-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:56:34.027Z",
+      "crawledAt": "2026-12-25T21:17:12.295Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:56:34.027Z",
+      "validThrough": "2027-02-15T21:17:12.295Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "applyUrl": "https://eliteinterim.ch/electricien-de-montage-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:56:34.027Z",
+      "crawledAt": "2026-12-25T21:17:12.295Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:56:34.027Z",
+      "validThrough": "2027-02-15T21:17:12.295Z",
       "validThroughSource": "last-observed-window"
     }
   ]

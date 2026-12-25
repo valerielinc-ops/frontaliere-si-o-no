@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-25T10:36:16.915Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-25T22:32:25.933Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "nord-anglia-d72a0f43e761",
@@ -34,7 +34,7 @@
       "url": "https://careers.nordanglia.com/job/Aubonne-After-School-Care-Assistant/1461698833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.245Z",
+      "crawledAt": "2026-12-25T22:32:14.771Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -81,7 +81,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:36:05.245Z",
+      "validThrough": "2027-03-02T22:32:14.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Infirmier-%C3%A8re-scolaire-80/1462049933/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:36:05.237Z",
+      "crawledAt": "2026-12-25T22:32:14.769Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -165,7 +165,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:36:05.237Z",
+      "validThrough": "2027-03-02T22:32:14.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://careers.nordanglia.com/job/Aubonne-Learning-Support-Assistants/1079699301/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.229Z",
+      "crawledAt": "2026-12-25T22:32:14.768Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -246,7 +246,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:36:05.229Z",
+      "validThrough": "2027-01-24T22:32:14.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-MoniteursMonitrices-SkiSnowboard/1443646733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:36:05.221Z",
+      "crawledAt": "2026-12-25T22:32:14.767Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -327,7 +327,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:36:05.221Z",
+      "validThrough": "2027-01-24T22:32:14.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -361,7 +361,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-IT-Service-Technician-80/1462981833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.213Z",
+      "crawledAt": "2026-12-25T22:32:14.764Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -411,7 +411,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:36:05.213Z",
+      "validThrough": "2027-03-21T22:32:14.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -445,7 +445,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Summer-Leadership-Camp-Internship-6-months/1029039901/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.198Z",
+      "crawledAt": "2026-12-25T22:32:14.762Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -495,7 +495,91 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:36:05.198Z",
+      "validThrough": "2027-03-03T22:32:14.762Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "nord-anglia-9e800df5a8b0",
+      "slug": "insegnanti-primario-nord-anglia-education-switzerland-pully",
+      "slugByLocale": {
+        "it": "insegnanti-primario-nord-anglia-education-switzerland-pully",
+        "en": "teachers-primary-nord-anglia-pully",
+        "de": "lehrer-primary-nord-anglia-education-switzerland-pully",
+        "fr": "enseignants-nord-anglia-education-switzerland-pully"
+      },
+      "company": "Nord Anglia Education Switzerland",
+      "companyKey": "nord-anglia",
+      "companyDomain": "nordangliaeducation.com",
+      "title": "Teachers Primary",
+      "titleByLocale": {
+        "it": "Insegnanti Primario",
+        "en": "Teachers Primary",
+        "de": "Lehrer Primary",
+        "fr": "Enseignants"
+      },
+      "description": "WHO WE ARE ?\n\nCollège Champittet, a school of reference in the Lake Geneva region since 1903, offers excellent education to generations of Swiss and foreign students. Its unique spirit revolves around academic performance, multilingualism and values such as respect and trust. The school is part of the Nord Anglia Education family, the world's leading premium schools’ organisation with 89 schools in 32 countries. In this dynamic environment, both local and international, we invite you to join our team.\n\nMAIN RESPONSIBILITIES\n\n• Create a quality teaching environment conducive to learning, fostering learner agency and implementing the principles of positive discipline\n\n• Act as a coach by setting learning objectives that are challenging, inspiring and motivating, within the Collège philosophy\n\n• Adapt teaching to the strengths and needs of each pupil, including those with high ability or with special educational needs\n\n• Communicate effectively and regularly with parents about their children’s achievements and learning\n\n• Give students regular feedback, both orally and through accurate rating\n\nPROFILE AND COMPETENCES\n\n• Bachelor ’s degree\n\n• PGCE or equivalent\n\n• Proven track record of excellence in teaching with at least five years’ experience, ideally in an international environment\n\n• Native English speaker with fluent French\n\n• Valid Swiss work permit and clean criminal records",
+      "descriptionByLocale": {
+        "it": "Chi siamo? Collège Champittet, una scuola di riferimento nella regione del lago di Ginevra dal 1903, offre un'ottima educazione a generazioni di studenti svizzeri e stranieri. Il suo spirito unico ruota intorno alle prestazioni accademiche, al multilinguismo e ai valori come il rispetto e la fiducia. La scuola fa parte della famiglia Nord Anglia Education, l’organizzazione leader mondiale delle scuole premium con 89 scuole in 32 paesi. In questo ambiente dinamico, sia locale che internazionale, vi invitiamo a unirsi al nostro team. RISPOSTE PRINCIPALI\n• Creare un ambiente di insegnamento di qualità favorevole all'apprendimento, alla promozione dell'agenzia di apprendimento e all'attuazione dei principi della disciplina positiva\n• Agire come allenatore impostando obiettivi di apprendimento che sono impegnativi, ispiranti e motivanti, all'interno della filosofia Collège\n• Adapt l'insegnamento ai punti di forza e alle esigenze di ogni allievo, compresi quelli con alta capacità o con bisogni educativi speciali\n• Comunicare efficacemente e regolarmente con i genitori circa i risultati dei loro figli e imparare\n• Dare agli studenti un feedback regolare, sia per via orale e con una valutazione accurata PROFILE E COMPETENZE\n• Corso di laurea\n• PGCE o equivalente\n• Provato record di eccellenza nell’insegnamento con almeno cinque anni di esperienza, idealmente in un ambiente internazionale\n• Altoparlante inglese nativo con francese fluente\n• Valido permesso di lavoro svizzero e documenti criminali puliti",
+        "en": "WHO WE ARE ?\n\nCollège Champittet, a school of reference in the Lake Geneva region since 1903, offers excellent education to generations of Swiss and foreign students. Its unique spirit revolves around academic performance, multilingualism and values such as respect and trust. The school is part of the Nord Anglia Education family, the world's leading premium schools’ organisation with 89 schools in 32 countries. In this dynamic environment, both local and international, we invite you to join our team.\n\nMAIN RESPONSIBILITIES\n\n• Create a quality teaching environment conducive to learning, fostering learner agency and implementing the principles of positive discipline\n\n• Act as a coach by setting learning objectives that are challenging, inspiring and motivating, within the Collège philosophy\n\n• Adapt teaching to the strengths and needs of each pupil, including those with high ability or with special educational needs\n\n• Communicate effectively and regularly with parents about their children’s achievements and learning\n\n• Give students regular feedback, both orally and through accurate rating\n\nPROFILE AND COMPETENCES\n\n• Bachelor ’s degree\n\n• PGCE or equivalent\n\n• Proven track record of excellence in teaching with at least five years’ experience, ideally in an international environment\n\n• Native English speaker with fluent French\n\n• Valid Swiss work permit and clean criminal records",
+        "de": "Wer sind wir? Collège Champittet, seit 1903 eine Referenzschule in der Genfer Seeregion, bietet Generationen von Schweizer und ausländischen Studenten eine hervorragende Ausbildung. Sein einzigartiger Geist dreht sich um akademische Leistung, Mehrsprachigkeit und Werte wie Respekt und Vertrauen. Die Schule ist Teil der Nord Anglia Education Familie, der weltweit führenden Premium-Schulorganisation mit 89 Schulen in 32 Ländern. In diesem dynamischen Umfeld, sowohl lokal als auch international, laden wir Sie ein, sich unserem Team anzuschließen. WICHTIGKEITEN\n• Schaffung einer qualitativ hochwertigen Lehrumgebung, die dem Lernen förderlich ist, Förderung der Lernagentur und Umsetzung der Prinzipien der positiven Disziplin\n• Handeln Sie als Coach, indem Sie Lernziele festlegen, die innerhalb der Collège-Philosophie herausfordernd, inspirierend und motivierend sind\n• Anpassung des Unterrichts an die Stärken und Bedürfnisse jedes Schülers, einschließlich derjenigen mit hohen Fähigkeiten oder besonderen Bildungsbedürfnissen\n• Kommunizieren Sie effektiv und regelmäßig mit den Eltern über die Leistungen und das Lernen ihrer Kinder\n• Geben Sie den Schülern regelmäßiges Feedback, sowohl mündlich als auch durch genaue Bewertung PROFIL UND KOMPETENZEN\n• Bachelor-Abschluss\n• PGCE oder gleichwertiges\n• Nachgewiesene Erfolgsbilanz in der Lehre mit mindestens fünf Jahren Erfahrung, idealerweise in einem internationalen Umfeld\n• Englischer Muttersprachler mit fließendem Französisch\n• Gültige Schweizer Arbeitserlaubnis und saubere Strafregister",
+        "fr": "Qui sommes-nous ? Le Collège Champittet, une école de référence dans la région du Lac Léman depuis 1903, offre une excellente éducation aux générations d'étudiants suisses et étrangers. Son esprit unique s'articule autour de la performance académique, du multilinguisme et de valeurs comme le respect et la confiance. L'école fait partie de la famille Nord Anglia Education, la principale organisation mondiale d'écoles premium avec 89 écoles dans 32 pays. Dans cet environnement dynamique, local et international, nous vous invitons à rejoindre notre équipe. PRINCIPAUX RESPONSABILITÉS\n• Créer un environnement d'enseignement de qualité propice à l'apprentissage, favoriser l'agence de l'apprenant et mettre en œuvre les principes de discipline positive\n• Agir en tant qu'entraîneur en fixant des objectifs d'apprentissage stimulants, inspirants et motivants, dans le cadre de la philosophie du Collège\n• Adapter l'enseignement aux forces et aux besoins de chaque élève, y compris ceux qui ont des capacités élevées ou qui ont des besoins éducatifs spéciaux\n• Communiquer efficacement et régulièrement avec les parents au sujet de leurs enfants\n• Donner aux élèves des commentaires réguliers, à la fois oralement et par une évaluation précise PROFIL ET COMPÉTENCES\n• Baccalauréat\n• PGCE ou équivalent\n• Expérience éprouvée d'excellence dans l'enseignement avec au moins cinq ans d'expérience, idéalement dans un environnement international\n• Conférencière anglaise autochtone avec français couramment parlé\n• Permis de travail suisse valide et casier judiciaire propre"
+      },
+      "location": "Pully",
+      "canton": "VD",
+      "url": "https://careers.nordanglia.com/job/Pully-Teachers-Primary/1145234101/",
+      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-25T22:32:14.760Z",
+      "addressLocality": "Pully",
+      "addressRegion": "VD",
+      "streetAddress": "Pully",
+      "postalCode": "1009",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Istruzione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Istruzione / Scuole internazionali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-11T02:00:00Z",
+      "postedDate": "2026-09-11T02:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.nordanglia.com/job/Pully-Teachers-Primary/1145234101/",
+      "jobReqId": "1145234101",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "teachers-primary-nord-anglia-pully"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "teachers-primary-nord-anglia-pully"
+        ],
+        "de": [
+          "teachers-primary-nord-anglia-pully"
+        ],
+        "fr": [
+          "teachers-primary-nord-anglia-pully"
+        ]
+      },
+      "firstSeenAt": "2026-09-19T22:53:24.772Z",
+      "salaryMin": 54500,
+      "salaryMax": 87500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 54500,
+          "maxValue": 87500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T22:32:14.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +613,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Enseignants-es-Primaire/1145233801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:36:05.189Z",
+      "crawledAt": "2026-12-25T22:32:14.760Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -582,91 +666,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:36:05.189Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "nord-anglia-9e800df5a8b0",
-      "slug": "insegnanti-primario-nord-anglia-education-switzerland-pully",
-      "slugByLocale": {
-        "it": "insegnanti-primario-nord-anglia-education-switzerland-pully",
-        "en": "teachers-primary-nord-anglia-pully",
-        "de": "lehrer-primary-nord-anglia-education-switzerland-pully",
-        "fr": "enseignants-nord-anglia-education-switzerland-pully"
-      },
-      "company": "Nord Anglia Education Switzerland",
-      "companyKey": "nord-anglia",
-      "companyDomain": "nordangliaeducation.com",
-      "title": "Teachers Primary",
-      "titleByLocale": {
-        "it": "Insegnanti Primario",
-        "en": "Teachers Primary",
-        "de": "Lehrer Primary",
-        "fr": "Enseignants"
-      },
-      "description": "WHO WE ARE ?\n\nCollège Champittet, a school of reference in the Lake Geneva region since 1903, offers excellent education to generations of Swiss and foreign students. Its unique spirit revolves around academic performance, multilingualism and values such as respect and trust. The school is part of the Nord Anglia Education family, the world's leading premium schools’ organisation with 89 schools in 32 countries. In this dynamic environment, both local and international, we invite you to join our team.\n\nMAIN RESPONSIBILITIES\n\n• Create a quality teaching environment conducive to learning, fostering learner agency and implementing the principles of positive discipline\n\n• Act as a coach by setting learning objectives that are challenging, inspiring and motivating, within the Collège philosophy\n\n• Adapt teaching to the strengths and needs of each pupil, including those with high ability or with special educational needs\n\n• Communicate effectively and regularly with parents about their children’s achievements and learning\n\n• Give students regular feedback, both orally and through accurate rating\n\nPROFILE AND COMPETENCES\n\n• Bachelor ’s degree\n\n• PGCE or equivalent\n\n• Proven track record of excellence in teaching with at least five years’ experience, ideally in an international environment\n\n• Native English speaker with fluent French\n\n• Valid Swiss work permit and clean criminal records",
-      "descriptionByLocale": {
-        "it": "Chi siamo? Collège Champittet, una scuola di riferimento nella regione del lago di Ginevra dal 1903, offre un'ottima educazione a generazioni di studenti svizzeri e stranieri. Il suo spirito unico ruota intorno alle prestazioni accademiche, al multilinguismo e ai valori come il rispetto e la fiducia. La scuola fa parte della famiglia Nord Anglia Education, l’organizzazione leader mondiale delle scuole premium con 89 scuole in 32 paesi. In questo ambiente dinamico, sia locale che internazionale, vi invitiamo a unirsi al nostro team. RISPOSTE PRINCIPALI\n• Creare un ambiente di insegnamento di qualità favorevole all'apprendimento, alla promozione dell'agenzia di apprendimento e all'attuazione dei principi della disciplina positiva\n• Agire come allenatore impostando obiettivi di apprendimento che sono impegnativi, ispiranti e motivanti, all'interno della filosofia Collège\n• Adapt l'insegnamento ai punti di forza e alle esigenze di ogni allievo, compresi quelli con alta capacità o con bisogni educativi speciali\n• Comunicare efficacemente e regolarmente con i genitori circa i risultati dei loro figli e imparare\n• Dare agli studenti un feedback regolare, sia per via orale e con una valutazione accurata PROFILE E COMPETENZE\n• Corso di laurea\n• PGCE o equivalente\n• Provato record di eccellenza nell’insegnamento con almeno cinque anni di esperienza, idealmente in un ambiente internazionale\n• Altoparlante inglese nativo con francese fluente\n• Valido permesso di lavoro svizzero e documenti criminali puliti",
-        "en": "WHO WE ARE ?\n\nCollège Champittet, a school of reference in the Lake Geneva region since 1903, offers excellent education to generations of Swiss and foreign students. Its unique spirit revolves around academic performance, multilingualism and values such as respect and trust. The school is part of the Nord Anglia Education family, the world's leading premium schools’ organisation with 89 schools in 32 countries. In this dynamic environment, both local and international, we invite you to join our team.\n\nMAIN RESPONSIBILITIES\n\n• Create a quality teaching environment conducive to learning, fostering learner agency and implementing the principles of positive discipline\n\n• Act as a coach by setting learning objectives that are challenging, inspiring and motivating, within the Collège philosophy\n\n• Adapt teaching to the strengths and needs of each pupil, including those with high ability or with special educational needs\n\n• Communicate effectively and regularly with parents about their children’s achievements and learning\n\n• Give students regular feedback, both orally and through accurate rating\n\nPROFILE AND COMPETENCES\n\n• Bachelor ’s degree\n\n• PGCE or equivalent\n\n• Proven track record of excellence in teaching with at least five years’ experience, ideally in an international environment\n\n• Native English speaker with fluent French\n\n• Valid Swiss work permit and clean criminal records",
-        "de": "Wer sind wir? Collège Champittet, seit 1903 eine Referenzschule in der Genfer Seeregion, bietet Generationen von Schweizer und ausländischen Studenten eine hervorragende Ausbildung. Sein einzigartiger Geist dreht sich um akademische Leistung, Mehrsprachigkeit und Werte wie Respekt und Vertrauen. Die Schule ist Teil der Nord Anglia Education Familie, der weltweit führenden Premium-Schulorganisation mit 89 Schulen in 32 Ländern. In diesem dynamischen Umfeld, sowohl lokal als auch international, laden wir Sie ein, sich unserem Team anzuschließen. WICHTIGKEITEN\n• Schaffung einer qualitativ hochwertigen Lehrumgebung, die dem Lernen förderlich ist, Förderung der Lernagentur und Umsetzung der Prinzipien der positiven Disziplin\n• Handeln Sie als Coach, indem Sie Lernziele festlegen, die innerhalb der Collège-Philosophie herausfordernd, inspirierend und motivierend sind\n• Anpassung des Unterrichts an die Stärken und Bedürfnisse jedes Schülers, einschließlich derjenigen mit hohen Fähigkeiten oder besonderen Bildungsbedürfnissen\n• Kommunizieren Sie effektiv und regelmäßig mit den Eltern über die Leistungen und das Lernen ihrer Kinder\n• Geben Sie den Schülern regelmäßiges Feedback, sowohl mündlich als auch durch genaue Bewertung PROFIL UND KOMPETENZEN\n• Bachelor-Abschluss\n• PGCE oder gleichwertiges\n• Nachgewiesene Erfolgsbilanz in der Lehre mit mindestens fünf Jahren Erfahrung, idealerweise in einem internationalen Umfeld\n• Englischer Muttersprachler mit fließendem Französisch\n• Gültige Schweizer Arbeitserlaubnis und saubere Strafregister",
-        "fr": "Qui sommes-nous ? Le Collège Champittet, une école de référence dans la région du Lac Léman depuis 1903, offre une excellente éducation aux générations d'étudiants suisses et étrangers. Son esprit unique s'articule autour de la performance académique, du multilinguisme et de valeurs comme le respect et la confiance. L'école fait partie de la famille Nord Anglia Education, la principale organisation mondiale d'écoles premium avec 89 écoles dans 32 pays. Dans cet environnement dynamique, local et international, nous vous invitons à rejoindre notre équipe. PRINCIPAUX RESPONSABILITÉS\n• Créer un environnement d'enseignement de qualité propice à l'apprentissage, favoriser l'agence de l'apprenant et mettre en œuvre les principes de discipline positive\n• Agir en tant qu'entraîneur en fixant des objectifs d'apprentissage stimulants, inspirants et motivants, dans le cadre de la philosophie du Collège\n• Adapter l'enseignement aux forces et aux besoins de chaque élève, y compris ceux qui ont des capacités élevées ou qui ont des besoins éducatifs spéciaux\n• Communiquer efficacement et régulièrement avec les parents au sujet de leurs enfants\n• Donner aux élèves des commentaires réguliers, à la fois oralement et par une évaluation précise PROFIL ET COMPÉTENCES\n• Baccalauréat\n• PGCE ou équivalent\n• Expérience éprouvée d'excellence dans l'enseignement avec au moins cinq ans d'expérience, idéalement dans un environnement international\n• Conférencière anglaise autochtone avec français couramment parlé\n• Permis de travail suisse valide et casier judiciaire propre"
-      },
-      "location": "Pully",
-      "canton": "VD",
-      "url": "https://careers.nordanglia.com/job/Pully-Teachers-Primary/1145234101/",
-      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.181Z",
-      "addressLocality": "Pully",
-      "addressRegion": "VD",
-      "streetAddress": "Pully",
-      "postalCode": "1009",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Istruzione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Istruzione / Scuole internazionali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-11T02:00:00Z",
-      "postedDate": "2026-09-11T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.nordanglia.com/job/Pully-Teachers-Primary/1145234101/",
-      "jobReqId": "1145234101",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "teachers-primary-nord-anglia-pully"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "teachers-primary-nord-anglia-pully"
-        ],
-        "de": [
-          "teachers-primary-nord-anglia-pully"
-        ],
-        "fr": [
-          "teachers-primary-nord-anglia-pully"
-        ]
-      },
-      "firstSeenAt": "2026-09-19T22:53:24.772Z",
-      "salaryMin": 54500,
-      "salaryMax": 87500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 54500,
-          "maxValue": 87500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:36:05.181Z",
+      "validThrough": "2027-01-24T22:32:14.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -700,7 +700,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Coordinateur-Technique/1464784733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:36:05.174Z",
+      "crawledAt": "2026-12-25T22:32:14.759Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -762,7 +762,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:36:05.174Z",
+      "validThrough": "2027-03-15T22:32:14.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -796,7 +796,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Temporary-History-andor-Sociology-Teacher/1464801233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.170Z",
+      "crawledAt": "2026-12-25T22:32:14.758Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -858,7 +858,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:36:05.170Z",
+      "validThrough": "2027-03-15T22:32:14.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -892,7 +892,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-IB-Teachers/1142314801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.167Z",
+      "crawledAt": "2026-12-25T22:32:14.757Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -942,7 +942,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:36:05.167Z",
+      "validThrough": "2027-01-24T22:32:14.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,7 +976,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.158Z",
+      "crawledAt": "2026-12-25T22:32:14.756Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1030,7 +1030,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:36:05.158Z",
+      "validThrough": "2027-03-15T22:32:14.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1064,7 +1064,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Head-of-Residential/1465915233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.142Z",
+      "crawledAt": "2026-12-25T22:32:14.755Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1118,7 +1118,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:36:05.142Z",
+      "validThrough": "2027-03-15T22:32:14.755Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1152,7 +1152,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.127Z",
+      "crawledAt": "2026-12-25T22:32:14.753Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1207,7 +1207,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:36:05.127Z",
+      "validThrough": "2027-03-15T22:32:14.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1241,7 +1241,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Maintenance-Manager/1465907133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:36:05.111Z",
+      "crawledAt": "2026-12-25T22:32:14.751Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1289,7 +1289,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:36:05.111Z",
+      "validThrough": "2027-03-21T22:32:14.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,7 +1323,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Assistant-e-Administration-et-Communications/1465976633/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:36:05.095Z",
+      "crawledAt": "2026-12-25T22:32:14.749Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -1380,7 +1380,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:36:05.095Z",
+      "validThrough": "2027-03-15T22:32:14.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1414,7 +1414,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Part-Time-House-Parent/1465990133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.087Z",
+      "crawledAt": "2026-12-25T22:32:14.748Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1480,7 +1480,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:36:05.087Z",
+      "validThrough": "2027-03-15T22:32:14.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1514,7 +1514,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Administrative-Assistant-50/1466344533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.083Z",
+      "crawledAt": "2026-12-25T22:32:14.746Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1569,7 +1569,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:36:05.083Z",
+      "validThrough": "2027-03-18T22:32:14.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1603,7 +1603,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Activity-Leader-on-call/1466739233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.077Z",
+      "crawledAt": "2026-12-25T22:32:14.742Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1658,7 +1658,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:36:05.077Z",
+      "validThrough": "2027-03-18T22:32:14.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1692,7 +1692,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-EHL-Administrative-Intern/1450843433/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:36:05.067Z",
+      "crawledAt": "2026-12-25T22:32:14.737Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1742,7 +1742,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:36:05.067Z",
+      "validThrough": "2027-01-24T22:32:14.737Z",
       "validThroughSource": "last-observed-window"
     }
   ]

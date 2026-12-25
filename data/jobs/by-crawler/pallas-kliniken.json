@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pallas-kliniken",
-  "assembledAt": "2026-12-24T11:13:32.493Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T22:52:47.466Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "pallas-kliniken-157c8aa2a6be",
@@ -35,7 +35,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000UP6Tx2AL",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:28.869Z",
+      "crawledAt": "2026-12-25T22:52:34.611Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T11:13:28.869Z",
+      "validThrough": "2027-03-21T22:52:34.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000Rrn6H2AR",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:28.514Z",
+      "crawledAt": "2026-12-25T22:52:33.784Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:28.514Z",
+      "validThrough": "2027-01-24T22:52:33.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000Kb2yb2AB",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:27.618Z",
+      "crawledAt": "2026-12-25T22:52:32.827Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -223,10 +223,11 @@
       "applyUrl": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000Kb2yb2AB",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "flexible-r-mpa-als-springer-in-gesucht-pallas-kliniken-olten",
+        "mpa-im-stundenlohn-samstage-pallas-kliniken-olten"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "mpa-im-stundenlohn-samstage-pallas-kliniken-olten"
-        ],
         "it": [
           "flexible-r-mpa-als-springer-in-gesucht-pallas-kliniken-olten",
           "mpa-im-stundenlohn-samstage-pallas-kliniken-olten"
@@ -235,15 +236,14 @@
           "flexible-r-mpa-als-springer-in-gesucht-pallas-kliniken-olten",
           "mpa-im-stundenlohn-samstage-pallas-kliniken-olten"
         ],
+        "de": [
+          "mpa-im-stundenlohn-samstage-pallas-kliniken-olten"
+        ],
         "fr": [
           "flexible-r-mpa-als-springer-in-gesucht-pallas-kliniken-olten",
           "mpa-im-stundenlohn-samstage-pallas-kliniken-olten"
         ]
       },
-      "previousSlugs": [
-        "flexible-r-mpa-als-springer-in-gesucht-pallas-kliniken-olten",
-        "mpa-im-stundenlohn-samstage-pallas-kliniken-olten"
-      ],
       "firstSeenAt": "2026-09-19T22:59:20.346Z",
       "salaryMin": 84000,
       "salaryMax": 119000,
@@ -259,7 +259,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:27.618Z",
+      "validThrough": "2027-01-24T22:52:32.827Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -293,7 +293,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000JW78H2AT",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:26.772Z",
+      "crawledAt": "2026-12-25T22:52:32.475Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -339,7 +339,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:26.772Z",
+      "validThrough": "2027-01-24T22:52:32.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -373,7 +373,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000I9Ldx2AF",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:24.762Z",
+      "crawledAt": "2026-12-25T22:52:31.690Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -419,7 +419,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:24.762Z",
+      "validThrough": "2027-01-24T22:52:31.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -453,7 +453,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG000003qAft2AE",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:21.603Z",
+      "crawledAt": "2026-12-25T22:52:30.424Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -499,7 +499,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:21.603Z",
+      "validThrough": "2027-01-24T22:52:30.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -533,7 +533,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000HYXar2AH",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:19.635Z",
+      "crawledAt": "2026-12-25T22:52:30.046Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -582,7 +582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:19.635Z",
+      "validThrough": "2027-01-24T22:52:30.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -616,7 +616,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000TLu4v2AD",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:19.312Z",
+      "crawledAt": "2026-12-25T22:52:29.696Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -665,7 +665,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T11:13:19.312Z",
+      "validThrough": "2027-02-20T22:52:29.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -699,7 +699,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000RI9tJ2AT",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:18.970Z",
+      "crawledAt": "2026-12-25T22:52:29.339Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -748,7 +748,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:18.970Z",
+      "validThrough": "2027-01-24T22:52:29.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -783,7 +783,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000T70k92AB",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:18.643Z",
+      "crawledAt": "2026-12-25T22:52:28.960Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -832,7 +832,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T11:13:18.643Z",
+      "validThrough": "2027-02-14T22:52:28.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -866,7 +866,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000PmTir2AF",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:18.300Z",
+      "crawledAt": "2026-12-25T22:52:28.600Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -915,7 +915,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:18.300Z",
+      "validThrough": "2027-01-24T22:52:28.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -949,7 +949,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000JQ0iz2AD",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:17.933Z",
+      "crawledAt": "2026-12-25T22:52:27.470Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1011,7 +1011,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:17.933Z",
+      "validThrough": "2027-01-24T22:52:27.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1046,7 +1046,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000IDWsX2AX",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:17.603Z",
+      "crawledAt": "2026-12-25T22:52:27.125Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1095,7 +1095,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:17.603Z",
+      "validThrough": "2027-01-24T22:52:27.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1130,7 +1130,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000FwYzx2AF",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:17.279Z",
+      "crawledAt": "2026-12-25T22:52:26.760Z",
       "addressLocality": "Wohlen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1195,7 +1195,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:17.279Z",
+      "validThrough": "2027-01-24T22:52:26.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1230,7 +1230,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000UK58q2AD",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:16.910Z",
+      "crawledAt": "2026-12-25T22:52:26.402Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1279,7 +1279,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:13:16.910Z",
+      "validThrough": "2027-03-18T22:52:26.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1314,7 +1314,7 @@
       "url": "https://pallasjobs.careers.flair.hr/positions/a3LTG00000QbKVS2A3",
       "source": "Pallas Kliniken Dedicated Parser (Flair HR / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:16.560Z",
+      "crawledAt": "2026-12-25T22:52:26.048Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1363,7 +1363,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:13:16.560Z",
+      "validThrough": "2027-01-24T22:52:26.048Z",
       "validThroughSource": "last-observed-window"
     }
   ]

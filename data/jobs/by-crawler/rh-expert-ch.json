@@ -1,106 +1,8 @@
 {
   "crawlerKey": "rh-expert-ch",
-  "assembledAt": "2026-12-25T09:17:17.851Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-25T21:14:33.986Z",
+  "runId": "179823241829970540",
   "jobs": [
-    {
-      "id": "rh-expert-ch-b2e914707ce6",
-      "slug": "ragazzo-ex-officio-rh-expert-geneve-b2e91470",
-      "slugByLocale": {
-        "it": "ragazzo-ex-officio-rh-expert-geneve-b2e91470",
-        "en": "boy-ex-officio-rh-expert-geneve-b2e91470",
-        "de": "junge-ex-officio-rh-expert-geneve-b2e91470",
-        "fr": "garcon-d-office-geneve-rh-expert-ch-b2e91470"
-      },
-      "slugDisambiguator": "b2e91470",
-      "company": "RH-Expert",
-      "companyKey": "rh-expert-ch",
-      "companyDomain": "rh-expert.ch",
-      "title": "Garçon d'office",
-      "titleByLocale": {
-        "it": "Ragazzo ex officio",
-        "en": "Boy ex officio",
-        "de": "Junge ex officio",
-        "fr": "Garçon d'office"
-      },
-      "description": "Maintien propre de l'office\n• Nettoyage de la verrerie et entretien du petit matériel\n• Aide sur les differents preparatifs d'office ( beurrier, sucrier, pain etc ... )\n• Respect des normes d'hygiene HACCP\n• Expérience confirmée en restauration ou hôtellerie au poste similaire est un atout.\n• Esprit d'equipe, rigueur, dynamisme, autonomie et organisation.\n• Flexibilité et disponibilité.\n• Excellente présentation, souriant et avenant.\n• Nous vous proposons :\n• Un salaire en correspondance avec la législation en vigueur (CCNT).\n• Type de contrat : Temporaire.\n• Entrée en fonction : De suite ou à convenir.",
-      "descriptionByLocale": {
-        "it": "Manutenzione propria dell'Ufficio\n• Pulizia di vetreria e manutenzione di piccole attrezzature\n• Aiuto alla preparazione diversa ex officio (burro, zucchero, pane, ecc.)\n• Rispetto degli standard di igiene HACCP\n• L'esperienza confermata nella ristorazione o nella sistemazione al posto simile è un bene.\n• Spirito di squadra, rigore, dinamismo, autonomia e organizzazione.\n• Flessibilità e disponibilità.\n• Ottima presentazione, sorridente e amichevole.\n• Vi offriamo:\n• Uno stipendio in linea con la legislazione vigente (CCNT).\n• Tipo di contratto: Temporaneo.\n• Inizio: Immediatamente o da concordare.",
-        "en": "Own maintenance of the Office\n• Cleaning of glassware and maintenance of small equipment\n• Aid on the different preparation ex officio (butter, sugar, bread etc. )\n• Compliance with HACCP hygiene standards\n• Experience confirmed in catering or hoteling at the similar post is an asset.\n• Team spirit, rigor, dynamism, autonomy and organization.\n• Flexibility and availability.\n• Excellent presentation, smiling and friendly.\n• We offer you:\n• A salary in line with current legislation (CCNT).\n• Type of contract: Temporary.\n• Start: Immediately or to be agreed.",
-        "de": "Eigene Instandhaltung des Amtes\n• Reinigung von Glaswaren und Wartung von Kleingeräten\n• Beihilfen für die verschiedenen Zubereitungen von Amts wegen (Butter, Zucker, Brot usw.)\n• Einhaltung der HACCP-Hygienenormen\n• Erfahrung bestätigt in Catering oder Hoteling an der ähnlichen Stelle ist ein Vermögenswert.\n• Teamgeist, Strenge, Dynamik, Autonomie und Organisation.\n• Flexibilität und Verfügbarkeit.\n• Hervorragende Präsentation, lächelnd und freundlich.\n• Wir bieten Ihnen:\n• Ein Gehalt im Einklang mit der geltenden Gesetzgebung (CCNT).\n• Art des Vertrags: Befristet.\n• Start: Sofort oder noch zu vereinbaren.",
-        "fr": "Maintien propre de l'office\n• Nettoyage de la verrerie et entretien du petit matériel\n• Aide sur les differents preparatifs d'office ( beurrier, sucrier, pain etc ... )\n• Respect des normes d'hygiene HACCP\n• Expérience confirmée en restauration ou hôtellerie au poste similaire est un atout.\n• Esprit d'equipe, rigueur, dynamisme, autonomie et organisation.\n• Flexibilité et disponibilité.\n• Excellente présentation, souriant et avenant.\n• Nous vous proposons :\n• Un salaire en correspondance avec la législation en vigueur (CCNT).\n• Type de contrat : Temporaire.\n• Entrée en fonction : De suite ou à convenir."
-      },
-      "location": "Genève",
-      "canton": "GE",
-      "url": "https://rh-expert.ch/fr/offres-demploi/garcon-doffice",
-      "source": "RH-Expert Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-25T09:17:06.864Z",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://rh-expert.ch/fr/offres-demploi/garcon-doffice",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "garcon-d-office-geneve-rh-expert-ch-b2e91470"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "garcon-d-office-geneve-rh-expert-ch-b2e91470"
-        ],
-        "en": [
-          "garcon-d-office-geneve-rh-expert-ch-b2e91470"
-        ],
-        "de": [
-          "garcon-d-office-geneve-rh-expert-ch-b2e91470"
-        ]
-      },
-      "firstSeenAt": "2026-10-19T09:28:20.834Z",
-      "category": "hospitality",
-      "salaryMin": 67500,
-      "salaryMax": 83500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 83500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1201",
-      "addressLocality": "Genève",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "RH-Expert",
-        "streetAddress": "Rue François-Bonivard 10",
-        "postalCode": "1201",
-        "registeredName": "RH EXPERT Sàrl",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "1201",
-        "addressLocality": "Genève",
-        "addressRegion": "GE",
-        "checkedAt": "2026-11-09T15:43:16.266Z"
-      },
-      "streetAddress": "Rue François-Bonivard 10",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T09:17:06.864Z",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "rh-expert-ch-01943f816aae",
       "slug": "cucina-aiuto-immersioni-rh-expert-geneve-01943f81",
@@ -133,7 +35,7 @@
       "url": "https://rh-expert.ch/fr/offres-demploi/plongeur",
       "source": "RH-Expert Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T09:17:06.864Z",
+      "crawledAt": "2026-12-25T21:14:24.325Z",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
@@ -196,7 +98,7 @@
       },
       "streetAddress": "Rue François-Bonivard 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T09:17:06.864Z",
+      "validThrough": "2027-01-24T21:14:24.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +133,7 @@
       "url": "https://rh-expert.ch/fr/offres-demploi/lingere-repasseuse",
       "source": "RH-Expert Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T09:17:06.864Z",
+      "crawledAt": "2026-12-25T21:14:24.325Z",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
@@ -293,7 +195,7 @@
       },
       "streetAddress": "Rue François-Bonivard 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T09:17:06.864Z",
+      "validThrough": "2027-01-24T21:14:24.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -328,7 +230,7 @@
       "url": "https://rh-expert.ch/fr/offres-demploi/shift-leader-receptionniste",
       "source": "RH-Expert Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T09:17:06.863Z",
+      "crawledAt": "2026-12-25T21:14:24.324Z",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
@@ -391,7 +293,7 @@
       },
       "streetAddress": "Rue François-Bonivard 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T09:17:06.863Z",
+      "validThrough": "2027-01-24T21:14:24.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -426,7 +328,7 @@
       "url": "https://rh-expert.ch/fr/offres-demploi/chefs-de-rang-hf-hotel-5",
       "source": "RH-Expert Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T09:17:06.863Z",
+      "crawledAt": "2026-12-25T21:14:24.324Z",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
@@ -489,7 +391,105 @@
       },
       "streetAddress": "Rue François-Bonivard 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T09:17:06.863Z",
+      "validThrough": "2027-01-24T21:14:24.324Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rh-expert-ch-b2e914707ce6",
+      "slug": "ragazzo-ex-officio-rh-expert-geneve-b2e91470",
+      "slugByLocale": {
+        "it": "ragazzo-ex-officio-rh-expert-geneve-b2e91470",
+        "en": "boy-ex-officio-rh-expert-geneve-b2e91470",
+        "de": "junge-ex-officio-rh-expert-geneve-b2e91470",
+        "fr": "garcon-d-office-geneve-rh-expert-ch-b2e91470"
+      },
+      "slugDisambiguator": "b2e91470",
+      "company": "RH-Expert",
+      "companyKey": "rh-expert-ch",
+      "companyDomain": "rh-expert.ch",
+      "title": "Garçon d'office",
+      "titleByLocale": {
+        "it": "Ragazzo ex officio",
+        "en": "Boy ex officio",
+        "de": "Junge ex officio",
+        "fr": "Garçon d'office"
+      },
+      "description": "Maintien propre de l'office\n• Nettoyage de la verrerie et entretien du petit matériel\n• Aide sur les differents preparatifs d'office ( beurrier, sucrier, pain etc ... )\n• Respect des normes d'hygiene HACCP\n• Expérience confirmée en restauration ou hôtellerie au poste similaire est un atout.\n• Esprit d'equipe, rigueur, dynamisme, autonomie et organisation.\n• Flexibilité et disponibilité.\n• Excellente présentation, souriant et avenant.\n• Nous vous proposons :\n• Un salaire en correspondance avec la législation en vigueur (CCNT).\n• Type de contrat : Temporaire.\n• Entrée en fonction : De suite ou à convenir.",
+      "descriptionByLocale": {
+        "it": "Manutenzione propria dell'Ufficio\n• Pulizia di vetreria e manutenzione di piccole attrezzature\n• Aiuto alla preparazione diversa ex officio (burro, zucchero, pane, ecc.)\n• Rispetto degli standard di igiene HACCP\n• L'esperienza confermata nella ristorazione o nella sistemazione al posto simile è un bene.\n• Spirito di squadra, rigore, dinamismo, autonomia e organizzazione.\n• Flessibilità e disponibilità.\n• Ottima presentazione, sorridente e amichevole.\n• Vi offriamo:\n• Uno stipendio in linea con la legislazione vigente (CCNT).\n• Tipo di contratto: Temporaneo.\n• Inizio: Immediatamente o da concordare.",
+        "en": "Own maintenance of the Office\n• Cleaning of glassware and maintenance of small equipment\n• Aid on the different preparation ex officio (butter, sugar, bread etc. )\n• Compliance with HACCP hygiene standards\n• Experience confirmed in catering or hoteling at the similar post is an asset.\n• Team spirit, rigor, dynamism, autonomy and organization.\n• Flexibility and availability.\n• Excellent presentation, smiling and friendly.\n• We offer you:\n• A salary in line with current legislation (CCNT).\n• Type of contract: Temporary.\n• Start: Immediately or to be agreed.",
+        "de": "Eigene Instandhaltung des Amtes\n• Reinigung von Glaswaren und Wartung von Kleingeräten\n• Beihilfen für die verschiedenen Zubereitungen von Amts wegen (Butter, Zucker, Brot usw.)\n• Einhaltung der HACCP-Hygienenormen\n• Erfahrung bestätigt in Catering oder Hoteling an der ähnlichen Stelle ist ein Vermögenswert.\n• Teamgeist, Strenge, Dynamik, Autonomie und Organisation.\n• Flexibilität und Verfügbarkeit.\n• Hervorragende Präsentation, lächelnd und freundlich.\n• Wir bieten Ihnen:\n• Ein Gehalt im Einklang mit der geltenden Gesetzgebung (CCNT).\n• Art des Vertrags: Befristet.\n• Start: Sofort oder noch zu vereinbaren.",
+        "fr": "Maintien propre de l'office\n• Nettoyage de la verrerie et entretien du petit matériel\n• Aide sur les differents preparatifs d'office ( beurrier, sucrier, pain etc ... )\n• Respect des normes d'hygiene HACCP\n• Expérience confirmée en restauration ou hôtellerie au poste similaire est un atout.\n• Esprit d'equipe, rigueur, dynamisme, autonomie et organisation.\n• Flexibilité et disponibilité.\n• Excellente présentation, souriant et avenant.\n• Nous vous proposons :\n• Un salaire en correspondance avec la législation en vigueur (CCNT).\n• Type de contrat : Temporaire.\n• Entrée en fonction : De suite ou à convenir."
+      },
+      "location": "Genève",
+      "canton": "GE",
+      "url": "https://rh-expert.ch/fr/offres-demploi/garcon-doffice",
+      "source": "RH-Expert Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T21:14:24.324Z",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "employmentType": "OTHER",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://rh-expert.ch/fr/offres-demploi/garcon-doffice",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "garcon-d-office-geneve-rh-expert-ch-b2e91470"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "garcon-d-office-geneve-rh-expert-ch-b2e91470"
+        ],
+        "en": [
+          "garcon-d-office-geneve-rh-expert-ch-b2e91470"
+        ],
+        "de": [
+          "garcon-d-office-geneve-rh-expert-ch-b2e91470"
+        ]
+      },
+      "firstSeenAt": "2026-10-19T09:28:20.834Z",
+      "category": "hospitality",
+      "salaryMin": 67500,
+      "salaryMax": 83500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67500,
+          "maxValue": 83500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1201",
+      "addressLocality": "Genève",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "RH-Expert",
+        "streetAddress": "Rue François-Bonivard 10",
+        "postalCode": "1201",
+        "registeredName": "RH EXPERT Sàrl",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "1201",
+        "addressLocality": "Genève",
+        "addressRegion": "GE",
+        "checkedAt": "2026-11-09T15:43:16.266Z"
+      },
+      "streetAddress": "Rue François-Bonivard 10",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-01-24T21:14:24.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -524,7 +524,7 @@
       "url": "https://rh-expert.ch/fr/offres-demploi/portier-detage-valet-de-chambre-5",
       "source": "RH-Expert Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T09:17:06.862Z",
+      "crawledAt": "2026-12-25T21:14:24.323Z",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
@@ -587,7 +587,7 @@
       },
       "streetAddress": "Rue François-Bonivard 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T09:17:06.862Z",
+      "validThrough": "2027-01-24T21:14:24.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -622,7 +622,7 @@
       "url": "https://rh-expert.ch/fr/offres-demploi/chasseurbagagistevoiturier-35",
       "source": "RH-Expert Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T09:17:06.862Z",
+      "crawledAt": "2026-12-25T21:14:24.323Z",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
@@ -689,7 +689,7 @@
       },
       "streetAddress": "Rue François-Bonivard 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T09:17:06.862Z",
+      "validThrough": "2027-01-24T21:14:24.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -724,7 +724,7 @@
       "url": "https://rh-expert.ch/fr/offres-demploi/test-2",
       "source": "RH-Expert Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T09:17:06.859Z",
+      "crawledAt": "2026-12-25T21:14:24.321Z",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
@@ -791,7 +791,7 @@
       },
       "streetAddress": "Rue François-Bonivard 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T09:17:06.859Z",
+      "validThrough": "2027-01-24T21:14:24.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -826,7 +826,7 @@
       "url": "https://rh-expert.ch/fr/offres-demploi/maitre-dhotel",
       "source": "RH-Expert Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T09:17:06.857Z",
+      "crawledAt": "2026-12-25T21:14:24.320Z",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
@@ -889,7 +889,7 @@
       },
       "streetAddress": "Rue François-Bonivard 10",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T09:17:06.857Z",
+      "validThrough": "2027-01-24T21:14:24.320Z",
       "validThroughSource": "last-observed-window"
     }
   ]

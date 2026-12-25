@@ -1,7 +1,7 @@
 {
   "crawlerKey": "benisasa-ch",
-  "assembledAt": "2026-12-24T11:08:54.023Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T22:30:41.000Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "benisasa-ch-4bcebb0ad8b7",
@@ -34,7 +34,7 @@
       "url": "https://www.benisasa.ch/jobs/pianificatore-elettricista-afc",
       "source": "Benisa SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T11:08:48.944Z",
+      "crawledAt": "2026-12-25T22:30:31.744Z",
       "addressLocality": "Cadempino",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -54,6 +54,10 @@
       "applyUrl": "https://www.benisasa.ch/jobs/pianificatore-elettricista-afc",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "pianificatore-elettricista-afc-cadempino-ti-benisasa-ch-ch",
+        "pianificatore-elettricista-afc-benisa-sa-cadempino"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "pianificatore-elettricista-afc-cadempino-ti-benisasa-ch-ch"
@@ -71,10 +75,6 @@
           "pianificatore-elettricista-afc-benisa-sa-cadempino"
         ]
       },
-      "previousSlugs": [
-        "pianificatore-elettricista-afc-cadempino-ti-benisasa-ch-ch",
-        "pianificatore-elettricista-afc-benisa-sa-cadempino"
-      ],
       "firstSeenAt": "2026-11-12T09:37:46.131Z",
       "salaryMin": 56000,
       "salaryMax": 82000,
@@ -90,7 +90,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T11:08:48.944Z",
+      "validThrough": "2027-02-10T22:30:31.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://www.benisasa.ch/jobs/installatore-elettricista-afc",
       "source": "Benisa SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T11:08:48.943Z",
+      "crawledAt": "2026-12-25T22:30:31.743Z",
       "addressLocality": "Cadempino",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -144,6 +144,10 @@
       "applyUrl": "https://www.benisasa.ch/jobs/installatore-elettricista-afc",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "installatore-elettricista-afc-cadempino-ti-benisasa-ch-ch",
+        "installatore-elettricista-afc-benisa-sa-cadempino"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "installatore-elettricista-afc-cadempino-ti-benisasa-ch-ch"
@@ -161,10 +165,6 @@
           "installatore-elettricista-afc-benisa-sa-cadempino"
         ]
       },
-      "previousSlugs": [
-        "installatore-elettricista-afc-cadempino-ti-benisasa-ch-ch",
-        "installatore-elettricista-afc-benisa-sa-cadempino"
-      ],
       "firstSeenAt": "2026-11-12T09:37:46.130Z",
       "salaryMin": 56000,
       "salaryMax": 82000,
@@ -180,7 +180,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T11:08:48.943Z",
+      "validThrough": "2027-02-10T22:30:31.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -214,7 +214,7 @@
       "url": "https://www.benisasa.ch/jobs/capo-progetto-in-installazione-e-sicurezza",
       "source": "Benisa SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T11:08:48.940Z",
+      "crawledAt": "2026-12-25T22:30:31.741Z",
       "addressLocality": "Cadempino",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -234,6 +234,10 @@
       "applyUrl": "https://www.benisasa.ch/jobs/capo-progetto-in-installazione-e-sicurezza",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "capo-progetto-in-installazione-e-sicurezza-cadempino-ti-benisasa-ch-ch",
+        "capo-progetto-in-installazione-e-sicurezza-benisa-sa-cadempino"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "capo-progetto-in-installazione-e-sicurezza-cadempino-ti-benisasa-ch-ch"
@@ -251,10 +255,6 @@
           "capo-progetto-in-installazione-e-sicurezza-benisa-sa-cadempino"
         ]
       },
-      "previousSlugs": [
-        "capo-progetto-in-installazione-e-sicurezza-cadempino-ti-benisasa-ch-ch",
-        "capo-progetto-in-installazione-e-sicurezza-benisa-sa-cadempino"
-      ],
       "firstSeenAt": "2026-11-12T09:37:46.123Z",
       "salaryMin": 56000,
       "salaryMax": 82000,
@@ -270,7 +270,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T11:08:48.940Z",
+      "validThrough": "2027-02-10T22:30:31.741Z",
       "validThroughSource": "last-observed-window"
     }
   ]

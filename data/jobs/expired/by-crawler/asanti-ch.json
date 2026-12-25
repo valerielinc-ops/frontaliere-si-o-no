@@ -23,15 +23,17 @@
     "slugByLocale": {
       "de": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5",
       "it": "impiegato-a-amministrativo-a-in-ambito-rischi-e-conformita-100-banca-asanti-ag-zurich",
-      "en": "risk-compliance-administrator-100-bank-asanti-ag-zurich",
-      "fr": "gestionnaire-risques-et-conformite-100-banque-asanti-ag-zurich"
+      "en": "risk-compliance-administrator-100-bank-asanti-ag-zurich-98b045ef",
+      "fr": "gestionnaire-risques-et-conformite-100-banque-asanti-ag-zurich-7e219cf9"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-22T23:55:23.085Z",
     "previousSlugs": [
       "impiegato-a-amministrativo-a-in-ambito-rischi-e-conformita-100-banca-asanti-ag-8000-zurich",
       "gestionnaire-risques-et-conformite-100-banque-asanti-ag-8000-zurich",
-      "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
+      "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
+      "risk-compliance-administrator-100-bank-asanti-ag-zurich",
+      "gestionnaire-risques-et-conformite-100-banque-asanti-ag-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -42,11 +44,13 @@
       "fr": [
         "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5",
         "gestionnaire-risques-et-conformite-100-banque-asanti-ag-8000-zurich",
-        "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
+        "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
+        "gestionnaire-risques-et-conformite-100-banque-asanti-ag-zurich"
       ],
       "en": [
         "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5",
-        "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
+        "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
+        "risk-compliance-administrator-100-bank-asanti-ag-zurich"
       ],
       "de": [
         "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5"
@@ -91,13 +95,15 @@
         "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5": "ZH"
       },
       "en": {
-        "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5": "ZH"
+        "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5": "ZH",
+        "risk-compliance-administrator-100-bank-asanti-ag-zurich-98b045ef": "ZH"
       },
       "de": {
         "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5": "ZH"
       },
       "fr": {
-        "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5": "ZH"
+        "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch-016bb6f5": "ZH",
+        "gestionnaire-risques-et-conformite-100-banque-asanti-ag-zurich-7e219cf9": "ZH"
       }
     }
   },
@@ -531,7 +537,7 @@
   },
   {
     "id": "asanti-ch-73550d5898c3",
-    "slug": "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg",
+    "slug": "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg-700bb389",
     "title": "Berater*in Privatkunden 80-100% (Bankenbereich)",
     "titleByLocale": {
       "de": "Berater*in Privatkunden 80-100% (Bankenbereich)",
@@ -552,7 +558,7 @@
     },
     "slugByLocale": {
       "de": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch-89caf5a9",
-      "it": "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg",
+      "it": "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg-700bb389",
       "en": "private-client-advisor-80-100-banking-sector-asanti-ag-brugg",
       "fr": "conseiller-en-clients-prives-80-100-secteur-bancaire-asanti-ag-brugg"
     },
@@ -561,7 +567,8 @@
     "previousSlugsByLocale": {
       "it": [
         "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch-89caf5a9",
-        "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch"
+        "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch",
+        "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg"
       ],
       "en": [
         "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch-89caf5a9"
@@ -575,7 +582,8 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch-89caf5a9": "AG"
+        "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch-89caf5a9": "AG",
+        "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg-700bb389": "AG"
       },
       "de": {
         "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch-89caf5a9": "AG"
@@ -596,7 +604,8 @@
     "sourceIdentity": "url:https://asanti.ch/job/beraterin-privatkunden-80-100-bankenbereich-3",
     "firstSeenAt": "2026-12-14T22:51:03.427Z",
     "previousSlugs": [
-      "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch"
+      "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch",
+      "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg"
     ]
   },
   {
@@ -811,9 +820,9 @@
       "apprenticeship-graduates-for-commercial-duties-80-100-asanti-ag-8000-zurich",
       "jeunes-diplome-e-s-pour-des-activites-commerciales-80-100-asanti-ag-8000-zurich",
       "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch-c8c27f1a",
+      "lehrabganger-innen-per-kaufmannische-tatigkeiten-80-100-asanti-ag-zurich-7fdd10de",
       "lehrabganger-innen-per-kaufmannische-tatigkeiten-80-100-asanti-ag-zurich",
-      "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch",
-      "lehrabganger-innen-per-kaufmannische-tatigkeiten-80-100-asanti-ag-zurich-7fdd10de"
+      "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch"
     ],
     "previousSlugsByLocale": {
       "it": [

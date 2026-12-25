@@ -1,7 +1,7 @@
 {
   "key": "vicollective-ag",
   "label": "ViCOLLECTIVE AG",
-  "generatedAt": "2026-12-25T10:19:33.615Z",
+  "generatedAt": "2026-12-25T22:12:42.384Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -54,10 +54,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 13518,
-  "avgDurationMs": 13518,
+  "durationMs": 14528,
+  "avgDurationMs": 14528,
   "durationHistory": [
-    13518
+    14528
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -75,7 +75,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2930101",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:19:24.209Z",
+      "crawledAt": "2026-12-25T22:12:31.778Z",
       "addressLocality": "Eglisau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -98,7 +98,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:19:24.209Z",
+      "validThrough": "2027-03-22T22:12:31.778Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -120,7 +120,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2923875",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:19:24.208Z",
+      "crawledAt": "2026-12-25T22:12:31.777Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -143,7 +143,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T10:19:24.208Z",
+      "validThrough": "2027-03-07T22:12:31.777Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -165,7 +165,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2900296",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:19:24.206Z",
+      "crawledAt": "2026-12-25T22:12:31.776Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -188,7 +188,7 @@
       "salaryMax": 114000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T10:19:24.206Z",
+      "validThrough": "2027-03-02T22:12:31.776Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -199,5 +199,5 @@
       }
     }
   ],
-  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }
