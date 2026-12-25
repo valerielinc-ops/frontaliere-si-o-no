@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadManifest } from './incremental-manifest-report.mjs';
-import { ARCHIVE_KIND, entryFiles, loadRetainedList } from './shard-retained.mjs';
+import { ARCHIVE_KIND, entryFiles, findLostEntries, loadRetainedList } from './shard-retained.mjs';
 import { collectSourceModuleFiles } from '../../build-plugins/shared/incrementalHtmlReuse.mjs';
 import {
   LEGACY_OPTIONAL_KINDS,
@@ -282,7 +282,7 @@ function carriedEntries(previousEntries, currentEntries, retained, scope) {
     if (currentEntries.has(pagePath)) continue;
     if (!entryFiles(relativeManifestPath(pagePath, scope)).some((file) => retained.has(file))) continue;
     if (entry.kind !== ARCHIVE_KIND) throw new Error(`pagina conservata pubblicata come ${entry.kind}: ${pagePath}`);
-    carried.set(pagePath, entry);
+    carried.set(pagePath, { ...entry, carried: true });
   }
   return carried;
 }
@@ -306,6 +306,7 @@ function writeSnapshot(manifest, entries, outputFile, renderFingerprint, carried
         path: entry.path,
         hash: entry.inputHash,
         ...(entry.reuseHash !== undefined ? { reuseHash: entry.reuseHash } : {}),
+        ...(entry.carried ? { carried: true } : {}),
       }));
     }
   }
@@ -416,6 +417,14 @@ async function main() {
     }
     removed = [...previousEntries.keys()]
       .filter((pagePath) => !currentEntries.has(pagePath) && !carried.has(pagePath)).sort();
+    // Kept by an earlier publication, and now neither rendered, kept nor dropped
+    // on purpose. The full overlay the publisher tries next stops on it too.
+    const { losses: lost } = findLostEntries({
+      entries: removed.map((pagePath) => previousEntries.get(pagePath)).filter((entry) => entry.carried
+        && !entryFiles(relativeManifestPath(entry.path, scope)).some((file) => retainedList?.D.has(file))),
+      scope, payload: new Set(payloadFiles), list: null,
+    });
+    if (lost.length > 0) throw new Error(`${lost.length} pagine conservate sparite senza dichiarazione, per esempio ${lost[0][0]}`);
   }
 
   fs.mkdirSync(args.out, { recursive: true });
@@ -474,6 +483,7 @@ async function main() {
     currentRenderFingerprint,
     carriedKinds,
   );
+  fs.writeFileSync(path.join(args.out, 'carried.txt'), `${carried.size}\n`);
   if (retainedList) {
     writePathList(path.join(args.out, 'kept-files.txt'), [...payloadFiles, ...retainedList.R].sort());
     console.log(`manifest delta: retained files=${retainedList.R.size} carried entries=${carried.size}`);

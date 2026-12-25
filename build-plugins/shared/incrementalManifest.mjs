@@ -1519,6 +1519,8 @@ export async function streamIncrementalManifest(file, onEntry, options = {}) {
       inputHash: record.hash,
       kind: currentKind,
       ...(record.reuseHash !== undefined ? { reuseHash: record.reuseHash } : {}),
+      // Shard snapshots only: published by an earlier build, not rendered since.
+      ...(record.carried === true ? { carried: true } : {}),
     };
     // POST_WALK_INCREMENTAL (#8942) adds a compact identity/reference index
     // per entry; consumers decide which projection to retain.

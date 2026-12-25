@@ -9,7 +9,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { MANIFEST_VERSION, PAGE_KINDS } from '../build-plugins/shared/incrementalManifest.mjs';
-import { loadRetainedList } from '../scripts/ci/shard-retained.mjs';
+import { describeRetainedList, findLosses, loadRetainedList, undeclaredLimit } from '../scripts/ci/shard-retained.mjs';
 
 const ROOT = process.cwd();
 type Kind = 'active-job' | 'expired-soft-landing';
@@ -60,13 +60,15 @@ type Push = {
   written?: string[];
   dropped?: string[];
   list?: string | null;
+  /** What the build manifest says about the list; `false` = nothing. */
+  declared?: false | { sha256: string; retained: number };
   mode?: string;
   render?: string;
   env?: Record<string, string>;
 };
 
 /** One build and its push. Without `retained` & co. the option is off. */
-function push(pages: Pages, { retained, written, dropped, list, mode = 'delta', render = 'v1', env = {} }: Push = {}) {
+function push(pages: Pages, { retained, written, dropped, list, declared, mode = 'delta', render = 'v1', env = {} }: Push = {}) {
   const run = fs.mkdtempSync(path.join(root, 'run-'));
   const dist = path.join(run, 'dist');
   const file = (name: string) => `${scope}/${name ? `${name}/` : ''}index.html`;
@@ -83,14 +85,6 @@ function push(pages: Pages, { retained, written, dropped, list, mode = 'delta', 
       lines.push(JSON.stringify({ path: `${scope}/${name}/`, hash: createHash('sha256').update(page.html).digest('hex') }));
     }
   }
-  lines.push(JSON.stringify({
-    type: 'footer',
-    counts: { total: Object.values(byKind).reduce((sum: number, count) => sum + Number(count), 0), byKind },
-    jobsSeoEmitterFingerprint: { 'active-job': `active-${render}`, 'expired-soft-landing': `expired-${render}` },
-  }));
-  fs.mkdirSync(path.join(run, 'manifest'));
-  fs.writeFileSync(path.join(run, 'manifest', 'en.jsonl'), `${lines.join('\n')}\n`);
-
   const listed = retained || written || dropped || list !== undefined;
   if (listed) {
     fs.mkdirSync(path.join(run, 'retained'));
@@ -103,13 +97,32 @@ function push(pages: Pages, { retained, written, dropped, list, mode = 'delta', 
       JSON.stringify({ type: 'header', version: 1, locale: 'en' }), ...rows,
       JSON.stringify({ type: 'footer', rows: rows.length }), '',
     ].join('\n');
-    if (list !== null) fs.writeFileSync(path.join(run, 'retained', 'en.txt'), text);
+    fs.writeFileSync(path.join(run, 'retained', 'en.txt'), text);
+    declared ??= describeRetainedList(path.join(run, 'retained', 'en.txt'));
+    if (list === null) fs.rmSync(path.join(run, 'retained', 'en.txt'));
   }
+  lines.push(JSON.stringify({
+    type: 'footer',
+    counts: { total: Object.values(byKind).reduce((sum: number, count) => sum + Number(count), 0), byKind },
+    ...(declared ? { retained: declared } : {}),
+    jobsSeoEmitterFingerprint: { 'active-job': `active-${render}`, 'expired-soft-landing': `expired-${render}` },
+  }));
+  fs.mkdirSync(path.join(run, 'manifest'));
+  fs.writeFileSync(path.join(run, 'manifest', 'en.jsonl'), `${lines.join('\n')}\n`);
+
 
   // The live layout probe and the layout registry, answered locally.
   const bin = path.join(run, 'bin');
   fs.mkdirSync(bin);
   fs.writeFileSync(path.join(bin, 'curl'), '#!/bin/sh\nprintf "HTTP/2 204\\nx-frontaliere-section-tree-layout: hash-v1\\nx-frontaliere-section: zurigo\\n"\n', { mode: 0o755 });
+  if (env.TEST_BEFORE_PUSH) {
+    // Runs once, after the publisher has cloned and checked, before it pushes.
+    const real = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim();
+    fs.writeFileSync(path.join(bin, 'git'), `#!/bin/sh
+case " $* " in *" commit-tree "*) if [ ! -e '${run}/raced' ]; then : > '${run}/raced'; ${env.TEST_BEFORE_PUSH.replace(/^git/, real)} >/dev/null 2>&1; fi;; esac
+exec ${real} "$@"
+`, { mode: 0o755 });
+  }
   const fanned = ['ticino', 'zurigo', 'berna'];
   const registry = path.join(run, 'registry.mjs');
   fs.writeFileSync(registry, `console.log(${JSON.stringify(JSON.stringify(fanned))});\n`);
@@ -158,10 +171,11 @@ console.log(JSON.stringify({ decision: fanned ? 'already' : 'keep', moved: Numbe
 
 const FIRST: Pages = {
   job: active('open job'), other: active('other job'),
-  old1: archived('closed 1'), old2: archived('closed 2'), nude: bare('closed without a record'),
+  old1: archived('closed 1'), old2: archived('closed 2'), old3: archived('closed 3'),
+  nude: bare('old address without a record'),
 };
-const LIVE: Pages = { job: active('open job, edited'), other: FIRST.other };
-const ARCHIVE = ['old1', 'old2', 'nude'];
+const LIVE: Pages = { job: active('open job, edited'), other: FIRST.other, nude: FIRST.nude };
+const ARCHIVE = ['old1', 'old2', 'old3'];
 
 function seed(): string {
   const first = push(FIRST);
@@ -178,6 +192,20 @@ function expectStopped(result: ReturnType<typeof push>, before: string, message:
   expect(head()).toBe(before);
 }
 
+/** As expectStopped, on a path that tries the full overlay first. */
+function expectStopped2(result: ReturnType<typeof push>, before: string, message: RegExp): void {
+  expect(result.output).toMatch(message);
+  expect([result.status, result.pushed]).toEqual([1, false]);
+  expect(result.reason).toMatch(/^retained pages: /);
+  expect(head()).toBe(before);
+}
+
+/** A valid list whose only line belongs to another shard. */
+const foreignList = () => [
+  JSON.stringify({ type: 'header', version: 1, locale: 'en' }), 'R\ten/another-section/x/index.html',
+  JSON.stringify({ type: 'footer', rows: 1 }), '',
+].join('\n');
+
 describe('section shard with retained archive pages', () => {
   it.each(['uri', 'zurigo'] as const)('keeps them over several pushes, with and without the hash layout (%s)', (name) => {
     useSection(name);
@@ -185,22 +213,24 @@ describe('section shard with retained archive pages', () => {
     seed();
     const second = push(LIVE, { retained: ARCHIVE });
     expect(second.status, second.output).toBe(0);
-    expect(second.output).toContain('retained=3 overridden=0 written=0 removed-declared=0 removed-ordinary=0 losses=0');
+    expect(second.output).toContain('retained=3 overridden=0 written=0 removed-declared=0 removed-undeclared=0 removed-ordinary=0 losses=0');
     expect(published()).toEqual({
       '': 'section root', job: 'open job, edited', other: 'other job',
-      old1: 'closed 1', old2: 'closed 2', nude: 'closed without a record',
+      old1: 'closed 1', old2: 'closed 2', old3: 'closed 3', nude: 'old address without a record',
     });
-    expect(service('.shard-filecount')).toBe('6');
+    expect(service('.shard-filecount')).toBe('7');
+    expect(service('.shard-carried')).toBe('3');
 
     // Their manifest entries survived too: dropping one later still works.
-    const third = push(LIVE, { retained: ['old1', 'nude'], dropped: ['old2'] });
+    const third = push(LIVE, { retained: ['old1', 'old3'], dropped: ['old2'] });
     expect(third.status, third.output).toBe(0);
-    expect(Object.keys(published()).sort()).toEqual(['', 'job', 'nude', 'old1', 'other']);
+    expect(Object.keys(published()).sort()).toEqual(['', 'job', 'nude', 'old1', 'old3', 'other']);
 
     // Back to a build that renders everything, option off.
     const fourth = push({ ...FIRST, old1: archived('closed 1, new text') });
     expect(fourth.status, fourth.output).toBe(0);
     expect(published()).toMatchObject({ old1: 'closed 1, new text', old2: 'closed 2', job: 'open job' });
+    expect(() => service('.shard-carried')).toThrow();
   }, 120_000);
 
   it('lets a rendered page win over its retained line', () => {
@@ -213,11 +243,11 @@ describe('section shard with retained archive pages', () => {
 
   it('publishes a page that has just closed and still removes an ordinary one', () => {
     seed();
-    const result = push({ job: archived('job closed today') }, { retained: ARCHIVE, written: ['job'] });
+    const result = push({ job: archived('job closed today'), nude: FIRST.nude }, { retained: ARCHIVE, written: ['job'] });
     expect(result.status, result.output).toBe(0);
     expect(result.output).toContain('removed-ordinary=1 losses=0');
     expect(published()).toEqual({
-      '': 'section root', job: 'job closed today', old1: 'closed 1', old2: 'closed 2', nude: 'closed without a record',
+      '': 'section root', job: 'job closed today', old1: 'closed 1', old2: 'closed 2', old3: 'closed 3', nude: 'old address without a record',
     });
   }, 60_000);
 
@@ -231,7 +261,7 @@ describe('section shard with retained archive pages', () => {
     expect(footer.renderFingerprint).not.toHaveProperty('expired-soft-landing');
     // Same input, other bytes: the old hash alone would call it unchanged.
     const again = push({ ...LIVE, ...FIRST, job: LIVE.job }, { render: 'v2' });
-    expect(again.output).toMatch(/render-stale=expired-soft-landing:2/);
+    expect(again.output).toMatch(/render-stale=expired-soft-landing:3/);
   }, 60_000);
 
   it('drops the history at the cap without losing a page or fetching the blobs', () => {
@@ -245,7 +275,7 @@ describe('section shard with retained archive pages', () => {
     expect(wanted.size).toBeGreaterThan(1);
     expect(commits()).toBe('1');
     expect(service('.shard-deploys')).toBe('1');
-    expect(Object.keys(published())).toHaveLength(6);
+    expect(Object.keys(published())).toHaveLength(7);
     git('-C', remote, 'fsck', '--full', '--strict');
     expect(result.output).toContain('republished without history');
     // And the next delta starts from there.
@@ -273,19 +303,139 @@ describe('section shard with retained archive pages', () => {
     expect(result.reason).toContain('archive pages would be lost');
   }, 60_000);
 
-  it('stops when an archive page disappears undeclared', () => {
+  it('stops when a page kept before disappears undeclared, and lets a newer one go', () => {
+    seed();
+    // Closed after the build's list was made: in no line of it, rendered once.
+    expect(push({ ...LIVE, late: archived('closed later') }, { retained: ARCHIVE }).status).toBe(0);
+    const before = head();
+    expectStopped(push({ ...LIVE, late: archived('closed later') }, { retained: ['old1', 'old3'] }), before,
+      /pagine conservate sparite senza dichiarazione, per esempio .*old2/);
+    const gone = push(LIVE, { retained: ARCHIVE });
+    expect(gone.status, gone.output).toBe(0);
+    expect(gone.output).toContain('removed-undeclared=1 removed-ordinary=0 losses=0');
+    expect(gone.output).toContain('1 archive pages newer than the list are gone, first 1: late/index.html');
+    expect(published()).not.toHaveProperty('late');
+  }, 60_000);
+
+  it('stops when too many archive pages disappear undeclared, or the list has no line for the shard', () => {
+    const many = Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`many${i}`, archived(`closed ${i}`)]));
+    expect(push({ ...FIRST, ...many }).status).toBe(0);
+    const before = head();
+    const env = { SHARD_SHRINK_GUARD_PCT: '95' };
+    expectStopped(push(LIVE, { retained: ARCHIVE, env }), before, /tolta senza essere dichiarata \(21 su 24\)/);
+    // The list is valid and declared, but every line belongs to another shard.
+    const elsewhere = foreignList();
+    const all = push({ ...LIVE, ...many }, { list: elsewhere });
+    expectStopped(all, before, /tolta senza essere dichiarata \(3 su 24\)/);
+    expect(all.reason).toContain('archive pages would be lost');
+    // The same through the full overlay, reached here at the history cap.
+    expectStopped2(push({ ...LIVE, ...many }, { list: elsewhere, env: { SHARD_HISTORY_CAP: '1' } }), before, /tolta senza essere dichiarata/);
+  }, 120_000);
+
+  it('stops when the build kept pages and its list got lost on the way', () => {
     const before = seed();
-    expectStopped(push(LIVE, { retained: ['old1', 'nude'] }), before, /old2\/index\.html: pagina d'archivio tolta senza essere dichiarata/);
+    // Before any shard says so itself: the build manifest is the only witness.
+    const lost = push(LIVE, { retained: ARCHIVE, list: null });
+    expectStopped(lost, before, /dichiara 3 pagine conservate ma l'elenco manca/);
+    expect(lost.reason).toContain('unusable list');
+    expectStopped(push(LIVE, { retained: ARCHIVE, env: { SHARD_RETAINED_DIR: '' } }), before, /l'elenco manca/);
+    expectStopped(push(LIVE, { retained: ARCHIVE, declared: false }), before, /non dichiarata dal manifest/);
+    expectStopped(push(LIVE, { retained: ARCHIVE, declared: { sha256: '0'.repeat(64), retained: 3 } }), before, /non è quella dichiarata/);
+  }, 60_000);
+
+  it.each(['delta', 'full'])('stops when the kept pages are missing from a build that declares nothing (%s)', (mode) => {
+    seed();
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    const before = head();
+    const env = { SHARD_SHRINK_GUARD_PCT: '95', SHARD_PUSH_VERIFY: '0' };
+    expectStopped2(push(LIVE, { mode, env }), before, /conservata finora, non rifatta e non dichiarata/);
+    expectStopped2(push(LIVE, { mode, env: { ...env, SHARD_HISTORY_CAP: '1' } }), before, /published archive pages would be lost/);
+    expectStopped2(push({ ...LIVE, old1: FIRST.old1, old2: FIRST.old2 }, { mode, env }), before, /old3/);
+    // Rendering them all again is the way back, whatever the path.
+    const back = push({ ...LIVE, old1: FIRST.old1, old2: archived('closed 2, new text'), old3: FIRST.old3 }, { mode, env });
+    expect(back.status, back.output).toBe(0);
+    expect(published()).toMatchObject({ old1: 'closed 1', old2: 'closed 2, new text', old3: 'closed 3' });
+    expect(() => service('.shard-carried')).toThrow();
+  }, 180_000);
+
+  it('goes back to a full flatten at the history cap once everything is rendered', () => {
+    seed();
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    const back = push(FIRST, { env: { SHARD_HISTORY_CAP: '1' } });
+    expect(back.status, back.output).toBe(0);
+    expect(commits()).toBe('1');
+    expect(Object.keys(published())).toHaveLength(7);
+    expect(() => service('.shard-carried')).toThrow();
+  }, 60_000);
+
+  it('stops when another writer publishes between the clone and the push, and keeps its commit', () => {
+    seed();
+    const other = path.join(root, 'other');
+    git('clone', '-q', `file://${remote}`, other);
+    git('-C', other, 'config', 'user.email', 'other@example.com');
+    git('-C', other, 'config', 'user.name', 'other');
+    fs.writeFileSync(path.join(other, 'theirs.txt'), 'published meanwhile');
+    git('-C', other, 'add', '-A');
+    git('-C', other, 'commit', '-qm', 'other writer');
+    const theirs = git('-C', other, 'rev-parse', 'HEAD');
+    const result = push(LIVE, { retained: ARCHIVE, env: { TEST_BEFORE_PUSH: `git -C '${other}' push -q origin HEAD:main` } });
+    expect(result.output).toMatch(/stale info|shard push failed/);
+    expect(result.status).not.toBe(0);
+    expect(head()).toBe(theirs);
+    expect(published()).toMatchObject({ job: 'open job', old1: 'closed 1' });
+  }, 60_000);
+
+  it('stops rather than shrink past the guard, and publishes a full rewrite', () => {
+    const jobs = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`job${i}`, active(`job ${i}`)]));
+    expect(push({ ...FIRST, ...jobs }).status).toBe(0);
+    const before = head();
+    expectStopped(push(LIVE, { retained: ARCHIVE }), before, /delta not possible \(shrink guard would reject 19 -> 7/);
+    // Over 90% of what the build rendered moved: the other write path.
+    const edited = Object.fromEntries([...Object.keys(jobs), 'job', 'other'].map((name) => [name, active(`${name}, edited`)]));
+    const rewrite = push({ ...edited, nude: FIRST.nude }, { retained: ARCHIVE });
+    expect(rewrite.status, rewrite.output).toBe(0);
+    expect(rewrite.output).toContain('full-rewrite fast path');
+    expect(published()).toMatchObject({ job3: 'job3, edited', old1: 'closed 1', old2: 'closed 2', old3: 'closed 3' });
+  }, 120_000);
+
+  it('keeps them through a push split in checkpoints', () => {
+    seed();
+    const result = push(LIVE, { retained: ARCHIVE, env: { SHARD_DELTA_RESUME_THRESHOLD: '1', SHARD_DELTA_CHECKPOINT_FILES: '1' } });
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('resumable delta enabled');
+    expect(published()).toMatchObject({ job: 'open job, edited', old1: 'closed 1', old2: 'closed 2', old3: 'closed 3' });
+  }, 60_000);
+
+  it('stops once the history could not be dropped for as many pushes as the cap', () => {
+    seed();
+    for (const text of ['b', 'c']) expect(push({ ...LIVE, job: active(text) }, { retained: ARCHIVE }).status).toBe(0);
+    const before = head();
+    const result = push(LIVE, { retained: ARCHIVE, env: { SHARD_HISTORY_CAP: '1' } });
+    expectStopped(result, before, /publications without dropping the history \(cap 1\)/);
+    expect(result.reason).toContain('without dropping the history');
+  }, 60_000);
+
+  it('stops on a kept page without a published archive entry, or written in another file', () => {
+    const before = seed();
+    const { nude: _, ...rest } = LIVE;
+    expectStopped(push(rest, { retained: [...ARCHIVE, 'nude'] }), before, /nude\/index\.html: conservata ma senza una voce d'archivio/);
+    const flat = findLosses({
+      head: new Map([['a.html', '1']]), next: new Map([['a.html', '1'], ['a/index.html', '2']]),
+      list: { R: new Set(['a.html']), W: new Set(), D: new Set() }, payload: new Set(['a/index.html']),
+      entries: [{ path: 's/a', kind: 'expired-soft-landing' }], scope: 's',
+    });
+    expect(flat.losses).toEqual([['a.html', expect.stringContaining('altro file')]]);
+    expect([undeclaredLimit(100), undeclaredLimit(275_846)]).toEqual([20, 689]);
   }, 60_000);
 
   it('stops when a page declared written was not', () => {
     const before = seed();
-    expectStopped(push(LIVE, { retained: ['old1', 'old2'], written: ['nude'] }), before, /nude\/index\.html: dichiarata scritta/);
+    expectStopped(push(LIVE, { retained: ['old1', 'old2'], written: ['old3'] }), before, /old3\/index\.html: dichiarata scritta/);
   }, 60_000);
 
   it('stops rather than keep an open job on a closed address', () => {
     const before = seed();
-    expectStopped(push({ job: LIVE.job }, { retained: [...ARCHIVE, 'other'] }), before, /delta not possible/);
+    expectStopped(push({ job: LIVE.job, nude: FIRST.nude }, { retained: [...ARCHIVE, 'other'] }), before, /delta not possible/);
   }, 60_000);
 
   it('stops instead of rebuilding the tree when the delta is not possible', () => {
@@ -323,7 +473,6 @@ describe('section shard with retained archive pages', () => {
     const header = JSON.stringify({ type: 'header', version: 1, locale: 'en' });
     const footer = (rows: number) => JSON.stringify({ type: 'footer', rows });
     for (const list of [
-      null,
       '',
       `${header}\n${row}\n`,
       `${header}\n${row}\n${footer(2)}\n`,
@@ -333,21 +482,20 @@ describe('section shard with retained archive pages', () => {
       `${JSON.stringify({ type: 'header', version: 2, locale: 'en' })}\n${row}\n${footer(1)}\n`,
       `${header}\nR\t${scope}/../x/index.html\n${footer(1)}\n`,
     ]) {
-      expectStopped(push(LIVE, { list }), before, /unreadable retained list/);
+      expectStopped(push(LIVE, { list }), before, /unusable retained list/);
     }
   }, 120_000);
 
-  it('leaves a shard without retained pages on the ordinary path', () => {
+  it('leaves a shard without archive pages on the ordinary path', () => {
     // Same bytes and same fallbacks as with the option off.
-    const elsewhere = `${JSON.stringify({ type: 'header', version: 1, locale: 'en' })}\nR\ten/another-section/x/index.html\n${JSON.stringify({ type: 'footer', rows: 1 })}\n`;
-    const trees = [undefined, elsewhere].map((list) => {
+    const [one, two]: Pages[] = [{ job: active('a'), other: active('b') }, { job: active('c'), other: active('b') }];
+    const trees = [undefined, foreignList()].map((list) => {
       fs.rmSync(remote, { recursive: true, force: true });
       git('init', '--bare', '-q', '-b', 'main', remote);
       const env = { GITHUB_SHA: 'abcdef0123456789' };
-      const first = push(FIRST, { list, env });
-      expect(first.output).toContain('using full overlay');
-      expect(push(LIVE, { list, env }).status).toBe(0);
-      const capped = push({ job: LIVE.job, old1: FIRST.old1, other: FIRST.other }, { list, env: { ...env, SHARD_HISTORY_CAP: '2' } });
+      expect(push(one, { env }).output).toContain('using full overlay');
+      expect(push(two, { list, env }).status).toBe(0);
+      const capped = push(one, { list, env: { ...env, SHARD_HISTORY_CAP: '2' } });
       expect(capped.output).toContain('using full overlay');
       expect(capped.status, capped.output).toBe(0);
       return git('-C', remote, 'rev-parse', 'main^{tree}');
