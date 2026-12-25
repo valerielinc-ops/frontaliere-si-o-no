@@ -19,8 +19,11 @@ export function countQueuedOffers(ready, publishedIds, heldIds) {
     !deadlineRefresh && !dailyRetry && !publishedIds.has(id) && !heldIds.has(id)).length;
 }
 
-/** Offers this run put on hold for the first time. A daily retry held again moves nothing forward. */
-export function countNewHolds(ready, heldIds) {
+/**
+ * Holds that let the next run pick other offers: new ones and renewals of an
+ * expired one, whose attempts are bounded. A daily retry held again is neither.
+ */
+export function countHoldsMakingRoom(ready, heldIds) {
   return ready.filter(({ id, dailyRetry }) => !dailyRetry && heldIds.has(id)).length;
 }
 
@@ -38,7 +41,7 @@ export function decideFastLaneRelaunch(result, env) {
   if (count(depth) === null) return stop("unknown-depth");
   const allHeld = ALL_HELD_OUTCOMES.has(result?.outcome);
   if (result?.outcome !== "published" && !allHeld) return stop(`outcome-${result?.outcome || "failed"}`);
-  // A new hold is progress too: the next run picks other offers.
+  // A hold is progress too: the next run picks other offers.
   if (!(count(result.offers) > 0) && !(count(result.heldOffers) > 0)) return stop("no-offer-published");
   // Such a run ends before the sitemaps, so it has no removals to report.
   if (!allHeld && result.blockedRemovals !== 0) return stop("sitemap-removals-blocked");

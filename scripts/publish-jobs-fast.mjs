@@ -33,7 +33,7 @@ import {
   runLiveAdoption,
   selectAdoptionCandidates,
 } from "./lib/jobs-fast-adopt.mjs";
-import { countNewHolds, countQueuedOffers, decideFastLaneRelaunch } from "./lib/jobs-fast-relaunch.mjs";
+import { countHoldsMakingRoom, countQueuedOffers, decideFastLaneRelaunch } from "./lib/jobs-fast-relaunch.mjs";
 import {
   createOfferDefects,
   MAX_DAILY_RETRIES_PER_RUN,
@@ -2631,7 +2631,7 @@ export async function runJobsFastPublish({
   const batchIds = candidates.map((candidate) => candidate.id);
   const heldResult = (outcome) => ({
     outcome, offers: 0, pages: 0,
-    heldOffers: countNewHolds(ready, defects.heldIds),
+    heldOffers: countHoldsMakingRoom(ready, defects.heldIds),
     queuedRemaining: countQueuedOffers(ready, new Set(), defects.heldIds),
   });
   const expectedPagePlan = buildFastLaneExpectedPagePlan(
@@ -3107,7 +3107,7 @@ export async function runJobsFastPublish({
         liveVerifiedOffers: stateRecords.filter(({ paths }) => paths.length > 0).length,
         offers: stateRecords.length,
         pages: outputPageCount,
-        heldOffers: countNewHolds(ready, defects.heldIds),
+        heldOffers: countHoldsMakingRoom(ready, defects.heldIds),
         queuedRemaining: countQueuedOffers(ready, publishedIds, defects.heldIds),
       };
     } finally {
