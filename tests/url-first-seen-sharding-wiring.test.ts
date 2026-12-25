@@ -167,12 +167,12 @@ describe('every workflow that names the legacy exclusion also excludes the shard
     expect(offenders).toEqual([]);
   });
 
-  it('deploy.yml names the directory in all four places the file was named', () => {
+  it('deploy.yml names the directory everywhere the file is named', () => {
     const deploy = read('.github/workflows/deploy.yml');
     expect(deploy.split('\n').filter((l) => l.trim() === `/${URL_FIRST_SEEN_DIR}/`)).toHaveLength(1);
-    expect(deploy.split('\n').filter((l) => l.trim() === `!/${URL_FIRST_SEEN_DIR}/`)).toHaveLength(3);
+    expect(deploy.split('\n').filter((l) => l.trim() === `!/${URL_FIRST_SEEN_DIR}/`)).toHaveLength(4);
     expect(deploy.split('\n').filter((l) => l.trim() === `/${URL_FIRST_SEEN_LEGACY_FILE}`)).toHaveLength(1);
-    expect(deploy.split('\n').filter((l) => l.trim() === `!/${URL_FIRST_SEEN_LEGACY_FILE}`)).toHaveLength(3);
+    expect(deploy.split('\n').filter((l) => l.trim() === `!/${URL_FIRST_SEEN_LEGACY_FILE}`)).toHaveLength(4);
   });
 
   it('tests.yml ignores pushes that only touch shards, like the legacy file', () => {
