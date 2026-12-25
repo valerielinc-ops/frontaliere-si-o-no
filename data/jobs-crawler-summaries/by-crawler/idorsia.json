@@ -1,7 +1,7 @@
 {
   "key": "idorsia",
   "label": "Idorsia Pharmaceuticals",
-  "generatedAt": "2026-12-25T10:31:20.660Z",
+  "generatedAt": "2026-12-25T22:10:14.971Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 10740,
-  "avgDurationMs": 10740,
+  "durationMs": 14470,
+  "avgDurationMs": 14470,
   "durationHistory": [
-    10740
+    14470
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Senior-Global-Medical-Director-BL/1444192433/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:31:11.094Z",
+      "crawledAt": "2026-12-25T22:10:01.843Z",
       "addressLocality": "Allschwil, Basel Area",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:31:11.094Z",
+      "validThrough": "2027-01-24T22:10:01.843Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Senior-SAP-Business-Analyst-Finance-Specialist-BL/1446562533/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:31:10.769Z",
+      "crawledAt": "2026-12-25T22:10:01.477Z",
       "addressLocality": "Allschwil, Basel Area",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "salarySource": "estimated",
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:31:10.769Z",
+      "validThrough": "2027-01-24T22:10:01.477Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -129,7 +129,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Drug-Safety-Physician-BL/1435848933/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:31:10.437Z",
+      "crawledAt": "2026-12-25T22:10:01.088Z",
       "addressLocality": "Allschwil, Basel Area",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -152,7 +152,7 @@
       "salarySource": "estimated",
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:31:10.437Z",
+      "validThrough": "2027-01-24T22:10:01.088Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -174,7 +174,7 @@
       "url": "https://careers.idorsia.com/job/Basel-Payroll-Specialist/1464132933/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:31:09.979Z",
+      "crawledAt": "2026-12-25T22:10:00.696Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -208,7 +208,7 @@
       },
       "streetAddress": "Hegenheimermattweg 91",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T10:31:09.979Z",
+      "validThrough": "2027-03-08T22:10:00.696Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -230,7 +230,7 @@
       "url": "https://careers.idorsia.com/job/Basel-Senior-Manager%2C-Global-Supply-Chain-Operations/1468757433/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:31:09.644Z",
+      "crawledAt": "2026-12-25T22:10:00.300Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -253,7 +253,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:31:09.644Z",
+      "validThrough": "2027-03-22T22:10:00.300Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -264,5 +264,5 @@
       }
     }
   ],
-  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }
