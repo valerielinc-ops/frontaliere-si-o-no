@@ -10,6 +10,7 @@
         "preset": "desktop",
         "blockedUrlPatterns": [
           "*/g/collect*",
+          "*/cdn-cgi/rum*",
           "*t.frontaliereticino.ch/e/*",
           "*t.frontaliereticino.ch/s/*",
           "*t.frontaliereticino.ch/i/v0/e/*"
