@@ -1,7 +1,7 @@
 {
   "crawlerKey": "michaelpage",
-  "assembledAt": "2026-12-24T21:21:41.422Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T09:09:18.252Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "michaelpage-30ad19323615",
@@ -35,7 +35,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeurice-administratifve-financiere/ref/jn-072026-7062316",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T21:21:30.607Z",
+      "crawledAt": "2026-12-25T09:09:07.586Z",
       "addressLocality": "Vaud",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -111,7 +111,7 @@
       "postalCode": "1003",
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:21:30.607Z",
+      "validThrough": "2027-01-24T09:09:07.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -146,7 +146,7 @@
       "url": "https://www.pageexecutive.com/job-detail/food-beverage-director-luxury-alpine-resort/ref/jn-052026-7015573",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.606Z",
+      "crawledAt": "2026-12-25T09:09:07.585Z",
       "addressLocality": "Valais",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -181,7 +181,7 @@
       "postalCode": "1950",
       "streetAddress": "Valais",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:21:30.606Z",
+      "validThrough": "2027-01-24T09:09:07.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +216,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeur-ou-directrice-des-soins/ref/jn-032026-6980934",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T21:21:30.606Z",
+      "crawledAt": "2026-12-25T09:09:07.584Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -265,7 +265,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:21:30.606Z",
+      "validThrough": "2027-01-24T09:09:07.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +300,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeurice-comptabilit%C3%A9-reporting-consolidation/ref/jn-052026-7014706",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T21:21:30.605Z",
+      "crawledAt": "2026-12-25T09:09:07.583Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -361,7 +361,7 @@
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:21:30.605Z",
+      "validThrough": "2027-01-24T09:09:07.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -396,7 +396,7 @@
       "url": "https://www.pageexecutive.com/job-detail/finance-director-finance-business-partner/ref/jn-112026-7146093",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.604Z",
+      "crawledAt": "2026-12-25T09:09:07.582Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -442,7 +442,85 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:21:30.604Z",
+      "validThrough": "2027-02-14T09:09:07.582Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "michaelpage-f60dc7e3b1fa",
+      "slug": "compliance-direttore-michael-page-zurich-f60dc7e3",
+      "slugByLocale": {
+        "it": "compliance-direttore-michael-page-zurich-f60dc7e3",
+        "en": "compliance-director-michael-page-zurich-switzerland-f60dc7e3",
+        "de": "compliance-director-michael-page-zurich-switzerland-f60dc7e3",
+        "fr": "compliance-director-michael-page-zurich-switzerland-f60dc7e3"
+      },
+      "slugDisambiguator": "f60dc7e3",
+      "company": "Michael Page",
+      "companyKey": "michaelpage",
+      "companyDomain": "pageexecutive.com",
+      "title": "Compliance Director",
+      "titleByLocale": {
+        "it": "Compliance Direttore",
+        "en": "Compliance Director",
+        "de": "Compliance Direktor",
+        "fr": "Compliance Directeur"
+      },
+      "description": "About Our Client\nOur client is a leading international financial services organisation operating in a regulated environment and partnering with a wide range of institutional clients. Combining a collaborative culture, entrepreneurial mindset and strong international footprint, the company offers a high-visibility environment where individuals are empowered to influence strategic decisions and drive change.\n\nJob Description\n• Lead and continuously enhance the compliance framework of the Swiss regulated entity.\n• Serve as the primary compliance contact for Swiss regulatory authorities, auditors and key external stakeholders.\n• Monitor regulatory developments and ensure timely implementation of applicable requirements.\n• Advise senior management and business leaders on regulatory, conduct and compliance matters.\n• Oversee AML, KYC and broader financial crime compliance activities.\n• Manage compliance monitoring, risk assessments and regulatory reporting processes.\n• Support regulatory reviews, audits and remediation programmes.\n• Contribute to strategic and business transformation initiatives.\n• Promote a strong culture of compliance across the organisation through close collaboration with Legal, Risk, Operations, HR and business teams.\n\nThe Successful Applicant\nWe are seeking a broad and commercially minded compliance professional who can operate both strategically and operationally.\nYou are likely to bring:\n• Experience as a Head of Compliance, Compliance Director, Chief Compliance Officer or a Deputy Head with significant autonomy.\n• Direct exposure to Swiss regulation, including interactions with FINMA, regulatory audits and governance bodies.\n• Experience within a regulated financial institution such as asset management, wealth management, private banking, securities, fund services, brokerage or fintech.\n• A generalist compliance background covering governance, regulatory reporting, monitoring, AML/KYC, financial crime and advisory activities.\n• The ability to operate independently and successfully within a lean, entrepreneurial environment.\n• Strong stakeholder management skills and the confidence to advise senior executives and board-level audiences.\n• Excellent communication skills in English. Additional languages are considered an asset.\n\nWhat's on Offer\n• High visibility within a growing international organisation.\n• Significant autonomy and direct exposure to senior decision-makers.\n• A dynamic, agile and entrepreneurial environment.\n• Broad responsibilities across the entire compliance agenda rather than a narrow specialist mandate.\n• Opportunity to influence both local and regional compliance initiatives.",
+      "descriptionByLocale": {
+        "it": "Informazioni sul nostro cliente\nIl nostro cliente è un'organizzazione di servizi finanziari internazionali leader che opera in un ambiente regolamentato e collabora con una vasta gamma di clienti istituzionali. Combinando una cultura collaborativa, una mentalità imprenditoriale e una forte impronta internazionale, l'azienda offre un ambiente ad alta visibilità in cui gli individui sono autorizzati a influenzare le decisioni strategiche e il cambiamento di unità.\n\nDescrizione del lavoro\n• Guidare e migliorare continuamente il quadro di conformità dell'ente regolamentato svizzero.\n• Servire come principale contatto di conformità per le autorità di regolamentazione, i revisori e le principali parti interessate esterne.\n• Monitorare gli sviluppi normativi e garantire l'implementazione tempestiva dei requisiti applicabili.\n• Consigli per la gestione senior e i leader aziendali in materia di regolamentazione, condotta e conformità.\n• Superare AML, KYC e le attività più ampie di conformità alla criminalità finanziaria.\n• Gestisci il monitoraggio della conformità, le valutazioni dei rischi e i processi di reporting normativo.\n• Sostenere le revisioni, i controlli e i programmi di bonifica.\n• Contribuire a iniziative di trasformazione strategica e commerciale.\n• Promuovere una forte cultura della conformità in tutta l'organizzazione attraverso una stretta collaborazione con Legal, Risk, Operations, HR e business team.\n\nIl candidato di successo\nSiamo alla ricerca di un professionista di conformità ampio e commercialmente pensato che può operare sia strategicamente che operativamente.\nÈ probabile che porti:\n• Esperienza come Capo di Compliance, Direttore di Compliance, Chief Compliance Officer o Vice Head con notevole autonomia.\n• Esposizione diretta alla normativa svizzera, comprese le interazioni con la FINMA, gli audit normativi e gli organi di governance.\n• Esperienza all'interno di un istituto finanziario regolamentato come gestione patrimoniale, gestione patrimoniale, private banking, titoli, servizi di fondo, intermediazione o fintech.\n• Uno sfondo di conformità generalista riguardante la governance, la relazione regolamentare, il monitoraggio, AML/KYC, la criminalità finanziaria e le attività di consulenza.\n• La capacità di operare in modo indipendente e con successo in un ambiente magra e imprenditoriale.\n• Forte capacità di gestione degli stakeholder e la fiducia di consigliare dirigenti senior e il pubblico di livello del consiglio.\n• Eccellente capacità di comunicazione in inglese. Le lingue aggiuntive sono considerate un bene.\n\nCosa c'è in Offerta\n• Alta visibilità all'interno di una crescente organizzazione internazionale.\n• Autonomia significativa e esposizione diretta ai decisori senior.\n• Un ambiente dinamico, agile e imprenditoriale.\n• Ampie responsabilità in tutto l'ordine del giorno di conformità piuttosto che uno stretto mandato specialistico.\n• Opportunità di influenzare sia le iniziative locali che regionali di conformità.",
+        "en": "About Our Client\nOur client is a leading international financial services organisation operating in a regulated environment and partnering with a wide range of institutional clients. Combining a collaborative culture, entrepreneurial mindset and strong international footprint, the company offers a high-visibility environment where individuals are empowered to influence strategic decisions and drive change.\n\nJob Description\n• Lead and continuously enhance the compliance framework of the Swiss regulated entity.\n• Serve as the primary compliance contact for Swiss regulatory authorities, auditors and key external stakeholders.\n• Monitor regulatory developments and ensure timely implementation of applicable requirements.\n• Advise senior management and business leaders on regulatory, conduct and compliance matters.\n• Oversee AML, KYC and broader financial crime compliance activities.\n• Manage compliance monitoring, risk assessments and regulatory reporting processes.\n• Support regulatory reviews, audits and remediation programmes.\n• Contribute to strategic and business transformation initiatives.\n• Promote a strong culture of compliance across the organisation through close collaboration with Legal, Risk, Operations, HR and business teams.\n\nThe Successful Applicant\nWe are seeking a broad and commercially minded compliance professional who can operate both strategically and operationally.\nYou are likely to bring:\n• Experience as a Head of Compliance, Compliance Director, Chief Compliance Officer or a Deputy Head with significant autonomy.\n• Direct exposure to Swiss regulation, including interactions with FINMA, regulatory audits and governance bodies.\n• Experience within a regulated financial institution such as asset management, wealth management, private banking, securities, fund services, brokerage or fintech.\n• A generalist compliance background covering governance, regulatory reporting, monitoring, AML/KYC, financial crime and advisory activities.\n• The ability to operate independently and successfully within a lean, entrepreneurial environment.\n• Strong stakeholder management skills and the confidence to advise senior executives and board-level audiences.\n• Excellent communication skills in English. Additional languages are considered an asset.\n\nWhat's on Offer\n• High visibility within a growing international organisation.\n• Significant autonomy and direct exposure to senior decision-makers.\n• A dynamic, agile and entrepreneurial environment.\n• Broad responsibilities across the entire compliance agenda rather than a narrow specialist mandate.\n• Opportunity to influence both local and regional compliance initiatives.",
+        "de": "Über unseren Kunden\nUnser Kunde ist eine führende internationale Finanzdienstleistungsorganisation, die in einem regulierten Umfeld tätig ist und mit einer Vielzahl von institutionellen Kunden zusammenarbeitet. Durch die Kombination einer kollaborativen Kultur, einer unternehmerischen Denkweise und einer starken internationalen Präsenz bietet das Unternehmen ein Umfeld mit hoher Sichtbarkeit, in dem Einzelpersonen in die Lage versetzt werden, strategische Entscheidungen zu beeinflussen und Veränderungen voranzutreiben.\n\nStellenbeschreibung\n• Leitung und kontinuierliche Verbesserung des Compliance-Frameworks des Schweizer regulierten Unternehmens.\n• Als primärer Compliance-Kontakt für Schweizer Regulierungsbehörden, Auditoren und wichtige externe Stakeholder.\n• Überwachung der regulatorischen Entwicklungen und Gewährleistung der rechtzeitigen Umsetzung der geltenden Anforderungen.\n• Beratung von Führungskräften und Unternehmensleitern in Regulierungs-, Verhaltens- und Compliance-Fragen.\n• Beaufsichtigen Sie AML, KYC und breitere Compliance-Aktivitäten im Bereich Finanzkriminalität.\n• Verwalten Sie Compliance-Überwachung, Risikobewertungen und regulatorische Reporting-Prozesse.\n• Unterstützung regulatorischer Überprüfungen, Audits und Sanierungsprogramme.\n• Beitrag zu strategischen und geschäftlichen Transformationsinitiativen.\n• Förderung einer starken Compliance-Kultur im gesamten Unternehmen durch enge Zusammenarbeit mit Legal-, Risk-, Operations-, HR- und Business-Teams.\n\nDer erfolgreiche Bewerber\nWir suchen einen breiten und kaufmännischen Compliance-Profi, der sowohl strategisch als auch operativ agieren kann.\nSie werden wahrscheinlich bringen:\n• Erfahrung als Head of Compliance, Compliance Director, Chief Compliance Officer oder stellvertretender Leiter mit erheblicher Autonomie.\n• Direkte Exposition gegenüber der Schweizer Regulierung, einschließlich Interaktionen mit der FINMA, regulatorischen Audits und Governance-Gremien.\n• Erfahrung in einem regulierten Finanzinstitut wie Vermögensverwaltung, Vermögensverwaltung, Private Banking, Wertpapiere, Fondsdienstleistungen, Brokerage oder Fintech.\n• Ein allgemeiner Compliance-Hintergrund, der Governance, regulatorische Berichterstattung, Überwachung, AML / KYC, Finanzkriminalität und Beratungsaktivitäten umfasst.\n• Die Fähigkeit, unabhängig und erfolgreich in einem schlanken, unternehmerischen Umfeld zu arbeiten.\n• Starke Fähigkeiten im Stakeholder-Management und das Vertrauen, Führungskräfte und Vorstandsmitglieder zu beraten.\n• Hervorragende Kommunikationsfähigkeiten in Englisch. Zusätzliche Sprachen gelten als Asset.\n\nWas ist im Angebot\n• Hohe Sichtbarkeit innerhalb einer wachsenden internationalen Organisation.\n• Erhebliche Autonomie und direkte Exposition gegenüber hochrangigen Entscheidungsträgern.\n• Ein dynamisches, agiles und unternehmerisches Umfeld.\n• Breite Verantwortlichkeiten auf der gesamten Compliance-Agenda und nicht auf einem engen Fachmandat.\n• Möglichkeit, sowohl lokale als auch regionale Compliance-Initiativen zu beeinflussen.",
+        "fr": "À propos de notre client\nNotre client est l'une des principales organisations internationales de services financiers opérant dans un environnement réglementé et en partenariat avec un large éventail de clients institutionnels. Combinant culture collaborative, esprit d'entreprise et forte empreinte internationale, l'entreprise offre un environnement de grande visibilité où les individus sont habilités à influencer les décisions stratégiques et à stimuler le changement.\n\nDescription de l'emploi\n• Diriger et améliorer continuellement le cadre de conformité de l'entité réglementée suisse.\n• Servir de premier contact de conformité pour les autorités de régulation suisses, les auditeurs et les principaux acteurs externes.\n• Surveiller l'évolution de la réglementation et veiller à la mise en oeuvre rapide des exigences applicables.\n• Conseiller la haute direction et les chefs d'entreprise sur les questions de réglementation, de conduite et de conformité.\n• Superviser AML, KYC et les activités plus vastes de conformité à la loi sur la criminalité financière.\n• Gérer la surveillance de la conformité, les évaluations des risques et les processus de rapports réglementaires.\n• Appuyer les examens réglementaires, les audits et les programmes de remise en état.\n• Contribuer aux initiatives de transformation stratégique et opérationnelle.\n• Promouvoir une solide culture de conformité dans l'ensemble de l'organisation grâce à une collaboration étroite avec les équipes juridiques, de gestion des risques, des opérations, des RH et des entreprises.\n\nLe candidat retenu\nNous sommes à la recherche d'un professionnel de la conformité large et d'esprit commercial qui peut fonctionner de façon stratégique et opérationnelle.\nVous êtes susceptible d'apporter:\n• Expérience en tant que chef de la conformité, directeur de la conformité, chef de la conformité ou administrateur général ayant une autonomie importante.\n• Exposition directe à la réglementation suisse, y compris les interactions avec la FINMA, les audits réglementaires et les organes de gouvernance.\n• Expérience au sein d'une institution financière réglementée comme la gestion d'actifs, la gestion de patrimoine, la banque privée, les valeurs mobilières, les services de fonds, le courtage ou la finance.\n• Un contexte généraliste de conformité couvrant la gouvernance, les rapports réglementaires, la surveillance, la LMA/CJA, la criminalité financière et les activités consultatives.\n• La capacité d'opérer de façon indépendante et avec succès dans un environnement d'entrepreneurs maigre.\n• Fortes compétences en gestion des intervenants et la confiance nécessaire pour conseiller les cadres supérieurs et les auditoires du conseil.\n• Excellentes compétences en communication en anglais. D'autres langues sont considérées comme un atout.\n\nCe qui est en offre\n• Une grande visibilité au sein d'une organisation internationale croissante.\n• Une autonomie significative et une exposition directe aux décideurs supérieurs.\n• Un environnement dynamique, agile et entrepreneurial.\n• De vastes responsabilités dans l'ensemble du programme de conformité plutôt qu'un mandat restreint de spécialiste.\n• Possibilité d'influencer les initiatives de conformité locales et régionales."
+      },
+      "location": "Zürich, Switzerland",
+      "canton": "ZH",
+      "url": "https://www.pageexecutive.com/job-detail/compliance-director/ref/jn-082026-7087874",
+      "source": "Michael Page Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-25T09:09:07.582Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "finance",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-21",
+      "postedDate": "2026-08-21",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.pageexecutive.com/job-detail/compliance-director/ref/jn-082026-7087874",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "compliance-director-michael-page-zurich-switzerland-f60dc7e3"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "compliance-director-michael-page-zurich-switzerland-f60dc7e3"
+        ]
+      },
+      "firstSeenAt": "2026-08-31T23:19:59.319Z",
+      "salaryMin": 176500,
+      "salaryMax": 375000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 176500,
+          "maxValue": 375000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T09:09:07.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -477,7 +555,7 @@
       "url": "https://www.pageexecutive.com/job-detail/managing-director/ref/jn-112026-7144871",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.603Z",
+      "crawledAt": "2026-12-25T09:09:07.581Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -535,85 +613,7 @@
       "postalCode": "8330",
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:21:30.603Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "michaelpage-f60dc7e3b1fa",
-      "slug": "compliance-direttore-michael-page-zurich-f60dc7e3",
-      "slugByLocale": {
-        "it": "compliance-direttore-michael-page-zurich-f60dc7e3",
-        "en": "compliance-director-michael-page-zurich-switzerland-f60dc7e3",
-        "de": "compliance-director-michael-page-zurich-switzerland-f60dc7e3",
-        "fr": "compliance-director-michael-page-zurich-switzerland-f60dc7e3"
-      },
-      "slugDisambiguator": "f60dc7e3",
-      "company": "Michael Page",
-      "companyKey": "michaelpage",
-      "companyDomain": "pageexecutive.com",
-      "title": "Compliance Director",
-      "titleByLocale": {
-        "it": "Compliance Direttore",
-        "en": "Compliance Director",
-        "de": "Compliance Direktor",
-        "fr": "Compliance Directeur"
-      },
-      "description": "About Our Client\nOur client is a leading international financial services organisation operating in a regulated environment and partnering with a wide range of institutional clients. Combining a collaborative culture, entrepreneurial mindset and strong international footprint, the company offers a high-visibility environment where individuals are empowered to influence strategic decisions and drive change.\n\nJob Description\n• Lead and continuously enhance the compliance framework of the Swiss regulated entity.\n• Serve as the primary compliance contact for Swiss regulatory authorities, auditors and key external stakeholders.\n• Monitor regulatory developments and ensure timely implementation of applicable requirements.\n• Advise senior management and business leaders on regulatory, conduct and compliance matters.\n• Oversee AML, KYC and broader financial crime compliance activities.\n• Manage compliance monitoring, risk assessments and regulatory reporting processes.\n• Support regulatory reviews, audits and remediation programmes.\n• Contribute to strategic and business transformation initiatives.\n• Promote a strong culture of compliance across the organisation through close collaboration with Legal, Risk, Operations, HR and business teams.\n\nThe Successful Applicant\nWe are seeking a broad and commercially minded compliance professional who can operate both strategically and operationally.\nYou are likely to bring:\n• Experience as a Head of Compliance, Compliance Director, Chief Compliance Officer or a Deputy Head with significant autonomy.\n• Direct exposure to Swiss regulation, including interactions with FINMA, regulatory audits and governance bodies.\n• Experience within a regulated financial institution such as asset management, wealth management, private banking, securities, fund services, brokerage or fintech.\n• A generalist compliance background covering governance, regulatory reporting, monitoring, AML/KYC, financial crime and advisory activities.\n• The ability to operate independently and successfully within a lean, entrepreneurial environment.\n• Strong stakeholder management skills and the confidence to advise senior executives and board-level audiences.\n• Excellent communication skills in English. Additional languages are considered an asset.\n\nWhat's on Offer\n• High visibility within a growing international organisation.\n• Significant autonomy and direct exposure to senior decision-makers.\n• A dynamic, agile and entrepreneurial environment.\n• Broad responsibilities across the entire compliance agenda rather than a narrow specialist mandate.\n• Opportunity to influence both local and regional compliance initiatives.",
-      "descriptionByLocale": {
-        "it": "Informazioni sul nostro cliente\nIl nostro cliente è un'organizzazione di servizi finanziari internazionali leader che opera in un ambiente regolamentato e collabora con una vasta gamma di clienti istituzionali. Combinando una cultura collaborativa, una mentalità imprenditoriale e una forte impronta internazionale, l'azienda offre un ambiente ad alta visibilità in cui gli individui sono autorizzati a influenzare le decisioni strategiche e il cambiamento di unità.\n\nDescrizione del lavoro\n• Guidare e migliorare continuamente il quadro di conformità dell'ente regolamentato svizzero.\n• Servire come principale contatto di conformità per le autorità di regolamentazione, i revisori e le principali parti interessate esterne.\n• Monitorare gli sviluppi normativi e garantire l'implementazione tempestiva dei requisiti applicabili.\n• Consigli per la gestione senior e i leader aziendali in materia di regolamentazione, condotta e conformità.\n• Superare AML, KYC e le attività più ampie di conformità alla criminalità finanziaria.\n• Gestisci il monitoraggio della conformità, le valutazioni dei rischi e i processi di reporting normativo.\n• Sostenere le revisioni, i controlli e i programmi di bonifica.\n• Contribuire a iniziative di trasformazione strategica e commerciale.\n• Promuovere una forte cultura della conformità in tutta l'organizzazione attraverso una stretta collaborazione con Legal, Risk, Operations, HR e business team.\n\nIl candidato di successo\nSiamo alla ricerca di un professionista di conformità ampio e commercialmente pensato che può operare sia strategicamente che operativamente.\nÈ probabile che porti:\n• Esperienza come Capo di Compliance, Direttore di Compliance, Chief Compliance Officer o Vice Head con notevole autonomia.\n• Esposizione diretta alla normativa svizzera, comprese le interazioni con la FINMA, gli audit normativi e gli organi di governance.\n• Esperienza all'interno di un istituto finanziario regolamentato come gestione patrimoniale, gestione patrimoniale, private banking, titoli, servizi di fondo, intermediazione o fintech.\n• Uno sfondo di conformità generalista riguardante la governance, la relazione regolamentare, il monitoraggio, AML/KYC, la criminalità finanziaria e le attività di consulenza.\n• La capacità di operare in modo indipendente e con successo in un ambiente magra e imprenditoriale.\n• Forte capacità di gestione degli stakeholder e la fiducia di consigliare dirigenti senior e il pubblico di livello del consiglio.\n• Eccellente capacità di comunicazione in inglese. Le lingue aggiuntive sono considerate un bene.\n\nCosa c'è in Offerta\n• Alta visibilità all'interno di una crescente organizzazione internazionale.\n• Autonomia significativa e esposizione diretta ai decisori senior.\n• Un ambiente dinamico, agile e imprenditoriale.\n• Ampie responsabilità in tutto l'ordine del giorno di conformità piuttosto che uno stretto mandato specialistico.\n• Opportunità di influenzare sia le iniziative locali che regionali di conformità.",
-        "en": "About Our Client\nOur client is a leading international financial services organisation operating in a regulated environment and partnering with a wide range of institutional clients. Combining a collaborative culture, entrepreneurial mindset and strong international footprint, the company offers a high-visibility environment where individuals are empowered to influence strategic decisions and drive change.\n\nJob Description\n• Lead and continuously enhance the compliance framework of the Swiss regulated entity.\n• Serve as the primary compliance contact for Swiss regulatory authorities, auditors and key external stakeholders.\n• Monitor regulatory developments and ensure timely implementation of applicable requirements.\n• Advise senior management and business leaders on regulatory, conduct and compliance matters.\n• Oversee AML, KYC and broader financial crime compliance activities.\n• Manage compliance monitoring, risk assessments and regulatory reporting processes.\n• Support regulatory reviews, audits and remediation programmes.\n• Contribute to strategic and business transformation initiatives.\n• Promote a strong culture of compliance across the organisation through close collaboration with Legal, Risk, Operations, HR and business teams.\n\nThe Successful Applicant\nWe are seeking a broad and commercially minded compliance professional who can operate both strategically and operationally.\nYou are likely to bring:\n• Experience as a Head of Compliance, Compliance Director, Chief Compliance Officer or a Deputy Head with significant autonomy.\n• Direct exposure to Swiss regulation, including interactions with FINMA, regulatory audits and governance bodies.\n• Experience within a regulated financial institution such as asset management, wealth management, private banking, securities, fund services, brokerage or fintech.\n• A generalist compliance background covering governance, regulatory reporting, monitoring, AML/KYC, financial crime and advisory activities.\n• The ability to operate independently and successfully within a lean, entrepreneurial environment.\n• Strong stakeholder management skills and the confidence to advise senior executives and board-level audiences.\n• Excellent communication skills in English. Additional languages are considered an asset.\n\nWhat's on Offer\n• High visibility within a growing international organisation.\n• Significant autonomy and direct exposure to senior decision-makers.\n• A dynamic, agile and entrepreneurial environment.\n• Broad responsibilities across the entire compliance agenda rather than a narrow specialist mandate.\n• Opportunity to influence both local and regional compliance initiatives.",
-        "de": "Über unseren Kunden\nUnser Kunde ist eine führende internationale Finanzdienstleistungsorganisation, die in einem regulierten Umfeld tätig ist und mit einer Vielzahl von institutionellen Kunden zusammenarbeitet. Durch die Kombination einer kollaborativen Kultur, einer unternehmerischen Denkweise und einer starken internationalen Präsenz bietet das Unternehmen ein Umfeld mit hoher Sichtbarkeit, in dem Einzelpersonen in die Lage versetzt werden, strategische Entscheidungen zu beeinflussen und Veränderungen voranzutreiben.\n\nStellenbeschreibung\n• Leitung und kontinuierliche Verbesserung des Compliance-Frameworks des Schweizer regulierten Unternehmens.\n• Als primärer Compliance-Kontakt für Schweizer Regulierungsbehörden, Auditoren und wichtige externe Stakeholder.\n• Überwachung der regulatorischen Entwicklungen und Gewährleistung der rechtzeitigen Umsetzung der geltenden Anforderungen.\n• Beratung von Führungskräften und Unternehmensleitern in Regulierungs-, Verhaltens- und Compliance-Fragen.\n• Beaufsichtigen Sie AML, KYC und breitere Compliance-Aktivitäten im Bereich Finanzkriminalität.\n• Verwalten Sie Compliance-Überwachung, Risikobewertungen und regulatorische Reporting-Prozesse.\n• Unterstützung regulatorischer Überprüfungen, Audits und Sanierungsprogramme.\n• Beitrag zu strategischen und geschäftlichen Transformationsinitiativen.\n• Förderung einer starken Compliance-Kultur im gesamten Unternehmen durch enge Zusammenarbeit mit Legal-, Risk-, Operations-, HR- und Business-Teams.\n\nDer erfolgreiche Bewerber\nWir suchen einen breiten und kaufmännischen Compliance-Profi, der sowohl strategisch als auch operativ agieren kann.\nSie werden wahrscheinlich bringen:\n• Erfahrung als Head of Compliance, Compliance Director, Chief Compliance Officer oder stellvertretender Leiter mit erheblicher Autonomie.\n• Direkte Exposition gegenüber der Schweizer Regulierung, einschließlich Interaktionen mit der FINMA, regulatorischen Audits und Governance-Gremien.\n• Erfahrung in einem regulierten Finanzinstitut wie Vermögensverwaltung, Vermögensverwaltung, Private Banking, Wertpapiere, Fondsdienstleistungen, Brokerage oder Fintech.\n• Ein allgemeiner Compliance-Hintergrund, der Governance, regulatorische Berichterstattung, Überwachung, AML / KYC, Finanzkriminalität und Beratungsaktivitäten umfasst.\n• Die Fähigkeit, unabhängig und erfolgreich in einem schlanken, unternehmerischen Umfeld zu arbeiten.\n• Starke Fähigkeiten im Stakeholder-Management und das Vertrauen, Führungskräfte und Vorstandsmitglieder zu beraten.\n• Hervorragende Kommunikationsfähigkeiten in Englisch. Zusätzliche Sprachen gelten als Asset.\n\nWas ist im Angebot\n• Hohe Sichtbarkeit innerhalb einer wachsenden internationalen Organisation.\n• Erhebliche Autonomie und direkte Exposition gegenüber hochrangigen Entscheidungsträgern.\n• Ein dynamisches, agiles und unternehmerisches Umfeld.\n• Breite Verantwortlichkeiten auf der gesamten Compliance-Agenda und nicht auf einem engen Fachmandat.\n• Möglichkeit, sowohl lokale als auch regionale Compliance-Initiativen zu beeinflussen.",
-        "fr": "À propos de notre client\nNotre client est l'une des principales organisations internationales de services financiers opérant dans un environnement réglementé et en partenariat avec un large éventail de clients institutionnels. Combinant culture collaborative, esprit d'entreprise et forte empreinte internationale, l'entreprise offre un environnement de grande visibilité où les individus sont habilités à influencer les décisions stratégiques et à stimuler le changement.\n\nDescription de l'emploi\n• Diriger et améliorer continuellement le cadre de conformité de l'entité réglementée suisse.\n• Servir de premier contact de conformité pour les autorités de régulation suisses, les auditeurs et les principaux acteurs externes.\n• Surveiller l'évolution de la réglementation et veiller à la mise en oeuvre rapide des exigences applicables.\n• Conseiller la haute direction et les chefs d'entreprise sur les questions de réglementation, de conduite et de conformité.\n• Superviser AML, KYC et les activités plus vastes de conformité à la loi sur la criminalité financière.\n• Gérer la surveillance de la conformité, les évaluations des risques et les processus de rapports réglementaires.\n• Appuyer les examens réglementaires, les audits et les programmes de remise en état.\n• Contribuer aux initiatives de transformation stratégique et opérationnelle.\n• Promouvoir une solide culture de conformité dans l'ensemble de l'organisation grâce à une collaboration étroite avec les équipes juridiques, de gestion des risques, des opérations, des RH et des entreprises.\n\nLe candidat retenu\nNous sommes à la recherche d'un professionnel de la conformité large et d'esprit commercial qui peut fonctionner de façon stratégique et opérationnelle.\nVous êtes susceptible d'apporter:\n• Expérience en tant que chef de la conformité, directeur de la conformité, chef de la conformité ou administrateur général ayant une autonomie importante.\n• Exposition directe à la réglementation suisse, y compris les interactions avec la FINMA, les audits réglementaires et les organes de gouvernance.\n• Expérience au sein d'une institution financière réglementée comme la gestion d'actifs, la gestion de patrimoine, la banque privée, les valeurs mobilières, les services de fonds, le courtage ou la finance.\n• Un contexte généraliste de conformité couvrant la gouvernance, les rapports réglementaires, la surveillance, la LMA/CJA, la criminalité financière et les activités consultatives.\n• La capacité d'opérer de façon indépendante et avec succès dans un environnement d'entrepreneurs maigre.\n• Fortes compétences en gestion des intervenants et la confiance nécessaire pour conseiller les cadres supérieurs et les auditoires du conseil.\n• Excellentes compétences en communication en anglais. D'autres langues sont considérées comme un atout.\n\nCe qui est en offre\n• Une grande visibilité au sein d'une organisation internationale croissante.\n• Une autonomie significative et une exposition directe aux décideurs supérieurs.\n• Un environnement dynamique, agile et entrepreneurial.\n• De vastes responsabilités dans l'ensemble du programme de conformité plutôt qu'un mandat restreint de spécialiste.\n• Possibilité d'influencer les initiatives de conformité locales et régionales."
-      },
-      "location": "Zürich, Switzerland",
-      "canton": "ZH",
-      "url": "https://www.pageexecutive.com/job-detail/compliance-director/ref/jn-082026-7087874",
-      "source": "Michael Page Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.603Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "finance",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-21",
-      "postedDate": "2026-08-21",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.pageexecutive.com/job-detail/compliance-director/ref/jn-082026-7087874",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "compliance-director-michael-page-zurich-switzerland-f60dc7e3"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "compliance-director-michael-page-zurich-switzerland-f60dc7e3"
-        ]
-      },
-      "firstSeenAt": "2026-08-31T23:19:59.319Z",
-      "salaryMin": 176500,
-      "salaryMax": 375000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 176500,
-          "maxValue": 375000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:21:30.603Z",
+      "validThrough": "2027-02-15T09:09:07.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -648,7 +648,7 @@
       "url": "https://www.pageexecutive.com/job-detail/senior-private-bankers-swiss-private-bank/ref/jn-082026-7087025",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.603Z",
+      "crawledAt": "2026-12-25T09:09:07.581Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -709,7 +709,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:21:30.603Z",
+      "validThrough": "2027-01-24T09:09:07.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -744,7 +744,7 @@
       "url": "https://www.pageexecutive.com/job-detail/head-private-banking-zurich/ref/jn-102026-7126910",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.602Z",
+      "crawledAt": "2026-12-25T09:09:07.580Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -793,7 +793,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:21:30.602Z",
+      "validThrough": "2027-01-24T09:09:07.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -828,7 +828,7 @@
       "url": "https://www.pageexecutive.com/job-detail/medical-director/ref/jn-122026-7159735",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.601Z",
+      "crawledAt": "2026-12-25T09:09:07.579Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -877,7 +877,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:21:30.601Z",
+      "validThrough": "2027-03-04T09:09:07.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -912,7 +912,7 @@
       "url": "https://www.pageexecutive.com/job-detail/head-group-financial-planning-analysis/ref/jn-112026-7156237",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.601Z",
+      "crawledAt": "2026-12-25T09:09:07.579Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -947,7 +947,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:21:30.601Z",
+      "validThrough": "2027-03-04T09:09:07.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -982,7 +982,7 @@
       "url": "https://www.pageexecutive.com/job-detail/vp-strategic-ventures-ai/ref/jn-102026-7136619",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.600Z",
+      "crawledAt": "2026-12-25T09:09:07.578Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1040,7 +1040,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:21:30.600Z",
+      "validThrough": "2027-01-27T09:09:07.578Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1075,7 +1075,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeurtrice-de-limmobilier-ad-interim-secteur-public/ref/jn-122026-7169224",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T21:21:30.599Z",
+      "crawledAt": "2026-12-25T09:09:07.577Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1124,7 +1124,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:21:30.599Z",
+      "validThrough": "2027-03-21T09:09:07.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1159,7 +1159,7 @@
       "url": "https://www.pageexecutive.com/job-detail/vp-hospitality-private-estate/ref/jn-122026-7156613",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.598Z",
+      "crawledAt": "2026-12-25T09:09:07.576Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1205,7 +1205,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:21:30.598Z",
+      "validThrough": "2027-03-01T09:09:07.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1240,7 +1240,7 @@
       "url": "https://www.pageexecutive.com/job-detail/head-private-banking-switzerland-benelux-markets/ref/jn-102026-7132672",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:21:30.597Z",
+      "crawledAt": "2026-12-25T09:09:07.575Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1275,7 +1275,7 @@
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:21:30.597Z",
+      "validThrough": "2027-01-24T09:09:07.575Z",
       "validThroughSource": "last-observed-window"
     }
   ]
