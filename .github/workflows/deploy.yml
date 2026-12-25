@@ -420,7 +420,9 @@ jobs:
       - name: Assemble jobs dataset from per-crawler slices
         id: assemble_jobs
         env:
-          NODE_OPTIONS: --max-old-space-size=8192
+          # 64 MB of young space, as in the build: 20-37 s less garbage
+          # collection here, at a lower peak (run 51789654000).
+          NODE_OPTIONS: --max-old-space-size=8192 --max-semi-space-size=64
         run: node scripts/assemble-jobs-dataset.mjs --stats
       - name: Save assemble-jobs cache
         if: ${{ steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && steps.assemble_cache.outputs.cache-hit != 'true' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' }}
@@ -461,6 +463,7 @@ jobs:
       - name: Housekeeping (cross-crawler dedup + locale hardening)
         env:
           JOBS_SKIP_URL_VALIDATION: '1'
+          NODE_OPTIONS: --max-semi-space-size=64
         run: node scripts/cleanup-jobs.mjs
       - name: Refresh employer-profiles snapshot and weekly-employers link list
         # Both only read data/jobs.json, each writes its own file and neither
@@ -480,7 +483,7 @@ jobs:
         # and 4.6 GB of the 16 still free (run 51785130729). The migration step
         # further down joins them and fails with their exit code.
         env:
-          NODE_OPTIONS: --max-old-space-size=12288
+          NODE_OPTIONS: --max-old-space-size=12288 --max-semi-space-size=64
         run: >-
           bash scripts/ci/background-step.sh start job-slugs -- bash -ec
           'node scripts/mine-all-job-slugs.mjs; node scripts/migrate-all-known-job-slugs-canton-aware.mjs'

@@ -5975,6 +5975,9 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
         // can append a bridge from an archive or GSC snapshot. Re-apply the
         // fleet ownership ratchet after every such writer so a stale snapshot
         // cannot reintroduce a hash-tailed alias on the wrong current job.
+        // It also tidies self-canonical bridges without counting them, and those
+        // must not ride along: what is pending goes to disk first.
+        flushActiveDataset();
         const ownership = decontaminateJobs(assembled);
         if (ownership.moved > 0 || ownership.emptyLocaleBucketsPruned > 0) {
           console.log(

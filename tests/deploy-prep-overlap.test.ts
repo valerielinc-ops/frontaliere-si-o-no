@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import YAML from 'yaml';
+import { decontaminateJobs } from '../scripts/decontaminate-prev-slugs.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 type Step = { name?: string; run?: string; uses?: string; with?: Record<string, string> };
@@ -75,5 +76,23 @@ describe('deploy build leg: checkout without what prep hands over', () => {
     for (const step of leg.slice(0, at(leg, 'prepared-snapshot.tgz -C .'))) {
       for (const pattern of patterns.slice(1)) expect(String(step.run ?? '')).not.toContain(pattern.slice(2).replace(/\/$/, ''));
     }
+  });
+});
+
+describe('assembly: the active dataset is written once per phase', () => {
+  const source = readFileSync(join(ROOT, 'scripts/assemble-jobs-dataset.mjs'), 'utf8');
+
+  it('has one place that writes the two large files', () => {
+    expect(source.match(/writeJson\(DATA_JOBS, assembled,/g)).toHaveLength(1);
+    expect(source.match(/writeJson\(PUBLIC_JOBS, assembled\./g)).toHaveLength(1);
+  });
+
+  it('writes what is pending before the ownership pass, whose tidying is not counted', () => {
+    // decontaminateJobs() drops self-canonical bridges without reporting them.
+    const job = { id: 'a', slug: 'cuoco', slugByLocale: { it: 'cuoco', en: 'cook' }, previousSlugs: ['cook', 'cuoco-vecchio'] };
+    const before = JSON.stringify(job);
+    expect(decontaminateJobs([job])).toEqual({ moved: 0, emptyLocaleBucketsPruned: 0 });
+    expect(JSON.stringify(job)).not.toBe(before);
+    expect(source).toMatch(/flushActiveDataset\(\);\n\s+const ownership = decontaminateJobs\(assembled\);/);
   });
 });
