@@ -103800,9 +103800,9 @@
       "companyDomain": "sta.jobs",
       "title": "Elektroinstallateur/in für Serviceeinsätze",
       "titleByLocale": {
+        "de": "Elektroinstallateur/in für Serviceeinsätze",
         "it": "Elettricista per interventi di assistenza",
         "en": "Electrician for service calls",
-        "de": "Elektroinstallateur/in für Serviceeinsätze",
         "fr": "Installateur/installatrice électricien/électricienne pour les interventions de service"
       },
       "description": "Du berätst Kundinnen und Kunden direkt vor Ort und koordinierst technische Abläufe. Eigenständige Serviceeinsätze und ein gut ausgestattetes Fahrzeug unterstützen deinen Arbeitsalltag. Im Auftrag unseres Kunden suchen wir eine/n\nTätigkeiten\n- Kundschaft fachkundig beraten\n- Serviceeinsätze eigenständig durchführen\n- Technische Abläufe vor Ort koordinieren\nAnforderungen\n- Berufslehre als Elektromonteurin oder Elektromonteur EFZ mit mindestens 3 Jahren Praxis\n- Elektro-Sicherheitsberater oder Projektleiter zählt als Pluspunkt\n- Selbstständige und verlässliche Arbeitsweise\n- Führerausweis Kategorie B vorhanden\n- Deutsch mündlich und schriftlich sicher anwenden\nAngebot\n- Vielseitige Aufgaben in einem fortschrittlichen Elektrobetrieb\n- Unterstützung bei der fachlichen Weiterentwicklung\n- Gut ausgestattetes Servicefahrzeug",
@@ -103863,8 +103863,6 @@
           "elektroinstallateur-in-fur-serviceeinsatze-baden-aargau-sta-ch"
         ]
       },
-      "needsRetranslation": false,
-      "firstSeenAt": "2026-11-17T21:57:12.017Z",
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
@@ -103882,7 +103880,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:36:01.495Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-17T21:57:12.017Z"
     },
     {
       "id": "sta-75cf102b5090",
