@@ -109,6 +109,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           JOBS_SKIP_URL_VALIDATION: '1'
+          NODE_OPTIONS: --max-semi-space-size=64
         run: node scripts/cleanup-jobs.mjs
 
       - name: Render and publish active-job delta
