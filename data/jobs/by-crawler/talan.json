@@ -1,174 +1,8 @@
 {
   "crawlerKey": "talan",
-  "assembledAt": "2026-12-24T22:38:40.380Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T10:50:31.242Z",
+  "runId": "179818921829969820",
   "jobs": [
-    {
-      "id": "talan-c7f68da306f2",
-      "slug": "data-ingegnere-socle-microsoft-fabric-et-architecture-talan-lausanne",
-      "slugByLocale": {
-        "it": "data-ingegnere-socle-microsoft-fabric-et-architecture-talan-lausanne",
-        "en": "data-engineer-microsoft-fabric-foundation-and-architecture-talan-lausanne",
-        "de": "data-ingenieur-socle-microsoft-fabric-et-architecture-talan-lausanne",
-        "fr": "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Data Engineer – Socle Microsoft Fabric et architecture",
-      "titleByLocale": {
-        "it": "Data Ingegnere – Socle Microsoft Fabric et architecture",
-        "en": "Data Engineer – Microsoft Fabric Foundation and Architecture",
-        "de": "Data Ingenieur – Socle Microsoft Fabric et architecture",
-        "fr": "Data Engineer – Socle Microsoft Fabric et architecture"
-      },
-      "description": "Dans le cadre de plusieurs projets de transformation Data pour nos clients en Suisse romande, nous recherchons un Data Engineer confirmé spécialisé sur Microsoft Fabric .\n Vous interviendrez sur la conception, le développement et l'évolution de plateformes Data modernes, avec un rôle central dans l'architecture et la fiabilisation des données.\n Vos missions\n\n• Concevoir et développer des architectures Data sur Microsoft Fabric .\n\n• Mettre en place des environnements OneLake, Lakehouse et Warehouse .\n\n• Développer et optimiser les pipelines d'ingestion et de transformation de données.\n\n• Implémenter une architecture médaillon (Bronze, Silver, Gold).\n\n• Développer des traitements en SQL, Python et PySpark .\n\n• Assurer la qualité, la sécurité et la gouvernance des données.\n\n• Industrialiser les déploiements via Git et CI/CD.\n\n• Préparer les données et les modèles sémantiques pour leur exploitation dans Power BI.\n\n• Collaborer avec les équipes métier et techniques dans un environnement multi-projets.\n\nCompétences techniques:\n\n• Microsoft Fabric : OneLake, Lakehouse, Warehouse, Data Factory, Dataflows Gen2 et notebooks Spark.\n\n• Développement : SQL avancé (T-SQL), Python, PySpark et Delta Lake.\n\n• Architecture Data : architecture médaillon, modélisation dimensionnelle et ELT.\n\n• DevOps : Git, Azure DevOps ou GitHub, CI/CD.\n\n• Data Engineering : tests, monitoring et optimisation des pipelines.\n\n• Expérience concrète sur au moins un projet Microsoft Fabric de bout en bout , de l'ingestion à la mise à disposition des données.\n Compétences appréciées:\n\n• Power BI : DAX, modèles sémantiques, Direct Lake.\n\n• Migration de plateformes Data vers Microsoft Fabric.\n\n• Microsoft Purview et Real-Time Intelligence.\n\n• Infrastructure as Code : Terraform, Bicep.\n\n• Certifications Microsoft DP-700, DP-600 ou PL-300 .\n\n• Expérience en conseil ou dans un environnement multi-clients.\n Profil recherché\n\n• 3 à 5 ans d'expérience minimum en Data Engineering.\n\n• Expérience récente et significative sur Microsoft Fabric ou Azure.\n\n• Solides compétences en architecture et développement Data.\n\n• Autonomie, rigueur et capacité à intervenir sur plusieurs projets.\n\n• Français courant et anglais professionnel (B2)\n\n.",
-      "descriptionByLocale": {
-        "it": "Nell'ambito di diversi progetti di trasformazione dei dati per i nostri clienti in Svizzera occidentale, stiamo cercando un Data Engineer confermato specializzato in Microsoft Fabric.\nInterverrete sulla progettazione, lo sviluppo e l'evoluzione delle moderne piattaforme Data, con un ruolo centrale nell'architettura e nell'affidabilità dei dati.\nLe vostre missioni\n\n• Progettazione e sviluppo di architetture di dati su Microsoft Fabric.\n\n• Configurare ambienti OneLake, Lakehouse e Warehouse.\n\n• Sviluppare e ottimizzare i processi di ingestione e trasformazione dei dati.\n\n• Realizzare un'architettura di medaglione (Bronze, Argento, Oro).\n\n• Sviluppare trattamenti SQL, Python e PySpark.\n\n• Assicurare qualità dei dati, sicurezza e governance.\n\n• Industrializzare le distribuzioni tramite Git e CI/CD.\n\n• Preparare i dati e i modelli semantici da utilizzare in Power BI.\n\n• Collabora con team commerciali e tecnici in un ambiente multi-progetto.\n\nCompetenza tecnica:\n\n• Microsoft Fabric: OneLake, Lakehouse, Magazzino, Data Factory, Dataflows Gen2 e Spark notebook.\n\n• Sviluppo: Advanced SQL (T-SQL), Python, PySpark e Delta Lake.\n\n• Architettura dei dati: architettura del medaglione, modellazione dimensionale ed ELT.\n\n• DevOps: Git, Azure DevOps o GitHub, CI/CD.\n\n• Ingegneria dei dati: test, monitoraggio e ottimizzazione delle tubazioni.\n\n• Esperienza concreta su almeno un progetto Microsoft Fabric dalla fine alla fine, dall'ingestione alla disponibilità dei dati.\nCompetenze valutate:\n\n• Potenza BI: DAX, modelli semantici, Lago Diretto.\n\n• Migrazione da piattaforme Data a Microsoft Fabric.\n\n• Microsoft Purview e Real-Time Intelligence.\n\n• Infrastrutture come Codice: Terraform, Bicep.\n\n• Certificazioni Microsoft DP-700, DP-600 o PL-300 .\n\n• Esperienza nella consulenza o in un ambiente multi-cliente.\nProfilo ricercato\n\n• Esperienza minima da 3 a 5 anni in Ingegneria dei dati.\n\n• Esperienza recente e significativa su Microsoft Fabric o Azure.\n\n• Forti competenze nell'architettura e nello sviluppo dei dati.\n\n• Autonomia, rigore e capacità di intervenire su diversi progetti.\n\n• Inglese Francese attuale e professionale (B2)\n\n.",
-        "en": "As part of several Data transformation projects for our customers in Western Switzerland, we are looking for a confirmed Data Engineer specialized on Microsoft Fabric.\nYou will intervene on the design, development and evolution of modern Data platforms, with a central role in the architecture and reliability of data.\nYour missions\n\n• Design and develop data architectures on Microsoft Fabric.\n\n• Set up OneLake, Lakehouse and Warehouse environments.\n\n• Develop and optimize data ingestion and transformation pipelines.\n\n• Implement a medallion architecture (Bronze, Silver, Gold).\n\n• Develop SQL, Python and PySpark treatments.\n\n• Ensure data quality, security and governance.\n\n• Industrialize deployments via Git and CI/CD.\n\n• Prepare data and semantic models for use in Power BI.\n\n• Collaborate with trade and technical teams in a multi-project environment.\n\nTechnical expertise:\n\n• Microsoft Fabric : OneLake, Lakehouse, Warehouse, Data Factory, Dataflows Gen2 and Spark notebooks.\n\n• Development: Advanced SQL (T-SQL), Python, PySpark and Delta Lake.\n\n• Data architecture: medallion architecture, dimensional modeling and ELT.\n\n• DevOps: Git, Azure DevOps or GitHub, CI/CD.\n\n• Data Engineering: testing, monitoring and optimization of pipelines.\n\n• Concrete experience on at least one Microsoft Fabric project from end to end, from ingestion to data availability.\nAssessed competencies:\n\n• Power BI: DAX, semantic models, Direct Lake.\n\n• Migration from Data platforms to Microsoft Fabric.\n\n• Microsoft Purview and Real-Time Intelligence.\n\n• Infrastructure as Code : Terraform, Bicep.\n\n• Certifications Microsoft DP-700, DP-600 or PL-300 .\n\n• Experience in consulting or in a multi-client environment.\nProfile sought\n\n• 3 to 5 years minimum experience in Data Engineering.\n\n• Recent and significant experience on Microsoft Fabric or Azure.\n\n• Strong skills in architecture and data development.\n\n• Autonomy, rigour and ability to intervene on several projects.\n\n• Current French and Professional English (B2)\n\n.",
-        "de": "Im Rahmen mehrerer Datentransformationsprojekte für unsere Kunden in der Westschweiz suchen wir einen bestätigten Data Engineer, der auf Microsoft Fabric spezialisiert ist.\nSie werden in das Design, die Entwicklung und die Entwicklung moderner Datenplattformen eingreifen, die eine zentrale Rolle in der Architektur und Zuverlässigkeit von Daten spielen.\nIhre Missionen\n\n• Design und Entwicklung von Datenarchitekturen auf Microsoft Fabric.\n\n• Richten Sie OneLake, Lakehouse und Warehouse-Umgebungen ein.\n\n• Entwicklung und Optimierung von Datenaufnahme- und Transformationspipelines.\n\n• Implementieren Sie eine Medaillonarchitektur (Bronze, Silber, Gold).\n\n• Entwicklung von SQL-, Python- und PySpark-Behandlungen.\n\n• Sicherstellen von Datenqualität, Sicherheit und Governance.\n\n• Industrialisieren Sie Bereitstellungen über Git und CI / CD.\n\n• Bereiten Sie Daten und semantische Modelle für die Verwendung in Power BI vor.\n\n• Arbeiten Sie mit Handels- und Technikteams in einer Multiprojektumgebung zusammen.\n\nTechnisches Fachwissen:\n\n• Microsoft Fabric: OneLake, Lakehouse, Warehouse, Data Factory, Dataflows Gen2 und Spark Notebooks.\n\n• Entwicklung: Advanced SQL (T-SQL), Python, PySpark und Delta Lake.\n\n• Datenarchitektur: Medaillonarchitektur, Dimensionsmodellierung und ELT.\n\n• DevOps: Git, Azure DevOps oder GitHub, CI/CD.\n\n• Data Engineering: Testen, Monitoring und Optimierung von Pipelines.\n\n• Konkrete Erfahrung mit mindestens einem Microsoft Fabric-Projekt von Ende bis Ende, von der Aufnahme bis zur Datenverfügbarkeit.\nBewertete Kompetenzen:\n\n• Power BI: DAX, semantische Modelle, Direct Lake.\n\n• Migration von Datenplattformen zu Microsoft Fabric.\n\n• Microsoft Purview und Real-Time Intelligence.\n\n• Infrastruktur als Code: Terraform, Bicep.\n\n• Zertifizierungen Microsoft DP-700, DP-600 oder PL-300.\n\n• Erfahrung in der Beratung oder in einem Multi-Client-Umfeld.\nProfil gesucht\n\n• 3 bis 5 Jahre Mindesterfahrung im Data Engineering.\n\n• Aktuelle und bedeutende Erfahrungen mit Microsoft Fabric oder Azure.\n\n• Starke Fähigkeiten in Architektur und Datenentwicklung.\n\n• Autonomie, Strenge und Fähigkeit, bei mehreren Projekten einzugreifen.\n\n• Aktuelles Französisch und Professional English (B2)\n\n.",
-        "fr": "Dans le cadre de plusieurs projets de transformation Data pour nos clients en Suisse romande, nous recherchons un Data Engineer confirmé spécialisé sur Microsoft Fabric .\nVous interviendrez sur la conception, le développement et l'évolution de plateformes Data modernes, avec un rôle central dans l'architecture et la fiabilisation des données.\nVos missions\n\n• Concevoir et développer des architectures Data sur Microsoft Fabric .\n\n• Mettre en place des environnements OneLake, Lakehouse et Warehouse .\n\n• Développer et optimiser les pipelines d'ingestion et de transformation de données.\n\n• Implémenter une architecture médaillon (Bronze, Silver, Gold).\n\n• Développer des traitements en SQL, Python et PySpark .\n\n• Assurer la qualité, la sécurité et la gouvernance des données.\n\n• Industrialiser les déploiements via Git et CI/CD.\n\n• Préparer les données et les modèles sémantiques pour leur exploitation dans Power BI.\n\n• Collaborer avec les équipes métier et techniques dans un environnement multi-projets.\n\nCompétences techniques:\n\n• Microsoft Fabric : OneLake, Lakehouse, Warehouse, Data Factory, Dataflows Gen2 et notebooks Spark.\n\n• Développement : SQL avancé (T-SQL), Python, PySpark et Delta Lake.\n\n• Architecture Data : architecture médaillon, modélisation dimensionnelle et ELT.\n\n• DevOps : Git, Azure DevOps ou GitHub, CI/CD.\n\n• Data Engineering : tests, monitoring et optimisation des pipelines.\n\n• Expérience concrète sur au moins un projet Microsoft Fabric de bout en bout , de l'ingestion à la mise à disposition des données.\nCompétences appréciées:\n\n• Power BI : DAX, modèles sémantiques, Direct Lake.\n\n• Migration de plateformes Data vers Microsoft Fabric.\n\n• Microsoft Purview et Real-Time Intelligence.\n\n• Infrastructure as Code : Terraform, Bicep.\n\n• Certifications Microsoft DP-700, DP-600 ou PL-300 .\n\n• Expérience en conseil ou dans un environnement multi-clients.\nProfil recherché\n\n• 3 à 5 ans d'expérience minimum en Data Engineering.\n\n• Expérience récente et significative sur Microsoft Fabric ou Azure.\n\n• Solides compétences en architecture et développement Data.\n\n• Autonomie, rigueur et capacité à intervenir sur plusieurs projets.\n\n• Français courant et anglais professionnel (B2)\n\n."
-      },
-      "location": "Lausanne, VD, Switzerland",
-      "canton": "VD",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167378297-data-engineer-socle-microsoft-fabric-et-architecture?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:38:26.487Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-16T08:55:18.871Z",
-      "postedDate": "2026-12-16T08:55:18.871Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167378297-data-engineer-socle-microsoft-fabric-et-architecture?oga=true",
-      "jobReqId": "744000167378297",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
-        ],
-        "en": [
-          "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
-        ],
-        "de": [
-          "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:56.999Z",
-      "salaryMin": 75500,
-      "salaryMax": 130500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 130500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:38:26.487Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-2ad20298aef5",
-      "slug": "forward-deployed-ingegnere-ia-talan-geneva",
-      "slugByLocale": {
-        "it": "forward-deployed-ingegnere-ia-talan-geneva",
-        "en": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland",
-        "de": "forward-deployed-ingenieur-ia-talan-geneva",
-        "fr": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Forward Deployed Engineer (IA)",
-      "titleByLocale": {
-        "it": "Forward Deployed Ingegnere (IA)",
-        "en": "Forward Deployed Engineer (AI)",
-        "de": "Forward Deployed Ingenieur (IA)",
-        "fr": "Forward Deployed Engineer (IA)"
-      },
-      "description": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\n Vous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\n Atouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\n Formation : Master en informatique ou dans un domaine équivalent.\n Environnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n.",
-      "descriptionByLocale": {
-        "it": "Stiamo cercando un Ingegnere Deployed Avanti per rafforzare il nostro team AI e distribuire le nostre soluzioni di intelligenza artificiale direttamente agli ambienti dei nostri clienti.\nInterverrete su diversi progetti e contesti client, dalla soluzione convalidata alla produzione: installazione, sicurezza, integrazione con sistemi esistenti, funzionamento e trasferimento a team interni. Sarete il partner tecnico dei team IT, sicurezza e dati del cliente, e il relè di campo dei nostri team di sviluppo.\n\n• Distribuire e configurare soluzioni AI (agenti, assistenti, applicazioni LLM) in ambienti clienti, principalmente Azure, ma anche AWS, Google Cloud o on-premise.\n\n• Progettare e automatizzare le implementazioni (come infrastruttura di codice, tubazioni CI/CD, contenitori) per renderle riproducibili da un cliente all'altro.\n\n• Avere le architetture convalidate dai team di sicurezza del cliente: rete privata, gestione dell'identità e dell'accesso, segreti, residenza dei dati.\n\n• Integrare le soluzioni nei sistemi esistenti: fonti di dati, piattaforme analitiche, strumenti collaborativi, API e directory aziendali.\n\n• Stabilire supervisione, registrazione e monitoraggio di utilizzo e costi.\n\n• Assicurare affidabilità, sicurezza, prestazioni e disponibilità dei servizi di produzione.\n\n• Utilizzare strumenti generici AI per accelerare lo sviluppo, il test, l'analisi dei registri e la documentazione, convalidando la qualità dei risultati prodotti.\n\n• Collabora con team tecnici e aziendali di clienti e assicura la documentazione delle soluzioni implementate.\n\n• Esperienza minima di 5 anni in cloud engineering, DevOps, piattaforma o sviluppo software, con start-up in ambiente aziendale.\n\n• Eccellente padronanza di Azure: rete (reti virtuali, endpoint privati, gateway), Entra ID (identità gestita, OAuth 2.0), hosting applicazioni, Key Vault, Azure Monitor.\n\n• Esperienza pratica di almeno un altro ambiente: AWS, Google Cloud, Kubernetes, OpenShift o on-premise.\n\n• Controllo dell'infrastruttura di codice (Terraform o Bicep) e delle tubazioni CI/CD.\n\n• Ottimo controllo di Python e ambienti containerizzati (Docker, Kubernetes).\n\n• Esperienza nell'implementazione delle applicazioni LLM e integrarle in sistemi aziendali: endpoint di modello, framework di agente (LangGraph, LangChain), osservabilità e valutazione.\n\n• Esperienza in ambienti regolamentati: recensioni di sicurezza, gestione dei cambiamenti, principio di meno privilegi.\n\n• Utilizzando gli assistenti IA per lo sviluppo e l'automazione, con la capacità di valutare criticamente il codice generato.\n\n• Capacità di distribuire e mantenere servizi critici, sicuri e in evoluzione.\n\n• Autonomia, eccellenti capacità analitiche, di problem solving e di comunicazione, compresi gli interlocutori non tecnici.\n\n• Inglese comune e francese.\nAttività complementari\n\n• Modello Context Protocol (MCP) esperienza pratica.\n\n• Conoscenza di Microsoft Fabric e Power BI e applicazioni Microsoft Teams.\n\n• Distribuzione di modelli locali su server GPU.\n\n• Certificazioni Azure.\nFormazione: Master in Informatica o equivalente.\nAmbiente tecnico: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI e AI strumenti applicati allo sviluppo.\n\n.",
-        "en": "We are looking for a Forward Deployed Engineer to strengthen our AI team and deploy our artificial intelligence solutions directly to our customers' environments.\nYou will intervene on several projects and client contexts, from validated solution to production: installation, security, integration with existing systems, operation and transfer to internal teams. You will be the technical partner of the IT, security and data teams of the customer, and the field relay of our development teams.\n\n• Deploy and configure AI solutions (agents, assistants, LLM applications) in customer environments, mainly Azure, but also AWS, Google Cloud or on-premise.\n\n• Design and automate deployments (as code infrastructure, CI/CD pipelines, containers) to make them reproducible from one client to another.\n\n• Have the architectures validated by the customer security teams: private network, identity and access management, secrets, data residence.\n\n• Integrate solutions into existing systems: data sources, analytical platforms, collaborative tools, API and business directories.\n\n• Establish supervision, logging and monitoring of usage and costs.\n\n• Ensure reliability, safety, performance and availability of production services.\n\n• Use generic AI tools to accelerate development, testing, log analysis and documentation, while validating the quality of the results produced.\n\n• Collaborate with technical and business teams of clients and ensure documentation of deployed solutions.\n\n• Minimum 5 years experience in cloud engineering, DevOps, platform or software development, with start-ups in business environment.\n\n• Excellent mastery of Azure: network (virtual networks, private endpoints, gateways), Entra ID (managed identities, OAuth 2.0), application hosting, Key Vault, Azure Monitor.\n\n• Practical experience of at least one other environment: AWS, Google Cloud, Kubernetes, OpenShift or on-premise.\n\n• Control of as code infrastructure (Terraform or Bicep) and CI/CD pipelines.\n\n• Very good control of Python and containerized environments (Docker, Kubernetes).\n\n• Experience in deploying LLM applications and integrating them into business systems: model endpoints, agent frameworks (LangGraph, LangChain), observability and evaluation.\n\n• Experience in regulated environments: security reviews, change management, the principle of least privilege.\n\n• Using IA assistants for development and automation, with a capacity to critically evaluate the generated code.\n\n• Ability to deploy and maintain critical, secure and evolving services.\n\n• Autonomy, excellent analytical, problem-solving and communication capabilities, including non-technical interlocutors.\n\n• Common English and French.\nComplementary assets\n\n• Model Context Protocol (MCP) practical experience.\n\n• Knowledge of Microsoft Fabric and Power BI as well as Microsoft Teams applications.\n\n• Local model deployment on GPU servers.\n\n• Azure certifications.\nTraining: Master in Computer Science or equivalent.\nTechnical environment: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI and AI tools applied to development.\n\n.",
-        "de": "Wir suchen einen Forward Deployed Engineer, um unser KI-Team zu stärken und unsere Lösungen für künstliche Intelligenz direkt in den Umgebungen unserer Kunden einzusetzen.\nSie werden in verschiedene Projekte und Kundenkontexte eingreifen, von der validierten Lösung bis zur Produktion: Installation, Sicherheit, Integration in bestehende Systeme, Betrieb und Übertragung an interne Teams. Sie sind der technische Partner der IT-, Sicherheits- und Datenteams des Kunden und der Feldrelais unserer Entwicklungsteams.\n\n• Bereitstellung und Konfiguration von KI-Lösungen (Agenten, Assistenten, LLM-Anwendungen) in Kundenumgebungen, hauptsächlich Azure, aber auch AWS, Google Cloud oder On-Premise.\n\n• Design und Automatisierung von Bereitstellungen (als Code-Infrastruktur, CI/CD-Pipelines, Container), um sie von einem Client zum anderen reproduzierbar zu machen.\n\n• Lassen Sie die Architekturen von den Kundensicherheitsteams validieren: privates Netzwerk, Identitäts- und Zugriffsmanagement, Geheimnisse, Datenspeicherung.\n\n• Integrieren Sie Lösungen in bestehende Systeme: Datenquellen, analytische Plattformen, kollaborative Tools, API und Unternehmensverzeichnisse.\n\n• Einrichtung von Überwachung, Protokollierung und Überwachung von Nutzung und Kosten.\n\n• Gewährleistung von Zuverlässigkeit, Sicherheit, Leistung und Verfügbarkeit von Produktionsdienstleistungen.\n\n• Verwenden Sie generische KI-Tools, um Entwicklung, Tests, Protokollanalyse und Dokumentation zu beschleunigen und gleichzeitig die Qualität der erzielten Ergebnisse zu validieren.\n\n• Arbeiten Sie mit technischen und geschäftlichen Kundenteams zusammen und gewährleisten Sie die Dokumentation der bereitgestellten Lösungen.\n\n• Mindestens 5 Jahre Erfahrung in Cloud Engineering, DevOps, Plattform- oder Softwareentwicklung mit Start-ups im Geschäftsumfeld.\n\n• Hervorragende Beherrschung von Azure: Netzwerk (virtuelle Netzwerke, private Endpunkte, Gateways), Entra ID (verwaltete Identitäten, OAuth 2.0), Anwendungshosting, Key Vault, Azure Monitor.\n\n• Praktische Erfahrung in mindestens einer anderen Umgebung: AWS, Google Cloud, Kubernetes, OpenShift oder On-Premise.\n\n• Steuerung von als Code Infrastruktur (Terraform oder Bicep) und CI/CD Pipelines.\n\n• Sehr gute Kontrolle über Python und containerisierte Umgebungen (Docker, Kubernetes).\n\n• Erfahrung in der Bereitstellung von LLM-Anwendungen und deren Integration in Geschäftssysteme: Modell-Endpunkte, Agenten-Frameworks (LangGraph, LangChain), Beobachtbarkeit und Auswertung.\n\n• Erfahrung in regulierten Umgebungen: Sicherheitsüberprüfungen, Change Management, das Prinzip der geringsten Privilegien.\n\n• Verwendung von IA-Assistenten für Entwicklung und Automatisierung, mit der Fähigkeit, den generierten Code kritisch zu bewerten.\n\n• Fähigkeit, kritische, sichere und sich entwickelnde Dienste bereitzustellen und zu pflegen.\n\n• Autonomie, ausgezeichnete Analyse-, Problemlösungs- und Kommunikationsfähigkeiten, einschließlich nicht-technischer Gesprächspartner.\n\n• Englisch und Französisch.\nZusätzliche Vermögenswerte\n\n• Praxiserfahrung im Model Context Protocol (MCP).\n\n• Kenntnisse von Microsoft Fabric und Power BI sowie Microsoft Teams Anwendungen.\n\n• Lokale Modellbereitstellung auf GPU-Servern.\n\n• Azure Zertifizierungen.\nAusbildung: Master in Informatik oder gleichwertig.\nTechnische Umgebung: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI und AI-Tools, die für die Entwicklung verwendet werden.\n\n.",
-        "fr": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\nVous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\nAtouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\nFormation : Master en informatique ou dans un domaine équivalent.\nEnvironnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:38:26.482Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T13:27:46.493Z",
-      "postedDate": "2026-12-07T13:27:46.493Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
-      "jobReqId": "744000165750470",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:14:43.692Z",
-      "salaryMin": 75500,
-      "salaryMax": 130500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 130500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:38:26.482Z",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "talan-74ebb6ef5b23",
       "slug": "data-protection-anonymisation-ingegnere-talan-geneva",
@@ -201,7 +35,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:38:26.477Z",
+      "crawledAt": "2026-12-25T10:50:18.958Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -251,7 +85,173 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:38:26.477Z",
+      "validThrough": "2027-03-16T10:50:18.958Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-c7f68da306f2",
+      "slug": "data-ingegnere-socle-microsoft-fabric-et-architecture-talan-lausanne",
+      "slugByLocale": {
+        "it": "data-ingegnere-socle-microsoft-fabric-et-architecture-talan-lausanne",
+        "en": "data-engineer-microsoft-fabric-foundation-and-architecture-talan-lausanne",
+        "de": "data-ingenieur-socle-microsoft-fabric-et-architecture-talan-lausanne",
+        "fr": "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Data Engineer – Socle Microsoft Fabric et architecture",
+      "titleByLocale": {
+        "it": "Data Ingegnere – Socle Microsoft Fabric et architecture",
+        "en": "Data Engineer – Microsoft Fabric Foundation and Architecture",
+        "de": "Data Ingenieur – Socle Microsoft Fabric et architecture",
+        "fr": "Data Engineer – Socle Microsoft Fabric et architecture"
+      },
+      "description": "Dans le cadre de plusieurs projets de transformation Data pour nos clients en Suisse romande, nous recherchons un Data Engineer confirmé spécialisé sur Microsoft Fabric .\n Vous interviendrez sur la conception, le développement et l'évolution de plateformes Data modernes, avec un rôle central dans l'architecture et la fiabilisation des données.\n Vos missions\n\n• Concevoir et développer des architectures Data sur Microsoft Fabric .\n\n• Mettre en place des environnements OneLake, Lakehouse et Warehouse .\n\n• Développer et optimiser les pipelines d'ingestion et de transformation de données.\n\n• Implémenter une architecture médaillon (Bronze, Silver, Gold).\n\n• Développer des traitements en SQL, Python et PySpark .\n\n• Assurer la qualité, la sécurité et la gouvernance des données.\n\n• Industrialiser les déploiements via Git et CI/CD.\n\n• Préparer les données et les modèles sémantiques pour leur exploitation dans Power BI.\n\n• Collaborer avec les équipes métier et techniques dans un environnement multi-projets.\n\nCompétences techniques:\n\n• Microsoft Fabric : OneLake, Lakehouse, Warehouse, Data Factory, Dataflows Gen2 et notebooks Spark.\n\n• Développement : SQL avancé (T-SQL), Python, PySpark et Delta Lake.\n\n• Architecture Data : architecture médaillon, modélisation dimensionnelle et ELT.\n\n• DevOps : Git, Azure DevOps ou GitHub, CI/CD.\n\n• Data Engineering : tests, monitoring et optimisation des pipelines.\n\n• Expérience concrète sur au moins un projet Microsoft Fabric de bout en bout , de l'ingestion à la mise à disposition des données.\n Compétences appréciées:\n\n• Power BI : DAX, modèles sémantiques, Direct Lake.\n\n• Migration de plateformes Data vers Microsoft Fabric.\n\n• Microsoft Purview et Real-Time Intelligence.\n\n• Infrastructure as Code : Terraform, Bicep.\n\n• Certifications Microsoft DP-700, DP-600 ou PL-300 .\n\n• Expérience en conseil ou dans un environnement multi-clients.\n Profil recherché\n\n• 3 à 5 ans d'expérience minimum en Data Engineering.\n\n• Expérience récente et significative sur Microsoft Fabric ou Azure.\n\n• Solides compétences en architecture et développement Data.\n\n• Autonomie, rigueur et capacité à intervenir sur plusieurs projets.\n\n• Français courant et anglais professionnel (B2)\n\n.",
+      "descriptionByLocale": {
+        "it": "Nell'ambito di diversi progetti di trasformazione dei dati per i nostri clienti in Svizzera occidentale, stiamo cercando un Data Engineer confermato specializzato in Microsoft Fabric.\nInterverrete sulla progettazione, lo sviluppo e l'evoluzione delle moderne piattaforme Data, con un ruolo centrale nell'architettura e nell'affidabilità dei dati.\nLe vostre missioni\n\n• Progettazione e sviluppo di architetture di dati su Microsoft Fabric.\n\n• Configurare ambienti OneLake, Lakehouse e Warehouse.\n\n• Sviluppare e ottimizzare i processi di ingestione e trasformazione dei dati.\n\n• Realizzare un'architettura di medaglione (Bronze, Argento, Oro).\n\n• Sviluppare trattamenti SQL, Python e PySpark.\n\n• Assicurare qualità dei dati, sicurezza e governance.\n\n• Industrializzare le distribuzioni tramite Git e CI/CD.\n\n• Preparare i dati e i modelli semantici da utilizzare in Power BI.\n\n• Collabora con team commerciali e tecnici in un ambiente multi-progetto.\n\nCompetenza tecnica:\n\n• Microsoft Fabric: OneLake, Lakehouse, Magazzino, Data Factory, Dataflows Gen2 e Spark notebook.\n\n• Sviluppo: Advanced SQL (T-SQL), Python, PySpark e Delta Lake.\n\n• Architettura dei dati: architettura del medaglione, modellazione dimensionale ed ELT.\n\n• DevOps: Git, Azure DevOps o GitHub, CI/CD.\n\n• Ingegneria dei dati: test, monitoraggio e ottimizzazione delle tubazioni.\n\n• Esperienza concreta su almeno un progetto Microsoft Fabric dalla fine alla fine, dall'ingestione alla disponibilità dei dati.\nCompetenze valutate:\n\n• Potenza BI: DAX, modelli semantici, Lago Diretto.\n\n• Migrazione da piattaforme Data a Microsoft Fabric.\n\n• Microsoft Purview e Real-Time Intelligence.\n\n• Infrastrutture come Codice: Terraform, Bicep.\n\n• Certificazioni Microsoft DP-700, DP-600 o PL-300 .\n\n• Esperienza nella consulenza o in un ambiente multi-cliente.\nProfilo ricercato\n\n• Esperienza minima da 3 a 5 anni in Ingegneria dei dati.\n\n• Esperienza recente e significativa su Microsoft Fabric o Azure.\n\n• Forti competenze nell'architettura e nello sviluppo dei dati.\n\n• Autonomia, rigore e capacità di intervenire su diversi progetti.\n\n• Inglese Francese attuale e professionale (B2)\n\n.",
+        "en": "As part of several Data transformation projects for our customers in Western Switzerland, we are looking for a confirmed Data Engineer specialized on Microsoft Fabric.\nYou will intervene on the design, development and evolution of modern Data platforms, with a central role in the architecture and reliability of data.\nYour missions\n\n• Design and develop data architectures on Microsoft Fabric.\n\n• Set up OneLake, Lakehouse and Warehouse environments.\n\n• Develop and optimize data ingestion and transformation pipelines.\n\n• Implement a medallion architecture (Bronze, Silver, Gold).\n\n• Develop SQL, Python and PySpark treatments.\n\n• Ensure data quality, security and governance.\n\n• Industrialize deployments via Git and CI/CD.\n\n• Prepare data and semantic models for use in Power BI.\n\n• Collaborate with trade and technical teams in a multi-project environment.\n\nTechnical expertise:\n\n• Microsoft Fabric : OneLake, Lakehouse, Warehouse, Data Factory, Dataflows Gen2 and Spark notebooks.\n\n• Development: Advanced SQL (T-SQL), Python, PySpark and Delta Lake.\n\n• Data architecture: medallion architecture, dimensional modeling and ELT.\n\n• DevOps: Git, Azure DevOps or GitHub, CI/CD.\n\n• Data Engineering: testing, monitoring and optimization of pipelines.\n\n• Concrete experience on at least one Microsoft Fabric project from end to end, from ingestion to data availability.\nAssessed competencies:\n\n• Power BI: DAX, semantic models, Direct Lake.\n\n• Migration from Data platforms to Microsoft Fabric.\n\n• Microsoft Purview and Real-Time Intelligence.\n\n• Infrastructure as Code : Terraform, Bicep.\n\n• Certifications Microsoft DP-700, DP-600 or PL-300 .\n\n• Experience in consulting or in a multi-client environment.\nProfile sought\n\n• 3 to 5 years minimum experience in Data Engineering.\n\n• Recent and significant experience on Microsoft Fabric or Azure.\n\n• Strong skills in architecture and data development.\n\n• Autonomy, rigour and ability to intervene on several projects.\n\n• Current French and Professional English (B2)\n\n.",
+        "de": "Im Rahmen mehrerer Datentransformationsprojekte für unsere Kunden in der Westschweiz suchen wir einen bestätigten Data Engineer, der auf Microsoft Fabric spezialisiert ist.\nSie werden in das Design, die Entwicklung und die Entwicklung moderner Datenplattformen eingreifen, die eine zentrale Rolle in der Architektur und Zuverlässigkeit von Daten spielen.\nIhre Missionen\n\n• Design und Entwicklung von Datenarchitekturen auf Microsoft Fabric.\n\n• Richten Sie OneLake, Lakehouse und Warehouse-Umgebungen ein.\n\n• Entwicklung und Optimierung von Datenaufnahme- und Transformationspipelines.\n\n• Implementieren Sie eine Medaillonarchitektur (Bronze, Silber, Gold).\n\n• Entwicklung von SQL-, Python- und PySpark-Behandlungen.\n\n• Sicherstellen von Datenqualität, Sicherheit und Governance.\n\n• Industrialisieren Sie Bereitstellungen über Git und CI / CD.\n\n• Bereiten Sie Daten und semantische Modelle für die Verwendung in Power BI vor.\n\n• Arbeiten Sie mit Handels- und Technikteams in einer Multiprojektumgebung zusammen.\n\nTechnisches Fachwissen:\n\n• Microsoft Fabric: OneLake, Lakehouse, Warehouse, Data Factory, Dataflows Gen2 und Spark Notebooks.\n\n• Entwicklung: Advanced SQL (T-SQL), Python, PySpark und Delta Lake.\n\n• Datenarchitektur: Medaillonarchitektur, Dimensionsmodellierung und ELT.\n\n• DevOps: Git, Azure DevOps oder GitHub, CI/CD.\n\n• Data Engineering: Testen, Monitoring und Optimierung von Pipelines.\n\n• Konkrete Erfahrung mit mindestens einem Microsoft Fabric-Projekt von Ende bis Ende, von der Aufnahme bis zur Datenverfügbarkeit.\nBewertete Kompetenzen:\n\n• Power BI: DAX, semantische Modelle, Direct Lake.\n\n• Migration von Datenplattformen zu Microsoft Fabric.\n\n• Microsoft Purview und Real-Time Intelligence.\n\n• Infrastruktur als Code: Terraform, Bicep.\n\n• Zertifizierungen Microsoft DP-700, DP-600 oder PL-300.\n\n• Erfahrung in der Beratung oder in einem Multi-Client-Umfeld.\nProfil gesucht\n\n• 3 bis 5 Jahre Mindesterfahrung im Data Engineering.\n\n• Aktuelle und bedeutende Erfahrungen mit Microsoft Fabric oder Azure.\n\n• Starke Fähigkeiten in Architektur und Datenentwicklung.\n\n• Autonomie, Strenge und Fähigkeit, bei mehreren Projekten einzugreifen.\n\n• Aktuelles Französisch und Professional English (B2)\n\n.",
+        "fr": "Dans le cadre de plusieurs projets de transformation Data pour nos clients en Suisse romande, nous recherchons un Data Engineer confirmé spécialisé sur Microsoft Fabric .\nVous interviendrez sur la conception, le développement et l'évolution de plateformes Data modernes, avec un rôle central dans l'architecture et la fiabilisation des données.\nVos missions\n\n• Concevoir et développer des architectures Data sur Microsoft Fabric .\n\n• Mettre en place des environnements OneLake, Lakehouse et Warehouse .\n\n• Développer et optimiser les pipelines d'ingestion et de transformation de données.\n\n• Implémenter une architecture médaillon (Bronze, Silver, Gold).\n\n• Développer des traitements en SQL, Python et PySpark .\n\n• Assurer la qualité, la sécurité et la gouvernance des données.\n\n• Industrialiser les déploiements via Git et CI/CD.\n\n• Préparer les données et les modèles sémantiques pour leur exploitation dans Power BI.\n\n• Collaborer avec les équipes métier et techniques dans un environnement multi-projets.\n\nCompétences techniques:\n\n• Microsoft Fabric : OneLake, Lakehouse, Warehouse, Data Factory, Dataflows Gen2 et notebooks Spark.\n\n• Développement : SQL avancé (T-SQL), Python, PySpark et Delta Lake.\n\n• Architecture Data : architecture médaillon, modélisation dimensionnelle et ELT.\n\n• DevOps : Git, Azure DevOps ou GitHub, CI/CD.\n\n• Data Engineering : tests, monitoring et optimisation des pipelines.\n\n• Expérience concrète sur au moins un projet Microsoft Fabric de bout en bout , de l'ingestion à la mise à disposition des données.\nCompétences appréciées:\n\n• Power BI : DAX, modèles sémantiques, Direct Lake.\n\n• Migration de plateformes Data vers Microsoft Fabric.\n\n• Microsoft Purview et Real-Time Intelligence.\n\n• Infrastructure as Code : Terraform, Bicep.\n\n• Certifications Microsoft DP-700, DP-600 ou PL-300 .\n\n• Expérience en conseil ou dans un environnement multi-clients.\nProfil recherché\n\n• 3 à 5 ans d'expérience minimum en Data Engineering.\n\n• Expérience récente et significative sur Microsoft Fabric ou Azure.\n\n• Solides compétences en architecture et développement Data.\n\n• Autonomie, rigueur et capacité à intervenir sur plusieurs projets.\n\n• Français courant et anglais professionnel (B2)\n\n."
+      },
+      "location": "Lausanne, VD, Switzerland",
+      "canton": "VD",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167378297-data-engineer-socle-microsoft-fabric-et-architecture?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T10:50:18.956Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-16T08:55:18.871Z",
+      "postedDate": "2026-12-16T08:55:18.871Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167378297-data-engineer-socle-microsoft-fabric-et-architecture?oga=true",
+      "jobReqId": "744000167378297",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
+        ],
+        "en": [
+          "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
+        ],
+        "de": [
+          "data-engineer-socle-microsoft-fabric-et-architecture-talan-lausanne-vd-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:56.999Z",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 75500,
+          "maxValue": 130500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-16T10:50:18.956Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-2ad20298aef5",
+      "slug": "forward-deployed-ingegnere-ia-talan-geneva",
+      "slugByLocale": {
+        "it": "forward-deployed-ingegnere-ia-talan-geneva",
+        "en": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland",
+        "de": "forward-deployed-ingenieur-ia-talan-geneva",
+        "fr": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Forward Deployed Engineer (IA)",
+      "titleByLocale": {
+        "it": "Forward Deployed Ingegnere (IA)",
+        "en": "Forward Deployed Engineer (AI)",
+        "de": "Forward Deployed Ingenieur (IA)",
+        "fr": "Forward Deployed Engineer (IA)"
+      },
+      "description": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\n Vous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\n Atouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\n Formation : Master en informatique ou dans un domaine équivalent.\n Environnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n.",
+      "descriptionByLocale": {
+        "it": "Stiamo cercando un Ingegnere Deployed Avanti per rafforzare il nostro team AI e distribuire le nostre soluzioni di intelligenza artificiale direttamente agli ambienti dei nostri clienti.\nInterverrete su diversi progetti e contesti client, dalla soluzione convalidata alla produzione: installazione, sicurezza, integrazione con sistemi esistenti, funzionamento e trasferimento a team interni. Sarete il partner tecnico dei team IT, sicurezza e dati del cliente, e il relè di campo dei nostri team di sviluppo.\n\n• Distribuire e configurare soluzioni AI (agenti, assistenti, applicazioni LLM) in ambienti clienti, principalmente Azure, ma anche AWS, Google Cloud o on-premise.\n\n• Progettare e automatizzare le implementazioni (come infrastruttura di codice, tubazioni CI/CD, contenitori) per renderle riproducibili da un cliente all'altro.\n\n• Avere le architetture convalidate dai team di sicurezza del cliente: rete privata, gestione dell'identità e dell'accesso, segreti, residenza dei dati.\n\n• Integrare le soluzioni nei sistemi esistenti: fonti di dati, piattaforme analitiche, strumenti collaborativi, API e directory aziendali.\n\n• Stabilire supervisione, registrazione e monitoraggio di utilizzo e costi.\n\n• Assicurare affidabilità, sicurezza, prestazioni e disponibilità dei servizi di produzione.\n\n• Utilizzare strumenti generici AI per accelerare lo sviluppo, il test, l'analisi dei registri e la documentazione, convalidando la qualità dei risultati prodotti.\n\n• Collabora con team tecnici e aziendali di clienti e assicura la documentazione delle soluzioni implementate.\n\n• Esperienza minima di 5 anni in cloud engineering, DevOps, piattaforma o sviluppo software, con start-up in ambiente aziendale.\n\n• Eccellente padronanza di Azure: rete (reti virtuali, endpoint privati, gateway), Entra ID (identità gestita, OAuth 2.0), hosting applicazioni, Key Vault, Azure Monitor.\n\n• Esperienza pratica di almeno un altro ambiente: AWS, Google Cloud, Kubernetes, OpenShift o on-premise.\n\n• Controllo dell'infrastruttura di codice (Terraform o Bicep) e delle tubazioni CI/CD.\n\n• Ottimo controllo di Python e ambienti containerizzati (Docker, Kubernetes).\n\n• Esperienza nell'implementazione delle applicazioni LLM e integrarle in sistemi aziendali: endpoint di modello, framework di agente (LangGraph, LangChain), osservabilità e valutazione.\n\n• Esperienza in ambienti regolamentati: recensioni di sicurezza, gestione dei cambiamenti, principio di meno privilegi.\n\n• Utilizzando gli assistenti IA per lo sviluppo e l'automazione, con la capacità di valutare criticamente il codice generato.\n\n• Capacità di distribuire e mantenere servizi critici, sicuri e in evoluzione.\n\n• Autonomia, eccellenti capacità analitiche, di problem solving e di comunicazione, compresi gli interlocutori non tecnici.\n\n• Inglese comune e francese.\nAttività complementari\n\n• Modello Context Protocol (MCP) esperienza pratica.\n\n• Conoscenza di Microsoft Fabric e Power BI e applicazioni Microsoft Teams.\n\n• Distribuzione di modelli locali su server GPU.\n\n• Certificazioni Azure.\nFormazione: Master in Informatica o equivalente.\nAmbiente tecnico: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI e AI strumenti applicati allo sviluppo.\n\n.",
+        "en": "We are looking for a Forward Deployed Engineer to strengthen our AI team and deploy our artificial intelligence solutions directly to our customers' environments.\nYou will intervene on several projects and client contexts, from validated solution to production: installation, security, integration with existing systems, operation and transfer to internal teams. You will be the technical partner of the IT, security and data teams of the customer, and the field relay of our development teams.\n\n• Deploy and configure AI solutions (agents, assistants, LLM applications) in customer environments, mainly Azure, but also AWS, Google Cloud or on-premise.\n\n• Design and automate deployments (as code infrastructure, CI/CD pipelines, containers) to make them reproducible from one client to another.\n\n• Have the architectures validated by the customer security teams: private network, identity and access management, secrets, data residence.\n\n• Integrate solutions into existing systems: data sources, analytical platforms, collaborative tools, API and business directories.\n\n• Establish supervision, logging and monitoring of usage and costs.\n\n• Ensure reliability, safety, performance and availability of production services.\n\n• Use generic AI tools to accelerate development, testing, log analysis and documentation, while validating the quality of the results produced.\n\n• Collaborate with technical and business teams of clients and ensure documentation of deployed solutions.\n\n• Minimum 5 years experience in cloud engineering, DevOps, platform or software development, with start-ups in business environment.\n\n• Excellent mastery of Azure: network (virtual networks, private endpoints, gateways), Entra ID (managed identities, OAuth 2.0), application hosting, Key Vault, Azure Monitor.\n\n• Practical experience of at least one other environment: AWS, Google Cloud, Kubernetes, OpenShift or on-premise.\n\n• Control of as code infrastructure (Terraform or Bicep) and CI/CD pipelines.\n\n• Very good control of Python and containerized environments (Docker, Kubernetes).\n\n• Experience in deploying LLM applications and integrating them into business systems: model endpoints, agent frameworks (LangGraph, LangChain), observability and evaluation.\n\n• Experience in regulated environments: security reviews, change management, the principle of least privilege.\n\n• Using IA assistants for development and automation, with a capacity to critically evaluate the generated code.\n\n• Ability to deploy and maintain critical, secure and evolving services.\n\n• Autonomy, excellent analytical, problem-solving and communication capabilities, including non-technical interlocutors.\n\n• Common English and French.\nComplementary assets\n\n• Model Context Protocol (MCP) practical experience.\n\n• Knowledge of Microsoft Fabric and Power BI as well as Microsoft Teams applications.\n\n• Local model deployment on GPU servers.\n\n• Azure certifications.\nTraining: Master in Computer Science or equivalent.\nTechnical environment: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI and AI tools applied to development.\n\n.",
+        "de": "Wir suchen einen Forward Deployed Engineer, um unser KI-Team zu stärken und unsere Lösungen für künstliche Intelligenz direkt in den Umgebungen unserer Kunden einzusetzen.\nSie werden in verschiedene Projekte und Kundenkontexte eingreifen, von der validierten Lösung bis zur Produktion: Installation, Sicherheit, Integration in bestehende Systeme, Betrieb und Übertragung an interne Teams. Sie sind der technische Partner der IT-, Sicherheits- und Datenteams des Kunden und der Feldrelais unserer Entwicklungsteams.\n\n• Bereitstellung und Konfiguration von KI-Lösungen (Agenten, Assistenten, LLM-Anwendungen) in Kundenumgebungen, hauptsächlich Azure, aber auch AWS, Google Cloud oder On-Premise.\n\n• Design und Automatisierung von Bereitstellungen (als Code-Infrastruktur, CI/CD-Pipelines, Container), um sie von einem Client zum anderen reproduzierbar zu machen.\n\n• Lassen Sie die Architekturen von den Kundensicherheitsteams validieren: privates Netzwerk, Identitäts- und Zugriffsmanagement, Geheimnisse, Datenspeicherung.\n\n• Integrieren Sie Lösungen in bestehende Systeme: Datenquellen, analytische Plattformen, kollaborative Tools, API und Unternehmensverzeichnisse.\n\n• Einrichtung von Überwachung, Protokollierung und Überwachung von Nutzung und Kosten.\n\n• Gewährleistung von Zuverlässigkeit, Sicherheit, Leistung und Verfügbarkeit von Produktionsdienstleistungen.\n\n• Verwenden Sie generische KI-Tools, um Entwicklung, Tests, Protokollanalyse und Dokumentation zu beschleunigen und gleichzeitig die Qualität der erzielten Ergebnisse zu validieren.\n\n• Arbeiten Sie mit technischen und geschäftlichen Kundenteams zusammen und gewährleisten Sie die Dokumentation der bereitgestellten Lösungen.\n\n• Mindestens 5 Jahre Erfahrung in Cloud Engineering, DevOps, Plattform- oder Softwareentwicklung mit Start-ups im Geschäftsumfeld.\n\n• Hervorragende Beherrschung von Azure: Netzwerk (virtuelle Netzwerke, private Endpunkte, Gateways), Entra ID (verwaltete Identitäten, OAuth 2.0), Anwendungshosting, Key Vault, Azure Monitor.\n\n• Praktische Erfahrung in mindestens einer anderen Umgebung: AWS, Google Cloud, Kubernetes, OpenShift oder On-Premise.\n\n• Steuerung von als Code Infrastruktur (Terraform oder Bicep) und CI/CD Pipelines.\n\n• Sehr gute Kontrolle über Python und containerisierte Umgebungen (Docker, Kubernetes).\n\n• Erfahrung in der Bereitstellung von LLM-Anwendungen und deren Integration in Geschäftssysteme: Modell-Endpunkte, Agenten-Frameworks (LangGraph, LangChain), Beobachtbarkeit und Auswertung.\n\n• Erfahrung in regulierten Umgebungen: Sicherheitsüberprüfungen, Change Management, das Prinzip der geringsten Privilegien.\n\n• Verwendung von IA-Assistenten für Entwicklung und Automatisierung, mit der Fähigkeit, den generierten Code kritisch zu bewerten.\n\n• Fähigkeit, kritische, sichere und sich entwickelnde Dienste bereitzustellen und zu pflegen.\n\n• Autonomie, ausgezeichnete Analyse-, Problemlösungs- und Kommunikationsfähigkeiten, einschließlich nicht-technischer Gesprächspartner.\n\n• Englisch und Französisch.\nZusätzliche Vermögenswerte\n\n• Praxiserfahrung im Model Context Protocol (MCP).\n\n• Kenntnisse von Microsoft Fabric und Power BI sowie Microsoft Teams Anwendungen.\n\n• Lokale Modellbereitstellung auf GPU-Servern.\n\n• Azure Zertifizierungen.\nAusbildung: Master in Informatik oder gleichwertig.\nTechnische Umgebung: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI und AI-Tools, die für die Entwicklung verwendet werden.\n\n.",
+        "fr": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\nVous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\nAtouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\nFormation : Master en informatique ou dans un domaine équivalent.\nEnvironnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T10:50:18.952Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-07T13:27:46.493Z",
+      "postedDate": "2026-12-07T13:27:46.493Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
+      "jobReqId": "744000165750470",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:14:43.692Z",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 75500,
+          "maxValue": 130500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-08T10:50:18.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:38:26.475Z",
+      "crawledAt": "2026-12-25T10:50:18.950Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -333,7 +333,171 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:38:26.475Z",
+      "validThrough": "2027-03-19T10:50:18.950Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-00b5c585445f",
+      "slug": "consulente-sap-basis-senior-talan-geneva",
+      "slugByLocale": {
+        "it": "consulente-sap-basis-senior-talan-geneva",
+        "en": "consultant-sap-basis-senior-talan-geneva-ge-switzerland",
+        "de": "berater-sap-basis-senior-talan-geneva",
+        "fr": "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Consultant SAP Basis senior",
+      "titleByLocale": {
+        "it": "Consulente SAP Basis senior",
+        "en": "Senior SAP Basis Consultant",
+        "de": "Berater SAP Basis senior",
+        "fr": "Consultant SAP Basis senior"
+      },
+      "description": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\n Vous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\n Au-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant",
+      "descriptionByLocale": {
+        "it": "Stiamo cercando un consulente di base SAP senior per intervenire in ambienti SAP esigenti, in progetti con un'alta dimensione tecnica.\nSi svolgerà un ruolo chiave nell'amministrazione, l'evoluzione e l'ottimizzazione delle infrastrutture SAP, portando la vostra esperienza su problemi tecnici complessi.\nOltre alle attività operative, dovrai:\n\n• Interventi tecnici pilota sugli ambienti SAP.\n\n• Partecipa a progetti di migrazione, trasformazione e rilascio.\n\n• Assicurare prestazioni, stabilità e disponibilità del sistema.\n\n• Analizzare e risolvere incidenti complessi.\n\n• Porta la tua esperienza nelle scelte architettoniche e negli orientamenti tecnici.\n\n• Collabora con i team di infrastrutture, sicurezza e applicazioni.\n\nSoprattutto, siamo alla ricerca di un profilo con competenze senior SAP BASIS, in grado di agire con autonomia e ostacoli tecnici.\n\n• Esperienza significativa nell'amministrazione SAP Basis, idealmente 8 anni o più.\n\n• Forte controllo degli ambienti SAP e dei loro problemi operativi.\n\n• Esperienza con progetti di migrazione, aggiornamento o trasformazione SAP.\n\n• Buona comprensione delle architetture tecniche e dei problemi di performance.\n\n• Capacità di diagnosticare e risolvere problemi complessi.\n\n• Autonomia, rigore e capacità di essere forza di proposizione.\n\n• Un'esperienza su SAP S/4HANA e SAP HANA sarà una vera risorsa.\n\n• Lingue: Inglese e Francese",
+        "en": "We are looking for a Senior SAP Base Consultant to intervene on demanding SAP environments, in projects with a high technical dimension.\nYou will play a key role in the administration, evolution and optimization of SAP infrastructures, bringing your expertise on complex technical issues.\nBeyond operational activities, you will have to:\n\n• Pilot technical interventions on SAP environments.\n\n• Participate in migration, transformation and release projects.\n\n• Ensure system performance, stability and availability.\n\n• Analyze and resolve complex incidents.\n\n• Bring your expertise in architectural choices and technical orientations.\n\n• Collaborate with infrastructure, security and application teams.\n\nAbove all, we are looking for a profile with SAP BASIS senior expertise, capable of acting with autonomy and technical hindrance.\n\n• Significant experience in SAP Basis administration, ideally 8 years or more.\n\n• Strong control of SAP environments and their operating problems.\n\n• Experience with SAP migration, upgrade or transformation projects.\n\n• Good understanding of technical architectures and performance issues.\n\n• Ability to diagnose and solve complex issues.\n\n• Autonomy, rigor and ability to be force of proposition.\n\n• An experience on SAP S/4HANA and SAP HANA will be a real asset.\n\n• Languages: English & French",
+        "de": "Wir suchen einen Senior SAP Base Consultant, der in anspruchsvollen SAP-Umgebungen in Projekten mit hoher technischer Dimension interveniert.\nSie spielen eine Schlüsselrolle bei der Verwaltung, Weiterentwicklung und Optimierung von SAP-Infrastrukturen und bringen Ihre Expertise zu komplexen technischen Fragestellungen mit.\nÜber die operativen Aktivitäten hinaus müssen Sie:\n\n• Pilottechnische Interventionen in SAP-Umgebungen.\n\n• Teilnahme an Migrations-, Transformations- und Release-Projekten.\n\n• Gewährleistung der Systemleistung, Stabilität und Verfügbarkeit.\n\n• Analysieren und Beheben komplexer Vorfälle.\n\n• Bringen Sie Ihre Expertise in architektonischen Entscheidungen und technischen Ausrichtungen ein.\n\n• Zusammenarbeit mit Infrastruktur-, Sicherheits- und Anwendungsteams.\n\nWir suchen vor allem ein Profil mit SAP BASIS Senior Expertise, das autonom und technisch hinderlich agieren kann.\n\n• Bedeutende Erfahrung in der SAP Basis Administration, idealerweise 8 Jahre oder mehr.\n\n• Starke Kontrolle über SAP-Umgebungen und deren Betriebsprobleme.\n\n• Erfahrung mit SAP Migrations-, Upgrade- oder Transformationsprojekten.\n\n• Gutes Verständnis von technischen Architekturen und Leistungsfragen.\n\n• Fähigkeit, komplexe Probleme zu diagnostizieren und zu lösen.\n\n• Autonomie, Strenge und Fähigkeit, Aussagekraft zu sein.\n\n• Eine Erfahrung mit SAP S/4HANA und SAP HANA wird eine echte Bereicherung sein.\n\n• Sprachen: Englisch & Französisch",
+        "fr": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\nVous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\nAu-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant"
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T10:50:18.945Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:25:59.781Z",
+      "postedDate": "2026-12-18T14:25:59.781Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
+      "jobReqId": "744000167898329",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:56.987Z",
+      "salaryMin": 97500,
+      "salaryMax": 168000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 168000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-19T10:50:18.945Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-bac3bd8e93a4",
+      "slug": "consulente-e-epm-talan-geneva-ge-switzerland",
+      "slugByLocale": {
+        "it": "consulente-e-epm-talan-geneva-ge-switzerland",
+        "en": "consultant-e-epm-talan-geneva-ge-switzerland",
+        "de": "berater-e-epm-talan-geneva-ge-switzerland",
+        "fr": "consultant-e-epm-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Consultant(e) EPM",
+      "titleByLocale": {
+        "it": "Consulente(e) EPM",
+        "en": "Consultant",
+        "de": "Berater(e) EPM",
+        "fr": "Consultant(e) EPM"
+      },
+      "description": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\n Le consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\n Une expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\n Environnement technique:\n Solutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\n Environnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données.",
+      "descriptionByLocale": {
+        "it": "Nell'ambito di progetti per trasformare la funzione Finance e ottimizzare la gestione delle prestazioni, stiamo cercando un consulente EPM (Enterprise Performance Management).\nIl consulente lavorerà con i team di business e IT per progettare, distribuire e sviluppare soluzioni di gestione finanziaria, pianificazione del bilancio, previsione e reporting.\nUn'esperienza su BOARD è particolarmente ricercata. Saranno prese in considerazione anche competenze su altre piattaforme EPM come Pigment, Anaplan, Jedox o OneStream.\n\n• Raccogliere e analizzare le esigenze aziendali dei team Finance, Management Control e IT.\n\n• Partecipa alla progettazione e realizzazione di soluzioni EPM su misura per le questioni di gestione finanziaria.\n\n• Impostare e ottimizzare le soluzioni di pianificazione, previsione, consolidamento e reporting di bilancio.\n\n• Dati di modello, dimensioni, regole di gestione e processi finanziari.\n\n• Assicurare l'integrazione dei dati con i sistemi sorgente (ERP, strumenti finanziari, database).\n\n• Eseguire test, ricetta e aiutare gli utenti nella gestione delle soluzioni.\n\n• Partecipazione al miglioramento continuo dei processi e degli strumenti di gestione delle prestazioni\n\n• Formazione avanzata in finanza, controllo di gestione, sistemi informativi o campo equivalente.\n\n• Esperienza confermata come consulente EPM, idealmente nei progetti di attuazione o di evoluzione delle soluzioni EPM.\n\n• Padrone di BOARD imperativo.\n\n• Un esperimento su Pigment, Anaplan, Jedox, OneStream o un'altra soluzione EPM è un'alternativa rilevante.\n\n• Buona comprensione dei processi finanziari: budgeting, previsioni, pianificazione, reporting e possibilmente consolidamento.\n\n• Conoscenza nella modellazione dei dati e nell'integrazione del sistema.\n\n• Capacità di collegare il commercio e le squadre tecniche.\n\n• Autonomia, spirito analitico e buone capacità di comunicazione.\n\n• Inglese professionale e francese.\nAmbiente tecnico:\nSoluzioni prioritarie: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAmbienti aggiuntivi: SAP, Oracle, ERP, SQL, BI e piattaforme dati.",
+        "en": "As part of projects to transform the Finance function and optimize performance management, we are looking for an EPM Consultant (Enterprise Performance Management).\nThe consultant will work with business and IT teams to design, deploy and develop financial management, budget planning, forecasting and reporting solutions.\nAn experience on BOARD is particularly sought after. Competencies on other EPM platforms such as Pigment, Anaplan, Jedox or OneStream will also be considered.\n\n• Collect and analyse business needs from Finance, Management Control and IT teams.\n\n• Participate in the design and implementation of EPM solutions tailored to financial management issues.\n\n• Set up and optimize budget planning, forecasting, consolidation and reporting solutions.\n\n• Model data, dimensions, management rules and financial processes.\n\n• Ensure data integration with source systems (ERP, financial tools, databases).\n\n• Perform testing, recipe and assist users in managing solutions.\n\n• Participate in continuous improvement of performance management processes and tools\n\n• Advanced training in finance, management control, information systems or equivalent field.\n\n• Experience confirmed as an EPM Consultant, ideally in projects implementing or evolving EPM solutions.\n\n• Mastery of BOARD imperative.\n\n• An experiment on Pigment, Anaplan, Jedox, OneStream or another EPM solution is a relevant alternative.\n\n• Good understanding of financial processes: budgeting, forecasting, planning, reporting and possibly consolidation.\n\n• Knowledge in data modelling and system integration.\n\n• Ability to link trade and technical teams.\n\n• Autonomy, analytical spirit and good communication skills.\n\n• Professional English and French.\nTechnical environment:\nPriority solutions: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAdditional environments: SAP, Oracle, ERP, SQL, BI tools and data platforms.",
+        "de": "Im Rahmen von Projekten zur Transformation der Finanzfunktion und zur Optimierung des Performance Managements suchen wir einen EPM Consultant (Enterprise Performance Management).\nDer Berater wird mit Geschäfts- und IT-Teams zusammenarbeiten, um Finanzmanagement-, Budgetplanungs-, Prognose- und Berichtslösungen zu entwerfen, bereitzustellen und zu entwickeln.\nEine Erfahrung auf BOARD ist besonders gefragt. Auch Kompetenzen auf anderen EPM-Plattformen wie Pigment, Anaplan, Jedox oder OneStream werden berücksichtigt.\n\n• Sammeln und analysieren Sie die Geschäftsanforderungen von Finanz-, Management Control- und IT-Teams.\n\n• Beteiligen Sie sich an der Gestaltung und Implementierung von EPM-Lösungen, die auf Fragen des Finanzmanagements zugeschnitten sind.\n\n• Aufbau und Optimierung von Budgetplanungs-, Prognose-, Konsolidierungs- und Berichtslösungen.\n\n• Modelldaten, Dimensionen, Managementregeln und Finanzprozesse.\n\n• Gewährleistung der Datenintegration mit Quellsystemen (ERP, Finanzinstrumente, Datenbanken).\n\n• Durchführung von Tests, Rezepten und Unterstützung der Benutzer bei der Verwaltung von Lösungen.\n\n• Beteiligen Sie sich an der kontinuierlichen Verbesserung von Performance Management Prozessen und Tools\n\n• Fortgeschrittene Ausbildung in Finanzen, Management Control, Informationssysteme oder gleichwertigen Bereich.\n\n• Erfahrung bestätigt als EPM Consultant, idealerweise in Projekten, die EPM-Lösungen implementieren oder weiterentwickeln.\n\n• Beherrschung von Board Imperativ.\n\n• Ein Experiment mit Pigment, Anaplan, Jedox, OneStream oder einer anderen EPM-Lösung ist eine relevante Alternative.\n\n• Gutes Verständnis der Finanzprozesse: Budgetierung, Prognose, Planung, Berichterstattung und möglicherweise Konsolidierung.\n\n• Kenntnisse in Datenmodellierung und Systemintegration.\n\n• Fähigkeit, Handels- und technische Teams zu verbinden.\n\n• Autonomie, analytischer Geist und gute Kommunikationsfähigkeiten.\n\n• Englisch und Französisch.\nTechnisches Umfeld:\nVorrangige Lösungen: Board, Pigment, Anaplan, Jedox, OneStream.\nZusätzliche Umgebungen: SAP, Oracle, ERP, SQL, BI Tools und Datenplattformen.",
+        "fr": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\nLe consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\nUne expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\nEnvironnement technique:\nSolutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\nEnvironnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T10:50:18.944Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Consulenza",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:19:14.744Z",
+      "postedDate": "2026-12-18T14:19:14.744Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
+      "jobReqId": "744000167896319",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consultant-e-epm-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-e-epm-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-e-epm-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:56.971Z",
+      "salaryMin": 77500,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77500,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-19T10:50:18.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +532,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167899639-consultant-e-sap-sac-planning-senior-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:38:26.471Z",
+      "crawledAt": "2026-12-25T10:50:18.942Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -415,7 +579,89 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:38:26.471Z",
+      "validThrough": "2027-03-19T10:50:18.942Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-5645ecdce35b",
+      "slug": "consulente-e-senior-successfactors-talan-geneva",
+      "slugByLocale": {
+        "it": "consulente-e-senior-successfactors-talan-geneva",
+        "en": "consultant-e-senior-successfactors-talan-geneva-ge-switzerland",
+        "de": "berater-e-senior-successfactors-talan-geneva",
+        "fr": "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Consultant(e) senior SuccessFactors",
+      "titleByLocale": {
+        "it": "Consulente(e) senior SuccessFactors",
+        "en": "Senior SuccessFactors Consultant",
+        "de": "Berater(e) senior SuccessFactors",
+        "fr": "Consultant(e) senior SuccessFactors"
+      },
+      "description": "• Animer les ateliers de cadrage avec les équipes métiers pour collecter le besoin et définir le périmètre fonctionnel Employee Central\n\n• Concevoir le module Employee Central : modèle de données, Foundation Objects, structures organisationnelles, règles métier et workflows\n\n• Rédiger et maintenir les documents de conception et le dossier de paramétrage (configuration workbook)\n\n• Mettre en place le modèle de sécurité et les habilitations : rôles RBP, périmètres de population, confidentialité des données RH\n\n• Cadrer les besoins RH et prioriser les indicateurs clés : effectifs, mouvements, absentéisme, recrutement, performance\n\n• Déployer un socle de stories standardisées, puis l’adapter aux besoins statistiques et graphiques du client, en remplacement des requêtes SQL historiques\n\n• Construire des restitutions qui agrègent des sources multiples dans SuccessFactors pour alimenter les outils de pilotage du client\n\n• Ouvrir les restitutions à la Finance, avec un paramétrage fin des rôles et permissions\n\n• Transmettre ton savoir-faire aux équipes du client pour qu’elles créent et fassent évoluer elles-mêmes leurs analyses\n\nIndispensable\n\n• Expertise confirmée SAP SuccessFactors Employee Central (configuration, modèle de données, Foundation Objects, workflows)\n\n• Maîtrise du Story Reporting (SAP Analytics Cloud embarqué), avec une logique de modèles, dimensions et mesures\n\n• Expérience de la sécurité et des habilitations SuccessFactors (RBP, périmètres de population)\n\n• Expérience de projets de déploiement en méthodologie SAP Activate\n\n• Capacité à animer des ateliers métiers et à rédiger la documentation de conception\n\n• Français & anglais courants\n Un plus\n\n• Expérience de migration depuis des restitutions historiques (outils et requêtes SQL historiques) vers du reporting standard\n\n• Expérience de la suite SuccessFactors complète et de SAP HCM\n\n• Pratique du conseil, de l’architecture ou de l’avant-vente\n\n• Expérience de mentorat ou de transfert de compétences\n\n• Connaissance des besoins de reporting RH et Finance\n\n.",
+      "descriptionByLocale": {
+        "it": "• Condurre workshop di scoping con i team aziendali per raccogliere la necessità e definire la portata funzionale\n\n• Progettazione del modulo centrale del dipendente: modello di dati, oggetti della Fondazione, strutture organizzative, regole aziendali e flussi di lavoro\n\n• Scrivere e mantenere i documenti di progettazione e la cartella di configurazione (configurazione cartella di lavoro)\n\n• Modello e sdoganamento di sicurezza: ruoli RBP, perimetro della popolazione, riservatezza dei dati HR\n\n• Focus HR ha bisogno e priorità indicatori chiave: forza lavoro, movimenti, assenteismo, reclutamento, performance\n\n• Distribuire una base di storie standardizzate, quindi adattarsi alle esigenze statistiche e grafiche del cliente, sostituendo le query storiche SQL\n\n• Costruisci rimborsi che aggregano più fonti in SuccessFactors per alimentare gli strumenti di controllo del cliente\n\n• Aprire le restituzioni alla finanza, con un'impostazione finale di ruoli e autorizzazioni\n\n• Trasferisci il tuo know-how ai team del cliente per creare e sviluppare la propria analisi\n\nEssenziale\n\n• Esperienza confermata SAP SuccessFactors Employee Central (configurazione, modello di dati, oggetti della Fondazione, flussi di lavoro)\n\n• Mastery of the Story Reporting (SAP Analytics Cloud Embedded), con una logica di modelli, dimensioni e misure\n\n• Esperienza in sicurezza e clearance SuccessFactors (RBP, perimetro della popolazione)\n\n• SAP Esperienza di progetto di distribuzione della metodologia attiva\n\n• Capacità di condurre workshop aziendali e scrivere documentazione di progettazione\n\n• Inglese attuale e francese\nUn vantaggio\n\n• Esperienza di migrazione da ritorni storici (strumenti e query SQL storici) a report standard\n\n• Esperienza della Suite SuccessFactors e SAP HCM\n\n• Pratica di consulenza, architettura o pre-vendita\n\n• Esperienza nel trasferimento di mentoring o competenze\n\n• Conoscenza delle esigenze di reporting HR e Finance\n\n.",
+        "en": "• Conduct scoping workshops with business teams to collect the need and define the functional scope Employee Central\n\n• Design the Employee Central module: data model, Foundation Objects, organizational structures, business rules and workflows\n\n• Write and maintain design documents and setup folder (workbook configuration)\n\n• Implement security model and clearances: RBP roles, population perimeters, HR data confidentiality\n\n• Focus HR needs and prioritize key indicators: workforce, movements, absenteeism, recruitment, performance\n\n• Deploy a base of standardized stories, then adapt to the client's statistical and graphic needs, replacing historical SQL queries\n\n• Build refunds that aggregate multiple sources in SuccessFactors to power the customer's control tools\n\n• Open the restitutions to Finance, with an end setting of roles and permissions\n\n• Transfer your know-how to the customer's teams to create and develop their own analysis\n\nEssential\n\n• Expertise confirmed SAP SuccessFactors Employee Central (configuration, data model, Foundation Objects, workflows)\n\n• Mastery of the Story Reporting (SAP Analytics Cloud Embedded), with a logic of models, dimensions and measurements\n\n• Experience in security and clearance SuccessFactors (RBP, population perimeters)\n\n• SAP Active methodology deployment project experience\n\n• Ability to conduct business workshops and write design documentation\n\n• Current English & French\nA plus\n\n• Migration experience from historical returns (historic SQL tools and queries) to standard reporting\n\n• Experience of the SuccessFactors Suite and SAP HCM\n\n• Practice of consultancy, architecture or pre-sale\n\n• Experience in mentoring or skills transfer\n\n• Knowledge of HR and Finance reporting needs\n\n.",
+        "de": "• Durchführung von Scoping-Workshops mit Geschäftsteams, um den Bedarf zu erfassen und den Funktionsumfang zu definieren Employee Central\n\n• Entwerfen des Employee Central Moduls: Datenmodell, Foundation Objects, Organisationsstrukturen, Geschäftsregeln und Workflows\n\n• Schreiben und Pflegen von Designdokumenten und Setup-Ordner (Arbeitsmappenkonfiguration)\n\n• Implementieren Sie Sicherheitsmodell und Freigaben: RBP-Rollen, Population Perimeter, Vertraulichkeit von HR-Daten\n\n• Fokussieren Sie die HR-Bedürfnisse und priorisieren Sie Schlüsselindikatoren: Belegschaft, Bewegungen, Fehlzeiten, Rekrutierung, Leistung\n\n• Bereitstellen einer Basis von standardisierten Storys und Anpassen an die statistischen und grafischen Anforderungen des Kunden und Ersetzen historischer SQL-Abfragen\n\n• Erstellen Sie Rückerstattungen, die mehrere Quellen in SuccessFactors aggregieren, um die Steuerungstools des Kunden zu nutzen\n\n• Öffnen Sie die Restitutionen für Finanzen mit einer Endeinstellung von Rollen und Berechtigungen\n\n• Übertragen Sie Ihr Know-how an die Kundenteams, um eigene Analysen zu erstellen und zu entwickeln\n\nWichtig\n\n• Expertise bestätigt SAP SuccessFactors Employee Central (Konfiguration, Datenmodell, Foundation Objects, Workflows)\n\n• Beherrschung des Story Reporting (SAP Analytics Cloud Embedded), mit einer Logik von Modellen, Dimensionen und Messungen\n\n• Erfahrung in Sicherheit und Freigabe SuccessFactors (RBP, Population Perimeters)\n\n• SAP Projekterfahrung mit aktiver Methodik\n\n• Fähigkeit, Business-Workshops durchzuführen und Designdokumentation zu schreiben\n\n• Aktuelles Englisch & Französisch\nA plus\n\n• Migration von historischen Renditen (historische SQL-Tools und Abfragen) zu Standardberichten\n\n• Erfahrung mit der SuccessFactors Suite und SAP HCM\n\n• Praxis der Beratung, Architektur oder Vorverkauf\n\n• Erfahrung im Mentoring oder Kompetenztransfer\n\n• Kenntnis der HR- und Finanzberichterstattung\n\n.",
+        "fr": "• Animer les ateliers de cadrage avec les équipes métiers pour collecter le besoin et définir le périmètre fonctionnel Employee Central\n\n• Concevoir le module Employee Central : modèle de données, Foundation Objects, structures organisationnelles, règles métier et workflows\n\n• Rédiger et maintenir les documents de conception et le dossier de paramétrage (configuration workbook)\n\n• Mettre en place le modèle de sécurité et les habilitations : rôles RBP, périmètres de population, confidentialité des données RH\n\n• Cadrer les besoins RH et prioriser les indicateurs clés : effectifs, mouvements, absentéisme, recrutement, performance\n\n• Déployer un socle de stories standardisées, puis l’adapter aux besoins statistiques et graphiques du client, en remplacement des requêtes SQL historiques\n\n• Construire des restitutions qui agrègent des sources multiples dans SuccessFactors pour alimenter les outils de pilotage du client\n\n• Ouvrir les restitutions à la Finance, avec un paramétrage fin des rôles et permissions\n\n• Transmettre ton savoir-faire aux équipes du client pour qu’elles créent et fassent évoluer elles-mêmes leurs analyses\n\nIndispensable\n\n• Expertise confirmée SAP SuccessFactors Employee Central (configuration, modèle de données, Foundation Objects, workflows)\n\n• Maîtrise du Story Reporting (SAP Analytics Cloud embarqué), avec une logique de modèles, dimensions et mesures\n\n• Expérience de la sécurité et des habilitations SuccessFactors (RBP, périmètres de population)\n\n• Expérience de projets de déploiement en méthodologie SAP Activate\n\n• Capacité à animer des ateliers métiers et à rédiger la documentation de conception\n\n• Français & anglais courants\nUn plus\n\n• Expérience de migration depuis des restitutions historiques (outils et requêtes SQL historiques) vers du reporting standard\n\n• Expérience de la suite SuccessFactors complète et de SAP HCM\n\n• Pratique du conseil, de l’architecture ou de l’avant-vente\n\n• Expérience de mentorat ou de transfert de compétences\n\n• Connaissance des besoins de reporting RH et Finance\n\n."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T10:50:18.940Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Consulenza",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:33:23.579Z",
+      "postedDate": "2026-12-18T14:33:23.579Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
+      "jobReqId": "744000167897476",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:56.934Z",
+      "salaryMin": 102000,
+      "salaryMax": 162000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 102000,
+          "maxValue": 162000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-19T10:50:18.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +696,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167896709-consultant-e-sap-autorisations-senior-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:38:26.463Z",
+      "crawledAt": "2026-12-25T10:50:18.933Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -500,253 +746,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:38:26.463Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-bac3bd8e93a4",
-      "slug": "consulente-e-epm-talan-geneva-ge-switzerland",
-      "slugByLocale": {
-        "it": "consulente-e-epm-talan-geneva-ge-switzerland",
-        "en": "consultant-e-epm-talan-geneva-ge-switzerland",
-        "de": "berater-e-epm-talan-geneva-ge-switzerland",
-        "fr": "consultant-e-epm-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Consultant(e) EPM",
-      "titleByLocale": {
-        "it": "Consulente(e) EPM",
-        "en": "Consultant",
-        "de": "Berater(e) EPM",
-        "fr": "Consultant(e) EPM"
-      },
-      "description": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\n Le consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\n Une expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\n Environnement technique:\n Solutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\n Environnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données.",
-      "descriptionByLocale": {
-        "it": "Nell'ambito di progetti per trasformare la funzione Finance e ottimizzare la gestione delle prestazioni, stiamo cercando un consulente EPM (Enterprise Performance Management).\nIl consulente lavorerà con i team di business e IT per progettare, distribuire e sviluppare soluzioni di gestione finanziaria, pianificazione del bilancio, previsione e reporting.\nUn'esperienza su BOARD è particolarmente ricercata. Saranno prese in considerazione anche competenze su altre piattaforme EPM come Pigment, Anaplan, Jedox o OneStream.\n\n• Raccogliere e analizzare le esigenze aziendali dei team Finance, Management Control e IT.\n\n• Partecipa alla progettazione e realizzazione di soluzioni EPM su misura per le questioni di gestione finanziaria.\n\n• Impostare e ottimizzare le soluzioni di pianificazione, previsione, consolidamento e reporting di bilancio.\n\n• Dati di modello, dimensioni, regole di gestione e processi finanziari.\n\n• Assicurare l'integrazione dei dati con i sistemi sorgente (ERP, strumenti finanziari, database).\n\n• Eseguire test, ricetta e aiutare gli utenti nella gestione delle soluzioni.\n\n• Partecipazione al miglioramento continuo dei processi e degli strumenti di gestione delle prestazioni\n\n• Formazione avanzata in finanza, controllo di gestione, sistemi informativi o campo equivalente.\n\n• Esperienza confermata come consulente EPM, idealmente nei progetti di attuazione o di evoluzione delle soluzioni EPM.\n\n• Padrone di BOARD imperativo.\n\n• Un esperimento su Pigment, Anaplan, Jedox, OneStream o un'altra soluzione EPM è un'alternativa rilevante.\n\n• Buona comprensione dei processi finanziari: budgeting, previsioni, pianificazione, reporting e possibilmente consolidamento.\n\n• Conoscenza nella modellazione dei dati e nell'integrazione del sistema.\n\n• Capacità di collegare il commercio e le squadre tecniche.\n\n• Autonomia, spirito analitico e buone capacità di comunicazione.\n\n• Inglese professionale e francese.\nAmbiente tecnico:\nSoluzioni prioritarie: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAmbienti aggiuntivi: SAP, Oracle, ERP, SQL, BI e piattaforme dati.",
-        "en": "As part of projects to transform the Finance function and optimize performance management, we are looking for an EPM Consultant (Enterprise Performance Management).\nThe consultant will work with business and IT teams to design, deploy and develop financial management, budget planning, forecasting and reporting solutions.\nAn experience on BOARD is particularly sought after. Competencies on other EPM platforms such as Pigment, Anaplan, Jedox or OneStream will also be considered.\n\n• Collect and analyse business needs from Finance, Management Control and IT teams.\n\n• Participate in the design and implementation of EPM solutions tailored to financial management issues.\n\n• Set up and optimize budget planning, forecasting, consolidation and reporting solutions.\n\n• Model data, dimensions, management rules and financial processes.\n\n• Ensure data integration with source systems (ERP, financial tools, databases).\n\n• Perform testing, recipe and assist users in managing solutions.\n\n• Participate in continuous improvement of performance management processes and tools\n\n• Advanced training in finance, management control, information systems or equivalent field.\n\n• Experience confirmed as an EPM Consultant, ideally in projects implementing or evolving EPM solutions.\n\n• Mastery of BOARD imperative.\n\n• An experiment on Pigment, Anaplan, Jedox, OneStream or another EPM solution is a relevant alternative.\n\n• Good understanding of financial processes: budgeting, forecasting, planning, reporting and possibly consolidation.\n\n• Knowledge in data modelling and system integration.\n\n• Ability to link trade and technical teams.\n\n• Autonomy, analytical spirit and good communication skills.\n\n• Professional English and French.\nTechnical environment:\nPriority solutions: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAdditional environments: SAP, Oracle, ERP, SQL, BI tools and data platforms.",
-        "de": "Im Rahmen von Projekten zur Transformation der Finanzfunktion und zur Optimierung des Performance Managements suchen wir einen EPM Consultant (Enterprise Performance Management).\nDer Berater wird mit Geschäfts- und IT-Teams zusammenarbeiten, um Finanzmanagement-, Budgetplanungs-, Prognose- und Berichtslösungen zu entwerfen, bereitzustellen und zu entwickeln.\nEine Erfahrung auf BOARD ist besonders gefragt. Auch Kompetenzen auf anderen EPM-Plattformen wie Pigment, Anaplan, Jedox oder OneStream werden berücksichtigt.\n\n• Sammeln und analysieren Sie die Geschäftsanforderungen von Finanz-, Management Control- und IT-Teams.\n\n• Beteiligen Sie sich an der Gestaltung und Implementierung von EPM-Lösungen, die auf Fragen des Finanzmanagements zugeschnitten sind.\n\n• Aufbau und Optimierung von Budgetplanungs-, Prognose-, Konsolidierungs- und Berichtslösungen.\n\n• Modelldaten, Dimensionen, Managementregeln und Finanzprozesse.\n\n• Gewährleistung der Datenintegration mit Quellsystemen (ERP, Finanzinstrumente, Datenbanken).\n\n• Durchführung von Tests, Rezepten und Unterstützung der Benutzer bei der Verwaltung von Lösungen.\n\n• Beteiligen Sie sich an der kontinuierlichen Verbesserung von Performance Management Prozessen und Tools\n\n• Fortgeschrittene Ausbildung in Finanzen, Management Control, Informationssysteme oder gleichwertigen Bereich.\n\n• Erfahrung bestätigt als EPM Consultant, idealerweise in Projekten, die EPM-Lösungen implementieren oder weiterentwickeln.\n\n• Beherrschung von Board Imperativ.\n\n• Ein Experiment mit Pigment, Anaplan, Jedox, OneStream oder einer anderen EPM-Lösung ist eine relevante Alternative.\n\n• Gutes Verständnis der Finanzprozesse: Budgetierung, Prognose, Planung, Berichterstattung und möglicherweise Konsolidierung.\n\n• Kenntnisse in Datenmodellierung und Systemintegration.\n\n• Fähigkeit, Handels- und technische Teams zu verbinden.\n\n• Autonomie, analytischer Geist und gute Kommunikationsfähigkeiten.\n\n• Englisch und Französisch.\nTechnisches Umfeld:\nVorrangige Lösungen: Board, Pigment, Anaplan, Jedox, OneStream.\nZusätzliche Umgebungen: SAP, Oracle, ERP, SQL, BI Tools und Datenplattformen.",
-        "fr": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\nLe consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\nUne expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\nEnvironnement technique:\nSolutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\nEnvironnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:38:26.461Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Consulenza",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T14:19:14.744Z",
-      "postedDate": "2026-12-18T14:19:14.744Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
-      "jobReqId": "744000167896319",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "consultant-e-epm-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "consultant-e-epm-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "consultant-e-epm-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:56.971Z",
-      "salaryMin": 77500,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:38:26.461Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-00b5c585445f",
-      "slug": "consulente-sap-basis-senior-talan-geneva",
-      "slugByLocale": {
-        "it": "consulente-sap-basis-senior-talan-geneva",
-        "en": "consultant-sap-basis-senior-talan-geneva-ge-switzerland",
-        "de": "berater-sap-basis-senior-talan-geneva",
-        "fr": "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Consultant SAP Basis senior",
-      "titleByLocale": {
-        "it": "Consulente SAP Basis senior",
-        "en": "Senior SAP Basis Consultant",
-        "de": "Berater SAP Basis senior",
-        "fr": "Consultant SAP Basis senior"
-      },
-      "description": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\n Vous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\n Au-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant",
-      "descriptionByLocale": {
-        "it": "Stiamo cercando un consulente di base SAP senior per intervenire in ambienti SAP esigenti, in progetti con un'alta dimensione tecnica.\nSi svolgerà un ruolo chiave nell'amministrazione, l'evoluzione e l'ottimizzazione delle infrastrutture SAP, portando la vostra esperienza su problemi tecnici complessi.\nOltre alle attività operative, dovrai:\n\n• Interventi tecnici pilota sugli ambienti SAP.\n\n• Partecipa a progetti di migrazione, trasformazione e rilascio.\n\n• Assicurare prestazioni, stabilità e disponibilità del sistema.\n\n• Analizzare e risolvere incidenti complessi.\n\n• Porta la tua esperienza nelle scelte architettoniche e negli orientamenti tecnici.\n\n• Collabora con i team di infrastrutture, sicurezza e applicazioni.\n\nSoprattutto, siamo alla ricerca di un profilo con competenze senior SAP BASIS, in grado di agire con autonomia e ostacoli tecnici.\n\n• Esperienza significativa nell'amministrazione SAP Basis, idealmente 8 anni o più.\n\n• Forte controllo degli ambienti SAP e dei loro problemi operativi.\n\n• Esperienza con progetti di migrazione, aggiornamento o trasformazione SAP.\n\n• Buona comprensione delle architetture tecniche e dei problemi di performance.\n\n• Capacità di diagnosticare e risolvere problemi complessi.\n\n• Autonomia, rigore e capacità di essere forza di proposizione.\n\n• Un'esperienza su SAP S/4HANA e SAP HANA sarà una vera risorsa.\n\n• Lingue: Inglese e Francese",
-        "en": "We are looking for a Senior SAP Base Consultant to intervene on demanding SAP environments, in projects with a high technical dimension.\nYou will play a key role in the administration, evolution and optimization of SAP infrastructures, bringing your expertise on complex technical issues.\nBeyond operational activities, you will have to:\n\n• Pilot technical interventions on SAP environments.\n\n• Participate in migration, transformation and release projects.\n\n• Ensure system performance, stability and availability.\n\n• Analyze and resolve complex incidents.\n\n• Bring your expertise in architectural choices and technical orientations.\n\n• Collaborate with infrastructure, security and application teams.\n\nAbove all, we are looking for a profile with SAP BASIS senior expertise, capable of acting with autonomy and technical hindrance.\n\n• Significant experience in SAP Basis administration, ideally 8 years or more.\n\n• Strong control of SAP environments and their operating problems.\n\n• Experience with SAP migration, upgrade or transformation projects.\n\n• Good understanding of technical architectures and performance issues.\n\n• Ability to diagnose and solve complex issues.\n\n• Autonomy, rigor and ability to be force of proposition.\n\n• An experience on SAP S/4HANA and SAP HANA will be a real asset.\n\n• Languages: English & French",
-        "de": "Wir suchen einen Senior SAP Base Consultant, der in anspruchsvollen SAP-Umgebungen in Projekten mit hoher technischer Dimension interveniert.\nSie spielen eine Schlüsselrolle bei der Verwaltung, Weiterentwicklung und Optimierung von SAP-Infrastrukturen und bringen Ihre Expertise zu komplexen technischen Fragestellungen mit.\nÜber die operativen Aktivitäten hinaus müssen Sie:\n\n• Pilottechnische Interventionen in SAP-Umgebungen.\n\n• Teilnahme an Migrations-, Transformations- und Release-Projekten.\n\n• Gewährleistung der Systemleistung, Stabilität und Verfügbarkeit.\n\n• Analysieren und Beheben komplexer Vorfälle.\n\n• Bringen Sie Ihre Expertise in architektonischen Entscheidungen und technischen Ausrichtungen ein.\n\n• Zusammenarbeit mit Infrastruktur-, Sicherheits- und Anwendungsteams.\n\nWir suchen vor allem ein Profil mit SAP BASIS Senior Expertise, das autonom und technisch hinderlich agieren kann.\n\n• Bedeutende Erfahrung in der SAP Basis Administration, idealerweise 8 Jahre oder mehr.\n\n• Starke Kontrolle über SAP-Umgebungen und deren Betriebsprobleme.\n\n• Erfahrung mit SAP Migrations-, Upgrade- oder Transformationsprojekten.\n\n• Gutes Verständnis von technischen Architekturen und Leistungsfragen.\n\n• Fähigkeit, komplexe Probleme zu diagnostizieren und zu lösen.\n\n• Autonomie, Strenge und Fähigkeit, Aussagekraft zu sein.\n\n• Eine Erfahrung mit SAP S/4HANA und SAP HANA wird eine echte Bereicherung sein.\n\n• Sprachen: Englisch & Französisch",
-        "fr": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\nVous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\nAu-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant"
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:38:26.456Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T14:25:59.781Z",
-      "postedDate": "2026-12-18T14:25:59.781Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
-      "jobReqId": "744000167898329",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:56.987Z",
-      "salaryMin": 97500,
-      "salaryMax": 168000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 168000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:38:26.456Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-5645ecdce35b",
-      "slug": "consulente-e-senior-successfactors-talan-geneva",
-      "slugByLocale": {
-        "it": "consulente-e-senior-successfactors-talan-geneva",
-        "en": "consultant-e-senior-successfactors-talan-geneva-ge-switzerland",
-        "de": "berater-e-senior-successfactors-talan-geneva",
-        "fr": "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Consultant(e) senior SuccessFactors",
-      "titleByLocale": {
-        "it": "Consulente(e) senior SuccessFactors",
-        "en": "Senior SuccessFactors Consultant",
-        "de": "Berater(e) senior SuccessFactors",
-        "fr": "Consultant(e) senior SuccessFactors"
-      },
-      "description": "• Animer les ateliers de cadrage avec les équipes métiers pour collecter le besoin et définir le périmètre fonctionnel Employee Central\n\n• Concevoir le module Employee Central : modèle de données, Foundation Objects, structures organisationnelles, règles métier et workflows\n\n• Rédiger et maintenir les documents de conception et le dossier de paramétrage (configuration workbook)\n\n• Mettre en place le modèle de sécurité et les habilitations : rôles RBP, périmètres de population, confidentialité des données RH\n\n• Cadrer les besoins RH et prioriser les indicateurs clés : effectifs, mouvements, absentéisme, recrutement, performance\n\n• Déployer un socle de stories standardisées, puis l’adapter aux besoins statistiques et graphiques du client, en remplacement des requêtes SQL historiques\n\n• Construire des restitutions qui agrègent des sources multiples dans SuccessFactors pour alimenter les outils de pilotage du client\n\n• Ouvrir les restitutions à la Finance, avec un paramétrage fin des rôles et permissions\n\n• Transmettre ton savoir-faire aux équipes du client pour qu’elles créent et fassent évoluer elles-mêmes leurs analyses\n\nIndispensable\n\n• Expertise confirmée SAP SuccessFactors Employee Central (configuration, modèle de données, Foundation Objects, workflows)\n\n• Maîtrise du Story Reporting (SAP Analytics Cloud embarqué), avec une logique de modèles, dimensions et mesures\n\n• Expérience de la sécurité et des habilitations SuccessFactors (RBP, périmètres de population)\n\n• Expérience de projets de déploiement en méthodologie SAP Activate\n\n• Capacité à animer des ateliers métiers et à rédiger la documentation de conception\n\n• Français & anglais courants\n Un plus\n\n• Expérience de migration depuis des restitutions historiques (outils et requêtes SQL historiques) vers du reporting standard\n\n• Expérience de la suite SuccessFactors complète et de SAP HCM\n\n• Pratique du conseil, de l’architecture ou de l’avant-vente\n\n• Expérience de mentorat ou de transfert de compétences\n\n• Connaissance des besoins de reporting RH et Finance\n\n.",
-      "descriptionByLocale": {
-        "it": "• Condurre workshop di scoping con i team aziendali per raccogliere la necessità e definire la portata funzionale\n\n• Progettazione del modulo centrale del dipendente: modello di dati, oggetti della Fondazione, strutture organizzative, regole aziendali e flussi di lavoro\n\n• Scrivere e mantenere i documenti di progettazione e la cartella di configurazione (configurazione cartella di lavoro)\n\n• Modello e sdoganamento di sicurezza: ruoli RBP, perimetro della popolazione, riservatezza dei dati HR\n\n• Focus HR ha bisogno e priorità indicatori chiave: forza lavoro, movimenti, assenteismo, reclutamento, performance\n\n• Distribuire una base di storie standardizzate, quindi adattarsi alle esigenze statistiche e grafiche del cliente, sostituendo le query storiche SQL\n\n• Costruisci rimborsi che aggregano più fonti in SuccessFactors per alimentare gli strumenti di controllo del cliente\n\n• Aprire le restituzioni alla finanza, con un'impostazione finale di ruoli e autorizzazioni\n\n• Trasferisci il tuo know-how ai team del cliente per creare e sviluppare la propria analisi\n\nEssenziale\n\n• Esperienza confermata SAP SuccessFactors Employee Central (configurazione, modello di dati, oggetti della Fondazione, flussi di lavoro)\n\n• Mastery of the Story Reporting (SAP Analytics Cloud Embedded), con una logica di modelli, dimensioni e misure\n\n• Esperienza in sicurezza e clearance SuccessFactors (RBP, perimetro della popolazione)\n\n• SAP Esperienza di progetto di distribuzione della metodologia attiva\n\n• Capacità di condurre workshop aziendali e scrivere documentazione di progettazione\n\n• Inglese attuale e francese\nUn vantaggio\n\n• Esperienza di migrazione da ritorni storici (strumenti e query SQL storici) a report standard\n\n• Esperienza della Suite SuccessFactors e SAP HCM\n\n• Pratica di consulenza, architettura o pre-vendita\n\n• Esperienza nel trasferimento di mentoring o competenze\n\n• Conoscenza delle esigenze di reporting HR e Finance\n\n.",
-        "en": "• Conduct scoping workshops with business teams to collect the need and define the functional scope Employee Central\n\n• Design the Employee Central module: data model, Foundation Objects, organizational structures, business rules and workflows\n\n• Write and maintain design documents and setup folder (workbook configuration)\n\n• Implement security model and clearances: RBP roles, population perimeters, HR data confidentiality\n\n• Focus HR needs and prioritize key indicators: workforce, movements, absenteeism, recruitment, performance\n\n• Deploy a base of standardized stories, then adapt to the client's statistical and graphic needs, replacing historical SQL queries\n\n• Build refunds that aggregate multiple sources in SuccessFactors to power the customer's control tools\n\n• Open the restitutions to Finance, with an end setting of roles and permissions\n\n• Transfer your know-how to the customer's teams to create and develop their own analysis\n\nEssential\n\n• Expertise confirmed SAP SuccessFactors Employee Central (configuration, data model, Foundation Objects, workflows)\n\n• Mastery of the Story Reporting (SAP Analytics Cloud Embedded), with a logic of models, dimensions and measurements\n\n• Experience in security and clearance SuccessFactors (RBP, population perimeters)\n\n• SAP Active methodology deployment project experience\n\n• Ability to conduct business workshops and write design documentation\n\n• Current English & French\nA plus\n\n• Migration experience from historical returns (historic SQL tools and queries) to standard reporting\n\n• Experience of the SuccessFactors Suite and SAP HCM\n\n• Practice of consultancy, architecture or pre-sale\n\n• Experience in mentoring or skills transfer\n\n• Knowledge of HR and Finance reporting needs\n\n.",
-        "de": "• Durchführung von Scoping-Workshops mit Geschäftsteams, um den Bedarf zu erfassen und den Funktionsumfang zu definieren Employee Central\n\n• Entwerfen des Employee Central Moduls: Datenmodell, Foundation Objects, Organisationsstrukturen, Geschäftsregeln und Workflows\n\n• Schreiben und Pflegen von Designdokumenten und Setup-Ordner (Arbeitsmappenkonfiguration)\n\n• Implementieren Sie Sicherheitsmodell und Freigaben: RBP-Rollen, Population Perimeter, Vertraulichkeit von HR-Daten\n\n• Fokussieren Sie die HR-Bedürfnisse und priorisieren Sie Schlüsselindikatoren: Belegschaft, Bewegungen, Fehlzeiten, Rekrutierung, Leistung\n\n• Bereitstellen einer Basis von standardisierten Storys und Anpassen an die statistischen und grafischen Anforderungen des Kunden und Ersetzen historischer SQL-Abfragen\n\n• Erstellen Sie Rückerstattungen, die mehrere Quellen in SuccessFactors aggregieren, um die Steuerungstools des Kunden zu nutzen\n\n• Öffnen Sie die Restitutionen für Finanzen mit einer Endeinstellung von Rollen und Berechtigungen\n\n• Übertragen Sie Ihr Know-how an die Kundenteams, um eigene Analysen zu erstellen und zu entwickeln\n\nWichtig\n\n• Expertise bestätigt SAP SuccessFactors Employee Central (Konfiguration, Datenmodell, Foundation Objects, Workflows)\n\n• Beherrschung des Story Reporting (SAP Analytics Cloud Embedded), mit einer Logik von Modellen, Dimensionen und Messungen\n\n• Erfahrung in Sicherheit und Freigabe SuccessFactors (RBP, Population Perimeters)\n\n• SAP Projekterfahrung mit aktiver Methodik\n\n• Fähigkeit, Business-Workshops durchzuführen und Designdokumentation zu schreiben\n\n• Aktuelles Englisch & Französisch\nA plus\n\n• Migration von historischen Renditen (historische SQL-Tools und Abfragen) zu Standardberichten\n\n• Erfahrung mit der SuccessFactors Suite und SAP HCM\n\n• Praxis der Beratung, Architektur oder Vorverkauf\n\n• Erfahrung im Mentoring oder Kompetenztransfer\n\n• Kenntnis der HR- und Finanzberichterstattung\n\n.",
-        "fr": "• Animer les ateliers de cadrage avec les équipes métiers pour collecter le besoin et définir le périmètre fonctionnel Employee Central\n\n• Concevoir le module Employee Central : modèle de données, Foundation Objects, structures organisationnelles, règles métier et workflows\n\n• Rédiger et maintenir les documents de conception et le dossier de paramétrage (configuration workbook)\n\n• Mettre en place le modèle de sécurité et les habilitations : rôles RBP, périmètres de population, confidentialité des données RH\n\n• Cadrer les besoins RH et prioriser les indicateurs clés : effectifs, mouvements, absentéisme, recrutement, performance\n\n• Déployer un socle de stories standardisées, puis l’adapter aux besoins statistiques et graphiques du client, en remplacement des requêtes SQL historiques\n\n• Construire des restitutions qui agrègent des sources multiples dans SuccessFactors pour alimenter les outils de pilotage du client\n\n• Ouvrir les restitutions à la Finance, avec un paramétrage fin des rôles et permissions\n\n• Transmettre ton savoir-faire aux équipes du client pour qu’elles créent et fassent évoluer elles-mêmes leurs analyses\n\nIndispensable\n\n• Expertise confirmée SAP SuccessFactors Employee Central (configuration, modèle de données, Foundation Objects, workflows)\n\n• Maîtrise du Story Reporting (SAP Analytics Cloud embarqué), avec une logique de modèles, dimensions et mesures\n\n• Expérience de la sécurité et des habilitations SuccessFactors (RBP, périmètres de population)\n\n• Expérience de projets de déploiement en méthodologie SAP Activate\n\n• Capacité à animer des ateliers métiers et à rédiger la documentation de conception\n\n• Français & anglais courants\nUn plus\n\n• Expérience de migration depuis des restitutions historiques (outils et requêtes SQL historiques) vers du reporting standard\n\n• Expérience de la suite SuccessFactors complète et de SAP HCM\n\n• Pratique du conseil, de l’architecture ou de l’avant-vente\n\n• Expérience de mentorat ou de transfert de compétences\n\n• Connaissance des besoins de reporting RH et Finance\n\n."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:38:26.444Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Consulenza",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T14:33:23.579Z",
-      "postedDate": "2026-12-18T14:33:23.579Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
-      "jobReqId": "744000167897476",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:56.934Z",
-      "salaryMin": 102000,
-      "salaryMax": 162000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 102000,
-          "maxValue": 162000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:38:26.444Z",
+      "validThrough": "2027-03-19T10:50:18.933Z",
       "validThroughSource": "last-observed-window"
     }
   ]

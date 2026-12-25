@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vista",
-  "assembledAt": "2026-12-24T10:52:20.302Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T10:52:52.335Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "vista-9ce3a7fa4ae4",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/zubonpx8e5gtjyws5ehwfzllwb0pz74o72rpd7h661kw1moxkb05npdwyvqh4od4",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:16.617Z",
+      "crawledAt": "2026-12-25T10:52:37.783Z",
       "addressLocality": "Pfäffikon SZ",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:52:16.617Z",
+      "validThrough": "2027-01-24T10:52:37.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/q1uxhlk4ugvk4qm56pfcdmyzk70dlxq304kjsmjl5mnxajod6w58p5tcjwozc73c",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:16.009Z",
+      "crawledAt": "2026-12-25T10:52:37.157Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:52:16.009Z",
+      "validThrough": "2027-01-24T10:52:37.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/34wjhugkhodmc81hx5zfo4hnm7szw0psytab6xo5ii0qnqvuv5tck25owck6k7di",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:15.397Z",
+      "crawledAt": "2026-12-25T10:52:36.546Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -260,12 +260,13 @@
       "pensum": "20 - 30%",
       "pensumMin": 20,
       "pensumMax": 30,
+      "previousSlugs": [
+        "orthoptist-in-40-50-vista-binningen",
+        "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
+        "orthoptist-in-20-30-vista-binningen",
+        "ortottista-40-50-vista-augenpraxen-kliniken-binningen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "orthoptist-in-40-50-vista-binningen",
-          "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
-          "orthoptist-in-20-30-vista-binningen"
-        ],
         "it": [
           "orthoptist-in-40-50-vista-binningen",
           "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
@@ -276,17 +277,16 @@
           "orthoptist-in-40-50-vista-binningen",
           "orthoptist-in-20-30-vista-binningen"
         ],
+        "de": [
+          "orthoptist-in-40-50-vista-binningen",
+          "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
+          "orthoptist-in-20-30-vista-binningen"
+        ],
         "fr": [
           "orthoptist-in-40-50-vista-binningen",
           "orthoptist-in-20-30-vista-binningen"
         ]
       },
-      "previousSlugs": [
-        "orthoptist-in-40-50-vista-binningen",
-        "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
-        "orthoptist-in-20-30-vista-binningen",
-        "ortottista-40-50-vista-augenpraxen-kliniken-binningen"
-      ],
       "firstSeenAt": "2026-10-09T21:13:11.485Z",
       "salaryMin": 26300,
       "salaryMax": 37200,
@@ -302,7 +302,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:52:15.397Z",
+      "validThrough": "2027-01-24T10:52:36.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -336,7 +336,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/dul5dxoy8qyz33zid7e8ifz7mskrulow1xewdr5vt1hp73iji0coq12ehvrmbyq5",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:14.788Z",
+      "crawledAt": "2026-12-25T10:52:35.937Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -360,23 +360,23 @@
       "pensum": "60%",
       "pensumMin": 60,
       "pensumMax": 60,
+      "previousSlugs": [
+        "orthoptist-in-60-vista-basel"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "orthoptist-in-60-vista-basel"
-        ],
         "it": [
           "orthoptist-in-60-vista-basel"
         ],
         "en": [
           "orthoptist-in-60-vista-basel"
         ],
+        "de": [
+          "orthoptist-in-60-vista-basel"
+        ],
         "fr": [
           "orthoptist-in-60-vista-basel"
         ]
       },
-      "previousSlugs": [
-        "orthoptist-in-60-vista-basel"
-      ],
       "firstSeenAt": "2026-11-11T21:19:06.571Z",
       "salaryMin": 52500,
       "salaryMax": 74400,
@@ -392,7 +392,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T10:52:14.788Z",
+      "validThrough": "2027-02-09T10:52:35.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -427,7 +427,7 @@
       "url": "https://link.ostendis.com/publication/augenoptiker-in/dgslcit25yh4ut1nb2dlozpnv1ic7iz5gx6kov0mtqdd72kkyyy4r9eo6nmiu3qo",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:14.175Z",
+      "crawledAt": "2026-12-25T10:52:35.322Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -480,7 +480,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T10:52:14.175Z",
+      "validThrough": "2027-02-16T10:52:35.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -515,7 +515,7 @@
       "url": "https://link.ostendis.com/publication/praxisleitung/z1mzuekcwfcabzm6i77yo4yzu367bon9nolshmoqbmieqlqzgfaszhze1cbkdtlx",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:13.567Z",
+      "crawledAt": "2026-12-25T10:52:34.708Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -568,7 +568,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T10:52:13.567Z",
+      "validThrough": "2027-02-21T10:52:34.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -603,7 +603,7 @@
       "url": "https://link.ostendis.com/publication/pflegefachperson-hf-fage-patientenvorbereitung/qskhd7q6twmdc68cm4hmaivfs65exiayr8zf5t7o0124h4kmn4f9dfbpli74xion",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:12.938Z",
+      "crawledAt": "2026-12-25T10:52:34.047Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -656,7 +656,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T10:52:12.938Z",
+      "validThrough": "2027-03-02T10:52:34.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -690,7 +690,7 @@
       "url": "https://link.ostendis.com/publication/fage-dipl-pflegefachperson/6ntu8fbt8ff8m2ky7om03te7r13uufnqfpcdl05efaxah3smx0t5p5coto67o0pv",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:12.312Z",
+      "crawledAt": "2026-12-25T10:52:33.400Z",
       "addressLocality": "Dättwil AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -782,7 +782,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T10:52:12.312Z",
+      "validThrough": "2027-03-02T10:52:33.400Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -817,7 +817,7 @@
       "url": "https://link.ostendis.com/publication/mitarbeiter-in-service-centre/2dvkmndlztlo0mqc6fp1czb1ltrlqwrztccvdmdvdoppk1zqiznce7rsahzsvwr4",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:11.695Z",
+      "crawledAt": "2026-12-25T10:52:32.781Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -870,7 +870,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T10:52:11.695Z",
+      "validThrough": "2027-03-02T10:52:32.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -904,7 +904,7 @@
       "url": "https://link.ostendis.com/publication/springer-medizinische-praxisassistenz-oder-augenoptiker-in/njpakpo8fo0dx4d1bz2e0dqexd52zjf52twdn4tgc0u0f36xv6w1jlows7t6dgdx",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:11.087Z",
+      "crawledAt": "2026-12-25T10:52:32.158Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -959,7 +959,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:52:11.087Z",
+      "validThrough": "2027-03-18T10:52:32.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -994,7 +994,7 @@
       "url": "https://link.ostendis.com/publication/leitung-qualitaetsmanagement-prozesse/ncnnetsehub0il2nxf2o2vt7aokuf0crkruwym0dfl72badmvf6mkohieeglaza5",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:10.461Z",
+      "crawledAt": "2026-12-25T10:52:31.511Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1047,7 +1047,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T10:52:10.461Z",
+      "validThrough": "2027-02-04T10:52:31.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1081,7 +1081,7 @@
       "url": "https://link.ostendis.com/publication/augenoptiker-in-oder-praxisassistent-in/7pld6d5bb626kvodcevq8ffj4yprnbztyxqdyw2meqqomp7ivfohydqrb077hfvz",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:52:09.824Z",
+      "crawledAt": "2026-12-25T10:52:30.866Z",
       "addressLocality": "Brugg AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1141,7 +1141,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:52:09.824Z",
+      "validThrough": "2027-03-22T10:52:30.866Z",
       "validThroughSource": "last-observed-window"
     }
   ]
