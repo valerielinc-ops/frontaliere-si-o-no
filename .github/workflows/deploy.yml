@@ -1385,6 +1385,10 @@ jobs:
         run: |
           set -o pipefail
 
+          # The runners differ in speed by a fifth or more: without the model, two
+          # builds cannot be compared.
+          echo "[runner-cpu] $(lscpu | sed -n 's/^Model name: *//p') x$(nproc)"
+
           # Host-memory sampler. The builds that die report only
           # "The runner has received a shutdown signal" and exit 143, which
           # names no cause, and every theory read off the build's OWN numbers
