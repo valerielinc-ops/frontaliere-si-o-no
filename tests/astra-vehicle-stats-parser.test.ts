@@ -28,10 +28,11 @@ describe("ASTRA vehicle statistics parser", () => {
 
     expect(result.national.total).toBe(3);
     expect(result.national.electric).toBe(1);
-    expect(result.national.plugInHybrid).toBe(1);
+    expect(result.national.hybrid).toBe(1);
+    expect(result.national.plugInHybrid).toBe(0);
     expect(result.byCanton.TI.total).toBe(2);
     expect(result.byCanton.TI.diesel).toBe(1);
-    expect(result.byCanton.ZH.plugInHybrid).toBe(1);
+    expect(result.byCanton.ZH.hybrid).toBe(1);
     expect(result.dataAsOf).toBe("01.09.2026");
   });
 
@@ -61,7 +62,7 @@ describe("ASTRA vehicle statistics parser", () => {
     expect(SWISS_CANTON_CODES).toHaveLength(26);
     expect(normalizeCanton("TI")).toBe("TI");
     expect(normalizeCanton("LI")).toBeNull();
-    expect(canonicalFuel("Diesel / Elektrisch")).toBe("plugInHybrid");
+    expect(canonicalFuel("Diesel / Elektrisch")).toBe("hybrid");
 
     const result = aggregateRows(
       ["Kanton", "Treibstoff", "Anzahl Fahrzeuge"],
@@ -203,5 +204,75 @@ describe("ASTRA workbook text cells", () => {
 
     expect(result.byCanton.TI.total).toBe(2);
     expect(result.byCanton.TI.electric).toBe(2);
+  });
+});
+
+// Fuel and hybrid-code strings as they appear in the ASTRA files.
+describe("ASTRA hybrid classification", () => {
+  const headers = ["Kanton", "Treibstoff", "Hybridcode", "Anzahl Fahrzeuge"];
+
+  it("keeps NOVC apart from OVC", () => {
+    expect(canonicalFuel("Benzin / Elektrisch", "NOVC-HEV")).toBe("hybrid");
+    expect(canonicalFuel("Benzin / Elektrisch", "OVC-HEV")).toBe("plugInHybrid");
+    expect(canonicalFuel("Wasserstoff / Elektrisch", "NOVC-FCHV")).toBe("electric");
+    expect(canonicalFuel("Elektrisch", "N/A")).toBe("electric");
+  });
+
+  const aggregate = (...rows: Array<[string, string, string]>) =>
+    aggregateRows(
+      headers,
+      rows.map(([fuel, code, count]) => ["TI", fuel, code, count]),
+    );
+
+  it("takes plug-ins from the fuel name when the file names them", () => {
+    const result = aggregate(
+      ["Benzin / Elektrisch (Plug-in)", "N/A", "3"],
+      ["Diesel / Elektrisch (Plug-in)", "OVC-HEV", "1"],
+      ["Benzin / Elektrisch", "N/A", "5"],
+      ["Diesel / Elektrisch", "NOVC-HEV", "2"],
+    );
+
+    for (const metrics of [result.national, result.byCanton.TI]) {
+      expect(metrics.plugInHybrid).toBe(4);
+      expect(metrics.hybrid).toBe(7);
+      expect(metrics.plugInSource).toBe("name");
+    }
+  });
+
+  // NEUZU, GEBR and BEST: no "Plug-in" in any name, only the code.
+  it("counts OVC rows as plug-in although their name does not say so", () => {
+    const result = aggregate(
+      ["Benzin / Elektrisch", "OVC-HEV", "3"],
+      ["Benzin / Elektrisch", "N/A", "5"],
+      ["Benzin / Elektrisch", "NOVC-HEV", "2"],
+    );
+
+    for (const metrics of [result.national, result.byCanton.TI]) {
+      expect(metrics.plugInHybrid).toBe(3);
+      expect(metrics.hybrid).toBe(7);
+      expect(metrics.total).toBe(10);
+      expect(metrics.plugInSource).toBe("code");
+    }
+  });
+
+  it("decides the marking on the whole file, not canton by canton", () => {
+    const result = aggregateRows(headers, [
+      ["TI", "Benzin / Elektrisch", "N/A", "5"],
+      ["ZH", "Benzin / Elektrisch", "OVC-HEV", "1"],
+    ]);
+
+    expect(result.byCanton.TI.plugInHybrid).toBe(0);
+    expect(result.byCanton.TI.plugInSource).toBe("code");
+  });
+
+  it("marks a file with neither plug-in name nor OVC code", () => {
+    const result = aggregate(
+      ["Benzin / Elektrisch", "N/A", "5"],
+      ["Benzin / Elektrisch", "NOVC-HEV", "2"],
+    );
+
+    expect(result.national.hybrid).toBe(7);
+    expect(result.national.plugInHybrid).toBe(0);
+    expect(result.national.plugInSource).toBe("none");
   });
 });

@@ -154,20 +154,19 @@ export function canonicalFuel(value, hybridCode = "") {
     .toLowerCase();
 
   if (!fuel.trim()) return "other";
-  if (
-    fuel.includes("plug") ||
-    fuel.includes("ovc-hev") ||
-    fuel.includes("ovc-fchv") ||
-    (fuel.includes("hybrid") &&
-      (fuel.includes("elektr") || fuel.includes("electric"))) ||
-    ((fuel.includes("benzin") ||
-      fuel.includes("petrol") ||
-      fuel.includes("essence") ||
-      fuel.includes("diesel")) &&
-      (fuel.includes("elektr") || fuel.includes("electric")))
-  ) {
+  // `\b` keeps NOVC (not charged from the grid) apart from OVC (plug-in).
+  if (fuel.includes("plug") || /\bovc-(hev|fchv)/.test(fuel)) {
     return "plugInHybrid";
   }
+  const electric = fuel.includes("elektr") || fuel.includes("electric");
+  const combustion = [
+    "hybrid",
+    "benzin",
+    "petrol",
+    "essence",
+    "diesel",
+  ].some((word) => fuel.includes(word));
+  if (electric && combustion) return "hybrid";
   if (
     fuel.includes("elektr") ||
     fuel.includes("electric") ||
@@ -290,6 +289,9 @@ function createAccumulator(headers, dataset) {
   let periodEnd = null;
   let latestYear = null;
   let latestWeek = null;
+  // How this file marks plug-ins, decided on all of its rows (see `finish`).
+  let namesPlugIns = false;
+  let codesPlugIns = false;
 
   function addRow(row) {
     if (!row || row.every((value) => !normalizeText(value))) return;
@@ -297,10 +299,12 @@ function createAccumulator(headers, dataset) {
       columns.weight >= 0 ? parseNumber(row[columns.weight]) : null;
     const weight =
       explicitWeight !== null && explicitWeight > 0 ? explicitWeight : 1;
-    const fuel = canonicalFuel(
-      columns.fuel >= 0 ? row[columns.fuel] : "",
-      columns.hybrid >= 0 ? row[columns.hybrid] : "",
-    );
+    const fuelName = columns.fuel >= 0 ? normalizeText(row[columns.fuel]) : "";
+    const hybridCode =
+      columns.hybrid >= 0 ? normalizeText(row[columns.hybrid]) : "";
+    if (/plug-?in/i.test(fuelName)) namesPlugIns = true;
+    if (/\bovc-/i.test(hybridCode)) codesPlugIns = true;
+    const fuel = canonicalFuel(fuelName, hybridCode);
     const co2 =
       (columns.co2Wltp >= 0 ? parseNumber(row[columns.co2Wltp]) : null) ??
       (columns.co2Nefz >= 0 ? parseNumber(row[columns.co2Nefz]) : null);
@@ -358,6 +362,19 @@ function createAccumulator(headers, dataset) {
   return {
     addRow,
     finish() {
+      // NEUZU_W names plug-ins in the fuel column ("Benzin / Elektrisch
+      // (Plug-in)"). NEUZU, BEST and GEBR only mark some of them, with
+      // Hybridcode OVC: their other rows say N/A for mild hybrids and plug-ins
+      // alike, so there `hybrid` can still hold plug-ins.
+      const plugInSource = namesPlugIns
+        ? "name"
+        : codesPlugIns
+          ? "code"
+          : "none";
+      const finalize = (bucket) => ({
+        ...finalizeBucket(bucket),
+        plugInSource,
+      });
       return {
         dataset,
         sourceRows,
@@ -368,11 +385,11 @@ function createAccumulator(headers, dataset) {
           latestYear !== null && latestWeek !== null
             ? `${latestYear}-W${String(latestWeek).padStart(2, "0")}`
             : null,
-        national: finalizeBucket(national),
+        national: finalize(national),
         byCanton: Object.fromEntries(
           [...byCanton.entries()]
             .sort(([left], [right]) => left.localeCompare(right))
-            .map(([code, bucket]) => [code, finalizeBucket(bucket)]),
+            .map(([code, bucket]) => [code, finalize(bucket)]),
         ),
       };
     },

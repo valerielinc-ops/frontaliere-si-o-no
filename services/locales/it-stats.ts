@@ -667,6 +667,8 @@ const translations: Record<string, string> = {
  'stats.vehicleFuel.electric': 'Elettrico',
  'stats.vehicleFuel.plugInHybrid': 'Ibrido plug-in',
  'stats.vehicleFuel.hybrid': 'Ibrido',
+'stats.vehicleFuel.anyHybrid': 'Ibride (anche plug-in)',
+'stats.vehicleFuel.otherHybrid': 'Altre ibride (anche plug-in)',
  'stats.vehicleFuel.petrol': 'Benzina',
  'stats.vehicleFuel.diesel': 'Diesel',
  'stats.vehicleFuel.gas': 'Gas',

@@ -501,6 +501,8 @@
       "it": [
         "cheffe-ou-chef-de-secretariat-100-hug-geneve-8469db10",
         "testa-di-segretariato-100-hug-geneve-95e66559",
+        "head-of-secretariat-100-hug-geneve",
+        "leiter-des-sekretariats-100-hug-geneve",
         "cheffe-ou-chef-de-secretariat-100-hug-geneve",
         "testa-di-segretariato-100-hug-geneve"
       ],
@@ -508,6 +510,7 @@
         "head-of-secretariat-100-hug-geneve-cd1d9ec4",
         "testa-di-segretariato-100-hug-geneve-95e66559",
         "cheffe-ou-chef-de-secretariat-100-hug-geneve-8469db10",
+        "leiter-des-sekretariats-100-hug-geneve",
         "testa-di-segretariato-100-hug-geneve",
         "cheffe-ou-chef-de-secretariat-100-hug-geneve",
         "head-of-secretariat-100-hug-geneve"
@@ -516,6 +519,7 @@
         "leiter-des-sekretariats-100-hug-geneve-1f129f2f",
         "testa-di-segretariato-100-hug-geneve-95e66559",
         "cheffe-ou-chef-de-secretariat-100-hug-geneve-8469db10",
+        "head-of-secretariat-100-hug-geneve",
         "testa-di-segretariato-100-hug-geneve",
         "cheffe-ou-chef-de-secretariat-100-hug-geneve",
         "leiter-des-sekretariats-100-hug-geneve"
@@ -523,6 +527,8 @@
       "fr": [
         "cheffe-ou-chef-de-secretariat-100-hug-geneve-8469db10",
         "testa-di-segretariato-100-hug-geneve-95e66559",
+        "head-of-secretariat-100-hug-geneve",
+        "leiter-des-sekretariats-100-hug-geneve",
         "testa-di-segretariato-100-hug-geneve"
       ]
     },
@@ -624,6 +630,8 @@
       "it": [
         "commis-ou-commise-administrative-weekendiste-20-hug-geneve-9f030325",
         "impiegato-a-amministrativo-a-weekend-20-hug-geneve-8b05d795",
+        "administrative-clerk-weekend-20-hug-geneve",
+        "sachbearbeiter-in-wochenendkraft-20-hug-geneve",
         "commis-ou-commise-administrative-weekendiste-20-hug-geneve",
         "impiegato-a-amministrativo-a-weekend-20-hug-geneve"
       ],
@@ -631,6 +639,7 @@
         "administrative-clerk-weekend-20-hug-geneve-d20a17c3",
         "impiegato-a-amministrativo-a-weekend-20-hug-geneve-8b05d795",
         "commis-ou-commise-administrative-weekendiste-20-hug-geneve-9f030325",
+        "sachbearbeiter-in-wochenendkraft-20-hug-geneve",
         "impiegato-a-amministrativo-a-weekend-20-hug-geneve",
         "commis-ou-commise-administrative-weekendiste-20-hug-geneve",
         "administrative-clerk-weekend-20-hug-geneve"
@@ -639,6 +648,7 @@
         "sachbearbeiter-in-wochenendkraft-20-hug-geneve-50daa6cf",
         "impiegato-a-amministrativo-a-weekend-20-hug-geneve-8b05d795",
         "commis-ou-commise-administrative-weekendiste-20-hug-geneve-9f030325",
+        "administrative-clerk-weekend-20-hug-geneve",
         "impiegato-a-amministrativo-a-weekend-20-hug-geneve",
         "commis-ou-commise-administrative-weekendiste-20-hug-geneve",
         "sachbearbeiter-in-wochenendkraft-20-hug-geneve"
@@ -646,6 +656,8 @@
       "fr": [
         "commis-ou-commise-administrative-weekendiste-20-hug-geneve-9f030325",
         "impiegato-a-amministrativo-a-weekend-20-hug-geneve-8b05d795",
+        "administrative-clerk-weekend-20-hug-geneve",
+        "sachbearbeiter-in-wochenendkraft-20-hug-geneve",
         "impiegato-a-amministrativo-a-weekend-20-hug-geneve"
       ]
     },
@@ -21522,7 +21534,6 @@
         "assistant-physician-with-a-specialty-in-pediatric-radiology-or-head-or-head-of-clinic-for-in-depth-training-in-2d5eaa1c",
         "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-38d556d7",
         "head-of-x-ray-clinic-with-specialty-title-or-assistant-or-assistant-physician-50-hug-geneve-28c40450",
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve",
         "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou-adjointe-60-hug-geneve",
         "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-cheffe-de-clinique-pour-une-formation-approfondie-en-radiologie-pediatrique-100-hug-geneve",
         "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione",
@@ -21536,7 +21547,8 @@
         "assistente-o-assistente-medico-o-capo-o-responsabile-della-clinica-con-titolo-al-capo-assistente-associato-dell-unita-di",
         "assistant-or-assistant-medical-officer-or-head-or-head-of-clinic-with-title-to-the-associate-assistant-head-of",
         "assistant-oder-assistant-medical-officer-oder-leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-leiter-der",
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege"
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege",
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve"
       ],
       "de": [
         "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou",
@@ -21544,7 +21556,6 @@
         "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-38d556d7",
         "leiter-der-rontgenklinik-mit-spezialtitel-oder-assistent-oder-assistenzarzt-50-hug-geneve-f5caf34b",
         "leiter-der-rontgenklinik-mit-facharzt-oder-assistenzarzt-50-hug-geneve-08957c2d",
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve",
         "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou-adjointe-60-hug-geneve",
         "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-cheffe-de-clinique-pour-une-formation-approfondie-en-radiologie-pediatrique-100-hug-geneve",
         "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione",
@@ -21557,10 +21568,10 @@
         "assistente-o-assistente-medico-o-capo-o-responsabile-della-clinica-con-titolo-al-capo-assistente-associato-dell-unita-di",
         "assistant-or-assistant-medical-officer-or-head-or-head-of-clinic-with-title-to-the-associate-assistant-head-of",
         "assistant-oder-assistant-medical-officer-oder-leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-leiter-der",
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege"
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege",
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve"
       ],
       "fr": [
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve",
         "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-38d556d7",
         "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou-adjointe-60-hug-geneve",
         "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-cheffe-de-clinique-pour-une-formation-approfondie-en-radiologie-pediatrique-100-hug-geneve",
@@ -21577,7 +21588,8 @@
         "assistente-o-assistente-medico-o-capo-o-responsabile-della-clinica-con-titolo-al-capo-assistente-associato-dell-unita-di",
         "assistant-or-assistant-medical-officer-or-head-or-head-of-clinic-with-title-to-the-associate-assistant-head-of",
         "assistant-oder-assistant-medical-officer-oder-leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-leiter-der",
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege"
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege",
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve"
       ]
     },
     "postalCode": "1201",
@@ -21644,7 +21656,8 @@
         "assistente-o-assistente-medico-o-capo-o-responsabile-della-clinica-con-titolo-al-capo-assistente-associato-dell-7c45d576": "GE",
         "assistant-or-assistant-medical-officer-or-head-or-head-of-clinic-with-title-to-the-associate-assistant-head-of-d00561f6": "GE",
         "assistant-oder-assistant-medical-officer-oder-leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-675ce40b": "GE",
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-d4b82f24": "GE"
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-d4b82f24": "GE",
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-0966164d": "GE"
       },
       "de": {
         "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou": "GE",
@@ -21658,10 +21671,10 @@
         "assistente-o-assistente-medico-o-capo-o-responsabile-della-clinica-con-titolo-al-capo-assistente-associato-dell-7c45d576": "GE",
         "assistant-or-assistant-medical-officer-or-head-or-head-of-clinic-with-title-to-the-associate-assistant-head-of-d00561f6": "GE",
         "assistant-oder-assistant-medical-officer-oder-leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-675ce40b": "GE",
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-d4b82f24": "GE"
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-d4b82f24": "GE",
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-0966164d": "GE"
       },
       "fr": {
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve": "GE",
         "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou-058f174e": "GE",
         "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-38d556d7": "GE",
         "capo-o-capoclinica-in-radiologia-con-titolo-di-specializzazione-o-medico-aggiunto-a-50-hug-geneve-f73bff9f": "GE",
@@ -21670,7 +21683,8 @@
         "assistente-o-assistente-medico-o-capo-o-responsabile-della-clinica-con-titolo-al-capo-assistente-associato-dell-7c45d576": "GE",
         "assistant-or-assistant-medical-officer-or-head-or-head-of-clinic-with-title-to-the-associate-assistant-head-of-d00561f6": "GE",
         "assistant-oder-assistant-medical-officer-oder-leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-675ce40b": "GE",
-        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-d4b82f24": "GE"
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-d4b82f24": "GE",
+        "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-0966164d": "GE"
       }
     },
     "previousSlugs": [
@@ -21696,7 +21710,6 @@
       "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione-dc33f385",
       "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou",
       "assistant-physician-with-a-specialty-in-pediatric-radiology-or-head-or-head-of-clinic-for-in-depth-training-in-2d5eaa1c",
-      "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve",
       "chef-ou-cheffe-de-clinique-en-radiologie-avec-titre-de-specialite-ou-medecin-adjoint-ou-adjointe-60-hug-geneve",
       "medecin-adjoint-ou-adjointe-avec-titre-de-specialite-en-radiologie-pediatrique-ou-chef-ou-cheffe-de-clinique-pour-une-formation-approfondie-en-radiologie-pediatrique-100-hug-geneve",
       "assistente-medico-con-una-specializzazione-in-radiologia-pediatrica-o-head-o-head-of-clinic-per-una-formazione",
@@ -21710,7 +21723,8 @@
       "assistente-o-assistente-medico-o-capo-o-responsabile-della-clinica-con-titolo-al-capo-assistente-associato-dell-unita-di",
       "assistant-or-assistant-medical-officer-or-head-or-head-of-clinic-with-title-to-the-associate-assistant-head-of",
       "assistant-oder-assistant-medical-officer-oder-leiter-oder-leiter-der-klinik-mit-titel-zum-associate-assistant-leiter-der",
-      "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege"
+      "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege",
+      "medecin-adjoint-ou-adjointe-ou-chef-ou-cheffe-de-clinique-avec-titre-a-l-adjoint-agrege-responsable-d-unite-de-medecine-subaquatique-et-hyperbare-60-a-100-hug-geneve"
     ]
   },
   {

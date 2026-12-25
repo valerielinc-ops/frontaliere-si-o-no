@@ -8070,15 +8070,18 @@
     "previousSlugsByLocale": {
       "it": [
         "medecin-assistant-e-tous-genres-80-100-medbase-ch-713bd9c5",
-        "medecin-assistant-e-tous-genres-80-100-medbase-ch"
+        "medecin-assistant-e-tous-genres-80-100-medbase-ch",
+        "assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle"
       ],
       "en": [
         "medecin-assistant-e-tous-genres-80-100-medbase-ch-713bd9c5",
-        "medecin-assistant-e-tous-genres-80-100-medbase-ch"
+        "medecin-assistant-e-tous-genres-80-100-medbase-ch",
+        "assistant-physician-e-all-kinds-80-100-medbase-bulle"
       ],
       "de": [
         "medecin-assistant-e-tous-genres-80-100-medbase-ch-713bd9c5",
-        "medecin-assistant-e-tous-genres-80-100-medbase-ch"
+        "medecin-assistant-e-tous-genres-80-100-medbase-ch",
+        "medecin-assistent-e-tous-genres-80-100-medbase-bulle"
       ],
       "fr": [
         "medecin-assistant-e-tous-genres-80-100-medbase-ch"
@@ -8112,15 +8115,44 @@
         "medecin-assistant-e-tous-genres-80-100-medbase-ch": "FR"
       },
       "en": {
-        "medecin-assistant-e-tous-genres-80-100-medbase-ch": "FR"
+        "medecin-assistant-e-tous-genres-80-100-medbase-ch": "FR",
+        "assistant-physician-e-all-kinds-80-100-medbase-bulle": "FR"
       },
       "de": {
-        "medecin-assistant-e-tous-genres-80-100-medbase-ch": "FR"
+        "medecin-assistant-e-tous-genres-80-100-medbase-ch": "FR",
+        "medecin-assistent-e-tous-genres-80-100-medbase-bulle": "FR"
       },
       "fr": {
         "medecin-assistant-e-tous-genres-80-100-medbase-ch": "FR"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle",
+        "path": "/cerca-lavoro-ticino/assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle",
+        "path": "/en/find-jobs-fribourg/assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle",
+        "canton": "FR"
+      },
+      {
+        "locale": "de",
+        "slug": "assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle",
+        "path": "/de/jobs-in-freiburg/assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle",
+        "canton": "FR"
+      },
+      {
+        "locale": "fr",
+        "slug": "assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle",
+        "path": "/fr/trouver-emploi-fribourg/assistente-medico-e-tutti-i-tipi-80-100-medbase-bulle",
+        "canton": "FR"
+      }
+    ],
+    "id": "medbase-a368f0bec482"
   },
   {
     "slug": "esperto-specialista-farmacia-efz-a-20-medbase-zurich",
