@@ -20,10 +20,10 @@ import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-sl
 /** `aliases`: how many keys still point at the record. */
 type Entry = { offset: number; length: number; recency: number; aliases: number };
 
-/** Disk-backed long tail: retain alias/recency metadata, not every description. */
 /** A record averages 16 KB, but one with a long history reaches megabytes. */
 const READ_AHEAD_MAX_BYTES = 32 * 1024 * 1024;
 
+/** Disk-backed long tail: retain alias/recency metadata, not every description. */
 export class ExpiredSliceOverflow<T> {
   private entries = new Map<string, Entry>();
   private dir?: string;

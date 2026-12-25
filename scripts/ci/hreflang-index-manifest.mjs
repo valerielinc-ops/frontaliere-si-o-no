@@ -55,7 +55,7 @@
  *       [--prepass-run-id <build run id>]]
  *     [--require-foreign-manifests]
  *     [--base-url https://frontaliereticino.ch] [--concurrency 64]
- *     [--write-workers 8] [--scan-workers 8]
+ *     [--write-workers 8] [--scan-workers 12]
  *
  * `--prepass-run-id` is for a cache written by ANOTHER run: the non-IT publish
  * legs reuse the pre-pass of the build whose artifact they publish. The run id
@@ -106,10 +106,13 @@ const WRITE_WORKER_ROLE = 'hreflang-rewrite';
 /**
  * Threads of the --manifest-only scan (0 = this thread only). On one thread
  * the pre-barrier pass of run 51454681554 listed the tree for 226-330 s and
- * only then read 2.1M heads for 410-491 s, about 200 µs of JS per page. One
- * per vCPU of the runner, which the other background checks share.
+ * only then read 2.1M heads for 410-491 s, about 200 µs of JS per page. Like
+ * the write workers, a scan worker mostly waits for the disk, so the count is
+ * the number of requests in flight and not the vCPUs. Run 51758294705, 600k
+ * cold pages on ubuntu-latest: 61.0 s with 4, 31.8 with 8, 23.6 with 12, 21.9
+ * with 16 and 22.9 with 24.
  */
-export const HREFLANG_SCAN_WORKERS = 4;
+export const HREFLANG_SCAN_WORKERS = 12;
 const SCAN_WORKER_ROLE = 'hreflang-scan';
 /** Directories sent to a scan worker at a time; almost all hold one page. */
 const SCAN_BATCH_DIRS = 64;

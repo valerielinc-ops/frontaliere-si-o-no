@@ -180,15 +180,19 @@ describe('self-heal tracking retention', () => {
     const selfHealHeader = pluginSource.indexOf('/* ── Self-healing: cover any tracking paths not yet written');
     const workerCheck = pluginSource.indexOf('if (legacyTiPathRecoveredByWorker(locale, slug, relPath)) continue;', selfHealHeader);
     const archiveRoute = pluginSource.indexOf('const __archiveRoutePrefix = expiredRouteLedger.get(', workerCheck);
-    const shardFilter = pluginSource.indexOf('if (!shouldEmitLocale(locale)) continue;', workerCheck);
+    const loopStart = pluginSource.indexOf('for (const slug in tracking) {', selfHealHeader);
+    const shardFilter = pluginSource.indexOf('if (!shouldEmitLocale(locale)) continue;', loopStart);
     const stubWrite = pluginSource.indexOf('const wroteHistorical = writeSoftLandingPage(', workerCheck);
 
     expect(selfHealHeader).toBeGreaterThan(-1);
     expect(workerCheck).toBeGreaterThan(selfHealHeader);
-    // Decided before the shard filter, so every BUILD_LOCALE shard skips the same paths.
+    // A shard drops the languages it does not own first: the checks after it
+    // only read, and the ledger they read is the same in every shard.
+    expect(loopStart).toBeGreaterThan(selfHealHeader);
+    expect(shardFilter).toBeGreaterThan(loopStart);
+    expect(shardFilter).toBeLessThan(workerCheck);
     expect(archiveRoute).toBeGreaterThan(workerCheck);
-    expect(archiveRoute).toBeLessThan(shardFilter);
-    expect(shardFilter).toBeLessThan(stubWrite);
+    expect(archiveRoute).toBeLessThan(stubWrite);
     // The ledger is filled by the expired phase, which runs before this pass.
     const ledgerWrite = pluginSource.indexOf('expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug)');
     expect(ledgerWrite).toBeGreaterThan(-1);

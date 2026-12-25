@@ -3,7 +3,9 @@ import { readdirSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isMainThread } from 'node:worker_threads';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
+import { DIR_WALK_BATCH, dirBatches, startDirWorkers, warnPlainWalk } from '../lib/parallel-dir-walk.mjs';
 
 export const DEFAULT_SECTION_TREE_LIMIT_BYTES = 52_428_800;
 const LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
@@ -26,7 +28,8 @@ function treeEntryBytes(name, isDirectory) {
 }
 
 // Synchronous on purpose: nothing else runs in this process, and one async
-// `opendir` iteration per directory costs more than reading the directory. On
+// `opendir` iteration per directory costs more than reading the directory. The
+// parallel walk below runs this same function in worker threads. On
 // a locale of ~2M one-page directories it took 525-679 s (run 51454681554)
 // while the audit doing this same synchronous walk took 226-330 s.
 function measureDirectory(directory) {
@@ -41,16 +44,64 @@ function measureDirectory(directory) {
       }
       continue;
     }
-    if (!entry.isFile() && !entry.isSymbolicLink()) {
-      throw new Error(`unsupported filesystem entry in section tree: ${path.join(directory, entry.name)}`);
-    }
-    bytes += treeEntryBytes(entry.name, false);
+    bytes += fileEntryBytes(directory, entry);
   }
   largest = Math.max(largest, bytes);
   return { bytes, largest };
 }
 
-export async function measureLargestSectionGitTreeBytes(root) {
+function fileEntryBytes(directory, entry) {
+  if (!entry.isFile() && !entry.isSymbolicLink()) {
+    throw new Error(`unsupported filesystem entry in section tree: ${path.join(directory, entry.name)}`);
+  }
+  return treeEntryBytes(entry.name, false);
+}
+
+/** What the subdirectories `names` add to their parent tree, and the largest tree under them. */
+export function measureSubdirectories(parent, names) {
+  let bytes = 0;
+  let largest = 0;
+  for (const name of names) {
+    const child = measureDirectory(path.join(parent, name));
+    if (child.bytes === 0) continue;
+    bytes += treeEntryBytes(name, true);
+    largest = Math.max(largest, child.largest);
+  }
+  return { bytes, largest };
+}
+
+/**
+ * Same result as `measureDirectory`: both sums and maxima do not depend on the
+ * order. Only a directory with many subdirectories (a section root) is worth
+ * splitting; the others are walked by whoever reads them.
+ */
+async function measureDirectoryWith(dirWorkers, directory) {
+  let bytes = 0;
+  let largest = 0;
+  const subdirectories = [];
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isDirectory()) subdirectories.push(entry.name);
+    else bytes += fileEntryBytes(directory, entry);
+  }
+  const parts = subdirectories.length < DIR_WALK_BATCH
+    ? [measureSubdirectories(directory, subdirectories)]
+    : await Promise.all(Array.from(dirBatches(subdirectories), (names) => dirWorkers.run(directory, names)));
+  for (const part of parts) {
+    bytes += part.bytes;
+    largest = Math.max(largest, part.largest);
+  }
+  return { bytes, largest: Math.max(largest, bytes) };
+}
+
+export async function measureLargestSectionGitTreeBytes(root, dirWorkers = null) {
+  if (dirWorkers) {
+    try {
+      return (await measureDirectoryWith(dirWorkers, root)).largest;
+    } catch (error) {
+      // Whatever went wrong, a worker or the tree, the plain walk below decides.
+      if (error?.code !== 'ENOENT') warnPlainWalk('section-tree-metrics', error);
+    }
+  }
   try {
     const result = measureDirectory(root);
     return result.largest;
@@ -77,13 +128,18 @@ export async function measureSectionTreeLayoutMetrics({
   const limit = checkedTreeLimit(treeLimitBytes);
   const sectionSlugs = slugs ?? JSON.parse(await readFile(SECTION_SLUGS_PATH, 'utf8'));
   const sections = {};
-  for (const [section, localeSlugs] of Object.entries(sectionSlugs)) {
-    if (section.startsWith('_')) continue;
-    const slug = localeSlugs?.[locale];
-    if (typeof slug !== 'string' || slug.length === 0) throw new Error(`missing section slug for ${section}/${locale}`);
-    const sub = locale === 'it' ? slug : path.join(locale, slug);
-    const bytes = await measureLargestSectionGitTreeBytes(path.join(dist, sub));
-    sections[section] = { bytes, pct: (bytes * 100) / limit };
+  const dirWorkers = startDirWorkers(import.meta.url, 'measureSubdirectories');
+  try {
+    for (const [section, localeSlugs] of Object.entries(sectionSlugs)) {
+      if (section.startsWith('_')) continue;
+      const slug = localeSlugs?.[locale];
+      if (typeof slug !== 'string' || slug.length === 0) throw new Error(`missing section slug for ${section}/${locale}`);
+      const sub = locale === 'it' ? slug : path.join(locale, slug);
+      const bytes = await measureLargestSectionGitTreeBytes(path.join(dist, sub), dirWorkers);
+      sections[section] = { bytes, pct: (bytes * 100) / limit };
+    }
+  } finally {
+    await dirWorkers.close();
   }
   return {
     version: 1,
@@ -117,7 +173,8 @@ async function main(args = process.argv.slice(2)) {
   process.stdout.write(`measured ${Object.keys(metrics.sections).length} section trees for ${metrics.locale}\n`);
 }
 
-if (isInvokedDirectly(import.meta.url)) {
+// A walk worker imports this module with the same argv.
+if (isMainThread && isInvokedDirectly(import.meta.url)) {
   try {
     await main();
   } catch (error) {

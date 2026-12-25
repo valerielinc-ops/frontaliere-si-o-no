@@ -69,6 +69,7 @@ describe('classe e modalità di ogni gate (cambiarle è una decisione da review)
       'audit:all/content-duplicates': 'C/advisory',
       'audit:all/duplicate-meta-description': 'C/advisory',
       'audit:all/duplicate-structured-data': 'C/advisory',
+      'audit:all/job-offensive-emission': 'C/advisory',
       'audit:all/link-anchor-text': 'C/advisory',
       'audit:all/breadcrumb-coverage': 'C/advisory',
       'audit:all/no-literal-markdown': 'C/advisory',
@@ -90,7 +91,7 @@ describe('classe e modalità di ogni gate (cambiarle è una decisione da review)
   it('decisione del proprietario: nessun gate classificato blocca, nemmeno tutti insieme', () => {
     // B e C dal 2026-10-02, A dal 2026-10-03.
     const all = Object.keys(SEO_GATE_CLASSES);
-    expect(all.length).toBe(33);
+    expect(all.length).toBe(34);
     const v = evaluateIntegrity(all);
     expect(v.integrityOk).toBe(true);
     expect(v.blocking).toEqual([]);
