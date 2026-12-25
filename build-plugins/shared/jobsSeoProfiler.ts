@@ -251,6 +251,8 @@ export const EXPIRED_SWEEP_PHASE = {
   forcedGc: 22,
   progressLog: 23,
   publicationEvidence: 24,
+  /** Shadow ledger of the sweep's decisions (EXPIRED_ARCHIVE_LEDGER=1). */
+  ledger: 25,
 } as const;
 
 export type ExpiredSweepPhase = (typeof EXPIRED_SWEEP_PHASE)[keyof typeof EXPIRED_SWEEP_PHASE];
