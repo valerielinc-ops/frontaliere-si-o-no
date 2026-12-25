@@ -1,0 +1,25 @@
+{
+  "companyKey": "hays-ch",
+  "companyName": "Hays (Schweiz) AG",
+  "companyHost": "hays.ch",
+  "verifiedEmployerDomain": "hays.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.hays.ch/bewerber/jobs/hays-bewerbungsprozess"
+  ],
+  "detailTemplate": "/jobsuche/stellenangebote-jobs/c/Schweiz/D1641BCF-D56C-11D3-AFB2-00105AB00B48/p/1",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Jobs in der Region Basel",
+    "Jobs in der Region Bern",
+    "Jobs in der Region Genf"
+  ],
+  "canton": "VS",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-25T13:46:42.373Z",
+  "candidateKey": "hays@basel"
+}

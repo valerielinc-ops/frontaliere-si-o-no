@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-10-20T22:23:05.390Z",
-    "collection": "CC-MAIN-2026-39",
-    "totalPages": 0,
-    "pagesRead": 0,
-    "employers": 0,
-    "outcome": "unavailable",
-    "errorCode": "http_504",
-    "failedPages": [],
-    "coverageRate": 0,
-    "outage": true
-  },
-  {
     "at": "2026-10-21T09:22:17.178Z",
     "collection": "CC-MAIN-2026-39",
     "totalPages": 1196,
@@ -10536,6 +10524,214 @@
       }
     ],
     "coverageRate": 0.0098,
+    "outage": false
+  },
+  {
+    "at": "2026-12-25T10:56:57.849Z",
+    "collection": "CC-MAIN-2026-51",
+    "totalPages": 5948,
+    "pagesRead": 1,
+    "employers": 5,
+    "outcome": "partial",
+    "errorCode": "http_503",
+    "failedPages": [
+      {
+        "page": 2646,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 2793,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 2940,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 5880,
+        "outcome": "unavailable",
+        "errorCode": "http_504"
+      },
+      {
+        "page": 79,
+        "outcome": "partial",
+        "errorCode": "malformed_rows"
+      },
+      {
+        "page": 226,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 5812,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 11,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 158,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 305,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 452,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 599,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 746,
+        "outcome": "unavailable",
+        "errorCode": "http_503"
+      },
+      {
+        "page": 893,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 1040,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 1187,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 1334,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 1481,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 1628,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2736,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2883,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3030,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3177,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3324,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3471,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3618,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3765,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3912,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4059,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4206,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4353,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4500,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4647,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4794,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4941,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 5088,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 5235,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 5382,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 5529,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      }
+    ],
+    "coverageRate": 0.0099,
     "outage": false
   }
 ]
