@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medartis",
-  "assembledAt": "2026-12-24T09:22:02.177Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T09:41:05.951Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "medartis-c87bb31fd547",
@@ -35,7 +35,7 @@
       "url": "https://careers.medartis.com/job/Inspection-Equipment-Manager/1459759333/",
       "source": "Medartis Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:21:58.319Z",
+      "crawledAt": "2026-12-25T09:40:56.094Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:21:58.319Z",
+      "validThrough": "2027-02-21T09:40:56.094Z",
       "validThroughSource": "last-observed-window"
     }
   ]
