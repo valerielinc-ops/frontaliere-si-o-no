@@ -1,15 +1,15 @@
 {
   "crawlerKey": "asanti-ch",
-  "assembledAt": "2026-12-24T22:38:34.441Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T10:52:23.507Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "asanti-ch-3842cc787b9c",
       "slug": "gestione-professionale-della-struttura-100-asanti-ag-zurich",
       "slugByLocale": {
-        "de": "fachperson-facility-management-100-8000-zurich-asanti-ch-ch",
         "it": "gestione-professionale-della-struttura-100-asanti-ag-zurich",
         "en": "professional-facility-management-100-asanti-ag-zurich",
+        "de": "fachperson-facility-management-100-8000-zurich-asanti-ch-ch",
         "fr": "gestion-professionnelle-des-installations-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
@@ -34,7 +34,7 @@
       "url": "https://asanti.ch/job/fachperson-facility-management-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.334Z",
+      "crawledAt": "2026-12-25T10:51:49.355Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -51,9 +51,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/fachperson-facility-management-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -70,7 +68,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.334Z",
+      "validThrough": "2027-01-24T10:51:49.355Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-25T21:41:33.494Z",
       "previousSlugsByLocale": {
@@ -83,7 +81,10 @@
         "fr": [
           "fachperson-facility-management-100-8000-zurich-asanti-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "fachperson-facility-management-100-8000-zurich-asanti-ch-ch"
+      ]
     },
     {
       "id": "asanti-ch-2028be208e3f",
@@ -116,7 +117,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-facility-management-inkl-administrativen-taetigkeiten-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.328Z",
+      "crawledAt": "2026-12-25T10:51:49.355Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -134,6 +135,9 @@
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-facility-management-inkl-administrativen-taetigkeiten-100-2/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiter-in-facility-management-inkl-administrativen-tatigkeiten-100-8000-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-facility-management-inkl-administrativen-tatigkeiten-100-8000-zurich"
@@ -145,9 +149,6 @@
           "sachbearbeiter-in-facility-management-inkl-administrativen-tatigkeiten-100-8000-zurich"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-in-facility-management-inkl-administrativen-tatigkeiten-100-8000-zurich"
-      ],
       "firstSeenAt": "2026-11-24T21:45:02.968Z",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -165,7 +166,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.328Z",
+      "validThrough": "2027-01-24T10:51:49.355Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +200,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-zahlungsverkehr-50-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.327Z",
+      "crawledAt": "2026-12-25T10:51:49.354Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -217,6 +218,9 @@
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-zahlungsverkehr-50-100/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
@@ -228,9 +232,6 @@
           "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
-      ],
       "firstSeenAt": "2026-12-02T15:27:36.579Z",
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -248,7 +249,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.327Z",
+      "validThrough": "2027-01-24T10:51:49.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -282,7 +283,7 @@
       "url": "https://asanti.ch/job/it-affiner-business-analystin-mit-fokus-rechnungswesen-controlling-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.327Z",
+      "crawledAt": "2026-12-25T10:51:49.354Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -337,17 +338,17 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.327Z",
+      "validThrough": "2027-01-24T10:51:49.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-198079ffc4df",
-      "slug": "hr-generalista-80-100-asanti-ag-8000-zurich",
+      "slug": "hr-generalista-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "hr-generalista-80-100-asanti-ag-8000-zurich",
+        "it": "hr-generalista-80-100-asanti-ag-zurich",
         "en": "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "rh-generaliste-80-100-asanti-ag-8000-zurich"
+        "fr": "rh-generaliste-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -371,7 +372,7 @@
       "url": "https://asanti.ch/job/hr-generalistin-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.326Z",
+      "crawledAt": "2026-12-25T10:51:49.353Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -388,9 +389,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/hr-generalistin-80-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -407,26 +406,33 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.326Z",
+      "validThrough": "2027-01-24T10:51:49.353Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-17T21:44:26.517Z",
       "previousSlugsByLocale": {
         "it": [
-          "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch"
+          "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch",
+          "hr-generalista-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch"
+          "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch",
+          "rh-generaliste-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch",
+        "hr-generalista-80-100-asanti-ag-8000-zurich",
+        "rh-generaliste-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-da147e5c41c8",
-      "slug": "impiegato-clienti-fornitori-80-100-asanti-ag-8000-zurich",
+      "slug": "impiegato-clienti-fornitori-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch",
-        "it": "impiegato-clienti-fornitori-80-100-asanti-ag-8000-zurich",
-        "en": "accounts-payable-clerk-80-100-asanti-ag-8000-zurich",
-        "fr": "commis-aux-comptes-fournisseurs-80-100-asanti-ag-8000-zurich"
+        "it": "impiegato-clienti-fornitori-80-100-asanti-ag-zurich",
+        "en": "accounts-payable-clerk-80-100-asanti-ag-zurich",
+        "fr": "commis-aux-comptes-fournisseurs-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -450,7 +456,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-kreditoren-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.326Z",
+      "crawledAt": "2026-12-25T10:51:49.353Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -467,9 +473,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-kreditoren-80-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -486,20 +491,29 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.326Z",
+      "validThrough": "2027-01-24T10:51:49.353Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.326Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch",
+          "impiegato-clienti-fornitori-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch",
+          "accounts-payable-clerk-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch",
+          "commis-aux-comptes-fournisseurs-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch",
+        "impiegato-clienti-fornitori-80-100-asanti-ag-8000-zurich",
+        "accounts-payable-clerk-80-100-asanti-ag-8000-zurich",
+        "commis-aux-comptes-fournisseurs-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-086ade4e0cea",
@@ -508,7 +522,7 @@
         "de": "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch",
         "it": "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch",
         "en": "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "recruteur-rh-80-100-asanti-ag-8000-zurich"
+        "fr": "recruteur-rh-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -532,7 +546,7 @@
       "url": "https://asanti.ch/job/hr-recruiterin-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.325Z",
+      "crawledAt": "2026-12-25T10:51:49.352Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -549,9 +563,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/hr-recruiterin-80-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -568,14 +581,19 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.325Z",
+      "validThrough": "2027-01-24T10:51:49.352Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:34:04.109Z",
       "previousSlugsByLocale": {
         "fr": [
-          "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch"
+          "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch",
+          "recruteur-rh-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch",
+        "recruteur-rh-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-ec4a1aad2617",
@@ -608,7 +626,7 @@
       "url": "https://asanti.ch/job/leiterin-finanz-rechnungswesen-100-2-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.325Z",
+      "crawledAt": "2026-12-25T10:51:49.353Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -659,17 +677,17 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.325Z",
+      "validThrough": "2027-01-24T10:51:49.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-92cac6dac2b3",
-      "slug": "assistente-esecutivo-100-m-f-d-asanti-ag-8000-zurich",
+      "slug": "assistente-esecutivo-100-m-f-d-asanti-ag-zurich",
       "slugByLocale": {
         "de": "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch",
-        "it": "assistente-esecutivo-100-m-f-d-asanti-ag-8000-zurich",
+        "it": "assistente-esecutivo-100-m-f-d-asanti-ag-zurich",
         "en": "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch",
-        "fr": "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch"
+        "fr": "assistant-executif-100-h-f-d-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -693,7 +711,7 @@
       "url": "https://asanti.ch/job/executive-assistant-100-w-m-d/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.324Z",
+      "crawledAt": "2026-12-25T10:51:49.352Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -710,9 +728,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/executive-assistant-100-w-m-d/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -729,21 +745,29 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.324Z",
+      "validThrough": "2027-01-24T10:51:49.352Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:34:04.108Z",
       "previousSlugsByLocale": {
         "it": [
+          "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch",
+          "assistente-esecutivo-100-m-f-d-asanti-ag-8000-zurich"
+        ],
+        "fr": [
           "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch",
+        "assistente-esecutivo-100-m-f-d-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-77e18d64cde2",
-      "slug": "executive-assistant-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
+      "slug": "executive-assistant-100-esperienza-bancaria-obbligatoria-asanti-ag-zurich",
       "slugByLocale": {
         "de": "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "it": "executive-assistant-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
+        "it": "executive-assistant-100-esperienza-bancaria-obbligatoria-asanti-ag-zurich",
         "en": "executive-assistant-100-mandatory-banking-experience-asanti-ag-zurich",
         "fr": "assistant-executif-100-experience-bancaire-obligatoire-asanti-ag-zurich"
       },
@@ -769,7 +793,7 @@
       "url": "https://asanti.ch/job/executive-assistant-100-zwingend-bankerfahrung/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.324Z",
+      "crawledAt": "2026-12-25T10:51:49.352Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -786,9 +810,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/executive-assistant-100-zwingend-bankerfahrung/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -805,12 +827,13 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.324Z",
+      "validThrough": "2027-01-24T10:51:49.352Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-25T09:39:46.523Z",
       "previousSlugsByLocale": {
         "it": [
-          "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+          "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
+          "executive-assistant-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich"
         ],
         "en": [
           "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
@@ -818,16 +841,20 @@
         "fr": [
           "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
+        "executive-assistant-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-8c1ff133623d",
-      "slug": "addetto-contabile-80-100-asanti-ag-4600-olten",
+      "slug": "addetto-contabile-80-100-asanti-ag-olten",
       "slugByLocale": {
         "de": "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch",
-        "it": "addetto-contabile-80-100-asanti-ag-4600-olten",
-        "en": "accounting-clerk-80-100-asanti-ag-4600-olten",
-        "fr": "commis-comptable-80-100-asanti-ag-4600-olten"
+        "it": "addetto-contabile-80-100-asanti-ag-olten",
+        "en": "accounting-clerk-80-100-asanti-ag-olten",
+        "fr": "commis-comptable-80-100-asanti-ag-olten"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -851,7 +878,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-buchhaltung-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.323Z",
+      "crawledAt": "2026-12-25T10:51:49.350Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -868,9 +895,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-buchhaltung-80-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 70500,
       "salaryMax": 105500,
       "salarySource": "estimated",
@@ -887,20 +913,29 @@
       "postalCode": "4600",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.323Z",
+      "validThrough": "2027-01-24T10:51:49.350Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.323Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch"
+          "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch",
+          "addetto-contabile-80-100-asanti-ag-4600-olten"
         ],
         "en": [
-          "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch"
+          "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch",
+          "accounting-clerk-80-100-asanti-ag-4600-olten"
         ],
         "fr": [
-          "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch"
+          "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch",
+          "commis-comptable-80-100-asanti-ag-4600-olten"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch",
+        "addetto-contabile-80-100-asanti-ag-4600-olten",
+        "accounting-clerk-80-100-asanti-ag-4600-olten",
+        "commis-comptable-80-100-asanti-ag-4600-olten"
+      ]
     },
     {
       "id": "asanti-ch-d6d3e517662f",
@@ -933,7 +968,7 @@
       "url": "https://asanti.ch/job/assistentin-ceo-100-zwingend-bankerfahrung/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.323Z",
+      "crawledAt": "2026-12-25T10:51:49.351Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -988,17 +1023,17 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.323Z",
+      "validThrough": "2027-01-24T10:51:49.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-b7bc3581eaad",
-      "slug": "assistente-esecutivo-80-100-asanti-ag-8000-zurich",
+      "slug": "assistente-esecutivo-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch",
-        "it": "assistente-esecutivo-80-100-asanti-ag-8000-zurich",
-        "en": "executive-assistant-80-100-asanti-ag-8000-zurich",
-        "fr": "assistant-executif-80-100-asanti-ag-8000-zurich"
+        "it": "assistente-esecutivo-80-100-asanti-ag-zurich",
+        "en": "executive-assistant-80-100-asanti-ag-zurich",
+        "fr": "assistant-executif-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1022,7 +1057,7 @@
       "url": "https://asanti.ch/job/assistentin-geschaeftsleitung-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.323Z",
+      "crawledAt": "2026-12-25T10:51:49.351Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1039,9 +1074,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/assistentin-geschaeftsleitung-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -1058,27 +1091,36 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.323Z",
+      "validThrough": "2027-01-24T10:51:49.351Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.323Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch"
+          "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch",
+          "assistente-esecutivo-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
-          "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch"
+          "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch",
+          "executive-assistant-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch"
+          "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch",
+          "assistant-executif-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch",
+        "assistente-esecutivo-80-100-asanti-ag-8000-zurich",
+        "executive-assistant-80-100-asanti-ag-8000-zurich",
+        "assistant-executif-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-86ff63bfa630",
-      "slug": "addetto-contabile-80-100-asanti-ag-8000-zurich",
+      "slug": "addetto-contabile-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch",
-        "it": "addetto-contabile-80-100-asanti-ag-8000-zurich",
+        "it": "addetto-contabile-80-100-asanti-ag-zurich",
         "en": "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch",
         "fr": "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch"
       },
@@ -1104,7 +1146,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-rechnungswesen-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.322Z",
+      "crawledAt": "2026-12-25T10:51:49.350Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1121,9 +1163,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-rechnungswesen-80-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -1140,23 +1181,28 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.322Z",
+      "validThrough": "2027-01-24T10:51:49.350Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T21:57:25.556Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch",
+          "addetto-contabile-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch",
+        "addetto-contabile-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-00ab1e326c2c",
-      "slug": "senior-assistente-80-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
+      "slug": "senior-assistente-80-100-esperienza-bancaria-obbligatoria-asanti-ag-zurich",
       "slugByLocale": {
         "de": "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "it": "senior-assistente-80-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
-        "en": "senior-assistant-80-100-mandatory-banking-experience-asanti-ag-8000-zurich",
-        "fr": "senior-assistant-80-100-d-experience-bancaire-obligatoire-asanti-ag-8000-zurich"
+        "it": "senior-assistente-80-100-esperienza-bancaria-obbligatoria-asanti-ag-zurich",
+        "en": "senior-assistant-80-100-mandatory-banking-experience-asanti-ag-zurich",
+        "fr": "senior-assistant-80-100-d-experience-bancaire-obligatoire-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1180,7 +1226,7 @@
       "url": "https://asanti.ch/job/senior-assistentin-80-100-zwingend-bankerfahrung/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.322Z",
+      "crawledAt": "2026-12-25T10:51:49.350Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1197,9 +1243,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/senior-assistentin-80-100-zwingend-bankerfahrung/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 176500,
       "salaryMax": 375000,
       "salarySource": "estimated",
@@ -1216,20 +1261,29 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.322Z",
+      "validThrough": "2027-01-24T10:51:49.350Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.322Z",
       "previousSlugsByLocale": {
         "it": [
-          "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+          "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
+          "senior-assistente-80-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich"
         ],
         "en": [
-          "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+          "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
+          "senior-assistant-80-100-mandatory-banking-experience-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+          "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
+          "senior-assistant-80-100-d-experience-bancaire-obligatoire-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
+        "senior-assistente-80-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
+        "senior-assistant-80-100-mandatory-banking-experience-asanti-ag-8000-zurich",
+        "senior-assistant-80-100-d-experience-bancaire-obligatoire-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-4d37eab08705",
@@ -1262,7 +1316,7 @@
       "url": "https://asanti.ch/job/assistentin-administration-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.321Z",
+      "crawledAt": "2026-12-25T10:51:49.349Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1320,7 +1374,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.321Z",
+      "validThrough": "2027-01-24T10:51:49.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1329,8 +1383,8 @@
       "slugByLocale": {
         "de": "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich",
         "it": "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz",
-        "en": "field-sales-employee-fastening-technology-100-sales-region-german-speaking-switzerland-asanti-ag-8000-zurich",
-        "fr": "technologie-de-fixation-des-employes-de-vente-sur-le-terrain-100-region-de-vente-suisse-germanophone-asanti-ag-8000"
+        "en": "field-sales-employee-fastening-technology-100-sales-region-german-speaking-switzerland-asanti-ag-zurich",
+        "fr": "technologie-de-fixation-des-employes-de-vente-sur-le-terrain-100-region-de-vente-suisse-germanophone-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1354,7 +1408,7 @@
       "url": "https://asanti.ch/job/aussendienstmitarbeiterin-befestigungstechnik-100-vertriebsregion-deutschschweiz/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.321Z",
+      "crawledAt": "2026-12-25T10:51:49.349Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1371,27 +1425,30 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/aussendienstmitarbeiterin-befestigungstechnik-100-vertriebsregion-deutschschweiz/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz"
         ],
         "en": [
           "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz",
-          "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich"
+          "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich",
+          "field-sales-employee-fastening-technology-100-sales-region-german-speaking-switzerland-asanti-ag-8000-zurich"
         ],
         "de": [
           "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz"
         ],
         "fr": [
           "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz",
-          "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich"
+          "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich",
+          "technologie-de-fixation-des-employes-de-vente-sur-le-terrain-100-region-de-vente-suisse-germanophone-asanti-ag-8000"
         ]
       },
       "previousSlugs": [
-        "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz"
+        "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz",
+        "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich",
+        "field-sales-employee-fastening-technology-100-sales-region-german-speaking-switzerland-asanti-ag-8000-zurich",
+        "technologie-de-fixation-des-employes-de-vente-sur-le-terrain-100-region-de-vente-suisse-germanophone-asanti-ag-8000"
       ],
       "salaryMin": 84000,
       "salaryMax": 131000,
@@ -1409,18 +1466,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.321Z",
+      "validThrough": "2027-01-24T10:51:49.349Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T21:57:25.541Z"
     },
     {
       "id": "asanti-ch-9f2687bf8f03",
-      "slug": "addetto-ai-conti-da-pagare-60-100-asanti-ag-8000-zurich",
+      "slug": "addetto-ai-conti-da-pagare-60-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch",
-        "it": "addetto-ai-conti-da-pagare-60-100-asanti-ag-8000-zurich",
-        "en": "accounts-payable-clerk-60-100-asanti-ag-8000-zurich",
-        "fr": "commis-aux-comptes-fournisseurs-60-100-asanti-ag-8000-zurich"
+        "it": "addetto-ai-conti-da-pagare-60-100-asanti-ag-zurich",
+        "en": "accounts-payable-clerk-60-100-asanti-ag-zurich",
+        "fr": "commis-aux-comptes-fournisseurs-60-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1444,7 +1501,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-kreditoren-debitoren-60-100-2-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.320Z",
+      "crawledAt": "2026-12-25T10:51:49.348Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1461,9 +1518,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-kreditoren-debitoren-60-100-2-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -1480,29 +1536,38 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.320Z",
+      "validThrough": "2027-01-24T10:51:49.348Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.320Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch",
+          "addetto-ai-conti-da-pagare-60-100-asanti-ag-8000-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch",
+          "accounts-payable-clerk-60-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch",
+          "commis-aux-comptes-fournisseurs-60-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch",
+        "addetto-ai-conti-da-pagare-60-100-asanti-ag-8000-zurich",
+        "accounts-payable-clerk-60-100-asanti-ag-8000-zurich",
+        "commis-aux-comptes-fournisseurs-60-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-6d829209a16e",
-      "slug": "gestore-immobiliare-80-100-asanti-ag-8000-zurich",
+      "slug": "gestore-immobiliare-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "gestore-immobiliare-80-100-asanti-ag-8000-zurich",
-        "en": "property-manager-80-100-asanti-ag-8000-zurich",
-        "fr": "gestionnaire-immobilier-80-100-asanti-ag-8000-zurich"
+        "it": "gestore-immobiliare-80-100-asanti-ag-zurich",
+        "en": "property-manager-80-100-asanti-ag-zurich",
+        "fr": "gestionnaire-immobilier-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1526,7 +1591,7 @@
       "url": "https://asanti.ch/job/immobilienbewirtschafterin-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.320Z",
+      "crawledAt": "2026-12-25T10:51:49.348Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1543,9 +1608,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/immobilienbewirtschafterin-80-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -1562,20 +1626,29 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.320Z",
+      "validThrough": "2027-01-24T10:51:49.348Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.320Z",
       "previousSlugsByLocale": {
         "it": [
-          "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch"
+          "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch",
+          "gestore-immobiliare-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
-          "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch"
+          "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch",
+          "property-manager-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch"
+          "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch",
+          "gestionnaire-immobilier-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch",
+        "gestore-immobiliare-80-100-asanti-ag-8000-zurich",
+        "property-manager-80-100-asanti-ag-8000-zurich",
+        "gestionnaire-immobilier-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-cf5b17cd8360",
@@ -1608,7 +1681,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-einkauf-beschaffung-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.319Z",
+      "crawledAt": "2026-12-25T10:51:49.347Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1657,17 +1730,17 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.319Z",
+      "validThrough": "2027-01-24T10:51:49.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-27619bc42d5b",
-      "slug": "consulente-di-vendita-shoe-fashion-100-citta-di-zurigo-asanti-ag-8000-zurich",
+      "slug": "consulente-di-vendita-shoe-fashion-100-citta-di-zurigo-asanti-ag-zurich",
       "slugByLocale": {
         "de": "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch",
-        "it": "consulente-di-vendita-shoe-fashion-100-citta-di-zurigo-asanti-ag-8000-zurich",
-        "en": "sales-consultant-shoe-fashion-100-city-of-zurich-asanti-ag-8000-zurich",
-        "fr": "consultant-en-vente-shoe-fashion-100-ville-de-zurich-asanti-ag-8000-zurich"
+        "it": "consulente-di-vendita-shoe-fashion-100-citta-di-zurigo-asanti-ag-zurich",
+        "en": "sales-consultant-shoe-fashion-100-city-of-zurich-asanti-ag-zurich",
+        "fr": "consultant-en-vente-shoe-fashion-100-ville-de-zurich-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1691,7 +1764,7 @@
       "url": "https://asanti.ch/job/verkaufsberaterin-schuhmode-100-stadt-zuerich/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.319Z",
+      "crawledAt": "2026-12-25T10:51:49.347Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1708,9 +1781,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/verkaufsberaterin-schuhmode-100-stadt-zuerich/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -1727,20 +1798,29 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.319Z",
+      "validThrough": "2027-01-24T10:51:49.347Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.319Z",
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch"
+          "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch",
+          "consulente-di-vendita-shoe-fashion-100-citta-di-zurigo-asanti-ag-8000-zurich"
         ],
         "en": [
-          "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch"
+          "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch",
+          "sales-consultant-shoe-fashion-100-city-of-zurich-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch"
+          "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch",
+          "consultant-en-vente-shoe-fashion-100-ville-de-zurich-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch",
+        "consulente-di-vendita-shoe-fashion-100-citta-di-zurigo-asanti-ag-8000-zurich",
+        "sales-consultant-shoe-fashion-100-city-of-zurich-asanti-ag-8000-zurich",
+        "consultant-en-vente-shoe-fashion-100-ville-de-zurich-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-7d9e720a889a",
@@ -1773,7 +1853,7 @@
       "url": "https://asanti.ch/job/gl-und-team-assistentin-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.319Z",
+      "crawledAt": "2026-12-25T10:51:49.348Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1828,7 +1908,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.319Z",
+      "validThrough": "2027-01-24T10:51:49.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1862,7 +1942,7 @@
       "url": "https://asanti.ch/job/buchhalterin-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.318Z",
+      "crawledAt": "2026-12-25T10:51:49.345Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1880,6 +1960,9 @@
       "applyUrl": "https://asanti.ch/job/buchhalterin-80-100/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
@@ -1891,9 +1974,6 @@
           "buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
-      ],
       "firstSeenAt": "2026-12-23T23:32:25.128Z",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -1911,7 +1991,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.318Z",
+      "validThrough": "2027-01-24T10:51:49.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1945,7 +2025,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-accounting-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.318Z",
+      "crawledAt": "2026-12-25T10:51:49.347Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1994,17 +2074,17 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.318Z",
+      "validThrough": "2027-01-24T10:51:49.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-f5950d927ecc",
       "slug": "collaboratore-trice-in-administration-80-100-asanti-ag-zurich",
       "slugByLocale": {
-        "de": "mitarbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
         "it": "collaboratore-trice-in-administration-80-100-asanti-ag-zurich",
-        "en": "mitarbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "mitarbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+        "en": "employee-administration-80-100-asanti-ag-zurich",
+        "de": "mitarbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
+        "fr": "administration-des-employes-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2028,7 +2108,7 @@
       "url": "https://asanti.ch/job/mitarbeiterin-administration-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.317Z",
+      "crawledAt": "2026-12-25T10:51:49.344Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2045,11 +2125,16 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/mitarbeiterin-administration-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
         ]
       },
@@ -2072,7 +2157,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.317Z",
+      "validThrough": "2027-01-24T10:51:49.344Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.317Z"
     },
@@ -2107,7 +2192,7 @@
       "url": "https://asanti.ch/job/technischer-sachbearbeiterin-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.317Z",
+      "crawledAt": "2026-12-25T10:51:49.345Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2162,7 +2247,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.317Z",
+      "validThrough": "2027-01-24T10:51:49.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2172,7 +2257,7 @@
         "de": "controller-in-80-100-8000-zurich-asanti-ch-ch",
         "it": "controller-in-80-100-8000-zurich-asanti-ch-ch",
         "en": "controller-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "controleur-80-100-asanti-ag-8000-zurich"
+        "fr": "controleur-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2196,7 +2281,7 @@
       "url": "https://asanti.ch/job/controllerin-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.317Z",
+      "crawledAt": "2026-12-25T10:51:49.345Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2213,9 +2298,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/controllerin-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -2232,14 +2316,19 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.317Z",
+      "validThrough": "2027-01-24T10:51:49.345Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-16T21:36:33.999Z",
       "previousSlugsByLocale": {
         "fr": [
-          "controller-in-80-100-8000-zurich-asanti-ch-ch"
+          "controller-in-80-100-8000-zurich-asanti-ch-ch",
+          "controleur-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "controller-in-80-100-8000-zurich-asanti-ch-ch",
+        "controleur-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-c2d20b2d79bf",
@@ -2272,7 +2361,7 @@
       "url": "https://asanti.ch/job/operativer-und-strategischer-einkaeuferin-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.316Z",
+      "crawledAt": "2026-12-25T10:51:49.344Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2289,9 +2378,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/operativer-und-strategischer-einkaeuferin-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "operative-r-und-strategische-r-einkaufer-in-80-100-8000-zurich-asanti-ch-ch"
@@ -2322,7 +2410,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.316Z",
+      "validThrough": "2027-01-24T10:51:49.344Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.316Z"
     },
@@ -2330,9 +2418,9 @@
       "id": "asanti-ch-992baedbc28e",
       "slug": "funzionario-amministrativo-80-100-asanti-ag-zurich",
       "slugByLocale": {
-        "de": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
         "it": "funzionario-amministrativo-80-100-asanti-ag-zurich",
         "en": "administrative-officer-80-100-asanti-ag-zurich",
+        "de": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
         "fr": "responsable-administratif-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
@@ -2357,7 +2445,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-administration-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.316Z",
+      "crawledAt": "2026-12-25T10:51:49.344Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2374,9 +2462,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-administration-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -2393,7 +2480,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.316Z",
+      "validThrough": "2027-01-24T10:51:49.344Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:45:31.033Z",
       "previousSlugsByLocale": {
@@ -2406,7 +2493,10 @@
         "fr": [
           "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+      ]
     },
     {
       "id": "asanti-ch-29e7885e5505",
@@ -2439,7 +2529,7 @@
       "url": "https://asanti.ch/job/uebersetzerin-de-it-50-100-traduzioni-de-it-50-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.315Z",
+      "crawledAt": "2026-12-25T10:51:49.342Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2503,7 +2593,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.315Z",
+      "validThrough": "2027-01-24T10:51:49.342Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2537,7 +2627,7 @@
       "url": "https://asanti.ch/job/leiterin-kundendokumentation-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.315Z",
+      "crawledAt": "2026-12-25T10:51:49.343Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2554,9 +2644,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/leiterin-kundendokumentation-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-kundendokumentation-100-8000-zurich-asanti-ch-ch"
@@ -2581,18 +2670,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.315Z",
+      "validThrough": "2027-01-24T10:51:49.343Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T21:57:25.542Z"
     },
     {
       "id": "asanti-ch-493cf068efc2",
-      "slug": "stipendio-specialistico-80-100-asanti-ag-8000-zurich",
+      "slug": "stipendio-specialistico-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch",
-        "it": "stipendio-specialistico-80-100-asanti-ag-8000-zurich",
-        "en": "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "paie-specialisee-80-100-asanti-ag-8000-zurich"
+        "it": "stipendio-specialistico-80-100-asanti-ag-zurich",
+        "en": "specialist-payroll-80-100-asanti-ag-zurich",
+        "fr": "paie-specialisee-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2616,7 +2705,7 @@
       "url": "https://asanti.ch/job/spezialistin-payroll-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.315Z",
+      "crawledAt": "2026-12-25T10:51:49.343Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2633,9 +2722,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/spezialistin-payroll-80-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -2652,17 +2740,27 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.315Z",
+      "validThrough": "2027-01-24T10:51:49.343Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.315Z",
       "previousSlugsByLocale": {
         "it": [
-          "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch"
+          "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch",
+          "stipendio-specialistico-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
+          "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch",
+          "paie-specialisee-80-100-asanti-ag-8000-zurich"
+        ],
+        "en": [
           "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch",
+        "stipendio-specialistico-80-100-asanti-ag-8000-zurich",
+        "paie-specialisee-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-fefe22f001b3",
@@ -2695,7 +2793,7 @@
       "url": "https://asanti.ch/job/accountant-buchhalterin-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.314Z",
+      "crawledAt": "2026-12-25T10:51:49.342Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2748,7 +2846,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.314Z",
+      "validThrough": "2027-01-24T10:51:49.342Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2782,7 +2880,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-innendienst-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.314Z",
+      "crawledAt": "2026-12-25T10:51:49.342Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2799,9 +2897,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-innendienst-80-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-innendienst-80-100-8000-zurich-asanti-ch-ch"
@@ -2826,18 +2922,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.314Z",
+      "validThrough": "2027-01-24T10:51:49.342Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-14T22:51:03.426Z"
     },
     {
       "id": "asanti-ch-6e3c4be8dffa",
-      "slug": "impiegato-2-3-pilastro-80-100-asanti-ag-8000-zurich",
+      "slug": "impiegato-2-3-pilastro-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch",
-        "it": "impiegato-2-3-pilastro-80-100-asanti-ag-8000-zurich",
-        "en": "clerk-2nd-3rd-pillar-80-100-asanti-ag-8000-zurich",
-        "fr": "greffier-2e-3e-pilier-80-100-asanti-ag-8000-zurich"
+        "it": "impiegato-2-3-pilastro-80-100-asanti-ag-zurich",
+        "en": "clerk-2nd-3rd-pillar-80-100-asanti-ag-zurich",
+        "fr": "greffier-2e-3e-pilier-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2861,7 +2957,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-2-3-saeule-80-100-2-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.313Z",
+      "crawledAt": "2026-12-25T10:51:49.340Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2878,9 +2974,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-2-3-saeule-80-100-2-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "needsRetranslation": true,
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -2898,20 +2992,29 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.313Z",
+      "validThrough": "2027-01-24T10:51:49.340Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-13T21:49:36.492Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch",
+          "impiegato-2-3-pilastro-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch",
+          "clerk-2nd-3rd-pillar-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch",
+          "greffier-2e-3e-pilier-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch",
+        "impiegato-2-3-pilastro-80-100-asanti-ag-8000-zurich",
+        "clerk-2nd-3rd-pillar-80-100-asanti-ag-8000-zurich",
+        "greffier-2e-3e-pilier-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-957dc7134eb3",
@@ -2944,7 +3047,7 @@
       "url": "https://asanti.ch/job/personalassistentin-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.313Z",
+      "crawledAt": "2026-12-25T10:51:49.341Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2993,7 +3096,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.313Z",
+      "validThrough": "2027-01-24T10:51:49.341Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3002,8 +3105,8 @@
       "slugByLocale": {
         "de": "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch",
         "it": "leiter-in-administration-con-guten-italienischkenntnissen-100-asanti-ag-zurich",
-        "en": "head-of-administration-with-good-italian-skills-100-asanti-ag-8000-zurich",
-        "fr": "chef-de-l-administration-avec-de-bonnes-competences-en-italien-a-100-asanti-ag-8000-zurich"
+        "en": "head-of-administration-with-good-italian-skills-100-asanti-ag-zurich",
+        "fr": "chef-de-l-administration-avec-de-bonnes-competences-en-italien-a-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3027,7 +3130,7 @@
       "url": "https://asanti.ch/job/leiterin-administration-mit-guten-italienischkenntnissen-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.313Z",
+      "crawledAt": "2026-12-25T10:51:49.341Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3044,22 +3147,25 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/leiterin-administration-mit-guten-italienischkenntnissen-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch"
         ],
         "en": [
-          "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch"
+          "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch",
+          "head-of-administration-with-good-italian-skills-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch"
+          "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch",
+          "chef-de-l-administration-avec-de-bonnes-competences-en-italien-a-100-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
-        "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch"
+        "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch",
+        "head-of-administration-with-good-italian-skills-100-asanti-ag-8000-zurich",
+        "chef-de-l-administration-avec-de-bonnes-competences-en-italien-a-100-asanti-ag-8000-zurich"
       ],
       "salaryMin": 101500,
       "salaryMax": 152000,
@@ -3077,7 +3183,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.313Z",
+      "validThrough": "2027-01-24T10:51:49.341Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T16:43:21.250Z"
     },
@@ -3087,8 +3193,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch",
         "it": "sachbearbeiter-in-vendita-servizio-interno-de-fr-80-100-asanti-ag-zurich",
-        "en": "internal-sales-administrator-de-fr-80-100-asanti-ag-8000-zurich",
-        "fr": "gestionnaire-administratif-administrative-des-ventes-internes-de-fr-80-100-asanti-ag-8000-zurich"
+        "en": "internal-sales-administrator-de-fr-80-100-asanti-ag-zurich",
+        "fr": "gestionnaire-administratif-administrative-des-ventes-internes-de-fr-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3112,7 +3218,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-verkauf-innendienst-de-fr-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.312Z",
+      "crawledAt": "2026-12-25T10:51:49.339Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3129,22 +3235,25 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-verkauf-innendienst-de-fr-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch"
         ],
         "en": [
-          "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch",
+          "internal-sales-administrator-de-fr-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch",
+          "gestionnaire-administratif-administrative-des-ventes-internes-de-fr-80-100-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch"
+        "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch",
+        "internal-sales-administrator-de-fr-80-100-asanti-ag-8000-zurich",
+        "gestionnaire-administratif-administrative-des-ventes-internes-de-fr-80-100-asanti-ag-8000-zurich"
       ],
       "salaryMin": 84000,
       "salaryMax": 131000,
@@ -3162,18 +3271,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.312Z",
+      "validThrough": "2027-01-24T10:51:49.339Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.312Z"
     },
     {
       "id": "asanti-ch-fdf150972dfb",
-      "slug": "addetto-a-al-servizio-vendite-interno-80-100-asanti-ag-8000-zurich",
+      "slug": "addetto-a-al-servizio-vendite-interno-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch",
-        "it": "addetto-a-al-servizio-vendite-interno-80-100-asanti-ag-8000-zurich",
-        "en": "internal-sales-administrator-80-100-asanti-ag-8000-zurich",
-        "fr": "gestionnaire-du-service-commercial-interne-80-100-asanti-ag-8000-zurich"
+        "it": "addetto-a-al-servizio-vendite-interno-80-100-asanti-ag-zurich",
+        "en": "internal-sales-administrator-80-100-asanti-ag-zurich",
+        "fr": "gestionnaire-du-service-commercial-interne-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3197,7 +3306,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-verkaufsinnendienst-80-100-2-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.312Z",
+      "crawledAt": "2026-12-25T10:51:49.340Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3214,9 +3323,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-verkaufsinnendienst-80-100-2-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -3233,29 +3341,38 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.312Z",
+      "validThrough": "2027-01-24T10:51:49.340Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.312Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch",
+          "addetto-a-al-servizio-vendite-interno-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch",
+          "internal-sales-administrator-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch",
+          "gestionnaire-du-service-commercial-interne-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch",
+        "addetto-a-al-servizio-vendite-interno-80-100-asanti-ag-8000-zurich",
+        "internal-sales-administrator-80-100-asanti-ag-8000-zurich",
+        "gestionnaire-du-service-commercial-interne-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-eaf902866aee",
-      "slug": "stagista-di-vendita-impiegata-con-esperienza-esportativa-80-100-asanti-ag-8000-zurich",
+      "slug": "stagista-di-vendita-impiegata-con-esperienza-esportativa-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch",
-        "it": "stagista-di-vendita-impiegata-con-esperienza-esportativa-80-100-asanti-ag-8000-zurich",
-        "en": "clerk-sales-intern-with-80-100-export-experience-asanti-ag-8000-zurich",
-        "fr": "stagiaire-commercial-commercial-avec-80-a-100-d-experience-a-l-export-asanti-ag-8000-zurich"
+        "it": "stagista-di-vendita-impiegata-con-esperienza-esportativa-80-100-asanti-ag-zurich",
+        "en": "clerk-sales-intern-with-80-100-export-experience-asanti-ag-zurich",
+        "fr": "stagiaire-commercial-commercial-avec-80-a-100-d-experience-a-l-export-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3279,7 +3396,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-verkaufsinnendienst-mit-exporterfahrung-80-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.312Z",
+      "crawledAt": "2026-12-25T10:51:49.340Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3296,39 +3413,47 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-verkaufsinnendienst-mit-exporterfahrung-80-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 84000,
-      "salaryMax": 131000,
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
+      "salaryMin": 64500,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 131000,
+          "minValue": 64500,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.312Z",
+      "validThrough": "2027-01-24T10:51:49.340Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-07T21:41:12.628Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch",
+          "stagista-di-vendita-impiegata-con-esperienza-esportativa-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch",
+          "clerk-sales-intern-with-80-100-export-experience-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch",
+          "stagiaire-commercial-commercial-avec-80-a-100-d-experience-a-l-export-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch",
+        "stagista-di-vendita-impiegata-con-esperienza-esportativa-80-100-asanti-ag-8000-zurich",
+        "clerk-sales-intern-with-80-100-export-experience-asanti-ag-8000-zurich",
+        "stagiaire-commercial-commercial-avec-80-a-100-d-experience-a-l-export-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-d91793d0dcc6",
@@ -3336,8 +3461,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch",
         "it": "collaboratore-trice-in-datenerfassung-inkl-logistik-kommissionierung-100-asanti-ag-lenzburg",
-        "en": "data-collection-employee-incl-logistics-order-picking-100-asanti-ag-5600-lenzburg",
-        "fr": "employe-e-charge-e-de-la-saisie-des-donnees-y-compris-la-logistique-la-preparation-des-commandes-100-asanti-ag-5600"
+        "en": "data-collection-employee-incl-logistics-order-picking-100-asanti-ag-lenzburg",
+        "fr": "employe-e-charge-e-de-la-saisie-des-donnees-y-compris-la-logistique-la-preparation-des-commandes-100-asanti-ag-lenzburg"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3361,7 +3486,7 @@
       "url": "https://asanti.ch/job/mitarbeiterin-datenerfassung-inkl-logistik-kommissionierung-100stik-kommissionierung-100nierung-100-2-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.311Z",
+      "crawledAt": "2026-12-25T10:51:49.339Z",
       "addressLocality": "Lenzburg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3378,22 +3503,25 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/mitarbeiterin-datenerfassung-inkl-logistik-kommissionierung-100stik-kommissionierung-100nierung-100-2-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch"
         ],
         "en": [
-          "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch"
+          "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch",
+          "data-collection-employee-incl-logistics-order-picking-100-asanti-ag-5600-lenzburg"
         ],
         "fr": [
-          "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch"
+          "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch",
+          "employe-e-charge-e-de-la-saisie-des-donnees-y-compris-la-logistique-la-preparation-des-commandes-100-asanti-ag-5600"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch"
+        "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch",
+        "data-collection-employee-incl-logistics-order-picking-100-asanti-ag-5600-lenzburg",
+        "employe-e-charge-e-de-la-saisie-des-donnees-y-compris-la-logistique-la-preparation-des-commandes-100-asanti-ag-5600"
       ],
       "salaryMin": 62500,
       "salaryMax": 93500,
@@ -3411,7 +3539,7 @@
       "postalCode": "5600",
       "streetAddress": "Lenzburg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.311Z",
+      "validThrough": "2027-01-24T10:51:49.339Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.311Z"
     },
@@ -3421,8 +3549,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch",
         "it": "collaboratore-trice-in-logistik-kommissionierung-100-asanti-ag-lenzburg",
-        "en": "logistics-order-picking-employee-100-asanti-ag-5600-lenzburg",
-        "fr": "employe-e-logistique-preparation-des-commandes-100-asanti-ag-5600-lenzburg"
+        "en": "logistics-order-picking-employee-100-asanti-ag-lenzburg",
+        "fr": "employe-e-logistique-preparation-des-commandes-100-asanti-ag-lenzburg"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3446,7 +3574,7 @@
       "url": "https://asanti.ch/job/mitarbeiterin-logistik-kommissionierung-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.311Z",
+      "crawledAt": "2026-12-25T10:51:49.339Z",
       "addressLocality": "Lenzburg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3463,22 +3591,25 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/mitarbeiterin-logistik-kommissionierung-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch"
         ],
         "en": [
-          "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch"
+          "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch",
+          "logistics-order-picking-employee-100-asanti-ag-5600-lenzburg"
         ],
         "fr": [
-          "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch"
+          "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch",
+          "employe-e-logistique-preparation-des-commandes-100-asanti-ag-5600-lenzburg"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch"
+        "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch",
+        "logistics-order-picking-employee-100-asanti-ag-5600-lenzburg",
+        "employe-e-logistique-preparation-des-commandes-100-asanti-ag-5600-lenzburg"
       ],
       "salaryMin": 62500,
       "salaryMax": 93500,
@@ -3496,16 +3627,16 @@
       "postalCode": "5600",
       "streetAddress": "Lenzburg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.311Z",
+      "validThrough": "2027-01-24T10:51:49.339Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.311Z"
     },
     {
       "id": "asanti-ch-86cf5e363e2f",
-      "slug": "autista-notturno-ce-m-f-100-asanti-ag-8105-regensdorf",
+      "slug": "autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
       "slugByLocale": {
         "de": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
-        "it": "autista-notturno-ce-m-f-100-asanti-ag-8105-regensdorf",
+        "it": "autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
         "en": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
         "fr": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
       },
@@ -3531,7 +3662,7 @@
       "url": "https://asanti.ch/job/nachtchauffeur-ce-m-w-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.310Z",
+      "crawledAt": "2026-12-25T10:51:49.338Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3548,9 +3679,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/nachtchauffeur-ce-m-w-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -3570,21 +3699,26 @@
       "postalCode": "8105",
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:38:07.310Z",
+      "validThrough": "2027-02-03T10:51:49.338Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-03T09:33:59.320Z",
       "previousSlugsByLocale": {
         "it": [
-          "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
+          "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
+          "autista-notturno-ce-m-f-100-asanti-ag-8105-regensdorf"
         ]
-      }
+      },
+      "previousSlugs": [
+        "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
+        "autista-notturno-ce-m-f-100-asanti-ag-8105-regensdorf"
+      ]
     },
     {
       "id": "asanti-ch-d0946d085598",
-      "slug": "coordinatore-della-logistica-della-catena-di-approvvigionamento-al-100-asanti-ag-8000-zurich",
+      "slug": "coordinatore-della-logistica-della-catena-di-approvvigionamento-al-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
-        "it": "coordinatore-della-logistica-della-catena-di-approvvigionamento-al-100-asanti-ag-8000-zurich",
+        "it": "coordinatore-della-logistica-della-catena-di-approvvigionamento-al-100-asanti-ag-zurich",
         "en": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
         "fr": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch"
       },
@@ -3610,7 +3744,7 @@
       "url": "https://asanti.ch/job/koordinatorin-logistik-supply-chain-100-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.310Z",
+      "crawledAt": "2026-12-25T10:51:49.338Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3627,9 +3761,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/koordinatorin-logistik-supply-chain-100-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -3646,22 +3779,27 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:38:07.310Z",
+      "validThrough": "2027-01-24T10:51:49.338Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T01:11:04.056Z",
       "previousSlugsByLocale": {
         "it": [
-          "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch"
+          "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
+          "coordinatore-della-logistica-della-catena-di-approvvigionamento-al-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
+        "coordinatore-della-logistica-della-catena-di-approvvigionamento-al-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-277331741374",
       "slug": "kaufmannische-immobilienbewirtschafter-in-80-100-alle-asanti-ag-8000-raum-zurich-und-aargau",
       "slugByLocale": {
-        "de": "kaufmannische-immobilienbewirtschafter-in-80-100-alle-8000-raum-zurich-und-aargau-asanti",
         "it": "kaufmannische-immobilienbewirtschafter-in-80-100-alle-asanti-ag-8000-raum-zurich-und-aargau",
         "en": "commercial-property-manager-80-100-all-asanti-ag-8000-raum-zurich-und-aargau",
+        "de": "kaufmannische-immobilienbewirtschafter-in-80-100-alle-8000-raum-zurich-und-aargau-asanti",
         "fr": "gestionnaire-commercial-e-de-biens-immobiliers-80-100-tous-asanti-ag-8000-raum-zurich-und-aargau"
       },
       "company": "Asanti AG",
@@ -3686,7 +3824,7 @@
       "url": "https://asanti.ch/job/kaufmaennische-immobilienbewirtschafter-in-alle-80-100-4/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.309Z",
+      "crawledAt": "2026-12-25T10:51:49.337Z",
       "addressLocality": "8000 Raum Zürich und Aargau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3703,9 +3841,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/kaufmaennische-immobilienbewirtschafter-in-alle-80-100-4/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -3739,7 +3876,7 @@
       "postalCode": "8000",
       "streetAddress": "8000 Raum Zürich und Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:38:07.309Z",
+      "validThrough": "2027-02-10T10:51:49.337Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.309Z"
     },
@@ -3747,9 +3884,9 @@
       "id": "asanti-ch-f225bf4e9419",
       "slug": "collaboratore-trice-in-der-immobilienbewirtschaftung-100-alle-asanti-ag-8000-raum-zurich-und-aargau",
       "slugByLocale": {
-        "de": "mitarbeiter-in-in-der-immobilienbewirtschaftung-100-alle-8000-raum-zurich-und-aargau",
         "it": "collaboratore-trice-in-der-immobilienbewirtschaftung-100-alle-asanti-ag-8000-raum-zurich-und-aargau",
         "en": "property-management-employee-100-all-asanti-ag-8000-raum-zurich-und-aargau",
+        "de": "mitarbeiter-in-in-der-immobilienbewirtschaftung-100-alle-8000-raum-zurich-und-aargau",
         "fr": "collaborateur-collaboratrice-dans-la-gestion-immobiliere-100-tous-asanti-ag-8000-raum-zurich-und-aargau"
       },
       "company": "Asanti AG",
@@ -3774,7 +3911,7 @@
       "url": "https://asanti.ch/job/mitarbeiterin-in-der-immobilienbewirtschaftung/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.308Z",
+      "crawledAt": "2026-12-25T10:51:49.336Z",
       "addressLocality": "8000 Raum Zürich und Aargau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3791,9 +3928,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/mitarbeiterin-in-der-immobilienbewirtschaftung/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-in-der-immobilienbewirtschaftung-100-alle-8000-raum-zurich-und-aargau"
@@ -3824,7 +3960,7 @@
       "postalCode": "8000",
       "streetAddress": "8000 Raum Zürich und Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:38:07.308Z",
+      "validThrough": "2027-02-11T10:51:49.336Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.308Z"
     },
@@ -3859,7 +3995,7 @@
       "url": "https://asanti.ch/job/technisch-versierter-kaufm-mitarbeiterin-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.308Z",
+      "crawledAt": "2026-12-25T10:51:49.337Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3876,9 +4012,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/technisch-versierter-kaufm-mitarbeiterin-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -3906,18 +4041,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:38:07.308Z",
+      "validThrough": "2027-02-10T10:51:49.337Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T09:36:16.836Z"
     },
     {
       "id": "asanti-ch-1f1a43fa1e1c",
-      "slug": "specialista-payroll-80-100-tutti-asanti-ag-8000-raum-zurich",
+      "slug": "specialista-payroll-80-100-tutti-asanti-ag-zurich",
       "slugByLocale": {
         "de": "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch",
-        "it": "specialista-payroll-80-100-tutti-asanti-ag-8000-raum-zurich",
-        "en": "specialist-payroll-80-100-all-asanti-ag-8000-raum-zurich",
-        "fr": "remuneration-des-specialistes-80-100-tous-asanti-ag-8000-raum-zurich"
+        "it": "specialista-payroll-80-100-tutti-asanti-ag-zurich",
+        "en": "specialist-payroll-80-100-all-asanti-ag-zurich",
+        "fr": "remuneration-des-specialistes-80-100-tous-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3941,7 +4076,7 @@
       "url": "https://asanti.ch/job/spezialist-in-payroll/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.307Z",
+      "crawledAt": "2026-12-25T10:51:49.335Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3958,31 +4093,36 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/spezialist-in-payroll/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "classifierHints": {
         "crossBorder": "unfit"
       },
       "previousSlugsByLocale": {
         "it": [
           "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch",
-          "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch"
+          "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch",
+          "specialista-payroll-80-100-tutti-asanti-ag-8000-raum-zurich"
         ],
         "en": [
           "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch",
-          "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch"
+          "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch",
+          "specialist-payroll-80-100-all-asanti-ag-8000-raum-zurich"
         ],
         "de": [
           "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch"
         ],
         "fr": [
           "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch",
-          "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch"
+          "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch",
+          "remuneration-des-specialistes-80-100-tous-asanti-ag-8000-raum-zurich"
         ]
       },
       "previousSlugs": [
-        "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch"
+        "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch",
+        "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch",
+        "specialista-payroll-80-100-tutti-asanti-ag-8000-raum-zurich",
+        "specialist-payroll-80-100-all-asanti-ag-8000-raum-zurich",
+        "remuneration-des-specialistes-80-100-tous-asanti-ag-8000-raum-zurich"
       ],
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -4000,7 +4140,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:38:07.307Z",
+      "validThrough": "2027-02-11T10:51:49.335Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.307Z"
     },
@@ -4035,7 +4175,7 @@
       "url": "https://asanti.ch/job/export-spezialistin-sales-administration-mehrsprachig-100-alle/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.306Z",
+      "crawledAt": "2026-12-25T10:51:49.334Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4102,15 +4242,15 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:38:07.306Z",
+      "validThrough": "2027-02-22T10:51:49.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-9bd3f3212b77",
-      "slug": "polivalente-d-ufficio-assistente-commerciale-tecnico-al-100-tutti-asanti-ag-8953-bezirk-dietikon",
+      "slug": "polivalente-d-ufficio-assistente-commerciale-tecnico-al-100-tutti-asanti-ag-dietikon",
       "slugByLocale": {
         "de": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
-        "it": "polivalente-d-ufficio-assistente-commerciale-tecnico-al-100-tutti-asanti-ag-8953-bezirk-dietikon",
+        "it": "polivalente-d-ufficio-assistente-commerciale-tecnico-al-100-tutti-asanti-ag-dietikon",
         "en": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
         "fr": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch"
       },
@@ -4136,7 +4276,7 @@
       "url": "https://asanti.ch/job/buero-allrounderin-techn-verkaufsinnendienst-100-alle/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.305Z",
+      "crawledAt": "2026-12-25T10:51:49.334Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4153,9 +4293,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/buero-allrounderin-techn-verkaufsinnendienst-100-alle/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -4172,14 +4311,19 @@
       "postalCode": "8953",
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:38:07.305Z",
+      "validThrough": "2027-02-22T10:51:49.334Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T01:11:04.053Z",
       "previousSlugsByLocale": {
         "it": [
-          "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch"
+          "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
+          "polivalente-d-ufficio-assistente-commerciale-tecnico-al-100-tutti-asanti-ag-8953-bezirk-dietikon"
         ]
-      }
+      },
+      "previousSlugs": [
+        "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
+        "polivalente-d-ufficio-assistente-commerciale-tecnico-al-100-tutti-asanti-ag-8953-bezirk-dietikon"
+      ]
     },
     {
       "id": "asanti-ch-8e673da7466f",
@@ -4187,8 +4331,8 @@
       "slugByLocale": {
         "de": "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
         "it": "immobilienbewirtschafter-in-80-100-alle-asanti-ag-zurich",
-        "en": "property-manager-80-100-all-asanti-ag-8000-zurich-und-umgebung",
-        "fr": "gestionnaire-immobilier-80-100-tout-asanti-ag-8000-zurich-und-umgebung"
+        "en": "property-manager-80-100-all-asanti-ag-zurich",
+        "fr": "gestionnaire-immobilier-80-100-tout-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4212,7 +4356,7 @@
       "url": "https://asanti.ch/job/immobilienbewirtschafterin-alle-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.304Z",
+      "crawledAt": "2026-12-25T10:51:49.333Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4229,9 +4373,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/immobilienbewirtschafterin-alle-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -4240,14 +4383,18 @@
           "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
         ],
         "en": [
-          "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+          "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
+          "property-manager-80-100-all-asanti-ag-8000-zurich-und-umgebung"
         ],
         "fr": [
-          "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+          "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
+          "gestionnaire-immobilier-80-100-tout-asanti-ag-8000-zurich-und-umgebung"
         ]
       },
       "previousSlugs": [
-        "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+        "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
+        "property-manager-80-100-all-asanti-ag-8000-zurich-und-umgebung",
+        "gestionnaire-immobilier-80-100-tout-asanti-ag-8000-zurich-und-umgebung"
       ],
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -4265,7 +4412,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:38:07.304Z",
+      "validThrough": "2027-03-01T10:51:49.333Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-20T21:52:03.522Z"
     },
@@ -4300,7 +4447,7 @@
       "url": "https://asanti.ch/job/betreuerin-privatkunden-100-bankenbereich/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.303Z",
+      "crawledAt": "2026-12-25T10:51:49.331Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4318,6 +4465,9 @@
       "applyUrl": "https://asanti.ch/job/betreuerin-privatkunden-100-bankenbereich/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "betreuer-in-privatkunden-100-bankenbereich-5400-baden-asanti-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "betreuer-in-privatkunden-100-bankenbereich-5400-baden-asanti-ch-ch"
@@ -4329,9 +4479,6 @@
           "betreuer-in-privatkunden-100-bankenbereich-5400-baden-asanti-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "betreuer-in-privatkunden-100-bankenbereich-5400-baden-asanti-ch-ch"
-      ],
       "firstSeenAt": "2026-12-24T11:06:22.128Z",
       "salaryMin": 87000,
       "salaryMax": 184500,
@@ -4349,7 +4496,7 @@
       "postalCode": "5400",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.303Z",
+      "validThrough": "2027-03-21T10:51:49.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4358,8 +4505,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
         "it": "sachbearbeiter-in-administration-100-alle-asanti-ag-zurich",
-        "en": "administrative-officer-100-all-asanti-ag-8000-zurich-und-umgebung",
-        "fr": "responsable-administratif-a-100-tout-asanti-ag-8000-zurich-und-umgebung"
+        "en": "administrative-officer-100-all-asanti-ag-zurich",
+        "fr": "responsable-administratif-a-100-tout-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4383,7 +4530,7 @@
       "url": "https://asanti.ch/job/sachbearbeiter-in-administration-100-alle/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.303Z",
+      "crawledAt": "2026-12-25T10:51:49.332Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4400,9 +4547,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiter-in-administration-100-alle/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -4411,14 +4557,18 @@
           "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
         ],
         "en": [
-          "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+          "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
+          "administrative-officer-100-all-asanti-ag-8000-zurich-und-umgebung"
         ],
         "fr": [
-          "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+          "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
+          "responsable-administratif-a-100-tout-asanti-ag-8000-zurich-und-umgebung"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+        "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
+        "administrative-officer-100-all-asanti-ag-8000-zurich-und-umgebung",
+        "responsable-administratif-a-100-tout-asanti-ag-8000-zurich-und-umgebung"
       ],
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -4436,18 +4586,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:38:07.303Z",
+      "validThrough": "2027-03-03T10:51:49.332Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-06T21:35:59.564Z"
     },
     {
       "id": "asanti-ch-c9484f7f316d",
-      "slug": "affitto-di-impiegato-100-banca-asanti-ag-8000-zurich",
+      "slug": "affitto-di-impiegato-100-banca-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "affitto-di-impiegato-100-banca-asanti-ag-8000-zurich",
-        "en": "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch",
-        "fr": "clerk-leasing-100-banque-asanti-ag-8000-zurich"
+        "it": "affitto-di-impiegato-100-banca-asanti-ag-zurich",
+        "en": "clerk-leasing-100-bank-asanti-ag-zurich",
+        "fr": "clerk-leasing-100-banque-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4471,7 +4621,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-leasing-100-bank/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.302Z",
+      "crawledAt": "2026-12-25T10:51:49.331Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4488,9 +4638,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-leasing-100-bank/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -4507,17 +4656,27 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.302Z",
+      "validThrough": "2027-03-21T10:51:49.331Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.302Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch",
+          "affitto-di-impiegato-100-banca-asanti-ag-8000-zurich"
         ],
         "fr": [
+          "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch",
+          "clerk-leasing-100-banque-asanti-ag-8000-zurich"
+        ],
+        "en": [
           "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch",
+        "affitto-di-impiegato-100-banca-asanti-ag-8000-zurich",
+        "clerk-leasing-100-banque-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-226792fba9ce",
@@ -4525,8 +4684,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch",
         "it": "sachbearbeiter-in-administration-100-befristet-bank-asanti-ag-zurich",
-        "en": "administration-clerk-100-fixed-term-bank-asanti-ag-8000-zurich",
-        "fr": "gestionnaire-administratif-administrative-100-cdd-banque-asanti-ag-8000-zurich"
+        "en": "administration-clerk-100-fixed-term-bank-asanti-ag-zurich",
+        "fr": "gestionnaire-administratif-administrative-100-cdd-banque-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4550,7 +4709,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-administration-100-befristet-bank/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.300Z",
+      "crawledAt": "2026-12-25T10:51:49.330Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4567,22 +4726,25 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-administration-100-befristet-bank/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch"
         ],
         "en": [
-          "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch",
+          "administration-clerk-100-fixed-term-bank-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch",
+          "gestionnaire-administratif-administrative-100-cdd-banque-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch"
+        "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch",
+        "administration-clerk-100-fixed-term-bank-asanti-ag-8000-zurich",
+        "gestionnaire-administratif-administrative-100-cdd-banque-asanti-ag-8000-zurich"
       ],
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -4600,7 +4762,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.300Z",
+      "validThrough": "2027-03-21T10:51:49.330Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.300Z"
     },
@@ -4635,7 +4797,7 @@
       "url": "https://asanti.ch/job/betreuerin-privatkunden-80-100-bank/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.300Z",
+      "crawledAt": "2026-12-25T10:51:49.330Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4690,7 +4852,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.300Z",
+      "validThrough": "2027-03-21T10:51:49.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4724,7 +4886,7 @@
       "url": "https://asanti.ch/job/kaufmaennischer-allrounderin-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.300Z",
+      "crawledAt": "2026-12-25T10:51:49.330Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4773,7 +4935,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.300Z",
+      "validThrough": "2027-03-21T10:51:49.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4782,8 +4944,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch",
         "it": "sachbearbeiter-in-mutationen-100-befristet-bank-asanti-ag-zurich",
-        "en": "amendments-clerk-100-fixed-term-bank-asanti-ag-8000-zurich",
-        "fr": "gestionnaire-des-mutations-100-cdd-banque-asanti-ag-8000-zurich"
+        "en": "amendments-clerk-100-fixed-term-bank-asanti-ag-zurich",
+        "fr": "gestionnaire-des-mutations-100-cdd-banque-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4807,7 +4969,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-mutationen-100-befristet-bank/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.299Z",
+      "crawledAt": "2026-12-25T10:51:49.329Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4824,22 +4986,25 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-mutationen-100-befristet-bank/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch"
         ],
         "en": [
-          "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch",
+          "amendments-clerk-100-fixed-term-bank-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch",
+          "gestionnaire-des-mutations-100-cdd-banque-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch"
+        "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch",
+        "amendments-clerk-100-fixed-term-bank-asanti-ag-8000-zurich",
+        "gestionnaire-des-mutations-100-cdd-banque-asanti-ag-8000-zurich"
       ],
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -4857,18 +5022,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.299Z",
+      "validThrough": "2027-03-21T10:51:49.329Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.299Z"
     },
     {
       "id": "asanti-ch-51e5d5bf46cd",
-      "slug": "addetto-a-amministrativo-a-per-gli-uffici-80-100-asanti-ag-8000-zurich",
+      "slug": "addetto-a-amministrativo-a-per-gli-uffici-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch",
-        "it": "addetto-a-amministrativo-a-per-gli-uffici-80-100-asanti-ag-8000-zurich",
-        "en": "administrative-clerk-for-public-authorities-80-100-asanti-ag-8000-zurich",
-        "fr": "gestionnaire-administratif-administrative-pour-les-administrations-80-100-asanti-ag-8000-zurich"
+        "it": "addetto-a-amministrativo-a-per-gli-uffici-80-100-asanti-ag-zurich",
+        "en": "administrative-clerk-for-public-authorities-80-100-asanti-ag-zurich",
+        "fr": "gestionnaire-administratif-administrative-pour-les-administrations-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4892,7 +5057,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-aemter-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.299Z",
+      "crawledAt": "2026-12-25T10:51:49.329Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4909,9 +5074,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-aemter-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -4928,29 +5092,38 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.299Z",
+      "validThrough": "2027-03-21T10:51:49.329Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.299Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch",
+          "addetto-a-amministrativo-a-per-gli-uffici-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch",
+          "administrative-clerk-for-public-authorities-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch",
+          "gestionnaire-administratif-administrative-pour-les-administrations-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch",
+        "addetto-a-amministrativo-a-per-gli-uffici-80-100-asanti-ag-8000-zurich",
+        "administrative-clerk-for-public-authorities-80-100-asanti-ag-8000-zurich",
+        "gestionnaire-administratif-administrative-pour-les-administrations-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-2e8107f33815",
-      "slug": "addetto-a-alle-operazioni-al-traffico-di-pagamento-80-100-asanti-ag-8000-zurich",
+      "slug": "addetto-a-alle-operazioni-al-traffico-di-pagamento-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch",
-        "it": "addetto-a-alle-operazioni-al-traffico-di-pagamento-80-100-asanti-ag-8000-zurich",
-        "en": "payment-transactions-traffic-administrator-80-100-asanti-ag-8000-zurich",
-        "fr": "gestionnaire-des-operations-mouvements-de-paiement-80-100-asanti-ag-8000-zurich"
+        "it": "addetto-a-alle-operazioni-al-traffico-di-pagamento-80-100-asanti-ag-zurich",
+        "en": "payment-transactions-traffic-administrator-80-100-asanti-ag-zurich",
+        "fr": "gestionnaire-des-operations-mouvements-de-paiement-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4974,7 +5147,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-zahlungstransaktionen-verkehr-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.298Z",
+      "crawledAt": "2026-12-25T10:51:49.328Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4991,9 +5164,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-zahlungstransaktionen-verkehr-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -5010,29 +5182,38 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.298Z",
+      "validThrough": "2027-03-21T10:51:49.328Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.298Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch",
+          "addetto-a-alle-operazioni-al-traffico-di-pagamento-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch",
+          "payment-transactions-traffic-administrator-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch",
+          "gestionnaire-des-operations-mouvements-de-paiement-80-100-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch",
+        "addetto-a-alle-operazioni-al-traffico-di-pagamento-80-100-asanti-ag-8000-zurich",
+        "payment-transactions-traffic-administrator-80-100-asanti-ag-8000-zurich",
+        "gestionnaire-des-operations-mouvements-de-paiement-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-fb663d70df67",
-      "slug": "addetto-a-alle-aperture-di-conti-80-100-banca-asanti-ag-8000-zurich",
+      "slug": "addetto-a-alle-aperture-di-conti-80-100-banca-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "addetto-a-alle-aperture-di-conti-80-100-banca-asanti-ag-8000-zurich",
-        "en": "account-opening-administrator-80-100-bank-asanti-ag-8000-zurich",
-        "fr": "gestionnaire-des-ouvertures-de-compte-80-100-banque-asanti-ag-8000-zurich"
+        "it": "addetto-a-alle-aperture-di-conti-80-100-banca-asanti-ag-zurich",
+        "en": "account-opening-administrator-80-100-bank-asanti-ag-zurich",
+        "fr": "gestionnaire-des-ouvertures-de-compte-80-100-banque-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5056,7 +5237,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-kontoeroeffnungen-80-100-bank/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.298Z",
+      "crawledAt": "2026-12-25T10:51:49.329Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5073,9 +5254,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-kontoeroeffnungen-80-100-bank/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -5092,20 +5271,29 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.298Z",
+      "validThrough": "2027-03-21T10:51:49.329Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.298Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch",
+          "addetto-a-alle-aperture-di-conti-80-100-banca-asanti-ag-8000-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch",
+          "account-opening-administrator-80-100-bank-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch",
+          "gestionnaire-des-ouvertures-de-compte-80-100-banque-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch",
+        "addetto-a-alle-aperture-di-conti-80-100-banca-asanti-ag-8000-zurich",
+        "account-opening-administrator-80-100-bank-asanti-ag-8000-zurich",
+        "gestionnaire-des-ouvertures-de-compte-80-100-banque-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-457ef73b88da",
@@ -5113,8 +5301,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch",
         "it": "collaboratore-trice-in-front-kundenzone-100-bankenbereich-asanti-ag-zurich",
-        "en": "front-of-house-customer-area-employee-100-banking-sector-asanti-ag-8000-zurich",
-        "fr": "employe-e-front-office-zone-clientele-100-secteur-bancaire-asanti-ag-8000-zurich"
+        "en": "front-of-house-customer-area-employee-100-banking-sector-asanti-ag-zurich",
+        "fr": "employe-e-front-office-zone-clientele-100-secteur-bancaire-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5138,7 +5326,7 @@
       "url": "https://asanti.ch/job/mitarbeiterin-front-kundenzone-100-bankenbereich/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.297Z",
+      "crawledAt": "2026-12-25T10:51:49.328Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5155,22 +5343,25 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/mitarbeiterin-front-kundenzone-100-bankenbereich/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch"
         ],
         "en": [
-          "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch"
+          "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch",
+          "front-of-house-customer-area-employee-100-banking-sector-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch"
+          "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch",
+          "employe-e-front-office-zone-clientele-100-secteur-bancaire-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch"
+        "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch",
+        "front-of-house-customer-area-employee-100-banking-sector-asanti-ag-8000-zurich",
+        "employe-e-front-office-zone-clientele-100-secteur-bancaire-asanti-ag-8000-zurich"
       ],
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -5188,18 +5379,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.297Z",
+      "validThrough": "2027-03-21T10:51:49.328Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.297Z"
     },
     {
       "id": "asanti-ch-1be687c2bc59",
-      "slug": "addetto-a-amministrativo-a-80-100-nel-settore-finanziario-asanti-ag-8000-zurich",
+      "slug": "addetto-a-amministrativo-a-80-100-nel-settore-finanziario-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
-        "it": "addetto-a-amministrativo-a-80-100-nel-settore-finanziario-asanti-ag-8000-zurich",
-        "en": "administrative-clerk-80-100-in-the-financial-sector-asanti-ag-8000-zurich",
-        "fr": "collaborateur-collaboratrice-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-8000-zurich"
+        "it": "addetto-a-amministrativo-a-80-100-nel-settore-finanziario-asanti-ag-zurich",
+        "en": "administrative-clerk-80-100-in-the-financial-sector-asanti-ag-zurich",
+        "fr": "collaborateur-collaboratrice-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5223,7 +5414,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-administration-80-100-im-finanzsektor/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.297Z",
+      "crawledAt": "2026-12-25T10:51:49.328Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5240,9 +5431,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-administration-80-100-im-finanzsektor/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -5259,20 +5449,29 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.297Z",
+      "validThrough": "2027-03-21T10:51:49.328Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.297Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
+          "addetto-a-amministrativo-a-80-100-nel-settore-finanziario-asanti-ag-8000-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
+          "administrative-clerk-80-100-in-the-financial-sector-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
+          "collaborateur-collaboratrice-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
+        "addetto-a-amministrativo-a-80-100-nel-settore-finanziario-asanti-ag-8000-zurich",
+        "administrative-clerk-80-100-in-the-financial-sector-asanti-ag-8000-zurich",
+        "collaborateur-collaboratrice-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-2e9a0e49c000",
@@ -5305,7 +5504,7 @@
       "url": "https://asanti.ch/job/beraterin-privatkunden-80-100-bankenbereich/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.297Z",
+      "crawledAt": "2026-12-25T10:51:49.327Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5361,15 +5560,15 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:38:07.297Z",
+      "validThrough": "2027-03-08T10:51:49.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-37fae8f86a5d",
-      "slug": "addetto-a-risk-compliance-100-banca-asanti-ag-8000-zurich",
+      "slug": "addetto-a-risk-compliance-100-banca-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "addetto-a-risk-compliance-100-banca-asanti-ag-8000-zurich",
+        "it": "addetto-a-risk-compliance-100-banca-asanti-ag-zurich",
         "en": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
         "fr": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
       },
@@ -5395,7 +5594,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-risk-compliance-100-bank/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.296Z",
+      "crawledAt": "2026-12-25T10:51:49.326Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5412,9 +5611,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-risk-compliance-100-bank/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -5431,14 +5628,27 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.296Z",
+      "validThrough": "2027-03-21T10:51:49.326Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.296Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
+          "addetto-a-risk-compliance-100-banca-asanti-ag-8000-zurich"
+        ],
+        "en": [
+          "risk-compliance-administrator-100-bank-asanti-ag-zurich"
+        ],
+        "fr": [
+          "gestionnaire-risques-et-conformite-100-banque-asanti-ag-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "risk-compliance-administrator-100-bank-asanti-ag-zurich",
+        "gestionnaire-risques-et-conformite-100-banque-asanti-ag-zurich",
+        "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
+        "addetto-a-risk-compliance-100-banca-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-beba9368acac",
@@ -5447,7 +5657,7 @@
         "de": "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch",
         "it": "collaboratore-trice-in-it-service-100-asanti-ag-zurich",
         "en": "it-service-employee-100-asanti-ag-zurich",
-        "fr": "employe-du-service-informatique-a-100-asanti-ag-8000-zurich"
+        "fr": "employe-du-service-informatique-a-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5471,7 +5681,7 @@
       "url": "https://asanti.ch/job/mitarbeiterin-it-service-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.296Z",
+      "crawledAt": "2026-12-25T10:51:49.327Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5488,9 +5698,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/mitarbeiterin-it-service-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch"
@@ -5499,11 +5707,13 @@
           "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch"
         ],
         "fr": [
-          "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch"
+          "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch",
+          "employe-du-service-informatique-a-100-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch"
+        "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch",
+        "employe-du-service-informatique-a-100-asanti-ag-8000-zurich"
       ],
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -5521,18 +5731,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.296Z",
+      "validThrough": "2027-03-21T10:51:49.327Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:41:18.983Z"
     },
     {
       "id": "asanti-ch-7cc7febc5bb3",
-      "slug": "consulente-senior-per-la-clientela-privata-80-100-settore-bancario-asanti-ag-8000-zurich",
+      "slug": "consulente-senior-per-la-clientela-privata-80-100-settore-bancario-asanti-ag-zurich",
       "slugByLocale": {
         "de": "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch",
-        "it": "consulente-senior-per-la-clientela-privata-80-100-settore-bancario-asanti-ag-8000-zurich",
-        "en": "senior-private-client-adviser-80-100-banking-sector-asanti-ag-8000-zurich",
-        "fr": "conseiller-conseillere-clientele-privee-senior-80-100-secteur-bancaire-asanti-ag-8000-zurich"
+        "it": "consulente-senior-per-la-clientela-privata-80-100-settore-bancario-asanti-ag-zurich",
+        "en": "senior-private-client-adviser-80-100-banking-sector-asanti-ag-zurich",
+        "fr": "conseiller-conseillere-clientele-privee-senior-80-100-secteur-bancaire-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5556,7 +5766,7 @@
       "url": "https://asanti.ch/job/senior-privatkundenberaterin-80-100-bankenbereich/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.295Z",
+      "crawledAt": "2026-12-25T10:51:49.323Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5573,9 +5783,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/senior-privatkundenberaterin-80-100-bankenbereich/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 176500,
       "salaryMax": 375000,
       "salarySource": "estimated",
@@ -5592,20 +5801,29 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.295Z",
+      "validThrough": "2027-03-21T10:51:49.323Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.295Z",
       "previousSlugsByLocale": {
         "it": [
-          "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch"
+          "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch",
+          "consulente-senior-per-la-clientela-privata-80-100-settore-bancario-asanti-ag-8000-zurich"
         ],
         "en": [
-          "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch"
+          "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch",
+          "senior-private-client-adviser-80-100-banking-sector-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch"
+          "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch",
+          "conseiller-conseillere-clientele-privee-senior-80-100-secteur-bancaire-asanti-ag-8000-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch",
+        "consulente-senior-per-la-clientela-privata-80-100-settore-bancario-asanti-ag-8000-zurich",
+        "senior-private-client-adviser-80-100-banking-sector-asanti-ag-8000-zurich",
+        "conseiller-conseillere-clientele-privee-senior-80-100-secteur-bancaire-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-53ce39cf25e0",
@@ -5638,7 +5856,7 @@
       "url": "https://asanti.ch/job/verkaufsberaterin-schuhmode-80-100-stadt-zuerich/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.295Z",
+      "crawledAt": "2026-12-25T10:51:49.323Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5656,6 +5874,9 @@
       "applyUrl": "https://asanti.ch/job/verkaufsberaterin-schuhmode-80-100-stadt-zuerich/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "verkaufsberater-in-schuhmode-80-100-stadt-zurich-8000-zurich-asanti-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsberater-in-schuhmode-80-100-stadt-zurich-8000-zurich-asanti-ch-ch"
@@ -5667,9 +5888,6 @@
           "verkaufsberater-in-schuhmode-80-100-stadt-zurich-8000-zurich-asanti-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "verkaufsberater-in-schuhmode-80-100-stadt-zurich-8000-zurich-asanti-ch-ch"
-      ],
       "firstSeenAt": "2026-10-31T22:00:14.980Z",
       "salaryMin": 84000,
       "salaryMax": 131000,
@@ -5687,7 +5905,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.295Z",
+      "validThrough": "2027-03-21T10:51:49.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5696,8 +5914,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
         "it": "collaboratore-trice-in-administration-80-100-im-finanzsektor-asanti-ag-zurich",
-        "en": "administration-employee-80-100-in-the-financial-sector-asanti-ag-8000-zurich",
-        "fr": "employe-e-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-8000-zurich"
+        "en": "administration-employee-80-100-in-the-financial-sector-asanti-ag-zurich",
+        "fr": "employe-e-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5721,7 +5939,7 @@
       "url": "https://asanti.ch/job/mitarbeiterin-administration-80-100-im-finanzsektor/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.294Z",
+      "crawledAt": "2026-12-25T10:51:49.322Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5738,22 +5956,25 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/mitarbeiterin-administration-80-100-im-finanzsektor/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
         ],
         "en": [
-          "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+          "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
+          "administration-employee-80-100-in-the-financial-sector-asanti-ag-8000-zurich"
         ],
         "fr": [
-          "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+          "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
+          "employe-e-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+        "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
+        "administration-employee-80-100-in-the-financial-sector-asanti-ag-8000-zurich",
+        "employe-e-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-8000-zurich"
       ],
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -5771,18 +5992,18 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.294Z",
+      "validThrough": "2027-03-21T10:51:49.322Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.294Z"
     },
     {
       "id": "asanti-ch-fa1328a13ccd",
-      "slug": "sachbearbeiter-in-digital-banking-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-a-digital-banking-80-100-asanti-ag-zurich",
       "slugByLocale": {
+        "it": "addetto-a-digital-banking-80-100-asanti-ag-zurich",
+        "en": "digital-banking-administrator-80-100-asanti-ag-zurich",
         "de": "sachbearbeiter-in-digital-banking-80-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-digital-banking-80-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-digital-banking-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-digital-banking-80-100-8000-zurich-asanti-ch-ch"
+        "fr": "gestionnaire-digital-banking-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5806,7 +6027,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-digital-banking-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.291Z",
+      "crawledAt": "2026-12-25T10:51:49.322Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5823,9 +6044,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-digital-banking-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -5842,18 +6062,32 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.291Z",
+      "validThrough": "2027-03-21T10:51:49.322Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.291Z"
+      "firstSeenAt": "2026-12-24T22:38:07.291Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-digital-banking-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-digital-banking-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-digital-banking-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-digital-banking-80-100-8000-zurich-asanti-ch-ch"
+      ]
     },
     {
       "id": "asanti-ch-27a8d444661b",
-      "slug": "addetto-a-consumer-finance-100-banca-asanti-ag-8000-zurich",
+      "slug": "addetto-a-consumer-finance-100-banca-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "addetto-a-consumer-finance-100-banca-asanti-ag-8000-zurich",
-        "en": "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch",
-        "fr": "gestionnaire-consumer-finance-100-banque-asanti-ag-8000-zurich"
+        "it": "addetto-a-consumer-finance-100-banca-asanti-ag-zurich",
+        "en": "consumer-finance-administrator-100-bank-asanti-ag-zurich",
+        "fr": "gestionnaire-consumer-finance-100-banque-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5877,7 +6111,7 @@
       "url": "https://asanti.ch/job/sachbearbeiterin-consumer-finance-100-bank/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.291Z",
+      "crawledAt": "2026-12-25T10:51:49.322Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5894,9 +6128,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/sachbearbeiterin-consumer-finance-100-bank/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 106000,
       "salaryMax": 225000,
       "salarySource": "estimated",
@@ -5913,17 +6146,27 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.291Z",
+      "validThrough": "2027-03-21T10:51:49.322Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.291Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch",
+          "addetto-a-consumer-finance-100-banca-asanti-ag-8000-zurich"
         ],
         "fr": [
+          "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch",
+          "gestionnaire-consumer-finance-100-banque-asanti-ag-8000-zurich"
+        ],
+        "en": [
           "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch",
+        "addetto-a-consumer-finance-100-banca-asanti-ag-8000-zurich",
+        "gestionnaire-consumer-finance-100-banque-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-4e2798143e88",
@@ -5956,7 +6199,7 @@
       "url": "https://asanti.ch/job/lehrabgaengerinnen-fuer-kaufmaennische-taetigkeiten-80-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.290Z",
+      "crawledAt": "2026-12-25T10:51:49.320Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5973,9 +6216,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/lehrabgaengerinnen-fuer-kaufmaennische-taetigkeiten-80-100/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch"
@@ -5990,23 +6232,23 @@
       "previousSlugs": [
         "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch"
       ],
-      "salaryMin": 76000,
-      "salaryMax": 113500,
+      "salaryMin": 66000,
+      "salaryMax": 98500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 113500,
+          "minValue": 66000,
+          "maxValue": 98500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.290Z",
+      "validThrough": "2027-03-21T10:51:49.320Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-03T21:38:40.822Z"
     },
@@ -6014,9 +6256,9 @@
       "id": "asanti-ch-0654d69949f7",
       "slug": "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg",
       "slugByLocale": {
-        "de": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch",
         "it": "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg",
         "en": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch",
+        "de": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch",
         "fr": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch"
       },
       "company": "Asanti AG",
@@ -6041,7 +6283,7 @@
       "url": "https://asanti.ch/job/beraterin-privatkunden-80-100-bankenbereich-2/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.290Z",
+      "crawledAt": "2026-12-25T10:51:49.321Z",
       "addressLocality": "Brugg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6058,9 +6300,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/beraterin-privatkunden-80-100-bankenbereich-2/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 87000,
       "salaryMax": 184500,
       "salarySource": "estimated",
@@ -6077,14 +6318,17 @@
       "postalCode": "5200",
       "streetAddress": "Brugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.290Z",
+      "validThrough": "2027-03-21T10:51:49.321Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.290Z",
       "previousSlugsByLocale": {
         "it": [
           "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch"
+      ]
     },
     {
       "id": "asanti-ch-eb3dfd7e43d5",
@@ -6117,7 +6361,7 @@
       "url": "https://asanti.ch/job/plattenleger-m-w-d/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.289Z",
+      "crawledAt": "2026-12-25T10:51:49.320Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6177,7 +6421,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:38:07.289Z",
+      "validThrough": "2027-03-02T10:51:49.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6211,7 +6455,7 @@
       "url": "https://asanti.ch/job/lehrabgaenger-baunebengewerbe-efz-eba-m-w-d/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.288Z",
+      "crawledAt": "2026-12-25T10:51:49.319Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6229,6 +6473,9 @@
       "applyUrl": "https://asanti.ch/job/lehrabgaenger-baunebengewerbe-efz-eba-m-w-d/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch"
@@ -6240,9 +6487,6 @@
           "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch"
-      ],
       "firstSeenAt": "2026-12-23T23:32:25.130Z",
       "salaryMin": 58000,
       "salaryMax": 85000,
@@ -6260,7 +6504,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.288Z",
+      "validThrough": "2027-03-21T10:51:49.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6294,7 +6538,7 @@
       "url": "https://asanti.ch/job/fachmann-frau-fuer-sonnenschutz-und-storentechnik-efz/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.287Z",
+      "crawledAt": "2026-12-25T10:51:49.318Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6350,7 +6594,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.287Z",
+      "validThrough": "2027-03-21T10:51:49.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6359,8 +6603,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch",
         "it": "installatore-trice-elettrico-a-cfc-m-w-d-asanti-ag-adliswil",
-        "en": "electrical-installer-efz-m-f-d-asanti-ag-8134-adliswil",
-        "fr": "installateur-electrique-efz-h-f-d-asanti-ag-8134-adliswil"
+        "en": "electrical-installer-efz-m-f-d-asanti-ag-adliswil",
+        "fr": "installateur-electrique-efz-h-f-d-asanti-ag-adliswil"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -6384,7 +6628,7 @@
       "url": "https://asanti.ch/job/elektroinstallateur-efz-m-w-d-4/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.285Z",
+      "crawledAt": "2026-12-25T10:51:49.317Z",
       "addressLocality": "Adliswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6401,22 +6645,24 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/elektroinstallateur-efz-m-w-d-4/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch"
         ],
         "en": [
-          "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch"
+          "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch",
+          "electrical-installer-efz-m-f-d-asanti-ag-8134-adliswil"
         ],
         "fr": [
-          "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch"
+          "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch",
+          "installateur-electrique-efz-h-f-d-asanti-ag-8134-adliswil"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch"
+        "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch",
+        "electrical-installer-efz-m-f-d-asanti-ag-8134-adliswil",
+        "installateur-electrique-efz-h-f-d-asanti-ag-8134-adliswil"
       ],
       "salaryMin": 79000,
       "salaryMax": 116000,
@@ -6434,7 +6680,7 @@
       "postalCode": "8134",
       "streetAddress": "Adliswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.285Z",
+      "validThrough": "2027-03-21T10:51:49.317Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:38:07.285Z"
     },
@@ -6469,7 +6715,7 @@
       "url": "https://asanti.ch/job/mechanikpraktiker-eba-m-w-d/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.284Z",
+      "crawledAt": "2026-12-25T10:51:49.317Z",
       "addressLocality": "Bergdietikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6525,16 +6771,16 @@
       "postalCode": "8962",
       "streetAddress": "Bergdietikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.284Z",
+      "validThrough": "2027-03-22T10:51:49.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-fd3eabe339c2",
       "slug": "kranfuhrer-m-w-d-4127-birsfelden-asanti-ch-ch",
       "slugByLocale": {
-        "de": "kranfuhrer-m-w-d-asanti-ag-birsfelden",
         "it": "kranfuhrer-m-w-d-4127-birsfelden-asanti-ch-ch",
         "en": "kranfuhrer-m-w-d-4127-birsfelden-asanti-ch-ch",
+        "de": "kranfuhrer-m-w-d-asanti-ag-birsfelden",
         "fr": "kranfuhrer-m-w-d-4127-birsfelden-asanti-ch-ch"
       },
       "company": "Asanti AG",
@@ -6542,16 +6788,16 @@
       "companyDomain": "asanti.ch",
       "title": "Kranführer (m/w/d)",
       "titleByLocale": {
-        "de": "Kranführer (m/w/d)",
         "it": "Operatore di gru (m/f/d)",
         "en": "Crane operator (m/f/d)",
+        "de": "Kranführer (m/w/d)",
         "fr": "Opérateur de grue (h/f/d)"
       },
       "description": "J e t z t b e w e r b e n\nKranführer (m/w/d) 100%\nZur Verstärkung unseres Teams suchen wir einen zuverlässigen und motivierten Kranführer (m/w/d) .\nDeine Aufgaben\n- Bedienen und Führen von Krananlagen\n- Sicheres Be- und Entladen von Materialien\n- Transportieren und Positionieren von Lasten\n- Durchführung von Sicht- und Sicherheitskontrollen\n- Einhaltung der geltenden Sicherheitsvorschriften\n- Unterstützung des Teams bei allgemeinen Lager- und Logistikarbeiten\nDein Profil\n- Kranführerausweis\n- Berufserfahrung im Führen von Krananlagen von Vorteil\n- Verantwortungsbewusste und zuverlässige Arbeitsweise\n- Gute Kenntnisse der Sicherheitsvorschriften\n- Teamfähigkeit, Flexibilität und Belastbarkeit\n- Staplerausweis von Vorteil (wünschenswert)\nWir bieten\n- Eine abwechslungsreiche und verantwortungsvolle Tätigkeit\n- Ein motiviertes und kollegiales Team\n- Zeitgemässe Anstellungsbedingungen\n- Eine langfristige Einsatzmöglichkeit\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an yildirim@asanti.ch oder ruf uns unter 043 317 85 85 an.\nInteressiert?\nGerne beantworte ich Ihre Fragen zu dieser Stelle:\nCEM YILDIRIM\nPersonalberater\nLogistik/ Transport/ Handwerk\nTel. 043 317 85 85\nyildirim@asanti.ch\nLinkedin",
       "descriptionByLocale": {
-        "de": "J e t z t b e w e r b e n\nKranführer (m/w/d) 100%\nZur Verstärkung unseres Teams suchen wir einen zuverlässigen und motivierten Kranführer (m/w/d) .\nDeine Aufgaben\n- Bedienen und Führen von Krananlagen\n- Sicheres Be- und Entladen von Materialien\n- Transportieren und Positionieren von Lasten\n- Durchführung von Sicht- und Sicherheitskontrollen\n- Einhaltung der geltenden Sicherheitsvorschriften\n- Unterstützung des Teams bei allgemeinen Lager- und Logistikarbeiten\nDein Profil\n- Kranführerausweis\n- Berufserfahrung im Führen von Krananlagen von Vorteil\n- Verantwortungsbewusste und zuverlässige Arbeitsweise\n- Gute Kenntnisse der Sicherheitsvorschriften\n- Teamfähigkeit, Flexibilität und Belastbarkeit\n- Staplerausweis von Vorteil (wünschenswert)\nWir bieten\n- Eine abwechslungsreiche und verantwortungsvolle Tätigkeit\n- Ein motiviertes und kollegiales Team\n- Zeitgemässe Anstellungsbedingungen\n- Eine langfristige Einsatzmöglichkeit\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an yildirim@asanti.ch oder ruf uns unter 043 317 85 85 an.\nInteressiert?\nGerne beantworte ich Ihre Fragen zu dieser Stelle:\nCEM YILDIRIM\nPersonalberater\nLogistik/ Transport/ Handwerk\nTel. 043 317 85 85\nyildirim@asanti.ch\nLinkedin",
         "it": "J e t z t b e r b\nOperatore di gru (m/f/d) 100%\nPer rafforzare il nostro team, stiamo cercando un operatore di gru affidabile e motivato (m/f/d).\nI tuoi compiti\n- Funzionamento e funzionamento degli impianti di gru\n- Caricamento e scarico sicuro dei materiali\n- Trasporto e posizionamento dei carichi\n- Attuazione dei controlli visivi e di sicurezza\n- Rispetto delle regole di sicurezza applicabili\n- Sostenere il team nel lavoro di magazzino e logistica generale\nIl tuo profilo\n- Patente di guida Crane\n- Esperienza professionale nei sistemi di guida gru è vantaggioso\n- Metodi di lavoro responsabili e affidabili\n- Buona conoscenza delle norme di sicurezza\n- Lavoro di squadra, flessibilità e resilienza\n- Carrelli elevatori di vantaggio (desiderabile)\nOffriamo\n- Un'attività varia e responsabile\n- Un team motivato e collaborativo\n- Condizioni di lavoro attuali\n- Un'applicazione a lungo termine\nInteressante?\nAttendiamo con ansia la vostra applicazione! Invia i tuoi documenti a yildirim@asanti.ch o chiamaci al 043 317 85 85.\nInteressante?\nSono felice di rispondere alle vostre domande su questo post:\nCEM YILDIRIZZO\nConsulenti del personale\nLogistica / Trasporti / Artigianato\nTel. 043 317 85\nyildirim@asanti.ch\nIodio",
         "en": "J e t z t b e w e r b e n\nCrane operator (m/f/d) 100%\nTo strengthen our team, we are looking for a reliable and motivated crane operator (m/f/d).\nYour tasks\n- Operation and operation of crane installations\n- Safe loading and unloading of materials\n- Transport and positioning of loads\n- Implementation of visual and security checks\n- Compliance with applicable safety rules\n- Supporting the team in general warehousing and logistics work\nYour profile\n- Crane driver’s licence\n- Professional experience in driving crane systems is advantageous\n- Responsible and reliable working methods\n- Good knowledge of safety regulations\n- Teamwork, flexibility and resilience\n- Forklift pass of advantage (desirable)\nWe offer\n- A varied and responsible activity\n- A motivated and collaborative team\n- Current employment conditions\n- A long-term application\nInterested?\nWe look forward to your application! Send your documents to yildirim@asanti.ch or call us on 043 317 85 85.\nInterested?\nI am happy to answer your questions about this post:\nCEM YILDIRIM\nPersonnel consultants\nLogistics / Transport / Handicraft\nTel. 043 317 85 85\nyildirim@asanti.ch\nlindine",
+        "de": "J e t z t b e w e r b e n\nKranführer (m/w/d) 100%\nZur Verstärkung unseres Teams suchen wir einen zuverlässigen und motivierten Kranführer (m/w/d) .\nDeine Aufgaben\n- Bedienen und Führen von Krananlagen\n- Sicheres Be- und Entladen von Materialien\n- Transportieren und Positionieren von Lasten\n- Durchführung von Sicht- und Sicherheitskontrollen\n- Einhaltung der geltenden Sicherheitsvorschriften\n- Unterstützung des Teams bei allgemeinen Lager- und Logistikarbeiten\nDein Profil\n- Kranführerausweis\n- Berufserfahrung im Führen von Krananlagen von Vorteil\n- Verantwortungsbewusste und zuverlässige Arbeitsweise\n- Gute Kenntnisse der Sicherheitsvorschriften\n- Teamfähigkeit, Flexibilität und Belastbarkeit\n- Staplerausweis von Vorteil (wünschenswert)\nWir bieten\n- Eine abwechslungsreiche und verantwortungsvolle Tätigkeit\n- Ein motiviertes und kollegiales Team\n- Zeitgemässe Anstellungsbedingungen\n- Eine langfristige Einsatzmöglichkeit\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an yildirim@asanti.ch oder ruf uns unter 043 317 85 85 an.\nInteressiert?\nGerne beantworte ich Ihre Fragen zu dieser Stelle:\nCEM YILDIRIM\nPersonalberater\nLogistik/ Transport/ Handwerk\nTel. 043 317 85 85\nyildirim@asanti.ch\nLinkedin",
         "fr": "J e t z t b e w e r b e n\nOpérateur de grue (h/f/d) 100%\nPour renforcer notre équipe, nous recherchons un opérateur de grue fiable et motivé (h/f/d).\nVos tâches\n- Exploitation et exploitation des installations de grues\n- Chargement et déchargement sûrs des matériaux\n- Transport et positionnement des charges\n- Mise en œuvre des contrôles visuels et de sécurité\n- Respect des règles de sécurité applicables\n- Soutenir l'équipe dans les travaux d'entreposage et de logistique en général\nVotre profil\n- Permis de conduire de grue\n- Expérience professionnelle dans la conduite des systèmes de grues est avantageux\n- Méthodes de travail responsables et fiables\n- Bonne connaissance des règlements de sécurité\n- Travail d'équipe, flexibilité et résilience\n- Passage de chariot élévateur d'avantage (désirable)\nNous offrons\n- Une activité variée et responsable\n- Une équipe motivée et collaborative\n- Conditions d'emploi actuelles\n- Une application à long terme\nIntéressé?\nNous attendons avec impatience votre candidature! Envoyez vos documents à yildirim@asanti.ch ou appelez-nous au 043 317 85 85.\nIntéressé?\nJe suis heureux de répondre à vos questions sur ce billet:\nCEM YILDIRIM\nConseillers en personnel\nLogistique / Transport / Artisanat\nTél. 043 317 85 85\nyildirim@asanti.ch\nlindine"
       },
       "location": "4127 Birsfelden",
@@ -6559,7 +6805,7 @@
       "url": "https://asanti.ch/job/kranfuehrer-m-w-d/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.282Z",
+      "crawledAt": "2026-12-25T10:51:49.314Z",
       "addressLocality": "Birsfelden",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6576,17 +6822,16 @@
       "postingDateSource": "reported",
       "applyUrl": "https://asanti.ch/job/kranfuehrer-m-w-d/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "kranfuhrer-m-w-d-4127-birsfelden-asanti-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "de": [
           "kranfuhrer-m-w-d-4127-birsfelden-asanti-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "kranfuhrer-m-w-d-4127-birsfelden-asanti-ch-ch"
-      ],
+      "firstSeenAt": "2026-12-24T22:38:07.282Z",
       "salaryMin": 62500,
       "salaryMax": 93500,
       "salarySource": "estimated",
@@ -6603,9 +6848,8 @@
       "postalCode": "4127",
       "streetAddress": "Birsfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:38:07.282Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.282Z"
+      "validThrough": "2027-03-22T10:51:49.314Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-0b8e9fd065f3",
@@ -6638,7 +6882,7 @@
       "url": "https://asanti.ch/job/test-cem-2-3/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.277Z",
+      "crawledAt": "2026-12-25T10:51:49.312Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6691,7 +6935,7 @@
       "postalCode": "4133",
       "streetAddress": "Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:38:07.277Z",
+      "validThrough": "2027-03-22T10:51:49.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6725,7 +6969,7 @@
       "url": "https://asanti.ch/job/logistiker-efz-m-w-d-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:38:07.277Z",
+      "crawledAt": "2026-12-25T10:51:49.311Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6781,14 +7025,14 @@
       "postalCode": "8302",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:38:07.277Z",
+      "validThrough": "2027-01-26T10:51:49.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "asanti-ch-e0d0ccd60ca9",
-      "slug": "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach",
+      "slug": "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach-0bf78a38fe",
       "slugByLocale": {
-        "it": "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach",
+        "it": "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach-0bf78a38fe",
         "en": "domestic-dispatch-customer-service-employee-m-f-d-asanti-ag-bulach",
         "de": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
         "fr": "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-bulach"
@@ -6836,19 +7080,26 @@
       "previousSlugs": [
         "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
         "domestic-dispatch-customer-service-employee-m-f-d-asanti-ag-8180-bulach",
-        "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-8180-bulach"
+        "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-8180-bulach",
+        "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
+          "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
+          "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach"
         ],
         "en": [
+          "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach",
           "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
           "domestic-dispatch-customer-service-employee-m-f-d-asanti-ag-8180-bulach"
         ],
         "fr": [
+          "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach",
           "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
           "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-8180-bulach"
+        ],
+        "de": [
+          "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach"
         ]
       },
       "firstSeenAt": "2026-12-23T15:02:51.236Z",
@@ -6869,7 +7120,100 @@
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T22:38:07.275Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:51:49.372Z"
+    },
+    {
+      "id": "asanti-ch-09e3a65fe4ba",
+      "slug": "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach-b286026c19",
+      "slugByLocale": {
+        "de": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
+        "it": "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach-b286026c19",
+        "en": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
+        "fr": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
+      },
+      "company": "Asanti AG",
+      "companyKey": "asanti-ch",
+      "companyDomain": "asanti.ch",
+      "title": "Mitarbeiter/in Inland Disposition & Customer Service (m/w/d)",
+      "titleByLocale": {
+        "de": "Mitarbeiter/in Inland Disposition & Customer Service (m/w/d)",
+        "it": "Collaboratore/trice Inland Disposition & Servizio Clienti (m/w/d)",
+        "en": "Mitarbeiter/in Inland Disposition & Customer Service (m/w/d)",
+        "fr": "Mitarbeiter/in Inland Disposition & Service Client (m/w/d)"
+      },
+      "description": "J e t z t b e w e r b e n\nMitarbeiter/in Inland Disposition & Customer Service (m/w/d)\nStellenantritt: Ab sofort\nFür unseren Kunden suchen wir eine motivierte und zuverlässige Persönlichkeit, die sowohl im administrativen als auch im operativen Bereich mit anpacken möchte.\nDeine Aufgaben\n- Unterstützung und Mitarbeit in der Inland-Disposition sowie im Customer Service\n- Enge Zusammenarbeit mit der Lagerhalle sowie der Import- und Exportabteilung\n- Lokalisieren, Identifizieren und Zuordnen von Sendungen direkt in der Halle\n- Bearbeitung von administrativen Aufgaben und Kundenanfragen\n- Sicherstellung eines reibungslosen Informationsflusses zwischen den verschiedenen Abteilungen\n- Mitarbeit bei operativen Tätigkeiten und Unterstützung des Tagesgeschäfts\nDein Profil\n- Kaufmännisches und technisches Verständnis\n- Gute EDV-Kenntnisse und sicherer Umgang mit den gängigen Office-Anwendungen\n- Erfahrung im Umgang mit Scannern von Vorteil\n- Idealerweise Erfahrung in der Logistik, Disposition oder im Customer Service\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise\n- Flexibilität und Bereitschaft, sowohl administrative als auch operative Aufgaben zu übernehmen\n- Teamfähigkeit und eine gute Kommunikationsfähigkeit\nDas erwartet dich\n- Eine abwechslungsreiche Tätigkeit mit einer Kombination aus Büro und operativem Einsatz\n- Ein vielseitiges Aufgabengebiet mit Kontakt zu verschiedenen Abteilungen\n- Ein dynamisches Arbeitsumfeld\n- Ein Stellenantritt ab sofort\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung!\nInteressiert?\nGerne beantworte ich Ihre Fragen zu dieser Stelle:\nCEM YILDIRIM\nPersonalberater\nLogistik/ Transport/ Handwerk\nTel. 043 317 85 85\nyildirim@asanti.ch\nLinkedin",
+      "descriptionByLocale": {
+        "de": "J e t z t b e w e r b e n\nMitarbeiter/in Inland Disposition & Customer Service (m/w/d)\nStellenantritt: Ab sofort\nFür unseren Kunden suchen wir eine motivierte und zuverlässige Persönlichkeit, die sowohl im administrativen als auch im operativen Bereich mit anpacken möchte.\nDeine Aufgaben\n- Unterstützung und Mitarbeit in der Inland-Disposition sowie im Customer Service\n- Enge Zusammenarbeit mit der Lagerhalle sowie der Import- und Exportabteilung\n- Lokalisieren, Identifizieren und Zuordnen von Sendungen direkt in der Halle\n- Bearbeitung von administrativen Aufgaben und Kundenanfragen\n- Sicherstellung eines reibungslosen Informationsflusses zwischen den verschiedenen Abteilungen\n- Mitarbeit bei operativen Tätigkeiten und Unterstützung des Tagesgeschäfts\nDein Profil\n- Kaufmännisches und technisches Verständnis\n- Gute EDV-Kenntnisse und sicherer Umgang mit den gängigen Office-Anwendungen\n- Erfahrung im Umgang mit Scannern von Vorteil\n- Idealerweise Erfahrung in der Logistik, Disposition oder im Customer Service\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise\n- Flexibilität und Bereitschaft, sowohl administrative als auch operative Aufgaben zu übernehmen\n- Teamfähigkeit und eine gute Kommunikationsfähigkeit\nDas erwartet dich\n- Eine abwechslungsreiche Tätigkeit mit einer Kombination aus Büro und operativem Einsatz\n- Ein vielseitiges Aufgabengebiet mit Kontakt zu verschiedenen Abteilungen\n- Ein dynamisches Arbeitsumfeld\n- Ein Stellenantritt ab sofort\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung!\nInteressiert?\nGerne beantworte ich Ihre Fragen zu dieser Stelle:\nCEM YILDIRIM\nPersonalberater\nLogistik/ Transport/ Handwerk\nTel. 043 317 85 85\nyildirim@asanti.ch\nLinkedin",
+        "it": "J e t z t b e w e r b e n\nMitarbeiter/in Inland Disposition & Customer Service (m/w/d)\nStellenantritt: Ab sofort\nFür unseren Kunden suchen wir eine motivierte und zuverlässige Persönlichkeit, die sowohl im administrativen als auch im operativen Bereich mit anpacken möchte.\nDeine Aufgaben\n- Unterstützung und Mitarbeit in der Inland-Disposition sowie im Customer Service\n- Enge Zusammenarbeit mit der Lagerhalle sowie der Import- und Exportabteilung\n- Lokalisieren, Identifizieren und Zuordnen von Sendungen direkt in der Halle\n- Bearbeitung von administrativen Aufgaben und Kundenanfragen\n- Sicherstellung eines reibungslosen Informationsflusses zwischen den verschiedenen Abteilungen\n- Mitarbeit bei operativen Tätigkeiten und Unterstützung des Tagesgeschäfts\nDein Profil\n- Kaufmännisches und technisches Verständnis\n- Gute EDV-Kenntnisse und sicherer Umgang mit den gängigen Office-Anwendungen\n- Erfahrung im Umgang mit Scannern von Vorteil\n- Idealerweise Erfahrung in der Logistik, Disposition oder im Customer Service\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise\n- Flexibilität und Bereitschaft, sowohl administrative als auch operative Aufgaben zu übernehmen\n- Teamfähigkeit und eine gute Kommunikationsfähigkeit\nDas erwartet dich\n- Eine abwechslungsreiche Tätigkeit mit einer Kombination aus Büro und operativem Einsatz\n- Ein vielseitiges Aufgabengebiet mit Kontakt zu verschiedenen Abteilungen\n- Ein dynamisches Arbeitsumfeld\n- Ein Stellenantritt ab sofort\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung!\nInteressiert?\nGerne beantworte ich Ihre Fragen zu dieser Stelle:\nCEM YILDIRIM\nPersonalberater\nLogistik/ Transport/ Handwerk\nTel. 043 317 85 85\nyildirim@asanti.ch\nLinkedin",
+        "en": "J e t z t b e w e r b e n\nMitarbeiter/in Inland Disposition & Customer Service (m/w/d)\nStellenantritt: Ab sofort\nFür unseren Kunden suchen wir eine motivierte und zuverlässige Persönlichkeit, die sowohl im administrativen als auch im operativen Bereich mit anpacken möchte.\nDeine Aufgaben\n- Unterstützung und Mitarbeit in der Inland-Disposition sowie im Customer Service\n- Enge Zusammenarbeit mit der Lagerhalle sowie der Import- und Exportabteilung\n- Lokalisieren, Identifizieren und Zuordnen von Sendungen direkt in der Halle\n- Bearbeitung von administrativen Aufgaben und Kundenanfragen\n- Sicherstellung eines reibungslosen Informationsflusses zwischen den verschiedenen Abteilungen\n- Mitarbeit bei operativen Tätigkeiten und Unterstützung des Tagesgeschäfts\nDein Profil\n- Kaufmännisches und technisches Verständnis\n- Gute EDV-Kenntnisse und sicherer Umgang mit den gängigen Office-Anwendungen\n- Erfahrung im Umgang mit Scannern von Vorteil\n- Idealerweise Erfahrung in der Logistik, Disposition oder im Customer Service\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise\n- Flexibilität und Bereitschaft, sowohl administrative als auch operative Aufgaben zu übernehmen\n- Teamfähigkeit und eine gute Kommunikationsfähigkeit\nDas erwartet dich\n- Eine abwechslungsreiche Tätigkeit mit einer Kombination aus Büro und operativem Einsatz\n- Ein vielseitiges Aufgabengebiet mit Kontakt zu verschiedenen Abteilungen\n- Ein dynamisches Arbeitsumfeld\n- Ein Stellenantritt ab sofort\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung!\nInteressiert?\nGerne beantworte ich Ihre Fragen zu dieser Stelle:\nCEM YILDIRIM\nPersonalberater\nLogistik/ Transport/ Handwerk\nTel. 043 317 85 85\nyildirim@asanti.ch\nLinkedin",
+        "fr": "J e t z t b e w e r b e n\nMitarbeiter/in Inland Disposition & Customer Service (m/w/d)\nStellenantritt: Ab sofort\nFür unseren Kunden suchen wir eine motivierte und zuverlässige Persönlichkeit, die sowohl im administrativen als auch im operativen Bereich mit anpacken möchte.\nDeine Aufgaben\n- Unterstützung und Mitarbeit in der Inland-Disposition sowie im Customer Service\n- Enge Zusammenarbeit mit der Lagerhalle sowie der Import- und Exportabteilung\n- Lokalisieren, Identifizieren und Zuordnen von Sendungen direkt in der Halle\n- Bearbeitung von administrativen Aufgaben und Kundenanfragen\n- Sicherstellung eines reibungslosen Informationsflusses zwischen den verschiedenen Abteilungen\n- Mitarbeit bei operativen Tätigkeiten und Unterstützung des Tagesgeschäfts\nDein Profil\n- Kaufmännisches und technisches Verständnis\n- Gute EDV-Kenntnisse und sicherer Umgang mit den gängigen Office-Anwendungen\n- Erfahrung im Umgang mit Scannern von Vorteil\n- Idealerweise Erfahrung in der Logistik, Disposition oder im Customer Service\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise\n- Flexibilität und Bereitschaft, sowohl administrative als auch operative Aufgaben zu übernehmen\n- Teamfähigkeit und eine gute Kommunikationsfähigkeit\nDas erwartet dich\n- Eine abwechslungsreiche Tätigkeit mit einer Kombination aus Büro und operativem Einsatz\n- Ein vielseitiges Aufgabengebiet mit Kontakt zu verschiedenen Abteilungen\n- Ein dynamisches Arbeitsumfeld\n- Ein Stellenantritt ab sofort\nHaben wir dein Interesse geweckt? Dann freuen wir uns auf deine Bewerbung!\nInteressiert?\nGerne beantworte ich Ihre Fragen zu dieser Stelle:\nCEM YILDIRIM\nPersonalberater\nLogistik/ Transport/ Handwerk\nTel. 043 317 85 85\nyildirim@asanti.ch\nLinkedin"
+      },
+      "location": "8180 Bülach",
+      "canton": "ZH",
+      "url": "https://asanti.ch/job/mitarbeiter-in-inland-disposition-customer-service-m-w-d/",
+      "source": "Asanti AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:51:49.310Z",
+      "addressLocality": "Bülach",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23T11:21:48+01:00",
+      "postedDate": "2026-12-23T11:21:48+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://asanti.ch/job/mitarbeiter-in-inland-disposition-customer-service-m-w-d/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
+          "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach"
+        ],
+        "en": [
+          "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach"
+        ],
+        "de": [
+          "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach"
+        ],
+        "fr": [
+          "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
+        "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach"
+      ],
+      "salaryMin": 76000,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 76000,
+          "maxValue": 113500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8180",
+      "streetAddress": "Bülach",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T10:51:49.310Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T15:02:51.236Z"
     }
   ]
 }

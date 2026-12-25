@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lipsuisse-ch",
-  "assembledAt": "2026-12-24T22:39:50.558Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T10:53:17.658Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "lipsuisse-ch-fa822f10ea3d",
@@ -34,7 +34,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/menuisier-atelier-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.731Z",
+      "crawledAt": "2026-12-25T10:53:02.094Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.731Z",
+      "validThrough": "2027-03-18T10:53:02.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/charpentier-bois-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.731Z",
+      "crawledAt": "2026-12-25T10:53:02.094Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -189,17 +189,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.731Z",
+      "validThrough": "2027-03-18T10:53:02.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-34ddc342056c",
       "slug": "costruttore-di-metallo-specializzato-nel-telaio-m-f-lip-suisse-1227",
       "slugByLocale": {
-        "fr": "constructeur-metallique-specialise-en-charpente-h-f-1227-lipsuisse-ch-ch",
         "it": "costruttore-di-metallo-specializzato-nel-telaio-m-f-lip-suisse-1227",
         "en": "metal-constructor-specializing-in-frame-m-f-lip-suisse-1227",
-        "de": "metallkonstruktor-spezialisiert-auf-rahmen-m-w-lip-suisse-1227"
+        "de": "metallkonstruktor-spezialisiert-auf-rahmen-m-w-lip-suisse-1227",
+        "fr": "constructeur-metallique-specialise-en-charpente-h-f-1227-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -223,7 +223,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-metallique-specialise-en-charpente-h-f",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.731Z",
+      "crawledAt": "2026-12-25T10:53:02.095Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -242,9 +242,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/constructeur-metallique-specialise-en-charpente-h-f",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -259,7 +257,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:39:22.731Z",
+      "validThrough": "2027-03-04T10:53:02.095Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.731Z",
       "previousSlugsByLocale": {
@@ -272,7 +270,10 @@
         "de": [
           "constructeur-metallique-specialise-en-charpente-h-f-1227-lipsuisse-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "constructeur-metallique-specialise-en-charpente-h-f-1227-lipsuisse-ch-ch"
+      ]
     },
     {
       "id": "lipsuisse-ch-ee57e6b7677f",
@@ -305,7 +306,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/menuisier-poseur-dagencement-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.730Z",
+      "crawledAt": "2026-12-25T10:53:02.094Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -357,17 +358,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.730Z",
+      "validThrough": "2027-03-18T10:53:02.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-d3ec106f55b9",
-      "slug": "montaggio-sfuso-rimovibile-lip-suisse-avenue-industrielle-12",
+      "slug": "montaggio-sfuso-rimovibile-lip-suisse-avenue-industrielle",
       "slugByLocale": {
         "fr": "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch",
-        "it": "montaggio-sfuso-rimovibile-lip-suisse-avenue-industrielle-12",
-        "en": "removable-bulkhead-mounting-lip-suisse-avenue-industrielle-12",
-        "de": "befestigung-abnehmbarer-schotte-lip-suisse-avenue-industrielle-12"
+        "it": "montaggio-sfuso-rimovibile-lip-suisse-avenue-industrielle",
+        "en": "removable-bulkhead-mounting-lip-suisse-avenue-industrielle",
+        "de": "befestigung-abnehmbarer-schotte-lip-suisse-avenue-industrielle"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -391,7 +392,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/monteur-de-cloisons-amovibles-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.730Z",
+      "crawledAt": "2026-12-25T10:53:02.094Z",
       "addressLocality": "avenue industrielle",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -410,9 +411,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/monteur-de-cloisons-amovibles-2",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -427,20 +426,29 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.730Z",
+      "validThrough": "2027-03-18T10:53:02.094Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.730Z",
       "previousSlugsByLocale": {
         "it": [
-          "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch"
+          "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch",
+          "montaggio-sfuso-rimovibile-lip-suisse-avenue-industrielle-12"
         ],
         "en": [
-          "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch"
+          "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch",
+          "removable-bulkhead-mounting-lip-suisse-avenue-industrielle-12"
         ],
         "de": [
-          "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch"
+          "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch",
+          "befestigung-abnehmbarer-schotte-lip-suisse-avenue-industrielle-12"
         ]
-      }
+      },
+      "previousSlugs": [
+        "monteur-de-cloisons-amovibles-avenue-industrielle-12-lipsuisse-ch-ch",
+        "montaggio-sfuso-rimovibile-lip-suisse-avenue-industrielle-12",
+        "removable-bulkhead-mounting-lip-suisse-avenue-industrielle-12",
+        "befestigung-abnehmbarer-schotte-lip-suisse-avenue-industrielle-12"
+      ]
     },
     {
       "id": "lipsuisse-ch-92fd06b99244",
@@ -473,7 +481,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-metallique-atelier-et-pose-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.729Z",
+      "crawledAt": "2026-12-25T10:53:02.093Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -526,7 +534,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.729Z",
+      "validThrough": "2027-03-18T10:53:02.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -535,7 +543,7 @@
       "slugByLocale": {
         "fr": "plaquiste-h-f-1227-lipsuisse-ch-ch",
         "it": "plaquist-m-f-lip-suisse-1227",
-        "en": "plaquiste-h-f-1227-lipsuisse-ch-ch",
+        "en": "plaquist-m-f-lip-suisse-1227",
         "de": "plaquist-m-w-lip-suisse-1227"
       },
       "company": "LIP Suisse",
@@ -560,7 +568,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/plaquiste-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.729Z",
+      "crawledAt": "2026-12-25T10:53:02.093Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -579,9 +587,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/plaquiste-h-f-2",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -596,7 +602,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.729Z",
+      "validThrough": "2027-03-18T10:53:02.093Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.729Z",
       "previousSlugsByLocale": {
@@ -605,8 +611,14 @@
         ],
         "de": [
           "plaquiste-h-f-1227-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "plaquiste-h-f-1227-lipsuisse-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "plaquiste-h-f-1227-lipsuisse-ch-ch"
+      ]
     },
     {
       "id": "lipsuisse-ch-d106d4165fe4",
@@ -639,7 +651,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/carreleur-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.729Z",
+      "crawledAt": "2026-12-25T10:53:02.093Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -693,17 +705,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.729Z",
+      "validThrough": "2027-03-18T10:53:02.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-1f4cc2bdec14",
       "slug": "mason-paesaggio-mason-carouge-ge-lip-suisse-1227",
       "slugByLocale": {
-        "fr": "macon-paysagiste-macon-carouge-ge-1227-lipsuisse-ch-ch",
         "it": "mason-paesaggio-mason-carouge-ge-lip-suisse-1227",
         "en": "landscape-mason-mason-carouge-ge-lip-suisse-1227",
-        "de": "landschaftsmaurer-mason-carouge-ge-lip-suisse-1227"
+        "de": "landschaftsmaurer-mason-carouge-ge-lip-suisse-1227",
+        "fr": "macon-paysagiste-macon-carouge-ge-1227-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -727,7 +739,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/macon-paysagiste-macon-carouge-ge-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.725Z",
+      "crawledAt": "2026-12-25T10:53:02.090Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -746,9 +758,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/macon-paysagiste-macon-carouge-ge-2",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -763,7 +773,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.725Z",
+      "validThrough": "2027-03-18T10:53:02.090Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.725Z",
       "previousSlugsByLocale": {
@@ -776,7 +786,10 @@
         "de": [
           "macon-paysagiste-macon-carouge-ge-1227-lipsuisse-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "macon-paysagiste-macon-carouge-ge-1227-lipsuisse-ch-ch"
+      ]
     },
     {
       "id": "lipsuisse-ch-10398a7fc064",
@@ -809,7 +822,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.725Z",
+      "crawledAt": "2026-12-25T10:53:02.092Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -862,17 +875,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.725Z",
+      "validThrough": "2027-03-18T10:53:02.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-d41c5a691601",
-      "slug": "impermeabilita-lip-suisse-avenue-industrielle-1227",
+      "slug": "impermeabilita-lip-suisse-avenue-industrielle",
       "slugByLocale": {
         "fr": "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch",
-        "it": "impermeabilita-lip-suisse-avenue-industrielle-1227",
-        "en": "watertightness-lip-suisse-avenue-industrielle-1227",
-        "de": "wasserdichtigkeit-lip-suisse-avenue-industrielle-1227"
+        "it": "impermeabilita-lip-suisse-avenue-industrielle",
+        "en": "watertightness-lip-suisse-avenue-industrielle",
+        "de": "wasserdichtigkeit-lip-suisse-avenue-industrielle"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -896,7 +909,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/etancheur-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.724Z",
+      "crawledAt": "2026-12-25T10:53:02.089Z",
       "addressLocality": "Avenue Industrielle",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -915,9 +928,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/etancheur-2",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -932,20 +943,29 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.724Z",
+      "validThrough": "2027-03-18T10:53:02.089Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.724Z",
       "previousSlugsByLocale": {
         "it": [
-          "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch"
+          "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch",
+          "impermeabilita-lip-suisse-avenue-industrielle-1227"
         ],
         "en": [
-          "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch"
+          "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch",
+          "watertightness-lip-suisse-avenue-industrielle-1227"
         ],
         "de": [
-          "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch"
+          "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch",
+          "wasserdichtigkeit-lip-suisse-avenue-industrielle-1227"
         ]
-      }
+      },
+      "previousSlugs": [
+        "etancheur-avenue-industrielle-1227-lipsuisse-ch-ch",
+        "impermeabilita-lip-suisse-avenue-industrielle-1227",
+        "watertightness-lip-suisse-avenue-industrielle-1227",
+        "wasserdichtigkeit-lip-suisse-avenue-industrielle-1227"
+      ]
     },
     {
       "id": "lipsuisse-ch-f99b0e0e239f",
@@ -978,7 +998,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/monteur-depanneur-electricien-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.724Z",
+      "crawledAt": "2026-12-25T10:53:02.089Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1033,7 +1053,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.724Z",
+      "validThrough": "2027-03-18T10:53:02.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1067,7 +1087,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chauffagiste",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.723Z",
+      "crawledAt": "2026-12-25T10:53:02.088Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1119,17 +1139,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.723Z",
+      "validThrough": "2027-03-18T10:53:02.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-d4f98cb943d2",
-      "slug": "tagliatrice-di-pietra-lip-suisse-avenue-industrielle-12",
+      "slug": "tagliatrice-di-pietra-lip-suisse-avenue-industrielle",
       "slugByLocale": {
         "fr": "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch",
-        "it": "tagliatrice-di-pietra-lip-suisse-avenue-industrielle-12",
-        "en": "stone-cutter-lip-suisse-avenue-industrielle-12",
-        "de": "steinmetz-lip-suisse-avenue-industrielle-12"
+        "it": "tagliatrice-di-pietra-lip-suisse-avenue-industrielle",
+        "en": "stone-cutter-lip-suisse-avenue-industrielle",
+        "de": "steinmetz-lip-suisse-avenue-industrielle"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1153,7 +1173,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/tailleur-de-pierres",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.723Z",
+      "crawledAt": "2026-12-25T10:53:02.088Z",
       "addressLocality": "avenue industrielle",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1172,9 +1192,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/tailleur-de-pierres",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -1189,20 +1207,29 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.723Z",
+      "validThrough": "2027-03-18T10:53:02.088Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.723Z",
       "previousSlugsByLocale": {
         "it": [
-          "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch"
+          "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch",
+          "tagliatrice-di-pietra-lip-suisse-avenue-industrielle-12"
         ],
         "en": [
-          "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch"
+          "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch",
+          "stone-cutter-lip-suisse-avenue-industrielle-12"
         ],
         "de": [
-          "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch"
+          "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch",
+          "steinmetz-lip-suisse-avenue-industrielle-12"
         ]
-      }
+      },
+      "previousSlugs": [
+        "tailleur-de-pierres-avenue-industrielle-12-lipsuisse-ch-ch",
+        "tagliatrice-di-pietra-lip-suisse-avenue-industrielle-12",
+        "stone-cutter-lip-suisse-avenue-industrielle-12",
+        "steinmetz-lip-suisse-avenue-industrielle-12"
+      ]
     },
     {
       "id": "lipsuisse-ch-200c80ee34d2",
@@ -1235,7 +1262,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.723Z",
+      "crawledAt": "2026-12-25T10:53:02.089Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1287,7 +1314,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.723Z",
+      "validThrough": "2027-03-18T10:53:02.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1321,7 +1348,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/parqueteur-h-f-lausanne-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.720Z",
+      "crawledAt": "2026-12-25T10:53:02.087Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1374,17 +1401,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.720Z",
+      "validThrough": "2027-03-18T10:53:02.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-84a1db02b2ad",
       "slug": "riparatore-di-pietra-naturale-m-f-lip-suisse-1227",
       "slugByLocale": {
-        "fr": "marbrier-reparateur-en-pierre-naturelle-h-f-1227-lipsuisse-ch-ch",
         "it": "riparatore-di-pietra-naturale-m-f-lip-suisse-1227",
         "en": "marbrier-natural-stone-repairer-m-f-lip-suisse-1227",
-        "de": "marbrier-natursteinreparatur-m-w-lip-suisse-1227"
+        "de": "marbrier-natursteinreparatur-m-w-lip-suisse-1227",
+        "fr": "marbrier-reparateur-en-pierre-naturelle-h-f-1227-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1408,7 +1435,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/marbrier-reparateur-en-pierre-naturelle-h-f",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.719Z",
+      "crawledAt": "2026-12-25T10:53:02.087Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1427,9 +1454,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/marbrier-reparateur-en-pierre-naturelle-h-f",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -1444,7 +1469,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.719Z",
+      "validThrough": "2027-03-18T10:53:02.087Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.719Z",
       "previousSlugsByLocale": {
@@ -1457,7 +1482,10 @@
         "de": [
           "marbrier-reparateur-en-pierre-naturelle-h-f-1227-lipsuisse-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "marbrier-reparateur-en-pierre-naturelle-h-f-1227-lipsuisse-ch-ch"
+      ]
     },
     {
       "id": "lipsuisse-ch-7b9f360df7c4",
@@ -1490,7 +1518,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/machiniste-m2-3",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.719Z",
+      "crawledAt": "2026-12-25T10:53:02.087Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1542,7 +1570,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.719Z",
+      "validThrough": "2027-03-18T10:53:02.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1576,7 +1604,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/planificateur-electricien-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.718Z",
+      "crawledAt": "2026-12-25T10:53:02.086Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1629,7 +1657,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.718Z",
+      "validThrough": "2027-03-18T10:53:02.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1663,7 +1691,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-electricite-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.718Z",
+      "crawledAt": "2026-12-25T10:53:02.086Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1716,7 +1744,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.718Z",
+      "validThrough": "2027-03-18T10:53:02.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1750,7 +1778,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/realisateur-publicitaire-peintre-en-lettres-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.718Z",
+      "crawledAt": "2026-12-25T10:53:02.086Z",
       "addressLocality": "Lonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1802,7 +1830,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.718Z",
+      "validThrough": "2027-03-18T10:53:02.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1836,7 +1864,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/depanneur-serrurier-polyvalent-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.716Z",
+      "crawledAt": "2026-12-25T10:53:02.084Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1889,17 +1917,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.716Z",
+      "validThrough": "2027-03-18T10:53:02.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-6255cbffe5a0",
-      "slug": "installazione-in-metallo-costruzione-m-f-lip-suisse-avenue-industrielle-12-1227",
+      "slug": "installazione-in-metallo-costruzione-m-f-lip-suisse-avenue-industrielle-12",
       "slugByLocale": {
         "fr": "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch",
-        "it": "installazione-in-metallo-costruzione-m-f-lip-suisse-avenue-industrielle-12-1227",
-        "en": "installation-in-metal-construction-m-f-lip-suisse-avenue-industrielle-12-1227",
-        "de": "installation-im-metallbau-m-w-lip-suisse-avenue-industrielle-12-1227"
+        "it": "installazione-in-metallo-costruzione-m-f-lip-suisse-avenue-industrielle-12",
+        "en": "installation-in-metal-construction-m-f-lip-suisse-avenue-industrielle-12",
+        "de": "installation-im-metallbau-m-w-lip-suisse-avenue-industrielle-12"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1923,7 +1951,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/poseur-en-construction-metallique-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.715Z",
+      "crawledAt": "2026-12-25T10:53:02.083Z",
       "addressLocality": "Avenue industrielle 12",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1942,9 +1970,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/poseur-en-construction-metallique-h-f-2",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -1959,20 +1985,29 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.715Z",
+      "validThrough": "2027-03-18T10:53:02.083Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.715Z",
       "previousSlugsByLocale": {
         "it": [
-          "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch"
+          "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch",
+          "installazione-in-metallo-costruzione-m-f-lip-suisse-avenue-industrielle-12-1227"
         ],
         "en": [
-          "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch"
+          "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch",
+          "installation-in-metal-construction-m-f-lip-suisse-avenue-industrielle-12-1227"
         ],
         "de": [
-          "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch"
+          "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch",
+          "installation-im-metallbau-m-w-lip-suisse-avenue-industrielle-12-1227"
         ]
-      }
+      },
+      "previousSlugs": [
+        "poseur-en-construction-metallique-h-f-avenue-industrielle-12-1227-lipsuisse-ch-ch",
+        "installazione-in-metallo-costruzione-m-f-lip-suisse-avenue-industrielle-12-1227",
+        "installation-in-metal-construction-m-f-lip-suisse-avenue-industrielle-12-1227",
+        "installation-im-metallbau-m-w-lip-suisse-avenue-industrielle-12-1227"
+      ]
     },
     {
       "id": "lipsuisse-ch-7042f7353fc9",
@@ -2005,7 +2040,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-aluminium-experimente-h-f",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.715Z",
+      "crawledAt": "2026-12-25T10:53:02.084Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2058,17 +2093,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.715Z",
+      "validThrough": "2027-03-18T10:53:02.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-8eb9eed506b6",
       "slug": "paesaggio-qualificato-m-f-lip-suisse-1227",
       "slugByLocale": {
-        "fr": "paysagiste-qualifie-h-f-1227-lipsuisse-ch-ch",
         "it": "paesaggio-qualificato-m-f-lip-suisse-1227",
         "en": "landscaper-qualified-m-f-lip-suisse-1227",
-        "de": "landschaftsgestalter-qualifiziert-m-w-lip-suisse-1227"
+        "de": "landschaftsgestalter-qualifiziert-m-w-lip-suisse-1227",
+        "fr": "paysagiste-qualifie-h-f-1227-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -2092,7 +2127,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/paysagiste-qualifie-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.714Z",
+      "crawledAt": "2026-12-25T10:53:02.082Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2111,9 +2146,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/paysagiste-qualifie-h-f-2",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
@@ -2128,7 +2161,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.714Z",
+      "validThrough": "2027-03-18T10:53:02.082Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.714Z",
       "previousSlugsByLocale": {
@@ -2141,7 +2174,10 @@
         "de": [
           "paysagiste-qualifie-h-f-1227-lipsuisse-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "paysagiste-qualifie-h-f-1227-lipsuisse-ch-ch"
+      ]
     },
     {
       "id": "lipsuisse-ch-5a7e9f304bfc",
@@ -2174,7 +2210,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/serrurier-soudeur-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.713Z",
+      "crawledAt": "2026-12-25T10:53:02.081Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2228,7 +2264,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.713Z",
+      "validThrough": "2027-03-18T10:53:02.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2262,7 +2298,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/aide-monteur-fibre-optique-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.713Z",
+      "crawledAt": "2026-12-25T10:53:02.082Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2316,7 +2352,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.713Z",
+      "validThrough": "2027-03-18T10:53:02.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2350,7 +2386,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/serrurier-experimente-ouverture-de-portes-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.712Z",
+      "crawledAt": "2026-12-25T10:53:02.081Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2404,41 +2440,41 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.712Z",
+      "validThrough": "2027-03-18T10:53:02.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-2a1039753cb4",
-      "slug": "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch",
+      "slug": "elagueur-grimpeur-m-f-lip-suisse-1227",
       "slugByLocale": {
-        "fr": "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch",
-        "it": "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch",
-        "en": "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch",
-        "de": "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch"
+        "it": "elagueur-grimpeur-m-f-lip-suisse-1227",
+        "en": "elagueur-grimpeur-m-f-lip-suisse-1227",
+        "de": "elagueur-grimpeur-m-w-lip-suisse-1227",
+        "fr": "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
       "companyDomain": "lipsuisse.ch",
       "title": "ÉLAGUEUR-GRIMPEUR (H/F)",
       "titleByLocale": {
-        "fr": "ÉLAGUEUR-GRIMPEUR (H/F)",
         "it": "ELAGUEUR-GRIMPEUR (M/F)",
         "en": "ELAGUEUR-GRIMPEUR (M/F)",
-        "de": "ELAGUEUR-GRIMPEUR (M/W)"
+        "de": "ELAGUEUR-GRIMPEUR (M/W)",
+        "fr": "ÉLAGUEUR-GRIMPEUR (H/F)"
       },
       "description": "Résumé\n- Langues Français\n- Expérience 5-10 ans\nDescription du poste\nDans le cadre des besoins de l’un de nos clients actif dans le secteur du paysagisme, nous recherchons un ÉLAGUEUR-GRIMPEUR qualifié et expérimenté pour intervenir sur différents travaux d’entretien et d’élagage d’arbres.\nVos missions :\n- Réaliser des travaux d’élagage et de taille d’arbres en hauteur.\n- Effectuer des interventions en grimpe arboricole à l’aide de cordes et de harnais.\n- Réaliser des travaux d’abattage et de démontage d’arbres selon les besoins.\n- Utiliser les outils et équipements spécifiques, notamment la tronçonneuse.\n- Veiller au respect des consignes de sécurité et à la protection des espaces environnants.\nVotre profil :\n- Expérience professionnelle obligatoire en tant qu’élagueur-grimpeur.\n- Formation spécifique en grimpe arboricole obligatoire.\n- Formation aux travaux en hauteur et utilisation des EPI antichute obligatoire.\n- Bonne maîtrise des techniques d’élagage, de grimpe et de démontage.\n- Autonome, rigoureux et respectueux des règles de sécurité.\n- Permis de conduire B, un atout.\nCompétences requises\nTravail en hauteur\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
       "descriptionByLocale": {
-        "fr": "Résumé\n- Langues Français\n- Expérience 5-10 ans\nDescription du poste\nDans le cadre des besoins de l’un de nos clients actif dans le secteur du paysagisme, nous recherchons un ÉLAGUEUR-GRIMPEUR qualifié et expérimenté pour intervenir sur différents travaux d’entretien et d’élagage d’arbres.\nVos missions :\n- Réaliser des travaux d’élagage et de taille d’arbres en hauteur.\n- Effectuer des interventions en grimpe arboricole à l’aide de cordes et de harnais.\n- Réaliser des travaux d’abattage et de démontage d’arbres selon les besoins.\n- Utiliser les outils et équipements spécifiques, notamment la tronçonneuse.\n- Veiller au respect des consignes de sécurité et à la protection des espaces environnants.\nVotre profil :\n- Expérience professionnelle obligatoire en tant qu’élagueur-grimpeur.\n- Formation spécifique en grimpe arboricole obligatoire.\n- Formation aux travaux en hauteur et utilisation des EPI antichute obligatoire.\n- Bonne maîtrise des techniques d’élagage, de grimpe et de démontage.\n- Autonome, rigoureux et respectueux des règles de sécurité.\n- Permis de conduire B, un atout.\nCompétences requises\nTravail en hauteur\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
         "it": "Sintesi esecutiva\n- Lingue\n- Esperienza 5-10 anni\nDescrizione del post\nNell'ambito delle esigenze di uno dei nostri clienti attivi nel settore del paesaggio, stiamo cercando un GRIDER ELAGUEUR qualificato ed esperto per intervenire su vari lavori di manutenzione e potatura degli alberi.\nLe vostre missioni:\n- Eseguire la potatura e il lavoro di dimensioni albero in altezza.\n- Eseguire interventi di arrampicata sugli alberi utilizzando corde e imbracature.\n- Eseguire la registrazione e la rimozione degli alberi come richiesto.\n- Utilizzare strumenti e attrezzature specifici, tra cui motosega.\n- Assicurare il rispetto delle istruzioni di sicurezza e la protezione delle aree circostanti.\nIl tuo profilo:\n- Esperienza professionale obbligatoria come slug-slug.\n- Formazione specifica in arrampicata sugli alberi obbligatoria.\n- Formazione in altezza e uso di PPE obbligatorio.\n- Buona padronanza delle tecniche di potatura, arrampicata e smantellamento.\n- Autonoma, rigorosa e rispettosa delle regole di sicurezza.\n- La patente B, una risorsa.\nQualifiche\nLavoro di altezza\n- Tecnico di manutenzione industriale/elettromeccanico\n- @ LIP Svizzera\n- Ginevra\nTemporaneo",
         "en": "Executive summary\n- Languages\n- Experience 5-10 years\nDescription of post\nAs part of the needs of one of our customers active in the landscape sector, we are looking for a qualified and experienced GRIDER ELAGUEUR to intervene on various tree maintenance and pruning works.\nYour missions:\n- To carry out pruning and tree-sized work in height.\n- Perform tree climbing interventions using ropes and harnesses.\n- Carry out logging and removal of trees as required.\n- Use specific tools and equipment, including chainsaw.\n- Ensure compliance with safety instructions and the protection of surrounding areas.\nYour profile:\n- Compulsory professional experience as a slug-slug.\n- Specific training in tree climbing compulsory.\n- Training in height work and use of mandatory PPE.\n- Good mastery of pruning, climbing and dismantling techniques.\n- Autonomous, rigorous and respectful of safety rules.\n- Driver's license B, an asset.\nQualifications\nHeight work\n- Industrial/electromechanical maintenance technician\n- @ LIP Switzerland\n- Geneva\nTemporary",
-        "de": "Zusammenfassung\n- Sprachen\n- Erfahrung 5-10 Jahre\nBeschreibung der Post\nAls Teil der Bedürfnisse eines unserer Kunden, die im Landschaftssektor tätig sind, suchen wir einen qualifizierten und erfahrenen GRIDER ELAGUEUR, der in verschiedene Baumpflege- und Beschneidungsarbeiten eingreift.\nIhre Missionen:\n- Um Beschneiden und baumgroße Arbeiten in der Höhe durchzuführen.\n- Führen Sie Baumkletterinterventionen mit Seilen und Gurten durch.\n- Abholzen und Entfernen von Bäumen nach Bedarf.\n- Verwenden Sie spezielle Werkzeuge und Ausrüstung, einschließlich Kettensäge.\n- Gewährleistung der Einhaltung der Sicherheitsanweisungen und des Schutzes der umliegenden Gebiete.\nIhr Profil:\n- Obligatorische Berufserfahrung als Slug.\n- Spezifische Ausbildung im Baumklettern obligatorisch.\n- Ausbildung in Höhenarbeit und Verwendung von obligatorischen PSA.\n- Gute Beherrschung von Schnitt-, Kletter- und Demontagetechniken.\n- Autonom, streng und unter Achtung der Sicherheitsvorschriften.\n- Führerschein B, ein Vermögenswert.\nQualifikationen\nHöhenarbeit\n- Techniker für industrielle/elektromechanische Instandhaltung\n- @ LIP Schweiz\n- Genf\nVorübergehend"
+        "de": "Zusammenfassung\n- Sprachen\n- Erfahrung 5-10 Jahre\nBeschreibung der Post\nAls Teil der Bedürfnisse eines unserer Kunden, die im Landschaftssektor tätig sind, suchen wir einen qualifizierten und erfahrenen GRIDER ELAGUEUR, der in verschiedene Baumpflege- und Beschneidungsarbeiten eingreift.\nIhre Missionen:\n- Um Beschneiden und baumgroße Arbeiten in der Höhe durchzuführen.\n- Führen Sie Baumkletterinterventionen mit Seilen und Gurten durch.\n- Abholzen und Entfernen von Bäumen nach Bedarf.\n- Verwenden Sie spezielle Werkzeuge und Ausrüstung, einschließlich Kettensäge.\n- Gewährleistung der Einhaltung der Sicherheitsanweisungen und des Schutzes der umliegenden Gebiete.\nIhr Profil:\n- Obligatorische Berufserfahrung als Slug.\n- Spezifische Ausbildung im Baumklettern obligatorisch.\n- Ausbildung in Höhenarbeit und Verwendung von obligatorischen PSA.\n- Gute Beherrschung von Schnitt-, Kletter- und Demontagetechniken.\n- Autonom, streng und unter Achtung der Sicherheitsvorschriften.\n- Führerschein B, ein Vermögenswert.\nQualifikationen\nHöhenarbeit\n- Techniker für industrielle/elektromechanische Instandhaltung\n- @ LIP Schweiz\n- Genf\nVorübergehend",
+        "fr": "Résumé\n- Langues Français\n- Expérience 5-10 ans\nDescription du poste\nDans le cadre des besoins de l’un de nos clients actif dans le secteur du paysagisme, nous recherchons un ÉLAGUEUR-GRIMPEUR qualifié et expérimenté pour intervenir sur différents travaux d’entretien et d’élagage d’arbres.\nVos missions :\n- Réaliser des travaux d’élagage et de taille d’arbres en hauteur.\n- Effectuer des interventions en grimpe arboricole à l’aide de cordes et de harnais.\n- Réaliser des travaux d’abattage et de démontage d’arbres selon les besoins.\n- Utiliser les outils et équipements spécifiques, notamment la tronçonneuse.\n- Veiller au respect des consignes de sécurité et à la protection des espaces environnants.\nVotre profil :\n- Expérience professionnelle obligatoire en tant qu’élagueur-grimpeur.\n- Formation spécifique en grimpe arboricole obligatoire.\n- Formation aux travaux en hauteur et utilisation des EPI antichute obligatoire.\n- Bonne maîtrise des techniques d’élagage, de grimpe et de démontage.\n- Autonome, rigoureux et respectueux des règles de sécurité.\n- Permis de conduire B, un atout.\nCompétences requises\nTravail en hauteur\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
       },
       "location": "1227",
       "canton": "GE",
       "url": "https://www.lipsuisse.ch/offres-emploi/elagueur-grimpeur-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.709Z",
+      "crawledAt": "2026-12-25T10:53:02.080Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2457,9 +2493,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/elagueur-grimpeur-h-f-2",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-24T22:39:22.709Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch"
+        ]
       },
+      "previousSlugs": [
+        "elagueur-grimpeur-h-f-1227-lipsuisse-ch-ch"
+      ],
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
@@ -2474,9 +2523,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.709Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:39:22.709Z"
+      "validThrough": "2027-03-18T10:53:02.080Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lipsuisse-ch-79e236c955a1",
@@ -2509,7 +2557,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/assistant-de-direction-batiment-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.708Z",
+      "crawledAt": "2026-12-25T10:53:02.080Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2564,7 +2612,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.708Z",
+      "validThrough": "2027-03-18T10:53:02.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2598,7 +2646,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-cvc-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.707Z",
+      "crawledAt": "2026-12-25T10:53:02.078Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2651,7 +2699,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.707Z",
+      "validThrough": "2027-03-18T10:53:02.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2685,7 +2733,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/dessinateur-chef-de-projet-en-construction-metallique",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.707Z",
+      "crawledAt": "2026-12-25T10:53:02.079Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2739,7 +2787,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.707Z",
+      "validThrough": "2027-03-18T10:53:02.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2748,7 +2796,7 @@
       "slugByLocale": {
         "fr": "ferblantier-1227-lipsuisse-ch-ch",
         "it": "railway-lip-suisse-1227",
-        "en": "ferblantier-1227-lipsuisse-ch-ch",
+        "en": "railway-lip-suisse-1227",
         "de": "eisenbahn-lip-suisse-1227"
       },
       "company": "LIP Suisse",
@@ -2773,7 +2821,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/ferblantier-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.705Z",
+      "crawledAt": "2026-12-25T10:53:02.077Z",
       "addressLocality": "1227",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2792,9 +2840,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/ferblantier-2",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -2809,7 +2855,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:39:22.705Z",
+      "validThrough": "2027-03-18T10:53:02.077Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:39:22.705Z",
       "previousSlugsByLocale": {
@@ -2818,8 +2864,14 @@
         ],
         "de": [
           "ferblantier-1227-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "ferblantier-1227-lipsuisse-ch-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "ferblantier-1227-lipsuisse-ch-ch"
+      ]
     },
     {
       "id": "lipsuisse-ch-7ff6422ee918",
@@ -2852,7 +2904,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/technicien-de-maintenance-industrielle-electromecanique",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:22.703Z",
+      "crawledAt": "2026-12-25T10:53:02.076Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2908,7 +2960,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:39:22.703Z",
+      "validThrough": "2027-03-22T10:53:02.076Z",
       "validThroughSource": "last-observed-window"
     }
   ]
