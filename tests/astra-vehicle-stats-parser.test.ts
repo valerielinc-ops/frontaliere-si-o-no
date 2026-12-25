@@ -1,12 +1,19 @@
+import AdmZip from "adm-zip";
 import { describe, expect, it } from "vitest";
 import {
   aggregateRows,
   aggregateTsv,
+  aggregateWeeklyXlsx,
   canonicalFuel,
   mergePeriods,
   normalizeCanton,
   SWISS_CANTON_CODES,
 } from "../scripts/lib/astra-vehicle-stats-parser.mjs";
+import {
+  astraDate,
+  astraWeekNumber,
+  astraWeeklyIncrease,
+} from "../services/astraVehiclePeriods";
 
 describe("ASTRA vehicle statistics parser", () => {
   it("aggregates raw TSV rows by canton, fuel and CO2", () => {
@@ -83,5 +90,118 @@ describe("ASTRA vehicle statistics parser", () => {
       { period: "2026-01", value: 1 },
       { period: "2026-02", value: 3 },
     ]);
+  });
+});
+
+describe("ASTRA weekly workbook cells", () => {
+  it("does not give a self-closed empty cell the value of the next one", async () => {
+    const text = (ref: string, value: string) =>
+      `<c r="${ref}" t="inlineStr"><is><t>${value}</t></is></c>`;
+    const headers = [
+      "Anzahl Fahrzeuge",
+      "Erstinverkehrsetzung_Kanton",
+      "Treibstoff",
+      "CO2 WLTP",
+      "El-Verbrauch",
+    ];
+    const headerRow = headers
+      .map((header, index) => text(`${"ABCDE"[index]}1`, header))
+      .join("");
+    // Row 2 is electric: no CO2, and the next cell is a shared-string
+    // consumption value. Row 3 has a real CO2 figure.
+    const rows = [
+      `<row r="1">${headerRow}</row>`,
+      `<row r="2"><c r="A2"><v>3</v></c>${text("B2", "TI")}${text("C2", "Elektrisch")}<c r="D2" s="109"/><c r="E2" t="s"><v>0</v></c></row>`,
+      `<row r="3"><c r="A3"><v>1</v></c>${text("B3", "TI")}${text("C3", "Benzin")}<c r="D3"><v>140</v></c><c r="E3" s="109"/></row>`,
+    ].join("");
+    const zip = new AdmZip();
+    zip.addFile(
+      "xl/sharedStrings.xml",
+      Buffer.from("<sst><si><t>19,6</t></si></sst>"),
+    );
+    zip.addFile(
+      "xl/worksheets/sheet10.xml",
+      Buffer.from(`<worksheet><sheetData>${rows}</sheetData></worksheet>`),
+    );
+
+    const result = await aggregateWeeklyXlsx(zip.toBuffer());
+
+    expect(result.byCanton.TI.total).toBe(4);
+    expect(result.byCanton.TI.electric).toBe(3);
+    expect(result.byCanton.TI.averageCo2).toBe(140);
+  });
+});
+
+describe("ASTRA year-to-date totals", () => {
+  const history = [
+    { period: "2025-W52", ticinoTotal: 20000 },
+    { period: "2026-W01", ticinoTotal: 300 },
+    { period: "2026-W02", ticinoTotal: 650 },
+    { period: "2026-W04", ticinoTotal: 1400 },
+    { period: "2026-W05", ticinoTotal: 1390 },
+  ];
+
+  it("takes a week as the difference between consecutive reports", () => {
+    expect(astraWeeklyIncrease(history, "2026-W02", "ticinoTotal")).toBe(350);
+    expect(astraWeekNumber("2026-W02")).toBe(2);
+  });
+
+  it("takes week 1 as its own total", () => {
+    expect(astraWeeklyIncrease(history, "2026-W01", "ticinoTotal")).toBe(300);
+  });
+
+  it("does not count a previous report without a total as zero", () => {
+    for (const ticinoTotal of [0, -1]) {
+      const points = [
+        { period: "2026-W10", ticinoTotal },
+        { period: "2026-W11", ticinoTotal: 5000 },
+      ];
+      expect(astraWeeklyIncrease(points, "2026-W11", "ticinoTotal")).toBeNull();
+    }
+  });
+
+  it("reads only real ASTRA dates", () => {
+    expect(astraDate("15.12.2026")?.toISOString()).toBe(
+      "2026-12-15T00:00:00.000Z",
+    );
+    for (const value of ["31.02.2026", "2026-12", "", null, undefined]) {
+      expect(astraDate(value)).toBeNull();
+    }
+  });
+
+  it("gives no weekly value without the previous report of the same year", () => {
+    expect(astraWeeklyIncrease(history, "2026-W04", "ticinoTotal")).toBeNull();
+    expect(astraWeeklyIncrease(history, "2026-W06", "ticinoTotal")).toBeNull();
+    expect(astraWeekNumber("2026-09")).toBeNull();
+  });
+
+  it("gives no weekly value when the total was revised down", () => {
+    expect(astraWeeklyIncrease(history, "2026-W05", "ticinoTotal")).toBeNull();
+  });
+});
+
+describe("ASTRA workbook text cells", () => {
+  it("reads a header with a missing cell and strings split in several runs", async () => {
+    const runs = (ref: string, ...parts: string[]) =>
+      `<c r="${ref}" t="inlineStr"><is>${parts.map((part) => `<r><t>${part}</t></r>`).join("")}</is></c>`;
+    // Column B has no <c> at all in the header row.
+    const rows = [
+      `<row r="1">${runs("A1", "Anzahl ", "Fahrzeuge")}${runs("C1", "Erstinverkehrsetzung_", "Kanton")}${runs("D1", "Treibstoff")}</row>`,
+      `<row r="2"><c r="A2"><v>2</v></c>${runs("C2", "T", "I")}<c r="D2" t="s"><v>0</v></c></row>`,
+    ].join("");
+    const zip = new AdmZip();
+    zip.addFile(
+      "xl/sharedStrings.xml",
+      Buffer.from("<sst><si><r><t>Elek</t></r><r><t>trisch</t></r></si></sst>"),
+    );
+    zip.addFile(
+      "xl/worksheets/sheet10.xml",
+      Buffer.from(`<worksheet><sheetData>${rows}</sheetData></worksheet>`),
+    );
+
+    const result = await aggregateWeeklyXlsx(zip.toBuffer());
+
+    expect(result.byCanton.TI.total).toBe(2);
+    expect(result.byCanton.TI.electric).toBe(2);
   });
 });

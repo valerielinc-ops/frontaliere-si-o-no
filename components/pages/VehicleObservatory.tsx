@@ -19,8 +19,15 @@ import {
   type VehicleFuelKey,
   type VehicleMetrics,
 } from "@/services/astraVehicleStatsService";
+import {
+  astraDate,
+  astraWeekNumber,
+  astraWeeklyIncrease,
+} from "@/services/astraVehiclePeriods";
 
 type ObservatorySection = "switzerland" | "frontaliere";
+
+type Translate = ReturnType<typeof useTranslation>["t"];
 
 const FUEL_COLORS: Record<VehicleFuelKey, string> = {
   electric: "bg-success",
@@ -105,6 +112,20 @@ function FuelMix({
   );
 }
 
+/** Year-to-date caption of the monthly flows, with the date NEUZU runs to. */
+function monthlyFlowDetail(
+  data: AstraVehicleStatsData,
+  locale: string,
+  t: Translate,
+): string {
+  const end = astraDate(data.datasets?.neuzu?.periodEnd);
+  return end
+    ? t("stats.vehicleYtdThroughDate", {
+        date: end.toLocaleDateString(locale, { timeZone: "UTC" }),
+      })
+    : t("stats.vehicleNewDetail");
+}
+
 function sortCantonRows(
   rows: MonthlyCantonVehicleMetrics[],
 ): MonthlyCantonVehicleMetrics[] {
@@ -123,7 +144,7 @@ function SwitzerlandPanel({
 }: {
   data: AstraVehicleStatsData;
   locale: string;
-  t: (key: string) => string;
+  t: Translate;
 }) {
   const monthly = data.monthly.latest;
   const rows = useMemo(
@@ -159,7 +180,7 @@ function SwitzerlandPanel({
         <MetricCard
           label={t("stats.vehicleNew")}
           value={formatNumber(monthly.national.newRegistrations.total, locale)}
-          detail={t("stats.vehicleNewDetail")}
+          detail={monthlyFlowDetail(data, locale, t)}
           icon={<CalendarDays className="h-4 w-4 text-success" />}
         />
         <MetricCard
@@ -256,14 +277,34 @@ function TicinoPanel({
 }: {
   data: AstraVehicleStatsData;
   locale: string;
-  t: (key: string) => string;
+  t: Translate;
 }) {
   const monthly = data.monthly.latest;
   const ticino = monthly.byCanton.find((row) => row.code === "TI");
   const weekly = data.weekly.latest;
-  const history = data.weekly.history.slice(-12);
+  const allWeeks = data.weekly.history;
+  const history = allWeeks.slice(-12);
   const maxWeekly = Math.max(...history.map((item) => item.ticinoTotal), 1);
   if (!ticino) return null;
+
+  const weekNumber = astraWeekNumber(weekly.period);
+  const latestIncrease = astraWeeklyIncrease(
+    allWeeks,
+    weekly.period,
+    "ticinoTotal",
+  );
+  const weeklyDetail = [
+    weekNumber === null
+      ? weekly.period
+      : t("stats.vehicleYtdThroughWeek", { week: weekNumber }),
+    latestIncrease === null
+      ? null
+      : t("stats.vehicleWeekIncrease", {
+          count: formatNumber(latestIncrease, locale),
+        }),
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <section aria-labelledby="vehicle-frontaliere-title" className="space-y-5">
@@ -292,13 +333,13 @@ function TicinoPanel({
         <MetricCard
           label={t("stats.vehicleTicinoWeekly")}
           value={formatNumber(weekly.byCanton.TI?.total || 0, locale)}
-          detail={weekly.period}
+          detail={weeklyDetail}
           icon={<CalendarDays className="h-4 w-4 text-warning" />}
         />
         <MetricCard
           label={t("stats.vehicleTicinoNew")}
           value={formatNumber(ticino.newRegistrations.total, locale)}
-          detail={t("stats.vehicleNewDetail")}
+          detail={monthlyFlowDetail(data, locale, t)}
           icon={<CarFront className="h-4 w-4 text-success" />}
         />
         <MetricCard
@@ -325,25 +366,37 @@ function TicinoPanel({
             </span>
           </div>
           <div className="mt-5 space-y-3">
-            {history.map((point) => (
-              <div
-                key={point.period}
-                className="grid grid-cols-[72px_1fr_auto] items-center gap-3 text-xs"
-              >
-                <span className="text-muted">{point.period}</span>
-                <div className="h-2 overflow-hidden rounded-full bg-surface">
-                  <div
-                    className="h-full rounded-full bg-accent"
-                    style={{
-                      width: `${Math.max(3, (point.ticinoTotal / maxWeekly) * 100)}%`,
-                    }}
-                  />
+            {history.map((point) => {
+              const increase = astraWeeklyIncrease(
+                allWeeks,
+                point.period,
+                "ticinoTotal",
+              );
+              return (
+                <div
+                  key={point.period}
+                  className="grid grid-cols-[72px_1fr_auto] items-center gap-3 text-xs"
+                >
+                  <span className="text-muted">{point.period}</span>
+                  <div className="h-2 overflow-hidden rounded-full bg-surface">
+                    <div
+                      className="h-full rounded-full bg-accent"
+                      style={{
+                        width: `${Math.max(3, (point.ticinoTotal / maxWeekly) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="min-w-24 text-right font-semibold tabular-nums text-heading">
+                    {formatNumber(point.ticinoTotal, locale)}
+                    {increase !== null && (
+                      <span className="ml-1 font-normal text-muted">
+                        (+{formatNumber(increase, locale)})
+                      </span>
+                    )}
+                  </span>
                 </div>
-                <span className="min-w-16 text-right font-semibold tabular-nums text-heading">
-                  {formatNumber(point.ticinoTotal, locale)}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
         <div className="rounded-2xl border border-edge bg-surface-alt/40 p-4">
