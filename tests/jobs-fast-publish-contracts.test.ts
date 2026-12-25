@@ -24,6 +24,7 @@ import {
   MAX_SITEMAP_REMOVALS_PER_RUN,
   prepareSitemapUpdates,
   formatSitemapRemovals,
+  holdUnpublishedRouteChanges,
   publishPreparedFastBatch,
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
@@ -40,6 +41,7 @@ import {
   writeDryRunParityDiff,
 } from "../scripts/publish-jobs-fast.mjs";
 import { discoverFastPublishJobs } from "../scripts/lib/jobs-fast-publish-state.mjs";
+import { createOfferDefects } from "../scripts/lib/jobs-fast-offer-defects.mjs";
 import { dedupeListingInventoryById } from "../scripts/lib/listing-inventory-identity.mjs";
 import { compareActiveJobsByStableOrder } from "../build-plugins/shared/activeJobOrder.mjs";
 import { filterFastLaneHubInventory } from "../build-plugins/shared/fastLaneHubInventory";
@@ -414,6 +416,88 @@ describe("jobs fast-publish writer admission", () => {
     expect(batch.leaseSet).toBeNull();
     expect([...batch.deferredIds]).toEqual(["busy", "free"]);
     expect(acquire).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("jobs fast-publish offers whose address moved", () => {
+  const MOVED = 57;
+  // The batch of 2026-12-25: 188 offers, 57 with a new address, from 15 employers.
+  const candidates = Array.from({ length: 188 }, (_, i) => ({
+    id: `offer-${i}`,
+    previousPaths: [i < MOVED ? `/zurigo/offer-${i}/` : `/ticino/offer-${i}/`],
+  }));
+  const receipt = {
+    pages: candidates.map(({ id }) => ({ id, path: `/ticino/${id}/`, relatedHrefs: [] })),
+    sitemapEntries: candidates.map(({ id }) => ({ id })),
+    hubUpdates: [
+      { path: "/ticino/", grid: '<a href="/ticino/offer-187/">unmoved</a>' },
+      { path: "/zurigo/", grid: '<a href="/ticino/offer-0/">moved</a>' },
+    ],
+  };
+  const save = vi.fn(async (_entries: { id: string; reason: string }[]) => {});
+  const ledger = () => createOfferDefects({
+    batchSize: candidates.length,
+    employerForId: (id: string) => `employer-${Number(id.split("-")[1]) % 15}`,
+    save,
+    undo: vi.fn(),
+  });
+  const hold = (defects: ReturnType<typeof ledger>) => holdUnpublishedRouteChanges(receipt, candidates, {
+    defects,
+    scopeForRoute: (route: string) => ({ section: route.split("/")[1], locale: "it" }),
+    readRendered: () => "<body>new</body>",
+  });
+  // Through the real live read: only a 404 or another page means "not published".
+  const liveAnswers = (answer: () => Promise<Response>) => vi.stubGlobal("fetch", vi.fn(answer));
+
+  beforeEach(() => {
+    save.mockClear();
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it.each([
+    ["is missing", () => new Response("", { status: 404 })],
+    ["is another page", () => new Response("<body>old</body>")],
+  ])("publishes the 131 others and holds the 57 whose new address %s", async (_, answer) => {
+    liveAnswers(async () => answer());
+    const defects = ledger();
+    const rest = await hold(defects);
+    expect(rest.receipt.pages).toEqual(receipt.pages.slice(MOVED));
+    expect(rest.receipt.sitemapEntries).toEqual(receipt.sitemapEntries.slice(MOVED));
+    expect(rest.receipt.hubUpdates).toEqual([receipt.hubUpdates[0]]);
+    expect(rest.deferredIds.size).toBe(MOVED);
+    expect(defects.heldIds.size).toBe(MOVED);
+    expect(save).toHaveBeenCalledOnce();
+    expect(save.mock.calls[0][0][0]).toEqual({
+      id: "offer-0",
+      reason: "route-not-published: canonical route changed and full deploy has not published /ticino/offer-0/",
+    });
+  });
+
+  it.each([
+    ["HTTP 503", async () => new Response("", { status: 503 }), "returned HTTP 503"],
+    ["HTTP 403", async () => new Response("", { status: 403 }), "returned HTTP 403"],
+    ["no answer", async () => { throw new TypeError("fetch failed"); }, "fetch failed"],
+  ])("stops the run and holds nothing when the check cannot read the site: %s", async (_, answer, message) => {
+    liveAnswers(answer);
+    const defects = ledger();
+    await expect(hold(defects)).rejects.toThrow(message);
+    expect(save).not.toHaveBeenCalled();
+    expect(defects.heldIds.size).toBe(0);
+  });
+
+  it("recognises a published page behind what the edge adds to it", async () => {
+    // Every served page carries this per-request script: a byte comparison never passes.
+    const challenge = '<script>(function(){window.__CF$cv$params={r:"1"};var a="/cdn-cgi/challenge-platform/scripts/jsd/main.js";})();</script>';
+    liveAnswers(async () => new Response(`<body>new${challenge}</body>`));
+    const rest = await hold(ledger());
+    expect(rest.receipt.pages).toEqual(receipt.pages);
+    expect(rest.deferredIds.size).toBe(0);
+    expect(save).not.toHaveBeenCalled();
   });
 });
 

@@ -33,7 +33,7 @@ import {
   runLiveAdoption,
   selectAdoptionCandidates,
 } from "./lib/jobs-fast-adopt.mjs";
-import { decideFastLaneRelaunch } from "./lib/jobs-fast-relaunch.mjs";
+import { countHoldsMakingRoom, countQueuedOffers, decideFastLaneRelaunch } from "./lib/jobs-fast-relaunch.mjs";
 import {
   createOfferDefects,
   MAX_DAILY_RETRIES_PER_RUN,
@@ -2012,6 +2012,10 @@ export async function readPropagatedFastBatch(receipt, timedOut, scopeForRoute, 
  * Offers whose canonical routes changed while the live site does not serve the
  * new page yet. The full deploy publishes the move; until then the offer waits
  * alone. Returns offer ID -> reason.
+ *
+ * Only a certain answer means "not published": a 404 (`fetchLive` returns null)
+ * or another page, by the parity criterion. Any other status, a timeout or a
+ * network error makes `fetchLive` throw, so a broken check stops the run.
  */
 export async function findUnpublishedRouteChanges(receipt, candidates, { fetchLive, readRendered }) {
   const unpublished = new Map();
@@ -2028,8 +2032,8 @@ export async function findUnpublishedRouteChanges(receipt, candidates, { fetchLi
     }
     for (const page of pages) {
       const live = await fetchLive(`${BASE_URL}${page.path}`);
-      if (live !== null &&
-        stripFastPageGeneration(live) === renderJobHtmlWithEdgeHead(readRendered(page.path))) continue;
+      // Not a byte comparison: the edge adds a per-request script to every page.
+      if (live !== null && isSameFastJobPage(live, readRendered(page.path), page.relatedHrefs)) continue;
       unpublished.set(id, `canonical route changed and full deploy has not published ${page.path}`);
       break;
     }
@@ -2039,6 +2043,21 @@ export async function findUnpublishedRouteChanges(receipt, candidates, { fetchLi
       );
   }
   return unpublished;
+}
+
+/**
+ * Offers whose new address is not live leave the batch and wait, one by one. A
+ * wait is no defect (a retranslated title moves an address until the next full
+ * deploy), so it never counts towards the systemic limit. A read error throws
+ * before anything is held.
+ */
+export async function holdUnpublishedRouteChanges(receipt, candidates, {
+  defects, scopeForRoute, readRendered,
+  fetchLive = (url) => fetchLiveText(url, { allowMissing: true }),
+}) {
+  const waiting = await findUnpublishedRouteChanges(receipt, candidates, { fetchLive, readRendered });
+  await defects.postpone(waiting, "route-not-published");
+  return selectFastLaneWritableBatch(receipt, new Set(), scopeForRoute, waiting.keys());
 }
 
 async function readFastShardHistory({ section, locale }, request = fetch) {
@@ -2610,6 +2629,11 @@ export async function runJobsFastPublish({
       })
     : [];
   const batchIds = candidates.map((candidate) => candidate.id);
+  const heldResult = (outcome) => ({
+    outcome, offers: 0, pages: 0,
+    heldOffers: countHoldsMakingRoom(ready, defects.heldIds),
+    queuedRemaining: countQueuedOffers(ready, new Set(), defects.heldIds),
+  });
   const expectedPagePlan = buildFastLaneExpectedPagePlan(
     validJobs,
     batchIds,
@@ -2753,7 +2777,7 @@ export async function runJobsFastPublish({
     receipt = assetReceipt;
     let outputPageCount = receipt.pages.length + (receipt.hubUpdates || []).length;
     if (!dryRun && !sitemapOnly && candidates.length === 0)
-      return { outcome: "assets-deferred", offers: 0, pages: 0 };
+      return heldResult("assets-deferred");
 
     // Offers the full deploy already serves leave the queue without a publish.
     // Never fails the run: the batch does not depend on it.
@@ -2938,18 +2962,16 @@ export async function runJobsFastPublish({
       outputPageCount = receipt.pages.length + receipt.hubUpdates.length;
       if (!sitemapOnly && candidates.length === 0 && outputPageCount === 0)
         return { outcome: "shard-history-deferred", offers: 0, pages: 0 };
-      const movedOffers = await findUnpublishedRouteChanges(receipt, candidates, {
-        fetchLive: (url) => fetchLiveText(url, { allowMissing: true }),
+      const moved = await holdUnpublishedRouteChanges(receipt, candidates, {
+        defects, scopeForRoute,
         readRendered: (route) => fs.readFileSync(routeToDistFile(offloadedDist, route), "utf8"),
       });
-      if (movedOffers.size > 0) {
-        await defects.defer(movedOffers, "route-not-published");
-        const moved = selectFastLaneWritableBatch(receipt, new Set(), scopeForRoute, movedOffers.keys());
+      if (moved.deferredIds.size > 0) {
         retainSitemapPathsAndPruneLinks(moved.receipt, moved.deferredIds);
         receipt = moved.receipt;
         outputPageCount = receipt.pages.length + receipt.hubUpdates.length;
         if (candidates.length === 0 && outputPageCount === 0)
-          return { outcome: "offers-deferred", offers: 0, pages: 0 };
+          return heldResult("offers-deferred");
       }
       scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
 
@@ -3085,9 +3107,8 @@ export async function runJobsFastPublish({
         liveVerifiedOffers: stateRecords.filter(({ paths }) => paths.length > 0).length,
         offers: stateRecords.length,
         pages: outputPageCount,
-        // Deadline refreshes alone are no reason to start another run.
-        queuedRemaining: ready.filter(({ id, deadlineRefresh }) =>
-          !deadlineRefresh && !publishedIds.has(id)).length,
+        heldOffers: countHoldsMakingRoom(ready, defects.heldIds),
+        queuedRemaining: countQueuedOffers(ready, publishedIds, defects.heldIds),
       };
     } finally {
       try {
