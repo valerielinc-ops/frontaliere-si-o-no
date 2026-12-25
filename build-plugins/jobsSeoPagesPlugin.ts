@@ -16102,6 +16102,7 @@ ${staticAnalyticsHtml}
   ? ExpiredArchiveLedger.open({
    file: np.join(rootDir, '.cache', 'expired-ledger', `${process.env.BUILD_LOCALE || 'all'}.jsonl`),
    previousFile: process.env.EXPIRED_ARCHIVE_LEDGER_PREVIOUS || undefined,
+   minMatch: process.env.EXPIRED_ARCHIVE_LEDGER_MIN_MATCH ? Number(process.env.EXPIRED_ARCHIVE_LEDGER_MIN_MATCH) : undefined,
    ownedLocales: EXPIRED_LEDGER_LOCALES.filter((locale) => shouldEmitLocale(locale)),
    builtAt: Date.now(),
   })
@@ -16161,7 +16162,7 @@ ${staticAnalyticsHtml}
   expiredSweepTiming.overflowCount++;
  }
  if (expiredLedger) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
- const expiredLedgerTask = expiredLedger?.begin({
+ const expiredLedgerTask = expiredLedger?.attempt(() => expiredLedger.begin({
   slug,
   pathScoped: sweepTask.pathScoped,
   named: (sweepTask.pathScoped ? sweepTask.routePaths : tracking[slug]) ?? {},
@@ -16169,7 +16170,7 @@ ${staticAnalyticsHtml}
   orphan: expiredArchiveOwners.hasClaim(slug) ? undefined : orphanGscData.get(slug),
   isActiveSlug: (locale) => isCurrentSlugForLocale(slug, locale),
   isTaken: isExpiredLedgerPathTaken,
- });
+ }));
  // Resolve the task's candidate routes, even if every locale is rejected.
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.routes);
  const claimsStartedAt = performance.now();

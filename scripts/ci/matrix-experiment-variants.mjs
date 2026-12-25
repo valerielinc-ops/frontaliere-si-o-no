@@ -74,6 +74,9 @@ export const ALLOWED_ENV_KEYS = Object.freeze([
   // `<run id>:<variant>` (or `self:<variant>` for an earlier leg of the same
   // run) whose ledger this leg compares with its own decisions.
   'EXPIRED_ARCHIVE_LEDGER_FROM',
+  // Share of the rows that ledger must know (default EXPIRED_LEDGER_MIN_MATCH).
+  // With `1` the leg claims the same data: any difference fails it too.
+  'EXPIRED_ARCHIVE_LEDGER_MIN_MATCH',
 ]);
 
 const ALLOWED_ENV_KEY_SET = new Set(ALLOWED_ENV_KEYS);

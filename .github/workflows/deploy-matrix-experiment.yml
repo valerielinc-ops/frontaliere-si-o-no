@@ -1128,8 +1128,10 @@ jobs:
           outcome=".cache/expired-ledger/$LEDGER_LOCALE.comparison.json"
           if [ ! -s "$outcome" ]; then echo "::error::the build compared no expired ledger"; exit 1; fi
           cat "$outcome"
-          jq -e '.status == "compared" and .checked > 0' "$outcome" >/dev/null || {
-            echo "::error::expired ledger comparison: $(jq -r '"\(.status) checked=\(.checked) \(.reason // "")"' "$outcome")"
+          # A leg that asks for every row (minMatch 1) claims the same data: there
+          # a single difference fails too. Otherwise differences are the measure.
+          jq -e '.status == "compared" and .checked > 0 and (.minMatch < 1 or .wrong == 0)' "$outcome" >/dev/null || {
+            echo "::error::expired ledger comparison: $(jq -r '"\(.status) matched=\(.matched)/\(.rows) checked=\(.checked) wrong=\(.wrong) \(.reason // "")"' "$outcome")"
             exit 1
           }
 

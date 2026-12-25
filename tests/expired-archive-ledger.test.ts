@@ -28,15 +28,15 @@ type Task = {
   slug: string; record?: string; route?: string; orphan?: unknown; status?: number[]; paths?: Partial<Record<ExpiredLedgerLocale, string>>;
   noindex?: boolean; hreflang?: boolean; titled?: boolean; expiredAt?: string; redirect?: string; sitemap?: number; archive?: number;
 };
-type Build = { previous?: string; taken?: string[]; active?: string[]; locales?: ExpiredLedgerLocale[]; builtAt?: number };
+type Build = { previous?: string; taken?: string[]; active?: string[]; locales?: ExpiredLedgerLocale[]; builtAt?: number; minMatch?: number };
 
 /** One build: `taken` are the paths held when each task starts. */
-function build(name: string, tasks: Task[], { previous, taken = [], active = [], locales = ['en'], builtAt = 1_000 }: Build = {}) {
+function build(name: string, tasks: Task[], { previous, taken = [], active = [], locales = ['en'], builtAt = 1_000, minMatch }: Build = {}) {
   const lines: string[] = [];
   const warnings: string[] = [];
   const file = path.join(root, `${name}.jsonl`);
   const ledger = ExpiredArchiveLedger.open({
-    file, previousFile: previous, ownedLocales: locales, builtAt, log: (line) => lines.push(line), warn: (line) => warnings.push(line),
+    file, previousFile: previous, minMatch, ownedLocales: locales, builtAt, log: (line) => lines.push(line), warn: (line) => warnings.push(line),
   })!;
   for (const { slug, record = 'a'.repeat(16), route, orphan, status = [0, STATUS.won, 0, 0], paths, ...rest } of tasks) {
     const named = { en: route ?? `/en/x/${slug}/` };
@@ -69,9 +69,9 @@ describe('expired archive ledger', () => {
     expect(first.comparison).toBeNull();
     const second = build('two', tasks, { previous: first.file });
     expect(second.comparison).toEqual({
-      status: 'compared', previousRows: 4, matched: 4, checked: 4, wrong: 0, wrongByCategory: {}, contentCompared: false,
+      status: 'compared', previousRows: 4, rows: 4, matched: 4, minMatch: 0.95, sameCommon: true, checked: 4, wrong: 0, wrongByCategory: {}, contentCompared: false,
     });
-    expect(second.log).toContain('comparison=compared checked=4 wrong=0 page-text=not-compared');
+    expect(second.log).toContain('comparison=compared matched=100.00% (at least 95%) reusable=100.00% checked=4 wrong=0 common=same page-text=not-compared');
     expect(second.log).toContain('gone=0 duplicate-keys=0');
     expect(second.warnings).toBe('');
     expect(fs.readFileSync(second.file, 'utf8')).toBe(fs.readFileSync(first.file, 'utf8'));
@@ -87,7 +87,7 @@ describe('expired archive ledger', () => {
       { slug: 'new' }, { slug: 'same' }, { slug: 'changed', record: 'b'.repeat(16) }, { slug: 'rerouted', route: '/en/z/rerouted/' },
       { slug: 'searched', orphan: { clicks: 1 } }, { slug: 'indexable', noindex: false }, { slug: 'reactivated' }, { slug: 'contested' },
       { slug: 'freed' }, { slug: 'still-taken', status: [0, STATUS.taken, 0, 0] }, { slug: 'closed-again' },
-    ], { previous: first.file, taken: ['/en/x/contested/', '/en/x/still-taken/'], active: ['reactivated'] });
+    ], { previous: first.file, taken: ['/en/x/contested/', '/en/x/still-taken/'], active: ['reactivated'], minMatch: 0.9 });
     expect(second.log).toContain('reusable=2 own_pages=1');
     expect(second.log).toContain('recomputed: new=1 duplicate=0 record=1 routes=1 orphan=1 indexable=1 contested=2 freed=2');
     expect(second.log).toContain('matched=10 gone=1');
@@ -133,9 +133,33 @@ describe('expired archive ledger', () => {
     for (const [tasks, matched] of [[[{ slug: 'b' }], 0], [[{ slug: 'a', record: 'b'.repeat(16) }], 1], [[], 0]] as Array<[Task[], number]>) {
       const second = build('two', tasks, { previous: first.file });
       expect(second.comparison).toMatchObject({ status: 'empty', matched, checked: 0 });
-      expect(second.warnings).toContain('::warning::[expired-ledger] en: comparison=empty checked=0');
+      expect(second.warnings).toMatch(/::warning::\[expired-ledger\] en: comparison=empty .* checked=0 /);
       expect(second.log).not.toContain('comparison=');
     }
+  });
+
+  it('asks an earlier ledger to know enough of the rows', () => {
+    const slugs = Array.from({ length: 20 }, (_, index) => ({ slug: `s${index}` }));
+    const first = build('one', slugs);
+    const grown = (extra: number, minMatch?: number) => build('two', [...slugs, ...Array.from({ length: extra }, (_, index) => ({ slug: `n${index}` }))], { previous: first.file, minMatch });
+    // 20 of 21 rows are 95.2%, 20 of 22 are 90.9%.
+    expect(grown(1).comparison).toMatchObject({ status: 'compared', rows: 21, matched: 20, sameCommon: false });
+    const low = grown(2);
+    expect(low.comparison).toMatchObject({ status: 'low-coverage', rows: 22, matched: 20, checked: 20, wrong: 0 });
+    expect(low.warnings).toContain('comparison=low-coverage matched=90.91% (at least 95%)');
+    expect(grown(2, 0.9).comparison).toMatchObject({ status: 'compared' });
+    expect(grown(1, 1).comparison).toMatchObject({ status: 'low-coverage' });
+    expect(grown(0, 1).comparison).toMatchObject({ status: 'compared', sameCommon: true });
+  });
+
+  it('drops the ledger, not the build, when a task cannot be recorded', () => {
+    const warnings: string[] = [];
+    const file = path.join(root, 'one.jsonl');
+    const ledger = ExpiredArchiveLedger.open({ file, ownedLocales: ['en'], builtAt: 1, warn: (line) => warnings.push(line) })!;
+    expect(ledger.attempt(() => { throw new Error('circular'); })).toBeUndefined();
+    ledger.close();
+    expect(warnings).toEqual(['::warning::[expired-ledger] en: not written: circular']);
+    expect(fs.existsSync(file)).toBe(false);
   });
 
   it('rejects a damaged, foreign, future or missing ledger and says why', () => {
@@ -280,6 +304,7 @@ describe('expired sweep with the shadow ledger', () => {
     const grown = await sweep({ ledger: true, previous: on.file, names: ['alfa', 'bravo', 'delta'] });
     expect(grown.lines).toContain(`reusable=16 own_pages=${aged.length}`);
     expect(grown.lines).toContain('new=8');
-    expect(grown.comparison).toMatchObject({ status: 'compared', checked: 16, wrong: 0 });
+    // 24 rows of 32: a ledger of too different a build is no proof.
+    expect(grown.comparison).toMatchObject({ status: 'low-coverage', rows: 32, matched: 24, checked: 16, wrong: 0 });
   }, 600_000);
 });

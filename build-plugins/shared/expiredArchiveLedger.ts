@@ -23,6 +23,11 @@ import { ACTIVE_JOB_PAGE_LOCALES, type ActiveJobPageLocale } from './activeJobPa
 export const EXPIRED_LEDGER_LOCALES = ACTIVE_JOB_PAGE_LOCALES;
 export type ExpiredLedgerLocale = ActiveJobPageLocale;
 export const EXPIRED_LEDGER_VERSION = 2;
+/**
+ * Share of this build's rows an earlier ledger must know before a comparison
+ * counts. The only default: a bench leg may ask for more, never by editing it.
+ */
+export const EXPIRED_LEDGER_MIN_MATCH = 0.95;
 /** Shorter than any row, to reject a row count the file cannot hold. */
 const MIN_ROW_BYTES = 40;
 
@@ -118,7 +123,7 @@ export class ExpiredLedgerIndex {
         if (header.version !== EXPIRED_LEDGER_VERSION) throw new Error(`version ${header.version}, expected ${EXPIRED_LEDGER_VERSION}`);
         if (header.locales !== expected.locales) throw new Error(`written for ${header.locales}, expected ${expected.locales}`);
         if (!Number.isFinite(header.builtAt) || header.builtAt > expected.builtAt) throw new Error(`invalid date ${header.builtAt}`);
-        index = new ExpiredLedgerIndex(footer.rows, header.builtAt);
+        index = new ExpiredLedgerIndex(footer.rows, header.builtAt, footer.common);
       } else {
         const [common, leg] = JSON.parse(line) as [CommonRow, [number, number]];
         index.add(common, leg);
@@ -131,7 +136,7 @@ export class ExpiredLedgerIndex {
     return index;
   }
 
-  private constructor(rows: number, readonly builtAt: number) {
+  private constructor(rows: number, readonly builtAt: number, readonly common: string) {
     this.rows = rows;
     this.slots = new Int32Array(2 ** Math.ceil(Math.log2(Math.max(rows, 1) * 1.5 + 1))).fill(-1);
     this.keys = new Uint32Array(rows * 2);
@@ -258,7 +263,7 @@ function resultWords(paths: CommonRow[6], expiredAt: string, redirects: CommonRo
   return [JSON.stringify(paths), expiredAt, JSON.stringify(redirects)].flatMap((value) => wordsOf(expiredLedgerDigest(value)));
 }
 
-function readFooter(file: string): { rows: number; digest: string } {
+function readFooter(file: string): { rows: number; common: string; digest: string } {
   const fd = fs.openSync(file, 'r');
   try {
     const { size } = fs.fstatSync(fd);
@@ -326,6 +331,8 @@ export type ExpiredLedgerOutcome = {
 export type ExpiredLedgerOptions = {
   file: string;
   previousFile?: string;
+  /** Share of the rows, 0 to 1, that `previousFile` must know. */
+  minMatch?: number;
   ownedLocales: readonly ExpiredLedgerLocale[];
   builtAt: number;
   log?: (line: string) => void;
@@ -337,11 +344,15 @@ const messageOf = (error: unknown): string => (error instanceof Error ? error.me
 
 /** Written beside the ledger when the build was given an earlier one. */
 export type ExpiredLedgerComparison = {
-  /** Only `compared` proves anything: `empty` found no result to check. */
-  status: 'compared' | 'empty' | 'rejected' | 'failed';
+  /** Only `compared` proves anything: `empty` found no result to check, `low-coverage` too few rows. */
+  status: 'compared' | 'low-coverage' | 'empty' | 'rejected' | 'failed';
   reason?: string;
   previousRows: number;
+  rows: number;
   matched: number;
+  minMatch: number;
+  /** Same decisions, in the same order, as the build that wrote the ledger. */
+  sameCommon: boolean;
   checked: number;
   wrong: number;
   wrongByCategory: Record<string, number>;
@@ -355,6 +366,7 @@ export class ExpiredArchiveLedger {
   private readonly common = createHash('sha256');
   private readonly digest = createHash('sha256');
   private readonly locales: string;
+  private readonly minMatch: number;
   private rejected = '';
   private failure = '';
   private buffer: string[] = [];
@@ -384,6 +396,8 @@ export class ExpiredArchiveLedger {
 
   private constructor(private readonly options: ExpiredLedgerOptions) {
     this.locales = options.ownedLocales.join('+');
+    this.minMatch = options.minMatch ?? EXPIRED_LEDGER_MIN_MATCH;
+    if (!(this.minMatch > 0 && this.minMatch <= 1)) throw new Error(`minimum match ${options.minMatch}, expected a share up to 1`);
     fs.mkdirSync(path.dirname(options.file), { recursive: true });
     this.temp = `${options.file}.${process.pid}.tmp`;
     if (options.previousFile) {
@@ -505,6 +519,16 @@ export class ExpiredArchiveLedger {
     return null;
   }
 
+  /** An error in the shadow check drops the ledger, never the build. */
+  attempt<T>(step: () => T): T | undefined {
+    try {
+      return step();
+    } catch (error) {
+      this.failure ||= messageOf(error);
+      return undefined;
+    }
+  }
+
   finish(task: ExpiredLedgerTask, outcome: ExpiredLedgerOutcome): void {
     const elapsed = performance.now() - task.startedAt;
     let anyPath = false;
@@ -560,18 +584,24 @@ export class ExpiredArchiveLedger {
     }
     if (this.failure) this.warn(`not written: ${this.failure}`);
     else this.log(`rows=${this.rows} bytes=${this.bytes} own_pages=${this.ownPages} compute_s=${(this.computeMs / 1000).toFixed(1)} common=${common}`);
-    if (this.options.previousFile) this.reportComparison();
+    if (this.options.previousFile) this.reportComparison(common);
   }
 
-  private reportComparison(): void {
+  private reportComparison(common: string): void {
     const { previous } = this;
     const matched = previous?.matched ?? 0;
-    const status = this.rejected ? 'rejected' : this.failure ? 'failed' : this.reusable === 0 ? 'empty' : 'compared';
+    const status = this.rejected ? 'rejected' : this.failure ? 'failed' : this.reusable === 0 ? 'empty'
+      : matched < this.rows * this.minMatch ? 'low-coverage' : 'compared';
+    const sameCommon = previous?.common === common;
+    const share = (count: number): string => `${(this.rows ? count * 100 / this.rows : 0).toFixed(2)}%`;
     const comparison: ExpiredLedgerComparison = {
       status,
       ...(this.rejected || this.failure ? { reason: this.rejected || this.failure } : {}),
       previousRows: previous?.rows ?? 0,
+      rows: this.rows,
       matched,
+      minMatch: this.minMatch,
+      sameCommon,
       checked: this.reusable,
       wrong: this.wrongTasks,
       wrongByCategory: Object.fromEntries([...this.wrong].map(([category, { count }]) => [category, count])),
@@ -585,7 +615,8 @@ export class ExpiredArchiveLedger {
     }
     const categories = [...this.wrong].sort((left, right) => right[1].count - left[1].count)
       .map(([category, { count, examples }]) => `${category}=${count} (${examples.join(', ')})`).join(' ');
-    const outcome = `comparison=${status} checked=${this.reusable} wrong=${this.wrongTasks} page-text=not-compared`
+    const outcome = `comparison=${status} matched=${share(matched)} (at least ${this.minMatch * 100}%) reusable=${share(this.reusable)}`
+      + ` checked=${this.reusable} wrong=${this.wrongTasks} common=${sameCommon ? 'same' : 'different'} page-text=not-compared`
       + `${comparison.reason ? ` reason: ${comparison.reason}` : ''}${categories ? ` ${categories}` : ''}`;
     if (status === 'compared' && this.wrongTasks === 0) this.log(outcome);
     else this.warn(outcome);

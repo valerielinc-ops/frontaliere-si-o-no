@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import fs, { readdirSync, readFileSync } from 'node:fs';
+import os from 'node:os';
+import path, { resolve } from 'node:path';
 import YAML from 'yaml';
 import {
   ALLOWED_ENV_KEYS,
@@ -31,6 +33,7 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       'CPU_PROFILE',
       'EXPIRED_ARCHIVE_LEDGER',
       'EXPIRED_ARCHIVE_LEDGER_FROM',
+      'EXPIRED_ARCHIVE_LEDGER_MIN_MATCH',
       'EXPIRED_JOB_EDGE_SECTIONS',
       'FAST_BUILD',
       'INCREMENTAL_MANIFEST',
@@ -364,6 +367,31 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
     // The name one leg uploads is the name the other downloads.
     expect(WORKFLOW_TEXT).toContain('name: expired-ledger-${{ matrix.locale }}-${{ matrix.variant }}');
     expect(WORKFLOW_TEXT).toContain('name: expired-ledger-${{ matrix.locale }}-${{ steps.expired-ledger-source.outputs.variant }}');
+  });
+
+  it('fails a leg whose expired ledger comparison proves too little', () => {
+    const script = (WORKFLOW.jobs['build-locale'].steps as Array<Record<string, any>>)
+      .find((step) => step.name === 'Require an actual expired ledger comparison')!.run as string;
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'ledger-step-'));
+    const file = path.join(cwd, '.cache', 'expired-ledger', 'it.comparison.json');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    const statusOf = (comparison: object | null): number | null => {
+      fs.writeFileSync(file, comparison ? JSON.stringify(comparison) : '');
+      return spawnSync('bash', ['-c', script], { cwd, env: { ...process.env, LEDGER_LOCALE: 'it' } }).status;
+    };
+    try {
+      const compared = { status: 'compared', rows: 100, matched: 96, minMatch: 0.95, checked: 70, wrong: 0 };
+      expect(statusOf(compared)).toBe(0);
+      expect(statusOf({ ...compared, wrong: 3 })).toBe(0);
+      expect(statusOf({ ...compared, status: 'low-coverage', matched: 94 })).toBe(1);
+      expect(statusOf({ ...compared, matched: 100, minMatch: 1 })).toBe(0);
+      expect(statusOf({ ...compared, matched: 100, minMatch: 1, wrong: 1 })).toBe(1);
+      expect(statusOf({ ...compared, status: 'empty', checked: 0 })).toBe(1);
+      expect(statusOf({ ...compared, status: 'rejected', checked: 0, reason: 'digest mismatch' })).toBe(1);
+      expect(statusOf(null)).toBe(1);
+    } finally {
+      fs.rmSync(cwd, { recursive: true, force: true });
+    }
   });
 
   it('accepts CPU profiling as a variant-local flag', () => {
