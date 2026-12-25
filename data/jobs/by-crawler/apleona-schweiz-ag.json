@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "apleona-schweiz-ag-62c7c7d8b59f",
-      "slug": "betriebselektriker-m-w-d-apleona-schweiz-ag-bischofszell",
+      "slug": "elettricista-commerciale-m-f-d-apleona-schweiz-ag-bischofszell",
       "slugByLocale": {
         "de": "betriebselektriker-m-w-d-apleona-schweiz-ag-bischofszell",
-        "it": "betriebselektriker-m-w-d-apleona-schweiz-ag-bischofszell",
-        "en": "betriebselektriker-m-w-d-apleona-schweiz-ag-bischofszell",
-        "fr": "betriebselektriker-m-w-d-apleona-schweiz-ag-bischofszell"
+        "it": "elettricista-commerciale-m-f-d-apleona-schweiz-ag-bischofszell",
+        "en": "business-electrician-m-f-d-apleona-schweiz-ag-bischofszell",
+        "fr": "electricien-d-affaires-h-f-d-apleona-schweiz-ag-bischofszell"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -72,16 +72,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:44:43.994Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:44:43.994Z"
+      "firstSeenAt": "2026-12-24T21:44:43.994Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebselektriker-m-w-d-apleona-schweiz-ag-bischofszell"
+        ],
+        "en": [
+          "betriebselektriker-m-w-d-apleona-schweiz-ag-bischofszell"
+        ],
+        "fr": [
+          "betriebselektriker-m-w-d-apleona-schweiz-ag-bischofszell"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-e2f3361ac7f2",
-      "slug": "sanitarinstallateur-anlagemechaniker-sanitar-e-heizung-m-w-d-apleona-schweiz-ag-schaffhausen",
+      "slug": "installatore-igienico-meccanico-di-impianti-sanitari-e-di-riscaldamento-m-f-d-apleona-schweiz-ag-schaffhausen",
       "slugByLocale": {
         "de": "sanitarinstallateur-anlagemechaniker-sanitar-und-heizung-m-w-d-apleona-schweiz-ag",
-        "it": "sanitarinstallateur-anlagemechaniker-sanitar-e-heizung-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "en": "sanitarinstallateur-anlagemechaniker-sanitar-und-heizung-m-w-d-apleona-schweiz-ag",
-        "fr": "sanitarinstallateur-anlagemechaniker-sanitar-und-heizung-m-w-d-apleona-schweiz-ag"
+        "it": "installatore-igienico-meccanico-di-impianti-sanitari-e-di-riscaldamento-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "en": "sanitary-installer-investment-mechanic-sanitary-and-heating-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "fr": "installation-sanitaire-mecanicien-d-investissement-sanitaire-et-chauffage-h-f-d-apleona-schweiz-ag-schaffhausen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -127,10 +138,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-anlagemechaniker-sanitar-und-heizung-m-w-d-apleona-schweiz-ag",
+          "sanitarinstallateur-anlagemechaniker-sanitar-e-heizung-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "en": [
+          "sanitarinstallateur-anlagemechaniker-sanitar-e-heizung-m-w-d-apleona-schweiz-ag-schaffhausen",
           "sanitarinstallateur-anlagemechaniker-sanitar-und-heizung-m-w-d-apleona-schweiz-ag"
+        ],
+        "fr": [
+          "sanitarinstallateur-anlagemechaniker-sanitar-e-heizung-m-w-d-apleona-schweiz-ag-schaffhausen",
+          "sanitarinstallateur-anlagemechaniker-sanitar-und-heizung-m-w-d-apleona-schweiz-ag"
+        ],
+        "de": [
+          "sanitarinstallateur-anlagemechaniker-sanitar-e-heizung-m-w-d-apleona-schweiz-ag-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-anlagemechaniker-sanitar-e-heizung-m-w-d-apleona-schweiz-ag-schaffhausen",
         "sanitarinstallateur-anlagemechaniker-sanitar-und-heizung-m-w-d-apleona-schweiz-ag"
       ],
       "salaryMin": 65000,
@@ -166,12 +190,12 @@
     },
     {
       "id": "apleona-schweiz-ag-504acd07949a",
-      "slug": "heizungsinstallateur-m-w-d-apleona-schweiz-ag-schaffhausen",
+      "slug": "installatore-di-riscaldamento-m-f-d-apleona-schweiz-ag-schaffhausen",
       "slugByLocale": {
         "de": "heizungsinstallateur-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "it": "heizungsinstallateur-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "en": "heizungsinstallateur-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "fr": "heizungsinstallateur-m-w-d-apleona-schweiz-ag-schaffhausen"
+        "it": "installatore-di-riscaldamento-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "en": "heating-installer-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "fr": "installateur-de-chauffage-h-f-d-apleona-schweiz-ag-schaffhausen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -244,16 +268,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T21:44:43.387Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:44:43.387Z"
+      "firstSeenAt": "2026-12-24T21:44:43.387Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "heizungsinstallateur-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "en": [
+          "heizungsinstallateur-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "fr": [
+          "heizungsinstallateur-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-dbbeef7f2dd9",
-      "slug": "apprendistato-come-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-per-1-august-2027-apleona-schweiz-ag-basel",
+      "slug": "apprendistato-come-specialista-in-manutenzione-aziendale-afc-indirizzo-di-specializzazione-servizio-di-portineria-a",
       "slugByLocale": {
         "de": "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-per-1-august",
-        "it": "apprendistato-come-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-per-1-august-2027-apleona-schweiz-ag-basel",
-        "en": "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-per-1-august",
-        "fr": "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-per-1-august"
+        "it": "apprendistato-come-specialista-in-manutenzione-aziendale-afc-indirizzo-di-specializzazione-servizio-di-portineria-a",
+        "en": "apprenticeship-as-a-facility-maintenance-specialist-swiss-federal-vet-diploma-specialisation-in-domestic-services",
+        "fr": "apprentissage-de-specialiste-en-entretien-d-entreprise-cfc-specialisation-service-de-conciergerie-a-partir-du-1er-aout"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -299,10 +334,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-per-1-august",
+          "apprendistato-come-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-per-1-august-2027-apleona-schweiz-ag-basel"
+        ],
+        "en": [
+          "apprendistato-come-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-per-1-august-2027-apleona-schweiz-ag-basel",
           "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-per-1-august"
+        ],
+        "fr": [
+          "apprendistato-come-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-per-1-august-2027-apleona-schweiz-ag-basel",
+          "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-per-1-august"
+        ],
+        "de": [
+          "apprendistato-come-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-per-1-august-2027-apleona-schweiz-ag-basel"
         ]
       },
       "previousSlugs": [
+        "apprendistato-come-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-per-1-august-2027-apleona-schweiz-ag-basel",
         "lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-per-1-august"
       ],
       "salaryMin": 7800,
@@ -327,12 +375,12 @@
     },
     {
       "id": "apleona-schweiz-ag-969c9fa88bf4",
-      "slug": "servicetechniker-luftung-m-w-d-apleona-schweiz-ag-bischofszell",
+      "slug": "servizio-tecnico-ventilazione-m-f-d-apleona-schweiz-ag-bischofszell",
       "slugByLocale": {
         "de": "servicetechniker-luftung-m-w-d-apleona-schweiz-ag-bischofszell",
-        "it": "servicetechniker-luftung-m-w-d-apleona-schweiz-ag-bischofszell",
-        "en": "servicetechniker-luftung-m-w-d-apleona-schweiz-ag-bischofszell",
-        "fr": "servicetechniker-luftung-m-w-d-apleona-schweiz-ag-bischofszell"
+        "it": "servizio-tecnico-ventilazione-m-f-d-apleona-schweiz-ag-bischofszell",
+        "en": "service-technician-ventilation-m-f-d-apleona-schweiz-ag-bischofszell",
+        "fr": "technicien-de-service-ventilation-h-f-d-apleona-schweiz-ag-bischofszell"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -394,14 +442,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:44:42.781Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:44:42.781Z"
+      "firstSeenAt": "2026-12-24T21:44:42.781Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicetechniker-luftung-m-w-d-apleona-schweiz-ag-bischofszell"
+        ],
+        "en": [
+          "servicetechniker-luftung-m-w-d-apleona-schweiz-ag-bischofszell"
+        ],
+        "fr": [
+          "servicetechniker-luftung-m-w-d-apleona-schweiz-ag-bischofszell"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-e266b542b1ee",
-      "slug": "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
+      "slug": "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung",
       "slugByLocale": {
         "de": "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
-        "it": "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
+        "it": "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung",
         "en": "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
         "fr": "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung"
       },
@@ -465,14 +524,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:44:42.480Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-19T09:34:21.871Z"
+      "firstSeenAt": "2026-10-19T09:34:21.871Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-bed593f7a6cb",
-      "slug": "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
+      "slug": "custode-m-f-d-apleona-schweiz-ag-spreitenbach",
       "slugByLocale": {
         "de": "mitarbeiter-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
-        "it": "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
+        "it": "custode-m-f-d-apleona-schweiz-ag-spreitenbach",
         "en": "mitarbeiter-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
         "fr": "mitarbeiter-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
       },
@@ -520,10 +584,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
+          "mitarbeiter-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
+          "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
+        ],
+        "en": [
+          "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
+        ],
+        "de": [
+          "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
+        ],
+        "fr": [
+          "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
         "mitarbeiter-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
       ],
       "salaryMin": 70000,
@@ -548,10 +623,10 @@
     },
     {
       "id": "apleona-schweiz-ag-44aee1dfb999",
-      "slug": "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich",
+      "slug": "responsabile-dell-oggetto-tecnico-portiere-tecnico-m-f-d-apleona-schweiz-ag-zurich-oerlikon",
       "slugByLocale": {
         "de": "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich",
-        "it": "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich",
+        "it": "responsabile-dell-oggetto-tecnico-portiere-tecnico-m-f-d-apleona-schweiz-ag-zurich-oerlikon",
         "en": "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich",
         "fr": "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich"
       },
@@ -615,14 +690,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:44:41.876Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T09:39:36.414Z"
+      "firstSeenAt": "2026-11-05T09:39:36.414Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-7f30491be288",
-      "slug": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen",
+      "slug": "responsabile-immobiliare-m-f-d-apleona-schweiz-ag-wallisellen",
       "slugByLocale": {
         "de": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen",
-        "it": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen",
+        "it": "responsabile-immobiliare-m-f-d-apleona-schweiz-ag-wallisellen",
         "en": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen",
         "fr": "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen"
       },
@@ -686,16 +766,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:44:41.574Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-25T10:06:15.264Z"
+      "firstSeenAt": "2026-08-25T10:06:15.264Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-c11256aaf7ed",
-      "slug": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-gewerbeliegenschaften-m-w-d",
+      "slug": "senior-addetto-alla-gestione-immobiliare-con-specializzazione-in-immobili-commerciali-m-f-d-apleona-schweiz-ag-zurich",
       "slugByLocale": {
         "de": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-gewerbeliegenschaften-m-w-d",
-        "it": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-gewerbeliegenschaften-m-w-d",
-        "en": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-gewerbeliegenschaften-m-w-d",
-        "fr": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-gewerbeliegenschaften-m-w-d"
+        "it": "senior-addetto-alla-gestione-immobiliare-con-specializzazione-in-immobili-commerciali-m-f-d-apleona-schweiz-ag-zurich",
+        "en": "senior-property-management-officer-with-focus-on-commercial-properties-m-f-d-apleona-schweiz-ag-zurich-wollishofen",
+        "fr": "aine-responsable-de-la-gestion-des-biens-immobiliers-en-particulier-les-biens-commerciaux-h-f-d-apleona-schweiz-ag"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -757,16 +842,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T21:44:41.273Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-07T09:39:04.986Z"
+      "firstSeenAt": "2026-11-07T09:39:04.986Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-gewerbeliegenschaften-m-w-d"
+        ],
+        "en": [
+          "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-gewerbeliegenschaften-m-w-d"
+        ],
+        "fr": [
+          "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-gewerbeliegenschaften-m-w-d"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-991111f86970",
-      "slug": "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen",
+      "slug": "gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
       "slugByLocale": {
         "de": "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen",
-        "it": "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen",
-        "en": "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen",
-        "fr": "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen"
+        "it": "gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "en": "property-management-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "fr": "gestion-des-biens-80-100-h-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -828,16 +924,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:44:40.970Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-11T09:38:44.506Z"
+      "firstSeenAt": "2026-11-11T09:38:44.506Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen"
+        ],
+        "en": [
+          "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen"
+        ],
+        "fr": [
+          "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-941211e83924",
-      "slug": "collaboratore-trice-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember-januar-apleona-schweiz-ag-oftringen",
+      "slug": "personale-di-pulizia-per-la-manutenzione-per-ora-pulizia-manutenzione-con-copertura-festiva-dicembre-gennaio-apleona",
       "slugByLocale": {
         "de": "mitarbeiter-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember",
-        "it": "collaboratore-trice-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember-januar-apleona-schweiz-ag-oftringen",
-        "en": "mitarbeiter-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember",
-        "fr": "mitarbeiter-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember"
+        "it": "personale-di-pulizia-per-la-manutenzione-per-ora-pulizia-manutenzione-con-copertura-festiva-dicembre-gennaio-apleona",
+        "en": "employee-maintenance-cleaning-by-hour-holiday-representation-cleaning-maintenance-december-january-apleona-schweiz-ag",
+        "fr": "nettoyage-d-entretien-des-employes-par-heure-nettoyage-et-entretien-de-la-representation-des-jours-feries-decembre-a"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -883,10 +990,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember",
+          "collaboratore-trice-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember-januar-apleona-schweiz-ag-oftringen"
+        ],
+        "en": [
+          "collaboratore-trice-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember-januar-apleona-schweiz-ag-oftringen",
           "mitarbeiter-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember"
+        ],
+        "fr": [
+          "collaboratore-trice-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember-januar-apleona-schweiz-ag-oftringen",
+          "mitarbeiter-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember"
+        ],
+        "de": [
+          "collaboratore-trice-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember-januar-apleona-schweiz-ag-oftringen"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember-januar-apleona-schweiz-ag-oftringen",
         "mitarbeiter-unterhaltsreinigung-stundenweise-ferienvertretung-reinigung-unterhalt-dezember"
       ],
       "salaryMin": 62500,
@@ -911,10 +1031,10 @@
     },
     {
       "id": "apleona-schweiz-ag-2f199bc77ca1",
-      "slug": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen",
+      "slug": "team-leader-riscaldamento-ventilazione-m-f-d-apleona-schweiz-ag-schaffhausen",
       "slugByLocale": {
         "de": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "it": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen",
+        "it": "team-leader-riscaldamento-ventilazione-m-f-d-apleona-schweiz-ag-schaffhausen",
         "en": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen",
         "fr": "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen"
       },
@@ -989,14 +1109,19 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-23T21:44:40.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-25T21:42:44.409Z"
+      "firstSeenAt": "2026-11-25T21:42:44.409Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-heizung-luftung-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-1f866995a579",
-      "slug": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
+      "slug": "team-leader-immobiliare-contabilita-m-f-d-apleona-schweiz-ag-wallisellen",
       "slugByLocale": {
         "de": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
-        "it": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
+        "it": "team-leader-immobiliare-contabilita-m-f-d-apleona-schweiz-ag-wallisellen",
         "en": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
         "fr": "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen"
       },
@@ -1060,16 +1185,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:44:40.062Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-25T21:42:43.806Z"
+      "firstSeenAt": "2026-11-25T21:42:43.806Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-7a5d761597e3",
-      "slug": "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen",
+      "slug": "elettricista-commerciale-m-f-d-apleona-schweiz-ag-schaffhausen",
       "slugByLocale": {
         "de": "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "it": "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "en": "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "fr": "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        "it": "elettricista-commerciale-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "en": "business-electrician-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "fr": "electricien-d-affaires-h-f-d-apleona-schweiz-ag-schaffhausen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -1142,7 +1272,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T21:44:39.762Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:44:39.762Z"
+      "firstSeenAt": "2026-12-24T21:44:39.762Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "en": [
+          "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "fr": [
+          "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-dc2785fc5302",
@@ -1547,8 +1688,8 @@
       "slugByLocale": {
         "de": "kundenbuchhalter-m-w-d-apleona-schweiz-ag-wallisellen",
         "it": "contabile-clienti-m-f-d-apleona-schweiz-ag-wallisellen",
-        "en": "contabile-clienti-m-f-d-apleona-schweiz-ag-wallisellen",
-        "fr": "contabile-clienti-m-f-d-apleona-schweiz-ag-wallisellen"
+        "en": "customer-accountants-m-f-d-apleona-schweiz-ag-wallisellen",
+        "fr": "comptables-clients-h-f-d-apleona-schweiz-ag-wallisellen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -1597,10 +1738,12 @@
           "kundenbuchhalter-m-w-d-apleona-schweiz-ag-wallisellen"
         ],
         "en": [
-          "kundenbuchhalter-m-w-d-apleona-schweiz-ag-wallisellen"
+          "kundenbuchhalter-m-w-d-apleona-schweiz-ag-wallisellen",
+          "contabile-clienti-m-f-d-apleona-schweiz-ag-wallisellen"
         ],
         "fr": [
-          "kundenbuchhalter-m-w-d-apleona-schweiz-ag-wallisellen"
+          "kundenbuchhalter-m-w-d-apleona-schweiz-ag-wallisellen",
+          "contabile-clienti-m-f-d-apleona-schweiz-ag-wallisellen"
         ]
       },
       "previousSlugs": [

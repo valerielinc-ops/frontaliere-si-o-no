@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "klassenhilfe-1-2-klasse-und-3-4-klasse-16-20-stunden-schule-tscharnergut-bern-52548",
         "it": "klassenhilfe-1-2-klasse-e-3-4-klasse-16-20-stunden-schule-tscharnergut-bern",
-        "en": "klassenhilfe-1-2-klasse-und-3-4-klasse-16-20-stunden-schule-tscharnergut-bern-52548",
-        "fr": "klassenhilfe-1-2-klasse-und-3-4-klasse-16-20-stunden-schule-tscharnergut-bern-52548"
+        "en": "1st-2nd-class-and-3-4th-class-16-20-hours-schule-tscharnergut-bern-52548",
+        "fr": "1ere-2eme-classe-et-3-4eme-classe-16-20-heures-schule-tscharnergut-bern-52548"
       },
       "slugDisambiguator": "52548",
       "company": "Schule Tscharnergut",
@@ -60,6 +60,12 @@
       "previousSlugsByLocale": {
         "it": [
           "klassenhilfe-1-2-klasse-und-3-4-klasse-16-20-stunden-schule-tscharnergut-bern-52548"
+        ],
+        "en": [
+          "klassenhilfe-1-2-klasse-und-3-4-klasse-16-20-stunden-schule-tscharnergut-bern-52548"
+        ],
+        "fr": [
+          "klassenhilfe-1-2-klasse-und-3-4-klasse-16-20-stunden-schule-tscharnergut-bern-52548"
         ]
       },
       "previousSlugs": [
@@ -89,8 +95,8 @@
       "slugByLocale": {
         "de": "heilpadagogin-in-einer-sonderpad-unterstufe-4-oder-7-lektionen-14-oder-25-mo-oder-fr-hps-52547",
         "it": "heilpadagogin-in-einer-sonderpad-unterstufe-4-o-7-lektionen-14-o-25-mo-o-fr-hps-region-thun-steffisburg",
-        "en": "heilpadagogin-in-einer-sonderpad-unterstufe-4-oder-7-lektionen-14-oder-25-mo-oder-fr-hps-52547",
-        "fr": "heilpadagogin-in-einer-sonderpad-unterstufe-4-oder-7-lektionen-14-oder-25-mo-oder-fr-hps-52547"
+        "en": "healing-teacher-in-a-special-course-sub-level-4-or-7-lessons-14-or-25-mo-or-fr-hps-region-thun-steffisburg-52547",
+        "fr": "professeur-de-guerison-dans-un-cours-special-sous-niveau-4-ou-7-lecons-14-ou-25-mo-ou-fr-hps-region-thun-52547"
       },
       "slugDisambiguator": "52547",
       "company": "HPS Region Thun",
@@ -140,6 +146,12 @@
       "previousSlugsByLocale": {
         "it": [
           "heilpadagogin-in-einer-sonderpad-unterstufe-4-oder-7-lektionen-14-oder-25-mo-oder-fr-hps-52547"
+        ],
+        "en": [
+          "heilpadagogin-in-einer-sonderpad-unterstufe-4-oder-7-lektionen-14-oder-25-mo-oder-fr-hps-52547"
+        ],
+        "fr": [
+          "heilpadagogin-in-einer-sonderpad-unterstufe-4-oder-7-lektionen-14-oder-25-mo-oder-fr-hps-52547"
         ]
       },
       "previousSlugs": [
@@ -165,12 +177,12 @@
     },
     {
       "id": "ksml-24e5a5b8dd80",
-      "slug": "klassenlehrperson-7-kl-70-ab-august-27-schule-brunnmatt-steigerhubel-standort-brunnmatt-52546",
+      "slug": "insegnante-di-classe-7-70-dal-27-agosto-schule-brunnmatt-steigerhubel-standort-brunnmatt-bern-52546",
       "slugByLocale": {
         "de": "klassenlehrperson-7-kl-70-ab-august-27-schule-brunnmatt-steigerhubel-standort-brunnmatt-52546",
-        "it": "klassenlehrperson-7-kl-70-ab-august-27-schule-brunnmatt-steigerhubel-standort-brunnmatt-52546",
-        "en": "klassenlehrperson-7-kl-70-ab-august-27-schule-brunnmatt-steigerhubel-standort-brunnmatt-52546",
-        "fr": "klassenlehrperson-7-kl-70-ab-august-27-schule-brunnmatt-steigerhubel-standort-brunnmatt-52546"
+        "it": "insegnante-di-classe-7-70-dal-27-agosto-schule-brunnmatt-steigerhubel-standort-brunnmatt-bern-52546",
+        "en": "class-teacher-7-70-from-august-27-schule-brunnmatt-steigerhubel-standort-brunnmatt-bern-52546",
+        "fr": "professeur-7-70-a-partir-du-27-aout-schule-brunnmatt-steigerhubel-standort-brunnmatt-bern-52546"
       },
       "slugDisambiguator": "52546",
       "company": "Schule Brunnmatt - Steigerhubel / Standort Brunnmatt",
@@ -233,7 +245,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:01:31.066Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:01:31.066Z"
+      "firstSeenAt": "2026-12-24T22:01:31.066Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "klassenlehrperson-7-kl-70-ab-august-27-schule-brunnmatt-steigerhubel-standort-brunnmatt-52546"
+        ],
+        "en": [
+          "klassenlehrperson-7-kl-70-ab-august-27-schule-brunnmatt-steigerhubel-standort-brunnmatt-52546"
+        ],
+        "fr": [
+          "klassenlehrperson-7-kl-70-ab-august-27-schule-brunnmatt-steigerhubel-standort-brunnmatt-52546"
+        ]
+      }
     },
     {
       "id": "ksml-c78f01360991",

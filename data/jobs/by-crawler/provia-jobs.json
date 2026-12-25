@@ -701,7 +701,7 @@
         "de": "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch",
         "it": "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch",
         "en": "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch",
-        "fr": "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
+        "fr": "gestionnaire-de-comptes-h-f-d-provia-executive-gmbh-zentralschweiz-nidwalden"
       },
       "company": "Provia Executive GmbH",
       "companyKey": "provia-jobs",
@@ -763,7 +763,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:16:36.724Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:16:36.724Z"
+      "firstSeenAt": "2026-12-24T22:16:36.724Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
+        ]
+      }
     },
     {
       "id": "provia-jobs-d5adb26e7205",

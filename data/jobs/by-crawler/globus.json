@@ -1653,8 +1653,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-hausdienst-100-w-m-d-globus-ch",
         "it": "collaboratore-trice-hausdienst-100-m-w-d-globus-wallisellen",
-        "en": "mitarbeiter-in-hausdienst-100-w-m-d-globus-ch",
-        "fr": "mitarbeiter-in-hausdienst-100-w-m-d-globus-ch"
+        "en": "employee-housekeeping-100-m-f-d-globus-wallisellen",
+        "fr": "entretien-menager-des-employes-a-100-h-f-d-globus-wallisellen"
       },
       "company": "Globus",
       "companyKey": "globus",
@@ -1702,6 +1702,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-hausdienst-100-w-m-d-globus-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-hausdienst-100-w-m-d-globus-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-hausdienst-100-w-m-d-globus-ch"
         ]
       },

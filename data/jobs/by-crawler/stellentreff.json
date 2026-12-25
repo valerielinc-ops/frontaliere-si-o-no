@@ -609,12 +609,12 @@
     },
     {
       "id": "stellentreff-5aee49f1b7fd",
-      "slug": "zimmermann-zimmerin-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
+      "slug": "falegname-montaggio-in-officina-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "it": "zimmermann-zimmerin-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "en": "zimmermann-zimmerin-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "fr": "zimmermann-zimmerin-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        "it": "falegname-montaggio-in-officina-stellentreff-ag-gossau-st-gallen",
+        "en": "carpenter-assembly-in-the-workshop-stellentreff-ag-gossau-st-gallen",
+        "fr": "menuisier-montage-en-atelier-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -677,16 +677,27 @@
       "validThrough": "2027-03-21T21:07:57.597Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.597Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-zimmerin-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "zimmermann-zimmerin-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-f6a8b858f6de",
-      "slug": "zimmermann-zimmerin-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff",
+      "slug": "falegname-assistente-salario-alto-lunga-perfezione-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff",
-        "it": "zimmermann-zimmerin-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff",
-        "en": "zimmermann-zimmerin-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff",
-        "fr": "zimmermann-zimmerin-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff"
+        "it": "falegname-assistente-salario-alto-lunga-perfezione-stellentreff-ag-gossau-st-gallen",
+        "en": "carpenter-assistant-top-salary-long-service-stellentreff-ag-gossau-st-gallen",
+        "fr": "charpentier-assistant-salaire-eleve-longue-duree-de-service-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -749,7 +760,18 @@
       "validThrough": "2027-03-12T21:07:57.597Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.597Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-zimmerin-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff"
+        ],
+        "en": [
+          "zimmermann-zimmerin-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff"
+        ]
+      }
     },
     {
       "id": "stellentreff-4da1fa306ee1",
@@ -839,12 +861,12 @@
     },
     {
       "id": "stellentreff-a4c202400b30",
-      "slug": "zimmermann-zimmerin-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
+      "slug": "carpenter-salario-alto-lunga-dedizione-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "it": "zimmermann-zimmerin-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "en": "zimmermann-zimmerin-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "fr": "zimmermann-zimmerin-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        "it": "carpenter-salario-alto-lunga-dedizione-stellentreff-ag-gossau-st-gallen",
+        "en": "carpenter-top-salary-long-dedication-stellentreff-ag-gossau-st-gallen",
+        "fr": "carpenter-salaire-top-longue-devotion-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -907,7 +929,18 @@
       "validThrough": "2027-03-04T21:07:57.597Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.597Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-zimmerin-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "zimmermann-zimmerin-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-e6e3d0a00b53",
@@ -2839,12 +2872,12 @@
     },
     {
       "id": "stellentreff-ffb855af3881",
-      "slug": "schweisser-in-per-stahlbau-e-werkstatt-stellentreff-ag-gossau",
+      "slug": "saldatore-per-costruzioni-e-officina-in-acciaio-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "schweisser-in-fur-stahlbau-und-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "it": "schweisser-in-per-stahlbau-e-werkstatt-stellentreff-ag-gossau",
-        "en": "schweisser-in-fur-stahlbau-und-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "fr": "schweisser-in-fur-stahlbau-und-werkstatt-gossau-st-gallen-stellentreff-ch"
+        "it": "saldatore-per-costruzioni-e-officina-in-acciaio-stellentreff-ag-gossau-st-gallen",
+        "en": "welder-for-steel-construction-and-workshop-stellentreff-ag-gossau-st-gallen",
+        "fr": "soudeur-pour-la-construction-et-l-atelier-en-acier-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -2890,10 +2923,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schweisser-in-fur-stahlbau-und-werkstatt-gossau-st-gallen-stellentreff-ch",
+          "schweisser-in-per-stahlbau-e-werkstatt-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "schweisser-in-per-stahlbau-e-werkstatt-stellentreff-ag-gossau",
           "schweisser-in-fur-stahlbau-und-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schweisser-in-per-stahlbau-e-werkstatt-stellentreff-ag-gossau",
+          "schweisser-in-fur-stahlbau-und-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "schweisser-in-per-stahlbau-e-werkstatt-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "schweisser-in-per-stahlbau-e-werkstatt-stellentreff-ag-gossau",
         "schweisser-in-fur-stahlbau-und-werkstatt-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -2915,7 +2961,7 @@
       "validThrough": "2027-03-10T21:07:57.594Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.594Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-9b29042426ef",
@@ -3189,12 +3235,12 @@
     },
     {
       "id": "stellentreff-71a4278dbbd7",
-      "slug": "schreinerpraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
+      "slug": "praticante-di-carpenteria-assemblaggio-in-officina-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "schreinerpraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "it": "schreinerpraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "en": "schreinerpraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "fr": "schreinerpraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        "it": "praticante-di-carpenteria-assemblaggio-in-officina-stellentreff-ag-gossau-st-gallen",
+        "en": "carpentry-practitioner-assembly-in-the-workshop-stellentreff-ag-gossau-st-gallen",
+        "fr": "praticien-menuisier-assemblage-en-atelier-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -3257,16 +3303,27 @@
       "validThrough": "2027-03-21T21:07:57.593Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.593Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreinerpraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "schreinerpraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreinerpraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-0fe0d223c4db",
-      "slug": "schreiner-in-werkstat-per-langfristig-stellentreff-ag-gossau",
+      "slug": "falegname-officina-per-il-lungo-periodo-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "schreiner-in-werkstat-fur-langfristig-gossau-st-gallen-stellentreff-ch",
-        "it": "schreiner-in-werkstat-per-langfristig-stellentreff-ag-gossau",
-        "en": "schreiner-in-werkstat-fur-langfristig-gossau-st-gallen-stellentreff-ch",
-        "fr": "schreiner-in-werkstat-fur-langfristig-gossau-st-gallen-stellentreff-ch"
+        "it": "falegname-officina-per-il-lungo-periodo-stellentreff-ag-gossau-st-gallen",
+        "en": "carpenter-workshop-for-the-long-term-stellentreff-ag-gossau-st-gallen",
+        "fr": "charpentier-atelier-a-long-terme-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -3312,10 +3369,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-werkstat-fur-langfristig-gossau-st-gallen-stellentreff-ch",
+          "schreiner-in-werkstat-per-langfristig-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "schreiner-in-werkstat-per-langfristig-stellentreff-ag-gossau",
           "schreiner-in-werkstat-fur-langfristig-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreiner-in-werkstat-per-langfristig-stellentreff-ag-gossau",
+          "schreiner-in-werkstat-fur-langfristig-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "schreiner-in-werkstat-per-langfristig-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-werkstat-per-langfristig-stellentreff-ag-gossau",
         "schreiner-in-werkstat-fur-langfristig-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -3337,16 +3407,16 @@
       "validThrough": "2027-03-17T21:07:57.593Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.593Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-432a3fc3d44e",
-      "slug": "schreinerpraktiker-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
+      "slug": "professionista-di-carpenteria-ottimo-stipendio-lunga-dedizione-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "schreinerpraktiker-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "it": "schreinerpraktiker-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "en": "schreinerpraktiker-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "fr": "schreinerpraktiker-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        "it": "professionista-di-carpenteria-ottimo-stipendio-lunga-dedizione-stellentreff-ag-gossau-st-gallen",
+        "en": "carpentry-practitioner-top-salary-long-dedication-stellentreff-ag-gossau-st-gallen",
+        "fr": "praticien-en-menuiserie-salaire-optimal-longue-devotion-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -3409,7 +3479,18 @@
       "validThrough": "2027-03-04T21:07:57.593Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.593Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreinerpraktiker-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "schreinerpraktiker-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreinerpraktiker-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-ffa06eb051d8",
@@ -3513,12 +3594,12 @@
     },
     {
       "id": "stellentreff-a6255a9c7edc",
-      "slug": "schreiner-in-monteur-per-festanstellung-stellentreff-ag-st-gallen",
+      "slug": "falegname-fitter-per-impiego-permanente-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "schreiner-in-monteur-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "it": "schreiner-in-monteur-per-festanstellung-stellentreff-ag-st-gallen",
-        "en": "schreiner-in-monteur-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "schreiner-in-monteur-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        "it": "falegname-fitter-per-impiego-permanente-stellentreff-ag-st-gallen-st-gallen",
+        "en": "carpenter-fitter-for-permanent-employment-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "charpentier-ajusteur-pour-emploi-permanent-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -3564,10 +3645,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-monteur-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch",
+          "schreiner-in-monteur-per-festanstellung-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "schreiner-in-monteur-per-festanstellung-stellentreff-ag-st-gallen",
           "schreiner-in-monteur-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreiner-in-monteur-per-festanstellung-stellentreff-ag-st-gallen",
+          "schreiner-in-monteur-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "schreiner-in-monteur-per-festanstellung-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-monteur-per-festanstellung-stellentreff-ag-st-gallen",
         "schreiner-in-monteur-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -3589,7 +3683,7 @@
       "validThrough": "2027-02-28T21:07:57.593Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.593Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-932234af65a5",
@@ -4475,12 +4569,12 @@
     },
     {
       "id": "stellentreff-a4f22dedab0f",
-      "slug": "schreiner-in-per-produktionsleitung-stellentreff-ag-gossau",
+      "slug": "falegname-per-la-gestione-della-produzione-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "schreiner-in-fur-produktionsleitung-gossau-st-gallen-stellentreff-ch",
-        "it": "schreiner-in-per-produktionsleitung-stellentreff-ag-gossau",
-        "en": "schreiner-in-fur-produktionsleitung-gossau-st-gallen-stellentreff-ch",
-        "fr": "schreiner-in-fur-produktionsleitung-gossau-st-gallen-stellentreff-ch"
+        "it": "falegname-per-la-gestione-della-produzione-stellentreff-ag-gossau-st-gallen",
+        "en": "carpenter-for-production-management-stellentreff-ag-gossau-st-gallen",
+        "fr": "charpentier-pour-la-gestion-de-la-production-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -4526,10 +4620,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-produktionsleitung-gossau-st-gallen-stellentreff-ch",
+          "schreiner-in-per-produktionsleitung-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "schreiner-in-per-produktionsleitung-stellentreff-ag-gossau",
           "schreiner-in-fur-produktionsleitung-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-produktionsleitung-stellentreff-ag-gossau",
+          "schreiner-in-fur-produktionsleitung-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "schreiner-in-per-produktionsleitung-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-produktionsleitung-stellentreff-ag-gossau",
         "schreiner-in-fur-produktionsleitung-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -4551,7 +4658,7 @@
       "validThrough": "2027-03-17T21:07:57.591Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.591Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-0b010f0cb240",
@@ -5711,12 +5818,12 @@
     },
     {
       "id": "stellentreff-178e604411a9",
-      "slug": "schreiner-in-per-montage-e-innenausbau-stellentreff-ag-st-gallen",
+      "slug": "falegname-per-assemblaggio-e-finitura-interna-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "schreiner-in-fur-montage-und-innenausbau-st-gallen-st-gallen-stellentreff-ch",
-        "it": "schreiner-in-per-montage-e-innenausbau-stellentreff-ag-st-gallen",
-        "en": "schreiner-in-fur-montage-und-innenausbau-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "schreiner-in-fur-montage-und-innenausbau-st-gallen-st-gallen-stellentreff-ch"
+        "it": "falegname-per-assemblaggio-e-finitura-interna-stellentreff-ag-st-gallen-st-gallen",
+        "en": "carpenter-for-assembly-and-interior-finishing-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "charpentier-pour-l-assemblage-et-la-finition-interieure-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -5762,10 +5869,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-montage-und-innenausbau-st-gallen-st-gallen-stellentreff-ch",
+          "schreiner-in-per-montage-e-innenausbau-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "schreiner-in-per-montage-e-innenausbau-stellentreff-ag-st-gallen",
           "schreiner-in-fur-montage-und-innenausbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-montage-e-innenausbau-stellentreff-ag-st-gallen",
+          "schreiner-in-fur-montage-und-innenausbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "schreiner-in-per-montage-e-innenausbau-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-montage-e-innenausbau-stellentreff-ag-st-gallen",
         "schreiner-in-fur-montage-und-innenausbau-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -5787,7 +5907,7 @@
       "validThrough": "2027-01-24T21:07:57.590Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.590Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-4af9854f1035",
@@ -6061,12 +6181,12 @@
     },
     {
       "id": "stellentreff-cffaaf5978d8",
-      "slug": "schreiner-in-per-innenausbau-e-servicearbeiten-stellentreff-ag-st-gallen",
+      "slug": "falegname-per-lavori-di-finitura-interna-e-manutenzione-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-servicearbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "it": "schreiner-in-per-innenausbau-e-servicearbeiten-stellentreff-ag-st-gallen",
-        "en": "schreiner-in-fur-innenausbau-und-servicearbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-servicearbeiten-st-gallen-st-gallen-stellentreff-ch"
+        "it": "falegname-per-lavori-di-finitura-interna-e-manutenzione-stellentreff-ag-st-gallen-st-gallen",
+        "en": "carpenter-for-interior-finishing-and-service-work-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "charpentier-pour-la-finition-interieure-et-les-travaux-de-service-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -6112,10 +6232,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-innenausbau-und-servicearbeiten-st-gallen-st-gallen-stellentreff-ch",
+          "schreiner-in-per-innenausbau-e-servicearbeiten-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "schreiner-in-per-innenausbau-e-servicearbeiten-stellentreff-ag-st-gallen",
           "schreiner-in-fur-innenausbau-und-servicearbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-innenausbau-e-servicearbeiten-stellentreff-ag-st-gallen",
+          "schreiner-in-fur-innenausbau-und-servicearbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "schreiner-in-per-innenausbau-e-servicearbeiten-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-innenausbau-e-servicearbeiten-stellentreff-ag-st-gallen",
         "schreiner-in-fur-innenausbau-und-servicearbeiten-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -6137,7 +6270,7 @@
       "validThrough": "2027-02-25T21:07:57.589Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.589Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-0f8676d47149",
@@ -7589,12 +7722,12 @@
     },
     {
       "id": "stellentreff-f8a33214b6a4",
-      "slug": "schreiner-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
+      "slug": "carpentiere-aiutante-stipendio-alto-lunga-carriera-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "schreiner-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "it": "schreiner-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "en": "schreiner-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "fr": "schreiner-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        "it": "carpentiere-aiutante-stipendio-alto-lunga-carriera-stellentreff-ag-gossau-st-gallen",
+        "en": "carpenter-helper-top-salary-long-service-stellentreff-ag-gossau-st-gallen",
+        "fr": "charpentier-aide-salaire-optimal-longue-duree-de-service-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -7657,7 +7790,18 @@
       "validThrough": "2027-03-12T21:07:57.586Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.586Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "schreiner-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreiner-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-2f1142c27979",
@@ -7747,12 +7891,12 @@
     },
     {
       "id": "stellentreff-90e5510ccb08",
-      "slug": "schreiner-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
+      "slug": "carpenter-salario-alto-lunga-dedizione-stellentreff-ag-gossau-st-gallen-947858",
       "slugByLocale": {
         "de": "schreiner-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "it": "schreiner-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "en": "schreiner-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "fr": "schreiner-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        "it": "carpenter-salario-alto-lunga-dedizione-stellentreff-ag-gossau-st-gallen-947858",
+        "en": "carpenter-top-salary-long-dedication-stellentreff-ag-gossau-st-gallen-947858",
+        "fr": "carpenter-salaire-top-longue-devotion-stellentreff-ag-gossau-st-gallen-947858"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -7815,7 +7959,18 @@
       "validThrough": "2027-03-04T21:07:57.586Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.586Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "schreiner-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreiner-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-d050f3e7a8d6",
@@ -9807,12 +9962,12 @@
     },
     {
       "id": "stellentreff-78b17a3f5ec0",
-      "slug": "sanitarinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "installatore-sanitario-con-possibilita-di-lavoro-permanente-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "it": "sanitarinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "en": "sanitarinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "sanitarinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        "it": "installatore-sanitario-con-possibilita-di-lavoro-permanente-stellentreff-ag-st-gallen-st-gallen",
+        "en": "sanitary-installer-with-a-chance-of-permanent-employment-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-sanitaire-avec-possibilite-d-emploi-permanent-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -9875,7 +10030,18 @@
       "validThrough": "2027-03-14T21:07:57.582Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.582Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitarinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "sanitarinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-67a3efefa64e",
@@ -10135,12 +10301,12 @@
     },
     {
       "id": "stellentreff-6ec2f74f90e1",
-      "slug": "sanitarinstallateur-in-per-spannende-festanstellung-stellentreff-ag-st-gallen",
+      "slug": "idraulico-per-una-posizione-permanente-entusiasmante-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-spannende-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "it": "sanitarinstallateur-in-per-spannende-festanstellung-stellentreff-ag-st-gallen",
-        "en": "sanitarinstallateur-in-fur-spannende-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "sanitarinstallateur-in-fur-spannende-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        "it": "idraulico-per-una-posizione-permanente-entusiasmante-stellentreff-ag-st-gallen-st-gallen",
+        "en": "plumber-for-an-exciting-permanent-position-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "plombier-pour-un-poste-permanent-passionnant-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -10186,10 +10352,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-spannende-festanstellung-st-gallen-st-gallen-stellentreff-ch",
+          "sanitarinstallateur-in-per-spannende-festanstellung-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "sanitarinstallateur-in-per-spannende-festanstellung-stellentreff-ag-st-gallen",
           "sanitarinstallateur-in-fur-spannende-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-per-spannende-festanstellung-stellentreff-ag-st-gallen",
+          "sanitarinstallateur-in-fur-spannende-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "sanitarinstallateur-in-per-spannende-festanstellung-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-per-spannende-festanstellung-stellentreff-ag-st-gallen",
         "sanitarinstallateur-in-fur-spannende-festanstellung-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -10211,7 +10390,7 @@
       "validThrough": "2027-02-23T21:07:57.582Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.582Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-a9a3e9e780de",
@@ -11577,12 +11756,12 @@
     },
     {
       "id": "stellentreff-e24fab142870",
-      "slug": "sanitarinstallateur-in-come-allrounder-stellentreff-ag-st-gallen",
+      "slug": "installatore-sanitario-come-tuttofare-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-als-allrounder-st-gallen-st-gallen-stellentreff-ch",
-        "it": "sanitarinstallateur-in-come-allrounder-stellentreff-ag-st-gallen",
-        "en": "sanitarinstallateur-in-als-allrounder-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "sanitarinstallateur-in-als-allrounder-st-gallen-st-gallen-stellentreff-ch"
+        "it": "installatore-sanitario-come-tuttofare-stellentreff-ag-st-gallen-st-gallen",
+        "en": "sanitary-installer-as-an-all-rounder-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-sanitaire-polyvalent-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -11628,10 +11807,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-als-allrounder-st-gallen-st-gallen-stellentreff-ch",
+          "sanitarinstallateur-in-come-allrounder-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "sanitarinstallateur-in-come-allrounder-stellentreff-ag-st-gallen",
           "sanitarinstallateur-in-als-allrounder-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-come-allrounder-stellentreff-ag-st-gallen",
+          "sanitarinstallateur-in-als-allrounder-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "sanitarinstallateur-in-come-allrounder-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-come-allrounder-stellentreff-ag-st-gallen",
         "sanitarinstallateur-in-als-allrounder-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -11653,16 +11845,16 @@
       "validThrough": "2027-02-23T21:07:57.579Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.579Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-de1ca0b3ead1",
-      "slug": "sanitarinstallateur-in-bauleitend-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "gestione-del-sito-per-installatore-sanitario-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-bauleitend-st-gallen-st-gallen-stellentreff-ch",
-        "it": "sanitarinstallateur-in-bauleitend-st-gallen-st-gallen-stellentreff-ch",
-        "en": "sanitarinstallateur-in-bauleitend-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "sanitarinstallateur-in-bauleitend-st-gallen-st-gallen-stellentreff-ch"
+        "it": "gestione-del-sito-per-installatore-sanitario-stellentreff-ag-st-gallen-st-gallen",
+        "en": "sanitary-installer-site-management-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "gestion-du-site-d-installation-sanitaire-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -11725,7 +11917,18 @@
       "validThrough": "2027-02-23T21:07:57.579Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.579Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitarinstallateur-in-bauleitend-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "sanitarinstallateur-in-bauleitend-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-bauleitend-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-f057bf8163c0",
@@ -11999,12 +12202,12 @@
     },
     {
       "id": "stellentreff-aea0cf138d99",
-      "slug": "sanitarinstallateur-in-come-bauleiter-stellentreff-ag-st-gallen",
+      "slug": "installatore-sanitario-come-site-manager-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-als-bauleiter-st-gallen-st-gallen-stellentreff-ch",
-        "it": "sanitarinstallateur-in-come-bauleiter-stellentreff-ag-st-gallen",
-        "en": "sanitarinstallateur-in-als-bauleiter-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "sanitarinstallateur-in-als-bauleiter-st-gallen-st-gallen-stellentreff-ch"
+        "it": "installatore-sanitario-come-site-manager-stellentreff-ag-st-gallen-st-gallen",
+        "en": "sanitary-installer-as-site-manager-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-sanitaire-comme-gestionnaire-de-site-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -12050,10 +12253,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-als-bauleiter-st-gallen-st-gallen-stellentreff-ch",
+          "sanitarinstallateur-in-come-bauleiter-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "sanitarinstallateur-in-come-bauleiter-stellentreff-ag-st-gallen",
           "sanitarinstallateur-in-als-bauleiter-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-come-bauleiter-stellentreff-ag-st-gallen",
+          "sanitarinstallateur-in-als-bauleiter-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "sanitarinstallateur-in-come-bauleiter-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-come-bauleiter-stellentreff-ag-st-gallen",
         "sanitarinstallateur-in-als-bauleiter-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -12075,7 +12291,7 @@
       "validThrough": "2027-01-25T21:07:57.579Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.579Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-9835d89b14de",
@@ -12529,12 +12745,12 @@
     },
     {
       "id": "stellentreff-6cc23691bb98",
-      "slug": "produktionsmechaniker-in-schwei-en-e-montage-stellentreff-ag-gossau",
+      "slug": "saldatura-e-assemblaggio-meccanica-di-produzione-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-schwei-en-und-montage-gossau-st-gallen-stellentreff-ch",
-        "it": "produktionsmechaniker-in-schwei-en-e-montage-stellentreff-ag-gossau",
-        "en": "produktionsmechaniker-in-schwei-en-und-montage-gossau-st-gallen-stellentreff-ch",
-        "fr": "produktionsmechaniker-in-schwei-en-und-montage-gossau-st-gallen-stellentreff-ch"
+        "it": "saldatura-e-assemblaggio-meccanica-di-produzione-stellentreff-ag-gossau-st-gallen",
+        "en": "production-mechanic-welding-and-assembly-stellentreff-ag-gossau-st-gallen",
+        "fr": "mecanique-de-production-soudage-et-assemblage-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -12580,10 +12796,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-schwei-en-und-montage-gossau-st-gallen-stellentreff-ch",
+          "produktionsmechaniker-in-schwei-en-e-montage-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "produktionsmechaniker-in-schwei-en-e-montage-stellentreff-ag-gossau",
           "produktionsmechaniker-in-schwei-en-und-montage-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-schwei-en-e-montage-stellentreff-ag-gossau",
+          "produktionsmechaniker-in-schwei-en-und-montage-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "produktionsmechaniker-in-schwei-en-e-montage-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "produktionsmechaniker-in-schwei-en-e-montage-stellentreff-ag-gossau",
         "produktionsmechaniker-in-schwei-en-und-montage-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -12605,7 +12834,7 @@
       "validThrough": "2027-02-02T21:07:57.578Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.578Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-62416027b3ce",
@@ -12979,12 +13208,12 @@
     },
     {
       "id": "stellentreff-4ca56f98f39f",
-      "slug": "produktionsmechaniker-in-fenster-e-turenbau-stellentreff-ag-gossau",
+      "slug": "meccanico-di-produzione-costruzione-di-finestre-e-porte-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch",
-        "it": "produktionsmechaniker-in-fenster-e-turenbau-stellentreff-ag-gossau",
-        "en": "produktionsmechaniker-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch",
-        "fr": "produktionsmechaniker-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch"
+        "it": "meccanico-di-produzione-costruzione-di-finestre-e-porte-stellentreff-ag-gossau-st-gallen",
+        "en": "production-mechanic-window-and-door-construction-stellentreff-ag-gossau-st-gallen",
+        "fr": "mecanicien-de-production-construction-de-fenetres-et-portes-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -13030,10 +13259,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch",
+          "produktionsmechaniker-in-fenster-e-turenbau-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fenster-e-turenbau-stellentreff-ag-gossau",
           "produktionsmechaniker-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-fenster-e-turenbau-stellentreff-ag-gossau",
+          "produktionsmechaniker-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "produktionsmechaniker-in-fenster-e-turenbau-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "produktionsmechaniker-in-fenster-e-turenbau-stellentreff-ag-gossau",
         "produktionsmechaniker-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -13055,16 +13297,16 @@
       "validThrough": "2027-03-02T21:07:57.577Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.577Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-acec69b26dfc",
-      "slug": "produktionsmechaniker-in-per-baumaschinen-stellentreff-ag-st-gallen",
+      "slug": "meccanico-di-produzione-per-macchinari-da-costruzione-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-baumaschinen-st-gallen-st-gallen-stellentreff-ch",
-        "it": "produktionsmechaniker-in-per-baumaschinen-stellentreff-ag-st-gallen",
-        "en": "produktionsmechaniker-in-fur-baumaschinen-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "produktionsmechaniker-in-fur-baumaschinen-st-gallen-st-gallen-stellentreff-ch"
+        "it": "meccanico-di-produzione-per-macchinari-da-costruzione-stellentreff-ag-st-gallen-st-gallen",
+        "en": "production-mechanic-for-construction-machinery-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "mecanicien-de-production-pour-machines-de-construction-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -13110,10 +13352,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fur-baumaschinen-st-gallen-st-gallen-stellentreff-ch",
+          "produktionsmechaniker-in-per-baumaschinen-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "produktionsmechaniker-in-per-baumaschinen-stellentreff-ag-st-gallen",
           "produktionsmechaniker-in-fur-baumaschinen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-per-baumaschinen-stellentreff-ag-st-gallen",
+          "produktionsmechaniker-in-fur-baumaschinen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "produktionsmechaniker-in-per-baumaschinen-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "produktionsmechaniker-in-per-baumaschinen-stellentreff-ag-st-gallen",
         "produktionsmechaniker-in-fur-baumaschinen-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -13135,7 +13390,7 @@
       "validThrough": "2027-03-01T21:07:57.577Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.577Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-84dd4c3ff955",
@@ -13785,12 +14040,12 @@
     },
     {
       "id": "stellentreff-d5d29753e8af",
-      "slug": "produktionsmechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "meccanico-di-produzione-manutenzione-a-turno-diurno-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch",
-        "it": "produktionsmechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch",
-        "en": "produktionsmechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "produktionsmechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch"
+        "it": "meccanico-di-produzione-manutenzione-a-turno-diurno-stellentreff-ag-st-gallen-st-gallen",
+        "en": "production-mechanic-day-shift-maintenance-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "mecanicien-de-production-maintenance-en-poste-de-jour-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -13853,7 +14108,18 @@
       "validThrough": "2027-02-02T21:07:57.576Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.576Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktionsmechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "produktionsmechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-3e3c61897a5f",
@@ -15277,12 +15543,12 @@
     },
     {
       "id": "stellentreff-5345b860ca98",
-      "slug": "polymechaniker-in-con-kundenkontakt-e-produktionsplanung-stellentreff-ag-werdenberg",
+      "slug": "polimeccanico-con-contatto-con-il-cliente-e-pianificazione-della-produzione-stellentreff-ag-werdenberg-st-gallen",
       "slugByLocale": {
         "de": "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-stellentreff-ag-werdenberg",
-        "it": "polymechaniker-in-con-kundenkontakt-e-produktionsplanung-stellentreff-ag-werdenberg",
-        "en": "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-stellentreff-ag-werdenberg",
-        "fr": "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-stellentreff-ag-werdenberg"
+        "it": "polimeccanico-con-contatto-con-il-cliente-e-pianificazione-della-produzione-stellentreff-ag-werdenberg-st-gallen",
+        "en": "polymechanic-with-customer-contact-and-production-planning-stellentreff-ag-werdenberg-st-gallen",
+        "fr": "polymecanique-avec-contact-client-et-planification-de-la-production-stellentreff-ag-werdenberg-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -15328,19 +15594,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-werdenberg-st-gallen"
+          "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-werdenberg-st-gallen",
+          "polymechaniker-in-con-kundenkontakt-e-produktionsplanung-stellentreff-ag-werdenberg"
         ],
         "en": [
-          "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-werdenberg-st-gallen"
+          "polymechaniker-in-con-kundenkontakt-e-produktionsplanung-stellentreff-ag-werdenberg",
+          "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-werdenberg-st-gallen",
+          "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-stellentreff-ag-werdenberg"
         ],
         "de": [
+          "polymechaniker-in-con-kundenkontakt-e-produktionsplanung-stellentreff-ag-werdenberg",
           "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-werdenberg-st-gallen"
         ],
         "fr": [
-          "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-werdenberg-st-gallen"
+          "polymechaniker-in-con-kundenkontakt-e-produktionsplanung-stellentreff-ag-werdenberg",
+          "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-werdenberg-st-gallen",
+          "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-stellentreff-ag-werdenberg"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-con-kundenkontakt-e-produktionsplanung-stellentreff-ag-werdenberg",
         "polymechaniker-in-mit-kundenkontakt-und-produktionsplanung-werdenberg-st-gallen"
       ],
       "salaryMin": 65000,
@@ -15362,7 +15635,7 @@
       "validThrough": "2027-02-01T21:07:57.573Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.573Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-408a9baa73a9",
@@ -17556,12 +17829,12 @@
     },
     {
       "id": "stellentreff-a8c6c9eaeca9",
-      "slug": "polymechaniker-in-per-cnc-frasen-stellentreff-ag-gossau",
+      "slug": "polimeccanica-per-fresatura-cnc-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-cnc-frasen-gossau-st-gallen-stellentreff-ch",
-        "it": "polymechaniker-in-per-cnc-frasen-stellentreff-ag-gossau",
-        "en": "polymechaniker-in-fur-cnc-frasen-gossau-st-gallen-stellentreff-ch",
-        "fr": "polymechaniker-in-fur-cnc-frasen-gossau-st-gallen-stellentreff-ch"
+        "it": "polimeccanica-per-fresatura-cnc-stellentreff-ag-gossau-st-gallen",
+        "en": "polymechanic-for-cnc-milling-stellentreff-ag-gossau-st-gallen",
+        "fr": "polymecanique-pour-fraisage-cnc-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -17607,10 +17880,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-fur-cnc-frasen-gossau-st-gallen-stellentreff-ch",
+          "polymechaniker-in-per-cnc-frasen-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "polymechaniker-in-per-cnc-frasen-stellentreff-ag-gossau",
           "polymechaniker-in-fur-cnc-frasen-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-per-cnc-frasen-stellentreff-ag-gossau",
+          "polymechaniker-in-fur-cnc-frasen-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "polymechaniker-in-per-cnc-frasen-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-per-cnc-frasen-stellentreff-ag-gossau",
         "polymechaniker-in-fur-cnc-frasen-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -17632,7 +17918,7 @@
       "validThrough": "2027-03-04T21:07:57.567Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.567Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-5df18fcb1ac4",
@@ -20273,12 +20559,12 @@
     },
     {
       "id": "stellentreff-fff98cffa813",
-      "slug": "polymechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "polimeccanico-manutenzione-del-turno-diurno-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "polymechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch",
-        "it": "polymechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch",
-        "en": "polymechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "polymechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch"
+        "it": "polimeccanico-manutenzione-del-turno-diurno-stellentreff-ag-st-gallen-st-gallen",
+        "en": "polymechanic-day-shift-maintenance-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "polymecanique-entretien-en-poste-de-jour-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -20341,7 +20627,18 @@
       "validThrough": "2027-02-02T21:07:57.562Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.562Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "polymechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-instandhaltung-tagschicht-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-9876a1df7bc0",
@@ -22039,12 +22336,12 @@
     },
     {
       "id": "stellentreff-00b7f26dfaa5",
-      "slug": "polymechaniker-in-cnc-fertigung-per-festanstellung-stellentreff-ag-st-gallen",
+      "slug": "polimeccanica-produzione-cnc-per-impiego-permanente-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "it": "polymechaniker-in-cnc-fertigung-per-festanstellung-stellentreff-ag-st-gallen",
-        "en": "polymechaniker-in-cnc-fertigung-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        "it": "polimeccanica-produzione-cnc-per-impiego-permanente-stellentreff-ag-st-gallen-st-gallen",
+        "en": "polymechanic-cnc-manufacturing-for-permanent-employment-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "polymecanique-fabrication-cnc-pour-un-emploi-permanent-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -22090,10 +22387,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch",
+          "polymechaniker-in-cnc-fertigung-per-festanstellung-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-per-festanstellung-stellentreff-ag-st-gallen",
           "polymechaniker-in-cnc-fertigung-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-per-festanstellung-stellentreff-ag-st-gallen",
+          "polymechaniker-in-cnc-fertigung-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "polymechaniker-in-cnc-fertigung-per-festanstellung-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-per-festanstellung-stellentreff-ag-st-gallen",
         "polymechaniker-in-cnc-fertigung-fur-festanstellung-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -22115,7 +22425,7 @@
       "validThrough": "2027-02-04T21:07:57.559Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.559Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-b0c51f10adf4",
@@ -22908,12 +23218,12 @@
     },
     {
       "id": "stellentreff-d9b95e199a53",
-      "slug": "polymechaniker-in-cnc-fertigung-drehen-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "polimeccanico-produzione-cnc-tornatura-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-drehen-st-gallen-st-gallen-stellentreff-ch",
-        "it": "polymechaniker-in-cnc-fertigung-drehen-st-gallen-st-gallen-stellentreff-ch",
-        "en": "polymechaniker-in-cnc-fertigung-drehen-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-drehen-st-gallen-st-gallen-stellentreff-ch"
+        "it": "polimeccanico-produzione-cnc-tornatura-stellentreff-ag-st-gallen-st-gallen",
+        "en": "polymechanist-cnc-manufacturing-turning-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "polymecaniste-fabrication-cnc-tournage-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -22976,16 +23286,27 @@
       "validThrough": "2027-02-21T21:07:57.557Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.557Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-cnc-fertigung-drehen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-drehen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-drehen-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-4676ff4c8fa3",
-      "slug": "montage-elektriker-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "elettricista-installatore-con-possibilita-di-assunzione-a-tempo-indeterminato-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "montage-elektriker-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "it": "montage-elektriker-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "en": "montage-elektriker-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "montage-elektriker-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        "it": "elettricista-installatore-con-possibilita-di-assunzione-a-tempo-indeterminato-stellentreff-ag-st-gallen-st-gallen",
+        "en": "installation-electrician-with-a-chance-for-permanent-employment-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "electricien-installateur-avec-une-chance-d-emploi-permanent-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -23048,7 +23369,18 @@
       "validThrough": "2027-02-14T21:07:57.557Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.557Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "montage-elektriker-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "montage-elektriker-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "montage-elektriker-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-69d1a964e061",
@@ -23930,12 +24262,12 @@
     },
     {
       "id": "stellentreff-55a96aa5fbe4",
-      "slug": "metallbaupraktiker-in-per-stahlbau-e-wig-e-mag-schweissen-stellentreff-ag-gossau",
+      "slug": "operatore-di-costruzioni-metalliche-per-costruzioni-in-acciaio-e-saldatura-tig-e-mag-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-stellentreff-ag-gossau",
-        "it": "metallbaupraktiker-in-per-stahlbau-e-wig-e-mag-schweissen-stellentreff-ag-gossau",
-        "en": "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-stellentreff-ag-gossau",
-        "fr": "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-stellentreff-ag-gossau"
+        "it": "operatore-di-costruzioni-metalliche-per-costruzioni-in-acciaio-e-saldatura-tig-e-mag-stellentreff-ag-gossau-st-gallen",
+        "en": "metal-construction-practitioner-for-steel-construction-and-tig-and-mag-welding-stellentreff-ag-gossau-st-gallen",
+        "fr": "praticien-en-construction-metallique-pour-la-construction-en-acier-et-le-soudage-tig-et-mag-stellentreff-ag-gossau-st"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -23981,19 +24313,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-gossau-st-gallen"
+          "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-gossau-st-gallen",
+          "metallbaupraktiker-in-per-stahlbau-e-wig-e-mag-schweissen-stellentreff-ag-gossau"
         ],
         "en": [
-          "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-gossau-st-gallen"
+          "metallbaupraktiker-in-per-stahlbau-e-wig-e-mag-schweissen-stellentreff-ag-gossau",
+          "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-gossau-st-gallen",
+          "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-stellentreff-ag-gossau"
         ],
         "de": [
+          "metallbaupraktiker-in-per-stahlbau-e-wig-e-mag-schweissen-stellentreff-ag-gossau",
           "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-gossau-st-gallen"
         ],
         "fr": [
-          "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-gossau-st-gallen"
+          "metallbaupraktiker-in-per-stahlbau-e-wig-e-mag-schweissen-stellentreff-ag-gossau",
+          "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-gossau-st-gallen",
+          "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "metallbaupraktiker-in-per-stahlbau-e-wig-e-mag-schweissen-stellentreff-ag-gossau",
         "metallbaupraktiker-in-fur-stahlbau-und-wig-und-mag-schweissen-gossau-st-gallen"
       ],
       "salaryMin": 58000,
@@ -24015,16 +24354,16 @@
       "validThrough": "2027-03-02T21:07:57.555Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.555Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-1075d055a0b1",
-      "slug": "metallbaupraktiker-in-per-turen-e-fenster-aus-aluminium-stellentreff-ag-gossau",
+      "slug": "operatore-di-costruzioni-metalliche-per-porte-e-finestre-in-alluminio-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbaupraktiker-in-fur-turen-und-fenster-aus-aluminium-gossau-st-gallen-stellentreff-ch",
-        "it": "metallbaupraktiker-in-per-turen-e-fenster-aus-aluminium-stellentreff-ag-gossau",
-        "en": "metallbaupraktiker-in-fur-turen-und-fenster-aus-aluminium-gossau-st-gallen-stellentreff-ch",
-        "fr": "metallbaupraktiker-in-fur-turen-und-fenster-aus-aluminium-gossau-st-gallen-stellentreff-ch"
+        "it": "operatore-di-costruzioni-metalliche-per-porte-e-finestre-in-alluminio-stellentreff-ag-gossau-st-gallen",
+        "en": "metal-construction-practitioner-for-aluminum-doors-and-windows-stellentreff-ag-gossau-st-gallen",
+        "fr": "praticien-en-construction-metallique-pour-portes-et-fenetres-en-aluminium-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -24070,10 +24409,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbaupraktiker-in-fur-turen-und-fenster-aus-aluminium-gossau-st-gallen-stellentreff-ch",
+          "metallbaupraktiker-in-per-turen-e-fenster-aus-aluminium-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "metallbaupraktiker-in-per-turen-e-fenster-aus-aluminium-stellentreff-ag-gossau",
           "metallbaupraktiker-in-fur-turen-und-fenster-aus-aluminium-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbaupraktiker-in-per-turen-e-fenster-aus-aluminium-stellentreff-ag-gossau",
+          "metallbaupraktiker-in-fur-turen-und-fenster-aus-aluminium-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "metallbaupraktiker-in-per-turen-e-fenster-aus-aluminium-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "metallbaupraktiker-in-per-turen-e-fenster-aus-aluminium-stellentreff-ag-gossau",
         "metallbaupraktiker-in-fur-turen-und-fenster-aus-aluminium-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -24095,7 +24447,7 @@
       "validThrough": "2027-03-02T21:07:57.555Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.555Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-6f4e186439b6",
@@ -24529,12 +24881,12 @@
     },
     {
       "id": "stellentreff-dfb5c3bae3ed",
-      "slug": "metallbaupraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
+      "slug": "operatore-di-costruzione-metallica-assemblaggio-workshop-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbaupraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "it": "metallbaupraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "en": "metallbaupraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "fr": "metallbaupraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        "it": "operatore-di-costruzione-metallica-assemblaggio-workshop-stellentreff-ag-gossau-st-gallen",
+        "en": "metal-construction-practitioner-workshop-assembly-stellentreff-ag-gossau-st-gallen",
+        "fr": "praticien-en-construction-metallique-assemblage-d-atelier-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -24597,7 +24949,18 @@
       "validThrough": "2027-03-21T21:07:57.554Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.554Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "metallbaupraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "metallbaupraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbaupraktiker-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-86c5f5f55245",
@@ -25731,12 +26094,12 @@
     },
     {
       "id": "stellentreff-b3302e583046",
-      "slug": "metallbauer-in-per-stahlbau-e-schweissarbeiten-stellentreff-ag-gossau",
+      "slug": "metalmeccanista-per-lavori-di-costruzione-e-saldatura-in-acciaio-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-fur-stahlbau-und-schweissarbeiten-gossau-st-gallen-stellentreff-ch",
-        "it": "metallbauer-in-per-stahlbau-e-schweissarbeiten-stellentreff-ag-gossau",
-        "en": "metallbauer-in-fur-stahlbau-und-schweissarbeiten-gossau-st-gallen-stellentreff-ch",
-        "fr": "metallbauer-in-fur-stahlbau-und-schweissarbeiten-gossau-st-gallen-stellentreff-ch"
+        "it": "metalmeccanista-per-lavori-di-costruzione-e-saldatura-in-acciaio-stellentreff-ag-gossau-st-gallen",
+        "en": "metalworker-for-steel-construction-and-welding-work-stellentreff-ag-gossau-st-gallen",
+        "fr": "metallurgiste-pour-travaux-de-construction-et-de-soudure-en-acier-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -25782,10 +26145,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-fur-stahlbau-und-schweissarbeiten-gossau-st-gallen-stellentreff-ch",
+          "metallbauer-in-per-stahlbau-e-schweissarbeiten-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "metallbauer-in-per-stahlbau-e-schweissarbeiten-stellentreff-ag-gossau",
           "metallbauer-in-fur-stahlbau-und-schweissarbeiten-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbauer-in-per-stahlbau-e-schweissarbeiten-stellentreff-ag-gossau",
+          "metallbauer-in-fur-stahlbau-und-schweissarbeiten-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "metallbauer-in-per-stahlbau-e-schweissarbeiten-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-per-stahlbau-e-schweissarbeiten-stellentreff-ag-gossau",
         "metallbauer-in-fur-stahlbau-und-schweissarbeiten-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -25807,7 +26183,7 @@
       "validThrough": "2027-03-02T21:07:57.552Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.552Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-c1f0801fcfeb",
@@ -27895,12 +28271,12 @@
     },
     {
       "id": "stellentreff-459fafa4ff1d",
-      "slug": "metallbauer-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
+      "slug": "metalmeccanista-operaio-non-qualificato-salario-alto-servizio-di-lunga-durata-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "it": "metallbauer-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "en": "metallbauer-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "fr": "metallbauer-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        "it": "metalmeccanista-operaio-non-qualificato-salario-alto-servizio-di-lunga-durata-stellentreff-ag-gossau-st-gallen",
+        "en": "metalworker-unskilled-worker-top-salary-long-service-stellentreff-ag-gossau-st-gallen",
+        "fr": "metallurgiste-ouvrier-non-qualifie-salaire-optimal-longue-duree-de-service-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -27963,7 +28339,18 @@
       "validThrough": "2027-03-12T21:07:57.548Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.548Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "metallbauer-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "metallbauer-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbauer-in-hilfsarbeiter-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-7235481145cd",
@@ -28051,12 +28438,12 @@
     },
     {
       "id": "stellentreff-eb2bd2929ed6",
-      "slug": "metallbauer-in-fenster-e-turenbau-stellentreff-ag-gossau",
+      "slug": "metallauriere-nella-costruzione-di-finestre-e-porte-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch",
-        "it": "metallbauer-in-fenster-e-turenbau-stellentreff-ag-gossau",
-        "en": "metallbauer-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch",
-        "fr": "metallbauer-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch"
+        "it": "metallauriere-nella-costruzione-di-finestre-e-porte-stellentreff-ag-gossau-st-gallen",
+        "en": "metalworker-in-window-and-door-construction-stellentreff-ag-gossau-st-gallen",
+        "fr": "metallurgiste-dans-la-construction-de-fenetres-et-portes-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -28102,10 +28489,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch",
+          "metallbauer-in-fenster-e-turenbau-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "metallbauer-in-fenster-e-turenbau-stellentreff-ag-gossau",
           "metallbauer-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbauer-in-fenster-e-turenbau-stellentreff-ag-gossau",
+          "metallbauer-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "metallbauer-in-fenster-e-turenbau-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-fenster-e-turenbau-stellentreff-ag-gossau",
         "metallbauer-in-fenster-und-turenbau-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -28127,7 +28527,7 @@
       "validThrough": "2027-03-02T21:07:57.548Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.548Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-359fb9e99efa",
@@ -28504,12 +28904,12 @@
     },
     {
       "id": "stellentreff-fbc1fe8a9ce0",
-      "slug": "metallbauer-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
+      "slug": "metalmetallurgico-salario-alto-lunga-dedizione-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "it": "metallbauer-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "en": "metallbauer-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch",
-        "fr": "metallbauer-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        "it": "metalmetallurgico-salario-alto-lunga-dedizione-stellentreff-ag-gossau-st-gallen",
+        "en": "metalworker-top-salary-long-dedication-stellentreff-ag-gossau-st-gallen",
+        "fr": "metallurgiste-salaire-top-longue-devotion-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -28572,7 +28972,18 @@
       "validThrough": "2027-03-04T21:07:57.547Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.547Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "metallbauer-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "metallbauer-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbauer-in-top-lohn-langer-einsatz-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-754aae208c14",
@@ -28829,12 +29240,12 @@
     },
     {
       "id": "stellentreff-d35c1bfc73ad",
-      "slug": "metallbauer-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
+      "slug": "metalmeccanista-assemblaggio-in-officina-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "it": "metallbauer-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "en": "metallbauer-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "fr": "metallbauer-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        "it": "metalmeccanista-assemblaggio-in-officina-stellentreff-ag-gossau-st-gallen",
+        "en": "metalworker-assembly-in-the-workshop-stellentreff-ag-gossau-st-gallen",
+        "fr": "metallurgiste-montage-en-atelier-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -28897,7 +29308,18 @@
       "validThrough": "2027-03-21T21:07:57.546Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.546Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "metallbauer-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "metallbauer-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbauer-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-f2759f5f743a",
@@ -30013,12 +30435,12 @@
     },
     {
       "id": "stellentreff-944f5cafee6b",
-      "slug": "maler-in-per-strahl-e-lackierarbeiten-stellentreff-ag-st-gallen",
+      "slug": "pittore-per-lavori-di-sabbiatura-e-verniciatura-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "it": "maler-in-per-strahl-e-lackierarbeiten-stellentreff-ag-st-gallen",
-        "en": "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        "it": "pittore-per-lavori-di-sabbiatura-e-verniciatura-stellentreff-ag-st-gallen-st-gallen",
+        "en": "painter-for-blasting-and-varnishing-work-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "peintre-pour-le-sablage-et-le-vernissage-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -30064,10 +30486,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-stellentreff-ch",
+          "maler-in-per-strahl-e-lackierarbeiten-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "maler-in-per-strahl-e-lackierarbeiten-stellentreff-ag-st-gallen",
           "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "maler-in-per-strahl-e-lackierarbeiten-stellentreff-ag-st-gallen",
+          "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "maler-in-per-strahl-e-lackierarbeiten-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-strahl-e-lackierarbeiten-stellentreff-ag-st-gallen",
         "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -30089,7 +30524,7 @@
       "validThrough": "2027-03-23T21:07:57.544Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.544Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-aa046b89ce4f",
@@ -30437,12 +30872,12 @@
     },
     {
       "id": "stellentreff-564422b4fde9",
-      "slug": "maler-in-con-unterhalts-e-renovationsarbeiten-stellentreff-ag-st-gallen",
+      "slug": "pittore-con-lavori-di-manutenzione-e-ristrutturazione-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "maler-in-mit-unterhalts-und-renovationsarbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "it": "maler-in-con-unterhalts-e-renovationsarbeiten-stellentreff-ag-st-gallen",
-        "en": "maler-in-mit-unterhalts-und-renovationsarbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "maler-in-mit-unterhalts-und-renovationsarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        "it": "pittore-con-lavori-di-manutenzione-e-ristrutturazione-stellentreff-ag-st-gallen-st-gallen",
+        "en": "painter-with-maintenance-and-renovation-work-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "peintre-charge-de-travaux-d-entretien-et-de-renovation-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -30488,10 +30923,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-mit-unterhalts-und-renovationsarbeiten-st-gallen-st-gallen-stellentreff-ch",
+          "maler-in-con-unterhalts-e-renovationsarbeiten-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "maler-in-con-unterhalts-e-renovationsarbeiten-stellentreff-ag-st-gallen",
           "maler-in-mit-unterhalts-und-renovationsarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "maler-in-con-unterhalts-e-renovationsarbeiten-stellentreff-ag-st-gallen",
+          "maler-in-mit-unterhalts-und-renovationsarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "maler-in-con-unterhalts-e-renovationsarbeiten-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "maler-in-con-unterhalts-e-renovationsarbeiten-stellentreff-ag-st-gallen",
         "maler-in-mit-unterhalts-und-renovationsarbeiten-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -30513,7 +30961,7 @@
       "validThrough": "2027-03-08T21:07:57.544Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.544Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-7b8e7954bbc7",
@@ -30881,12 +31329,12 @@
     },
     {
       "id": "stellentreff-66887e042209",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-stellentreff-ag-st-gallen",
+      "slug": "pittore-per-lavori-interni-ed-esterni-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "it": "maler-in-per-innen-e-aussenarbeiten-stellentreff-ag-st-gallen",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        "it": "pittore-per-lavori-interni-ed-esterni-stellentreff-ag-st-gallen-st-gallen",
+        "en": "painter-for-interior-and-exterior-work-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "peintre-pour-les-travaux-interieurs-et-exterieurs-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -30932,10 +31380,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-innen-und-aussenarbeiten-st-gallen-st-gallen-stellentreff-ch",
+          "maler-in-per-innen-e-aussenarbeiten-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "maler-in-per-innen-e-aussenarbeiten-stellentreff-ag-st-gallen",
           "maler-in-fur-innen-und-aussenarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-aussenarbeiten-stellentreff-ag-st-gallen",
+          "maler-in-fur-innen-und-aussenarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "maler-in-per-innen-e-aussenarbeiten-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-stellentreff-ag-st-gallen",
         "maler-in-fur-innen-und-aussenarbeiten-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -30957,7 +31418,7 @@
       "validThrough": "2027-03-07T21:07:57.543Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.543Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-16deca18cfa2",
@@ -31689,12 +32150,12 @@
     },
     {
       "id": "stellentreff-a7820778315d",
-      "slug": "landmaschinenmechaniker-in-unterhalt-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "manutenzione-meccanica-dei-macchinari-agricoli-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "landmaschinenmechaniker-in-unterhalt-st-gallen-st-gallen-stellentreff-ch",
-        "it": "landmaschinenmechaniker-in-unterhalt-st-gallen-st-gallen-stellentreff-ch",
-        "en": "landmaschinenmechaniker-in-unterhalt-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "landmaschinenmechaniker-in-unterhalt-st-gallen-st-gallen-stellentreff-ch"
+        "it": "manutenzione-meccanica-dei-macchinari-agricoli-stellentreff-ag-st-gallen-st-gallen",
+        "en": "agricultural-machinery-mechanic-maintenance-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "maintenance-mecanique-des-machines-agricoles-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -31757,7 +32218,18 @@
       "validThrough": "2027-03-01T21:07:57.540Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.540Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "landmaschinenmechaniker-in-unterhalt-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "landmaschinenmechaniker-in-unterhalt-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "landmaschinenmechaniker-in-unterhalt-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-35e31928e22b",
@@ -33821,12 +34293,12 @@
     },
     {
       "id": "stellentreff-e6dfd0e196dc",
-      "slug": "industrielackierer-in-per-sandstrahlen-stellentreff-ag-st-gallen",
+      "slug": "pintore-industriale-per-sabbiatura-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "industrielackierer-in-fur-sandstrahlen-st-gallen-st-gallen-stellentreff-ch",
-        "it": "industrielackierer-in-per-sandstrahlen-stellentreff-ag-st-gallen",
-        "en": "industrielackierer-in-fur-sandstrahlen-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "industrielackierer-in-fur-sandstrahlen-st-gallen-st-gallen-stellentreff-ch"
+        "it": "pintore-industriale-per-sabbiatura-stellentreff-ag-st-gallen-st-gallen",
+        "en": "industrial-painter-for-sandblasting-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "peintre-industriel-pour-le-sablage-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -33872,10 +34344,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "industrielackierer-in-fur-sandstrahlen-st-gallen-st-gallen-stellentreff-ch",
+          "industrielackierer-in-per-sandstrahlen-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "industrielackierer-in-per-sandstrahlen-stellentreff-ag-st-gallen",
           "industrielackierer-in-fur-sandstrahlen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "industrielackierer-in-per-sandstrahlen-stellentreff-ag-st-gallen",
+          "industrielackierer-in-fur-sandstrahlen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "industrielackierer-in-per-sandstrahlen-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "industrielackierer-in-per-sandstrahlen-stellentreff-ag-st-gallen",
         "industrielackierer-in-fur-sandstrahlen-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -33897,7 +34382,7 @@
       "validThrough": "2027-03-15T21:07:57.536Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.536Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-a5b5b206e5ef",
@@ -34330,12 +34815,12 @@
     },
     {
       "id": "stellentreff-f11fac7f2ec0",
-      "slug": "holzbaubearbeiter-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
+      "slug": "operaio-dell-edilizia-in-legname-montaggio-in-officina-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "holzbaubearbeiter-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "it": "holzbaubearbeiter-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "en": "holzbaubearbeiter-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch",
-        "fr": "holzbaubearbeiter-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        "it": "operaio-dell-edilizia-in-legname-montaggio-in-officina-stellentreff-ag-gossau-st-gallen",
+        "en": "timber-construction-worker-assembly-in-the-workshop-stellentreff-ag-gossau-st-gallen",
+        "fr": "ouvrier-du-batiment-sur-bois-montage-en-atelier-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -34398,7 +34883,18 @@
       "validThrough": "2027-03-21T21:07:57.535Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.535Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "holzbaubearbeiter-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "holzbaubearbeiter-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "holzbaubearbeiter-in-montage-in-der-werkstatt-gossau-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-844d5f8e3c8e",
@@ -35128,12 +35624,12 @@
     },
     {
       "id": "stellentreff-d9f90652e742",
-      "slug": "heizungsinstallateur-in-mit-baustellenleitung-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "installatore-di-riscaldamento-con-gestione-del-cantiere-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "heizungsinstallateur-in-mit-baustellenleitung-st-gallen-st-gallen-stellentreff-ch",
-        "it": "heizungsinstallateur-in-mit-baustellenleitung-st-gallen-st-gallen-stellentreff-ch",
-        "en": "heizungsinstallateur-in-mit-baustellenleitung-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "heizungsinstallateur-in-mit-baustellenleitung-st-gallen-st-gallen-stellentreff-ch"
+        "it": "installatore-di-riscaldamento-con-gestione-del-cantiere-stellentreff-ag-st-gallen-st-gallen",
+        "en": "heating-installer-with-construction-site-management-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-de-chauffage-avec-gestion-de-chantier-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -35196,7 +35692,18 @@
       "validThrough": "2027-03-14T21:07:57.534Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.534Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "heizungsinstallateur-in-mit-baustellenleitung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "heizungsinstallateur-in-mit-baustellenleitung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "heizungsinstallateur-in-mit-baustellenleitung-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-64857f3cff7d",
@@ -35566,12 +36073,12 @@
     },
     {
       "id": "stellentreff-9429281c2714",
-      "slug": "heizungsinstallateur-in-per-neubau-e-renovierungen-stellentreff-ag-st-gallen",
+      "slug": "installatore-di-riscaldamento-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "heizungsinstallateur-in-fur-neubau-und-renovierungen-st-gallen-st-gallen-stellentreff-ch",
-        "it": "heizungsinstallateur-in-per-neubau-e-renovierungen-stellentreff-ag-st-gallen",
-        "en": "heizungsinstallateur-in-fur-neubau-und-renovierungen-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "heizungsinstallateur-in-fur-neubau-und-renovierungen-st-gallen-st-gallen-stellentreff-ch"
+        "it": "installatore-di-riscaldamento-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-st-gallen-st-gallen",
+        "en": "heating-installer-for-new-construction-and-renovations-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-de-chauffage-pour-constructions-neuves-et-renovations-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -35617,10 +36124,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "heizungsinstallateur-in-fur-neubau-und-renovierungen-st-gallen-st-gallen-stellentreff-ch",
+          "heizungsinstallateur-in-per-neubau-e-renovierungen-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "heizungsinstallateur-in-per-neubau-e-renovierungen-stellentreff-ag-st-gallen",
           "heizungsinstallateur-in-fur-neubau-und-renovierungen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "heizungsinstallateur-in-per-neubau-e-renovierungen-stellentreff-ag-st-gallen",
+          "heizungsinstallateur-in-fur-neubau-und-renovierungen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "heizungsinstallateur-in-per-neubau-e-renovierungen-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "heizungsinstallateur-in-per-neubau-e-renovierungen-stellentreff-ag-st-gallen",
         "heizungsinstallateur-in-fur-neubau-und-renovierungen-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -35642,7 +36162,7 @@
       "validThrough": "2027-03-14T21:07:57.533Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.533Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-775a48651dbb",
@@ -35818,12 +36338,12 @@
     },
     {
       "id": "stellentreff-5483304a948c",
-      "slug": "heizungsinstallateur-in-per-montage-e-inbetriebnahme-stellentreff-ag-st-gallen",
+      "slug": "installatore-di-riscaldamento-per-installazione-e-messa-in-servizio-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "heizungsinstallateur-in-fur-montage-und-inbetriebnahme-st-gallen-st-gallen-stellentreff-ch",
-        "it": "heizungsinstallateur-in-per-montage-e-inbetriebnahme-stellentreff-ag-st-gallen",
-        "en": "heizungsinstallateur-in-fur-montage-und-inbetriebnahme-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "heizungsinstallateur-in-fur-montage-und-inbetriebnahme-st-gallen-st-gallen-stellentreff-ch"
+        "it": "installatore-di-riscaldamento-per-installazione-e-messa-in-servizio-stellentreff-ag-st-gallen-st-gallen",
+        "en": "heating-installer-for-installation-and-commissioning-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-de-chauffage-pour-installation-et-mise-en-service-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -35869,10 +36389,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "heizungsinstallateur-in-fur-montage-und-inbetriebnahme-st-gallen-st-gallen-stellentreff-ch",
+          "heizungsinstallateur-in-per-montage-e-inbetriebnahme-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "heizungsinstallateur-in-per-montage-e-inbetriebnahme-stellentreff-ag-st-gallen",
           "heizungsinstallateur-in-fur-montage-und-inbetriebnahme-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "heizungsinstallateur-in-per-montage-e-inbetriebnahme-stellentreff-ag-st-gallen",
+          "heizungsinstallateur-in-fur-montage-und-inbetriebnahme-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "heizungsinstallateur-in-per-montage-e-inbetriebnahme-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "heizungsinstallateur-in-per-montage-e-inbetriebnahme-stellentreff-ag-st-gallen",
         "heizungsinstallateur-in-fur-montage-und-inbetriebnahme-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -35894,7 +36427,7 @@
       "validThrough": "2027-02-24T21:07:57.533Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.533Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-af62c69b5cb4",
@@ -38895,12 +39428,12 @@
     },
     {
       "id": "stellentreff-c554181eaa6d",
-      "slug": "installatore-trice-elettrico-a-in-projektleiter-stellentreff-ag-st-gallen",
+      "slug": "installatore-elettrico-project-manager-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "elektroinstallateur-in-projektleiter-st-gallen-st-gallen-stellentreff-ch",
-        "it": "installatore-trice-elettrico-a-in-projektleiter-stellentreff-ag-st-gallen",
-        "en": "elektroinstallateur-in-projektleiter-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "elektroinstallateur-in-projektleiter-st-gallen-st-gallen-stellentreff-ch"
+        "it": "installatore-elettrico-project-manager-stellentreff-ag-st-gallen-st-gallen",
+        "en": "electrical-installer-project-manager-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-electrique-chef-de-projet-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -38946,10 +39479,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-projektleiter-st-gallen-st-gallen-stellentreff-ch",
+          "installatore-trice-elettrico-a-in-projektleiter-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "installatore-trice-elettrico-a-in-projektleiter-stellentreff-ag-st-gallen",
           "elektroinstallateur-in-projektleiter-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "installatore-trice-elettrico-a-in-projektleiter-stellentreff-ag-st-gallen",
+          "elektroinstallateur-in-projektleiter-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-in-projektleiter-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-projektleiter-stellentreff-ag-st-gallen",
         "elektroinstallateur-in-projektleiter-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -40114,12 +40660,12 @@
     },
     {
       "id": "stellentreff-c78d7c98edfe",
-      "slug": "installatore-trice-elettrico-a-in-con-chance-auf-festanstellung-stellentreff-ag-st-gallen",
+      "slug": "elettricista-con-possibilita-di-impiego-permanente-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "it": "installatore-trice-elettrico-a-in-con-chance-auf-festanstellung-stellentreff-ag-st-gallen",
-        "en": "elektroinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "elektroinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        "it": "elettricista-con-possibilita-di-impiego-permanente-stellentreff-ag-st-gallen-st-gallen",
+        "en": "electrician-with-a-chance-of-permanent-employment-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "electricien-avec-une-chance-d-emploi-permanent-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -40165,10 +40711,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
+          "installatore-trice-elettrico-a-in-con-chance-auf-festanstellung-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "installatore-trice-elettrico-a-in-con-chance-auf-festanstellung-stellentreff-ag-st-gallen",
           "elektroinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "installatore-trice-elettrico-a-in-con-chance-auf-festanstellung-stellentreff-ag-st-gallen",
+          "elektroinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-in-con-chance-auf-festanstellung-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-con-chance-auf-festanstellung-stellentreff-ag-st-gallen",
         "elektroinstallateur-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -43204,12 +43763,12 @@
     },
     {
       "id": "stellentreff-f7c82386c484",
-      "slug": "installatore-trice-elettrico-a-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen",
+      "slug": "installatore-elettrico-per-progetti-di-automazione-impegnativi-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen",
-        "it": "installatore-trice-elettrico-a-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen",
-        "en": "elektroinstallateur-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen",
-        "fr": "elektroinstallateur-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen"
+        "it": "installatore-elettrico-per-progetti-di-automazione-impegnativi-stellentreff-ag-st-gallen-st-gallen",
+        "en": "electrical-installer-for-demanding-automation-projects-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-electrique-pour-des-projets-d-automatisation-exigeants-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -43271,7 +43830,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:07:57.521Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:07:57.521Z"
+      "firstSeenAt": "2026-12-24T21:07:57.521Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installatore-trice-elettrico-a-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "installatore-trice-elettrico-a-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen",
+          "elektroinstallateur-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen"
+        ],
+        "fr": [
+          "installatore-trice-elettrico-a-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen",
+          "elektroinstallateur-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "installatore-trice-elettrico-a-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen"
+      ]
     },
     {
       "id": "stellentreff-1d7b9ae575b9",
@@ -44910,12 +45488,12 @@
     },
     {
       "id": "stellentreff-2fb0ba78791a",
-      "slug": "bauwerktrenner-in-per-eine-top-firma-stellentreff-ag-st-gallen",
+      "slug": "separatore-strutturale-per-una-grande-azienda-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "bauwerktrenner-in-fur-eine-top-firma-st-gallen-st-gallen-stellentreff-ch",
-        "it": "bauwerktrenner-in-per-eine-top-firma-stellentreff-ag-st-gallen",
-        "en": "bauwerktrenner-in-fur-eine-top-firma-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "bauwerktrenner-in-fur-eine-top-firma-st-gallen-st-gallen-stellentreff-ch"
+        "it": "separatore-strutturale-per-una-grande-azienda-stellentreff-ag-st-gallen-st-gallen",
+        "en": "structural-separator-for-a-top-company-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "separateur-structurel-pour-une-entreprise-de-premier-plan-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -44961,10 +45539,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bauwerktrenner-in-fur-eine-top-firma-st-gallen-st-gallen-stellentreff-ch",
+          "bauwerktrenner-in-per-eine-top-firma-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "bauwerktrenner-in-per-eine-top-firma-stellentreff-ag-st-gallen",
           "bauwerktrenner-in-fur-eine-top-firma-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "bauwerktrenner-in-per-eine-top-firma-stellentreff-ag-st-gallen",
+          "bauwerktrenner-in-fur-eine-top-firma-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "bauwerktrenner-in-per-eine-top-firma-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "bauwerktrenner-in-per-eine-top-firma-stellentreff-ag-st-gallen",
         "bauwerktrenner-in-fur-eine-top-firma-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -44986,7 +45577,7 @@
       "validThrough": "2027-03-03T21:07:57.518Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.518Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-c1b43189e20f",
@@ -47435,12 +48026,12 @@
     },
     {
       "id": "stellentreff-6a58360a6d65",
-      "slug": "automatiker-in-per-schaltschranke-stellentreff-ag-st-gallen",
+      "slug": "tecnico-di-automazione-per-armadi-di-controllo-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "automatiker-in-fur-schaltschranke-st-gallen-st-gallen-stellentreff-ch",
-        "it": "automatiker-in-per-schaltschranke-stellentreff-ag-st-gallen",
-        "en": "automatiker-in-fur-schaltschranke-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "automatiker-in-fur-schaltschranke-st-gallen-st-gallen-stellentreff-ch"
+        "it": "tecnico-di-automazione-per-armadi-di-controllo-stellentreff-ag-st-gallen-st-gallen",
+        "en": "automation-technician-for-control-cabinets-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "technicien-en-automatisation-pour-armoires-de-commande-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -47486,10 +48077,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-fur-schaltschranke-st-gallen-st-gallen-stellentreff-ch",
+          "automatiker-in-per-schaltschranke-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "automatiker-in-per-schaltschranke-stellentreff-ag-st-gallen",
           "automatiker-in-fur-schaltschranke-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "automatiker-in-per-schaltschranke-stellentreff-ag-st-gallen",
+          "automatiker-in-fur-schaltschranke-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "automatiker-in-per-schaltschranke-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "automatiker-in-per-schaltschranke-stellentreff-ag-st-gallen",
         "automatiker-in-fur-schaltschranke-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -47511,7 +48115,7 @@
       "validThrough": "2027-03-08T21:07:57.512Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.512Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-e21215b4232f",
@@ -48471,12 +49075,12 @@
     },
     {
       "id": "stellentreff-7b12123cad13",
-      "slug": "automatiker-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen",
+      "slug": "tecnico-di-automazione-per-progetti-di-automazione-impegnativi-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "automatiker-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen-stellentreff-ch",
-        "it": "automatiker-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen",
-        "en": "automatiker-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "automatiker-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen-stellentreff-ch"
+        "it": "tecnico-di-automazione-per-progetti-di-automazione-impegnativi-stellentreff-ag-st-gallen-st-gallen",
+        "en": "automation-technician-for-demanding-automation-projects-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "technicien-en-automatisation-pour-des-projets-d-automatisation-exigeants-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -48522,10 +49126,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen-stellentreff-ch",
+          "automatiker-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "automatiker-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen",
           "automatiker-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "automatiker-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen",
+          "automatiker-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "automatiker-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "automatiker-in-per-anspruchsvolle-automationsprojekte-stellentreff-ag-st-gallen",
         "automatiker-in-fur-anspruchsvolle-automationsprojekte-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -48547,7 +49164,7 @@
       "validThrough": "2027-02-23T21:07:57.510Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.510Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-92f674e3dd1a",
@@ -49317,12 +49934,12 @@
     },
     {
       "id": "stellentreff-011db5cb97b0",
-      "slug": "anlagen-e-apparatebauer-in-per-stahlbau-e-wig-mag-schweissen-stellentreff-ag-gossau",
+      "slug": "costruttore-di-impianti-e-apparecchi-per-costruzioni-in-acciaio-e-saldatura-wig-mag-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-stahlbau-und-wig-mag-schweissen-stellentreff-ag-gossau",
-        "it": "anlagen-e-apparatebauer-in-per-stahlbau-e-wig-mag-schweissen-stellentreff-ag-gossau",
-        "en": "anlagen-und-apparatebauer-in-fur-stahlbau-und-wig-mag-schweissen-gossau-st-gallen",
-        "fr": "anlagen-und-apparatebauer-in-fur-stahlbau-und-wig-mag-schweissen-gossau-st-gallen"
+        "it": "costruttore-di-impianti-e-apparecchi-per-costruzioni-in-acciaio-e-saldatura-wig-mag-stellentreff-ag-gossau-st-gallen",
+        "en": "plant-and-apparatus-builder-for-steel-construction-and-wig-mag-welding-stellentreff-ag-gossau-st-gallen",
+        "fr": "constructeur-d-installations-et-d-appareils-pour-la-construction-en-acier-et-le-soudage-wig-mag-stellentreff-ag-gossau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -49385,7 +50002,27 @@
       "validThrough": "2027-03-02T21:07:57.508Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.508Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "anlagen-e-apparatebauer-in-per-stahlbau-e-wig-mag-schweissen-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "anlagen-e-apparatebauer-in-per-stahlbau-e-wig-mag-schweissen-stellentreff-ag-gossau",
+          "anlagen-und-apparatebauer-in-fur-stahlbau-und-wig-mag-schweissen-gossau-st-gallen"
+        ],
+        "fr": [
+          "anlagen-e-apparatebauer-in-per-stahlbau-e-wig-mag-schweissen-stellentreff-ag-gossau",
+          "anlagen-und-apparatebauer-in-fur-stahlbau-und-wig-mag-schweissen-gossau-st-gallen"
+        ],
+        "de": [
+          "anlagen-e-apparatebauer-in-per-stahlbau-e-wig-mag-schweissen-stellentreff-ag-gossau"
+        ]
+      },
+      "previousSlugs": [
+        "anlagen-e-apparatebauer-in-per-stahlbau-e-wig-mag-schweissen-stellentreff-ag-gossau",
+        "anlagen-und-apparatebauer-in-fur-stahlbau-und-wig-mag-schweissen-gossau-st-gallen"
+      ]
     },
     {
       "id": "stellentreff-4fd86c7fb194",
@@ -50787,12 +51424,12 @@
     },
     {
       "id": "stellentreff-3c343efbb8f1",
-      "slug": "maler-in-in-familiarer-firma-herisau-appenzell-ausserrhoden-stellentreff-ch",
+      "slug": "pittore-in-un-azienda-di-famiglia-stellentreff-ag-herisau-appenzell-ausserrhoden",
       "slugByLocale": {
         "de": "maler-in-in-familiarer-firma-herisau-appenzell-ausserrhoden-stellentreff-ch",
-        "it": "maler-in-in-familiarer-firma-herisau-appenzell-ausserrhoden-stellentreff-ch",
-        "en": "maler-in-in-familiarer-firma-herisau-appenzell-ausserrhoden-stellentreff-ch",
-        "fr": "maler-in-in-familiarer-firma-herisau-appenzell-ausserrhoden-stellentreff-ch"
+        "it": "pittore-in-un-azienda-di-famiglia-stellentreff-ag-herisau-appenzell-ausserrhoden",
+        "en": "painter-in-a-family-business-stellentreff-ag-herisau-appenzell-ausserrhoden",
+        "fr": "peintre-dans-une-entreprise-familiale-stellentreff-ag-herisau-appenzell-ausserrhoden"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -50855,16 +51492,27 @@
       "validThrough": "2027-03-24T21:07:57.505Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.505Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-in-familiarer-firma-herisau-appenzell-ausserrhoden-stellentreff-ch"
+        ],
+        "en": [
+          "maler-in-in-familiarer-firma-herisau-appenzell-ausserrhoden-stellentreff-ch"
+        ],
+        "fr": [
+          "maler-in-in-familiarer-firma-herisau-appenzell-ausserrhoden-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-bb86fd55631b",
-      "slug": "baumaschinenfuhrer-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "operatore-di-macchine-da-costruzione-con-possibilita-di-impiego-permanente-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "baumaschinenfuhrer-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "it": "baumaschinenfuhrer-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "en": "baumaschinenfuhrer-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "baumaschinenfuhrer-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        "it": "operatore-di-macchine-da-costruzione-con-possibilita-di-impiego-permanente-stellentreff-ag-st-gallen-st-gallen",
+        "en": "construction-machinery-operator-with-a-chance-of-permanent-employment-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "operateur-de-machines-de-construction-avec-une-chance-d-emploi-permanent-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -50927,16 +51575,27 @@
       "validThrough": "2027-03-17T21:07:57.505Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.505Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "baumaschinenfuhrer-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "baumaschinenfuhrer-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "baumaschinenfuhrer-in-mit-chance-auf-festanstellung-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-973493fdd468",
-      "slug": "strassenbauer-in-per-genio-civile-e-belagsarbeiten-stellentreff-ag-st-gallen",
+      "slug": "costruttore-di-strade-per-lavori-di-ingegneria-civile-e-pavimentazione-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "strassenbauer-in-fur-tiefbau-und-belagsarbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "it": "strassenbauer-in-per-genio-civile-e-belagsarbeiten-stellentreff-ag-st-gallen",
-        "en": "strassenbauer-in-fur-tiefbau-und-belagsarbeiten-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "strassenbauer-in-fur-tiefbau-und-belagsarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        "it": "costruttore-di-strade-per-lavori-di-ingegneria-civile-e-pavimentazione-stellentreff-ag-st-gallen-st-gallen",
+        "en": "road-builder-for-civil-engineering-and-paving-work-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "constructeur-de-routes-pour-travaux-de-genie-civil-et-de-pavage-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -50982,10 +51641,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "strassenbauer-in-fur-tiefbau-und-belagsarbeiten-st-gallen-st-gallen-stellentreff-ch",
+          "strassenbauer-in-per-genio-civile-e-belagsarbeiten-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "strassenbauer-in-per-genio-civile-e-belagsarbeiten-stellentreff-ag-st-gallen",
           "strassenbauer-in-fur-tiefbau-und-belagsarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "strassenbauer-in-per-genio-civile-e-belagsarbeiten-stellentreff-ag-st-gallen",
+          "strassenbauer-in-fur-tiefbau-und-belagsarbeiten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "strassenbauer-in-per-genio-civile-e-belagsarbeiten-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "strassenbauer-in-per-genio-civile-e-belagsarbeiten-stellentreff-ag-st-gallen",
         "strassenbauer-in-fur-tiefbau-und-belagsarbeiten-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -51007,7 +51679,7 @@
       "validThrough": "2027-03-17T21:07:57.505Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.505Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-185c10f18db7",
@@ -51181,12 +51853,12 @@
     },
     {
       "id": "stellentreff-9d6de0c1c32d",
-      "slug": "sanitarinstallateur-in-in-fuhrendem-unternehmen-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "idraulico-in-un-azienda-leader-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-in-fuhrendem-unternehmen-st-gallen-st-gallen-stellentreff-ch",
-        "it": "sanitarinstallateur-in-in-fuhrendem-unternehmen-st-gallen-st-gallen-stellentreff-ch",
-        "en": "sanitarinstallateur-in-in-fuhrendem-unternehmen-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "sanitarinstallateur-in-in-fuhrendem-unternehmen-st-gallen-st-gallen-stellentreff-ch"
+        "it": "idraulico-in-un-azienda-leader-stellentreff-ag-st-gallen-st-gallen",
+        "en": "plumber-in-a-leading-company-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "plombier-dans-une-entreprise-de-premier-plan-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -51249,7 +51921,18 @@
       "validThrough": "2027-02-24T21:07:57.505Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.505Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitarinstallateur-in-in-fuhrendem-unternehmen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "sanitarinstallateur-in-in-fuhrendem-unternehmen-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-in-fuhrendem-unternehmen-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-9f820dd6519f",
@@ -54689,12 +55372,12 @@
     },
     {
       "id": "stellentreff-13015112fc2e",
-      "slug": "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-stellentreff-ag-willisau",
+      "slug": "pittore-assistente-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-willisau-luzern",
       "slugByLocale": {
         "de": "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-stellentreff-ch",
-        "it": "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-stellentreff-ag-willisau",
-        "en": "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-stellentreff-ch",
-        "fr": "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-stellentreff-ch"
+        "it": "pittore-assistente-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-willisau-luzern",
+        "en": "painter-assistant-for-new-constructions-and-renovations-stellentreff-ag-willisau-luzern",
+        "fr": "peintre-assistant-pour-les-nouvelles-constructions-et-renovations-stellentreff-ag-willisau-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -54740,10 +55423,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-stellentreff-ch",
+          "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-stellentreff-ag-willisau",
           "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-stellentreff-ag-willisau",
+          "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-stellentreff-ch"
+        ],
+        "de": [
+          "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-stellentreff-ag-willisau"
         ]
       },
       "previousSlugs": [
+        "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-stellentreff-ag-willisau",
         "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-stellentreff-ch"
       ],
       "salaryMin": 72000,
@@ -54765,7 +55461,7 @@
       "validThrough": "2027-03-24T21:07:57.499Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.499Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-b75654d8a671",
@@ -56003,12 +56699,12 @@
     },
     {
       "id": "stellentreff-ee449d16c579",
-      "slug": "maurer-in-per-neu-e-umbauten-stellentreff-ag-gossau",
+      "slug": "muratori-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "maurer-in-fur-neu-und-umbauten-gossau-st-gallen-stellentreff-ch",
-        "it": "maurer-in-per-neu-e-umbauten-stellentreff-ag-gossau",
-        "en": "maurer-in-fur-neu-und-umbauten-gossau-st-gallen-stellentreff-ch",
-        "fr": "maurer-in-fur-neu-und-umbauten-gossau-st-gallen-stellentreff-ch"
+        "it": "muratori-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-gossau-st-gallen",
+        "en": "mason-for-new-builds-and-renovations-stellentreff-ag-gossau-st-gallen",
+        "fr": "macon-pour-les-constructions-neuves-et-les-renovations-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -56054,10 +56750,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maurer-in-fur-neu-und-umbauten-gossau-st-gallen-stellentreff-ch",
+          "maurer-in-per-neu-e-umbauten-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "maurer-in-per-neu-e-umbauten-stellentreff-ag-gossau",
           "maurer-in-fur-neu-und-umbauten-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "maurer-in-per-neu-e-umbauten-stellentreff-ag-gossau",
+          "maurer-in-fur-neu-und-umbauten-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "maurer-in-per-neu-e-umbauten-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "maurer-in-per-neu-e-umbauten-stellentreff-ag-gossau",
         "maurer-in-fur-neu-und-umbauten-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -56079,7 +56788,7 @@
       "validThrough": "2027-02-28T21:07:57.498Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.498Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-be47655aef0c",
@@ -56444,12 +57153,12 @@
     },
     {
       "id": "stellentreff-36921b1bb1b4",
-      "slug": "kranfuhrer-in-per-unterdreher-stellentreff-ag-gossau",
+      "slug": "operatore-di-gru-per-sotto-rivoltatrice-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "kranfuhrer-in-fur-unterdreher-gossau-st-gallen-stellentreff-ch",
-        "it": "kranfuhrer-in-per-unterdreher-stellentreff-ag-gossau",
-        "en": "kranfuhrer-in-fur-unterdreher-gossau-st-gallen-stellentreff-ch",
-        "fr": "kranfuhrer-in-fur-unterdreher-gossau-st-gallen-stellentreff-ch"
+        "it": "operatore-di-gru-per-sotto-rivoltatrice-stellentreff-ag-gossau-st-gallen",
+        "en": "crane-operator-for-under-turner-stellentreff-ag-gossau-st-gallen",
+        "fr": "operateur-de-grue-pour-retourneur-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -56495,10 +57204,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "kranfuhrer-in-fur-unterdreher-gossau-st-gallen-stellentreff-ch",
+          "kranfuhrer-in-per-unterdreher-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "kranfuhrer-in-per-unterdreher-stellentreff-ag-gossau",
           "kranfuhrer-in-fur-unterdreher-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "kranfuhrer-in-per-unterdreher-stellentreff-ag-gossau",
+          "kranfuhrer-in-fur-unterdreher-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "kranfuhrer-in-per-unterdreher-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "kranfuhrer-in-per-unterdreher-stellentreff-ag-gossau",
         "kranfuhrer-in-fur-unterdreher-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -56520,7 +57242,7 @@
       "validThrough": "2027-02-28T21:07:57.497Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.497Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-117a29c5b72a",
@@ -58581,12 +59303,12 @@
     },
     {
       "id": "stellentreff-136b242b3536",
-      "slug": "anlagen-e-apparatebauer-in-per-blechbearbeitung-stellentreff-ag-gossau",
+      "slug": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-lavorazione-della-lamiera-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-blechbearbeitung-gossau-st-gallen-stellentreff-ch",
-        "it": "anlagen-e-apparatebauer-in-per-blechbearbeitung-stellentreff-ag-gossau",
-        "en": "anlagen-und-apparatebauer-in-fur-blechbearbeitung-gossau-st-gallen-stellentreff-ch",
-        "fr": "anlagen-und-apparatebauer-in-fur-blechbearbeitung-gossau-st-gallen-stellentreff-ch"
+        "it": "costruttore-costruttrice-di-impianti-e-apparecchiature-per-la-lavorazione-della-lamiera-stellentreff-ag-gossau-st-gallen",
+        "en": "plant-and-equipment-builder-for-sheet-metalworking-stellentreff-ag-gossau-st-gallen",
+        "fr": "constructeur-constructrice-d-installations-et-d-appareils-pour-le-travail-de-la-tole-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -58632,10 +59354,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-gossau-st-gallen-stellentreff-ch",
+          "anlagen-e-apparatebauer-in-per-blechbearbeitung-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "anlagen-e-apparatebauer-in-per-blechbearbeitung-stellentreff-ag-gossau",
           "anlagen-und-apparatebauer-in-fur-blechbearbeitung-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "anlagen-e-apparatebauer-in-per-blechbearbeitung-stellentreff-ag-gossau",
+          "anlagen-und-apparatebauer-in-fur-blechbearbeitung-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "anlagen-e-apparatebauer-in-per-blechbearbeitung-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "anlagen-e-apparatebauer-in-per-blechbearbeitung-stellentreff-ag-gossau",
         "anlagen-und-apparatebauer-in-fur-blechbearbeitung-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -58657,16 +59392,16 @@
       "validThrough": "2027-02-28T21:07:57.494Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.494Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-9b323462c963",
-      "slug": "automatiker-in-per-schaltschrankbau-e-verdrahtung-stellentreff-ag-st-gallen",
+      "slug": "specialista-in-automazione-per-la-costruzione-di-quadri-elettrici-e-il-cablaggio-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "automatiker-in-fur-schaltschrankbau-und-verdrahtung-st-gallen-st-gallen-stellentreff-ch",
-        "it": "automatiker-in-per-schaltschrankbau-e-verdrahtung-stellentreff-ag-st-gallen",
-        "en": "automatiker-in-fur-schaltschrankbau-und-verdrahtung-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "automatiker-in-fur-schaltschrankbau-und-verdrahtung-st-gallen-st-gallen-stellentreff-ch"
+        "it": "specialista-in-automazione-per-la-costruzione-di-quadri-elettrici-e-il-cablaggio-stellentreff-ag-st-gallen-st-gallen",
+        "en": "automation-engineer-for-control-cabinet-construction-and-wiring-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "automaticien-ne-pour-la-construction-d-armoires-electriques-et-le-cablage-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -58712,10 +59447,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-fur-schaltschrankbau-und-verdrahtung-st-gallen-st-gallen-stellentreff-ch",
+          "automatiker-in-per-schaltschrankbau-e-verdrahtung-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "automatiker-in-per-schaltschrankbau-e-verdrahtung-stellentreff-ag-st-gallen",
           "automatiker-in-fur-schaltschrankbau-und-verdrahtung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "automatiker-in-per-schaltschrankbau-e-verdrahtung-stellentreff-ag-st-gallen",
+          "automatiker-in-fur-schaltschrankbau-und-verdrahtung-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "automatiker-in-per-schaltschrankbau-e-verdrahtung-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "automatiker-in-per-schaltschrankbau-e-verdrahtung-stellentreff-ag-st-gallen",
         "automatiker-in-fur-schaltschrankbau-und-verdrahtung-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -58737,7 +59485,7 @@
       "validThrough": "2027-02-23T21:07:57.494Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.494Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-981279d894ce",
@@ -59268,12 +60016,12 @@
     },
     {
       "id": "stellentreff-9dd7b6973e50",
-      "slug": "schreiner-in-per-turen-e-tore-stellentreff-ag-st-gallen",
+      "slug": "falegname-per-porte-e-portoni-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "schreiner-in-fur-turen-und-tore-st-gallen-st-gallen-stellentreff-ch",
-        "it": "schreiner-in-per-turen-e-tore-stellentreff-ag-st-gallen",
-        "en": "schreiner-in-fur-turen-und-tore-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "schreiner-in-fur-turen-und-tore-st-gallen-st-gallen-stellentreff-ch"
+        "it": "falegname-per-porte-e-portoni-stellentreff-ag-st-gallen-st-gallen",
+        "en": "carpenter-for-doors-and-gates-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "menuisier-menuisiere-pour-portes-et-portails-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -59319,10 +60067,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-turen-und-tore-st-gallen-st-gallen-stellentreff-ch",
+          "schreiner-in-per-turen-e-tore-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "schreiner-in-per-turen-e-tore-stellentreff-ag-st-gallen",
           "schreiner-in-fur-turen-und-tore-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-turen-e-tore-stellentreff-ag-st-gallen",
+          "schreiner-in-fur-turen-und-tore-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "schreiner-in-per-turen-e-tore-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-turen-e-tore-stellentreff-ag-st-gallen",
         "schreiner-in-fur-turen-und-tore-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -59344,7 +60105,7 @@
       "validThrough": "2027-03-04T21:07:57.493Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.493Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-93df616fb555",
@@ -59518,12 +60279,12 @@
     },
     {
       "id": "stellentreff-b15af08a5cf3",
-      "slug": "schreiner-in-hilfsarbeiter-in-per-turmontage-stellentreff-ag-zofingen",
+      "slug": "falegname-operaio-a-non-specializzato-a-per-il-montaggio-di-porte-stellentreff-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-stellentreff-ch",
-        "it": "schreiner-in-hilfsarbeiter-in-per-turmontage-stellentreff-ag-zofingen",
-        "en": "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-stellentreff-ch",
-        "fr": "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-stellentreff-ch"
+        "it": "falegname-operaio-a-non-specializzato-a-per-il-montaggio-di-porte-stellentreff-ag-zofingen-aargau",
+        "en": "carpenter-unskilled-worker-for-door-installation-stellentreff-ag-zofingen-aargau",
+        "fr": "menuisier-menuisiere-ouvrier-ouvriere-non-qualifie-e-pour-le-montage-de-portes-stellentreff-ag-zofingen-aargau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -59569,10 +60330,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-stellentreff-ch",
+          "schreiner-in-hilfsarbeiter-in-per-turmontage-stellentreff-ag-zofingen"
+        ],
+        "en": [
+          "schreiner-in-hilfsarbeiter-in-per-turmontage-stellentreff-ag-zofingen",
           "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-stellentreff-ch"
+        ],
+        "fr": [
+          "schreiner-in-hilfsarbeiter-in-per-turmontage-stellentreff-ag-zofingen",
+          "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-stellentreff-ch"
+        ],
+        "de": [
+          "schreiner-in-hilfsarbeiter-in-per-turmontage-stellentreff-ag-zofingen"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-hilfsarbeiter-in-per-turmontage-stellentreff-ag-zofingen",
         "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-stellentreff-ch"
       ],
       "salaryMin": 62500,
@@ -59594,7 +60368,7 @@
       "validThrough": "2027-03-24T21:07:57.492Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.492Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-fe054d9b00a7",
@@ -59689,12 +60463,12 @@
     },
     {
       "id": "stellentreff-5bd118f78f93",
-      "slug": "montage-elektriker-in-per-top-firma-stellentreff-ag-st-gallen",
+      "slug": "elettricista-installatore-installatrice-per-azienda-leader-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-top-firma-st-gallen-st-gallen-stellentreff-ch",
-        "it": "montage-elektriker-in-per-top-firma-stellentreff-ag-st-gallen",
-        "en": "montage-elektriker-in-fur-top-firma-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "montage-elektriker-in-fur-top-firma-st-gallen-st-gallen-stellentreff-ch"
+        "it": "elettricista-installatore-installatrice-per-azienda-leader-stellentreff-ag-st-gallen-st-gallen",
+        "en": "installation-electrician-for-a-top-company-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "electricien-electricienne-monteur-monteuse-pour-une-entreprise-de-premier-plan-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -59740,10 +60514,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "montage-elektriker-in-fur-top-firma-st-gallen-st-gallen-stellentreff-ch",
+          "montage-elektriker-in-per-top-firma-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "montage-elektriker-in-per-top-firma-stellentreff-ag-st-gallen",
           "montage-elektriker-in-fur-top-firma-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "montage-elektriker-in-per-top-firma-stellentreff-ag-st-gallen",
+          "montage-elektriker-in-fur-top-firma-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "montage-elektriker-in-per-top-firma-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "montage-elektriker-in-per-top-firma-stellentreff-ag-st-gallen",
         "montage-elektriker-in-fur-top-firma-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 65000,
@@ -59765,7 +60552,7 @@
       "validThrough": "2027-03-10T21:07:57.492Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.492Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-2dee093b20be",
@@ -60469,12 +61256,12 @@
     },
     {
       "id": "stellentreff-00a0416e695f",
-      "slug": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch",
+      "slug": "operaio-a-metalmeccanico-a-operaio-a-non-qualificato-a-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch",
-        "it": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch",
-        "en": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch"
+        "it": "operaio-a-metalmeccanico-a-operaio-a-non-qualificato-a-stellentreff-ag-st-gallen-st-gallen",
+        "en": "metalworker-unskilled-worker-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "constructeur-constructrice-metallique-ouvrier-ouvriere-non-qualifie-e-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -60537,7 +61324,18 @@
       "validThrough": "2027-03-09T21:07:57.491Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.491Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-stellentreff-ch"
+        ]
+      }
     },
     {
       "id": "stellentreff-d94dd8ea907a",
@@ -61815,12 +62613,12 @@
     },
     {
       "id": "stellentreff-113d1004cb40",
-      "slug": "gipser-in-per-trockenbau-stellentreff-ag-st-gallen",
+      "slug": "stuccatore-stuccatrice-per-cartongesso-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "gipser-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch",
-        "it": "gipser-in-per-trockenbau-stellentreff-ag-st-gallen",
-        "en": "gipser-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "gipser-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch"
+        "it": "stuccatore-stuccatrice-per-cartongesso-stellentreff-ag-st-gallen-st-gallen",
+        "en": "plasterer-for-drywall-construction-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "platrier-platriere-pour-cloisons-seches-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -61866,10 +62664,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gipser-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch",
+          "gipser-in-per-trockenbau-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "gipser-in-per-trockenbau-stellentreff-ag-st-gallen",
           "gipser-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "gipser-in-per-trockenbau-stellentreff-ag-st-gallen",
+          "gipser-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "gipser-in-per-trockenbau-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "gipser-in-per-trockenbau-stellentreff-ag-st-gallen",
         "gipser-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -61891,7 +62702,7 @@
       "validThrough": "2027-03-05T21:07:57.489Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.489Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-d815d8f8f070",
@@ -62513,8 +63324,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-installationen-und-service-st-gallen-st-gallen-stellentreff-ch",
         "it": "installatore-trice-elettrico-a-in-per-installazioni-e-service-stellentreff-ag-st-gallen",
-        "en": "elektroinstallateur-in-fur-installationen-und-service-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "elektroinstallateur-in-fur-installationen-und-service-st-gallen-st-gallen-stellentreff-ch"
+        "en": "electrician-for-installations-and-service-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-installatrice-electricien-electricienne-pour-les-installations-et-le-service-stellentreff-ag-st-gallen-st"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -62560,6 +63371,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-installationen-und-service-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-installationen-und-service-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-installationen-und-service-st-gallen-st-gallen-stellentreff-ch"
         ]
       },
@@ -65539,12 +66356,12 @@
     },
     {
       "id": "stellentreff-73b4f8f7c82b",
-      "slug": "betriebsmitarbeiter-in-per-montagearbeiten-stellentreff-ag-hochdorf",
+      "slug": "addetto-a-operativo-a-per-lavori-di-montaggio-stellentreff-ag-hochdorf-luzern",
       "slugByLocale": {
         "de": "betriebsmitarbeiter-in-fur-montagearbeiten-hochdorf-luzern-stellentreff-ch",
-        "it": "betriebsmitarbeiter-in-per-montagearbeiten-stellentreff-ag-hochdorf",
-        "en": "betriebsmitarbeiter-in-fur-montagearbeiten-hochdorf-luzern-stellentreff-ch",
-        "fr": "betriebsmitarbeiter-in-fur-montagearbeiten-hochdorf-luzern-stellentreff-ch"
+        "it": "addetto-a-operativo-a-per-lavori-di-montaggio-stellentreff-ag-hochdorf-luzern",
+        "en": "operational-staff-member-for-assembly-work-stellentreff-ag-hochdorf-luzern",
+        "fr": "ouvrier-ouvriere-pour-travaux-de-montage-stellentreff-ag-hochdorf-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -65590,10 +66407,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "betriebsmitarbeiter-in-fur-montagearbeiten-hochdorf-luzern-stellentreff-ch",
+          "betriebsmitarbeiter-in-per-montagearbeiten-stellentreff-ag-hochdorf"
+        ],
+        "en": [
+          "betriebsmitarbeiter-in-per-montagearbeiten-stellentreff-ag-hochdorf",
           "betriebsmitarbeiter-in-fur-montagearbeiten-hochdorf-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "betriebsmitarbeiter-in-per-montagearbeiten-stellentreff-ag-hochdorf",
+          "betriebsmitarbeiter-in-fur-montagearbeiten-hochdorf-luzern-stellentreff-ch"
+        ],
+        "de": [
+          "betriebsmitarbeiter-in-per-montagearbeiten-stellentreff-ag-hochdorf"
         ]
       },
       "previousSlugs": [
+        "betriebsmitarbeiter-in-per-montagearbeiten-stellentreff-ag-hochdorf",
         "betriebsmitarbeiter-in-fur-montagearbeiten-hochdorf-luzern-stellentreff-ch"
       ],
       "salaryMin": 72000,
@@ -65615,7 +66445,7 @@
       "validThrough": "2027-03-24T21:07:57.480Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-05T22:33:48.907Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-a5e6b354fc76",
@@ -65710,12 +66540,12 @@
     },
     {
       "id": "stellentreff-988536375e0b",
-      "slug": "fachmann-frau-betriebsunterhalt-per-gartenpflege-stellentreff-ag-st-gallen",
+      "slug": "specialista-in-manutenzione-aziendale-per-la-cura-del-giardino-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "fachmann-frau-betriebsunterhalt-fur-gartenpflege-st-gallen-st-gallen-stellentreff-ch",
-        "it": "fachmann-frau-betriebsunterhalt-per-gartenpflege-stellentreff-ag-st-gallen",
-        "en": "fachmann-frau-betriebsunterhalt-fur-gartenpflege-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "fachmann-frau-betriebsunterhalt-fur-gartenpflege-st-gallen-st-gallen-stellentreff-ch"
+        "it": "specialista-in-manutenzione-aziendale-per-la-cura-del-giardino-stellentreff-ag-st-gallen-st-gallen",
+        "en": "specialist-in-operational-maintenance-for-garden-care-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "specialiste-de-l-entretien-des-installations-pour-l-entretien-des-jardins-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -65761,10 +66591,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-betriebsunterhalt-fur-gartenpflege-st-gallen-st-gallen-stellentreff-ch",
+          "fachmann-frau-betriebsunterhalt-per-gartenpflege-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "fachmann-frau-betriebsunterhalt-per-gartenpflege-stellentreff-ag-st-gallen",
           "fachmann-frau-betriebsunterhalt-fur-gartenpflege-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "fachmann-frau-betriebsunterhalt-per-gartenpflege-stellentreff-ag-st-gallen",
+          "fachmann-frau-betriebsunterhalt-fur-gartenpflege-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "fachmann-frau-betriebsunterhalt-per-gartenpflege-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "fachmann-frau-betriebsunterhalt-per-gartenpflege-stellentreff-ag-st-gallen",
         "fachmann-frau-betriebsunterhalt-fur-gartenpflege-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -65786,7 +66629,7 @@
       "validThrough": "2027-03-03T21:07:57.480Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.480Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-795c92ce6a03",
@@ -65875,12 +66718,12 @@
     },
     {
       "id": "stellentreff-be59a941860a",
-      "slug": "automatikmonteur-in-per-schaltschrankbau-stellentreff-ag-st-gallen",
+      "slug": "installatore-installatrice-di-sistemi-automatici-per-la-costruzione-di-quadri-elettrici-stellentreff-ag-st-gallen-st",
       "slugByLocale": {
         "de": "automatikmonteur-in-fur-schaltschrankbau-st-gallen-st-gallen-stellentreff-ch",
-        "it": "automatikmonteur-in-per-schaltschrankbau-stellentreff-ag-st-gallen",
-        "en": "automatikmonteur-in-fur-schaltschrankbau-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "automatikmonteur-in-fur-schaltschrankbau-st-gallen-st-gallen-stellentreff-ch"
+        "it": "installatore-installatrice-di-sistemi-automatici-per-la-costruzione-di-quadri-elettrici-stellentreff-ag-st-gallen-st",
+        "en": "automation-fitter-for-control-cabinet-construction-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "monteur-monteuse-d-automatismes-pour-la-construction-d-armoires-electriques-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -65926,10 +66769,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automatikmonteur-in-fur-schaltschrankbau-st-gallen-st-gallen-stellentreff-ch",
+          "automatikmonteur-in-per-schaltschrankbau-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "automatikmonteur-in-per-schaltschrankbau-stellentreff-ag-st-gallen",
           "automatikmonteur-in-fur-schaltschrankbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "automatikmonteur-in-per-schaltschrankbau-stellentreff-ag-st-gallen",
+          "automatikmonteur-in-fur-schaltschrankbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "automatikmonteur-in-per-schaltschrankbau-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "automatikmonteur-in-per-schaltschrankbau-stellentreff-ag-st-gallen",
         "automatikmonteur-in-fur-schaltschrankbau-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -65951,7 +66807,7 @@
       "validThrough": "2027-02-23T21:07:57.480Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.480Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-eae57126847c",
@@ -66480,12 +67336,12 @@
     },
     {
       "id": "stellentreff-bd75bac1b65b",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbau-stellentreff-ag-st-gallen",
+      "slug": "installatore-installatrice-di-impianti-sanitari-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-st-gallen-st",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbau-st-gallen-st-gallen-stellentreff-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbau-stellentreff-ag-st-gallen",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbau-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbau-st-gallen-st-gallen-stellentreff-ch"
+        "it": "installatore-installatrice-di-impianti-sanitari-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-st-gallen-st",
+        "en": "plumber-for-new-builds-and-renovations-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "installateur-installatrice-sanitaire-pour-les-constructions-neuves-et-les-transformations-stellentreff-ag-st-gallen-st"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -66531,10 +67387,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neu-und-umbau-st-gallen-st-gallen-stellentreff-ch",
+          "sanitarinstallateur-in-per-neu-e-umbau-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "sanitarinstallateur-in-per-neu-e-umbau-stellentreff-ag-st-gallen",
           "sanitarinstallateur-in-fur-neu-und-umbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-per-neu-e-umbau-stellentreff-ag-st-gallen",
+          "sanitarinstallateur-in-fur-neu-und-umbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "sanitarinstallateur-in-per-neu-e-umbau-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-per-neu-e-umbau-stellentreff-ag-st-gallen",
         "sanitarinstallateur-in-fur-neu-und-umbau-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -66556,7 +67425,7 @@
       "validThrough": "2027-02-24T21:07:57.479Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.479Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-a92388795d8f",
@@ -69707,12 +70576,12 @@
     },
     {
       "id": "stellentreff-da2de39a6fe2",
-      "slug": "metallbauer-in-stanz-e-abkantarbeiten-stellentreff-ag-gossau",
+      "slug": "costruttore-costruttrice-di-elementi-metallici-lavori-di-punzonatura-e-piegatura-stellentreff-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-stanz-und-abkantarbeiten-gossau-st-gallen-stellentreff-ch",
-        "it": "metallbauer-in-stanz-e-abkantarbeiten-stellentreff-ag-gossau",
-        "en": "metallbauer-in-stanz-und-abkantarbeiten-gossau-st-gallen-stellentreff-ch",
-        "fr": "metallbauer-in-stanz-und-abkantarbeiten-gossau-st-gallen-stellentreff-ch"
+        "it": "costruttore-costruttrice-di-elementi-metallici-lavori-di-punzonatura-e-piegatura-stellentreff-ag-gossau-st-gallen",
+        "en": "metalworker-punching-and-folding-work-stellentreff-ag-gossau-st-gallen",
+        "fr": "constructeur-constructrice-metallique-travaux-de-poinconnage-et-de-pliage-stellentreff-ag-gossau-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -69758,10 +70627,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-stanz-und-abkantarbeiten-gossau-st-gallen-stellentreff-ch",
+          "metallbauer-in-stanz-e-abkantarbeiten-stellentreff-ag-gossau"
+        ],
+        "en": [
+          "metallbauer-in-stanz-e-abkantarbeiten-stellentreff-ag-gossau",
           "metallbauer-in-stanz-und-abkantarbeiten-gossau-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbauer-in-stanz-e-abkantarbeiten-stellentreff-ag-gossau",
+          "metallbauer-in-stanz-und-abkantarbeiten-gossau-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "metallbauer-in-stanz-e-abkantarbeiten-stellentreff-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-stanz-e-abkantarbeiten-stellentreff-ag-gossau",
         "metallbauer-in-stanz-und-abkantarbeiten-gossau-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -69783,7 +70665,7 @@
       "validThrough": "2027-02-28T21:07:57.474Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.474Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-94022ce6f2ba",
@@ -69887,12 +70769,12 @@
     },
     {
       "id": "stellentreff-61925bde35f3",
-      "slug": "maler-in-per-kundenmalerei-stellentreff-ag-st-gallen",
+      "slug": "imbianchino-a-per-lavori-di-pittura-per-clienti-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "maler-in-fur-kundenmalerei-st-gallen-st-gallen-stellentreff-ch",
-        "it": "maler-in-per-kundenmalerei-stellentreff-ag-st-gallen",
-        "en": "maler-in-fur-kundenmalerei-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "maler-in-fur-kundenmalerei-st-gallen-st-gallen-stellentreff-ch"
+        "it": "imbianchino-a-per-lavori-di-pittura-per-clienti-stellentreff-ag-st-gallen-st-gallen",
+        "en": "painter-for-customer-painting-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "peintre-pour-la-peinture-chez-les-clients-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -69938,10 +70820,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-kundenmalerei-st-gallen-st-gallen-stellentreff-ch",
+          "maler-in-per-kundenmalerei-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "maler-in-per-kundenmalerei-stellentreff-ag-st-gallen",
           "maler-in-fur-kundenmalerei-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "maler-in-per-kundenmalerei-stellentreff-ag-st-gallen",
+          "maler-in-fur-kundenmalerei-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "maler-in-per-kundenmalerei-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-kundenmalerei-stellentreff-ag-st-gallen",
         "maler-in-fur-kundenmalerei-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -69963,7 +70858,7 @@
       "validThrough": "2027-03-10T21:07:57.473Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.473Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-d72e70e1534b",
@@ -70053,12 +70948,12 @@
     },
     {
       "id": "stellentreff-1cbde1da205b",
-      "slug": "maler-in-per-neu-e-umbauten-stellentreff-ag-st-gallen",
+      "slug": "imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "maler-in-fur-neu-und-umbauten-st-gallen-st-gallen-stellentreff-ch",
-        "it": "maler-in-per-neu-e-umbauten-stellentreff-ag-st-gallen",
-        "en": "maler-in-fur-neu-und-umbauten-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "maler-in-fur-neu-und-umbauten-st-gallen-st-gallen-stellentreff-ch"
+        "it": "imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-st-gallen-st-gallen",
+        "en": "painter-for-new-builds-and-renovations-stellentreff-ag-st-gallen-st-gallen",
+        "fr": "peintre-pour-les-constructions-neuves-et-les-renovations-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -70104,10 +70999,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-neu-und-umbauten-st-gallen-st-gallen-stellentreff-ch",
+          "maler-in-per-neu-e-umbauten-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "maler-in-per-neu-e-umbauten-stellentreff-ag-st-gallen",
           "maler-in-fur-neu-und-umbauten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "maler-in-per-neu-e-umbauten-stellentreff-ag-st-gallen",
+          "maler-in-fur-neu-und-umbauten-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "maler-in-per-neu-e-umbauten-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-neu-e-umbauten-stellentreff-ag-st-gallen",
         "maler-in-fur-neu-und-umbauten-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -70129,7 +71037,7 @@
       "validThrough": "2027-02-26T21:07:57.473Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.473Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-0aa7b731d2e2",
@@ -70567,12 +71475,12 @@
     },
     {
       "id": "stellentreff-ab1cb6fd9647",
-      "slug": "gipserpraktiker-in-per-trockenbau-stellentreff-ag-st-gallen",
+      "slug": "gessatore-gessatrice-per-costruzioni-a-secco-stellentreff-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "gipserpraktiker-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch",
-        "it": "gipserpraktiker-in-per-trockenbau-stellentreff-ag-st-gallen",
-        "en": "gipserpraktiker-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch",
-        "fr": "gipserpraktiker-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch"
+        "it": "gessatore-gessatrice-per-costruzioni-a-secco-stellentreff-ag-st-gallen-st-gallen",
+        "en": "plasterer-for-drywall-construction-stellentreff-ag-st-gallen-st-gallen-e0e0d5",
+        "fr": "platrier-platriere-pour-la-construction-seche-stellentreff-ag-st-gallen-st-gallen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -70618,10 +71526,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gipserpraktiker-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch",
+          "gipserpraktiker-in-per-trockenbau-stellentreff-ag-st-gallen"
+        ],
+        "en": [
+          "gipserpraktiker-in-per-trockenbau-stellentreff-ag-st-gallen",
           "gipserpraktiker-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "fr": [
+          "gipserpraktiker-in-per-trockenbau-stellentreff-ag-st-gallen",
+          "gipserpraktiker-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch"
+        ],
+        "de": [
+          "gipserpraktiker-in-per-trockenbau-stellentreff-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "gipserpraktiker-in-per-trockenbau-stellentreff-ag-st-gallen",
         "gipserpraktiker-in-fur-trockenbau-st-gallen-st-gallen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -70643,7 +71564,7 @@
       "validThrough": "2027-03-03T21:07:57.472Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:07:57.472Z",
-      "translationHoldSince": "2026-12-24T21:08:24.439Z"
+      "translationHoldReleasedAt": "2026-12-25T01:42:17.032Z"
     },
     {
       "id": "stellentreff-f2778e21dbe3",

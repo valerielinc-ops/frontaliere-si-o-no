@@ -627,12 +627,12 @@
     },
     {
       "id": "parmag-d2899436b83e",
-      "slug": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch",
+      "slug": "azure-cloud-ingegnere-m-w-d-ref-1251-parmag-ag-zurich",
       "slugByLocale": {
         "de": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch",
-        "it": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch",
-        "en": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch",
-        "fr": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch"
+        "it": "azure-cloud-ingegnere-m-w-d-ref-1251-parmag-ag-zurich",
+        "en": "azure-cloud-engineer-m-w-d-ref-1251-parmag-ag-zurich",
+        "fr": "azure-cloud-ingenieur-m-w-d-ref-1251-parmag-ag-zurich"
       },
       "company": "ParMag AG",
       "companyKey": "parmag",
@@ -694,7 +694,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:15:22.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-21T15:58:24.810Z"
+      "firstSeenAt": "2026-09-21T15:58:24.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch"
+        ],
+        "en": [
+          "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch"
+        ],
+        "fr": [
+          "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch"
+        ]
+      }
     },
     {
       "id": "parmag-43009ec898df",
@@ -778,10 +789,10 @@
     },
     {
       "id": "parmag-a2d94efd9862",
-      "slug": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch",
+      "slug": "technical-consulente-ecm-m-w-d-ref-1274-parmag-ag-zurich",
       "slugByLocale": {
         "de": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch",
-        "it": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch",
+        "it": "technical-consulente-ecm-m-w-d-ref-1274-parmag-ag-zurich",
         "en": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch",
         "fr": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch"
       },
@@ -845,14 +856,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:15:22.809Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-23T23:38:58.308Z"
+      "firstSeenAt": "2026-09-23T23:38:58.308Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch"
+        ]
+      }
     },
     {
       "id": "parmag-065aefb22879",
-      "slug": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch",
+      "slug": "senior-consulente-ecm-m-w-d-ref-1273-parmag-ag-zurich",
       "slugByLocale": {
         "de": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch",
-        "it": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch",
+        "it": "senior-consulente-ecm-m-w-d-ref-1273-parmag-ag-zurich",
         "en": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch",
         "fr": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch"
       },
@@ -916,7 +932,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:15:22.809Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-23T23:38:58.309Z"
+      "firstSeenAt": "2026-09-23T23:38:58.309Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch"
+        ]
+      }
     },
     {
       "id": "parmag-e8ca7aeee784",

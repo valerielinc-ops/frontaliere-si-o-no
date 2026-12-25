@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "endress-hauser-0109c88bdea1",
-      "slug": "software-product-manager-automation-systems-w-m-d-endress-hauser-reinach-bl",
+      "slug": "sistemi-di-automazione-per-il-product-manager-software-m-f-d-endress-hauser-reinach-bl",
       "slugByLocale": {
         "de": "software-product-manager-automation-systems-w-m-d-endress-hauser-reinach-bl",
-        "it": "software-product-manager-automation-systems-w-m-d-endress-hauser-reinach-bl",
+        "it": "sistemi-di-automazione-per-il-product-manager-software-m-f-d-endress-hauser-reinach-bl",
         "en": "software-product-manager-automation-systems-w-m-d-endress-hauser-reinach-bl",
-        "fr": "software-product-manager-automation-systems-w-m-d-endress-hauser-reinach-bl"
+        "fr": "gestionnaire-de-produits-logiciels-systemes-d-automatisation-h-f-d-endress-hauser-reinach-bl"
       },
       "company": "Endress+Hauser",
       "companyKey": "endress-hauser",
@@ -73,7 +73,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:07:24.882Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:07:24.882Z"
+      "firstSeenAt": "2026-12-24T21:07:24.882Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "software-product-manager-automation-systems-w-m-d-endress-hauser-reinach-bl"
+        ],
+        "fr": [
+          "software-product-manager-automation-systems-w-m-d-endress-hauser-reinach-bl"
+        ]
+      }
     },
     {
       "id": "endress-hauser-08bd89263eb5",
@@ -2709,12 +2717,12 @@
     },
     {
       "id": "endress-hauser-263511683d4f",
-      "slug": "project-manager-corporate-projects-solutions-m-f-d-endress-hauser-reinach",
+      "slug": "responsabile-di-progetto-progetti-e-soluzioni-aziendali-m-f-d-endress-hauser-reinach",
       "slugByLocale": {
         "en": "project-manager-corporate-projects-solutions-m-f-d-endress-hauser-reinach",
-        "it": "project-manager-corporate-projects-solutions-m-f-d-endress-hauser-reinach",
+        "it": "responsabile-di-progetto-progetti-e-soluzioni-aziendali-m-f-d-endress-hauser-reinach",
         "de": "project-manager-corporate-projects-solutions-m-f-d-endress-hauser-reinach",
-        "fr": "project-manager-corporate-projects-solutions-m-f-d-endress-hauser-reinach"
+        "fr": "gestionnaire-de-projet-projets-et-solutions-d-entreprise-h-f-d-endress-hauser-reinach"
       },
       "company": "Endress+Hauser",
       "companyKey": "endress-hauser",
@@ -2776,7 +2784,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:07:13.741Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:07:13.741Z"
+      "firstSeenAt": "2026-12-24T21:07:13.741Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-manager-corporate-projects-solutions-m-f-d-endress-hauser-reinach"
+        ],
+        "fr": [
+          "project-manager-corporate-projects-solutions-m-f-d-endress-hauser-reinach"
+        ]
+      }
     },
     {
       "id": "endress-hauser-7de2448dd260",

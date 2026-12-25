@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "seiro-cce35516517d",
-      "slug": "facharztin-facharzt-hausarztmedizin-aarau-aarau-seiro-ch",
+      "slug": "medico-specialista-medicina-familiare-specialistica-aarau-seiro-gmbh-aarau",
       "slugByLocale": {
         "de": "facharztin-facharzt-hausarztmedizin-aarau-aarau-seiro-ch",
-        "it": "facharztin-facharzt-hausarztmedizin-aarau-aarau-seiro-ch",
-        "en": "facharztin-facharzt-hausarztmedizin-aarau-aarau-seiro-ch",
-        "fr": "facharztin-facharzt-hausarztmedizin-aarau-aarau-seiro-ch"
+        "it": "medico-specialista-medicina-familiare-specialistica-aarau-seiro-gmbh-aarau",
+        "en": "specialist-doctor-specialist-family-medicine-aarau-seiro-gmbh-aarau",
+        "fr": "specialiste-medecin-specialiste-medecine-familiale-aarau-seiro-gmbh-aarau"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -72,16 +72,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.193Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.193Z"
+      "firstSeenAt": "2026-12-24T22:28:36.193Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-hausarztmedizin-aarau-aarau-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-hausarztmedizin-aarau-aarau-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-hausarztmedizin-aarau-aarau-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-5f13fd095e52",
-      "slug": "oberarztin-oberarzt-kinderonkologie-hamatologie-bern-bern-seiro-ch",
+      "slug": "medico-senior-medico-senior-paediatric-oncology-hematology-bern-seiro-gmbh-bern",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-kinderonkologie-hamatologie-bern-bern-seiro-ch",
-        "it": "oberarztin-oberarzt-kinderonkologie-hamatologie-bern-bern-seiro-ch",
-        "en": "oberarztin-oberarzt-kinderonkologie-hamatologie-bern-bern-seiro-ch",
-        "fr": "oberarztin-oberarzt-kinderonkologie-hamatologie-bern-bern-seiro-ch"
+        "it": "medico-senior-medico-senior-paediatric-oncology-hematology-bern-seiro-gmbh-bern",
+        "en": "senior-physician-senior-physician-paediatric-oncology-hematology-bern-seiro-gmbh-bern",
+        "fr": "medecin-principal-medecin-principal-oncologie-pediatrique-hematologie-berne-seiro-gmbh-bern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -143,7 +154,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.193Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.193Z"
+      "firstSeenAt": "2026-12-24T22:28:36.193Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-kinderonkologie-hamatologie-bern-bern-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-kinderonkologie-hamatologie-bern-bern-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-kinderonkologie-hamatologie-bern-bern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-dd3ec60b3e26",
@@ -151,8 +173,8 @@
       "slugByLocale": {
         "de": "springer-oberarztin-springer-oberarzt-akut-und-alterspsychiatrie-oetwil-am-see-seiro-ch",
         "it": "springer-oberarztin-springer-oberarzt-akut-e-alterspsychiatrie-seiro-gmbh-oetwil-am-see",
-        "en": "springer-oberarztin-springer-oberarzt-akut-und-alterspsychiatrie-oetwil-am-see-seiro-ch",
-        "fr": "springer-oberarztin-springer-oberarzt-akut-und-alterspsychiatrie-oetwil-am-see-seiro-ch"
+        "en": "springer-senior-practitioner-springer-senior-practitioner-acute-and-old-age-psychiatry-seiro-gmbh-oetwil-am-see",
+        "fr": "springer-praticien-senior-springer-praticien-senior-psychiatrie-aigue-et-vieillesse-seiro-gmbh-oetwil-am-see"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -199,6 +221,12 @@
       "previousSlugsByLocale": {
         "it": [
           "springer-oberarztin-springer-oberarzt-akut-und-alterspsychiatrie-oetwil-am-see-seiro-ch"
+        ],
+        "en": [
+          "springer-oberarztin-springer-oberarzt-akut-und-alterspsychiatrie-oetwil-am-see-seiro-ch"
+        ],
+        "fr": [
+          "springer-oberarztin-springer-oberarzt-akut-und-alterspsychiatrie-oetwil-am-see-seiro-ch"
         ]
       },
       "previousSlugs": [
@@ -226,12 +254,12 @@
     },
     {
       "id": "seiro-265b065d6fe3",
-      "slug": "oberarztin-oberarzt-neuropsychiatrie-interventionelle-psychiatrie-bern-bern-seiro-ch",
+      "slug": "medico-senior-medico-senior-neuropsychiatry-psichiatria-intervenzionale-berna-seiro-gmbh-bern",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-neuropsychiatrie-interventionelle-psychiatrie-bern-bern-seiro-ch",
-        "it": "oberarztin-oberarzt-neuropsychiatrie-interventionelle-psychiatrie-bern-bern-seiro-ch",
-        "en": "oberarztin-oberarzt-neuropsychiatrie-interventionelle-psychiatrie-bern-bern-seiro-ch",
-        "fr": "oberarztin-oberarzt-neuropsychiatrie-interventionelle-psychiatrie-bern-bern-seiro-ch"
+        "it": "medico-senior-medico-senior-neuropsychiatry-psichiatria-intervenzionale-berna-seiro-gmbh-bern",
+        "en": "senior-physician-senior-physician-neuropsychiatry-interventional-psychiatry-bern-seiro-gmbh-bern",
+        "fr": "medecin-principal-medecin-principal-neuropsychiatrie-psychiatrie-interventionnelle-bern-seiro-gmbh-bern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -293,16 +321,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.192Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.192Z"
+      "firstSeenAt": "2026-12-24T22:28:36.192Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-neuropsychiatrie-interventionelle-psychiatrie-bern-bern-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-neuropsychiatrie-interventionelle-psychiatrie-bern-bern-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-neuropsychiatrie-interventionelle-psychiatrie-bern-bern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-009c9188f902",
-      "slug": "facharztin-facharzt-innere-medizin-zurich-zurich-seiro-ch",
+      "slug": "specialista-specialista-medicina-interna-zurigo-seiro-gmbh-zurich",
       "slugByLocale": {
         "de": "facharztin-facharzt-innere-medizin-zurich-zurich-seiro-ch",
-        "it": "facharztin-facharzt-innere-medizin-zurich-zurich-seiro-ch",
-        "en": "facharztin-facharzt-innere-medizin-zurich-zurich-seiro-ch",
-        "fr": "facharztin-facharzt-innere-medizin-zurich-zurich-seiro-ch"
+        "it": "specialista-specialista-medicina-interna-zurigo-seiro-gmbh-zurich",
+        "en": "specialist-specialist-internal-medicine-zurich-seiro-gmbh-zurich",
+        "fr": "specialiste-specialiste-medecine-interne-zurich-seiro-gmbh-zurich"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -364,16 +403,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.191Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.191Z"
+      "firstSeenAt": "2026-12-24T22:28:36.191Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-innere-medizin-zurich-zurich-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-innere-medizin-zurich-zurich-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-innere-medizin-zurich-zurich-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-5653859adc9b",
-      "slug": "oberarztin-oberarzt-sozialpsychiatrie-thun-thun-seiro-ch",
+      "slug": "senior-medico-senior-medico-psichiatria-sociale-thun-seiro-gmbh-thun",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-sozialpsychiatrie-thun-thun-seiro-ch",
-        "it": "oberarztin-oberarzt-sozialpsychiatrie-thun-thun-seiro-ch",
-        "en": "oberarztin-oberarzt-sozialpsychiatrie-thun-thun-seiro-ch",
-        "fr": "oberarztin-oberarzt-sozialpsychiatrie-thun-thun-seiro-ch"
+        "it": "senior-medico-senior-medico-psichiatria-sociale-thun-seiro-gmbh-thun",
+        "en": "senior-physician-senior-physician-social-psychiatry-thun-seiro-gmbh-thun",
+        "fr": "medecin-superieur-medecin-superieur-psychiatrie-sociale-thun-seiro-gmbh-thun"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -435,7 +485,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.191Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.191Z"
+      "firstSeenAt": "2026-12-24T22:28:36.191Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-sozialpsychiatrie-thun-thun-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-sozialpsychiatrie-thun-thun-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-sozialpsychiatrie-thun-thun-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-27f26a0eab0d",
@@ -443,8 +504,8 @@
       "slugByLocale": {
         "de": "oberarztin-oberarzt-rheumatologie-und-immunologie-aarau-aarau-seiro-ch",
         "it": "oberarztin-oberarzt-rheumatologie-e-immunologie-aarau-seiro-gmbh-aarau",
-        "en": "oberarztin-oberarzt-rheumatologie-und-immunologie-aarau-aarau-seiro-ch",
-        "fr": "oberarztin-oberarzt-rheumatologie-und-immunologie-aarau-aarau-seiro-ch"
+        "en": "senior-physician-rheumatology-and-immunology-aarau-seiro-gmbh-aarau",
+        "fr": "medecin-principal-rheumatologie-et-immunologie-aarau-seiro-gmbh-aarau"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -491,6 +552,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-rheumatologie-und-immunologie-aarau-aarau-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-rheumatologie-und-immunologie-aarau-aarau-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-rheumatologie-und-immunologie-aarau-aarau-seiro-ch"
         ]
       },
       "previousSlugs": [
@@ -518,12 +585,12 @@
     },
     {
       "id": "seiro-f9d3d249effa",
-      "slug": "oberarztin-oberarzt-angiologie-davos-davos-seiro-ch",
+      "slug": "senior-medico-senior-medico-angiology-davos-seiro-gmbh-davos",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-angiologie-davos-davos-seiro-ch",
-        "it": "oberarztin-oberarzt-angiologie-davos-davos-seiro-ch",
-        "en": "oberarztin-oberarzt-angiologie-davos-davos-seiro-ch",
-        "fr": "oberarztin-oberarzt-angiologie-davos-davos-seiro-ch"
+        "it": "senior-medico-senior-medico-angiology-davos-seiro-gmbh-davos",
+        "en": "senior-physician-senior-physician-angiology-davos-seiro-gmbh-davos",
+        "fr": "medecin-superieur-medecin-superieur-angiologie-davos-seiro-gmbh-davos"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -585,7 +652,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.190Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.190Z"
+      "firstSeenAt": "2026-12-24T22:28:36.190Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-angiologie-davos-davos-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-angiologie-davos-davos-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-angiologie-davos-davos-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-5abc1d7f0906",
@@ -593,8 +671,8 @@
       "slugByLocale": {
         "de": "facharztin-facharzt-gynakologie-und-geburtshilfe-luzern-luzern-seiro-ch",
         "it": "facharztin-facharzt-gynakologie-e-geburtshilfe-luzern-seiro-gmbh-luzern",
-        "en": "facharztin-facharzt-gynakologie-und-geburtshilfe-luzern-luzern-seiro-ch",
-        "fr": "facharztin-facharzt-gynakologie-und-geburtshilfe-luzern-luzern-seiro-ch"
+        "en": "specialist-gynecology-and-obstetrics-lucerne-seiro-gmbh-luzern",
+        "fr": "specialiste-gynecologie-et-obstetrique-lucerne-seiro-gmbh-luzern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -641,6 +719,12 @@
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-gynakologie-und-geburtshilfe-luzern-luzern-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-luzern-luzern-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-luzern-luzern-seiro-ch"
         ]
       },
       "previousSlugs": [
@@ -668,12 +752,12 @@
     },
     {
       "id": "seiro-5eca3c9313cb",
-      "slug": "augenarztin-augenarzt-ophthalmologie-luzern-luzern-seiro-ch",
+      "slug": "oftalmologo-oftalmologo-lucerne-seiro-gmbh-luzern",
       "slugByLocale": {
         "de": "augenarztin-augenarzt-ophthalmologie-luzern-luzern-seiro-ch",
-        "it": "augenarztin-augenarzt-ophthalmologie-luzern-luzern-seiro-ch",
-        "en": "augenarztin-augenarzt-ophthalmologie-luzern-luzern-seiro-ch",
-        "fr": "augenarztin-augenarzt-ophthalmologie-luzern-luzern-seiro-ch"
+        "it": "oftalmologo-oftalmologo-lucerne-seiro-gmbh-luzern",
+        "en": "ophthalmologist-ophthalmologist-lucerne-seiro-gmbh-luzern",
+        "fr": "ophtalmologiste-ophtalmologiste-lucerne-seiro-gmbh-luzern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -735,16 +819,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.189Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.189Z"
+      "firstSeenAt": "2026-12-24T22:28:36.189Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "augenarztin-augenarzt-ophthalmologie-luzern-luzern-seiro-ch"
+        ],
+        "en": [
+          "augenarztin-augenarzt-ophthalmologie-luzern-luzern-seiro-ch"
+        ],
+        "fr": [
+          "augenarztin-augenarzt-ophthalmologie-luzern-luzern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-c2f48bab825b",
-      "slug": "facharztin-facharzt-hausarztpraxis-altdorf-altdorf-seiro-ch",
+      "slug": "specialista-medico-specialista-medicina-familiare-altdorf-seiro-gmbh-altdorf",
       "slugByLocale": {
         "de": "facharztin-facharzt-hausarztpraxis-altdorf-altdorf-seiro-ch",
-        "it": "facharztin-facharzt-hausarztpraxis-altdorf-altdorf-seiro-ch",
-        "en": "facharztin-facharzt-hausarztpraxis-altdorf-altdorf-seiro-ch",
-        "fr": "facharztin-facharzt-hausarztpraxis-altdorf-altdorf-seiro-ch"
+        "it": "specialista-medico-specialista-medicina-familiare-altdorf-seiro-gmbh-altdorf",
+        "en": "specialist-doctor-specialist-family-doctor-practice-altdorf-seiro-gmbh-altdorf",
+        "fr": "specialiste-medecin-specialiste-medecin-de-famille-pratique-altdorf-seiro-gmbh-altdorf"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -806,16 +901,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.188Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.188Z"
+      "firstSeenAt": "2026-12-24T22:28:36.188Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-hausarztpraxis-altdorf-altdorf-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-hausarztpraxis-altdorf-altdorf-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-hausarztpraxis-altdorf-altdorf-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-a131fc76f397",
-      "slug": "oberarztin-oberarzt-anasthesie-80-100-luzern-luzern-seiro-ch",
+      "slug": "medico-senior-anestesia-medico-senior-80-100-lucerne-seiro-gmbh-luzern",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-anasthesie-80-100-luzern-luzern-seiro-ch",
-        "it": "oberarztin-oberarzt-anasthesie-80-100-luzern-luzern-seiro-ch",
-        "en": "oberarztin-oberarzt-anasthesie-80-100-luzern-luzern-seiro-ch",
-        "fr": "oberarztin-oberarzt-anasthesie-80-100-luzern-luzern-seiro-ch"
+        "it": "medico-senior-anestesia-medico-senior-80-100-lucerne-seiro-gmbh-luzern",
+        "en": "senior-physician-senior-physician-anesthesia-80-100-lucerne-seiro-gmbh-luzern",
+        "fr": "medecin-superieur-anesthesie-medecin-senior-80-100-lucerne-seiro-gmbh-luzern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -877,16 +983,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.188Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.188Z"
+      "firstSeenAt": "2026-12-24T22:28:36.188Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-anasthesie-80-100-luzern-luzern-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-anasthesie-80-100-luzern-luzern-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-anasthesie-80-100-luzern-luzern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-3263299f7bfe",
-      "slug": "facharztin-facharzt-ophthalmologie-chirurgie-zurich-seiro-ch",
+      "slug": "specialista-chirurgia-di-oftalmologia-specialista-seiro-gmbh-zurich",
       "slugByLocale": {
         "de": "facharztin-facharzt-ophthalmologie-chirurgie-zurich-seiro-ch",
-        "it": "facharztin-facharzt-ophthalmologie-chirurgie-zurich-seiro-ch",
-        "en": "facharztin-facharzt-ophthalmologie-chirurgie-zurich-seiro-ch",
-        "fr": "facharztin-facharzt-ophthalmologie-chirurgie-zurich-seiro-ch"
+        "it": "specialista-chirurgia-di-oftalmologia-specialista-seiro-gmbh-zurich",
+        "en": "specialist-specialist-ophthalmology-surgery-seiro-gmbh-zurich",
+        "fr": "specialiste-specialiste-chirurgie-ophtalmologique-seiro-gmbh-zurich"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -948,16 +1065,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.187Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.187Z"
+      "firstSeenAt": "2026-12-24T22:28:36.187Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-ophthalmologie-chirurgie-zurich-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-ophthalmologie-chirurgie-zurich-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-ophthalmologie-chirurgie-zurich-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-3e7f801cc2ce",
-      "slug": "facharztin-facharzt-ophthalmologie-zurich-zurich-seiro-ch",
+      "slug": "oftalmologia-specialistica-zurigo-seiro-gmbh-zurich",
       "slugByLocale": {
         "de": "facharztin-facharzt-ophthalmologie-zurich-zurich-seiro-ch",
-        "it": "facharztin-facharzt-ophthalmologie-zurich-zurich-seiro-ch",
-        "en": "facharztin-facharzt-ophthalmologie-zurich-zurich-seiro-ch",
-        "fr": "facharztin-facharzt-ophthalmologie-zurich-zurich-seiro-ch"
+        "it": "oftalmologia-specialistica-zurigo-seiro-gmbh-zurich",
+        "en": "specialist-ophthalmology-zurich-seiro-gmbh-zurich",
+        "fr": "specialiste-en-ophtalmologie-zurich-seiro-gmbh-zurich"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1019,16 +1147,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.187Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.187Z"
+      "firstSeenAt": "2026-12-24T22:28:36.187Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-ophthalmologie-zurich-zurich-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-ophthalmologie-zurich-zurich-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-ophthalmologie-zurich-zurich-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-31f382bc585d",
-      "slug": "hausarztin-hausarzt-innere-medizin-luzern-luzern-seiro-ch",
+      "slug": "medicina-interna-lucerne-seiro-gmbh-luzern",
       "slugByLocale": {
         "de": "hausarztin-hausarzt-innere-medizin-luzern-luzern-seiro-ch",
-        "it": "hausarztin-hausarzt-innere-medizin-luzern-luzern-seiro-ch",
-        "en": "hausarztin-hausarzt-innere-medizin-luzern-luzern-seiro-ch",
-        "fr": "hausarztin-hausarzt-innere-medizin-luzern-luzern-seiro-ch"
+        "it": "medicina-interna-lucerne-seiro-gmbh-luzern",
+        "en": "family-doctor-family-doctor-internal-medicine-lucerne-seiro-gmbh-luzern",
+        "fr": "medecin-de-famille-medecin-de-famille-medecine-interne-lucerne-seiro-gmbh-luzern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1090,16 +1229,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.187Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.187Z"
+      "firstSeenAt": "2026-12-24T22:28:36.187Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarztin-hausarzt-innere-medizin-luzern-luzern-seiro-ch"
+        ],
+        "en": [
+          "hausarztin-hausarzt-innere-medizin-luzern-luzern-seiro-ch"
+        ],
+        "fr": [
+          "hausarztin-hausarzt-innere-medizin-luzern-luzern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-0c3e33b23e9e",
-      "slug": "facharztin-facharzt-innere-medizin-hausarztpraxis-davos-davos-platz-seiro-ch",
+      "slug": "specialista-medicina-interna-specialista-medicina-medica-famiglia-davos-seiro-gmbh-davos-platz",
       "slugByLocale": {
         "de": "facharztin-facharzt-innere-medizin-hausarztpraxis-davos-davos-platz-seiro-ch",
-        "it": "facharztin-facharzt-innere-medizin-hausarztpraxis-davos-davos-platz-seiro-ch",
-        "en": "facharztin-facharzt-innere-medizin-hausarztpraxis-davos-davos-platz-seiro-ch",
-        "fr": "facharztin-facharzt-innere-medizin-hausarztpraxis-davos-davos-platz-seiro-ch"
+        "it": "specialista-medicina-interna-specialista-medicina-medica-famiglia-davos-seiro-gmbh-davos-platz",
+        "en": "specialist-specialist-internal-medicine-family-medical-practice-davos-seiro-gmbh-davos-platz",
+        "fr": "specialiste-specialiste-medecine-interne-medecine-familiale-davos-seiro-gmbh-davos-platz"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1161,16 +1311,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.186Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.186Z"
+      "firstSeenAt": "2026-12-24T22:28:36.186Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-innere-medizin-hausarztpraxis-davos-davos-platz-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-innere-medizin-hausarztpraxis-davos-davos-platz-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-innere-medizin-hausarztpraxis-davos-davos-platz-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-808ac777691c",
-      "slug": "leitende-arztin-leitender-arzt-angiologie-60-100-rapperswil-lachen-sz-seiro-ch",
+      "slug": "medico-senior-angiologia-senior-60-100-rapperswil-seiro-gmbh-lachen-sz",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-angiologie-60-100-rapperswil-lachen-sz-seiro-ch",
-        "it": "leitende-arztin-leitender-arzt-angiologie-60-100-rapperswil-lachen-sz-seiro-ch",
-        "en": "leitende-arztin-leitender-arzt-angiologie-60-100-rapperswil-lachen-sz-seiro-ch",
-        "fr": "leitende-arztin-leitender-arzt-angiologie-60-100-rapperswil-lachen-sz-seiro-ch"
+        "it": "medico-senior-angiologia-senior-60-100-rapperswil-seiro-gmbh-lachen-sz",
+        "en": "senior-physician-senior-physician-angiology-60-100-rapperswil-seiro-gmbh-lachen-sz",
+        "fr": "medecin-superieur-medecin-superieur-angiologie-60-100-rapperswil-seiro-gmbh-lachen-sz"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1232,16 +1393,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.186Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.186Z"
+      "firstSeenAt": "2026-12-24T22:28:36.186Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-angiologie-60-100-rapperswil-lachen-sz-seiro-ch"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-angiologie-60-100-rapperswil-lachen-sz-seiro-ch"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-angiologie-60-100-rapperswil-lachen-sz-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-2f7b85e3c6c4",
-      "slug": "oberarztin-oberarzt-allgemeine-innere-medizin-aarau-seiro-ch",
+      "slug": "medico-senior-medicina-interna-generale-seiro-gmbh-aarau",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-allgemeine-innere-medizin-aarau-seiro-ch",
-        "it": "oberarztin-oberarzt-allgemeine-innere-medizin-aarau-seiro-ch",
-        "en": "oberarztin-oberarzt-allgemeine-innere-medizin-aarau-seiro-ch",
-        "fr": "oberarztin-oberarzt-allgemeine-innere-medizin-aarau-seiro-ch"
+        "it": "medico-senior-medicina-interna-generale-seiro-gmbh-aarau",
+        "en": "senior-physician-senior-physician-general-internal-medicine-seiro-gmbh-aarau",
+        "fr": "medecin-superieur-medecin-superieur-general-medecine-interne-seiro-gmbh-aarau"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1303,16 +1475,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.185Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.185Z"
+      "firstSeenAt": "2026-12-24T22:28:36.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-aarau-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-aarau-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-allgemeine-innere-medizin-aarau-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-7dcd6930398f",
-      "slug": "hausarztin-hausarzt-allgemeine-innere-medizin-liestal-liestal-seiro-ch",
+      "slug": "dottore-di-famiglia-medico-di-famiglia-medicina-interna-generale-liestal-seiro-gmbh-liestal",
       "slugByLocale": {
         "de": "hausarztin-hausarzt-allgemeine-innere-medizin-liestal-liestal-seiro-ch",
-        "it": "hausarztin-hausarzt-allgemeine-innere-medizin-liestal-liestal-seiro-ch",
-        "en": "hausarztin-hausarzt-allgemeine-innere-medizin-liestal-liestal-seiro-ch",
-        "fr": "hausarztin-hausarzt-allgemeine-innere-medizin-liestal-liestal-seiro-ch"
+        "it": "dottore-di-famiglia-medico-di-famiglia-medicina-interna-generale-liestal-seiro-gmbh-liestal",
+        "en": "family-doctor-family-doctor-general-internal-medicine-liestal-seiro-gmbh-liestal",
+        "fr": "medecin-de-famille-medecin-de-famille-medecine-interne-generale-liestal-seiro-gmbh-liestal"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1374,16 +1557,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.185Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.185Z"
+      "firstSeenAt": "2026-12-24T22:28:36.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarztin-hausarzt-allgemeine-innere-medizin-liestal-liestal-seiro-ch"
+        ],
+        "en": [
+          "hausarztin-hausarzt-allgemeine-innere-medizin-liestal-liestal-seiro-ch"
+        ],
+        "fr": [
+          "hausarztin-hausarzt-allgemeine-innere-medizin-liestal-liestal-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-c20210b958a0",
-      "slug": "facharztin-facharzt-radiologie-vertretung-luzern-luzern-seiro-ch",
+      "slug": "specialista-medico-specialista-radiologia-rappresentante-lucerne-seiro-gmbh-luzern",
       "slugByLocale": {
         "de": "facharztin-facharzt-radiologie-vertretung-luzern-luzern-seiro-ch",
-        "it": "facharztin-facharzt-radiologie-vertretung-luzern-luzern-seiro-ch",
-        "en": "facharztin-facharzt-radiologie-vertretung-luzern-luzern-seiro-ch",
-        "fr": "facharztin-facharzt-radiologie-vertretung-luzern-luzern-seiro-ch"
+        "it": "specialista-medico-specialista-radiologia-rappresentante-lucerne-seiro-gmbh-luzern",
+        "en": "specialist-doctor-specialist-radiology-representative-lucerne-seiro-gmbh-luzern",
+        "fr": "specialiste-medecin-specialiste-radiologie-representant-lucerne-seiro-gmbh-luzern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1445,16 +1639,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.185Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.185Z"
+      "firstSeenAt": "2026-12-24T22:28:36.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-radiologie-vertretung-luzern-luzern-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-radiologie-vertretung-luzern-luzern-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-radiologie-vertretung-luzern-luzern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-bc557a12f9d7",
-      "slug": "facharztin-facharzt-psychiatrie-mit-leitungsfunktion-forensik-wil-st-gallen-seiro-ch",
+      "slug": "specialista-in-psichiatria-con-il-capo-del-dipartimento-forense-wil-seiro-gmbh-st-gallen",
       "slugByLocale": {
         "de": "facharztin-facharzt-psychiatrie-mit-leitungsfunktion-forensik-wil-st-gallen-seiro-ch",
-        "it": "facharztin-facharzt-psychiatrie-mit-leitungsfunktion-forensik-wil-st-gallen-seiro-ch",
-        "en": "facharztin-facharzt-psychiatrie-mit-leitungsfunktion-forensik-wil-st-gallen-seiro-ch",
-        "fr": "facharztin-facharzt-psychiatrie-mit-leitungsfunktion-forensik-wil-st-gallen-seiro-ch"
+        "it": "specialista-in-psichiatria-con-il-capo-del-dipartimento-forense-wil-seiro-gmbh-st-gallen",
+        "en": "specialist-specialist-psychiatry-with-leadership-function-forensics-wil-seiro-gmbh-st-gallen",
+        "fr": "specialiste-psychiatrie-specialisee-avec-fonction-de-leadership-medico-legal-wil-seiro-gmbh-st-gallen"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1516,7 +1721,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.184Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.184Z"
+      "firstSeenAt": "2026-12-24T22:28:36.184Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-psychiatrie-mit-leitungsfunktion-forensik-wil-st-gallen-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-psychiatrie-mit-leitungsfunktion-forensik-wil-st-gallen-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-psychiatrie-mit-leitungsfunktion-forensik-wil-st-gallen-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-489a9b782410",
@@ -1524,8 +1740,8 @@
       "slugByLocale": {
         "de": "facharztin-facharzt-plastische-und-asthetische-chirurgie-zug-baar-seiro-ch",
         "it": "facharztin-facharzt-plastische-e-asthetische-chirurgie-zug-seiro-gmbh-baar",
-        "en": "facharztin-facharzt-plastische-und-asthetische-chirurgie-zug-baar-seiro-ch",
-        "fr": "facharztin-facharzt-plastische-und-asthetische-chirurgie-zug-baar-seiro-ch"
+        "en": "specialist-specialist-plastic-and-aesthetic-surgery-train-seiro-gmbh-baar",
+        "fr": "specialiste-specialiste-de-chirurgie-plastique-et-esthetique-train-seiro-gmbh-baar"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1572,6 +1788,12 @@
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-plastische-und-asthetische-chirurgie-zug-baar-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-plastische-und-asthetische-chirurgie-zug-baar-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-plastische-und-asthetische-chirurgie-zug-baar-seiro-ch"
         ]
       },
       "previousSlugs": [
@@ -1617,8 +1839,8 @@
       "slugByLocale": {
         "de": "facharztin-facharzt-psychiatrie-und-psychosomatik-aadorf-aadorf-seiro-ch",
         "it": "facharztin-facharzt-psychiatrie-e-psychosomatik-aadorf-seiro-gmbh-aadorf",
-        "en": "facharztin-facharzt-psychiatrie-und-psychosomatik-aadorf-aadorf-seiro-ch",
-        "fr": "facharztin-facharzt-psychiatrie-und-psychosomatik-aadorf-aadorf-seiro-ch"
+        "en": "specialist-specialist-psychiatry-and-psychosomatics-aadorf-seiro-gmbh-aadorf",
+        "fr": "specialiste-specialiste-psychiatrie-et-psychosomatique-aadorf-seiro-gmbh-aadorf"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1665,6 +1887,12 @@
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-psychiatrie-und-psychosomatik-aadorf-aadorf-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-psychiatrie-und-psychosomatik-aadorf-aadorf-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-psychiatrie-und-psychosomatik-aadorf-aadorf-seiro-ch"
         ]
       },
       "previousSlugs": [
@@ -1692,12 +1920,12 @@
     },
     {
       "id": "seiro-e39a457e9727",
-      "slug": "hautarztin-hautarzt-dermatologie-klinikgruppe-aargau-lenzburg-seiro-ch",
+      "slug": "dermatologo-dermatologia-gruppo-clinico-aargau-seiro-gmbh-lenzburg",
       "slugByLocale": {
         "de": "hautarztin-hautarzt-dermatologie-klinikgruppe-aargau-lenzburg-seiro-ch",
-        "it": "hautarztin-hautarzt-dermatologie-klinikgruppe-aargau-lenzburg-seiro-ch",
-        "en": "hautarztin-hautarzt-dermatologie-klinikgruppe-aargau-lenzburg-seiro-ch",
-        "fr": "hautarztin-hautarzt-dermatologie-klinikgruppe-aargau-lenzburg-seiro-ch"
+        "it": "dermatologo-dermatologia-gruppo-clinico-aargau-seiro-gmbh-lenzburg",
+        "en": "dermatologist-dermatology-clinical-group-aargau-seiro-gmbh-lenzburg",
+        "fr": "dermatologue-dermatologie-groupe-clinique-aargau-seiro-gmbh-lenzburg"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1759,16 +1987,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.183Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.183Z"
+      "firstSeenAt": "2026-12-24T22:28:36.183Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hautarztin-hautarzt-dermatologie-klinikgruppe-aargau-lenzburg-seiro-ch"
+        ],
+        "en": [
+          "hautarztin-hautarzt-dermatologie-klinikgruppe-aargau-lenzburg-seiro-ch"
+        ],
+        "fr": [
+          "hautarztin-hautarzt-dermatologie-klinikgruppe-aargau-lenzburg-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-6e57ed2a361a",
-      "slug": "oberarztin-oberarzt-psychiatrie-spiez-spiez-seiro-ch",
+      "slug": "senior-medico-senior-medico-psichiatry-spiez-seiro-gmbh-spiez",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psychiatrie-spiez-spiez-seiro-ch",
-        "it": "oberarztin-oberarzt-psychiatrie-spiez-spiez-seiro-ch",
-        "en": "oberarztin-oberarzt-psychiatrie-spiez-spiez-seiro-ch",
-        "fr": "oberarztin-oberarzt-psychiatrie-spiez-spiez-seiro-ch"
+        "it": "senior-medico-senior-medico-psichiatry-spiez-seiro-gmbh-spiez",
+        "en": "senior-physician-senior-physician-psychiatry-spiez-seiro-gmbh-spiez",
+        "fr": "medecin-superieur-medecin-superieur-psychiatrie-spiez-seiro-gmbh-spiez"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1830,7 +2069,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.183Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.183Z"
+      "firstSeenAt": "2026-12-24T22:28:36.183Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-psychiatrie-spiez-spiez-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-psychiatrie-spiez-spiez-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-psychiatrie-spiez-spiez-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-8c6d90b3b8e6",
@@ -1838,8 +2088,8 @@
       "slugByLocale": {
         "de": "facharztin-facharzt-dermatologie-und-asthetische-medizin-meilen-zh-stafa-seiro-ch",
         "it": "facharztin-facharzt-dermatologie-e-asthetische-medizin-meilen-zh-seiro-gmbh-stafa",
-        "en": "facharztin-facharzt-dermatologie-und-asthetische-medizin-meilen-zh-stafa-seiro-ch",
-        "fr": "facharztin-facharzt-dermatologie-und-asthetische-medizin-meilen-zh-stafa-seiro-ch"
+        "en": "specialist-dermatology-and-aesthetic-medicine-miles-zh-seiro-gmbh-stafa",
+        "fr": "specialiste-en-dermatologie-et-medecine-esthetique-miles-zh-seiro-gmbh-stafa"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1886,6 +2136,12 @@
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-dermatologie-und-asthetische-medizin-meilen-zh-stafa-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-dermatologie-und-asthetische-medizin-meilen-zh-stafa-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-dermatologie-und-asthetische-medizin-meilen-zh-stafa-seiro-ch"
         ]
       },
       "previousSlugs": [
@@ -1913,12 +2169,12 @@
     },
     {
       "id": "seiro-ef6053e7abf7",
-      "slug": "hausarztin-hausarzt-gruppenpraxis-aarau-aarau-seiro-ch",
+      "slug": "famiglia-medico-famiglia-medico-gruppo-pratica-aarau-seiro-gmbh-aarau",
       "slugByLocale": {
         "de": "hausarztin-hausarzt-gruppenpraxis-aarau-aarau-seiro-ch",
-        "it": "hausarztin-hausarzt-gruppenpraxis-aarau-aarau-seiro-ch",
-        "en": "hausarztin-hausarzt-gruppenpraxis-aarau-aarau-seiro-ch",
-        "fr": "hausarztin-hausarzt-gruppenpraxis-aarau-aarau-seiro-ch"
+        "it": "famiglia-medico-famiglia-medico-gruppo-pratica-aarau-seiro-gmbh-aarau",
+        "en": "family-doctor-family-doctor-group-practice-aarau-seiro-gmbh-aarau",
+        "fr": "medecin-de-famille-medecin-de-famille-pratique-de-groupe-aarau-seiro-gmbh-aarau"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -1980,16 +2236,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.182Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.182Z"
+      "firstSeenAt": "2026-12-24T22:28:36.182Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarztin-hausarzt-gruppenpraxis-aarau-aarau-seiro-ch"
+        ],
+        "en": [
+          "hausarztin-hausarzt-gruppenpraxis-aarau-aarau-seiro-ch"
+        ],
+        "fr": [
+          "hausarztin-hausarzt-gruppenpraxis-aarau-aarau-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-149d9820ec96",
-      "slug": "oberarztin-oberarzt-alterspsychiatrie-luzern-luzern-seiro-ch",
+      "slug": "medico-senior-superiore-medico-eta-psichiatria-lucerne-seiro-gmbh-luzern",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-alterspsychiatrie-luzern-luzern-seiro-ch",
-        "it": "oberarztin-oberarzt-alterspsychiatrie-luzern-luzern-seiro-ch",
-        "en": "oberarztin-oberarzt-alterspsychiatrie-luzern-luzern-seiro-ch",
-        "fr": "oberarztin-oberarzt-alterspsychiatrie-luzern-luzern-seiro-ch"
+        "it": "medico-senior-superiore-medico-eta-psichiatria-lucerne-seiro-gmbh-luzern",
+        "en": "senior-physician-senior-physician-age-psychiatry-lucerne-seiro-gmbh-luzern",
+        "fr": "medecin-superieur-medecin-superieur-psychiatrie-lucerne-seiro-gmbh-luzern"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -2051,16 +2318,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.181Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.181Z"
+      "firstSeenAt": "2026-12-24T22:28:36.181Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-alterspsychiatrie-luzern-luzern-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-alterspsychiatrie-luzern-luzern-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-alterspsychiatrie-luzern-luzern-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-69ec26a1f9d2",
-      "slug": "oberarztin-oberarzt-erwachsenenpsychiatrie-wil-st-gallen-seiro-ch",
+      "slug": "senior-medico-senior-medico-psichiatria-adulto-wil-seiro-gmbh-st-gallen",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-erwachsenenpsychiatrie-wil-st-gallen-seiro-ch",
-        "it": "oberarztin-oberarzt-erwachsenenpsychiatrie-wil-st-gallen-seiro-ch",
-        "en": "oberarztin-oberarzt-erwachsenenpsychiatrie-wil-st-gallen-seiro-ch",
-        "fr": "oberarztin-oberarzt-erwachsenenpsychiatrie-wil-st-gallen-seiro-ch"
+        "it": "senior-medico-senior-medico-psichiatria-adulto-wil-seiro-gmbh-st-gallen",
+        "en": "senior-physician-senior-physician-adult-psychiatry-wil-seiro-gmbh-st-gallen",
+        "fr": "medecin-senior-medecin-senior-psychiatrie-adulte-wil-seiro-gmbh-st-gallen"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -2122,16 +2400,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.181Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.181Z"
+      "firstSeenAt": "2026-12-24T22:28:36.181Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-erwachsenenpsychiatrie-wil-st-gallen-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-erwachsenenpsychiatrie-wil-st-gallen-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-erwachsenenpsychiatrie-wil-st-gallen-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-7613f2a740d9",
-      "slug": "hausarztin-hausarzt-innere-medizin-davos-davos-platz-seiro-ch",
+      "slug": "medico-di-famiglia-medico-di-famiglia-medicina-interna-davos-seiro-gmbh-davos-platz",
       "slugByLocale": {
         "de": "hausarztin-hausarzt-innere-medizin-davos-davos-platz-seiro-ch",
-        "it": "hausarztin-hausarzt-innere-medizin-davos-davos-platz-seiro-ch",
-        "en": "hausarztin-hausarzt-innere-medizin-davos-davos-platz-seiro-ch",
-        "fr": "hausarztin-hausarzt-innere-medizin-davos-davos-platz-seiro-ch"
+        "it": "medico-di-famiglia-medico-di-famiglia-medicina-interna-davos-seiro-gmbh-davos-platz",
+        "en": "family-doctor-family-doctor-internal-medicine-davos-seiro-gmbh-davos-platz",
+        "fr": "medecin-de-famille-medecin-de-famille-medecine-interne-davos-seiro-gmbh-davos-platz"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -2193,16 +2482,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.181Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.181Z"
+      "firstSeenAt": "2026-12-24T22:28:36.181Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarztin-hausarzt-innere-medizin-davos-davos-platz-seiro-ch"
+        ],
+        "en": [
+          "hausarztin-hausarzt-innere-medizin-davos-davos-platz-seiro-ch"
+        ],
+        "fr": [
+          "hausarztin-hausarzt-innere-medizin-davos-davos-platz-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-8ebc338011fa",
-      "slug": "leitende-arztin-leitender-arzt-angiologie-davos-gr-davos-seiro-ch",
+      "slug": "senior-medico-senior-medico-angiology-davos-gr-seiro-gmbh-davos",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-angiologie-davos-gr-davos-seiro-ch",
-        "it": "leitende-arztin-leitender-arzt-angiologie-davos-gr-davos-seiro-ch",
-        "en": "leitende-arztin-leitender-arzt-angiologie-davos-gr-davos-seiro-ch",
-        "fr": "leitende-arztin-leitender-arzt-angiologie-davos-gr-davos-seiro-ch"
+        "it": "senior-medico-senior-medico-angiology-davos-gr-seiro-gmbh-davos",
+        "en": "senior-physician-senior-physician-angiology-davos-gr-seiro-gmbh-davos",
+        "fr": "medecin-principal-medecin-principal-angiologie-davos-gr-seiro-gmbh-davos"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -2264,16 +2564,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.180Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.180Z"
+      "firstSeenAt": "2026-12-24T22:28:36.180Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-angiologie-davos-gr-davos-seiro-ch"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-angiologie-davos-gr-davos-seiro-ch"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-angiologie-davos-gr-davos-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-bc725afbbb5d",
-      "slug": "facharztin-facharzt-klinische-notfallmedizin-schaffhausen-schaffhausen-seiro-ch",
+      "slug": "specialista-medicina-clinica-specialistica-di-emergenza-schaffhausen-seiro-gmbh-schaffhausen",
       "slugByLocale": {
         "de": "facharztin-facharzt-klinische-notfallmedizin-schaffhausen-schaffhausen-seiro-ch",
-        "it": "facharztin-facharzt-klinische-notfallmedizin-schaffhausen-schaffhausen-seiro-ch",
-        "en": "facharztin-facharzt-klinische-notfallmedizin-schaffhausen-schaffhausen-seiro-ch",
-        "fr": "facharztin-facharzt-klinische-notfallmedizin-schaffhausen-schaffhausen-seiro-ch"
+        "it": "specialista-medicina-clinica-specialistica-di-emergenza-schaffhausen-seiro-gmbh-schaffhausen",
+        "en": "specialist-specialist-clinical-emergency-medicine-schaffhausen-seiro-gmbh-schaffhausen",
+        "fr": "specialiste-specialiste-en-medecine-clinique-d-urgence-schaffhausen-seiro-gmbh-schaffhausen"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -2335,7 +2646,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.180Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.180Z"
+      "firstSeenAt": "2026-12-24T22:28:36.180Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-klinische-notfallmedizin-schaffhausen-schaffhausen-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-klinische-notfallmedizin-schaffhausen-schaffhausen-seiro-ch"
+        ],
+        "fr": [
+          "facharztin-facharzt-klinische-notfallmedizin-schaffhausen-schaffhausen-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-f8cf87b18f09",
@@ -2441,12 +2763,12 @@
     },
     {
       "id": "seiro-6c19f671f97e",
-      "slug": "oberarztin-oberarzt-radiologie-basel-basel-seiro-ch",
+      "slug": "senior-doctor-senior-doctor-radiology-basel-seiro-gmbh-basel",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-radiologie-basel-basel-seiro-ch",
-        "it": "oberarztin-oberarzt-radiologie-basel-basel-seiro-ch",
-        "en": "oberarztin-oberarzt-radiologie-basel-basel-seiro-ch",
-        "fr": "oberarztin-oberarzt-radiologie-basel-basel-seiro-ch"
+        "it": "senior-doctor-senior-doctor-radiology-basel-seiro-gmbh-basel",
+        "en": "senior-physician-senior-physician-radiology-basel-seiro-gmbh-basel",
+        "fr": "medecin-principal-medecin-principal-radiologie-bale-seiro-gmbh-basel"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -2508,7 +2830,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:28:36.179Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:28:36.179Z"
+      "firstSeenAt": "2026-12-24T22:28:36.179Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-radiologie-basel-basel-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-radiologie-basel-basel-seiro-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-radiologie-basel-basel-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-6d21a7a96140",
@@ -2516,8 +2849,8 @@
       "slugByLocale": {
         "de": "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-zurich-seiro-ch",
         "it": "facharztin-facharzt-psychiatrie-e-psychotherapie-zurich-seiro-gmbh-zurich",
-        "en": "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-zurich-seiro-ch",
-        "fr": "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-zurich-seiro-ch"
+        "en": "specialist-specialist-psychiatry-and-psychotherapy-zurich-seiro-gmbh-zurich",
+        "fr": "specialiste-specialiste-psychiatrie-et-psychotherapie-zurich-seiro-gmbh-zurich"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -2563,6 +2896,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-zurich-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-zurich-seiro-ch"
+        ],
+        "fr": [
           "facharztin-facharzt-psychiatrie-und-psychotherapie-zurich-zurich-seiro-ch"
         ]
       },
@@ -3371,8 +3710,8 @@
       "slugByLocale": {
         "de": "oberarztin-oberarzt-alters-und-neuropsychiatrie-sg-st-gallen-seiro-ch",
         "it": "oberarztin-oberarzt-alters-e-neuropsychiatrie-sg-seiro-gmbh-st-gallen",
-        "en": "oberarztin-oberarzt-alters-und-neuropsychiatrie-sg-st-gallen-seiro-ch",
-        "fr": "oberarztin-oberarzt-alters-und-neuropsychiatrie-sg-st-gallen-seiro-ch"
+        "en": "senior-physician-senior-physician-age-and-neuropsychiatry-sg-seiro-gmbh-st-gallen",
+        "fr": "medecin-superieur-age-du-medecin-superieur-et-neuropsychiatrie-sg-seiro-gmbh-st-gallen"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -3418,6 +3757,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-oberarzt-alters-und-neuropsychiatrie-sg-st-gallen-seiro-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-alters-und-neuropsychiatrie-sg-st-gallen-seiro-ch"
+        ],
+        "fr": [
           "oberarztin-oberarzt-alters-und-neuropsychiatrie-sg-st-gallen-seiro-ch"
         ]
       },
@@ -4695,8 +5040,8 @@
       "slugByLocale": {
         "de": "facharztin-facharzt-oa-kinder-und-jugendpsychiatrie-zug-oberwil-bei-zug-seiro-ch",
         "it": "facharztin-facharzt-oa-kinder-e-jugendpsychiatrie-zug-seiro-gmbh-oberwil-bei-zug",
-        "en": "facharztin-facharzt-oa-kinder-und-jugendpsychiatrie-zug-oberwil-bei-zug-seiro-ch",
-        "fr": "facharztin-facharzt-oa-kinder-und-jugendpsychiatrie-zug-oberwil-bei-zug-seiro-ch"
+        "en": "specialist-specialist-oa-child-and-adolescent-psychiatry-zug-seiro-gmbh-oberwil-bei-zug",
+        "fr": "specialiste-specialiste-oa-psychiatrie-des-enfants-et-des-adolescents-zug-seiro-gmbh-oberwil-bei-zug"
       },
       "company": "SEIRO GmbH",
       "companyKey": "seiro",
@@ -4742,6 +5087,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-oa-kinder-und-jugendpsychiatrie-zug-oberwil-bei-zug-seiro-ch"
+        ],
+        "en": [
+          "facharztin-facharzt-oa-kinder-und-jugendpsychiatrie-zug-oberwil-bei-zug-seiro-ch"
+        ],
+        "fr": [
           "facharztin-facharzt-oa-kinder-und-jugendpsychiatrie-zug-oberwil-bei-zug-seiro-ch"
         ]
       },

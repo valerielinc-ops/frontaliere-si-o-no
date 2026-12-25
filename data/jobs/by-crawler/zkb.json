@@ -6317,12 +6317,12 @@
     },
     {
       "id": "zkb-00913e706f13",
-      "slug": "relationship-manager-key-clients-exp-m-w-d-zkb-zurich",
+      "slug": "gestione-delle-relazioni-clienti-chiave-m-f-d-zurcher-kantonalbank-zurich-b0caf0",
       "slugByLocale": {
         "de": "relationship-manager-key-clients-exp-m-w-d-zkb-zurich",
-        "it": "relationship-manager-key-clients-exp-m-w-d-zkb-zurich",
+        "it": "gestione-delle-relazioni-clienti-chiave-m-f-d-zurcher-kantonalbank-zurich-b0caf0",
         "en": "relationship-manager-key-clients-exp-m-w-d-zkb-zurich",
-        "fr": "relationship-manager-key-clients-exp-m-w-d-zkb-zurich"
+        "fr": "gestionnaire-de-relations-clients-cles-h-f-d-zurcher-kantonalbank-zurich-b0caf0"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -6385,7 +6385,15 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-24T21:56:04.841Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:56:04.841Z"
+      "firstSeenAt": "2026-12-24T21:56:04.841Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "relationship-manager-key-clients-exp-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "relationship-manager-key-clients-exp-m-w-d-zkb-zurich"
+        ]
+      }
     }
   ]
 }

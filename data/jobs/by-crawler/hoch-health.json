@@ -16706,12 +16706,12 @@
     },
     {
       "id": "hoch-health-a7953ef0d741",
-      "slug": "collaboratore-trice-restauration-events-mittagsaushilfe-hoch-health-ostschweiz-st-gallen",
+      "slug": "impiegato-ristoranti-ed-eventi-aiuto-per-il-pranzo-hoch-health-ostschweiz-st-gallen",
       "slugByLocale": {
         "de": "mitarbeiter-in-restauration-events-mittagsaushilfe-hoch-health-st-gallen",
-        "it": "collaboratore-trice-restauration-events-mittagsaushilfe-hoch-health-ostschweiz-st-gallen",
-        "en": "mitarbeiter-in-restauration-events-mittagsaushilfe-hoch-health-st-gallen",
-        "fr": "mitarbeiter-in-restauration-events-mittagsaushilfe-hoch-health-st-gallen"
+        "it": "impiegato-ristoranti-ed-eventi-aiuto-per-il-pranzo-hoch-health-ostschweiz-st-gallen",
+        "en": "restaurant-events-employee-lunch-help-hoch-health-ostschweiz-st-gallen",
+        "fr": "employe-restauration-et-evenements-aide-au-dejeuner-hoch-health-ostschweiz-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16758,10 +16758,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-restauration-events-mittagsaushilfe-hoch-health-st-gallen",
+          "collaboratore-trice-restauration-events-mittagsaushilfe-hoch-health-ostschweiz-st-gallen"
+        ],
+        "en": [
+          "collaboratore-trice-restauration-events-mittagsaushilfe-hoch-health-ostschweiz-st-gallen",
           "mitarbeiter-in-restauration-events-mittagsaushilfe-hoch-health-st-gallen"
+        ],
+        "fr": [
+          "collaboratore-trice-restauration-events-mittagsaushilfe-hoch-health-ostschweiz-st-gallen",
+          "mitarbeiter-in-restauration-events-mittagsaushilfe-hoch-health-st-gallen"
+        ],
+        "de": [
+          "collaboratore-trice-restauration-events-mittagsaushilfe-hoch-health-ostschweiz-st-gallen"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-restauration-events-mittagsaushilfe-hoch-health-ostschweiz-st-gallen",
         "mitarbeiter-in-restauration-events-mittagsaushilfe-hoch-health-st-gallen"
       ],
       "salaryMin": 63500,

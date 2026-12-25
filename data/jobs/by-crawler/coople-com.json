@@ -95,12 +95,12 @@
     },
     {
       "id": "coople-com-6b35e0669601",
-      "slug": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
+      "slug": "assistente-infermieristico-srk-coople-ag-uetikon-am-see",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "it": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "en": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        "it": "assistente-infermieristico-srk-coople-ag-uetikon-am-see",
+        "en": "nursing-assistant-srk-coople-ag-uetikon-am-see",
+        "fr": "assistant-infirmier-srk-coople-ag-uetikon-am-see"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -162,16 +162,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:31:44.376Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.376Z"
+      "firstSeenAt": "2026-12-24T21:31:44.376Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-0c02b473575f",
-      "slug": "sous-chef-in-swiss-lounges-flughafen-zurich-kloten-coople-com-ch",
+      "slug": "lounge-sous-chef-swiss-aeroporto-di-zurigo-coople-ag-kloten",
       "slugByLocale": {
         "de": "sous-chef-in-swiss-lounges-flughafen-zurich-kloten-coople-com-ch",
-        "it": "sous-chef-in-swiss-lounges-flughafen-zurich-kloten-coople-com-ch",
+        "it": "lounge-sous-chef-swiss-aeroporto-di-zurigo-coople-ag-kloten",
         "en": "sous-chef-in-swiss-lounges-flughafen-zurich-kloten-coople-com-ch",
-        "fr": "sous-chef-in-swiss-lounges-flughafen-zurich-kloten-coople-com-ch"
+        "fr": "salons-sous-chef-swiss-aeroport-de-zurich-coople-ag-kloten"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -233,7 +244,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:31:44.376Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.376Z"
+      "firstSeenAt": "2026-12-24T21:31:44.376Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sous-chef-in-swiss-lounges-flughafen-zurich-kloten-coople-com-ch"
+        ],
+        "fr": [
+          "sous-chef-in-swiss-lounges-flughafen-zurich-kloten-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-f14dc992b732",
@@ -242,7 +261,7 @@
         "de": "sous-chef-first-class-lounge-flughafen-zurich-zurich-coople-com-ch",
         "it": "sous-chef-first-class-lounge-flughafen-zurich-zurich-coople-com-ch",
         "en": "sous-chef-first-class-lounge-flughafen-zurich-zurich-coople-com-ch",
-        "fr": "sous-chef-first-class-lounge-flughafen-zurich-zurich-coople-com-ch"
+        "fr": "sous-chef-salon-de-premiere-classe-zurich-aeroport-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -307,7 +326,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:31:44.376Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.376Z"
+      "firstSeenAt": "2026-12-24T21:31:44.376Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "sous-chef-first-class-lounge-flughafen-zurich-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-6e1ae685b48e",
@@ -469,8 +493,8 @@
       "slugByLocale": {
         "de": "23-12-31-12-26-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv-kst",
         "it": "23-12-31-12-26-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv-kst",
-        "en": "23-12-31-12-26-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv-kst",
-        "fr": "23-12-31-12-26-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv-kst"
+        "en": "23-12-31-12-26-fahrer-december-2026-schonbuhl-dishes-with-the-car-bern-schonbuhl-sv-kst-20161100-coople-ag-bern",
+        "fr": "23-12-31-12-26-fahrier-decembre-2026-schonbuhl-plats-avec-la-voiture-bern-schonbuhl-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -533,7 +557,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:31:44.375Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.375Z"
+      "firstSeenAt": "2026-12-24T21:31:44.375Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "23-12-31-12-26-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv-kst"
+        ],
+        "fr": [
+          "23-12-31-12-26-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv-kst"
+        ]
+      }
     },
     {
       "id": "coople-com-0493209e8162",
@@ -541,8 +573,8 @@
       "slugByLocale": {
         "de": "sa-und-so-und-xmas-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv",
         "it": "sa-e-so-e-xmas-fahrer-dezember-2026-abwasch-schonbuhl-con-dem-auto-bern-schonbuhl-sv-kst-20161100-coople-ag-bern",
-        "en": "sa-und-so-und-xmas-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv",
-        "fr": "sa-und-so-und-xmas-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv"
+        "en": "sa-and-so-and-xmas-fahrer-december-2026-wash-dishes-schonbuhl-with-the-car-bern-schonbuhl-sv-kst-20161100-coople-ag-bern",
+        "fr": "sa-et-so-et-xmas-fahrer-decembre-2026-laver-les-plats-schonbuhl-avec-la-voiture-bern-schonbuhl-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -592,6 +624,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sa-und-so-und-xmas-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv"
+        ],
+        "en": [
+          "sa-und-so-und-xmas-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv"
+        ],
+        "fr": [
+          "sa-und-so-und-xmas-fahrer-dezember-2026-abwasch-schonbuhl-mit-dem-auto-bern-schonbuhl-sv"
         ]
       },
       "previousSlugs": [
@@ -617,12 +655,12 @@
     },
     {
       "id": "coople-com-59780c637947",
-      "slug": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2",
+      "slug": "assistente-infermieristico-srk-coople-ag-uetikon-am-see-baf946",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2v59bs",
-        "it": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2",
-        "en": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2",
-        "fr": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2"
+        "it": "assistente-infermieristico-srk-coople-ag-uetikon-am-see-baf946",
+        "en": "nursing-assistant-srk-coople-ag-uetikon-am-see-baf946",
+        "fr": "assistant-infirmier-srk-coople-ag-uetikon-am-see-baf946"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -686,22 +724,33 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:31:44.374Z",
       "previousSlugs": [
-        "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
+        "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2"
+        ],
+        "it": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2"
         ]
       }
     },
     {
       "id": "coople-com-17ba1b51ee7c",
-      "slug": "pflegehelfer-in-srk-weinfelden-coople-com-ch",
+      "slug": "assistente-infermieristico-srk-coople-ag-weinfelden",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-weinfelden-coople-com-ch",
-        "it": "pflegehelfer-in-srk-weinfelden-coople-com-ch",
-        "en": "pflegehelfer-in-srk-weinfelden-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-weinfelden-coople-com-ch"
+        "it": "assistente-infermieristico-srk-coople-ag-weinfelden",
+        "en": "nursing-assistant-srk-coople-ag-weinfelden",
+        "fr": "assistant-infirmier-srk-coople-ag-weinfelden"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -763,7 +812,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:31:44.374Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.374Z"
+      "firstSeenAt": "2026-12-24T21:31:44.374Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-weinfelden-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-weinfelden-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-weinfelden-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-637ade59b1ea",
@@ -850,12 +910,12 @@
     },
     {
       "id": "coople-com-9123d11c7596",
-      "slug": "backer-in-winterthur-migros-winterthur-coople-com-ch",
+      "slug": "panettiere-panettiera-winterthur-migros-coople-ag-winterthur",
       "slugByLocale": {
         "de": "backer-in-winterthur-migros-winterthur-coople-com-ch",
-        "it": "backer-in-winterthur-migros-winterthur-coople-com-ch",
-        "en": "backer-in-winterthur-migros-winterthur-coople-com-ch",
-        "fr": "backer-in-winterthur-migros-winterthur-coople-com-ch"
+        "it": "panettiere-panettiera-winterthur-migros-coople-ag-winterthur",
+        "en": "baker-winterthur-migros-coople-ag-winterthur",
+        "fr": "boulanger-boulangere-winterthour-migros-coople-ag-winterthur"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -917,16 +977,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-12T21:31:44.374Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.472Z"
+      "firstSeenAt": "2026-12-24T09:19:16.472Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "backer-in-winterthur-migros-winterthur-coople-com-ch"
+        ],
+        "en": [
+          "backer-in-winterthur-migros-winterthur-coople-com-ch"
+        ],
+        "fr": [
+          "backer-in-winterthur-migros-winterthur-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-bdefa964a0f8",
-      "slug": "dipl-pflegefachperson-o-fage-coople-ag-weinfelden",
+      "slug": "dipl-professionista-infermieristico-o-fage-coople-ag-weinfelden",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch",
-        "it": "dipl-pflegefachperson-o-fage-coople-ag-weinfelden",
-        "en": "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch",
-        "fr": "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch"
+        "it": "dipl-professionista-infermieristico-o-fage-coople-ag-weinfelden",
+        "en": "dipl-nurse-or-fage-coople-ag-weinfelden",
+        "fr": "dipl-infirmiere-ou-fage-coople-ag-weinfelden"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -974,10 +1045,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch",
+          "dipl-pflegefachperson-o-fage-coople-ag-weinfelden"
+        ],
+        "en": [
+          "dipl-pflegefachperson-o-fage-coople-ag-weinfelden",
           "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-o-fage-coople-ag-weinfelden",
+          "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch"
+        ],
+        "de": [
+          "dipl-pflegefachperson-o-fage-coople-ag-weinfelden"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-o-fage-coople-ag-weinfelden",
         "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch"
       ],
       "salaryMin": 81000,
@@ -1000,12 +1084,12 @@
     },
     {
       "id": "coople-com-94af29b66e7f",
-      "slug": "pflegehelfer-in-srk-bern-coople-com-ch",
+      "slug": "assistente-infermieristico-srk-coople-ag-bern",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-bern-coople-com-ch",
-        "it": "pflegehelfer-in-srk-bern-coople-com-ch",
-        "en": "pflegehelfer-in-srk-bern-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-bern-coople-com-ch"
+        "it": "assistente-infermieristico-srk-coople-ag-bern",
+        "en": "nursing-assistant-srk-coople-ag-bern",
+        "fr": "assistant-infirmier-srk-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1067,16 +1151,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:31:44.373Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.373Z"
+      "firstSeenAt": "2026-12-24T21:31:44.373Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-bern-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-bern-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-c3a2a322123d",
-      "slug": "backer-in-winterthur-migros-winterthur-coople-com-ch-2",
+      "slug": "panettiere-panettiera-winterthur-migros-coople-ag-winterthur-472dd2",
       "slugByLocale": {
         "de": "backer-in-winterthur-migros-winterthur-coople-com-ch-z60ksa",
-        "it": "backer-in-winterthur-migros-winterthur-coople-com-ch-2",
-        "en": "backer-in-winterthur-migros-winterthur-coople-com-ch-2",
-        "fr": "backer-in-winterthur-migros-winterthur-coople-com-ch-2"
+        "it": "panettiere-panettiera-winterthur-migros-coople-ag-winterthur-472dd2",
+        "en": "baker-winterthur-migros-coople-ag-winterthur-472dd2",
+        "fr": "boulanger-boulangere-winterthour-migros-coople-ag-winterthur-472dd2"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1140,11 +1235,22 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T09:19:16.472Z",
       "previousSlugs": [
-        "backer-in-winterthur-migros-winterthur-coople-com-ch"
+        "backer-in-winterthur-migros-winterthur-coople-com-ch",
+        "backer-in-winterthur-migros-winterthur-coople-com-ch-2"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "backer-in-winterthur-migros-winterthur-coople-com-ch"
+          "backer-in-winterthur-migros-winterthur-coople-com-ch",
+          "backer-in-winterthur-migros-winterthur-coople-com-ch-2"
+        ],
+        "it": [
+          "backer-in-winterthur-migros-winterthur-coople-com-ch-2"
+        ],
+        "en": [
+          "backer-in-winterthur-migros-winterthur-coople-com-ch-2"
+        ],
+        "fr": [
+          "backer-in-winterthur-migros-winterthur-coople-com-ch-2"
         ]
       }
     },
@@ -1233,12 +1339,12 @@
     },
     {
       "id": "coople-com-db5e9e061eb2",
-      "slug": "dipl-pflegefachperson-hf-berlingen-coople-com-ch",
+      "slug": "dipl-professionista-hf-coople-ag-berlingen",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-berlingen-coople-com-ch",
-        "it": "dipl-pflegefachperson-hf-berlingen-coople-com-ch",
-        "en": "dipl-pflegefachperson-hf-berlingen-coople-com-ch",
-        "fr": "dipl-pflegefachperson-hf-berlingen-coople-com-ch"
+        "it": "dipl-professionista-hf-coople-ag-berlingen",
+        "en": "dipl-care-professional-hf-coople-ag-berlingen",
+        "fr": "dipl-soins-professionnels-hf-coople-ag-berlingen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1300,7 +1406,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:31:44.366Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.366Z"
+      "firstSeenAt": "2026-12-24T21:31:44.366Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-berlingen-coople-com-ch"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-berlingen-coople-com-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-berlingen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-1a89088f0b0b",
@@ -1395,12 +1512,12 @@
     },
     {
       "id": "coople-com-405bf9dd5a70",
-      "slug": "pflege-srk-ags-ennetburgen-coople-com-ch",
+      "slug": "cura-di-srk-ags-coople-ag-ennetburgen",
       "slugByLocale": {
         "de": "pflege-srk-ags-ennetburgen-coople-com-ch",
-        "it": "pflege-srk-ags-ennetburgen-coople-com-ch",
-        "en": "pflege-srk-ags-ennetburgen-coople-com-ch",
-        "fr": "pflege-srk-ags-ennetburgen-coople-com-ch"
+        "it": "cura-di-srk-ags-coople-ag-ennetburgen",
+        "en": "care-of-srk-ags-coople-ag-ennetburgen",
+        "fr": "soins-de-srk-ags-coople-ag-ennetburgen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1462,16 +1579,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:31:44.365Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.365Z"
+      "firstSeenAt": "2026-12-24T21:31:44.365Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflege-srk-ags-ennetburgen-coople-com-ch"
+        ],
+        "en": [
+          "pflege-srk-ags-ennetburgen-coople-com-ch"
+        ],
+        "fr": [
+          "pflege-srk-ags-ennetburgen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-7d5e3f60bad6",
-      "slug": "collaboratore-trice-warenumschlag-fruhschicht-m-w-d-coople-ag-rothenburg",
+      "slug": "gestione-delle-merci-dei-dipendenti-nel-turno-precoce-m-f-d-coople-ag-rothenburg",
       "slugByLocale": {
         "de": "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch",
-        "it": "collaboratore-trice-warenumschlag-fruhschicht-m-w-d-coople-ag-rothenburg",
-        "en": "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch",
-        "fr": "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch"
+        "it": "gestione-delle-merci-dei-dipendenti-nel-turno-precoce-m-f-d-coople-ag-rothenburg",
+        "en": "employee-goods-handling-early-shift-m-f-d-coople-ag-rothenburg",
+        "fr": "manipulation-anticipee-des-marchandises-par-les-employes-h-f-d-coople-ag-rothenburg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1519,10 +1647,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch",
+          "collaboratore-trice-warenumschlag-fruhschicht-m-w-d-coople-ag-rothenburg"
+        ],
+        "en": [
+          "collaboratore-trice-warenumschlag-fruhschicht-m-w-d-coople-ag-rothenburg",
           "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-warenumschlag-fruhschicht-m-w-d-coople-ag-rothenburg",
+          "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch"
+        ],
+        "de": [
+          "collaboratore-trice-warenumschlag-fruhschicht-m-w-d-coople-ag-rothenburg"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-warenumschlag-fruhschicht-m-w-d-coople-ag-rothenburg",
         "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch"
       ],
       "salaryMin": 72000,
@@ -1545,12 +1686,12 @@
     },
     {
       "id": "coople-com-fdc19606dceb",
-      "slug": "mosaik-pflegehelfer-in-srk-bern-coople-com-ch",
+      "slug": "mosaik-assistente-infermieristico-srk-coople-ag-bern",
       "slugByLocale": {
         "de": "mosaik-pflegehelfer-in-srk-bern-coople-com-ch",
-        "it": "mosaik-pflegehelfer-in-srk-bern-coople-com-ch",
-        "en": "mosaik-pflegehelfer-in-srk-bern-coople-com-ch",
-        "fr": "mosaik-pflegehelfer-in-srk-bern-coople-com-ch"
+        "it": "mosaik-assistente-infermieristico-srk-coople-ag-bern",
+        "en": "mosaik-nursing-assistant-srk-coople-ag-bern",
+        "fr": "mosaik-assistant-infirmier-srk-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1612,16 +1753,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:31:44.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.364Z"
+      "firstSeenAt": "2026-12-24T21:31:44.364Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mosaik-pflegehelfer-in-srk-bern-coople-com-ch"
+        ],
+        "en": [
+          "mosaik-pflegehelfer-in-srk-bern-coople-com-ch"
+        ],
+        "fr": [
+          "mosaik-pflegehelfer-in-srk-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-b61d43074866",
-      "slug": "pflegehilfe-magenwil-coople-com-ch",
+      "slug": "carriera-coople-ag-magenwil",
       "slugByLocale": {
         "de": "pflegehilfe-magenwil-coople-com-ch",
-        "it": "pflegehilfe-magenwil-coople-com-ch",
-        "en": "pflegehilfe-magenwil-coople-com-ch",
-        "fr": "pflegehilfe-magenwil-coople-com-ch"
+        "it": "carriera-coople-ag-magenwil",
+        "en": "caregivers-coople-ag-magenwil",
+        "fr": "les-soignants-coople-ag-magenwil"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1683,16 +1835,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:31:44.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.364Z"
+      "firstSeenAt": "2026-12-24T21:31:44.364Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehilfe-magenwil-coople-com-ch"
+        ],
+        "en": [
+          "pflegehilfe-magenwil-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehilfe-magenwil-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-667d4e01fce4",
-      "slug": "service-personal-per-dinner-im-15-gault-millau-punkte-gesucht-coople-ag-zurich",
+      "slug": "personale-di-servizio-richiesto-per-cena-al-numero-15-gault-millau-coople-ag-zurich",
       "slugByLocale": {
         "de": "service-personal-fur-dinner-im-15-gault-millau-punkte-gesucht-zurich-coople-com-ch",
-        "it": "service-personal-per-dinner-im-15-gault-millau-punkte-gesucht-coople-ag-zurich",
-        "en": "service-personal-fur-dinner-im-15-gault-millau-punkte-gesucht-zurich-coople-com-ch",
-        "fr": "service-personal-fur-dinner-im-15-gault-millau-punkte-gesucht-zurich-coople-com-ch"
+        "it": "personale-di-servizio-richiesto-per-cena-al-numero-15-gault-millau-coople-ag-zurich",
+        "en": "service-staff-sought-for-dinner-at-15-gault-millau-points-coople-ag-zurich",
+        "fr": "le-personnel-du-service-a-cherche-a-diner-aux-15-points-gault-millau-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1740,10 +1903,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "service-personal-fur-dinner-im-15-gault-millau-punkte-gesucht-zurich-coople-com-ch",
+          "service-personal-per-dinner-im-15-gault-millau-punkte-gesucht-coople-ag-zurich"
+        ],
+        "en": [
+          "service-personal-per-dinner-im-15-gault-millau-punkte-gesucht-coople-ag-zurich",
           "service-personal-fur-dinner-im-15-gault-millau-punkte-gesucht-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "service-personal-per-dinner-im-15-gault-millau-punkte-gesucht-coople-ag-zurich",
+          "service-personal-fur-dinner-im-15-gault-millau-punkte-gesucht-zurich-coople-com-ch"
+        ],
+        "de": [
+          "service-personal-per-dinner-im-15-gault-millau-punkte-gesucht-coople-ag-zurich"
         ]
       },
       "previousSlugs": [
+        "service-personal-per-dinner-im-15-gault-millau-punkte-gesucht-coople-ag-zurich",
         "service-personal-fur-dinner-im-15-gault-millau-punkte-gesucht-zurich-coople-com-ch"
       ],
       "salaryMin": 76000,
@@ -1766,12 +1942,12 @@
     },
     {
       "id": "coople-com-d571730b0d33",
-      "slug": "dipl-pflegefachperson-o-fage-coople-ag-magenwil",
+      "slug": "dipl-professionista-infermieristico-o-fage-coople-ag-magenwil",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-oder-fage-magenwil-coople-com-ch",
-        "it": "dipl-pflegefachperson-o-fage-coople-ag-magenwil",
-        "en": "dipl-pflegefachperson-oder-fage-magenwil-coople-com-ch",
-        "fr": "dipl-pflegefachperson-oder-fage-magenwil-coople-com-ch"
+        "it": "dipl-professionista-infermieristico-o-fage-coople-ag-magenwil",
+        "en": "dipl-nurse-or-fage-coople-ag-magenwil",
+        "fr": "dipl-infirmiere-ou-fage-coople-ag-magenwil"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1819,10 +1995,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-oder-fage-magenwil-coople-com-ch",
+          "dipl-pflegefachperson-o-fage-coople-ag-magenwil"
+        ],
+        "en": [
+          "dipl-pflegefachperson-o-fage-coople-ag-magenwil",
           "dipl-pflegefachperson-oder-fage-magenwil-coople-com-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-o-fage-coople-ag-magenwil",
+          "dipl-pflegefachperson-oder-fage-magenwil-coople-com-ch"
+        ],
+        "de": [
+          "dipl-pflegefachperson-o-fage-coople-ag-magenwil"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-o-fage-coople-ag-magenwil",
         "dipl-pflegefachperson-oder-fage-magenwil-coople-com-ch"
       ],
       "salaryMin": 87500,
@@ -1845,12 +2034,12 @@
     },
     {
       "id": "coople-com-bed7c35a9928",
-      "slug": "stewarding-spuler-bad-ragaz-coople-com-ch",
+      "slug": "stewards-washer-coople-ag-bad-ragaz",
       "slugByLocale": {
         "de": "stewarding-spuler-bad-ragaz-coople-com-ch",
-        "it": "stewarding-spuler-bad-ragaz-coople-com-ch",
-        "en": "stewarding-spuler-bad-ragaz-coople-com-ch",
-        "fr": "stewarding-spuler-bad-ragaz-coople-com-ch"
+        "it": "stewards-washer-coople-ag-bad-ragaz",
+        "en": "stewarding-washers-coople-ag-bad-ragaz",
+        "fr": "succursales-laveuses-coople-ag-bad-ragaz"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1912,16 +2101,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:31:44.362Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.362Z"
+      "firstSeenAt": "2026-12-24T21:31:44.362Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stewarding-spuler-bad-ragaz-coople-com-ch"
+        ],
+        "en": [
+          "stewarding-spuler-bad-ragaz-coople-com-ch"
+        ],
+        "fr": [
+          "stewarding-spuler-bad-ragaz-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-2120f01a64f3",
-      "slug": "service-mitarbeitende-r-zurich-coople-com-ch",
+      "slug": "dipendenti-r-coople-ag-zurich",
       "slugByLocale": {
         "de": "service-mitarbeitende-r-zurich-coople-com-ch",
-        "it": "service-mitarbeitende-r-zurich-coople-com-ch",
-        "en": "service-mitarbeitende-r-zurich-coople-com-ch",
-        "fr": "service-mitarbeitende-r-zurich-coople-com-ch"
+        "it": "dipendenti-r-coople-ag-zurich",
+        "en": "service-employees-r-coople-ag-zurich",
+        "fr": "employes-r-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1983,16 +2183,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-20T21:31:44.362Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.362Z"
+      "firstSeenAt": "2026-12-24T21:31:44.362Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-mitarbeitende-r-zurich-coople-com-ch"
+        ],
+        "en": [
+          "service-mitarbeitende-r-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "service-mitarbeitende-r-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-cf9b1b955215",
-      "slug": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
+      "slug": "sostenere-il-team-di-assistenza-esistente-coople-ag-egerkingen",
       "slugByLocale": {
         "de": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
-        "it": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
-        "en": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
-        "fr": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        "it": "sostenere-il-team-di-assistenza-esistente-coople-ag-egerkingen",
+        "en": "supporting-the-existing-service-team-coople-ag-egerkingen",
+        "fr": "appui-a-l-equipe-de-services-existante-coople-ag-egerkingen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2054,16 +2265,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:31:44.361Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.361Z"
+      "firstSeenAt": "2026-12-24T21:31:44.361Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        ],
+        "en": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        ],
+        "fr": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-4cf0ea88bef0",
-      "slug": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2",
+      "slug": "sostenere-il-team-di-assistenza-esistente-coople-ag-egerkingen-b4623a",
       "slugByLocale": {
         "de": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-vs7s20",
-        "it": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2",
-        "en": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2",
-        "fr": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2"
+        "it": "sostenere-il-team-di-assistenza-esistente-coople-ag-egerkingen-b4623a",
+        "en": "supporting-the-existing-service-team-coople-ag-egerkingen-b4623a",
+        "fr": "appui-a-l-equipe-de-services-existante-coople-ag-egerkingen-b4623a"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2127,11 +2349,22 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T21:31:44.359Z",
       "previousSlugs": [
-        "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
+        "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2"
+        ],
+        "it": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2"
+        ],
+        "en": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2"
+        ],
+        "fr": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2"
         ]
       }
     },

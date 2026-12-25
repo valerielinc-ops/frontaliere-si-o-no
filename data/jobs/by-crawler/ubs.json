@@ -1256,12 +1256,12 @@
     },
     {
       "id": "ubs-034ab5681d35",
-      "slug": "2027-internship-internal-audit-data-and-records-management-zh-ubs-zurich",
+      "slug": "tirocinio-2027-audit-interno-gestione-dati-e-documenti-zh-ubs-zurich",
       "slugByLocale": {
         "en": "2027-internship-internal-audit-data-and-records-management-zh-ubs-zurich",
-        "it": "2027-internship-internal-audit-data-and-records-management-zh-ubs-zurich",
-        "de": "2027-internship-internal-audit-data-and-records-management-zh-ubs-zurich",
-        "fr": "2027-internship-internal-audit-data-and-records-management-zh-ubs-zurich"
+        "it": "tirocinio-2027-audit-interno-gestione-dati-e-documenti-zh-ubs-zurich",
+        "de": "2027-praktikum-interne-revision-daten-und-aufzeichnungen-management-zh-ubs-zurich",
+        "fr": "2027-stage-verification-interne-gestion-des-donnees-et-des-dossiers-zh-ubs-zurich"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -1346,7 +1346,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T21:58:29.474Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:58:29.474Z"
+      "firstSeenAt": "2026-12-24T21:58:29.474Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "2027-internship-internal-audit-data-and-records-management-zh-ubs-zurich"
+        ],
+        "de": [
+          "2027-internship-internal-audit-data-and-records-management-zh-ubs-zurich"
+        ],
+        "fr": [
+          "2027-internship-internal-audit-data-and-records-management-zh-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-7a92a8a4e5b6",

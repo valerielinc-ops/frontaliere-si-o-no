@@ -11889,12 +11889,12 @@
     {
       "id": "kanton-bern-e39244dd-7b4e-4493-a5e8-98ce4cc6bcf7",
       "externalId": "e39244dd-7b4e-4493-a5e8-98ce4cc6bcf7",
-      "slug": "conservatrice-ou-conservateur-du-registre-foncier-a-40-100-kanton-bern-nidau-10bb04b2",
+      "slug": "conservatore-o-custode-del-registro-di-terra-a-40-100-kanton-bern-nidau-10bb04b2",
       "slugByLocale": {
         "fr": "conservatrice-ou-conservateur-du-registre-foncier-a-40-100-kanton-bern-nidau-10bb04b2",
-        "it": "conservatrice-ou-conservateur-du-registre-foncier-a-40-100-kanton-bern-nidau-10bb04b2",
-        "en": "conservatrice-ou-conservateur-du-registre-foncier-a-40-100-kanton-bern-nidau-10bb04b2",
-        "de": "conservatrice-ou-conservateur-du-registre-foncier-a-40-100-kanton-bern-nidau-10bb04b2"
+        "it": "conservatore-o-custode-del-registro-di-terra-a-40-100-kanton-bern-nidau-10bb04b2",
+        "en": "keeper-or-custodian-of-land-register-at-40-100-kanton-bern-nidau-10bb04b2",
+        "de": "keeper-oder-custodian-of-land-register-bei-40-100-kanton-bern-nidau-10bb04b2"
       },
       "slugDisambiguator": "10bb04b2",
       "company": "Kanton Bern",
@@ -11960,17 +11960,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T21:11:05.894Z"
+      "firstSeenAt": "2026-12-24T21:11:05.894Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conservatrice-ou-conservateur-du-registre-foncier-a-40-100-kanton-bern-nidau-10bb04b2"
+        ],
+        "en": [
+          "conservatrice-ou-conservateur-du-registre-foncier-a-40-100-kanton-bern-nidau-10bb04b2"
+        ],
+        "de": [
+          "conservatrice-ou-conservateur-du-registre-foncier-a-40-100-kanton-bern-nidau-10bb04b2"
+        ]
+      }
     },
     {
       "id": "kanton-bern-4006db32-da4a-4020-96c1-343114b5fade",
       "externalId": "4006db32-da4a-4020-96c1-343114b5fade",
-      "slug": "notar-in-o-anwalt-anwaltin-40-100-kanton-bern-nidau",
+      "slug": "notaio-o-avvocato-40-100-kanton-bern-nidau-6cbf0e7e",
       "slugByLocale": {
         "de": "notar-in-oder-anwalt-anwaltin-40-100-kanton-bern-nidau-6cbf0e7e",
-        "it": "notar-in-o-anwalt-anwaltin-40-100-kanton-bern-nidau",
-        "en": "notar-in-oder-anwalt-anwaltin-40-100-kanton-bern-nidau-6cbf0e7e",
-        "fr": "notar-in-oder-anwalt-anwaltin-40-100-kanton-bern-nidau-6cbf0e7e"
+        "it": "notaio-o-avvocato-40-100-kanton-bern-nidau-6cbf0e7e",
+        "en": "notary-or-lawyer-40-100-kanton-bern-nidau-6cbf0e7e",
+        "fr": "notaire-ou-avocat-40-100-kanton-bern-nidau-6cbf0e7e"
       },
       "slugDisambiguator": "6cbf0e7e",
       "company": "Kanton Bern",
@@ -12023,10 +12034,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "notar-in-oder-anwalt-anwaltin-40-100-kanton-bern-nidau-6cbf0e7e",
+          "notar-in-o-anwalt-anwaltin-40-100-kanton-bern-nidau"
+        ],
+        "en": [
+          "notar-in-o-anwalt-anwaltin-40-100-kanton-bern-nidau",
           "notar-in-oder-anwalt-anwaltin-40-100-kanton-bern-nidau-6cbf0e7e"
+        ],
+        "fr": [
+          "notar-in-o-anwalt-anwaltin-40-100-kanton-bern-nidau",
+          "notar-in-oder-anwalt-anwaltin-40-100-kanton-bern-nidau-6cbf0e7e"
+        ],
+        "de": [
+          "notar-in-o-anwalt-anwaltin-40-100-kanton-bern-nidau"
         ]
       },
       "previousSlugs": [
+        "notar-in-o-anwalt-anwaltin-40-100-kanton-bern-nidau",
         "notar-in-oder-anwalt-anwaltin-40-100-kanton-bern-nidau-6cbf0e7e"
       ],
       "salaryMin": 75000,

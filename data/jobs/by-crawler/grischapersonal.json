@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "grischapersonal-f8a830808c76",
-      "slug": "cad-zeichner-m-w-d-grischa-personal-ag-graubunden",
+      "slug": "cad-train-m-f-d-grischa-personal-ag-graubunden",
       "slugByLocale": {
         "de": "cad-zeichner-m-w-d-graubunden-grischapersonal-ch",
-        "it": "cad-zeichner-m-w-d-grischa-personal-ag-graubunden",
+        "it": "cad-train-m-f-d-grischa-personal-ag-graubunden",
         "en": "cad-zeichner-m-w-d-grischa-personal-ag-graubunden",
-        "fr": "cad-zeichner-m-w-d-grischa-personal-ag-graubunden"
+        "fr": "cao-train-h-f-d-grischa-personal-ag-graubunden"
       },
       "company": "Grischa Personal AG",
       "companyKey": "grischapersonal",
@@ -56,16 +56,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "cad-zeichner-m-w-d-graubunden-grischapersonal-ch"
+          "cad-zeichner-m-w-d-graubunden-grischapersonal-ch",
+          "cad-zeichner-m-w-d-grischa-personal-ag-graubunden"
         ],
         "en": [
           "cad-zeichner-m-w-d-graubunden-grischapersonal-ch"
         ],
         "fr": [
-          "cad-zeichner-m-w-d-graubunden-grischapersonal-ch"
+          "cad-zeichner-m-w-d-graubunden-grischapersonal-ch",
+          "cad-zeichner-m-w-d-grischa-personal-ag-graubunden"
+        ],
+        "de": [
+          "cad-zeichner-m-w-d-grischa-personal-ag-graubunden"
         ]
       },
       "previousSlugs": [
+        "cad-zeichner-m-w-d-grischa-personal-ag-graubunden",
         "cad-zeichner-m-w-d-graubunden-grischapersonal-ch"
       ],
       "salaryMin": 65000,
@@ -3481,7 +3487,8 @@
         ],
         "de": [
           "cad-zeichner-m-w-d-graubunden-grischapersonal-ch",
-          "cad-zeichner-m-w-d-grischa-personal-ag-graubunden"
+          "cad-zeichner-m-w-d-grischa-personal-ag-graubunden",
+          "cad-zeichner-m-w-d-grischa-personal-ag-graubunden-p6yr8z"
         ],
         "fr": [
           "cad-zeichner-m-w-d-grischa-personal-ag-graubunden",

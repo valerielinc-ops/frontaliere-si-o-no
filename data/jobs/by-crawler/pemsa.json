@@ -42,9 +42,9 @@
       },
       "slugByLocale": {
         "it": "giardiniere-afc-pemsa-lugano",
-        "en": "giardiniere-afc-pemsa-lugano",
+        "en": "afc-gardens-pemsa-lugano",
         "de": "giardiniere-afc-pemsa-lugano",
-        "fr": "giardiniere-afc-pemsa-lugano"
+        "fr": "jardins-afc-pemsa-lugano"
       },
       "id": "pemsa-844a9e9a39e2",
       "salaryMin": 65500,
@@ -67,7 +67,15 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-23T23:48:15.835Z"
+      "firstSeenAt": "2026-09-23T23:48:15.835Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "giardiniere-afc-pemsa-lugano"
+        ],
+        "fr": [
+          "giardiniere-afc-pemsa-lugano"
+        ]
+      }
     },
     {
       "title": "Aiuto Giardiniere",
@@ -108,9 +116,9 @@
       },
       "slugByLocale": {
         "it": "aiuto-giardiniere-pemsa-lugano",
-        "en": "aiuto-giardiniere-pemsa-lugano",
-        "de": "aiuto-giardiniere-pemsa-lugano",
-        "fr": "aiuto-giardiniere-pemsa-lugano"
+        "en": "help-gardens-pemsa-lugano",
+        "de": "helfen-sie-garten-pemsa-lugano",
+        "fr": "aider-les-jardins-pemsa-lugano"
       },
       "id": "pemsa-caa2f9fc8f86",
       "salaryMin": 65500,
@@ -133,7 +141,18 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T21:12:40.536Z"
+      "firstSeenAt": "2026-12-24T21:12:40.536Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "aiuto-giardiniere-pemsa-lugano"
+        ],
+        "de": [
+          "aiuto-giardiniere-pemsa-lugano"
+        ],
+        "fr": [
+          "aiuto-giardiniere-pemsa-lugano"
+        ]
+      }
     },
     {
       "title": "Installatore/montatore di elettrodomestici",
@@ -174,9 +193,9 @@
       },
       "slugByLocale": {
         "it": "installatore-montatore-di-elettrodomestici-pemsa-lugano",
-        "en": "installatore-montatore-di-elettrodomestici-pemsa-lugano",
-        "de": "installatore-montatore-di-elettrodomestici-pemsa-lugano",
-        "fr": "installatore-montatore-di-elettrodomestici-pemsa-lugano"
+        "en": "installer-mounter-of-household-appliances-pemsa-lugano",
+        "de": "einbau-montage-von-haushaltsgeraten-pemsa-lugano",
+        "fr": "installateur-montoir-d-appareils-menagers-pemsa-lugano"
       },
       "id": "pemsa-cc80eb57353d",
       "salaryMin": 56000,
@@ -199,7 +218,18 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T21:12:40.536Z"
+      "firstSeenAt": "2026-12-24T21:12:40.536Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-montatore-di-elettrodomestici-pemsa-lugano"
+        ],
+        "de": [
+          "installatore-montatore-di-elettrodomestici-pemsa-lugano"
+        ],
+        "fr": [
+          "installatore-montatore-di-elettrodomestici-pemsa-lugano"
+        ]
+      }
     },
     {
       "title": "IDRAULICO",
@@ -240,9 +270,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-pemsa-bironico",
-        "en": "idraulico-pemsa-bironico",
-        "de": "idraulico-pemsa-bironico",
-        "fr": "idraulico-pemsa-bironico"
+        "en": "idraulation-pemsa-bironico",
+        "de": "idraulierung-pemsa-bironico",
+        "fr": "l-idraulation-pemsa-bironico"
       },
       "id": "pemsa-db93048731e1",
       "salaryMin": 56000,
@@ -265,7 +295,18 @@
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T21:12:40.536Z"
+      "firstSeenAt": "2026-12-24T21:12:40.536Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-pemsa-bironico"
+        ],
+        "de": [
+          "idraulico-pemsa-bironico"
+        ],
+        "fr": [
+          "idraulico-pemsa-bironico"
+        ]
+      }
     },
     {
       "title": "Installatore elettrico specializzato nella posa di canaline per cavi",
@@ -2794,7 +2835,7 @@
     },
     {
       "title": "TECNICO ELETTRONICO",
-      "slug": "tecnico-elettronico-pemsa-s-antonino",
+      "slug": "tecnico-elettronico-pemsa-s",
       "url": "https://www.pemsa.ch/it/job/tecnico-elettronico-2710680/",
       "applyUrl": "https://www.pemsa.ch/it/job/tecnico-elettronico-2710680/",
       "company": "PEMSA",
@@ -2830,7 +2871,7 @@
         "fr": "Industrie - Électronique\nTECHNIQUE ÉLECTRIQUE\nContrat à temps plein Interne à temps fixe\nCandidat\nPostulez à ce poste\nTECHNIQUE ÉLECTRIQUE\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous avons vu des centaines d'entreprises dans les domaines techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour la position de TECHNIQUE ÉLECTRIQUE\nMission :\n- Le mariage d'un mois, par agence, avec possibilité de prolongation.\n- Conception de cartes et câbles électroniques.\n- Création de bases de composants séparés.\nProfil :\n- Formation électronique ou électromécanique.\n- Connaissance approfondie du logiciel Altium pour la définition des câbles et des circuits imprimés.\n- Connaissance des pneumatiques.\n- Licence B – Automunito.\n- Disponibilité immédiate.\nVotre personne-ressource:\nVotre contact pour cet emplacement est Maximilian. Avec plus de 15 ans d'expérience de recrutement, vous pourrez accompagner, conseiller et répondre à toutes vos questions sur l'emplacement. Ce travail n'est pas exactement ce qu'il cherche, mais tu aimes nos valeurs ? N'hésitez pas à nous envoyer votre candidature spontanée!\nLieu de travail\nS. Antonino\nType de travail\nTemps plein - Contrat à temps fixe - Interinale"
       },
       "slugByLocale": {
-        "it": "tecnico-elettronico-pemsa-s-antonino",
+        "it": "tecnico-elettronico-pemsa-s",
         "en": "technician-elettronico-pemsa-s",
         "de": "techniker-elettronico-pemsa-s",
         "fr": "technicien-elettronico-pemsa-s"
@@ -2871,7 +2912,7 @@
           "tecnico-elettronico-pemsa-s"
         ],
         "it": [
-          "tecnico-elettronico-pemsa-s"
+          "tecnico-elettronico-pemsa-s-antonino"
         ]
       },
       "previousSlugs": [
@@ -17472,19 +17513,22 @@
           "idraulation-pemsa-mendrisio",
           "hydraulic-pemsa-mendrisio",
           "idraulico-pemsa-mendrisio-20624f97e1",
-          "idraulico-pemsa-mendrisio"
+          "idraulico-pemsa-mendrisio",
+          "idraulico-pemsa-mendrisio-5mjlsh"
         ],
         "de": [
           "idraulierung-pemsa-mendrisio",
           "hydraulik-pemsa-mendrisio",
           "idraulico-pemsa-mendrisio-20624f97e1",
-          "idraulico-pemsa-mendrisio"
+          "idraulico-pemsa-mendrisio",
+          "idraulico-pemsa-mendrisio-5mjlsh"
         ],
         "fr": [
           "l-idraulation-pemsa-mendrisio",
           "hydraulique-pemsa-mendrisio",
           "idraulico-pemsa-mendrisio-20624f97e1",
-          "idraulico-pemsa-mendrisio"
+          "idraulico-pemsa-mendrisio",
+          "idraulico-pemsa-mendrisio-5mjlsh"
         ]
       }
     },

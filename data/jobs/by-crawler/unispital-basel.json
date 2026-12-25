@@ -10581,12 +10581,12 @@
     },
     {
       "id": "unispital-basel-9a7d9c050dd5",
-      "slug": "system-engineer-netzwerk-unispital-basel-ch",
+      "slug": "system-engineer-rete-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "system-engineer-netzwerk-unispital-basel-ch",
-        "it": "system-engineer-netzwerk-unispital-basel-ch",
-        "en": "system-engineer-netzwerk-unispital-basel-ch",
-        "fr": "system-engineer-netzwerk-unispital-basel-ch"
+        "it": "system-engineer-rete-universitatsspital-basel-basel",
+        "en": "system-engineer-network-universitatsspital-basel-basel",
+        "fr": "ingenieur-systeme-reseau-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -10648,16 +10648,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:03:26.348Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:03:26.348Z"
+      "firstSeenAt": "2026-12-24T21:03:26.348Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "system-engineer-netzwerk-unispital-basel-ch"
+        ],
+        "en": [
+          "system-engineer-netzwerk-unispital-basel-ch"
+        ],
+        "fr": [
+          "system-engineer-netzwerk-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-2f2476d5d336",
-      "slug": "oberarztin-oberarzt-pneumologie-unispital-basel-ch",
+      "slug": "medico-senior-pneumologia-medico-senior-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-pneumologie-unispital-basel-ch",
-        "it": "oberarztin-oberarzt-pneumologie-unispital-basel-ch",
-        "en": "oberarztin-oberarzt-pneumologie-unispital-basel-ch",
-        "fr": "oberarztin-oberarzt-pneumologie-unispital-basel-ch"
+        "it": "medico-senior-pneumologia-medico-senior-universitatsspital-basel-basel",
+        "en": "senior-physician-senior-physician-pneumology-universitatsspital-basel-basel",
+        "fr": "pneumologie-du-medecin-ou-du-medecin-principal-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -10719,16 +10730,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:03:26.346Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:03:26.346Z"
+      "firstSeenAt": "2026-12-24T21:03:26.346Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-pneumologie-unispital-basel-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-pneumologie-unispital-basel-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-pneumologie-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-ecd31b5a4021",
-      "slug": "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel",
+      "slug": "analista-biomedico-a-hf-patologia-molecolare-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch",
-        "it": "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel",
-        "en": "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel",
-        "fr": "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel"
+        "it": "analista-biomedico-a-hf-patologia-molecolare-universitatsspital-basel-basel",
+        "en": "biomedical-analyst-hf-molecular-pathology-universitatsspital-basel-basel",
+        "fr": "analyste-biomedical-e-es-pathologie-moleculaire-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -10775,16 +10797,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch"
+          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch",
+          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel"
         ],
         "en": [
-          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch"
+          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch",
+          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel"
         ],
         "fr": [
-          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch"
+          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch",
+          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel"
+        ],
+        "de": [
+          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel"
         ]
       },
       "previousSlugs": [
+        "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel",
         "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch"
       ],
       "salaryMin": 87500,
@@ -10808,12 +10837,12 @@
     },
     {
       "id": "unispital-basel-15a3d4d9831f",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch",
+      "slug": "dipl-specialista-infermieristico-specialista-in-allattamento-chirurgia-clinica-diurna-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch",
-        "it": "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch",
-        "en": "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch"
+        "it": "dipl-specialista-infermieristico-specialista-in-allattamento-chirurgia-clinica-diurna-universitatsspital-basel-basel",
+        "en": "dipl-nursing-specialist-nursing-specialist-day-clinic-surgery-universitatsspital-basel-basel",
+        "fr": "dipl-specialiste-des-soins-infirmiers-specialiste-des-soins-infirmiers-chirurgie-clinique-de-jour-universitatsspital"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -10875,7 +10904,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:03:26.342Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:03:26.342Z"
+      "firstSeenAt": "2026-12-24T21:03:26.342Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch"
+        ]
+      }
     },
     {
       "id": "unispital-basel-4b0354cedf86",

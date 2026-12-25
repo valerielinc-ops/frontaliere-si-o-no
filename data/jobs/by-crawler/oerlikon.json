@@ -10,7 +10,7 @@
         "en": "sr-global-process-owner-controlling-and-fp-a-oerlikon-ch",
         "it": "sr-global-process-owner-controlling-and-fp-a-oerlikon-ch",
         "de": "sr-global-process-owner-controlling-and-fp-a-oerlikon-ch",
-        "fr": "sr-global-process-owner-controlling-and-fp-a-oerlikon-ch"
+        "fr": "controle-des-proprietaires-de-processus-mondiaux-et-fp-a-oerlikon-pfaffikon-sz"
       },
       "company": "Oerlikon",
       "companyKey": "oerlikon",
@@ -72,7 +72,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:13:55.398Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:13:55.398Z"
+      "firstSeenAt": "2026-12-24T21:13:55.398Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "sr-global-process-owner-controlling-and-fp-a-oerlikon-ch"
+        ]
+      }
     },
     {
       "id": "oerlikon-543e7e2fa77a",
@@ -81,7 +86,7 @@
         "en": "sr-global-process-owner-finance-accounting-tax-operations-oerlikon-ch",
         "it": "sr-global-process-owner-finance-accounting-tax-operations-oerlikon-ch",
         "de": "sr-global-process-owner-finance-accounting-tax-operations-oerlikon-ch",
-        "fr": "sr-global-process-owner-finance-accounting-tax-operations-oerlikon-ch"
+        "fr": "sr-processus-global-proprietaire-finances-comptabilite-et-operations-fiscales-oerlikon-pfaffikon-sz"
       },
       "company": "Oerlikon",
       "companyKey": "oerlikon",
@@ -143,7 +148,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:13:55.002Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:13:55.002Z"
+      "firstSeenAt": "2026-12-24T21:13:55.002Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "sr-global-process-owner-finance-accounting-tax-operations-oerlikon-ch"
+        ]
+      }
     },
     {
       "id": "oerlikon-e86e534f7ba6",

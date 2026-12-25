@@ -2926,12 +2926,12 @@
     },
     {
       "id": "novartis-dc01d8ebd23c",
-      "slug": "analytical-project-leader-senior-expert-s-t-novartis-ch",
+      "slug": "leader-del-progetto-analitico-senior-expert-s-t-novartis-basel-city",
       "slugByLocale": {
         "en": "analytical-project-leader-senior-expert-s-t-novartis-ch",
-        "it": "analytical-project-leader-senior-expert-s-t-novartis-ch",
-        "de": "analytical-project-leader-senior-expert-s-t-novartis-ch",
-        "fr": "analytical-project-leader-senior-expert-s-t-novartis-ch"
+        "it": "leader-del-progetto-analitico-senior-expert-s-t-novartis-basel-city",
+        "de": "analytischer-projektleiter-senior-expert-s-t-novartis-basel-city",
+        "fr": "chef-de-projet-analytique-s-t-expert-principal-novartis-basel-city"
       },
       "company": "Novartis",
       "companyKey": "novartis",
@@ -2993,7 +2993,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:38:32.436Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:38:32.436Z"
+      "firstSeenAt": "2026-12-24T21:38:32.436Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "analytical-project-leader-senior-expert-s-t-novartis-ch"
+        ],
+        "de": [
+          "analytical-project-leader-senior-expert-s-t-novartis-ch"
+        ],
+        "fr": [
+          "analytical-project-leader-senior-expert-s-t-novartis-ch"
+        ]
+      }
     }
   ]
 }

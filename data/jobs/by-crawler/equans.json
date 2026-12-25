@@ -10782,10 +10782,10 @@
     },
     {
       "id": "equans-13fd0bb71f08",
-      "slug": "projektingenieur-in-verfahrenstechnik-equans-basel",
+      "slug": "ingegnere-di-progetto-ingegneria-di-processo-equans-switzerland-basel",
       "slugByLocale": {
         "de": "projektingenieur-in-verfahrenstechnik-equans-basel",
-        "it": "projektingenieur-in-verfahrenstechnik-equans-basel",
+        "it": "ingegnere-di-progetto-ingegneria-di-processo-equans-switzerland-basel",
         "en": "projektingenieur-in-verfahrenstechnik-equans-basel",
         "fr": "projektingenieur-in-verfahrenstechnik-equans-basel"
       },
@@ -10849,14 +10849,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:13:27.183Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:13:27.183Z"
+      "firstSeenAt": "2026-12-24T21:13:27.183Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projektingenieur-in-verfahrenstechnik-equans-basel"
+        ]
+      }
     },
     {
       "id": "equans-ddb577fe87c9",
-      "slug": "software-automation-engineer-equans-olten",
+      "slug": "software-automation-ingegnere-equans-switzerland-olten",
       "slugByLocale": {
         "de": "software-automation-engineer-equans-olten",
-        "it": "software-automation-engineer-equans-olten",
+        "it": "software-automation-ingegnere-equans-switzerland-olten",
         "en": "software-automation-engineer-equans-olten",
         "fr": "software-automation-engineer-equans-olten"
       },
@@ -10932,7 +10937,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T21:13:27.181Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:13:27.181Z"
+      "firstSeenAt": "2026-12-24T21:13:27.181Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "software-automation-engineer-equans-olten"
+        ]
+      }
     },
     {
       "id": "equans-1d85cd55c8dd",

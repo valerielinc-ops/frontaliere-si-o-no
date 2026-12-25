@@ -7186,12 +7186,12 @@
     },
     {
       "id": "szb-chb-0e129acad914",
-      "slug": "pflegefachfrau-pflegefachmann-palliative-care-60-palliativ-konsiliardienst-spitalintern",
+      "slug": "infermiera-care-professional-palliative-care-60-consulenza-palliativa-in-ospedale-pkd-spitalzentrum-biel-centre",
       "slugByLocale": {
         "de": "pflegefachfrau-pflegefachmann-palliative-care-60-palliativ-konsiliardienst-spitalintern",
-        "it": "pflegefachfrau-pflegefachmann-palliative-care-60-palliativ-konsiliardienst-spitalintern",
-        "en": "pflegefachfrau-pflegefachmann-palliative-care-60-palliativ-konsiliardienst-spitalintern",
-        "fr": "pflegefachfrau-pflegefachmann-palliative-care-60-palliativ-konsiliardienst-spitalintern"
+        "it": "infermiera-care-professional-palliative-care-60-consulenza-palliativa-in-ospedale-pkd-spitalzentrum-biel-centre",
+        "en": "nurse-care-professional-palliative-care-60-palliative-consultancy-service-in-hospital-pkd-spitalzentrum-biel-centre",
+        "fr": "soins-palliatifs-pour-les-infirmieres-et-les-soignants-60-services-de-consultation-en-soins-palliatifs-a-l-hopital"
       },
       "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
       "companyKey": "szb-chb",
@@ -7254,7 +7254,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:22:21.455Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:22:21.455Z"
+      "firstSeenAt": "2026-12-24T22:22:21.455Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachfrau-pflegefachmann-palliative-care-60-palliativ-konsiliardienst-spitalintern"
+        ],
+        "en": [
+          "pflegefachfrau-pflegefachmann-palliative-care-60-palliativ-konsiliardienst-spitalintern"
+        ],
+        "fr": [
+          "pflegefachfrau-pflegefachmann-palliative-care-60-palliativ-konsiliardienst-spitalintern"
+        ]
+      }
     },
     {
       "id": "szb-chb-5c2c06bab8b5",

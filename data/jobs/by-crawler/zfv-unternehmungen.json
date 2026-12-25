@@ -3718,12 +3718,12 @@
     },
     {
       "id": "zfv-unternehmungen-e1e46b34e378",
-      "slug": "kuchenchef-in-zfv-unternehmungen-bern",
+      "slug": "capo-chef-zfv-unternehmungen-bern",
       "slugByLocale": {
         "de": "kuchenchef-in-zfv-unternehmungen-bern",
-        "it": "kuchenchef-in-zfv-unternehmungen-bern",
-        "en": "kuchenchef-in-zfv-unternehmungen-bern",
-        "fr": "kuchenchef-in-zfv-unternehmungen-bern"
+        "it": "capo-chef-zfv-unternehmungen-bern",
+        "en": "head-chef-zfv-unternehmungen-bern",
+        "fr": "chef-chef-zfv-unternehmungen-bern"
       },
       "company": "ZFV-Unternehmungen",
       "companyKey": "zfv-unternehmungen",
@@ -3785,7 +3785,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T21:38:55.248Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:38:55.248Z"
+      "firstSeenAt": "2026-12-24T21:38:55.248Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kuchenchef-in-zfv-unternehmungen-bern"
+        ],
+        "en": [
+          "kuchenchef-in-zfv-unternehmungen-bern"
+        ],
+        "fr": [
+          "kuchenchef-in-zfv-unternehmungen-bern"
+        ]
+      }
     },
     {
       "id": "zfv-unternehmungen-3e1ea3ca94f0",

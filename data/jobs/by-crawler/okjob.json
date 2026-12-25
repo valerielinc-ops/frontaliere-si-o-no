@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "okjob-113435c0d76a",
-      "slug": "paysagiste-h-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0",
+      "slug": "paesaggio-m-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0",
       "slugByLocale": {
         "fr": "paysagiste-h-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0",
-        "it": "paysagiste-h-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0",
-        "en": "paysagiste-h-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0",
-        "de": "paysagiste-h-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0"
+        "it": "paesaggio-m-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0",
+        "en": "landscaper-m-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0",
+        "de": "landschaftsbildner-m-w-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0"
       },
       "slugDisambiguator": "113435c0",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -73,16 +73,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:42:17.418Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:42:17.418Z"
+      "firstSeenAt": "2026-12-24T21:42:17.418Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "paysagiste-h-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0"
+        ],
+        "en": [
+          "paysagiste-h-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0"
+        ],
+        "de": [
+          "paysagiste-h-f-ok-job-sa-succursale-di-mendrisio-1700-fribourg-113435c0"
+        ]
+      }
     },
     {
       "id": "okjob-98d39efb78ce",
-      "slug": "machiniste-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb",
+      "slug": "macchinista-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb",
       "slugByLocale": {
         "fr": "machiniste-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb",
-        "it": "machiniste-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb",
-        "en": "machiniste-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb",
-        "de": "machiniste-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb"
+        "it": "macchinista-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb",
+        "en": "machinist-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb",
+        "de": "maschinist-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb"
       },
       "slugDisambiguator": "98d39efb",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -145,7 +156,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:42:17.417Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:42:17.417Z"
+      "firstSeenAt": "2026-12-24T21:42:17.417Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machiniste-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb"
+        ],
+        "en": [
+          "machiniste-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb"
+        ],
+        "de": [
+          "machiniste-m2-ok-job-sa-succursale-di-mendrisio-1700-fribourg-98d39efb"
+        ]
+      }
     },
     {
       "id": "okjob-7d562cc021ac",
@@ -154,7 +176,7 @@
         "fr": "chauffeur-pl-bom-adr-ok-job-sa-succursale-di-mendrisio-1201-geneve-7d562cc0",
         "it": "chauffeur-pl-bom-adr-ok-job-sa-succursale-di-mendrisio-1201-geneve-7d562cc0",
         "en": "chauffeur-pl-bom-adr-ok-job-sa-succursale-di-mendrisio-1201-geneve-7d562cc0",
-        "de": "chauffeur-pl-bom-adr-ok-job-sa-succursale-di-mendrisio-1201-geneve-7d562cc0"
+        "de": "hauptbuchstabe-pl-adr-ok-job-sa-succursale-di-mendrisio-1201-geneve-7d562cc0"
       },
       "slugDisambiguator": "7d562cc0",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -217,7 +239,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:42:17.417Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:42:17.417Z"
+      "firstSeenAt": "2026-12-24T21:42:17.417Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "chauffeur-pl-bom-adr-ok-job-sa-succursale-di-mendrisio-1201-geneve-7d562cc0"
+        ]
+      }
     },
     {
       "id": "okjob-25cb2722810b",

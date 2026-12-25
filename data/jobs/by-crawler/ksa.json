@@ -4075,7 +4075,7 @@
         "it": "med-assistente-pratico-kantonsspital-aarau-ksa-aarau",
         "en": "med-practical-assistant-kantonsspital-aarau-ksa-aarau",
         "de": "med-praxisassistent-in-ksa-ch",
-        "fr": "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlty"
+        "fr": "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -4121,7 +4121,8 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
         "med-praxisassistent-in-ksa-ch",
-        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlty"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4134,7 +4135,7 @@
         ],
         "fr": [
           "med-praxisassistent-in-ksa-ch",
-          "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+          "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlty"
         ]
       },
       "firstSeenAt": "2026-08-07T01:20:17.707Z",
@@ -4845,7 +4846,7 @@
         "it": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
         "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
         "de": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
+        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -4910,7 +4911,7 @@
         ],
         "fr": [
           "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
         ],
         "en": [
           "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
@@ -9527,12 +9528,12 @@
     },
     {
       "id": "ksa-9b02e059e86c",
-      "slug": "fachfrau-fachmann-gesundheit-ksa-ch-2",
+      "slug": "salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-ksa-ch",
-        "it": "fachfrau-fachmann-gesundheit-ksa-ch-2",
-        "en": "fachfrau-fachmann-gesundheit-ksa-ch-2",
-        "fr": "fachfrau-fachmann-gesundheit-ksa-ch-2"
+        "it": "salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+        "en": "professional-health-kantonsspital-aarau-ksa-aarau-491121",
+        "fr": "sante-professionnelle-kantonsspital-aarau-ksa-aarau-491121"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -9595,7 +9596,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:57:57.473Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-16T23:40:43.624Z"
+      "firstSeenAt": "2026-09-16T23:40:43.624Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-ksa-ch-2"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-ksa-ch-2"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-ksa-ch-2"
+        ],
+        "de": [
+          "fachfrau-fachmann-gesundheit-ksa-ch-2"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-ksa-ch-2"
+      ]
     },
     {
       "id": "ksa-e545ce0b5241",

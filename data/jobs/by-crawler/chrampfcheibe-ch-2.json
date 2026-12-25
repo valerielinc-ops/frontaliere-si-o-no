@@ -38421,7 +38421,7 @@
       "slugByLocale": {
         "de": "zimmermann-zimmerin-efz-obwalden-chrampfcheibe-ch-2-ch",
         "it": "zimmermann-zimmerin-efz-obwalden-chrampfcheibe-ch-2-ch",
-        "en": "zimmermann-zimmerin-efz-obwalden-chrampfcheibe-ch-2-ch",
+        "en": "carpenter-efz-chrampfcheibe-dommen-nadig-ag-obwalden",
         "fr": "zimmermann-zimmerin-efz-obwalden-chrampfcheibe-ch-2-ch"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
@@ -38484,7 +38484,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.760Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.760Z"
+      "firstSeenAt": "2026-12-24T21:30:39.760Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "zimmermann-zimmerin-efz-obwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-777f8aaadd16",
@@ -38492,7 +38497,7 @@
       "slugByLocale": {
         "de": "zimmermann-zimmerin-efz-uri-chrampfcheibe-ch-2-ch",
         "it": "zimmermann-zimmerin-efz-uri-chrampfcheibe-ch-2-ch",
-        "en": "zimmermann-zimmerin-efz-uri-chrampfcheibe-ch-2-ch",
+        "en": "carpenter-efz-chrampfcheibe-dommen-nadig-ag-uri",
         "fr": "zimmermann-zimmerin-efz-uri-chrampfcheibe-ch-2-ch"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
@@ -38555,16 +38560,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.754Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.754Z"
+      "firstSeenAt": "2026-12-24T21:30:39.754Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "zimmermann-zimmerin-efz-uri-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-42a77ec3cffe",
-      "slug": "zimmermann-zimmerin-angelernt-hochdorf-chrampfcheibe-ch-2-ch",
+      "slug": "carpentiere-carpentiera-semiqualificato-a-chrampfcheibe-dommen-nadig-ag-hochdorf",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-angelernt-hochdorf-chrampfcheibe-ch-2-ch",
-        "it": "zimmermann-zimmerin-angelernt-hochdorf-chrampfcheibe-ch-2-ch",
-        "en": "zimmermann-zimmerin-angelernt-hochdorf-chrampfcheibe-ch-2-ch",
-        "fr": "zimmermann-zimmerin-angelernt-hochdorf-chrampfcheibe-ch-2-ch"
+        "it": "carpentiere-carpentiera-semiqualificato-a-chrampfcheibe-dommen-nadig-ag-hochdorf",
+        "en": "semi-skilled-carpenter-chrampfcheibe-dommen-nadig-ag-hochdorf",
+        "fr": "charpentier-charpentiere-semi-qualifie-e-chrampfcheibe-dommen-nadig-ag-hochdorf"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -38612,18 +38622,19 @@
       },
       "previousSlugs": [
         "falegname-semi-qualificato-chrampfcheibe-dommen-nadig-ag-hochdorf",
-        "semi-skilled-carpenter-chrampfcheibe-dommen-nadig-ag-hochdorf",
         "charpentier-semi-qualifie-chrampfcheibe-dommen-nadig-ag-hochdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "falegname-semi-qualificato-chrampfcheibe-dommen-nadig-ag-hochdorf"
+          "falegname-semi-qualificato-chrampfcheibe-dommen-nadig-ag-hochdorf",
+          "zimmermann-zimmerin-angelernt-hochdorf-chrampfcheibe-ch-2-ch"
         ],
         "en": [
-          "semi-skilled-carpenter-chrampfcheibe-dommen-nadig-ag-hochdorf"
+          "zimmermann-zimmerin-angelernt-hochdorf-chrampfcheibe-ch-2-ch"
         ],
         "fr": [
-          "charpentier-semi-qualifie-chrampfcheibe-dommen-nadig-ag-hochdorf"
+          "charpentier-semi-qualifie-chrampfcheibe-dommen-nadig-ag-hochdorf",
+          "zimmermann-zimmerin-angelernt-hochdorf-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -38646,12 +38657,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-917bd85f0b86",
-      "slug": "spengler-in-angelernt-nidwalden-chrampfcheibe-ch-2-ch",
+      "slug": "lattaio-semi-qualificato-chrampfcheibe-dommen-nadig-ag-nidwalden",
       "slugByLocale": {
         "de": "spengler-in-angelernt-nidwalden-chrampfcheibe-ch-2-ch",
-        "it": "spengler-in-angelernt-nidwalden-chrampfcheibe-ch-2-ch",
-        "en": "spengler-in-angelernt-nidwalden-chrampfcheibe-ch-2-ch",
-        "fr": "spengler-in-angelernt-nidwalden-chrampfcheibe-ch-2-ch"
+        "it": "lattaio-semi-qualificato-chrampfcheibe-dommen-nadig-ag-nidwalden",
+        "en": "semi-skilled-tinsmith-chrampfcheibe-dommen-nadig-ag-nidwalden",
+        "fr": "etain-semi-qualifie-chrampfcheibe-dommen-nadig-ag-nidwalden"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -38713,16 +38724,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.742Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.742Z"
+      "firstSeenAt": "2026-12-24T21:30:39.742Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spengler-in-angelernt-nidwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "spengler-in-angelernt-nidwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "spengler-in-angelernt-nidwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-2907e174e06d",
-      "slug": "sicherheitsangestellte-r-chrampfcheibe-dommen-nadig-ag-luzern",
+      "slug": "lavoratori-di-sicurezza-r-chrampfcheibe-dommen-nadig-ag-zentralschweiz",
       "slugByLocale": {
         "de": "sicherheitsangestellte-r-zentralschweiz-chrampfcheibe-ch-2-ch",
-        "it": "sicherheitsangestellte-r-chrampfcheibe-dommen-nadig-ag-luzern",
-        "en": "sicherheitsangestellte-r-chrampfcheibe-dommen-nadig-ag-luzern",
-        "fr": "sicherheitsangestellte-r-chrampfcheibe-dommen-nadig-ag-luzern"
+        "it": "lavoratori-di-sicurezza-r-chrampfcheibe-dommen-nadig-ag-zentralschweiz",
+        "en": "security-workers-r-chrampfcheibe-dommen-nadig-ag-zentralschweiz",
+        "fr": "agents-de-securite-r-chrampfcheibe-dommen-nadig-ag-zentralschweiz"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -38770,16 +38792,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "sicherheitsangestellte-r-zentralschweiz-chrampfcheibe-ch-2-ch"
+          "sicherheitsangestellte-r-zentralschweiz-chrampfcheibe-ch-2-ch",
+          "sicherheitsangestellte-r-chrampfcheibe-dommen-nadig-ag-luzern"
         ],
         "en": [
-          "sicherheitsangestellte-r-zentralschweiz-chrampfcheibe-ch-2-ch"
+          "sicherheitsangestellte-r-zentralschweiz-chrampfcheibe-ch-2-ch",
+          "sicherheitsangestellte-r-chrampfcheibe-dommen-nadig-ag-luzern"
         ],
         "fr": [
-          "sicherheitsangestellte-r-zentralschweiz-chrampfcheibe-ch-2-ch"
+          "sicherheitsangestellte-r-zentralschweiz-chrampfcheibe-ch-2-ch",
+          "sicherheitsangestellte-r-chrampfcheibe-dommen-nadig-ag-luzern"
+        ],
+        "de": [
+          "sicherheitsangestellte-r-chrampfcheibe-dommen-nadig-ag-luzern"
         ]
       },
       "previousSlugs": [
+        "sicherheitsangestellte-r-chrampfcheibe-dommen-nadig-ag-luzern",
         "sicherheitsangestellte-r-zentralschweiz-chrampfcheibe-ch-2-ch"
       ],
       "salaryMin": 72000,
@@ -38802,12 +38831,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-9bd285b82dc2",
-      "slug": "sicherheitsmitarbeiter-in-verkehrs-e-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern",
+      "slug": "personale-di-sicurezza-servizio-al-traffico-ed-eventi-chrampfcheibe-dommen-nadig-ag-zentralschweiz",
       "slugByLocale": {
         "de": "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-zentralschweiz-chrampfcheibe-ch-2-ch",
-        "it": "sicherheitsmitarbeiter-in-verkehrs-e-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern",
-        "en": "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern",
-        "fr": "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern"
+        "it": "personale-di-sicurezza-servizio-al-traffico-ed-eventi-chrampfcheibe-dommen-nadig-ag-zentralschweiz",
+        "en": "safety-staff-traffic-and-event-service-chrampfcheibe-dommen-nadig-ag-zentralschweiz",
+        "fr": "personnel-de-securite-service-de-circulation-et-d-evenements-chrampfcheibe-dommen-nadig-ag-zentralschweiz"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -38855,17 +38884,27 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-zentralschweiz-chrampfcheibe-ch-2-ch"
+          "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-zentralschweiz-chrampfcheibe-ch-2-ch",
+          "sicherheitsmitarbeiter-in-verkehrs-e-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern"
         ],
         "en": [
-          "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-zentralschweiz-chrampfcheibe-ch-2-ch"
+          "sicherheitsmitarbeiter-in-verkehrs-e-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern",
+          "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-zentralschweiz-chrampfcheibe-ch-2-ch",
+          "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern"
         ],
         "fr": [
-          "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-zentralschweiz-chrampfcheibe-ch-2-ch"
+          "sicherheitsmitarbeiter-in-verkehrs-e-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern",
+          "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-zentralschweiz-chrampfcheibe-ch-2-ch",
+          "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern"
+        ],
+        "de": [
+          "sicherheitsmitarbeiter-in-verkehrs-e-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern"
         ]
       },
       "previousSlugs": [
-        "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-zentralschweiz-chrampfcheibe-ch-2-ch"
+        "sicherheitsmitarbeiter-in-verkehrs-e-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern",
+        "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-zentralschweiz-chrampfcheibe-ch-2-ch",
+        "sicherheitsmitarbeiter-in-verkehrs-und-anlassdienst-chrampfcheibe-dommen-nadig-ag-luzern"
       ],
       "salaryMin": 72000,
       "salaryMax": 107500,
@@ -38887,12 +38926,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-c13b58e298d7",
-      "slug": "servicemonteur-in-dachunterhalt-sins-chrampfcheibe-ch-2-ch",
+      "slug": "tecnico-a-di-assistenza-per-la-manutenzione-dei-tetti-chrampfcheibe-dommen-nadig-ag-sins",
       "slugByLocale": {
         "de": "servicemonteur-in-dachunterhalt-sins-chrampfcheibe-ch-2-ch",
-        "it": "servicemonteur-in-dachunterhalt-sins-chrampfcheibe-ch-2-ch",
-        "en": "servicemonteur-in-dachunterhalt-sins-chrampfcheibe-ch-2-ch",
-        "fr": "servicemonteur-in-dachunterhalt-sins-chrampfcheibe-ch-2-ch"
+        "it": "tecnico-a-di-assistenza-per-la-manutenzione-dei-tetti-chrampfcheibe-dommen-nadig-ag-sins",
+        "en": "service-technician-roof-maintenance-chrampfcheibe-dommen-nadig-ag-sins",
+        "fr": "technicien-technicienne-de-maintenance-pour-l-entretien-des-toitures-chrampfcheibe-dommen-nadig-ag-sins"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -38945,13 +38984,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "tecnico-di-manutenzione-del-tetto-chrampfcheibe-dommen-nadig-ag-sins"
+          "tecnico-di-manutenzione-del-tetto-chrampfcheibe-dommen-nadig-ag-sins",
+          "servicemonteur-in-dachunterhalt-sins-chrampfcheibe-ch-2-ch"
         ],
         "en": [
-          "roof-maintenance-service-technician-chrampfcheibe-dommen-nadig-ag-sins"
+          "roof-maintenance-service-technician-chrampfcheibe-dommen-nadig-ag-sins",
+          "servicemonteur-in-dachunterhalt-sins-chrampfcheibe-ch-2-ch"
         ],
         "fr": [
-          "technicien-de-maintenance-de-toiture-chrampfcheibe-dommen-nadig-ag-sins"
+          "technicien-de-maintenance-de-toiture-chrampfcheibe-dommen-nadig-ag-sins",
+          "servicemonteur-in-dachunterhalt-sins-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 70000,
@@ -38974,12 +39016,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-63caf66a2a7d",
-      "slug": "servicemonteur-in-dachunterhalt-nidwalden-chrampfcheibe-ch-2-ch",
+      "slug": "tecnico-a-di-assistenza-per-la-manutenzione-dei-tetti-chrampfcheibe-dommen-nadig-ag-nidwalden",
       "slugByLocale": {
         "de": "servicemonteur-in-dachunterhalt-nidwalden-chrampfcheibe-ch-2-ch",
-        "it": "servicemonteur-in-dachunterhalt-nidwalden-chrampfcheibe-ch-2-ch",
-        "en": "servicemonteur-in-dachunterhalt-nidwalden-chrampfcheibe-ch-2-ch",
-        "fr": "servicemonteur-in-dachunterhalt-nidwalden-chrampfcheibe-ch-2-ch"
+        "it": "tecnico-a-di-assistenza-per-la-manutenzione-dei-tetti-chrampfcheibe-dommen-nadig-ag-nidwalden",
+        "en": "service-technician-roof-maintenance-chrampfcheibe-dommen-nadig-ag-nidwalden",
+        "fr": "technicien-technicienne-de-maintenance-pour-l-entretien-des-toitures-chrampfcheibe-dommen-nadig-ag-nidwalden"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39041,16 +39083,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.737Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.737Z"
+      "firstSeenAt": "2026-12-24T21:30:39.737Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemonteur-in-dachunterhalt-nidwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "servicemonteur-in-dachunterhalt-nidwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "servicemonteur-in-dachunterhalt-nidwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-e8d29519543f",
-      "slug": "schreiner-in-efz-werkstatt-obwalden-chrampfcheibe-ch-2-ch",
+      "slug": "officina-carpenter-efz-chrampfcheibe-dommen-nadig-ag-obwalden",
       "slugByLocale": {
         "de": "schreiner-in-efz-werkstatt-obwalden-chrampfcheibe-ch-2-ch",
-        "it": "schreiner-in-efz-werkstatt-obwalden-chrampfcheibe-ch-2-ch",
-        "en": "schreiner-in-efz-werkstatt-obwalden-chrampfcheibe-ch-2-ch",
-        "fr": "schreiner-in-efz-werkstatt-obwalden-chrampfcheibe-ch-2-ch"
+        "it": "officina-carpenter-efz-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "en": "carpenter-efz-workshop-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "fr": "atelier-efz-de-menuisier-chrampfcheibe-dommen-nadig-ag-obwalden"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39112,16 +39165,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.731Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.731Z"
+      "firstSeenAt": "2026-12-24T21:30:39.731Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-in-efz-werkstatt-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "schreiner-in-efz-werkstatt-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "schreiner-in-efz-werkstatt-obwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-d6c902daf02a",
-      "slug": "schreiner-in-efz-montage-luzern-chrampfcheibe-ch-2-ch",
+      "slug": "falegname-a-afc-montaggio-chrampfcheibe-dommen-nadig-ag-luzern",
       "slugByLocale": {
         "de": "schreiner-in-efz-montage-luzern-chrampfcheibe-ch-2-ch",
-        "it": "schreiner-in-efz-montage-luzern-chrampfcheibe-ch-2-ch",
-        "en": "schreiner-in-efz-montage-luzern-chrampfcheibe-ch-2-ch",
-        "fr": "schreiner-in-efz-montage-luzern-chrampfcheibe-ch-2-ch"
+        "it": "falegname-a-afc-montaggio-chrampfcheibe-dommen-nadig-ag-luzern",
+        "en": "carpenter-efz-swiss-federal-vet-diploma-assembly-chrampfcheibe-dommen-nadig-ag-luzern",
+        "fr": "menuisier-menuisiere-cfc-montage-chrampfcheibe-dommen-nadig-ag-luzern"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39174,13 +39238,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assemblaggio-efz-per-carpentieri-chrampfcheibe-dommen-nadig-ag-luzern"
+          "assemblaggio-efz-per-carpentieri-chrampfcheibe-dommen-nadig-ag-luzern",
+          "schreiner-in-efz-montage-luzern-chrampfcheibe-ch-2-ch"
         ],
         "en": [
-          "carpenter-efz-assembly-chrampfcheibe-dommen-nadig-ag-luzern"
+          "carpenter-efz-assembly-chrampfcheibe-dommen-nadig-ag-luzern",
+          "schreiner-in-efz-montage-luzern-chrampfcheibe-ch-2-ch"
         ],
         "fr": [
-          "assemblage-efz-charpentier-chrampfcheibe-dommen-nadig-ag-luzern"
+          "assemblage-efz-charpentier-chrampfcheibe-dommen-nadig-ag-luzern",
+          "schreiner-in-efz-montage-luzern-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -39203,12 +39270,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-36d36d5ff2e2",
-      "slug": "schaler-uri-chrampfcheibe-ch-2-ch",
+      "slug": "conchiglie-chrampfcheibe-dommen-nadig-ag-uri",
       "slugByLocale": {
         "de": "schaler-uri-chrampfcheibe-ch-2-ch",
-        "it": "schaler-uri-chrampfcheibe-ch-2-ch",
-        "en": "schaler-uri-chrampfcheibe-ch-2-ch",
-        "fr": "schaler-uri-chrampfcheibe-ch-2-ch"
+        "it": "conchiglie-chrampfcheibe-dommen-nadig-ag-uri",
+        "en": "shells-chrampfcheibe-dommen-nadig-ag-uri",
+        "fr": "coques-chrampfcheibe-dommen-nadig-ag-uri"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39270,16 +39337,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.721Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.721Z"
+      "firstSeenAt": "2026-12-24T21:30:39.721Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schaler-uri-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "schaler-uri-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "schaler-uri-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-675491bd8860",
-      "slug": "sanitarinstallateur-in-efz-raum-sursee-chrampfcheibe-ch-2-ch",
+      "slug": "installatore-sanitario-efz-chrampfcheibe-dommen-nadig-ag-raum-sursee",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-efz-raum-sursee-chrampfcheibe-ch-2-ch",
-        "it": "sanitarinstallateur-in-efz-raum-sursee-chrampfcheibe-ch-2-ch",
-        "en": "sanitarinstallateur-in-efz-raum-sursee-chrampfcheibe-ch-2-ch",
-        "fr": "sanitarinstallateur-in-efz-raum-sursee-chrampfcheibe-ch-2-ch"
+        "it": "installatore-sanitario-efz-chrampfcheibe-dommen-nadig-ag-raum-sursee",
+        "en": "sanitary-installer-efz-chrampfcheibe-dommen-nadig-ag-raum-sursee",
+        "fr": "installateur-sanitaire-efz-chrampfcheibe-dommen-nadig-ag-raum-sursee"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39341,16 +39419,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.717Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.717Z"
+      "firstSeenAt": "2026-12-24T21:30:39.717Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitarinstallateur-in-efz-raum-sursee-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "sanitarinstallateur-in-efz-raum-sursee-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-efz-raum-sursee-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-f1ed6ec706e1",
-      "slug": "sanitar-servicemonteur-in-raum-zug-chrampfcheibe-ch-2-ch",
+      "slug": "tecnico-del-servizio-sanitario-chrampfcheibe-dommen-nadig-ag-raum-zug",
       "slugByLocale": {
         "de": "sanitar-servicemonteur-in-raum-zug-chrampfcheibe-ch-2-ch",
-        "it": "sanitar-servicemonteur-in-raum-zug-chrampfcheibe-ch-2-ch",
-        "en": "sanitar-servicemonteur-in-raum-zug-chrampfcheibe-ch-2-ch",
-        "fr": "sanitar-servicemonteur-in-raum-zug-chrampfcheibe-ch-2-ch"
+        "it": "tecnico-del-servizio-sanitario-chrampfcheibe-dommen-nadig-ag-raum-zug",
+        "en": "sanitary-service-technician-chrampfcheibe-dommen-nadig-ag-raum-zug",
+        "fr": "technicien-en-services-sanitaires-chrampfcheibe-dommen-nadig-ag-raum-zug"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39412,16 +39501,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.713Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.713Z"
+      "firstSeenAt": "2026-12-24T21:30:39.713Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitar-servicemonteur-in-raum-zug-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "sanitar-servicemonteur-in-raum-zug-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "sanitar-servicemonteur-in-raum-zug-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-b0119dcc4dd6",
-      "slug": "montage-elektriker-in-efz-luzern-chrampfcheibe-ch-2-ch",
+      "slug": "elettricista-di-montaggio-afc-chrampfcheibe-dommen-nadig-ag-luzern",
       "slugByLocale": {
         "de": "montage-elektriker-in-efz-luzern-chrampfcheibe-ch-2-ch",
-        "it": "montage-elektriker-in-efz-luzern-chrampfcheibe-ch-2-ch",
-        "en": "montage-elektriker-in-efz-luzern-chrampfcheibe-ch-2-ch",
-        "fr": "montage-elektriker-in-efz-luzern-chrampfcheibe-ch-2-ch"
+        "it": "elettricista-di-montaggio-afc-chrampfcheibe-dommen-nadig-ag-luzern",
+        "en": "efz-as-electricity-fitter-chrampfcheibe-dommen-nadig-ag-luzern",
+        "fr": "electricien-ne-de-montage-cfc-chrampfcheibe-dommen-nadig-ag-luzern"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39474,13 +39574,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elettricista-di-installazione-efz-chrampfcheibe-dommen-nadig-ag-luzern"
+          "elettricista-di-installazione-efz-chrampfcheibe-dommen-nadig-ag-luzern",
+          "montage-elektriker-in-efz-luzern-chrampfcheibe-ch-2-ch"
         ],
         "en": [
-          "installation-electrician-efz-chrampfcheibe-dommen-nadig-ag-luzern"
+          "installation-electrician-efz-chrampfcheibe-dommen-nadig-ag-luzern",
+          "montage-elektriker-in-efz-luzern-chrampfcheibe-ch-2-ch"
         ],
         "fr": [
-          "electricien-d-installation-efz-chrampfcheibe-dommen-nadig-ag-luzern"
+          "electricien-d-installation-efz-chrampfcheibe-dommen-nadig-ag-luzern",
+          "montage-elektriker-in-efz-luzern-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -39507,8 +39610,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-m-w-d-produktion-uri-chrampfcheibe-ch-2-ch",
         "it": "collaboratore-trice-m-w-d-produktion-chrampfcheibe-dommen-nadig-ag-uri",
-        "en": "mitarbeiter-m-w-d-produktion-uri-chrampfcheibe-ch-2-ch",
-        "fr": "mitarbeiter-m-w-d-produktion-uri-chrampfcheibe-ch-2-ch"
+        "en": "employees-m-f-d-production-chrampfcheibe-dommen-nadig-ag-uri",
+        "fr": "salaries-production-h-f-d-chrampfcheibe-dommen-nadig-ag-uri"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39557,6 +39660,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-produktion-uri-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "mitarbeiter-m-w-d-produktion-uri-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "mitarbeiter-m-w-d-produktion-uri-chrampfcheibe-ch-2-ch"
         ]
       },
       "previousSlugs": [
@@ -39582,12 +39691,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-95c19e76ded9",
-      "slug": "maurer-in-q-genio-civile-chrampfcheibe-dommen-nadig-ag-luzern",
+      "slug": "muratore-muratrice-q-ingegneria-civile-chrampfcheibe-dommen-nadig-ag-luzern",
       "slugByLocale": {
         "de": "maurer-in-q-tiefbau-luzern-chrampfcheibe-ch-2-ch",
-        "it": "maurer-in-q-genio-civile-chrampfcheibe-dommen-nadig-ag-luzern",
-        "en": "maurer-in-q-tiefbau-luzern-chrampfcheibe-ch-2-ch",
-        "fr": "maurer-in-q-tiefbau-luzern-chrampfcheibe-ch-2-ch"
+        "it": "muratore-muratrice-q-ingegneria-civile-chrampfcheibe-dommen-nadig-ag-luzern",
+        "en": "bricklayer-q-civil-engineering-chrampfcheibe-dommen-nadig-ag-luzern",
+        "fr": "macon-maconne-q-genie-civil-chrampfcheibe-dommen-nadig-ag-luzern"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39643,18 +39752,21 @@
       "previousSlugsByLocale": {
         "it": [
           "ingegneria-civile-mason-q-chrampfcheibe-dommen-nadig-ag-luzern",
-          "maurer-in-q-tiefbau-luzern-chrampfcheibe-ch-2-ch"
+          "maurer-in-q-tiefbau-luzern-chrampfcheibe-ch-2-ch",
+          "maurer-in-q-genio-civile-chrampfcheibe-dommen-nadig-ag-luzern"
         ],
         "en": [
           "maurer-in-q-genio-civile-chrampfcheibe-dommen-nadig-ag-luzern",
-          "mason-q-civil-engineering-chrampfcheibe-dommen-nadig-ag-luzern"
+          "mason-q-civil-engineering-chrampfcheibe-dommen-nadig-ag-luzern",
+          "maurer-in-q-tiefbau-luzern-chrampfcheibe-ch-2-ch"
         ],
         "de": [
           "maurer-in-q-genio-civile-chrampfcheibe-dommen-nadig-ag-luzern"
         ],
         "fr": [
           "maurer-in-q-genio-civile-chrampfcheibe-dommen-nadig-ag-luzern",
-          "mason-q-genie-civil-chrampfcheibe-dommen-nadig-ag-luzern"
+          "mason-q-genie-civil-chrampfcheibe-dommen-nadig-ag-luzern",
+          "maurer-in-q-tiefbau-luzern-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 72000,
@@ -39677,12 +39789,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-bf03b631e6fb",
-      "slug": "maler-in-efz-obwalden-chrampfcheibe-ch-2-ch",
+      "slug": "pittore-efz-chrampfcheibe-dommen-nadig-ag-obwalden",
       "slugByLocale": {
         "de": "maler-in-efz-obwalden-chrampfcheibe-ch-2-ch",
-        "it": "maler-in-efz-obwalden-chrampfcheibe-ch-2-ch",
-        "en": "maler-in-efz-obwalden-chrampfcheibe-ch-2-ch",
-        "fr": "maler-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        "it": "pittore-efz-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "en": "painter-efz-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "fr": "peintre-efz-chrampfcheibe-dommen-nadig-ag-obwalden"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39744,16 +39856,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.677Z"
+      "firstSeenAt": "2026-12-24T21:30:39.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "maler-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "maler-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-b90003f7fbbe",
-      "slug": "logistiker-in-cfc-chrampfcheibe-dommen-nadig-ag-wikon",
+      "slug": "operatore-operatrice-logistica-afc-chrampfcheibe-dommen-nadig-ag-wikon",
       "slugByLocale": {
         "de": "logistiker-in-efz-wikon-chrampfcheibe-ch-2-ch",
-        "it": "logistiker-in-cfc-chrampfcheibe-dommen-nadig-ag-wikon",
-        "en": "logistiker-in-efz-wikon-chrampfcheibe-ch-2-ch",
-        "fr": "logistiker-in-efz-wikon-chrampfcheibe-ch-2-ch"
+        "it": "operatore-operatrice-logistica-afc-chrampfcheibe-dommen-nadig-ag-wikon",
+        "en": "logistician-state-certified-chrampfcheibe-dommen-nadig-ag-wikon",
+        "fr": "logisticien-logisticienne-cfc-chrampfcheibe-dommen-nadig-ag-wikon"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39809,18 +39932,21 @@
       "previousSlugsByLocale": {
         "it": [
           "specialista-logistico-efz-chrampfcheibe-dommen-nadig-ag-wikon",
-          "logistiker-in-efz-wikon-chrampfcheibe-ch-2-ch"
+          "logistiker-in-efz-wikon-chrampfcheibe-ch-2-ch",
+          "logistiker-in-cfc-chrampfcheibe-dommen-nadig-ag-wikon"
         ],
         "en": [
           "logistiker-in-cfc-chrampfcheibe-dommen-nadig-ag-wikon",
-          "logistics-specialist-efz-chrampfcheibe-dommen-nadig-ag-wikon"
+          "logistics-specialist-efz-chrampfcheibe-dommen-nadig-ag-wikon",
+          "logistiker-in-efz-wikon-chrampfcheibe-ch-2-ch"
         ],
         "de": [
           "logistiker-in-cfc-chrampfcheibe-dommen-nadig-ag-wikon"
         ],
         "fr": [
           "logistiker-in-cfc-chrampfcheibe-dommen-nadig-ag-wikon",
-          "specialiste-logistique-efz-chrampfcheibe-dommen-nadig-ag-wikon"
+          "specialiste-logistique-efz-chrampfcheibe-dommen-nadig-ag-wikon",
+          "logistiker-in-efz-wikon-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 72000,
@@ -39843,12 +39969,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-550993e0c0e6",
-      "slug": "kundenmaler-in-service-maler-in-luzern-chrampfcheibe-ch-2-ch",
+      "slug": "imbianchino-a-per-clienti-imbianchino-a-di-servizio-chrampfcheibe-dommen-nadig-ag-luzern",
       "slugByLocale": {
         "de": "kundenmaler-in-service-maler-in-luzern-chrampfcheibe-ch-2-ch",
-        "it": "kundenmaler-in-service-maler-in-luzern-chrampfcheibe-ch-2-ch",
-        "en": "kundenmaler-in-service-maler-in-luzern-chrampfcheibe-ch-2-ch",
-        "fr": "kundenmaler-in-service-maler-in-luzern-chrampfcheibe-ch-2-ch"
+        "it": "imbianchino-a-per-clienti-imbianchino-a-di-servizio-chrampfcheibe-dommen-nadig-ag-luzern",
+        "en": "customer-painter-service-painter-chrampfcheibe-dommen-nadig-ag-luzern",
+        "fr": "peintre-pour-clientele-peintre-de-service-chrampfcheibe-dommen-nadig-ag-luzern"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39896,18 +40022,19 @@
       },
       "previousSlugs": [
         "pittore-di-servizio-pittore-al-cliente-chrampfcheibe-dommen-nadig-ag-luzern",
-        "customer-painter-service-painter-chrampfcheibe-dommen-nadig-ag-luzern",
         "peintre-de-service-client-chrampfcheibe-dommen-nadig-ag-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pittore-di-servizio-pittore-al-cliente-chrampfcheibe-dommen-nadig-ag-luzern"
+          "pittore-di-servizio-pittore-al-cliente-chrampfcheibe-dommen-nadig-ag-luzern",
+          "kundenmaler-in-service-maler-in-luzern-chrampfcheibe-ch-2-ch"
         ],
         "en": [
-          "customer-painter-service-painter-chrampfcheibe-dommen-nadig-ag-luzern"
+          "kundenmaler-in-service-maler-in-luzern-chrampfcheibe-ch-2-ch"
         ],
         "fr": [
-          "peintre-de-service-client-chrampfcheibe-dommen-nadig-ag-luzern"
+          "peintre-de-service-client-chrampfcheibe-dommen-nadig-ag-luzern",
+          "kundenmaler-in-service-maler-in-luzern-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 72000,
@@ -39930,12 +40057,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-03eaadd85aed",
-      "slug": "kranfuhrer-uri-chrampfcheibe-ch-2-ch",
+      "slug": "operatore-di-gru-chrampfcheibe-dommen-nadig-ag-uri",
       "slugByLocale": {
         "de": "kranfuhrer-uri-chrampfcheibe-ch-2-ch",
-        "it": "kranfuhrer-uri-chrampfcheibe-ch-2-ch",
-        "en": "kranfuhrer-uri-chrampfcheibe-ch-2-ch",
-        "fr": "kranfuhrer-uri-chrampfcheibe-ch-2-ch"
+        "it": "operatore-di-gru-chrampfcheibe-dommen-nadig-ag-uri",
+        "en": "crane-operator-chrampfcheibe-dommen-nadig-ag-uri",
+        "fr": "operateur-de-grue-chrampfcheibe-dommen-nadig-ag-uri"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -39997,16 +40124,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.662Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.662Z"
+      "firstSeenAt": "2026-12-24T21:30:39.662Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kranfuhrer-uri-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "kranfuhrer-uri-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "kranfuhrer-uri-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-0fa6784a3509",
-      "slug": "kauffrau-kaufmann-obwalden-chrampfcheibe-ch-2-ch",
+      "slug": "donna-d-affari-mercante-chrampfcheibe-dommen-nadig-ag-obwalden",
       "slugByLocale": {
         "de": "kauffrau-kaufmann-obwalden-chrampfcheibe-ch-2-ch",
-        "it": "kauffrau-kaufmann-obwalden-chrampfcheibe-ch-2-ch",
-        "en": "kauffrau-kaufmann-obwalden-chrampfcheibe-ch-2-ch",
-        "fr": "kauffrau-kaufmann-obwalden-chrampfcheibe-ch-2-ch"
+        "it": "donna-d-affari-mercante-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "en": "businesswoman-merchant-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "fr": "femme-d-affaires-marchande-chrampfcheibe-dommen-nadig-ag-obwalden"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40068,16 +40206,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.661Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.661Z"
+      "firstSeenAt": "2026-12-24T21:30:39.661Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kauffrau-kaufmann-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "kauffrau-kaufmann-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "kauffrau-kaufmann-obwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-dffb93710e06",
-      "slug": "gipser-in-efz-obwalden-chrampfcheibe-ch-2-ch",
+      "slug": "gipser-in-cfc-chrampfcheibe-dommen-nadig-ag-obwalden",
       "slugByLocale": {
         "de": "gipser-in-efz-obwalden-chrampfcheibe-ch-2-ch",
-        "it": "gipser-in-efz-obwalden-chrampfcheibe-ch-2-ch",
+        "it": "gipser-in-cfc-chrampfcheibe-dommen-nadig-ag-obwalden",
         "en": "gipser-in-efz-obwalden-chrampfcheibe-ch-2-ch",
-        "fr": "gipser-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        "fr": "platre-en-efz-chrampfcheibe-dommen-nadig-ag-obwalden"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40140,16 +40289,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.652Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.652Z"
+      "firstSeenAt": "2026-12-24T21:30:39.652Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gipser-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "gipser-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-37603d548630",
-      "slug": "gerustbauer-in-efz-zentralschweiz-chrampfcheibe-ch-2-ch",
+      "slug": "scaffolder-efz-chrampfcheibe-dommen-nadig-ag-zentralschweiz",
       "slugByLocale": {
         "de": "gerustbauer-in-efz-zentralschweiz-chrampfcheibe-ch-2-ch",
-        "it": "gerustbauer-in-efz-zentralschweiz-chrampfcheibe-ch-2-ch",
+        "it": "scaffolder-efz-chrampfcheibe-dommen-nadig-ag-zentralschweiz",
         "en": "gerustbauer-in-efz-zentralschweiz-chrampfcheibe-ch-2-ch",
-        "fr": "gerustbauer-in-efz-zentralschweiz-chrampfcheibe-ch-2-ch"
+        "fr": "efz-du-dossier-d-echaffaus-chrampfcheibe-dommen-nadig-ag-zentralschweiz"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40211,16 +40368,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-23T21:30:39.648Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.648Z"
+      "firstSeenAt": "2026-12-24T21:30:39.648Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gerustbauer-in-efz-zentralschweiz-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "gerustbauer-in-efz-zentralschweiz-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-3d84d3c12337",
-      "slug": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch",
+      "slug": "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern",
       "slugByLocale": {
         "de": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch",
-        "it": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch",
-        "en": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch",
-        "fr": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch"
+        "it": "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern",
+        "en": "scaffolding-foreman-chrampfcheibe-dommen-nadig-ag-luzern",
+        "fr": "contremaitre-d-echafaudage-chrampfcheibe-dommen-nadig-ag-luzern"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40266,20 +40431,15 @@
       "requirementsByLocale": {
         "de": []
       },
-      "previousSlugs": [
-        "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern",
-        "scaffolding-foreman-chrampfcheibe-dommen-nadig-ag-luzern",
-        "contremaitre-d-echafaudage-chrampfcheibe-dommen-nadig-ag-luzern"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern"
+          "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch"
         ],
         "en": [
-          "scaffolding-foreman-chrampfcheibe-dommen-nadig-ag-luzern"
+          "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch"
         ],
         "fr": [
-          "contremaitre-d-echafaudage-chrampfcheibe-dommen-nadig-ag-luzern"
+          "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 72000,
@@ -40302,12 +40462,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-a4a4237f7976",
-      "slug": "fassadenbauer-in-efz-sins-chrampfcheibe-ch-2-ch",
+      "slug": "costruttore-costruttrice-di-facciate-afc-chrampfcheibe-dommen-nadig-ag-sins",
       "slugByLocale": {
         "de": "fassadenbauer-in-efz-sins-chrampfcheibe-ch-2-ch",
-        "it": "fassadenbauer-in-efz-sins-chrampfcheibe-ch-2-ch",
-        "en": "fassadenbauer-in-efz-sins-chrampfcheibe-ch-2-ch",
-        "fr": "fassadenbauer-in-efz-sins-chrampfcheibe-ch-2-ch"
+        "it": "costruttore-costruttrice-di-facciate-afc-chrampfcheibe-dommen-nadig-ag-sins",
+        "en": "facade-constructor-efz-swiss-federal-vet-diploma-chrampfcheibe-dommen-nadig-ag-sins",
+        "fr": "constructeur-constructrice-de-facades-cfc-chrampfcheibe-dommen-nadig-ag-sins"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40360,13 +40520,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "costruttore-di-facciate-efz-chrampfcheibe-dommen-nadig-ag-sins"
+          "costruttore-di-facciate-efz-chrampfcheibe-dommen-nadig-ag-sins",
+          "fassadenbauer-in-efz-sins-chrampfcheibe-ch-2-ch"
         ],
         "en": [
-          "facade-builder-efz-chrampfcheibe-dommen-nadig-ag-sins"
+          "facade-builder-efz-chrampfcheibe-dommen-nadig-ag-sins",
+          "fassadenbauer-in-efz-sins-chrampfcheibe-ch-2-ch"
         ],
         "fr": [
-          "constructeur-de-facades-efz-chrampfcheibe-dommen-nadig-ag-sins"
+          "constructeur-de-facades-efz-chrampfcheibe-dommen-nadig-ag-sins",
+          "fassadenbauer-in-efz-sins-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 62500,
@@ -40389,12 +40552,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-d32e512760d7",
-      "slug": "dachdecker-in-efz-obwalden-chrampfcheibe-ch-2-ch",
+      "slug": "operatore-efz-chrampfcheibe-dommen-nadig-ag-obwalden",
       "slugByLocale": {
         "de": "dachdecker-in-efz-obwalden-chrampfcheibe-ch-2-ch",
-        "it": "dachdecker-in-efz-obwalden-chrampfcheibe-ch-2-ch",
-        "en": "dachdecker-in-efz-obwalden-chrampfcheibe-ch-2-ch",
-        "fr": "dachdecker-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        "it": "operatore-efz-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "en": "roofer-efz-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "fr": "couvreur-efz-chrampfcheibe-dommen-nadig-ag-obwalden"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40456,16 +40619,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.627Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.627Z"
+      "firstSeenAt": "2026-12-24T21:30:39.627Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "dachdecker-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "dachdecker-in-efz-obwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-815176e37595",
-      "slug": "dachdecker-in-efz-uri-chrampfcheibe-ch-2-ch",
+      "slug": "operatore-efz-chrampfcheibe-dommen-nadig-ag-uri",
       "slugByLocale": {
         "de": "dachdecker-in-efz-uri-chrampfcheibe-ch-2-ch",
-        "it": "dachdecker-in-efz-uri-chrampfcheibe-ch-2-ch",
-        "en": "dachdecker-in-efz-uri-chrampfcheibe-ch-2-ch",
-        "fr": "dachdecker-in-efz-uri-chrampfcheibe-ch-2-ch"
+        "it": "operatore-efz-chrampfcheibe-dommen-nadig-ag-uri",
+        "en": "roofer-efz-chrampfcheibe-dommen-nadig-ag-uri",
+        "fr": "couvreur-efz-chrampfcheibe-dommen-nadig-ag-uri"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40527,16 +40701,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.626Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.626Z"
+      "firstSeenAt": "2026-12-24T21:30:39.626Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-in-efz-uri-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "dachdecker-in-efz-uri-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "dachdecker-in-efz-uri-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-d393daa2e641",
-      "slug": "dachdecker-in-angelernt-obwalden-chrampfcheibe-ch-2-ch",
+      "slug": "roofer-semi-qualificato-chrampfcheibe-dommen-nadig-ag-obwalden",
       "slugByLocale": {
         "de": "dachdecker-in-angelernt-obwalden-chrampfcheibe-ch-2-ch",
-        "it": "dachdecker-in-angelernt-obwalden-chrampfcheibe-ch-2-ch",
-        "en": "dachdecker-in-angelernt-obwalden-chrampfcheibe-ch-2-ch",
-        "fr": "dachdecker-in-angelernt-obwalden-chrampfcheibe-ch-2-ch"
+        "it": "roofer-semi-qualificato-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "en": "semi-skilled-roofer-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "fr": "couvreur-semi-qualifie-chrampfcheibe-dommen-nadig-ag-obwalden"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40598,16 +40783,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T21:30:39.615Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.615Z"
+      "firstSeenAt": "2026-12-24T21:30:39.615Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-in-angelernt-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "dachdecker-in-angelernt-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "dachdecker-in-angelernt-obwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     },
     {
       "id": "chrampfcheibe-ch-2-0ea42bca267e",
-      "slug": "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch",
+      "slug": "meccanico-di-macchine-edili-afc-chrampfcheibe-dommen-nadig-ag-sursee",
       "slugByLocale": {
         "de": "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch",
-        "it": "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch",
-        "en": "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch",
-        "fr": "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch"
+        "it": "meccanico-di-macchine-edili-afc-chrampfcheibe-dommen-nadig-ag-sursee",
+        "en": "construction-machinery-mechanic-efz-chrampfcheibe-dommen-nadig-ag-sursee",
+        "fr": "mecanicien-des-machines-de-construction-efz-chrampfcheibe-dommen-nadig-ag-sursee"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40654,19 +40850,18 @@
         "de": []
       },
       "previousSlugs": [
-        "meccanico-di-macchine-edilizia-efz-chrampfcheibe-dommen-nadig-ag-sursee",
-        "construction-machinery-mechanic-efz-chrampfcheibe-dommen-nadig-ag-sursee",
-        "mecanicien-des-machines-de-construction-efz-chrampfcheibe-dommen-nadig-ag-sursee"
+        "meccanico-di-macchine-edilizia-efz-chrampfcheibe-dommen-nadig-ag-sursee"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "meccanico-di-macchine-edilizia-efz-chrampfcheibe-dommen-nadig-ag-sursee"
+          "meccanico-di-macchine-edilizia-efz-chrampfcheibe-dommen-nadig-ag-sursee",
+          "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch"
         ],
         "en": [
-          "construction-machinery-mechanic-efz-chrampfcheibe-dommen-nadig-ag-sursee"
+          "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch"
         ],
         "fr": [
-          "mecanicien-des-machines-de-construction-efz-chrampfcheibe-dommen-nadig-ag-sursee"
+          "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 72000,
@@ -40689,12 +40884,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-ff3bac23a2f9",
-      "slug": "allrounder-monteur-obwalden-chrampfcheibe-ch-2-ch",
+      "slug": "installatori-allrounder-chrampfcheibe-dommen-nadig-ag-obwalden",
       "slugByLocale": {
         "de": "allrounder-monteur-obwalden-chrampfcheibe-ch-2-ch",
-        "it": "allrounder-monteur-obwalden-chrampfcheibe-ch-2-ch",
-        "en": "allrounder-monteur-obwalden-chrampfcheibe-ch-2-ch",
-        "fr": "allrounder-monteur-obwalden-chrampfcheibe-ch-2-ch"
+        "it": "installatori-allrounder-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "en": "allrounder-installers-chrampfcheibe-dommen-nadig-ag-obwalden",
+        "fr": "installateurs-tout-terrain-chrampfcheibe-dommen-nadig-ag-obwalden"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40756,7 +40951,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:30:39.576Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:30:39.576Z"
+      "firstSeenAt": "2026-12-24T21:30:39.576Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "allrounder-monteur-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "en": [
+          "allrounder-monteur-obwalden-chrampfcheibe-ch-2-ch"
+        ],
+        "fr": [
+          "allrounder-monteur-obwalden-chrampfcheibe-ch-2-ch"
+        ]
+      }
     }
   ]
 }

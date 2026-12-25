@@ -11958,12 +11958,12 @@
     },
     {
       "id": "medbase-947661bbebbc",
-      "slug": "fachfrau-fachmann-apotheke-a-60-100-medbase-ch",
+      "slug": "farmacia-professionale-a-60-100-medbase-laufen",
       "slugByLocale": {
         "de": "fachfrau-fachmann-apotheke-a-60-100-medbase-ch",
-        "it": "fachfrau-fachmann-apotheke-a-60-100-medbase-ch",
-        "en": "fachfrau-fachmann-apotheke-a-60-100-medbase-ch",
-        "fr": "fachfrau-fachmann-apotheke-a-60-100-medbase-ch"
+        "it": "farmacia-professionale-a-60-100-medbase-laufen",
+        "en": "professional-pharmacy-a-60-100-medbase-laufen",
+        "fr": "pharmacie-professionnelle-a-60-100-medbase-laufen"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -12026,16 +12026,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:05:27.025Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:05:27.025Z"
+      "firstSeenAt": "2026-12-24T21:05:27.025Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-apotheke-a-60-100-medbase-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-apotheke-a-60-100-medbase-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-apotheke-a-60-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-8e5d5cdde904",
-      "slug": "medecin-specialiste-en-rhumatologie-tous-genres-60-100-medbase-ch",
+      "slug": "medico-specialista-in-reumatologia-tutti-i-generi-60-100-medbase-lausanne",
       "slugByLocale": {
         "fr": "medecin-specialiste-en-rhumatologie-tous-genres-60-100-medbase-ch",
-        "it": "medecin-specialiste-en-rhumatologie-tous-genres-60-100-medbase-ch",
-        "en": "medecin-specialiste-en-rhumatologie-tous-genres-60-100-medbase-ch",
-        "de": "medecin-specialiste-en-rhumatologie-tous-genres-60-100-medbase-ch"
+        "it": "medico-specialista-in-reumatologia-tutti-i-generi-60-100-medbase-lausanne",
+        "en": "doctor-specialist-in-rheumatology-all-genera-60-100-medbase-lausanne",
+        "de": "arzt-fur-rheumatologie-alle-gattungen-60-100-medbase-lausanne"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -12098,15 +12109,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:05:26.668Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:05:26.668Z"
+      "firstSeenAt": "2026-12-24T21:05:26.668Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-specialiste-en-rhumatologie-tous-genres-60-100-medbase-ch"
+        ],
+        "en": [
+          "medecin-specialiste-en-rhumatologie-tous-genres-60-100-medbase-ch"
+        ],
+        "de": [
+          "medecin-specialiste-en-rhumatologie-tous-genres-60-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-c9e77c403394",
-      "slug": "assistant-e-medical-e-tous-genres-100-medbase-ch",
+      "slug": "assistente-medico-e-tutti-i-tipi-100-medbase-lausanne",
       "slugByLocale": {
         "fr": "assistant-e-medical-e-tous-genres-100-medbase-ch",
-        "it": "assistant-e-medical-e-tous-genres-100-medbase-ch",
-        "en": "assistant-e-medical-e-tous-genres-100-medbase-ch",
+        "it": "assistente-medico-e-tutti-i-tipi-100-medbase-lausanne",
+        "en": "medical-assistant-e-all-kinds-100-medbase-lausanne",
         "de": "assistant-e-medical-e-tous-genres-100-medbase-ch"
       },
       "company": "Medbase",
@@ -12170,16 +12192,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:05:26.310Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:05:26.310Z"
+      "firstSeenAt": "2026-12-24T21:05:26.310Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-medical-e-tous-genres-100-medbase-ch"
+        ],
+        "en": [
+          "assistant-e-medical-e-tous-genres-100-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-fd735b1b8458",
-      "slug": "assistante-medicale-medbase-ch",
+      "slug": "assistente-medico-medbase-bulle",
       "slugByLocale": {
         "fr": "assistante-medicale-medbase-ch",
-        "it": "assistante-medicale-medbase-ch",
-        "en": "assistante-medicale-medbase-ch",
-        "de": "assistante-medicale-medbase-ch"
+        "it": "assistente-medico-medbase-bulle",
+        "en": "medical-assistant-medbase-bulle",
+        "de": "arzthelferin-medbase-bulle"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -12242,7 +12272,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:05:25.923Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:05:25.923Z"
+      "firstSeenAt": "2026-12-24T21:05:25.923Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistante-medicale-medbase-ch"
+        ],
+        "en": [
+          "assistante-medicale-medbase-ch"
+        ],
+        "de": [
+          "assistante-medicale-medbase-ch"
+        ]
+      }
     },
     {
       "id": "medbase-a368f0bec482",

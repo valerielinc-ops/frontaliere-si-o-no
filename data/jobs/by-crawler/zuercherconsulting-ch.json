@@ -2483,12 +2483,12 @@
     },
     {
       "id": "zuercherconsulting-ch-e7ec64368420",
-      "slug": "schweisser-100-zurcher-consulting-region-aargau",
+      "slug": "saldi-100-zurcher-consulting-region-aargau",
       "slugByLocale": {
         "de": "schweisser-100-region-aargau-zuercherconsulting-ch-ch",
-        "it": "schweisser-100-zurcher-consulting-region-aargau",
-        "en": "schweisser-100-zurcher-consulting-region-aargau",
-        "fr": "schweisser-100-zurcher-consulting-region-aargau"
+        "it": "saldi-100-zurcher-consulting-region-aargau",
+        "en": "welders-100-zurcher-consulting-region-aargau",
+        "fr": "soudeurs-100-zurcher-consulting-region-aargau"
       },
       "company": "ZÜRCHER Consulting",
       "companyKey": "zuercherconsulting-ch",
@@ -2536,16 +2536,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "schweisser-100-region-aargau-zuercherconsulting-ch-ch"
+          "schweisser-100-region-aargau-zuercherconsulting-ch-ch",
+          "schweisser-100-zurcher-consulting-region-aargau"
         ],
         "en": [
-          "schweisser-100-region-aargau-zuercherconsulting-ch-ch"
+          "schweisser-100-region-aargau-zuercherconsulting-ch-ch",
+          "schweisser-100-zurcher-consulting-region-aargau"
         ],
         "fr": [
-          "schweisser-100-region-aargau-zuercherconsulting-ch-ch"
+          "schweisser-100-region-aargau-zuercherconsulting-ch-ch",
+          "schweisser-100-zurcher-consulting-region-aargau"
+        ],
+        "de": [
+          "schweisser-100-zurcher-consulting-region-aargau"
         ]
       },
       "previousSlugs": [
+        "schweisser-100-zurcher-consulting-region-aargau",
         "schweisser-100-region-aargau-zuercherconsulting-ch-ch"
       ],
       "salaryMin": 70000,
@@ -4202,7 +4209,7 @@
         "de": "automatiker-in-region-aargau-zuercherconsulting-ch-ch",
         "it": "tecnico-a-in-automazione-zurcher-consulting-6004-luzern",
         "en": "automation-technician-zurcher-consulting-6004-luzern",
-        "fr": "automaticien-ne-zurcher-consulting-6004-luzern"
+        "fr": "automaticien-ne-zurcher-consulting-region-aargau"
       },
       "company": "ZÜRCHER Consulting",
       "companyKey": "zuercherconsulting-ch",
@@ -4264,13 +4271,15 @@
         "fr": [
           "automatiker-in-zurcher-consulting-luzern",
           "automatiker-in-6004-luzern-zuercherconsulting-ch-ch",
-          "automatiker-in-region-aargau-zuercherconsulting-ch-ch"
+          "automatiker-in-region-aargau-zuercherconsulting-ch-ch",
+          "automaticien-ne-zurcher-consulting-6004-luzern"
         ]
       },
       "previousSlugs": [
         "automatiker-in-6004-luzern-zuercherconsulting-ch-ch",
         "automatiker-in-zurcher-consulting-luzern",
-        "automatiker-in-region-aargau-zuercherconsulting-ch-ch"
+        "automatiker-in-region-aargau-zuercherconsulting-ch-ch",
+        "automaticien-ne-zurcher-consulting-6004-luzern"
       ],
       "firstSeenAt": "2026-12-21T21:41:20.867Z",
       "salaryMin": 70000,
@@ -5643,7 +5652,7 @@
       "slug": "project-manager-shopfitting-interior-m-f-zurcher-consulting-6004-luzern",
       "slugByLocale": {
         "it": "project-manager-shopfitting-interior-m-f-zurcher-consulting-6004-luzern",
-        "en": "projektleiter-ladenbau-innenausbau-m-w-zurcher-consulting-luzern",
+        "en": "project-manager-shopfitting-interior-m-f-zurcher-consulting-mittelland",
         "de": "projektleiter-ladenbau-innenausbau-m-w-mittelland-zuercherconsulting-ch-ch",
         "fr": "gestionnaire-de-projet-shopfitting-interieur-h-f-zurcher-consulting-6004-luzern"
       },
@@ -5698,7 +5707,8 @@
           "projektleiter-ladenbau-innenausbau-m-w-d-zurcher-consulting-luzern"
         ],
         "en": [
-          "projektleiter-ladenbau-innenausbau-m-w-6004-luzern-zuercherconsulting-ch-ch"
+          "projektleiter-ladenbau-innenausbau-m-w-6004-luzern-zuercherconsulting-ch-ch",
+          "projektleiter-ladenbau-innenausbau-m-w-zurcher-consulting-luzern"
         ],
         "fr": [
           "projektleiter-ladenbau-innenausbau-m-w-zurcher-consulting-luzern",
@@ -6131,7 +6141,7 @@
       "slugByLocale": {
         "it": "responsabile-della-miscelazione-del-calcestruzzo-zurcher-consulting-basel",
         "en": "concrete-batch-plant-supervisor-zurcher-consulting-6004-luzern",
-        "de": "beton-mischmeister-in-mittelland-region-basel-zuercherconsulting-ch-ch",
+        "de": "beton-mischmeister-in-zurcher-consulting-luzern",
         "fr": "maitre-maitresse-de-centrale-a-beton-zurcher-consulting-6004-luzern"
       },
       "company": "ZÜRCHER Consulting",
@@ -6180,7 +6190,8 @@
         "de": [
           "responsabile-della-miscelazione-del-calcestruzzo-zurcher-consulting-6004-luzern",
           "beton-mischmeister-in-6004-luzern-zuercherconsulting-ch-ch",
-          "beton-mischmeister-in-zurcher-consulting-basel"
+          "beton-mischmeister-in-zurcher-consulting-basel",
+          "beton-mischmeister-in-mittelland-region-basel-zuercherconsulting-ch-ch"
         ],
         "it": [
           "beton-mischmeister-in-6004-luzern-zuercherconsulting-ch-ch",
@@ -12866,7 +12877,7 @@
       "slug": "project-manager-in-interior-design-zurcher-consulting-6004-luzern",
       "slugByLocale": {
         "it": "project-manager-in-interior-design-zurcher-consulting-6004-luzern",
-        "en": "projektleiter-in-innenausbau-zurcher-consulting-luzern",
+        "en": "project-manager-in-interior-design-zurcher-consulting-mittelland",
         "de": "projektleiter-in-innenausbau-zurcher-consulting-luzern",
         "fr": "gestionnaire-de-projet-in-amenagement-interieur-zurcher-consulting-6004-luzern"
       },
@@ -12922,7 +12933,8 @@
           "projektleiter-in-innenausbau-zurcher-consulting-luzern"
         ],
         "en": [
-          "projektleiter-in-innenausbau-6004-luzern-zuercherconsulting-ch-ch"
+          "projektleiter-in-innenausbau-6004-luzern-zuercherconsulting-ch-ch",
+          "projektleiter-in-innenausbau-zurcher-consulting-luzern"
         ],
         "de": [
           "projektleiter-in-innenausbau-6004-luzern-zuercherconsulting-ch-ch"
@@ -15479,12 +15491,12 @@
     },
     {
       "id": "zuercherconsulting-ch-4245b6d64e80",
-      "slug": "planer-avor-pps-w-m-d-zurcher-consulting-luzern",
+      "slug": "planner-avor-pps-m-f-d-zurcher-consulting-mittelland",
       "slugByLocale": {
-        "it": "planer-avor-pps-w-m-d-zurcher-consulting-luzern",
+        "it": "planner-avor-pps-m-f-d-zurcher-consulting-mittelland",
         "en": "planer-avor-pps-w-m-d-zurcher-consulting-luzern",
         "de": "planer-avor-pps-w-m-d-mittelland-zuercherconsulting-ch-ch",
-        "fr": "planer-avor-pps-w-m-d-zurcher-consulting-luzern"
+        "fr": "planificateur-avor-pps-h-f-d-zurcher-consulting-mittelland"
       },
       "company": "ZÜRCHER Consulting",
       "companyKey": "zuercherconsulting-ch",
@@ -15530,19 +15542,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
+          "planer-avor-pps-w-m-d-zurcher-consulting-luzern",
           "planer-avor-pps-w-m-d-6004-luzern-zuercherconsulting-ch-ch"
         ],
         "it": [
-          "planer-avor-pps-w-m-d-6004-luzern-zuercherconsulting-ch-ch"
+          "planer-avor-pps-w-m-d-6004-luzern-zuercherconsulting-ch-ch",
+          "planer-avor-pps-w-m-d-zurcher-consulting-luzern"
         ],
         "en": [
           "planer-avor-pps-w-m-d-6004-luzern-zuercherconsulting-ch-ch"
         ],
         "fr": [
-          "planer-avor-pps-w-m-d-6004-luzern-zuercherconsulting-ch-ch"
+          "planer-avor-pps-w-m-d-6004-luzern-zuercherconsulting-ch-ch",
+          "planer-avor-pps-w-m-d-zurcher-consulting-luzern"
         ]
       },
       "previousSlugs": [
+        "planer-avor-pps-w-m-d-zurcher-consulting-luzern",
         "planer-avor-pps-w-m-d-6004-luzern-zuercherconsulting-ch-ch"
       ],
       "firstSeenAt": "2026-12-21T21:41:20.756Z",
@@ -22140,11 +22156,11 @@
     },
     {
       "id": "zuercherconsulting-ch-cca4921703b1",
-      "slug": "preventivista-m-f-d-zurcher-consulting-6004-luzern",
+      "slug": "preventivista-m-f-d-zurcher-consulting-region-aargau",
       "slugByLocale": {
         "de": "kalkulator-in-m-w-d-region-aargau-zuercherconsulting-ch-ch",
-        "it": "preventivista-m-f-d-zurcher-consulting-6004-luzern",
-        "en": "estimator-m-f-d-zurcher-consulting-6004-luzern",
+        "it": "preventivista-m-f-d-zurcher-consulting-region-aargau",
+        "en": "estimator-m-f-d-zurcher-consulting-region-aargau",
         "fr": "estimateur-estimatrice-h-f-d-zurcher-consulting-6004-luzern"
       },
       "company": "ZÜRCHER Consulting",
@@ -22191,29 +22207,36 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
+          "preventivista-m-f-d-zurcher-consulting-6004-luzern",
           "kalkulator-in-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
           "kalkulator-in-m-w-d-zurcher-consulting-luzern"
         ],
         "it": [
           "kalkulator-in-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
           "kalkulator-in-m-w-d-zurcher-consulting-luzern",
-          "kalkulator-in-m-w-d-region-aargau-zuercherconsulting-ch-ch"
+          "kalkulator-in-m-w-d-region-aargau-zuercherconsulting-ch-ch",
+          "preventivista-m-f-d-zurcher-consulting-6004-luzern"
         ],
         "en": [
+          "preventivista-m-f-d-zurcher-consulting-6004-luzern",
           "kalkulator-in-m-w-d-zurcher-consulting-luzern",
           "kalkulator-in-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
-          "kalkulator-in-m-w-d-region-aargau-zuercherconsulting-ch-ch"
+          "kalkulator-in-m-w-d-region-aargau-zuercherconsulting-ch-ch",
+          "estimator-m-f-d-zurcher-consulting-6004-luzern"
         ],
         "fr": [
+          "preventivista-m-f-d-zurcher-consulting-6004-luzern",
           "kalkulator-in-m-w-d-zurcher-consulting-luzern",
           "kalkulator-in-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
           "kalkulator-in-m-w-d-region-aargau-zuercherconsulting-ch-ch"
         ]
       },
       "previousSlugs": [
+        "preventivista-m-f-d-zurcher-consulting-6004-luzern",
         "kalkulator-in-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
         "kalkulator-in-m-w-d-zurcher-consulting-luzern",
-        "kalkulator-in-m-w-d-region-aargau-zuercherconsulting-ch-ch"
+        "kalkulator-in-m-w-d-region-aargau-zuercherconsulting-ch-ch",
+        "estimator-m-f-d-zurcher-consulting-6004-luzern"
       ],
       "firstSeenAt": "2026-12-21T21:41:20.691Z",
       "salaryMin": 70000,
@@ -26646,7 +26669,7 @@
       "slugByLocale": {
         "it": "fresatrice-cnc-a-5-assi-m-f-d-zurcher-consulting-6004-luzern",
         "en": "cnc-milling-machine-5-axis-m-f-d-zurcher-consulting-6004-luzern",
-        "de": "cnc-fraser-5-achsen-m-w-d-ostschweiz-region-aarau-zuercherconsulting-ch-ch",
+        "de": "cnc-fraser-5-achsen-m-w-d-zurcher-consulting-luzern",
         "fr": "fraiseuse-cnc-5-axes-h-f-d-zurcher-consulting-6004-luzern"
       },
       "company": "ZÜRCHER Consulting",
@@ -26694,7 +26717,8 @@
       "previousSlugsByLocale": {
         "de": [
           "cnc-fraser-5-achsen-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
-          "cnc-fraser-5-achsen-m-w-d-zurcher-consulting-aarau"
+          "cnc-fraser-5-achsen-m-w-d-zurcher-consulting-aarau",
+          "cnc-fraser-5-achsen-m-w-d-ostschweiz-region-aarau-zuercherconsulting-ch-ch"
         ],
         "it": [
           "cnc-fraser-5-achsen-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
@@ -27226,12 +27250,12 @@
     },
     {
       "id": "zuercherconsulting-ch-9957729585c7",
-      "slug": "avor-pps-m-w-d-zurcher-consulting-luzern",
+      "slug": "avor-ps-m-f-d-zurcher-consulting-region-aargau",
       "slugByLocale": {
-        "it": "avor-pps-m-w-d-zurcher-consulting-luzern",
+        "it": "avor-ps-m-f-d-zurcher-consulting-region-aargau",
         "en": "avor-pps-m-w-d-zurcher-consulting-luzern",
         "de": "avor-pps-m-w-d-region-aargau-zuercherconsulting-ch-ch",
-        "fr": "voir-ps-h-f-d-zurcher-consulting-6004-luzern"
+        "fr": "voir-ps-h-f-d-zurcher-consulting-region-aargau"
       },
       "company": "ZÜRCHER Consulting",
       "companyKey": "zuercherconsulting-ch",
@@ -27282,7 +27306,8 @@
         ],
         "it": [
           "avor-pps-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
-          "avor-pps-m-w-d-region-aargau-zuercherconsulting-ch-ch"
+          "avor-pps-m-w-d-region-aargau-zuercherconsulting-ch-ch",
+          "avor-pps-m-w-d-zurcher-consulting-luzern"
         ],
         "en": [
           "avor-pps-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
@@ -27291,13 +27316,15 @@
         "fr": [
           "avor-pps-m-w-d-zurcher-consulting-luzern",
           "avor-pps-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
-          "avor-pps-m-w-d-region-aargau-zuercherconsulting-ch-ch"
+          "avor-pps-m-w-d-region-aargau-zuercherconsulting-ch-ch",
+          "voir-ps-h-f-d-zurcher-consulting-6004-luzern"
         ]
       },
       "previousSlugs": [
         "avor-pps-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
         "avor-pps-m-w-d-zurcher-consulting-luzern",
-        "avor-pps-m-w-d-region-aargau-zuercherconsulting-ch-ch"
+        "avor-pps-m-w-d-region-aargau-zuercherconsulting-ch-ch",
+        "voir-ps-h-f-d-zurcher-consulting-6004-luzern"
       ],
       "firstSeenAt": "2026-12-21T21:41:20.638Z",
       "salaryMin": 70000,
@@ -27704,7 +27731,7 @@
       "slug": "grinder-polisher-m-f-d-zurcher-consulting-6004-luzern",
       "slugByLocale": {
         "it": "grinder-polisher-m-f-d-zurcher-consulting-6004-luzern",
-        "en": "schleifer-polierer-m-w-d-zurcher-consulting-luzern",
+        "en": "grinder-polisher-m-f-d-zurcher-consulting-region-aargau",
         "de": "schleifer-polierer-m-w-d-region-aargau-zuercherconsulting-ch-ch",
         "fr": "grinder-polander-h-f-d-zurcher-consulting-6004-luzern"
       },
@@ -27762,7 +27789,8 @@
         ],
         "en": [
           "schleifer-polierer-m-w-d-6004-luzern-zuercherconsulting-ch-ch",
-          "schleifer-polierer-m-w-d-region-aargau-zuercherconsulting-ch-ch"
+          "schleifer-polierer-m-w-d-region-aargau-zuercherconsulting-ch-ch",
+          "schleifer-polierer-m-w-d-zurcher-consulting-luzern"
         ],
         "fr": [
           "schleifer-polierer-m-w-d-zurcher-consulting-luzern",
@@ -29618,7 +29646,7 @@
       "slugByLocale": {
         "it": "responsabile-del-reparto-impianti-sanitari-zurcher-consulting-zurich",
         "en": "head-of-plumbing-zurcher-consulting-6004-luzern",
-        "de": "abteilungsleiter-in-sanitar-ostschweiz-zurich-zuercherconsulting-ch-ch",
+        "de": "abteilungsleiter-in-sanitar-zurcher-consulting-luzern",
         "fr": "responsable-du-departement-sanitaire-zurcher-consulting-6004-luzern"
       },
       "company": "ZÜRCHER Consulting",
@@ -29667,7 +29695,8 @@
         "de": [
           "responsabile-del-reparto-impianti-sanitari-zurcher-consulting-6004-luzern",
           "abteilungsleiter-in-sanitar-6004-luzern-zuercherconsulting-ch-ch",
-          "abteilungsleiter-in-sanitar-zurcher-consulting-zurich"
+          "abteilungsleiter-in-sanitar-zurcher-consulting-zurich",
+          "abteilungsleiter-in-sanitar-ostschweiz-zurich-zuercherconsulting-ch-ch"
         ],
         "it": [
           "abteilungsleiter-in-sanitar-6004-luzern-zuercherconsulting-ch-ch",
@@ -35302,7 +35331,7 @@
       "slugByLocale": {
         "it": "personale-del-progetto-water-environment-pensum-60-100-tutti-zurcher-consulting-zurich",
         "en": "project-staff-water-environment-pensum-60-100-all-zurcher-consulting-6004-luzern",
-        "de": "projektmitarbeiter-wasser-amp-umwelt-pensum-60-100-alle-ostschweiz-region-zurich",
+        "de": "projektmitarbeiter-wasser-umwelt-pensum-60-100-alle-zurcher-consulting-luzern",
         "fr": "personnel-du-projet-eau-et-environnement-pensum-60-100-tous-zurcher-consulting-6004-luzern"
       },
       "company": "ZÜRCHER Consulting",
@@ -35351,7 +35380,8 @@
         "de": [
           "personale-del-progetto-water-environment-pensum-60-100-tutti-zurcher-consulting-6004-luzern",
           "projektmitarbeiter-wasser-amp-umwelt-pensum-60-100-alle-6004-luzern-zuercherconsulting-ch",
-          "projektmitarbeiter-wasser-umwelt-pensum-60-100-alle-zurcher-consulting-zurich"
+          "projektmitarbeiter-wasser-umwelt-pensum-60-100-alle-zurcher-consulting-zurich",
+          "projektmitarbeiter-wasser-amp-umwelt-pensum-60-100-alle-ostschweiz-region-zurich"
         ],
         "it": [
           "projektmitarbeiter-wasser-amp-umwelt-pensum-60-100-alle-6004-luzern-zuercherconsulting-ch",

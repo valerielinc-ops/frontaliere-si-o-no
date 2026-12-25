@@ -1045,12 +1045,12 @@
     },
     {
       "id": "totalenergies-bb108d1d3ae4",
-      "slug": "legal-secretary-swiss-holding-companies-totalenergies-geneve",
+      "slug": "sottosegretario-legale-societa-holding-svizzere-totalenergies-geneve",
       "slugByLocale": {
         "en": "legal-secretary-swiss-holding-companies-totalenergies-geneve",
-        "it": "legal-secretary-swiss-holding-companies-totalenergies-geneve",
+        "it": "sottosegretario-legale-societa-holding-svizzere-totalenergies-geneve",
         "de": "legal-secretary-swiss-holding-companies-totalenergies-geneve",
-        "fr": "legal-secretary-swiss-holding-companies-totalenergies-geneve"
+        "fr": "secretaire-juridique-swiss-holding-companies-totalenergies-geneve"
       },
       "company": "TotalEnergies",
       "companyKey": "totalenergies",
@@ -1114,7 +1114,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:57:16.731Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:57:16.731Z"
+      "firstSeenAt": "2026-12-24T21:57:16.731Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "legal-secretary-swiss-holding-companies-totalenergies-geneve"
+        ],
+        "fr": [
+          "legal-secretary-swiss-holding-companies-totalenergies-geneve"
+        ]
+      }
     },
     {
       "id": "totalenergies-954fe184874c",

@@ -2650,12 +2650,12 @@
     },
     {
       "id": "kanton-zuerich-2c980d369ff0",
-      "slug": "auditorat-am-bezirksgericht-dietikon-kanton-zuerich-dietikon",
+      "slug": "auditorato-presso-il-tribunale-di-dietikon-kantonale-verwaltung-zurich-dietikon",
       "slugByLocale": {
         "de": "auditorat-am-bezirksgericht-dietikon-kanton-zuerich-dietikon",
-        "it": "auditorat-am-bezirksgericht-dietikon-kanton-zuerich-dietikon",
-        "en": "auditorat-am-bezirksgericht-dietikon-kanton-zuerich-dietikon",
-        "fr": "auditorat-am-bezirksgericht-dietikon-kanton-zuerich-dietikon"
+        "it": "auditorato-presso-il-tribunale-di-dietikon-kantonale-verwaltung-zurich-dietikon",
+        "en": "auditorate-at-the-dietikon-district-court-kantonale-verwaltung-zurich-dietikon",
+        "fr": "auditorat-au-tribunal-de-district-de-dietikon-kantonale-verwaltung-zurich-dietikon"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -2718,7 +2718,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:43:11.874Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:43:11.874Z"
+      "firstSeenAt": "2026-12-24T21:43:11.874Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "auditorat-am-bezirksgericht-dietikon-kanton-zuerich-dietikon"
+        ],
+        "en": [
+          "auditorat-am-bezirksgericht-dietikon-kanton-zuerich-dietikon"
+        ],
+        "fr": [
+          "auditorat-am-bezirksgericht-dietikon-kanton-zuerich-dietikon"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-051a375f27cd",
@@ -10475,8 +10486,8 @@
       "slugByLocale": {
         "de": "leiter-in-strafrecht-kanton-zuerich-zurich",
         "it": "responsabile-strafrecht-kantonale-verwaltung-zurich",
-        "en": "leiter-in-strafrecht-kanton-zuerich-zurich",
-        "fr": "leiter-in-strafrecht-kanton-zuerich-zurich"
+        "en": "head-of-criminal-law-kantonale-verwaltung-zurich-zurich",
+        "fr": "chef-du-service-penal-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -10527,6 +10538,12 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-strafrecht-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "leiter-in-strafrecht-kanton-zuerich-zurich"
+        ],
+        "fr": [
           "leiter-in-strafrecht-kanton-zuerich-zurich"
         ]
       },

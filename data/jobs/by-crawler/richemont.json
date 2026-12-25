@@ -10321,12 +10321,12 @@
     },
     {
       "id": "richemont-03b674406e67",
-      "slug": "manager-ateliers-rouage-richemont-le-sentier",
+      "slug": "workshop-di-manager-ruota-jaeger-lecoultre-le-sentier",
       "slugByLocale": {
         "fr": "manager-ateliers-rouage-richemont-le-sentier",
-        "it": "manager-ateliers-rouage-richemont-le-sentier",
-        "en": "manager-ateliers-rouage-richemont-le-sentier",
-        "de": "manager-ateliers-rouage-richemont-le-sentier"
+        "it": "workshop-di-manager-ruota-jaeger-lecoultre-le-sentier",
+        "en": "manager-workshops-wheel-jaeger-lecoultre-le-sentier",
+        "de": "managerworkshops-rad-jaeger-lecoultre-le-sentier"
       },
       "company": "Jaeger-LeCoultre",
       "companyKey": "richemont",
@@ -10389,7 +10389,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:10:10.490Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-24T09:27:58.002Z"
+      "firstSeenAt": "2026-11-24T09:27:58.002Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manager-ateliers-rouage-richemont-le-sentier"
+        ],
+        "en": [
+          "manager-ateliers-rouage-richemont-le-sentier"
+        ],
+        "de": [
+          "manager-ateliers-rouage-richemont-le-sentier"
+        ]
+      }
     },
     {
       "id": "richemont-2f69d7691445",
