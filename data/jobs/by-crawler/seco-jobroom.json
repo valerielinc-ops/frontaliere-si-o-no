@@ -191945,7 +191945,7 @@
       "slugByLocale": {
         "de": "contabile-fiduciario-a-part-time-50-adecco-mendrisio-0c986a0f",
         "it": "contabile-fiduciario-a-part-time-50-adecco-mendrisio-0c986a0f",
-        "en": "contabile-fiduciario-a-part-time-50-adecco-mendrisio-0c986a0f",
+        "en": "accounting-officer-part-time-50-adecco-mendrisio-0c986a0f",
         "fr": "contabile-fiduciario-a-temps-partiel-50-adecco-mendrisio-0c986a0f"
       },
       "slugDisambiguator": "0c986a0f",
@@ -192017,6 +192017,9 @@
       "translationHoldSince": "2026-12-25T10:53:28.999Z",
       "previousSlugsByLocale": {
         "fr": [
+          "contabile-fiduciario-a-part-time-50-adecco-mendrisio-0c986a0f"
+        ],
+        "en": [
           "contabile-fiduciario-a-part-time-50-adecco-mendrisio-0c986a0f"
         ]
       }
@@ -194754,7 +194757,7 @@
       "slugByLocale": {
         "de": "carpentiere-tetti-afc-adecco-locarno-95a26a07",
         "it": "carpentiere-tetti-afc-adecco-locarno-95a26a07",
-        "en": "carpentiere-tetti-afc-adecco-locarno-95a26a07",
+        "en": "roof-carpenters-afc-adecco-locarno-95a26a07",
         "fr": "carpentiere-tetti-afc-adecco-locarno-95a26a07"
       },
       "slugDisambiguator": "95a26a07",
@@ -194822,7 +194825,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-25T10:50:09.483Z",
-      "translationHoldSince": "2026-12-25T10:53:28.999Z"
+      "translationHoldReleasedAt": "2026-12-25T22:19:12.717Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "carpentiere-tetti-afc-adecco-locarno-95a26a07"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b1a502cf-d7be-4ba3-9445-fb3ba1f2265d",

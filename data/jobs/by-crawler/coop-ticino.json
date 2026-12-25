@@ -49,7 +49,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-gastronomie-coop-ristorante-schaffhausen-efn29n",
         "en": "associate-gastronomie-coop-ristorante-schaffhausen-efn29n",
-        "de": "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-efn29n",
+        "de": "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen",
         "fr": "collaborateur-trice-gastronomie-coop-ristorante-schaffhausen-efn29n"
       },
       "requirementsByLocale": {
@@ -87,7 +87,15 @@
           "maxValue": 86500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "de": [
+          "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-efn29n"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-efn29n"
+      ]
     },
     {
       "id": "company-rlzjbb",

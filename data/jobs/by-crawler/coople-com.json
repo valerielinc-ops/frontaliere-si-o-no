@@ -87,9 +87,9 @@
       "id": "coople-com-32fdb68b31c5",
       "slug": "pulizia-coople-ag-luzern",
       "slugByLocale": {
+        "de": "housekeeping-coople-ag-luzern",
         "it": "pulizia-coople-ag-luzern",
         "en": "housekeeping-luzern-coople-com-ch",
-        "de": "housekeeping-luzern-coople-com-ch",
         "fr": "menage-coople-ag-luzern"
       },
       "company": "Coople AG",
@@ -134,19 +134,7 @@
       "applyUrl": "https://www.coople.com/ch/jobs/de/7d22c67b-9cac-47a5-ad43-371501f3b119",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "housekeeping-luzern-coople-com-ch"
-        ],
-        "fr": [
-          "housekeeping-luzern-coople-com-ch"
-        ]
-      },
-      "previousSlugs": [
-        "housekeeping-luzern-coople-com-ch"
-      ],
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-25T09:19:55.767Z",
       "salaryMin": 69500,
       "salaryMax": 86500,
       "salarySource": "estimated",
@@ -162,7 +150,22 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:25:14.072Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-25T09:19:55.767Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "housekeeping-luzern-coople-com-ch"
+        ],
+        "fr": [
+          "housekeeping-luzern-coople-com-ch"
+        ],
+        "de": [
+          "housekeeping-luzern-coople-com-ch"
+        ]
+      },
+      "previousSlugs": [
+        "housekeeping-luzern-coople-com-ch"
+      ]
     },
     {
       "id": "coople-com-f63b66c1d209",
