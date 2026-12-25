@@ -1,11 +1,11 @@
 {
   "key": "walter-zoo-ag-gossau",
   "label": "WALTER ZOO AG GOSSAU",
-  "generatedAt": "2026-12-25T10:45:55.668Z",
+  "generatedAt": "2026-12-25T10:55:49.690Z",
   "total": 0,
   "discovered": null,
-  "parsed": 0,
-  "lastFetchOutcome": "source_extraction_failed",
+  "parsed": null,
+  "lastFetchOutcome": "connection_error",
   "fetchReceipt": {
     "specKey": "walter-zoo-ag-gossau",
     "seedUrls": [
@@ -13,21 +13,16 @@
     ],
     "phase": "listing",
     "pages": 1,
-    "httpStatuses": [
-      {
-        "status": 502,
-        "url": "https://www.walterzoo.ch/unser-zoo/"
-      }
-    ],
-    "listingTerminalStatus": 502,
+    "httpStatuses": [],
+    "listingTerminalStatus": null,
     "listingCompletion": null,
     "proxiedBy": [],
     "fetchOutcome": null,
-    "fetchDetail": "Prospector fetch failed for https://www.walterzoo.ch/unser-zoo/: HTTP 502"
+    "fetchDetail": "Prospector fetch failed for https://www.walterzoo.ch/unser-zoo/: transport timeout"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "source-extraction-failed",
+  "abortKind": "connection-level-fetch",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -39,7 +34,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "failureStage": "unknown",
-  "failureKind": "unknown",
   "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }
