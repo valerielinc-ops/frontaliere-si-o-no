@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pks-bewerbung-ch",
-  "assembledAt": "2026-12-24T09:16:31.396Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T09:17:31.523Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "pks-bewerbung-ch-a08c935471a7",
@@ -34,7 +34,7 @@
       "url": "https://www.pks-personal.ch/stellen/hr-generalistin-80-100-ihr-einstieg-in-die-hr-digitalisierung/basel/hrm/91824262",
       "source": "pks-bewerbung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:16:28.477Z",
+      "crawledAt": "2026-12-25T09:17:19.867Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -91,7 +91,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:16:28.477Z",
+      "validThrough": "2027-02-16T09:17:19.867Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://www.pks-personal.ch/stellen/hr-business-partner-80-90-m-w-d/basel/hrm/557f54ba",
       "source": "pks-bewerbung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:16:28.476Z",
+      "crawledAt": "2026-12-25T09:17:19.865Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -145,11 +145,11 @@
       "applyUrl": "https://www.pks-personal.ch/stellen/hr-business-partner-80-90-m-w-d/basel/hrm/557f54ba",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
+        "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
-          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
-        ],
         "it": [
           "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102",
           "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen"
@@ -158,15 +158,15 @@
           "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
           "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
         ],
+        "de": [
+          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
+          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
+        ],
         "fr": [
           "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
           "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
         ]
       },
-      "previousSlugs": [
-        "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
-        "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
-      ],
       "firstSeenAt": "2026-11-27T10:31:25.030Z",
       "salaryMin": 48600,
       "salaryMax": 72500,
@@ -182,7 +182,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T09:16:28.476Z",
+      "validThrough": "2027-02-26T09:17:19.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +216,7 @@
       "url": "https://www.pks-personal.ch/stellen/payroll-specialist-schweiz-80-100-de-fr/basel/hrm/b7f28e8c",
       "source": "pks-bewerbung Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:16:28.474Z",
+      "crawledAt": "2026-12-25T09:17:19.863Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -236,10 +236,11 @@
       "applyUrl": "https://www.pks-personal.ch/stellen/payroll-specialist-schweiz-80-100-de-fr/basel/hrm/b7f28e8c",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102",
+        "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-pks-bewerbung-binningen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102"
-        ],
         "it": [
           "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102"
         ],
@@ -247,14 +248,13 @@
           "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-pks-bewerbung-binningen",
           "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102"
         ],
+        "de": [
+          "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102"
+        ],
         "fr": [
           "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102"
         ]
       },
-      "previousSlugs": [
-        "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-4102",
-        "payroll-specialist-schweiz-80-100-de-fr-lohnbuchhaltung-ist-dein-metier-alors-on-y-va-pks-bewerbung-binningen"
-      ],
       "firstSeenAt": "2026-12-18T23:14:32.144Z",
       "salaryMin": 62500,
       "salaryMax": 93500,
@@ -270,7 +270,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:16:28.474Z",
+      "validThrough": "2027-03-19T09:17:19.863Z",
       "validThroughSource": "last-observed-window"
     }
   ]
