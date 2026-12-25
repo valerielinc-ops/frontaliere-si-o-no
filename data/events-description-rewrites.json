@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-24T00:18:57.916Z",
+  "generatedAt": "2026-12-25T23:19:33.233Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -240805,6 +240805,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-21T15:18:33.488Z"
+    },
+    "tio-agenda:65527::786fbbdf0a0cb9838dc61775ab0275c9ef2f43c402fc9b9d61da9b20f1b02a27": {
+      "id": "tio-agenda:65527",
+      "sourceDescriptionHash": "786fbbdf0a0cb9838dc61775ab0275c9ef2f43c402fc9b9d61da9b20f1b02a27",
+      "description": "A Isone, presso il Ristorante Vedeggio e il Ristorante Camoghè, è prevista una tombola a tema natalizio. Tra le ricompense figurano monete d’oro, cesti di prodotti e buoni per acquisti.",
+      "descriptionByLocale": {
+        "it": "A Isone, presso il Ristorante Vedeggio e il Ristorante Camoghè, è prevista una tombola a tema natalizio. Tra le ricompense figurano monete d’oro, cesti di prodotti e buoni per acquisti.",
+        "en": "A Christmas-themed bingo event is scheduled at Ristorante Vedeggio and Ristorante Camoghè in Isone. Prizes include gold coins, baskets of goods, and shopping vouchers.",
+        "de": "In Isone findet im Ristorante Vedeggio und im Ristorante Camoghè eine weihnachtliche Tombola statt. Zu den Preisen gehören Goldmünzen, Warenkörbe und Einkaufsgutscheine.",
+        "fr": "Une tombola sur le thème de Noël est prévue au Ristorante Vedeggio et au Ristorante Camoghè, à Isone. Les lots comprennent des pièces d’or, des paniers de produits et des bons d’achat."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-25T23:15:32.469Z"
     }
   },
   "rejections": {
