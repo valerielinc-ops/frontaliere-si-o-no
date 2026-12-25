@@ -24,55 +24,94 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { isMainThread } from "node:worker_threads";
+import { isInvokedDirectly } from "./lib/is-invoked-directly.mjs";
+import { DIR_WALK_BATCH, dirBatches, startDirWorkers, warnPlainWalk } from "./lib/parallel-dir-walk.mjs";
 
-const distDir = path.resolve(process.cwd(), "dist");
+// Skip static-asset directories that may legitimately ship dotfiles
+// (none currently, but matches the post-walk coordinator convention).
+const SKIP_DIRS = new Set(["assets", "data", "images"]);
 
-if (!fs.existsSync(distDir)) {
-  console.error("[audit-no-dotfile-html] dist/ not found — nothing to audit");
-  process.exit(0);
-}
-
-const offenders = [];
-
-function walk(dir) {
+/** One directory: its dotfile pages go to `offenders`, its subdirectories are returned. */
+function readDirectory(dir, offenders) {
+  const subdirectories = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      // Skip static-asset directories that may legitimately ship dotfiles
-      // (none currently, but matches the post-walk coordinator convention).
-      if (entry.name === "assets" || entry.name === "data" || entry.name === "images") continue;
-      walk(p);
+      if (!SKIP_DIRS.has(entry.name)) subdirectories.push(entry.name);
       continue;
     }
-    if (!entry.isFile()) continue;
-    if (!entry.name.endsWith(".html")) continue;
-    if (entry.name.startsWith(".")) {
-      const rel = path.relative(distDir, p);
-      const size = fs.statSync(p).size;
-      offenders.push({ rel, size });
-    }
+    if (!entry.isFile() || !entry.name.endsWith(".html") || !entry.name.startsWith(".")) continue;
+    const file = path.join(dir, entry.name);
+    offenders.push({ file, size: fs.statSync(file).size });
+  }
+  return subdirectories;
+}
+
+/** Dotfile pages under the subdirectories `names` of `parent`. */
+export function findDotfilePages(parent, names) {
+  const offenders = [];
+  const walk = (dir) => {
+    for (const name of readDirectory(dir, offenders)) walk(path.join(dir, name));
+  };
+  for (const name of names) walk(path.join(parent, name));
+  return offenders;
+}
+
+/**
+ * Same walk, with the subdirectories of a section root (hundreds of thousands)
+ * split among worker threads. Any failure falls back to the plain walk.
+ */
+export async function findDotfilePagesInDist(distDir) {
+  const dirWorkers = startDirWorkers(import.meta.url, "findDotfilePages");
+  try {
+    const walk = async (dir) => {
+      const offenders = [];
+      const names = readDirectory(dir, offenders);
+      const parts = [];
+      if (names.length < DIR_WALK_BATCH) for (const name of names) parts.push(await walk(path.join(dir, name)));
+      else parts.push(...await Promise.all(Array.from(dirBatches(names), (batch) => dirWorkers.run(dir, batch))));
+      return offenders.concat(...parts);
+    };
+    return await walk(distDir);
+  } catch (error) {
+    warnPlainWalk("audit-no-dotfile-html", error);
+    return findDotfilePages(path.dirname(distDir), [path.basename(distDir)]);
+  } finally {
+    await dirWorkers.close();
   }
 }
 
-walk(distDir);
+async function main() {
+  const distDir = path.resolve(process.cwd(), "dist");
+  if (!fs.existsSync(distDir)) {
+    console.error("[audit-no-dotfile-html] dist/ not found — nothing to audit");
+    return 0;
+  }
 
-if (offenders.length === 0) {
-  console.log("\x1b[32m[audit-no-dotfile-html]\x1b[0m PASS — no dotfile .html under dist/");
-  process.exit(0);
+  const offenders = (await findDotfilePagesInDist(distDir))
+    .map(({ file, size }) => ({ rel: path.relative(distDir, file), size }));
+
+  if (offenders.length === 0) {
+    console.log("\x1b[32m[audit-no-dotfile-html]\x1b[0m PASS — no dotfile .html under dist/");
+    return 0;
+  }
+
+  console.error(
+    `\x1b[31m[audit-no-dotfile-html]\x1b[0m FAIL — ${offenders.length} dotfile .html files under dist/`,
+  );
+  const sample = offenders.slice(0, 20);
+  for (const o of sample) {
+    console.error(`  - dist/${o.rel} (${o.size} bytes)`);
+  }
+  if (offenders.length > sample.length) {
+    console.error(`  … ${offenders.length - sample.length} more`);
+  }
+  console.error(
+    "Hint: a build plugin likely concatenated `+ '.html'` onto a path ending in `/`. " +
+      "Strip the trailing slash before the concat (see ogPagesPlugin.ts:1049 fix).",
+  );
+  return 1;
 }
 
-console.error(
-  `\x1b[31m[audit-no-dotfile-html]\x1b[0m FAIL — ${offenders.length} dotfile .html files under dist/`,
-);
-const sample = offenders.slice(0, 20);
-for (const o of sample) {
-  console.error(`  - dist/${o.rel} (${o.size} bytes)`);
-}
-if (offenders.length > sample.length) {
-  console.error(`  … ${offenders.length - sample.length} more`);
-}
-console.error(
-  "Hint: a build plugin likely concatenated `+ '.html'` onto a path ending in `/`. " +
-    "Strip the trailing slash before the concat (see ogPagesPlugin.ts:1049 fix).",
-);
-process.exit(1);
+// A walk worker imports this module with the same argv.
+if (isMainThread && isInvokedDirectly(import.meta.url)) process.exitCode = await main();
