@@ -23,7 +23,7 @@ describe('job archive pagination in locale-shard builds', () => {
       const registry = Object.fromEntries(Object.entries(itPages).map(([slug, href]) => [slug, { it: href }]));
       writeAllKnownJobSlugs(registry, root);
 
-      const pagesByLocale = countEmittedJobArchivePagesByLocale(fs, path, root, distDir);
+      const pagesByLocale = await countEmittedJobArchivePagesByLocale(fs, path, root, distDir);
 
       // The renderer has the same 101 fallback items: its shared inventory
       // treats `/it/...` as owned by the IT shard, even though this EN dist
