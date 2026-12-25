@@ -289,7 +289,9 @@ function createAccumulator(headers, dataset) {
   let periodEnd = null;
   let latestYear = null;
   let latestWeek = null;
+  // How this file marks plug-ins, decided on all of its rows (see `finish`).
   let namesPlugIns = false;
+  let codesPlugIns = false;
 
   function addRow(row) {
     if (!row || row.every((value) => !normalizeText(value))) return;
@@ -298,11 +300,11 @@ function createAccumulator(headers, dataset) {
     const weight =
       explicitWeight !== null && explicitWeight > 0 ? explicitWeight : 1;
     const fuelName = columns.fuel >= 0 ? normalizeText(row[columns.fuel]) : "";
+    const hybridCode =
+      columns.hybrid >= 0 ? normalizeText(row[columns.hybrid]) : "";
     if (/plug-?in/i.test(fuelName)) namesPlugIns = true;
-    const fuel = canonicalFuel(
-      fuelName,
-      columns.hybrid >= 0 ? row[columns.hybrid] : "",
-    );
+    if (/\bovc-/i.test(hybridCode)) codesPlugIns = true;
+    const fuel = canonicalFuel(fuelName, hybridCode);
     const co2 =
       (columns.co2Wltp >= 0 ? parseNumber(row[columns.co2Wltp]) : null) ??
       (columns.co2Nefz >= 0 ? parseNumber(row[columns.co2Nefz]) : null);
@@ -361,15 +363,18 @@ function createAccumulator(headers, dataset) {
     addRow,
     finish() {
       // NEUZU_W names plug-ins in the fuel column ("Benzin / Elektrisch
-      // (Plug-in)"). NEUZU, BEST and GEBR do not, and their Hybridcode is N/A
-      // for mild hybrids and plug-ins alike: there the two cannot be told
-      // apart, so `hybrid` holds every hybrid and `plugInHybrid` stays at zero.
-      if (!namesPlugIns) {
-        for (const bucket of [national, ...byCanton.values()]) {
-          bucket.hybrid += bucket.plugInHybrid;
-          bucket.plugInHybrid = 0;
-        }
-      }
+      // (Plug-in)"). NEUZU, BEST and GEBR only mark some of them, with
+      // Hybridcode OVC: their other rows say N/A for mild hybrids and plug-ins
+      // alike, so there `hybrid` can still hold plug-ins.
+      const plugInSource = namesPlugIns
+        ? "name"
+        : codesPlugIns
+          ? "code"
+          : "none";
+      const finalize = (bucket) => ({
+        ...finalizeBucket(bucket),
+        plugInSource,
+      });
       return {
         dataset,
         sourceRows,
@@ -380,11 +385,11 @@ function createAccumulator(headers, dataset) {
           latestYear !== null && latestWeek !== null
             ? `${latestYear}-W${String(latestWeek).padStart(2, "0")}`
             : null,
-        national: finalizeBucket(national),
+        national: finalize(national),
         byCanton: Object.fromEntries(
           [...byCanton.entries()]
             .sort(([left], [right]) => left.localeCompare(right))
-            .map(([code, bucket]) => [code, finalizeBucket(bucket)]),
+            .map(([code, bucket]) => [code, finalize(bucket)]),
         ),
       };
     },

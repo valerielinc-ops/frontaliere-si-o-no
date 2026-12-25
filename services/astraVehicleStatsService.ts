@@ -28,6 +28,12 @@ export interface VehicleMetrics {
   electric: number;
   plugInHybrid: number;
   hybrid: number;
+  /**
+   * How the source file marks plug-ins: in the fuel name (complete), only with
+   * the OVC hybrid code (some stay under `hybrid`), or not at all. Absent on
+   * data saved before the two were told apart.
+   */
+  plugInSource?: "name" | "code" | "none";
   petrol: number;
   diesel: number;
   gas: number;

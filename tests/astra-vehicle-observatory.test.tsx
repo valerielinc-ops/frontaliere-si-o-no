@@ -14,12 +14,14 @@ const source = vi.hoisted(() => ({
   periodEnd: "15.09.2026" as string | undefined,
   hybrid: 0,
   plugInHybrid: 0,
+  plugInSource: undefined as "name" | "code" | "none" | undefined,
 }));
 
 vi.mock("@/services/astraVehicleStatsService", () => {
   const metrics = (total: number) => {
-    const { hybrid, plugInHybrid } = source;
+    const { hybrid, plugInHybrid, plugInSource } = source;
     return {
+      plugInSource,
       total,
       electric: 0,
       hybrid,
@@ -88,40 +90,54 @@ describe("vehicle observatory year-to-date wording", () => {
     source.periodEnd = "15.09.2026";
     source.hybrid = 0;
     source.plugInHybrid = 0;
+    source.plugInSource = undefined;
   });
 
-  // Data saved before the split has every hybrid under `plugInHybrid`; files
-  // that cannot separate them put every hybrid under `hybrid`.
-  it.each(["hybrid", "plugInHybrid"] as const)(
-    "does not call a mixed hybrid total plug-in (%s only)",
-    async (key) => {
-      source[key] = 7;
-      const { view } = await openTicino();
+  const shows = (text: string) =>
+    screen.queryAllByText(text, { exact: true }).length > 0;
 
-      expect(
-        screen.getAllByText(it_["stats.vehicleFuel.anyHybrid"]).length,
-      ).toBeGreaterThan(0);
-      expect(view.container.textContent).not.toContain(
-        it_["stats.vehicleFuel.plugInHybrid"],
-      );
+  // Data saved before the split has every hybrid under `plugInHybrid` and no
+  // marking; a file without any marking puts every hybrid under `hybrid`.
+  it.each([
+    ["plugInHybrid", undefined],
+    ["hybrid", "none"],
+  ] as const)(
+    "does not call an unsplit total plug-in (%s, %s)",
+    async (key, marking) => {
+      source[key] = 7;
+      source.plugInSource = marking;
+      await openTicino();
+
+      expect(shows(it_["stats.vehicleFuel.anyHybrid"])).toBe(true);
+      expect(shows(it_["stats.vehicleFuel.plugInHybrid"])).toBe(false);
     },
   );
 
-  it("names the two kinds apart when the source separated them", async () => {
+  it("says that the other hybrids can hold plug-ins when only codes mark them", async () => {
     source.hybrid = 7;
     source.plugInHybrid = 3;
+    source.plugInSource = "code";
     await openTicino();
 
-    expect(
-      screen.getAllByText(it_["stats.vehicleFuel.plugInHybrid"]).length,
-    ).toBeGreaterThan(0);
-    expect(
-      screen.getAllByText(it_["stats.vehicleFuel.hybrid"]).length,
-    ).toBeGreaterThan(0);
-    expect(
-      screen.queryByText(it_["stats.vehicleFuel.anyHybrid"]),
-    ).toBeNull();
+    expect(shows(it_["stats.vehicleFuel.plugInHybrid"])).toBe(true);
+    expect(shows(it_["stats.vehicleFuel.otherHybrid"])).toBe(true);
+    expect(shows(it_["stats.vehicleFuel.hybrid"])).toBe(false);
   });
+
+  // The label follows the file, so a canton without a single plug-in keeps it.
+  it.each([3, 0])(
+    "names the kinds apart when the file names plug-ins (%i plug-ins)",
+    async (plugIns) => {
+      source.hybrid = 7;
+      source.plugInHybrid = plugIns;
+      source.plugInSource = "name";
+      await openTicino();
+
+      expect(shows(it_["stats.vehicleFuel.hybrid"])).toBe(true);
+      expect(shows(it_["stats.vehicleFuel.anyHybrid"])).toBe(false);
+      expect(shows(it_["stats.vehicleFuel.otherHybrid"])).toBe(false);
+    },
+  );
 
   it("fills every text parameter in both sections", async () => {
     const { view, switzerland } = await openTicino();

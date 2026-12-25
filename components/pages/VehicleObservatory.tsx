@@ -83,13 +83,16 @@ function FuelMix({
   metrics: VehicleMetrics;
   t: (key: string) => string;
 }) {
-  // The two hybrid rows are only named apart when the source file separated
-  // them (both above zero). A single row may hold both kinds.
-  const hybridsSplit = metrics.hybrid > 0 && metrics.plugInHybrid > 0;
-  const fuelLabel = (key: VehicleFuelKey) =>
-    !hybridsSplit && (key === "hybrid" || key === "plugInHybrid")
-      ? t("stats.vehicleFuel.anyHybrid")
-      : t(`stats.vehicleFuel.${key}`);
+  // The hybrid labels follow how the source file marks plug-ins, never the
+  // counts: a row that can hold plug-ins must say so.
+  const fuelLabel = (key: VehicleFuelKey) => {
+    const source = metrics.plugInSource ?? "none";
+    if (source === "none" && (key === "hybrid" || key === "plugInHybrid"))
+      return t("stats.vehicleFuel.anyHybrid");
+    if (source === "code" && key === "hybrid")
+      return t("stats.vehicleFuel.otherHybrid");
+    return t(`stats.vehicleFuel.${key}`);
+  };
 
   return (
     <div className="space-y-3">
