@@ -31,12 +31,15 @@ import {
   markOfferwallResume,
   offerwallConsentState,
   offerwallGateWaitMs,
+  offerwallTimedOutRecently,
   planOfferwallClick,
+  rememberOfferwallTimeout,
   waitForOfferwallGate,
   type OfferwallClickPlan,
   type OfferwallConsentState,
 } from '@/services/offerwallRecovery';
 import { isAdsConsentMessageOnScreen, onAdsConsentChange, reopenAdsConsentMessage } from '@/services/adsConsent';
+import { readAutoRewardedShown } from '@/services/adPageDiag';
 import {
   OFFERWALL_FIRST_UNIFIED_TRIGGER,
   trackAssistedApplicationEvent,
@@ -280,6 +283,8 @@ export interface RewardedApplicationOfferProps {
    * recovery reload: a failure goes to the employer, no second paid offer.
    */
   paidOfferSeen?: boolean;
+  /** The visitor already asked to pay: closing the choice is not a dismissal. */
+  paidChosen?: () => boolean;
   /** This offer reopens a click after the recovery reload: never reload again. */
   resumed?: boolean;
   /**
@@ -341,6 +346,7 @@ export default function RewardedApplicationOffer({
   startInHandoff = false,
   paidChoice,
   paidOfferSeen = false,
+  paidChosen,
 }: RewardedApplicationOfferProps) {
   const { t } = useTranslation();
   const [retryToken, setRetryToken] = useState(0);
@@ -413,7 +419,6 @@ export default function RewardedApplicationOffer({
   const offerwallAdsSentRef = useRef(false);
   const loadingRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const dismissFromBackdrop = useApplicationOfferBackdropDismiss(onDismiss);
   // The hand-off card's buttons stay clear of Google's anchor ad.
   const adClearance = useApplicationOfferAdClearance();
 
@@ -440,10 +445,28 @@ export default function RewardedApplicationOffer({
     ad_unit: OFFERWALL_PROVIDER,
     format: OFFERWALL_FORMAT,
     provider: OFFERWALL_PROVIDER,
+    // AdSense's automatic video already ran on this page view: one reason ours may not come.
+    auto_rewarded_shown: readAutoRewardedShown(window),
     ...(decisionRef.current
       ? { gate_status: decisionRef.current.status, consent_state: decisionRef.current.consent }
       : {}),
   });
+
+  // The visitor closes the offer. On the paid choice, with neither path taken,
+  // that is reported once.
+  const choiceDismissTrackedRef = useRef(false);
+  const dismiss = () => {
+    const choice = lastPaidChoiceRef.current;
+    if (phaseRef.current === 'choice' && !choiceDismissTrackedRef.current && !paidChosen?.()) {
+      choiceDismissTrackedRef.current = true;
+      trackAssistedApplicationEvent('assisted_application_choice_dismissed', {
+        ...offerwallContext(),
+        ...(choice?.unifiedCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {}),
+      });
+    }
+    onDismiss?.();
+  };
+  const dismissFromBackdrop = useApplicationOfferBackdropDismiss(dismiss);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -532,7 +555,7 @@ export default function RewardedApplicationOffer({
     // irrevocable is in flight. A released Offerwall cannot be taken back,
     // and its own appear timeout (5 s) or the redirect ends that screen.
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && canDismissNow()) onDismiss?.();
+      if (event.key === 'Escape' && canDismissNow()) dismiss();
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -719,10 +742,20 @@ export default function RewardedApplicationOffer({
     }
   };
 
+  const skipsReload = (decision: GateDecision) => decision.status === 'released' && offerwallTimedOutRecently(jobId);
+
   // Reload once to resume this click where only a fresh page load can hold
   // the Offerwall. `choice: 'free'` when the visitor took the free path of the
   // paid choice: the resumed click then goes straight to the Offerwall.
   const reloadForOfferwall = (decision: GateDecision, extra: { choice?: string } = {}) => {
+    // This job's release just ran out without a video: a reload of this
+    // `released` page does not bring one (6 clicks of 6), so the click goes to
+    // the employer. A reason of its own, outside the paid fallback's list.
+    if (skipsReload(decision)) {
+      reportNotReleased(decision);
+      reportUnavailable('offerwall_timed_out_before');
+      return;
+    }
     const reason = NOT_HELD_REASON[decision.status as Exclude<OfferwallGateStatus, 'held'>];
     if (onReload && markOfferwallResume(jobId, {
       reason,
@@ -898,6 +931,7 @@ export default function RewardedApplicationOffer({
       },
       onAppearTimeout: (): OfferwallAppearTimeoutDecision => {
         appearTimeoutTrackedRef.current = true;
+        rememberOfferwallTimeout(true, jobId);
         trackAssistedApplicationEvent('rewarded_offerwall_not_shown', {
           ...offerwallContext(),
           reason: 'appear_timeout',
@@ -917,6 +951,8 @@ export default function RewardedApplicationOffer({
       },
       onShown: ({ shownMs, root }) => {
         if (!mountedRef.current) return;
+        // A video did come on screen: a later click may reload for one again.
+        rememberOfferwallTimeout(false, jobId);
         // Once the visitor opted in to the GPT video, GPT is authoritative:
         // a late Offerwall report (a callback already queued, or a browser
         // without AbortController) must not take this flow over.
@@ -1034,12 +1070,13 @@ export default function RewardedApplicationOffer({
     lastPaidChoiceRef.current?.onChooseFree?.();
     const decision = decisionRef.current;
     const reloadFirst = decision?.plan === 'reload';
+    const noVideoLeft = Boolean(reloadFirst && decision && skipsReload(decision));
     trackAssistedApplicationEvent('assisted_application_choose_external', {
       ...offerwallContext(),
       ...(lastPaidChoiceRef.current?.unifiedCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {}),
-      reason: reloadFirst
+      reason: reloadFirst && !noVideoLeft
         ? 'offerwall_reload'
-        : stageFailedRef.current
+        : noVideoLeft || stageFailedRef.current
           ? 'offerwall_unavailable'
           : stagedReadyRef.current ? 'offerwall_ready' : 'offerwall_pending',
     });
@@ -1365,7 +1402,7 @@ export default function RewardedApplicationOffer({
         externalLabel={t('jobBoard.assisted.externalCtaVideo')}
         onChooseExternal={chooseFree}
         onChoosePaid={choice.onChoosePaid}
-        onClose={() => onDismiss?.()}
+        onClose={dismiss}
         paidLoading={choice.paidLoading}
         error={choice.error}
       />

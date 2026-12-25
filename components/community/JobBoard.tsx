@@ -3230,6 +3230,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // The resumed click had already taken the free path of the paid choice: it
  // goes straight to the Offerwall, and a failure never brings the choice back.
  const [rewardedApplicationFreeChosen, setRewardedApplicationFreeChosen] = useState(false);
+ // The open offer's candidate asked to pay (measure only: a later close is not a dismissal).
+ const assistedPaidChosenRef = useRef(false);
  // The reason of a direct hand-off (no ad, paid fallback off) whose new tab
  // waits for a click or a confirmation: the offer's "open" card opens it.
  const rewardedDirectHandoffReasonRef = useRef<string | null>(null);
@@ -3242,6 +3244,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const applicationOfferOpenRef = useRef(false);
  useEffect(() => {
   if (!rewardedApplicationJob && !assistedApplicationJob) applicationOfferOpenRef.current = false;
+ }, [assistedApplicationJob, rewardedApplicationJob]);
+ useEffect(() => {
+  if (!rewardedApplicationJob && !assistedApplicationJob) assistedPaidChosenRef.current = false;
  }, [assistedApplicationJob, rewardedApplicationJob]);
  useEffect(() => {
   if (!rewardedApplicationJob) {
@@ -8777,6 +8782,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   assistedSignInRef.current = true;
   setAssistedSignInBusy(true);
   const option = assistedPayOptionRef.current;
+  assistedPaidChosenRef.current = true;
   trackAssistedApplicationEvent('assisted_application_choose_paid', {
    ...assistedApplicationJobContext(job, assistedApplicationVariant),
    ...extra,
@@ -8856,6 +8862,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   // A resumed checkout is the one the candidate asked for before signing in; `choose_paid` went out then.
   const startedBy: AssistedCheckoutInitiation = checkoutResumed ? 'explicit' : initiation;
   if (!isUnifiedCheckoutStart && !isSheetRetry && !checkoutResumed) {
+   assistedPaidChosenRef.current = true;
    trackAssistedApplicationEvent('assisted_application_choose_paid', checkoutEventContext);
   }
   if (checkoutResumed) {
@@ -8986,8 +8993,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
  };
 
- const startBoardCheckout = (job: JobListing, initiation: AssistedCheckoutInitiation = 'explicit') =>
-  startAssistedCheckout(job, { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER }, initiation);
+ const startBoardCheckout = (job: JobListing, initiation: AssistedCheckoutInitiation = 'explicit') => {
+  // Asked for, it is the choice to pay, even before anything is submitted or while a start is under way.
+  if (initiation === 'explicit') assistedPaidChosenRef.current = true;
+  return startAssistedCheckout(job, { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER }, initiation);
+ };
 
  const autoStartBoardCheckout = (job: JobListing) => {
   if (assistedCheckoutBusy || assistedCheckoutInFlightRef.current
@@ -9172,6 +9182,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const reportAssistedPaymentChoice = useCallback((seenBy: 'button' | 'widget') => {
   const payment = activeSumUpPayment;
   if (!payment) return;
+  assistedPaidChosenRef.current = true;
   // An order the offer opened by itself becomes one the candidate asked for. The answer is ignored: the
   // form on screen stays the same.
   if (payment.initiation === 'auto' && !assistedPromotedOrdersRef.current.has(payment.orderId)) {
@@ -9598,6 +9609,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   assistedResumeOptionRef.current = marker.paymentOption ?? null;
   applicationOfferOpenRef.current = true;
   if (marker.source === 'rewarded') {
+   assistedPaidChosenRef.current = true;
    setRewardedApplicationJob(job);
    return;
   }
@@ -10073,6 +10085,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    <a
     href={activeCheckoutRedirect.url}
     onClick={() => {
+     assistedPaidChosenRef.current = true;
      if (checkoutContinueEventContext) {
       trackAssistedApplicationEvent('assisted_application_choose_paid', checkoutContinueEventContext);
      }
@@ -10238,6 +10251,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      } : {}),
     } : undefined}
     paidOfferSeen={rewardedApplicationFreeChosen}
+    paidChosen={() => assistedPaidChosenRef.current}
    />
   </Suspense>
  ) : null;
