@@ -1,7 +1,7 @@
 {
   "key": "straumann",
   "label": "Straumann",
-  "generatedAt": "2026-12-25T10:50:25.694Z",
+  "generatedAt": "2026-12-25T22:42:22.325Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 14933,
-  "avgDurationMs": 14933,
+  "durationMs": 16207,
+  "avgDurationMs": 16207,
   "durationHistory": [
-    14933
+    16207
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://careers.straumann.com/global/en/job/22927/head-of-global-health-safety-operations-m-f-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:50:11.906Z",
+      "crawledAt": "2026-12-25T22:42:07.749Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -61,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:50:11.906Z",
+      "validThrough": "2027-03-19T22:42:07.749Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://careers.straumann.com/global/en/job/22497/cdc-operations-manager-m-f-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:50:11.675Z",
+      "crawledAt": "2026-12-25T22:42:07.523Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -106,7 +106,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:50:11.675Z",
+      "validThrough": "2027-02-03T22:42:07.523Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://careers.straumann.com/global/en/job/22795/mecanicien-de-maintenance-machines-speciales",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:50:11.413Z",
+      "crawledAt": "2026-12-25T22:42:07.137Z",
       "addressLocality": "Villeret",
       "addressRegion": "BE",
       "postalCode": "2613",
@@ -151,7 +151,7 @@
       "salarySource": "estimated",
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:50:11.413Z",
+      "validThrough": "2027-03-02T22:42:07.137Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -173,7 +173,7 @@
       "url": "https://careers.straumann.com/global/en/job/22479/zahntechniker-design-digital-cad-w-m-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:50:11.166Z",
+      "crawledAt": "2026-12-25T22:42:06.941Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -195,7 +195,7 @@
       "postalCode": "4310",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:50:11.166Z",
+      "validThrough": "2027-03-25T22:42:06.941Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -217,7 +217,7 @@
       "url": "https://careers.straumann.com/global/en/job/19026/apprentissage-mecanicien-de-production-et-polymecanicien-cfc",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:50:11.002Z",
+      "crawledAt": "2026-12-25T22:42:06.558Z",
       "addressLocality": "Villeret",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -240,7 +240,7 @@
       "postalCode": "2613",
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:50:11.002Z",
+      "validThrough": "2027-01-24T22:42:06.558Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -262,7 +262,7 @@
       "url": "https://careers.straumann.com/global/en/job/21681/global-medical-education-life-cycle-and-demo-materials-manager",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:50:10.821Z",
+      "crawledAt": "2026-12-25T22:42:06.316Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -285,7 +285,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:50:10.821Z",
+      "validThrough": "2027-01-24T22:42:06.316Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -296,5 +296,5 @@
       }
     }
   ],
-  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }
