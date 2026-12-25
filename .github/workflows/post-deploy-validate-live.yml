@@ -862,6 +862,28 @@ jobs:
           final_failed_tests=()
           write_summary
 
+      # Baselines are recaptured from the LIVE site after an intentional design
+      # change. Read from the build commit, a recapture only counted for the
+      # build after next: publish 51710813734 failed on baselines older than the
+      # menu it published, and the publish of the build already running would
+      # have failed on the same files. Unreadable main = the build's own files.
+      - name: Take the visual baselines from main
+        shell: bash
+        env:
+          BASELINE_DIR: tests/e2e/seo-visual-regression.spec.ts-snapshots
+        run: |
+          set -uo pipefail
+          for wait_s in 0 10 30; do
+            sleep "$wait_s"
+            if timeout 60 git -c protocol.version=2 fetch --no-tags --no-recurse-submodules --filter=blob:none --depth=1 origin refs/heads/main \
+              && timeout 60 git checkout FETCH_HEAD -- "$BASELINE_DIR"; then
+              echo "[visual-baselines] from main $(git rev-parse --short=11 FETCH_HEAD)"
+              git diff --cached --stat -- "$BASELINE_DIR"
+              exit 0
+            fi
+          done
+          echo "::warning::[visual-baselines] main is unreadable; comparing with the baselines of the build commit"
+
       # Visual regression on the LIVE site. Skipped until linux baselines
       # are committed (run regenerate-visual-baselines.yml workflow_dispatch
       # to generate them). On failure, validate-live fails → rollback fires

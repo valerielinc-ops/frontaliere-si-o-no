@@ -276,3 +276,75 @@ describe('post-deploy live smoke retry contract', () => {
     expect(result.e2eAttempts).toBe('1');
   });
 });
+
+describe('visual baselines of the live gate', () => {
+  const name = 'Take the visual baselines from main';
+  const DIR = 'tests/e2e/seo-visual-regression.spec.ts-snapshots';
+
+  function git(cwd: string, ...args: string[]): string {
+    const result = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { cwd, encoding: 'utf8' });
+    if (result.status !== 0) throw new Error(result.stderr);
+    return result.stdout.trim();
+  }
+
+  /** A checkout pinned at the build commit, one baseline refresh behind its origin's main. */
+  function makeCheckout() {
+    const root = mkdtempSync(join(tmpdir(), 'visual-baselines-'));
+    temporaryDirectories.push(root);
+    const origin = join(root, 'origin');
+    mkdirSync(join(origin, DIR), { recursive: true });
+    git(origin, 'init', '-q', '-b', 'main');
+    writeFileSync(join(origin, DIR, 'home-chromium-linux.png'), 'old');
+    writeFileSync(join(origin, 'spec.ts'), 'build');
+    git(origin, 'add', '-A');
+    git(origin, 'commit', '-q', '-m', 'build');
+    const checkout = join(root, 'checkout');
+    git(root, 'clone', '-q', origin, checkout);
+    git(checkout, 'checkout', '-q', '--detach', 'HEAD');
+    writeFileSync(join(origin, DIR, 'home-chromium-linux.png'), 'new');
+    writeFileSync(join(origin, 'spec.ts'), 'main');
+    git(origin, 'commit', '-q', '-am', 'refresh');
+    return { root, origin, checkout };
+  }
+
+  function runStep(cwd: string, root: string) {
+    // The step's waits and `timeout` are not what is under test here.
+    const bin = join(root, 'bin');
+    mkdirSync(bin);
+    writeFileSync(join(bin, 'sleep'), '#!/bin/sh\nexit 0\n');
+    writeFileSync(join(bin, 'timeout'), '#!/bin/sh\nshift\nexec "$@"\n');
+    chmodSync(join(bin, 'sleep'), 0o755);
+    chmodSync(join(bin, 'timeout'), 0o755);
+    const step = JOB.steps.find((candidate) => candidate.name === name);
+    return spawnSync('bash', ['-c', String(step?.run)], {
+      cwd,
+      encoding: 'utf8',
+      env: { ...process.env, ...step?.env, PATH: `${bin}:${process.env.PATH}` },
+    });
+  }
+
+  const read = (checkout: string, file: string) => readFileSync(join(checkout, file), 'utf8');
+
+  it('runs right before the comparison that reads them', () => {
+    const names = JOB.steps.map((step) => step.name);
+    expect(names.indexOf(name)).toBeGreaterThan(-1);
+    expect(names[names.indexOf(name) + 1]).toBe('E2E visual regression (live)');
+  });
+
+  it('takes the refreshed baselines and nothing else from main', () => {
+    const { root, checkout } = makeCheckout();
+    const result = runStep(checkout, root);
+    expect(result.status, result.stderr).toBe(0);
+    expect(read(checkout, `${DIR}/home-chromium-linux.png`)).toBe('new');
+    expect(read(checkout, 'spec.ts')).toBe('build');
+  });
+
+  it('keeps the baselines of the build commit, and stays green, when main is unreadable', () => {
+    const { root, origin, checkout } = makeCheckout();
+    rmSync(origin, { recursive: true, force: true });
+    const result = runStep(checkout, root);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('::warning::[visual-baselines] main is unreadable');
+    expect(read(checkout, `${DIR}/home-chromium-linux.png`)).toBe('old');
+  });
+});
