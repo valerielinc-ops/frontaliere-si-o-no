@@ -65,6 +65,13 @@ describe('related-search postings pre-pass: sparse path', () => {
     expect(computeTokenPostings({ jobs, locale: 'it', tokens: ['cuoc', 'uoc'], sparse: true }).map((entry) => entry.list)).toEqual([[1], [1]]);
   });
 
+  it('does not take a word that has every gram of the token but not the token', () => {
+    const jobs = [{ title: '2121', description: '' }, { title: '51212', description: '' }];
+    for (const sparse of [false, true]) {
+      expect(computeTokenPostings({ jobs, locale: 'it', tokens: ['1212'], sparse })[0].list).toEqual([1]);
+    }
+  });
+
   it('indexes only the grams a token can read', () => {
     const { wanted2, wanted3 } = wantedGramsForTokens(['oss', 'it', 'q', 'lugan']);
     expect([...wanted2].sort((a, b) => a - b)).toEqual([encodeSearchGram('it')]);

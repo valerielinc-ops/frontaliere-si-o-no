@@ -227,8 +227,9 @@ function buildSparseGramIndex(haystacks, wanted) {
  * The distinct words of the haystacks (maximal ASCII alphanumeric runs) and,
  * for each, the jobs that contain it, ascending.
  *
- * A requested token is alphanumeric (any other token has no gram, hence no
- * candidates), so a haystack includes it exactly when one of its words does.
+ * For a token of two or more alphanumeric characters, a haystack includes it
+ * exactly when one of its words does. Any other token has no gram, hence no
+ * candidates, on the dense path too.
  * Searching short distinct words instead of 35k haystacks of ~2,400 characters is
  * what makes a token cheap: the haystack scan was 48.6 s of the 57 s of the en
  * pre-pass in run 51710809723.
