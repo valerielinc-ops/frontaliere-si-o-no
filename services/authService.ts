@@ -1645,7 +1645,10 @@ function scheduleAuthObserver() {
  }
  
  // Handle redirect result (from signInWithRedirect on mobile / fallback)
+ // Whether the provider answered: what throws after that is not a failed sign-in.
+ let providerAnswered = false;
  _authModule.getRedirectResult(authInstance).then(async (result: any) => {
+ providerAnswered = true;
  logAuthDebug('useAuth:getRedirectResult:resolved', {
  hasResult: Boolean(result),
  hasUser: Boolean(result?.user),
@@ -1703,8 +1706,8 @@ function scheduleAuthObserver() {
  code: error?.code || null,
  message: error?.message || null,
  });
- // Only a Google redirect still pending: the success branch above clears it.
- if (sessionStorage.getItem('auth_redirect_provider') !== 'google') return;
+ // Only the provider's own refusal of a pending Google redirect.
+ if (providerAnswered || sessionStorage.getItem('auth_redirect_provider') !== 'google') return;
  const jobGateContext = peekAuthJobContext();
  const returnPath = (sessionStorage.getItem('auth_redirect_path') || window.location.pathname).split('?')[0];
  import('@/services/analytics').then(({ Analytics }) => {

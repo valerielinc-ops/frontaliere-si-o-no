@@ -290,6 +290,20 @@ describe('a failed Google sign-in from a job gate reaches auth_fail', () => {
     expect(failures()).toEqual([{ ...failed, errorCode: 'auth/account-exists-with-different-credential' }]);
   });
 
+  it('not for an exception after Google already answered', async () => {
+    const page = await loadPage();
+    page.auth.saveAuthJobContext(gate);
+    // Throws inside the success branch, before the redirect marker is removed.
+    firebaseAuth.redirectResult = {
+      user: reader,
+      get operationType(): string { throw new Error('after the answer'); },
+    };
+    await redirectReturn(page, 'google');
+
+    expect(window.sessionStorage.getItem('auth_redirect_provider')).toBe('google');
+    expect(failures()).toEqual([]);
+  });
+
   it.each(['auth/popup-closed-by-user', 'auth/redirect-cancelled-by-user', 'auth/user-cancelled'])(
     'not when the visitor closed it (%s)',
     async (code) => {

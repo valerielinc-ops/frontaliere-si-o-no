@@ -261,6 +261,18 @@ describe('single-screen offer with an account', () => {
     expect(mocks.checkout).toHaveBeenCalledTimes(2);
   });
 
+  it('takes an asked-for single-screen checkout as the choice to pay, before anything is submitted', async () => {
+    render(board({ authUser: account }));
+    await openOffer();
+    await screen.findByTestId('card-panel', {}, { timeout: 5000 });
+    expect(mocks.paidChosen()).toBe(false);
+
+    await act(async () => { mocks.choiceProps?.onChoosePaid(); });
+
+    expect(mocks.paidChosen()).toBe(true);
+    await settle();
+  });
+
   it('counts a wallet payment, seen only through the widget answer, once per checkout', async () => {
     render(board({ authUser: account }));
     await openOffer();

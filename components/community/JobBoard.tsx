@@ -8993,8 +8993,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
  };
 
- const startBoardCheckout = (job: JobListing, initiation: AssistedCheckoutInitiation = 'explicit') =>
-  startAssistedCheckout(job, { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER }, initiation);
+ const startBoardCheckout = (job: JobListing, initiation: AssistedCheckoutInitiation = 'explicit') => {
+  // Asked for, it is the choice to pay, even before anything is submitted or while a start is under way.
+  if (initiation === 'explicit') assistedPaidChosenRef.current = true;
+  return startAssistedCheckout(job, { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER }, initiation);
+ };
 
  const autoStartBoardCheckout = (job: JobListing) => {
   if (assistedCheckoutBusy || assistedCheckoutInFlightRef.current

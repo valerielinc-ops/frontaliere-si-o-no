@@ -514,10 +514,10 @@ describe('RewardedApplicationOffer — a release of this session already ran out
     return view;
   };
 
-  const nextClick = (status: typeof mocks.status) => {
+  const nextClick = (status: typeof mocks.status, jobId = 'job-1') => {
     mocks.status = status;
     consent('granted');
-    const p = props();
+    const p = { ...props(), jobId };
     render(<RewardedApplicationOffer {...p} />);
     return p;
   };
@@ -534,6 +534,22 @@ describe('RewardedApplicationOffer — a release of this session already ran out
       expect.objectContaining({ reason: 'already_released' }),
     ]);
     expect(takeOfferwallResume('job-1')).toBeNull();
+  });
+
+  it('reloads as before for another job', () => {
+    timedOutRelease().unmount();
+    const p = nextClick('released', 'job-2');
+
+    expect(p.onReload).toHaveBeenCalledTimes(1);
+    expect(p.onUnavailable).not.toHaveBeenCalled();
+  });
+
+  it.each([[9, 0], [11, 1]])('keeps the memory for ten minutes (%i min later: %i reload)', (minutes, reloads) => {
+    vi.useFakeTimers();
+    timedOutRelease().unmount();
+    vi.advanceTimersByTime(minutes * 60_000);
+
+    expect(nextClick('released').onReload).toHaveBeenCalledTimes(reloads);
   });
 
   it('still reloads for the other causes', () => {

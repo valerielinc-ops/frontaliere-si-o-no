@@ -31,7 +31,7 @@ import {
   markOfferwallResume,
   offerwallConsentState,
   offerwallGateWaitMs,
-  offerwallTimedOutThisSession,
+  offerwallTimedOutRecently,
   planOfferwallClick,
   rememberOfferwallTimeout,
   waitForOfferwallGate,
@@ -419,7 +419,6 @@ export default function RewardedApplicationOffer({
   const offerwallAdsSentRef = useRef(false);
   const loadingRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const dismissFromBackdrop = useApplicationOfferBackdropDismiss(onDismiss);
   // The hand-off card's buttons stay clear of Google's anchor ad.
   const adClearance = useApplicationOfferAdClearance();
 
@@ -467,6 +466,7 @@ export default function RewardedApplicationOffer({
     }
     onDismiss?.();
   };
+  const dismissFromBackdrop = useApplicationOfferBackdropDismiss(dismiss);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -742,13 +742,13 @@ export default function RewardedApplicationOffer({
     }
   };
 
-  const skipsReload = (decision: GateDecision) => decision.status === 'released' && offerwallTimedOutThisSession();
+  const skipsReload = (decision: GateDecision) => decision.status === 'released' && offerwallTimedOutRecently(jobId);
 
   // Reload once to resume this click where only a fresh page load can hold
   // the Offerwall. `choice: 'free'` when the visitor took the free path of the
   // paid choice: the resumed click then goes straight to the Offerwall.
   const reloadForOfferwall = (decision: GateDecision, extra: { choice?: string } = {}) => {
-    // The session's release already ran out without a video: a reload of this
+    // This job's release just ran out without a video: a reload of this
     // `released` page does not bring one (6 clicks of 6), so the click goes to
     // the employer. A reason of its own, outside the paid fallback's list.
     if (skipsReload(decision)) {
@@ -931,7 +931,7 @@ export default function RewardedApplicationOffer({
       },
       onAppearTimeout: (): OfferwallAppearTimeoutDecision => {
         appearTimeoutTrackedRef.current = true;
-        rememberOfferwallTimeout(true);
+        rememberOfferwallTimeout(true, jobId);
         trackAssistedApplicationEvent('rewarded_offerwall_not_shown', {
           ...offerwallContext(),
           reason: 'appear_timeout',
@@ -952,7 +952,7 @@ export default function RewardedApplicationOffer({
       onShown: ({ shownMs, root }) => {
         if (!mountedRef.current) return;
         // A video did come on screen: a later click may reload for one again.
-        rememberOfferwallTimeout(false);
+        rememberOfferwallTimeout(false, jobId);
         // Once the visitor opted in to the GPT video, GPT is authoritative:
         // a late Offerwall report (a callback already queued, or a browser
         // without AbortController) must not take this flow over.

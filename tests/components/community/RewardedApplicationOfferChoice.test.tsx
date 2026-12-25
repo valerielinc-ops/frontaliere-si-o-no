@@ -60,7 +60,7 @@ vi.mock('@/services/offerwallClickGate', () => ({
 
 import RewardedApplicationOffer from '@/components/community/RewardedApplicationOffer';
 import { setAdsConsent } from '@/services/adsConsent';
-import { takeOfferwallResume } from '@/services/offerwallRecovery';
+import { rememberOfferwallTimeout, takeOfferwallResume } from '@/services/offerwallRecovery';
 import { itReady } from '@/services/i18n';
 import { hasTransientUserActivation, watchNewTabOpened } from '@/services/userActivation';
 import { setUserActivation } from '../../helpers/userActivation';
@@ -585,6 +585,19 @@ describe('RewardedApplicationOffer — the paid choice closed with neither path 
     expect(p.onDismiss).toHaveBeenCalledTimes(2);
   });
 
+  it('is reported once when closed from the backdrop', () => {
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(1_000);
+    const p = props();
+    render(<RewardedApplicationOffer {...p} />);
+    // Past the grace that swallows the second click of a double click.
+    clock.mockReturnValue(5_000);
+    fireEvent.click(screen.getByTestId('assisted-application-offer'));
+    clock.mockRestore();
+
+    expect(p.onDismiss).toHaveBeenCalledTimes(1);
+    expect(dismissed()).toHaveLength(1);
+  });
+
   it('carries the single-screen trigger', () => {
     render(<RewardedApplicationOffer {...props()} paidChoice={{ onChoosePaid: vi.fn(), unifiedCheckout: true }} />);
     fireEvent.keyDown(document, { key: 'Escape' });
@@ -613,7 +626,7 @@ describe('RewardedApplicationOffer — the paid choice closed with neither path 
   });
 
   it('sends the free click after a timed-out release straight to the employer, with no reload', () => {
-    window.sessionStorage.setItem('frontaliere_offerwall_timed_out_v1', '1');
+    rememberOfferwallTimeout(true, 'job-1');
     mocks.status = 'released';
     const p = props();
     render(<RewardedApplicationOffer {...p} />);
