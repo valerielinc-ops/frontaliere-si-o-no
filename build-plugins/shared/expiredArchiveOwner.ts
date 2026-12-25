@@ -249,13 +249,22 @@ export function hasExplicitExpiredRouteOwner(
   ));
 }
 
-/** Check the actual locale path before either renderer can use the payload. */
+/** The slug names the place of the record, or is the address the record was published at. */
+export function slugNamesRecordPlace(job: ExpiredArchiveRecord, slug: string): boolean {
+  return archiveLocationMatchesSlug(job, slug) || ownSlugNamesPosting(job, slug);
+}
+
+/**
+ * Check the actual locale path before either renderer can use the payload.
+ * `namesPlace`: slugNamesRecordPlace(), for a caller that remembers its verdict.
+ */
 export function verifiedExpiredArchiveRoute(
   job: ExpiredArchiveRecord | undefined, slug: string, locale: string, exactOnly = false,
   routeClaims?: ExpiredArchiveRouteClaims,
+  namesPlace: (job: ExpiredArchiveRecord, slug: string) => boolean = slugNamesRecordPlace,
 ): boolean {
   return Boolean(job && hasRecordedJobIdentity(job)
     && expiredSlugRank(job, slug, locale) >= (exactOnly ? 2 : 1)
-    && (archiveLocationMatchesSlug(job, slug) || ownSlugNamesPosting(job, slug)
+    && (namesPlace(job, slug)
       || hasExplicitExpiredRouteOwner(job, slug, locale, routeClaims)));
 }

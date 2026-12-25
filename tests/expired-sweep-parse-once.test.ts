@@ -11,6 +11,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { GSC_DEMAND_MIN_IMPRESSED_PATHS } from '../build-plugins/shared/trafficEvidenceFilter';
+import { JOB_BOARD_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/jobBoardNoindexTargetMarker.mjs';
 import { EXPIRED_JOB_EDGE_DATASET_PREFIX } from '../scripts/lib/expired-job-edge-dataset.mjs';
 import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 
@@ -122,6 +123,12 @@ async function sweep(budget?: string, { edgeSections }: { edgeSections?: string 
   }
 }
 
+/** With a budget of 0 every address gets its own copy of the record, so nothing is shared between twins. */
+function expectSameBytes(after: Record<string, string>, before: Record<string, string>) {
+  expect(Object.keys(after)).toEqual(Object.keys(before));
+  for (const [file, bytes] of Object.entries(before)) expect(after[file] === bytes, file).toBe(true);
+}
+
 describe('expired sweep: disk-backed archive records', () => {
   afterEach(() => { vi.useRealTimers(); });
 
@@ -135,8 +142,7 @@ describe('expired sweep: disk-backed archive records', () => {
       const page = path.join(buildCanonicalJobDetailPath('de', 'BE', `de-stelle-0-${name}-bern`), 'index.html').replace(/^\/+/, '');
       expect(after.tree[page]).toContain(`Sachbearbeitung ${name}`);
     }
-    expect(Object.keys(after.tree)).toEqual(Object.keys(before.tree));
-    for (const [file, bytes] of Object.entries(before.tree)) expect(after.tree[file] === bytes, file).toBe(true);
+    expectSameBytes(after.tree, before.tree);
   }, 600_000);
 
   it('records pages for the edge dataset only when a section is requested', async () => {
@@ -152,6 +158,13 @@ describe('expired sweep: disk-backed archive records', () => {
       const page = path.join(buildCanonicalJobDetailPath('de', 'BE', `de-stelle-0-${name}-bern`), 'index.html').replace(/^\/+/, '');
       expect(idle.tree[page]).toContain(`Sachbearbeitung ${name}`);
       expect(requested.tree[page]).toBeUndefined();
+      expect(idle.tree[page]).toContain('<meta name=robots content=noindex,follow>');
+      expect(idle.tree[page].split(JOB_BOARD_NOINDEX_TARGET_MARKER)).toHaveLength(2);
     }
+    // Old postings without demand are the bulk of the archive: also there the
+    // texts shared by the addresses of one posting change no byte.
+    const alone = await sweep('0', { edgeSections: '' });
+    expect(alone.parses).toBeGreaterThan(idle.parses);
+    expectSameBytes(idle.tree, alone.tree);
   }, 600_000);
 });

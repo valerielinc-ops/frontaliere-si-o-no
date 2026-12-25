@@ -148,6 +148,7 @@ import {
  pushPaginationSitemapEntry,
 } from './shared/paginationIndexPolicy';
 import {
+ slugNamesRecordPlace,
  verifiedExpiredArchiveRoute,
  type ExpiredArchiveRecord,
  type ExpiredArchiveRecordWithIdentity,
@@ -157,6 +158,7 @@ import { hasRecordedJobIdentity } from './shared/jobArchiveEvidence';
 import { assertNoRetiredJobTitle } from './shared/retiredJobTitleGate';
 import { landingRoute, UnresolvedJobLandings, type UnresolvedJobLanding } from './shared/unresolvedJobLanding';
 import { withInferredCanton } from './shared/archivedRecordCanton';
+import { ExpiredRecordMemo } from './shared/expiredRecordMemo';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
@@ -293,6 +295,7 @@ import { JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER } from './shared/jobBoardEdit
 import { buildEditorialBelowFloorBridgeHtml } from './shared/editorialBelowFloorBridge';
 import {
  hasNoindexRobotsMeta,
+ insertJobBoardNoindexTargetMarker,
  markJobBoardNoindexTargetHtml,
  noindexJobAliasHtml,
  writeExpiredCrossLocaleBridgeHtml,
@@ -1990,6 +1993,11 @@ function replaceActiveJobSeed(html: string, seedJson: string): string {
  * origin). Estimated bands also reach the complete JobPosting contract, but
  * remain visibly labelled as estimates (owner decision 2026-10-24).
  */
+const SALARY_FORMATTERS = Object.fromEntries((['it', 'en', 'de', 'fr'] as const).map((locale) => [
+ locale,
+ new Intl.NumberFormat(`${locale}-CH`, { maximumFractionDigits: 0 }),
+])) as Record<'it' | 'en' | 'de' | 'fr', Intl.NumberFormat>;
+
 export function formatActiveJobSalaryText(
  locale: 'it' | 'en' | 'de' | 'fr',
  salaryMin: number,
@@ -1997,10 +2005,7 @@ export function formatActiveJobSalaryText(
  salaryCurrency: string,
  salarySource?: string | null,
 ): string {
- const salaryFormatter = new Intl.NumberFormat(
-  locale === 'de' ? 'de-CH' : locale === 'fr' ? 'fr-CH' : locale === 'en' ? 'en-CH' : 'it-CH',
-  { maximumFractionDigits: 0 },
- );
+ const salaryFormatter = SALARY_FORMATTERS[locale] ?? SALARY_FORMATTERS.it;
  if (Number.isFinite(salaryMin)) {
   const range = Number.isFinite(salaryMax) && salaryMax > salaryMin
    ? `${salaryCurrency} ${salaryFormatter.format(salaryMin)} - ${salaryFormatter.format(salaryMax)}`
@@ -15100,7 +15105,8 @@ ${staticAnalyticsHtml}
  const __tShellMinify = phaseTimer();
  const out = html.replace(/\n[ \t]+/g, '\n');
  recordPhase('ejp:shell:minify', __tShellMinify);
- return markJobBoardNoindexTargetHtml(out);
+ // The page carries exactly the robots tag of this call: no need to look for it.
+ return robotsTag.includes('noindex') ? insertJobBoardNoindexTargetMarker(out) : markJobBoardNoindexTargetHtml(out);
  };
 
  // Build one exact static-shell template per locale. The Worker fills only
@@ -16004,9 +16010,18 @@ ${staticAnalyticsHtml}
   const key = job ? expiredSweepClaimKeyByRow.get(job) : undefined;
   return key && job ? expiredSweepRouteClaims.claimsOf(key, job, slug) : undefined;
  };
+ // The verdict does not depend on the language, and the languages of one address
+ // ask for it in a row.
+ let placeVerdict: { job: object; slug: string; named: boolean } | undefined;
+ const slugNamesRecordPlaceOnce = (job: ExpiredArchiveRecord, slug: string): boolean => {
+  if (placeVerdict?.job !== job || placeVerdict.slug !== slug) {
+   placeVerdict = { job, slug, named: slugNamesRecordPlace(job, slug) };
+  }
+  return placeVerdict.named;
+ };
  const recordWasVerifiedForRoute = (job: ExpiredArchiveRecordWithIdentity | undefined, path: string, locale: string, slug: string, exactOnly = false): boolean => {
   const leaf = demandRouteSlug(path);
-  if (!verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly, expiredSweepClaimsOf(job, leaf))) return false;
+  if (!verifiedExpiredArchiveRoute(job, leaf, locale, exactOnly, expiredSweepClaimsOf(job, leaf), slugNamesRecordPlaceOnce)) return false;
   if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);
   return leaf === slug || !expiredArchiveOwners.hasClaim(leaf) || expiredArchiveOwners.matches(job, leaf);
  };
@@ -16179,6 +16194,7 @@ ${staticAnalyticsHtml}
  // The sweep reads a disk record once per alias, and the aliases of one record
  // are scattered: keep the last parsed ones, within a budget of JSON bytes.
  archiveOverflow.keepParsed(intFromEnv('EXPIRED_SWEEP_PARSED_BYTES', 8_000_000));
+ const expiredRecordMemo = new ExpiredRecordMemo();
  expiredSweepTiming = newExpiredSweepTiming();
  expiredSweepClock = new ExpiredSweepClock();
  const sweepStartCounters = expiredSweepTiming;
@@ -16234,7 +16250,7 @@ ${staticAnalyticsHtml}
   }
   if (sweepTask.pathScoped) continue;
   if (trackedPath && demandRouteSlug(trackedPath) !== slug) continue;
-  if (!verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale, false, expiredRouteSlugClaims)) continue;
+  if (!verifiedExpiredArchiveRoute(expiredRouteOwner, slug, locale, false, expiredRouteSlugClaims, slugNamesRecordPlaceOnce)) continue;
   const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug, trackedPath, expiredRouteSlugClaims);
   if (routeCanton) {
    routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
@@ -16403,7 +16419,9 @@ ${staticAnalyticsHtml}
  // body. The IT shard only needs a decision-only render for locale paths that
  // can actually appear in its sitemap; unsafe, claimed, bridge and edge-owned
  // paths must stay excluded by the same shared predicate below.
- const expiredSitemapCandidateLocales = indexableLocalePageSet(
+ // Every reader also asks for `expiredDemandIndexable`: without it (19 jobs out
+ // of 20) there is nothing to compute.
+ const expiredSitemapCandidateLocales: ReadonlySet<typeof localeList[number]> = !expiredDemandIndexable ? new Set() : indexableLocalePageSet(
   localeList,
   (candidateLocale) => {
    const candidatePath = paths[candidateLocale];
@@ -16432,6 +16450,9 @@ ${staticAnalyticsHtml}
  // them once per slug instead of 4× saves ~50μs/iter × 58k = ~2-3 s
  // of redundant work across the expired-soft-landing build phase.
  const hasRealTitle = hasRecordedJobIdentity(ejData) || gscInfo?.recordedIdentity === true;
+ // Texts below that come from this record alone are the same on all the
+ // addresses of the posting. Another source on the page: nothing is shared.
+ const memoRecord = hasRealTitle && ejData && !gscInfo && !slugInfo ? ejData : undefined;
  const employerAttribution = ejData?.employerAttribution;
  const recordedEmployer = employerAttribution === 'verified' || employerAttribution === 'unverified';
  const unverifiedEmployer = employerAttribution === 'unverified';
@@ -16444,11 +16465,12 @@ ${staticAnalyticsHtml}
  const jobCanton = hasRealTitle ? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation }) : AGGREGATE_KEY;
  const jobSector = String(ejData?.sector || '');
  const jobContract = String(ejData?.contract || '');
- const jobDatePosted = resolveRolloutPostingDate(ejData || {}, () => String(ejData?.datePosted || '')) || '';
+ const jobDatePosted = expiredRecordMemo.get(memoRecord, 'datePosted',
+  () => resolveRolloutPostingDate(ejData || {}, () => String(ejData?.datePosted || '')) || '');
  const jobExpiredAt = String(ejData?.expiredAt || '');
  // The archive keeps the estimate of the day the listing closed; an
  // apprenticeship may still carry the pay of an employee there.
- const pay = withCurrentTrainingEstimate(ejData);
+ const pay = expiredRecordMemo.get(memoRecord, 'pay', () => withCurrentTrainingEstimate(ejData));
  const jobSalaryMin = typeof pay?.salaryMin === 'number' && Number.isFinite(pay.salaryMin) && pay.salaryMin > 0
   ? pay.salaryMin
   : typeof pay?.baseSalary?.value?.minValue === 'number' && Number.isFinite(pay.baseSalary.value.minValue) && pay.baseSalary.value.minValue > 0
@@ -16465,14 +16487,14 @@ ${staticAnalyticsHtml}
  // 2026-11-10); the original title stays the identity (`owner.title` below).
  const recordedTitleForLocale = (loc: string): string =>
   String(localizedJobDisplayTitle(ejData, loc) || localizedJobDisplayTitle(gscInfo, loc) || '');
- const recordedJobTitle = hasRealTitle
+ const recordedJobTitle = expiredRecordMemo.get(memoRecord, 'title', () => hasRealTitle
   ? stripLiteralMarkdownFromTitle(String(jobDisplayTitle(ejData) || jobDisplayTitle(gscInfo) || ''))
-  : '';
- const recordedJobTitleByLocale: Partial<Record<JobSeoLocale, string>> = recordedJobTitle
+  : '');
+ const recordedJobTitleByLocale = expiredRecordMemo.get(memoRecord, 'titleByLocale', (): Partial<Record<JobSeoLocale, string>> => recordedJobTitle
   ? Object.fromEntries(localeList.map((loc) => [loc, stripLiteralMarkdownFromTitle(recordedTitleForLocale(loc))]))
-  : {};
+  : {});
  // Headlines already composed for this record, shared by its locales.
- const __expiredTitleKeys: string[] = [];
+ const __expiredTitleKeys = expiredRecordMemo.get(memoRecord, 'titleKeys', (): string[] => []);
  const sameCompanyActiveJobs = jobCompany
  ? (companyActiveJobsMap.get(`${jobCanton}:${jobCompany.toLowerCase()}`) || [])
  : [];
@@ -16610,17 +16632,19 @@ ${staticAnalyticsHtml}
  // are NOT (they vary by locale — see note above the loop).
  const jobTitle = landing
   ? landing.heading
-  : stripLiteralMarkdownFromTitle(safeJobDisplayTitle(recordedTitleForLocale(locale), locale, ejData ?? gscInfo, copy.title));
+  : expiredRecordMemo.get(memoRecord, `heading:${locale}`,
+   () => stripLiteralMarkdownFromTitle(safeJobDisplayTitle(recordedTitleForLocale(locale), locale, ejData ?? gscInfo, copy.title)));
  const jobDescription = hasRealTitle ? stripLeadingSectionLabel(String(ejData?.descriptionByLocale?.[locale] || ejData?.descriptionByLocale?.it || ejData?.description || gscInfo?.descriptionByLocale?.[locale] || gscInfo?.descriptionByLocale?.it || '')) : '';
  // SERP title via the same composer as ACTIVE job pages, so an expired listing
  // reads like a job result ("Role — Company a Zell"), not like an archive
  // record. Candidate selection works on the RAW strings; only lengths are
  // measured escaped, because esc() is applied ONCE at the <title> call site.
  const __expiredMeasure = (s: string): number => esc(s).length;
- const __expiredRole = titleNamingRole(jobTitle, [recordedJobTitle, ...Object.values(recordedJobTitleByLocale)]);
- const __expiredLocaleQualifier = recordedJobTitle
+ const __expiredRole = expiredRecordMemo.get(memoRecord, `role:${locale}`,
+  () => titleNamingRole(jobTitle, [recordedJobTitle, ...Object.values(recordedJobTitleByLocale)]));
+ const __expiredLocaleQualifier = expiredRecordMemo.get(memoRecord, `qualifier:${locale}`, () => recordedJobTitle
   ? jobTitleLocaleQualifiers(recordedJobTitle, jobCompany, jobLocation, __expiredMeasure, recordedJobTitleByLocale, locale, __expiredTitleKeys)[locale]
-  : undefined;
+  : undefined);
  const __expiredCompose = (disambiguator?: string, replaces?: ReadonlySet<'company' | 'city'>): string => composeSerpJobTitle(
   __expiredRole,
   replaces?.has('company') ? '' : jobCompany,
@@ -16633,7 +16657,7 @@ ${staticAnalyticsHtml}
  );
  // A list of vacancies is noindex and shared by many URLs: its heading is the
  // title, without a token that would only pretend to tell them apart.
- const __expiredPlainTitle = landing ? landing.heading : __expiredCompose();
+ const __expiredPlainTitle = landing ? landing.heading : expiredRecordMemo.get(memoRecord, `plainTitle:${locale}`, () => __expiredCompose());
  const __expiredRepeatsHeading = !landing
   && titleCompareKey(__expiredPlainTitle) === titleCompareKey(composeJobPageH1(jobTitle, jobCompany));
  // One registry with the ACTIVE job pages: a re-posted twin (active page +
@@ -16672,14 +16696,14 @@ ${staticAnalyticsHtml}
   ? ` ${__descConnector} ${__descCity}${displayCanton && !__descSplit.conflict && displayCanton !== __descCity ? ` (${displayCanton})` : ''}`
   : '';
  const __descRelated = `. ${archiveRelatedLabel[locale] || archiveRelatedLabel.it}.`;
- const pageDesc = landing ? landing.description : `${jobMetaIntro({
+ const pageDesc = landing ? landing.description : expiredRecordMemo.get(memoRecord, `description:${locale}`, () => `${jobMetaIntro({
   locale,
   title: jobTitle,
   company: jobCompany,
   place: __descPlace,
   joiner: ' — ',
   maxChars: META_DESCRIPTION_MAX_CHARS - __descRelated.length,
- })}${__descRelated}`;
+ })}${__descRelated}`);
 
  // Seed expired job data as window global so the SPA can render
  // rich content (title, company, description) without depending on
@@ -16788,14 +16812,14 @@ ${staticAnalyticsHtml}
  : [...__slCandidatePaths, __slItLegacyMirror];
  const __slKeepProse = trafficFilter.hasTrafficEvidence(__slProsePaths);
  // Description and facts of this job, the same for the static page and the edge record.
- const composeExpiredCore = (): string[] => landing ? [landing.sectionsHtml] : composeExpiredJobCoreParts({
+ const composeExpiredCore = (): readonly string[] => landing ? [landing.sectionsHtml] : expiredRecordMemo.get(memoRecord, `core:${locale}`, () => composeExpiredJobCoreParts({
   locale, esc,
   jobTitle, jobCompany, jobLocation, displayCanton, jobDescription, jobRequirements,
   salaryText: jobSalaryMin !== undefined
    ? formatActiveJobSalaryText(locale, jobSalaryMin, jobSalaryMax ?? Number.NaN, jobSalaryCurrency, jobSalarySource)
    : '',
   jobContract, jobSector, jobDatePosted, jobExpiredAt,
- });
+ }));
  // Not decideMulti(...).reason === 'has-traffic': that returns 'no-pattern' for a class
  // with no approved pattern (soft-landing-expired has none) and so was always false.
  // In a requested section every expired page gets a record, also when it stays
@@ -17024,7 +17048,7 @@ ${staticAnalyticsHtml}
    title: hasRealTitle ? realTitle : undefined,
    sourceTitle: hasRealTitle ? ejData?.title : undefined,
    description: hasRealTitle
-    ? renderJobPostingDescription(jobDescription, locale, jobRequirements)
+    ? expiredRecordMemo.get(memoRecord, `schemaDescription:${locale}`, () => renderJobPostingDescription(jobDescription, locale, jobRequirements))
     : undefined,
    company: hasRealTitle ? realCompany : undefined,
    companyKey: recordedEmployer ? expiredCompanyKey : hasRealTitle ? ejData?.companyKey || slugInfo?.companyKey : undefined,
@@ -17513,6 +17537,7 @@ ${staticAnalyticsHtml}
  };
  expiredSweepRouteClaims.clear();
  archiveOverflow.keepParsed(0);
+ expiredRecordMemo.clear();
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sweep route claims: ${JSON.stringify(expiredSweepClaimStats)}`);
 
  // Release the final partial chunk before the retained-set checkpoint. The
