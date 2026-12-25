@@ -19,6 +19,8 @@ function makeCorpus(seed: number, size: number) {
     'bellinzona', 'cuoco', 'cameriere', 'elettricista', 'meccanico', 'ingegnere',
     'software', 'developer', 'vendita', 'contabile', 'pulizie', 'autista', 'oss', 'it',
     'ai', 'crèche', 'éducatrice', 'Zürich', 'straße', 'ﬁnance', '42', 'b2b', 'x',
+    // Words end at any other character: no match may cross it.
+    'front-end', 'full/part', 'c++', 'h.r',
   ];
   const pick = (n: number) => Array.from({ length: n }, () => words[Math.floor(rand() * words.length)]).join(' ');
   return Array.from({ length: size }, (_, i) => ({
@@ -35,6 +37,7 @@ function makeCorpus(seed: number, size: number) {
 const TOKENS = [
   'infermier', 'magazzin', 'lugan', 'oss', 'it', 'ai', 'b2', '42', 'zzz', 'q', 'ticin',
   'developer', 'softw', 'nonexistent', 'aaa', 'eleel', 'crech', 'educatric', 'strass', 'financ',
+  'front', 'tend', 'ntend', 'lpar', 'nd', 'hr', 'c++', 'front-end',
 ];
 
 describe('related-search postings pre-pass: sparse path', () => {
@@ -48,6 +51,26 @@ describe('related-search postings pre-pass: sparse path', () => {
       expect(dense.filter((e) => e.list.length > 0).length).toBeGreaterThan(5);
     });
   }
+
+  it('gives each token its own list, ascending and without duplicates', () => {
+    const jobs = [
+      { title: 'logistica logistico', description: 'magazzino' },
+      { title: 'cuoco', description: 'logistica' },
+      { title: 'logistico', description: '' },
+    ];
+    const entries = computeTokenPostings({ jobs, locale: 'it', tokens: ['logistic', 'cuoc', 'cuoco'], sparse: true });
+    expect(entries[0].list).toEqual([0, 1, 2]);
+    expect(entries[1].list).toEqual([1]);
+    entries[1].list.push(99);
+    expect(computeTokenPostings({ jobs, locale: 'it', tokens: ['cuoc', 'uoc'], sparse: true }).map((entry) => entry.list)).toEqual([[1], [1]]);
+  });
+
+  it('does not take a word that has every gram of the token but not the token', () => {
+    const jobs = [{ title: '2121', description: '' }, { title: '51212', description: '' }];
+    for (const sparse of [false, true]) {
+      expect(computeTokenPostings({ jobs, locale: 'it', tokens: ['1212'], sparse })[0].list).toEqual([1]);
+    }
+  });
 
   it('indexes only the grams a token can read', () => {
     const { wanted2, wanted3 } = wantedGramsForTokens(['oss', 'it', 'q', 'lugan']);
