@@ -23,7 +23,8 @@ import { isFaqQuestionHeading } from './shared/faqQuestionPrefixes';
 import { renderArticleSiteNav } from './shared/articleSiteNav';
 import { boostDescriptionForCtr } from './shared/ctrBoostDescription';
 import { composeArticleMetaDescription } from './shared/articleMetaDescription';
-import { articleDescriptionBudget, isHumanTragedy } from './shared/humanTragedy.mjs';
+import { isHumanTragedy } from './shared/humanTragedy.mjs';
+import { articleDescriptionBudget, noDescFillerTag } from './shared/descriptionFiller';
 import { ARTICLE_SECTION_DESCRIPTORS, SITE_RENDERED_ARTICLE_SECTION_DESCRIPTORS, extractBlogEntryPositions, blogKeyToArticleId, type OgSection as OgSectionDescriptor } from './shared/articleSectionDescriptors';
 import { ARTICLE_ROBOTS_INDEX_ENHANCED } from './shared/robotsDirective';
 import { hasArticleBodyPromptPlaceholder } from './shared/articleBodyQuality';
@@ -2057,7 +2058,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  ${FAVICON_LINKS}
  <title>${esc(htmlPageTitle)}</title>
- <meta name="description" content="${esc(metaDescription)}">
+ <meta name="description" content="${esc(metaDescription)}">${tragic ? `\n ${noDescFillerTag(en.articleId)}` : ''}
  <link rel="canonical" href="${effectiveCanonicalUrl}">
  <meta property="og:type" content="article">
  <meta property="og:url" content="${effectiveCanonicalUrl}">

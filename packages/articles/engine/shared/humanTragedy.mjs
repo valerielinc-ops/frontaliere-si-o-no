@@ -127,19 +127,3 @@ export function isHumanTragedy(title, lead = '', slug = '') {
   if (![head, intro, normalizeText(String(slug || ''))].some((text) => DOMAIN_RE.test(text))) return true;
   return tellsOneEvent(rawTitle, rawLead, head, intro);
 }
-
-/**
- * La descrizione di una cronaca tragica non si allunga con testo generico: il
- * tetto passato al clamp del sito scende alla lunghezza del testo, cosi' il suo
- * pavimento (`min(120, tetto)`) e' gia' raggiunto. Per ogni altro articolo il
- * tetto resta quello di sempre.
- *
- * @param {string} description
- * @param {number} max tetto SERP del sito
- * @param {boolean} tragic esito di `isHumanTragedy` per l'articolo
- */
-export function articleDescriptionBudget(description, max, tragic) {
-  if (!tragic) return max;
-  const length = String(description || '').replace(/\s+/g, ' ').trim().length;
-  return Math.min(max, length);
-}

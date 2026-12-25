@@ -39,6 +39,7 @@ import { buildJobPostingFaqPairs, type BuildJobPostingFaqOptions } from '../buil
 import { resolveJobApplicationUrl } from './jobApplicationDestination';
 import { getCantonDisplayName } from '../build-plugins/shared/cantonDisplay';
 import { resolveJobCanton } from '../build-plugins/shared/cantonSection';
+import { articleDescriptionBudget, hasStaticNoDescFiller } from '../packages/articles/engine/shared/descriptionFiller';
 import { buildTitleWithBrand, buildJobTitleWithLocation, clampMetaDescription, META_DESCRIPTION_MAX_CHARS, truncateHeadline, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS } from '../build-plugins/shared/titleSuffix';
 import { resolveGuideLocaleSeo } from '../build-plugins/shared/guideLocaleSeo';
 import { resolveFiscoLocaleSeo } from '../build-plugins/shared/fiscoLocaleSeo';
@@ -1954,10 +1955,6 @@ export async function updateMetaTags(section: string): Promise<void> {
  const articleAuthorRegistry: ArticleAuthorRegistry | undefined = isBlogArticle
  ? await loadArticleAuthorRegistry()
  : undefined;
- // Stessa regola del motore statico: sotto un lutto la descrizione non si allunga.
- const humanTragedy = isBlogArticle
-   ? await import('../packages/articles/engine/shared/humanTragedy.mjs')
-   : null;
  if (updateEpoch !== seoUpdateEpoch || window.location.pathname !== pathnameSnapshot) return;
 
  // FRO: Expired job soft-landing pages — preserve static HTML metadata.
@@ -2073,14 +2070,13 @@ export async function updateMetaTags(section: string): Promise<void> {
  // runs in the static emit (build-plugins/htmlTemplate.ts) so the JS-rendered
  // DOM and the static HTML expose an identical, non-truncated snippet.
  // Closes SearchAtlas audit 141162 meta_desc_invalid_length (487 SSG pages).
- // Lo slug e' il titolo italiano: vale anche quando la pagina e' in un'altra lingua.
- const tragicArticle = humanTragedy !== null && (
-   humanTragedy.isHumanTragedy(baseMetaTitle, baseMetaDescription, blogArticleId)
-   || humanTragedy.isHumanTragedy(blogArticleId.replace(/-/g, ' '), '', blogArticleId)
- );
+ // Se il build ha scritto che questa descrizione non si allunga (lutti e
+ // incidenti), qui si legge quel verdetto: niente riclassificazione.
  const clampedMetaDescription = clampMetaDescription(
    metaDescription,
-   humanTragedy?.articleDescriptionBudget(metaDescription, META_DESCRIPTION_MAX_CHARS, tragicArticle),
+   isBlogArticle
+     ? articleDescriptionBudget(metaDescription, META_DESCRIPTION_MAX_CHARS, hasStaticNoDescFiller(document, blogArticleId))
+     : undefined,
    locale,
  );
  const metaOgDescription = clampedMetaDescription;
