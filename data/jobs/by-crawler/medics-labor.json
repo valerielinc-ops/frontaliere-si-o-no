@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medics-labor",
-  "assembledAt": "2026-12-25T11:04:25.836Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-25T11:14:34.479Z",
+  "runId": "179819715912949105",
   "jobs": [
     {
       "id": "medics-labor-02acae239835",
@@ -35,7 +35,7 @@
       "url": "https://app.reflinejobs.io/1474/0150/pub/115/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T11:04:12.069Z",
+      "crawledAt": "2026-12-25T11:14:17.699Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T11:04:12.069Z",
+      "validThrough": "2027-03-19T11:14:17.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -172,7 +172,7 @@
       "validThrough": "2027-02-21T11:09:24.111Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-25T11:04:12.376Z"
+      "crawlerMissAt": "2026-12-25T11:14:18.007Z"
     }
   ]
 }
