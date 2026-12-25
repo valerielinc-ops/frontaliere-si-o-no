@@ -25,9 +25,8 @@
  * plugin's tokenizeQuery, so the haystack here must be stemmed identically.
  *
  * `sparse` (repository variable RELATED_SEARCH_POSTINGS_SPARSE=1, off by
- * default) indexes only the grams the requested tokens can read and
- * intersects all of a token's 3-gram lists before the `includes` filter.
- * Same entries, less work: see relatedSearchPostingsCore.mjs.
+ * default) looks each token up in the distinct words of the corpus instead of
+ * scanning every haystack. Same entries: see relatedSearchPostingsCore.mjs.
  */
 import { parentPort, workerData } from 'node:worker_threads';
 import { computeTokenPostings } from './relatedSearchPostingsCore.mjs';
