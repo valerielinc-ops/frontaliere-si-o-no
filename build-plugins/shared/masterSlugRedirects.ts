@@ -2,10 +2,15 @@
 // copy of the page is written there. One list, computed once per build: the SEO
 // self-heal leaves those addresses unwritten and the job-canon map publishes a
 // redirect for each of them. A path skipped without its redirect is a 404.
+//
+// In the per-locale deploy the `en`/`de`/`fr` legs skip and only the `it` leg
+// publishes, so every input of this plan must be the same in all four: the
+// prepared snapshot and data read before any BUILD_LOCALE filter.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { activeJobEmittedRouteSlugsForLocale } from '../../scripts/lib/active-job-route-slug.mjs';
+import { hasOffensiveTerm } from '../../scripts/lib/offensive-term-guard.mjs';
 import { parseJsonNoDuplicates } from '../../scripts/lib/json-no-duplicates.mjs';
 import { buildCanonicalJobDetailPath } from './jobDetailPath';
 import { loadExactVacancyClaims } from './jobCanonExactVacancyPaths';
@@ -27,6 +32,15 @@ export function routePolicySlugs(rootDir: string): Set<string> {
   return slugs;
 }
 
+/** What happened to the addresses with no page copy, for the build log. */
+export interface MasterSlugPlanStats {
+  candidates: number;
+  targetNotRendered: number;
+  excluded: number;
+  unproven: number;
+  ambiguous: number;
+}
+
 const names = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((name): name is string => typeof name === 'string') : [];
 
@@ -38,6 +52,7 @@ export function planMasterSlugRedirects(
     isRendered: (route: string) => boolean;
     isExcluded: (locale: JobCanonLocale, slug: string) => boolean;
   },
+  stats: MasterSlugPlanStats = { candidates: 0, targetNotRendered: 0, excluded: 0, unproven: 0, ambiguous: 0 },
 ): Map<string, MasterSlugRedirect> {
   const redirects = new Map<string, MasterSlugRedirect>();
   const owners = new Map<string, ActiveJobSlugMapRow>();
@@ -51,7 +66,12 @@ export function planMasterSlugRedirects(
       // A copy of the page is written there: nothing to redirect.
       if (admitsPhysicalBridge(buildCanonicalJobDetailPath(locale, job, slug, canton), job) !== false) continue;
       const targetPath = buildCanonicalJobDetailPath(locale, job, routes[0].slug, canton);
-      if (!isRendered(targetPath) || isExcluded(locale, slug) || !admits(locale, slug, targetPath)) continue;
+      stats.candidates++;
+      if (!isRendered(targetPath)) { stats.targetNotRendered++; continue; }
+      // The map plugin drops a redirect onto a slug with an offensive term that
+      // it cannot find in its own manifest: never skip the page on that bet.
+      if (isExcluded(locale, slug) || hasOffensiveTerm(routes[0].slug, locale)) { stats.excluded++; continue; }
+      if (!admits(locale, slug, targetPath)) { stats.unproven++; continue; }
       const key = masterSlugRedirectKey(locale, slug);
       redirects.set(key, { locale, slug, targetPath });
       owners.set(key, job);
@@ -68,7 +88,7 @@ export function planMasterSlugRedirects(
       for (const name of used) {
         const key = masterSlugRedirectKey(locale, name);
         const owner = owners.get(key);
-        if (owner && owner !== job) redirects.delete(key);
+        if (owner && owner !== job && redirects.delete(key)) stats.ambiguous++;
       }
     }
   }

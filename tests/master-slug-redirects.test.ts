@@ -44,6 +44,15 @@ describe('planMasterSlugRedirects', () => {
     expect(planned([job, { id: 'careers-page-02', canton: 'BE', slug: 'other-posting', ...fields }])).toEqual([]);
   });
 
+  it('plans nothing onto a slug the map plugin could drop as offensive, and counts every outcome', () => {
+    const offensive = { ...job, slugByLocale: { ...job.slugByLocale, de: 'pedophile-beratung-bern' } };
+    const stats = { candidates: 0, targetNotRendered: 0, excluded: 0, unproven: 0, ambiguous: 0 };
+    const redirects = planMasterSlugRedirects([offensive], open, stats);
+    expect([...redirects.values()].filter((redirect) => redirect.locale === 'de')).toEqual([]);
+    expect(stats.excluded).toBe(1);
+    expect(stats.candidates).toBe(stats.excluded + redirects.size);
+  });
+
   it('leaves to their own route policy the slugs it names', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'route-policy-'));
     try {

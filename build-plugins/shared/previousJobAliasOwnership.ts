@@ -23,12 +23,22 @@ function primaryPosting(record: Posting): string | null {
   return identities.size === 1 ? identities.values().next().value ?? null : null;
 }
 
+// Employer, title and place of a record: null when one of them is missing.
+function advertisement(record: unknown): string | null {
+  const { companyKey, company, title, location, addressLocality } = record as Record<string, unknown>;
+  const parts = [companyKey || company, title, addressLocality || location].map((value) =>
+    (typeof value === 'string' ? value.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') : ''));
+  return parts.every(Boolean) ? parts.join('\u0000') : null;
+}
+
 export function createPreviousJobAliasOwnership(
   activeLeaves: ReadonlySet<string>,
   registryPath: (locale: JobCanonLocale, slug: string) => string | undefined = () => undefined,
   activeCurrentLeaves: ReadonlySet<string> = new Set(),
 ) {
   const archives = new Map<string, string | null>();
+  // The one advertisement every archived claimant of a path carries, if any.
+  const archiveAds = new Map<string, string | null>();
   const archiveWorkerOwners = new Map<string, string | null>();
   const archiveWorkerPaths = new Map<string, string | null>();
   const crossLocaleTargetOwners = new Map<string, string | null>();
@@ -65,6 +75,7 @@ export function createPreviousJobAliasOwnership(
     if (!previousCandidate && !activeCurrentLeaves.has(slug)) return;
     let ownClaims = slugClaims;
     let owner: string | null | undefined;
+    let ad: string | null | undefined;
     for (const locale of JOB_CANON_LOCALES) {
       const history = record.previousSlugsByLocale?.[locale];
       const hasLocalizedClaim = record.slugByLocale?.[locale] === slug
@@ -105,6 +116,8 @@ export function createPreviousJobAliasOwnership(
         if (previousCandidate) {
           archiveLeaves.add(slug);
           recordOwner(archives, path, owner);
+          if (ad === undefined) ad = advertisement(record);
+          recordOwner(archiveAds, path, ad);
         }
         recordArchiveWorkerOwner(locale, slug, path, owner);
       }
@@ -116,7 +129,11 @@ export function createPreviousJobAliasOwnership(
     if (!archives.has(path)) return true;
     const owner = archives.get(path);
     const claimant = owner && primaryPosting(job);
-    if (!owner || !claimant || owner !== claimant) {
+    // A posting that was closed and republished under a new id (same employer,
+    // title and place) keeps claiming its old address. Sending that address to
+    // the open copy is what the reader wants; refusing left it on the listing.
+    const ad = archiveAds.get(path);
+    if ((!owner || !claimant || owner !== claimant) && !(ad && ad === advertisement(job))) {
       const paths = rejected.get(slug) ?? new Set<string>();
       paths.add(path);
       rejected.set(slug, paths);

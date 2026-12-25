@@ -234,9 +234,9 @@ import {
  resetIncrementalManifestInputCache,
 } from './shared/incrementalManifest.mjs';
 import { stableJobId } from './shared/stableJobId.mjs';
-import { bindJobCanonActiveOwnerAdmission, loadJobCanonSourceOwners, type JobCanonAliasAdmission } from './shared/jobCanonActiveOwners';
+import { bindJobCanonActiveOwnerAdmission, loadJobCanonSourceOwners, routeCanton, type JobCanonAliasAdmission } from './shared/jobCanonActiveOwners';
 import { loadExactVacancyClaims, stampExactVacancyDestination } from './shared/jobCanonExactVacancyPaths';
-import { masterSlugRedirectKey, planMasterSlugRedirects, routePolicySlugs, type MasterSlugRedirect } from './shared/masterSlugRedirects';
+import { masterSlugRedirectKey, planMasterSlugRedirects, routePolicySlugs, type MasterSlugPlanStats, type MasterSlugRedirect } from './shared/masterSlugRedirects';
 import { filterFastLaneHubInventory } from './shared/fastLaneHubInventory';
 import {
   computeJobsSeoEmitterFingerprints,
@@ -15346,6 +15346,8 @@ ${staticAnalyticsHtml}
  // map and left unwritten by the self-heal below. Planned before any
  // BUILD_LOCALE filter, so every shard agrees with the map owner.
  let masterSlugRedirects = new Map<string, MasterSlugRedirect>();
+ const masterSlugStats: MasterSlugPlanStats = { candidates: 0, targetNotRendered: 0, excluded: 0, unproven: 0, ambiguous: 0 };
+ const masterSlugPlanStartedAt = performance.now();
  if (!options.fastLane && sourceOwners && activeOwnerAdmission) {
   const policySlugs = routePolicySlugs(rootDir);
   masterSlugRedirects = planMasterSlugRedirects(activeBridgeJobs, {
@@ -15356,12 +15358,11 @@ ${staticAnalyticsHtml}
     || activeJobPagePathsForManifest.has(route.slice(0, -1)),
    isExcluded: (locale, slug) => RESERVED_HUB_SLUGS.has(slug)
     || isCompanyHubNamespaceSlug(slug, locale)
-    || policySlugs.has(slug)
-    || expiredRouteLedger.has(expiredRouteLedgerKey(locale, slug))
-    || expiredOffensiveAliases.has(expiredRouteLedgerKey(locale, slug)),
-  });
+    || policySlugs.has(slug),
+  }, masterSlugStats);
   setMasterSlugRedirects(masterSlugRedirects);
  }
+ const masterSlugPlanMs = Math.round(performance.now() - masterSlugPlanStartedAt);
  let masterSlugStubsSkipped = 0;
 
  // Resolve the same active bridge inventory consumed by PR-A before expired
@@ -18837,7 +18838,9 @@ ${staticAnalyticsHtml}
  if (!shouldEmitLocale(locale)) continue;
  // The job-canon map redirects this slug to its live page: a stub here
 // would answer 200 and shadow that redirect.
-if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPath)))) {
+// Only on a canonical section path: the Worker redirects nothing else.
+if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPath)))
+    && routeCanton(locale, withSlash(relPath)) !== null) {
  masterSlugStubsSkipped++;
  continue;
 }
@@ -18956,7 +18959,9 @@ if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPat
  }
  console.log(
   `[jobs-seo-pages] master-slug redirects: planned=${masterSlugRedirects.size} `
-  + `self-heal stubs skipped=${masterSlugStubsSkipped}`,
+  + `self-heal stubs skipped=${masterSlugStubsSkipped} planMs=${masterSlugPlanMs} `
+  + `candidates=${masterSlugStats.candidates} notRendered=${masterSlugStats.targetNotRendered} `
+  + `excluded=${masterSlugStats.excluded} unproven=${masterSlugStats.unproven} ambiguous=${masterSlugStats.ambiguous}`,
  );
  nativeJobPrefixByLocaleAndSlug.clear();
  // #6134: issue #5864 (run 31798646143) e' morta "right after the self-heal
