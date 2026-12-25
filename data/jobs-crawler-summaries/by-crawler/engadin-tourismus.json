@@ -1,7 +1,7 @@
 {
   "key": "engadin-tourismus",
   "label": "Engadin Tourismus AG",
-  "generatedAt": "2026-12-24T22:51:13.089Z",
+  "generatedAt": "2026-12-25T10:43:47.617Z",
   "total": 2,
   "discovered": null,
   "parsed": 1,
@@ -15,75 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 12961,
-  "avgDurationMs": 12961,
+  "durationMs": 9330,
+  "avgDurationMs": 9330,
   "durationHistory": [
-    12961
+    9330
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "engadin-tourismus-c77237e61377",
-      "slug": "collaboratore-trice-risorse-umane-80-100-engadin-tourismus-ag-st-moritz",
-      "company": "Engadin Tourismus AG",
-      "companyKey": "engadin-tourismus",
-      "companyDomain": "engadintourismus.ch",
-      "title": "Mitarbeiter/in Human Resources, 80-100%",
-      "location": "St. Moritz",
-      "canton": "GR",
-      "addressLocality": "St. Moritz",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7500",
-      "category": "admin",
-      "sector": "Turismo",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "MID",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/mitarbeiter-in-human-resources-80-100",
-      "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/mitarbeiter-in-human-resources-80-100",
-      "source": "Engadin Tourismus Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:08:24.654Z",
-      "firstSeenAt": "2026-09-29T21:19:13.663Z",
-      "salaryMin": 58000,
-      "salaryMax": 86500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Engadin Tourismus AG",
-        "streetAddress": "Via Maistra 1",
-        "postalCode": "7500",
-        "addressLocality": "St. Moritz",
-        "addressRegion": "GR",
-        "checkedAt": "2026-10-31T20:48:51.295Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Via Maistra 1",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T09:08:24.654Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:41:40.333Z",
-      "_qualityScore": 91,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "engadin-tourismus-3966941d4320",
@@ -112,7 +53,7 @@
       "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/lead-digital-100-m-w-d",
       "source": "Engadin Tourismus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:50:59.936Z",
+      "crawledAt": "2026-12-25T10:43:38.687Z",
       "firstSeenAt": "2026-12-19T00:14:39.344Z",
       "salaryMin": 92000,
       "salaryMax": 159000,
@@ -131,7 +72,7 @@
       },
       "streetAddress": "Via Maistra 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:50:59.936Z",
+      "validThrough": "2027-03-19T10:43:38.687Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -200,5 +141,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

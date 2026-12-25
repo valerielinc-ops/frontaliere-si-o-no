@@ -1,7 +1,7 @@
 {
   "crawlerKey": "concara",
-  "assembledAt": "2026-12-24T22:37:48.950Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T10:43:24.996Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "concara-bab4f934c9af",
@@ -35,7 +35,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/34d7c3f0-3ef6-452e-b951-37a05cdba24b",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.904Z",
+      "crawledAt": "2026-12-25T10:43:12.317Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.904Z",
+      "validThrough": "2027-01-24T10:43:12.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -136,7 +136,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/flex-pool-pflegefachperson-hf-fh-dnii-dni-fage-ags-ph-srk-flexibles-pensum-im-stundenlohn/78308678-4b4b-4886-874f-381f9f63edd8",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.903Z",
+      "crawledAt": "2026-12-25T10:43:12.316Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -207,7 +207,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:37:25.903Z",
+      "validThrough": "2027-01-24T10:43:12.316Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -242,7 +242,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-und-dipl-pflegefachperson/08069a8b-e1bc-452e-9196-e9bed635e3e1",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.901Z",
+      "crawledAt": "2026-12-25T10:43:12.315Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -330,7 +330,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.901Z",
+      "validThrough": "2027-01-24T10:43:12.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -365,7 +365,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-und-dipl-pflegefachperson-hf/95ab77cd-4ea4-489f-bdf7-abb7f4127d93",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.900Z",
+      "crawledAt": "2026-12-25T10:43:12.314Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -445,7 +445,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.900Z",
+      "validThrough": "2027-01-24T10:43:12.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -480,7 +480,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/8aa2c9b5-7362-47a8-a968-7e0393131564",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.898Z",
+      "crawledAt": "2026-12-25T10:43:12.313Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -552,91 +552,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.898Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "concara-4b20e606827e",
-      "slug": "operatore-trice-di-assistenza-e-cura-al-50-100-concara-domicil-spitex-bern-bern",
-      "slugByLocale": {
-        "it": "operatore-trice-di-assistenza-e-cura-al-50-100-concara-domicil-spitex-bern-bern",
-        "en": "care-and-support-worker-50-100-concara-domicil-spitex-bern-bern",
-        "de": "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern",
-        "fr": "employe-e-de-soins-et-d-assistance-50-100-concara-domicil-spitex-bern-bern"
-      },
-      "company": "Concara (Domicil & Spitex Bern)",
-      "companyKey": "concara",
-      "companyDomain": "concara.ch",
-      "title": "Mitarbeiter:in Betreuung und Pflege 50-100%",
-      "titleByLocale": {
-        "it": "Collaboratore/trice nell'assistenza e nella cura 50-100%",
-        "en": "Care and Nursing Staff Member 50-100%",
-        "de": "Mitarbeiter:in Betreuung und Pflege 50-100%",
-        "fr": "Collaborateur·rice en accompagnement et soins 50-100%"
-      },
-      "description": "Aufgaben:\nDu arbeitest in der direkten Betreuung und Pflege und begleitest sie respektvoll, einfühlsam und professionell durch den Alltag. Dabei unterstützt du die Bewohnerinnen und Bewohner in ihren individuellen Bedürfnissen und trägst zu ihrem Wohlbefinden und ihrer Lebensqualität bei. Der Kontakt mit Angehörigen und Bezugspersonen gestaltet sich für dich selbstverständlich wertschätzend und empathisch.\n\nDu arbeitest eng mit dem Pflegeteam zusammen, hältst pflegerische Standards und Vorgaben ein und leistest mit deiner zuverlässigen Arbeitsweise einen wichtigen Beitrag zu einer konstant hohen Betreuungs- und Pflegequalität.\n\nAnforderungen:\n• Ausbildung auf Assistenzstufe (Assistent/-in Gesundheit/Soziales EBA, Pflegeassistent/-in FA), Lehrgang SRK/Grundkurs VBB\n\n• Du bist mit den relevanten Vorgaben zur Durchführung einer professionellen Pflege und Betreuung vertraut\n\n• Du arbeitest gerne im Team, bist lösungsorientiert und legst grossen Wert darauf, dich weiterzuentwickeln\n\nWir bieten:\n• Kompetentes, engagiertes und kollegiales Team\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nDomicil Alexandra liegt im idyllischen Naherholungsgebiet unweit der Aare. Das Haus zeichnet sich durch modernste Infrastruktur aus.",
-      "descriptionByLocale": {
-        "it": "Compiti:\nLavori in cura e cura diretta e li accompagni con rispetto, sensibilità e professionalità attraverso la vita quotidiana. Sostiene i residenti nelle loro esigenze individuali e contribuiscono al loro benessere e alla qualità della vita. Il contatto con parenti e caregiver è ovviamente apprezzato ed empatico per voi.\n\nSi lavora a stretto contatto con il team di cura, rispettare gli standard di cura e le linee guida e dare un contributo importante a una qualità costante di cura e cura con il vostro metodo di lavoro affidabile.\n\nRequisiti\n• Formazione a livello di assistente (assistante/in salute/sociale EBA, assistente/in FA), corso SRK/basic course VBB\n\n• Hai familiarità con i requisiti rilevanti per l'esecuzione di assistenza e supporto professionale\n\n• Ti piace lavorare in un team, sono orientati alla soluzione e attribuire grande importanza allo sviluppo ulteriormente\n\nOffriamo:\n• Team competente, impegnato e collaborativo\n\n• Lavoro versatile e impegnativo in un ambiente emozionante e dinamico\n\n• Cultura aziendale apprezzata e cultura della leadership orientata al valore\n\nDomicil offre ai cittadini anziani servizi stazionari in cura e cura. Con oltre 20 sedi e circa 1.600 dipendenti, Domicil è il numero 1 nella cura a lungo termine nel Cantone di Berna. Sotto l'ombrello di Concara, lavoriamo insieme a Spitex Bern per una cura integrata a tutto tondo.\n\nDomicil Alexandra si trova nella zona ricreativa locale idilliaca non lontano dall'Aare. La casa è caratterizzata dalla più moderna infrastruttura.",
-        "en": "Tasks:\nYou work in direct care and care and accompany them respectfully, sensitively and professionally through everyday life. You support the residents in their individual needs and contribute to their well-being and quality of life. The contact with relatives and caregivers is of course appreciative and empathetic for you.\n\nYou work closely with the care team, adhere to nursing standards and guidelines and make an important contribution to a consistently high quality of care and care with your reliable work method.\n\nRequirements\n• Training at assistant level (assistant/in health/social EBA, nursing assistant/in FA), course SRK/basic course VBB\n\n• You are familiar with the relevant requirements for carrying out professional care and support\n\n• You enjoy working in a team, are solution-oriented and attach great importance to developing yourself further\n\nWe offer:\n• Competent, committed and collaborative team\n\n• Versatile and demanding work in an exciting and dynamic environment\n\n• Appreciative corporate culture and value-oriented leadership culture\n\nDomicil offers senior citizens stationary services in care and care. With more than 20 locations and around 1,600 employees, Domicil is the number 1 in long-term care in the Canton of Bern. Under the umbrella of Concara, we are working together with Spitex Bern for integrated all-round care.\n\nDomicil Alexandra is located in the idyllic local recreation area not far from the Aare. The house is characterized by the most modern infrastructure.",
-        "de": "Aufgaben:\nDu arbeitest in der direkten Betreuung und Pflege und begleitest sie respektvoll, einfühlsam und professionell durch den Alltag. Dabei unterstützt du die Bewohnerinnen und Bewohner in ihren individuellen Bedürfnissen und trägst zu ihrem Wohlbefinden und ihrer Lebensqualität bei. Der Kontakt mit Angehörigen und Bezugspersonen gestaltet sich für dich selbstverständlich wertschätzend und empathisch.\n\nDu arbeitest eng mit dem Pflegeteam zusammen, hältst pflegerische Standards und Vorgaben ein und leistest mit deiner zuverlässigen Arbeitsweise einen wichtigen Beitrag zu einer konstant hohen Betreuungs- und Pflegequalität.\n\nAnforderungen:\n• Ausbildung auf Assistenzstufe (Assistent/-in Gesundheit/Soziales EBA, Pflegeassistent/-in FA), Lehrgang SRK/Grundkurs VBB\n\n• Du bist mit den relevanten Vorgaben zur Durchführung einer professionellen Pflege und Betreuung vertraut\n\n• Du arbeitest gerne im Team, bist lösungsorientiert und legst grossen Wert darauf, dich weiterzuentwickeln\n\nWir bieten:\n• Kompetentes, engagiertes und kollegiales Team\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nDomicil Alexandra liegt im idyllischen Naherholungsgebiet unweit der Aare. Das Haus zeichnet sich durch modernste Infrastruktur aus.",
-        "fr": "Tâches :\nVous travaillez dans des soins directs et les accompagnez respectueusement, délicatement et professionnellement dans la vie quotidienne. Vous aidez les résidents dans leurs besoins individuels et contribuez à leur bien-être et à leur qualité de vie. Le contact avec les parents et les soignants est bien sûr reconnaissant et empathique pour vous.\n\nVous travaillez en étroite collaboration avec l'équipe de soins, respectez les normes et les lignes directrices en matière de soins infirmiers et contribuez de façon importante à une qualité constante des soins et des soins grâce à votre méthode de travail fiable.\n\nExigences\n• Formation au niveau assistant (assistant/en santé/social EBA, infirmier assistant/en FA), cours SRK/cours de base VBB\n\n• Vous connaissez les exigences pertinentes en matière de soins et de soutien professionnels\n\n• Vous aimez travailler en équipe, être orienté vers la solution et attacher une grande importance à vous développer davantage\n\nNous offrons:\n• Équipe compétente, engagée et collaborative\n\n• Travail polyvalent et exigeant dans un environnement passionnant et dynamique\n\n• Appréciation de la culture d'entreprise et du leadership axé sur la valeur\n\nDomicil offre aux personnes âgées des services fixes de soins. Avec plus de 20 emplacements et environ 1600 employés, Domicil est le numéro 1 des soins de longue durée dans le canton de Berne. Sous l'égide de Concara, nous travaillons avec Spitex Bern pour des soins complets intégrés.\n\nDomicil Alexandra est situé dans la zone de loisirs local idyllique non loin de l'Aare. La maison est caractérisée par l'infrastructure la plus moderne."
-      },
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/ed1d2cd6-b360-4097-aaa8-8adacacc03bd",
-      "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.897Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Alexandraweg 22, 3006 Bern",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/ed1d2cd6-b360-4097-aaa8-8adacacc03bd",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
-        ],
-        "en": [
-          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
-        ],
-        "fr": [
-          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T15:48:33.385Z",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.897Z",
+      "validThrough": "2027-01-24T10:43:12.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -671,7 +587,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-als-nachtwache/0ca87799-9922-4151-b444-d5f74760e8ef",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.895Z",
+      "crawledAt": "2026-12-25T10:43:12.312Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -756,7 +672,91 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:37:25.895Z",
+      "validThrough": "2027-01-24T10:43:12.312Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "concara-4b20e606827e",
+      "slug": "operatore-trice-di-assistenza-e-cura-al-50-100-concara-domicil-spitex-bern-bern",
+      "slugByLocale": {
+        "it": "operatore-trice-di-assistenza-e-cura-al-50-100-concara-domicil-spitex-bern-bern",
+        "en": "care-and-support-worker-50-100-concara-domicil-spitex-bern-bern",
+        "de": "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern",
+        "fr": "employe-e-de-soins-et-d-assistance-50-100-concara-domicil-spitex-bern-bern"
+      },
+      "company": "Concara (Domicil & Spitex Bern)",
+      "companyKey": "concara",
+      "companyDomain": "concara.ch",
+      "title": "Mitarbeiter:in Betreuung und Pflege 50-100%",
+      "titleByLocale": {
+        "it": "Collaboratore/trice nell'assistenza e nella cura 50-100%",
+        "en": "Care and Nursing Staff Member 50-100%",
+        "de": "Mitarbeiter:in Betreuung und Pflege 50-100%",
+        "fr": "Collaborateur·rice en accompagnement et soins 50-100%"
+      },
+      "description": "Aufgaben:\nDu arbeitest in der direkten Betreuung und Pflege und begleitest sie respektvoll, einfühlsam und professionell durch den Alltag. Dabei unterstützt du die Bewohnerinnen und Bewohner in ihren individuellen Bedürfnissen und trägst zu ihrem Wohlbefinden und ihrer Lebensqualität bei. Der Kontakt mit Angehörigen und Bezugspersonen gestaltet sich für dich selbstverständlich wertschätzend und empathisch.\n\nDu arbeitest eng mit dem Pflegeteam zusammen, hältst pflegerische Standards und Vorgaben ein und leistest mit deiner zuverlässigen Arbeitsweise einen wichtigen Beitrag zu einer konstant hohen Betreuungs- und Pflegequalität.\n\nAnforderungen:\n• Ausbildung auf Assistenzstufe (Assistent/-in Gesundheit/Soziales EBA, Pflegeassistent/-in FA), Lehrgang SRK/Grundkurs VBB\n\n• Du bist mit den relevanten Vorgaben zur Durchführung einer professionellen Pflege und Betreuung vertraut\n\n• Du arbeitest gerne im Team, bist lösungsorientiert und legst grossen Wert darauf, dich weiterzuentwickeln\n\nWir bieten:\n• Kompetentes, engagiertes und kollegiales Team\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nDomicil Alexandra liegt im idyllischen Naherholungsgebiet unweit der Aare. Das Haus zeichnet sich durch modernste Infrastruktur aus.",
+      "descriptionByLocale": {
+        "it": "Compiti:\nLavori in cura e cura diretta e li accompagni con rispetto, sensibilità e professionalità attraverso la vita quotidiana. Sostiene i residenti nelle loro esigenze individuali e contribuiscono al loro benessere e alla qualità della vita. Il contatto con parenti e caregiver è ovviamente apprezzato ed empatico per voi.\n\nSi lavora a stretto contatto con il team di cura, rispettare gli standard di cura e le linee guida e dare un contributo importante a una qualità costante di cura e cura con il vostro metodo di lavoro affidabile.\n\nRequisiti\n• Formazione a livello di assistente (assistante/in salute/sociale EBA, assistente/in FA), corso SRK/basic course VBB\n\n• Hai familiarità con i requisiti rilevanti per l'esecuzione di assistenza e supporto professionale\n\n• Ti piace lavorare in un team, sono orientati alla soluzione e attribuire grande importanza allo sviluppo ulteriormente\n\nOffriamo:\n• Team competente, impegnato e collaborativo\n\n• Lavoro versatile e impegnativo in un ambiente emozionante e dinamico\n\n• Cultura aziendale apprezzata e cultura della leadership orientata al valore\n\nDomicil offre ai cittadini anziani servizi stazionari in cura e cura. Con oltre 20 sedi e circa 1.600 dipendenti, Domicil è il numero 1 nella cura a lungo termine nel Cantone di Berna. Sotto l'ombrello di Concara, lavoriamo insieme a Spitex Bern per una cura integrata a tutto tondo.\n\nDomicil Alexandra si trova nella zona ricreativa locale idilliaca non lontano dall'Aare. La casa è caratterizzata dalla più moderna infrastruttura.",
+        "en": "Tasks:\nYou work in direct care and care and accompany them respectfully, sensitively and professionally through everyday life. You support the residents in their individual needs and contribute to their well-being and quality of life. The contact with relatives and caregivers is of course appreciative and empathetic for you.\n\nYou work closely with the care team, adhere to nursing standards and guidelines and make an important contribution to a consistently high quality of care and care with your reliable work method.\n\nRequirements\n• Training at assistant level (assistant/in health/social EBA, nursing assistant/in FA), course SRK/basic course VBB\n\n• You are familiar with the relevant requirements for carrying out professional care and support\n\n• You enjoy working in a team, are solution-oriented and attach great importance to developing yourself further\n\nWe offer:\n• Competent, committed and collaborative team\n\n• Versatile and demanding work in an exciting and dynamic environment\n\n• Appreciative corporate culture and value-oriented leadership culture\n\nDomicil offers senior citizens stationary services in care and care. With more than 20 locations and around 1,600 employees, Domicil is the number 1 in long-term care in the Canton of Bern. Under the umbrella of Concara, we are working together with Spitex Bern for integrated all-round care.\n\nDomicil Alexandra is located in the idyllic local recreation area not far from the Aare. The house is characterized by the most modern infrastructure.",
+        "de": "Aufgaben:\nDu arbeitest in der direkten Betreuung und Pflege und begleitest sie respektvoll, einfühlsam und professionell durch den Alltag. Dabei unterstützt du die Bewohnerinnen und Bewohner in ihren individuellen Bedürfnissen und trägst zu ihrem Wohlbefinden und ihrer Lebensqualität bei. Der Kontakt mit Angehörigen und Bezugspersonen gestaltet sich für dich selbstverständlich wertschätzend und empathisch.\n\nDu arbeitest eng mit dem Pflegeteam zusammen, hältst pflegerische Standards und Vorgaben ein und leistest mit deiner zuverlässigen Arbeitsweise einen wichtigen Beitrag zu einer konstant hohen Betreuungs- und Pflegequalität.\n\nAnforderungen:\n• Ausbildung auf Assistenzstufe (Assistent/-in Gesundheit/Soziales EBA, Pflegeassistent/-in FA), Lehrgang SRK/Grundkurs VBB\n\n• Du bist mit den relevanten Vorgaben zur Durchführung einer professionellen Pflege und Betreuung vertraut\n\n• Du arbeitest gerne im Team, bist lösungsorientiert und legst grossen Wert darauf, dich weiterzuentwickeln\n\nWir bieten:\n• Kompetentes, engagiertes und kollegiales Team\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nDomicil Alexandra liegt im idyllischen Naherholungsgebiet unweit der Aare. Das Haus zeichnet sich durch modernste Infrastruktur aus.",
+        "fr": "Tâches :\nVous travaillez dans des soins directs et les accompagnez respectueusement, délicatement et professionnellement dans la vie quotidienne. Vous aidez les résidents dans leurs besoins individuels et contribuez à leur bien-être et à leur qualité de vie. Le contact avec les parents et les soignants est bien sûr reconnaissant et empathique pour vous.\n\nVous travaillez en étroite collaboration avec l'équipe de soins, respectez les normes et les lignes directrices en matière de soins infirmiers et contribuez de façon importante à une qualité constante des soins et des soins grâce à votre méthode de travail fiable.\n\nExigences\n• Formation au niveau assistant (assistant/en santé/social EBA, infirmier assistant/en FA), cours SRK/cours de base VBB\n\n• Vous connaissez les exigences pertinentes en matière de soins et de soutien professionnels\n\n• Vous aimez travailler en équipe, être orienté vers la solution et attacher une grande importance à vous développer davantage\n\nNous offrons:\n• Équipe compétente, engagée et collaborative\n\n• Travail polyvalent et exigeant dans un environnement passionnant et dynamique\n\n• Appréciation de la culture d'entreprise et du leadership axé sur la valeur\n\nDomicil offre aux personnes âgées des services fixes de soins. Avec plus de 20 emplacements et environ 1600 employés, Domicil est le numéro 1 des soins de longue durée dans le canton de Berne. Sous l'égide de Concara, nous travaillons avec Spitex Bern pour des soins complets intégrés.\n\nDomicil Alexandra est situé dans la zone de loisirs local idyllique non loin de l'Aare. La maison est caractérisée par l'infrastructure la plus moderne."
+      },
+      "needsRetranslation": false,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/ed1d2cd6-b360-4097-aaa8-8adacacc03bd",
+      "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:43:12.312Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Alexandraweg 22, 3006 Bern",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/ed1d2cd6-b360-4097-aaa8-8adacacc03bd",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
+        ],
+        "fr": [
+          "mitarbeiter-in-betreuung-und-pflege-50-100-concara-bern"
+        ]
+      },
+      "firstSeenAt": "2026-05-19T15:48:33.385Z",
+      "salaryMin": 84000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-24T10:43:12.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -791,7 +791,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/pflegeexpert-in-apn-pflege-weiterentwickeln-wirkung-nachhaltig-erzielen-mit-dir/38b657df-720a-4f0d-92da-92fc8f88696c",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.894Z",
+      "crawledAt": "2026-12-25T10:43:12.311Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -866,7 +866,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.894Z",
+      "validThrough": "2027-01-24T10:43:12.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -901,7 +901,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-oder-fachperson-gesundheit-in-der-nachtwache/a7a9257d-c0b8-4b79-9006-0edee8e7b6bd",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.892Z",
+      "crawledAt": "2026-12-25T10:43:12.310Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -950,7 +950,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.892Z",
+      "validThrough": "2027-01-24T10:43:12.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -985,7 +985,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/rai-ltcf-supervisor-in/70907f59-e5d4-46c0-ab08-017a1070651f",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.891Z",
+      "crawledAt": "2026-12-25T10:43:12.309Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1031,7 +1031,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.891Z",
+      "validThrough": "2027-01-24T10:43:12.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1065,7 +1065,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeitende-pflege-werde-teil-vom-wildesten-team-in-bern/1afee251-507e-45a4-97b4-fe6a1d18859e",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.889Z",
+      "crawledAt": "2026-12-25T10:43:12.308Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1143,7 +1143,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.889Z",
+      "validThrough": "2027-01-24T10:43:12.308Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1178,7 +1178,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-zusatzfunktion-rai-ltcf-supervisorin/356b7761-15ab-44c7-b754-58206b2190d3",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.888Z",
+      "crawledAt": "2026-12-25T10:43:12.307Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1227,7 +1227,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.888Z",
+      "validThrough": "2027-01-24T10:43:12.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1262,7 +1262,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/co-teamleiter-in-pflege/76ca6eba-10ef-46ed-8568-ccd23002156b",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.886Z",
+      "crawledAt": "2026-12-25T10:43:12.306Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1318,7 +1318,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.886Z",
+      "validThrough": "2027-01-24T10:43:12.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1353,7 +1353,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachfrau-mann-oder-fachfrau-mann-gesundheit/901629a6-6754-4aa2-92a4-848adaeeb7a8",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.884Z",
+      "crawledAt": "2026-12-25T10:43:12.305Z",
       "addressLocality": "Münchenbuchsee",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1402,7 +1402,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.884Z",
+      "validThrough": "2027-01-24T10:43:12.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1437,7 +1437,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit/370fa34c-c2f0-4b89-9955-628e01014956",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.882Z",
+      "crawledAt": "2026-12-25T10:43:12.304Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1513,7 +1513,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:37:25.882Z",
+      "validThrough": "2027-01-24T10:43:12.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1548,7 +1548,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/pflegefachpersonen-arbeiten-mit-schoenster-aussicht-ueber-belp/046c5c92-34cd-4751-8812-aa4650c357bd",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.880Z",
+      "crawledAt": "2026-12-25T10:43:12.303Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1615,7 +1615,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.880Z",
+      "validThrough": "2027-01-24T10:43:12.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1650,7 +1650,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-und-dipl-pflegefachperson-hf/4ce14469-b7cc-49b1-87e7-d09b6203f03c",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.876Z",
+      "crawledAt": "2026-12-25T10:43:12.302Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1697,7 +1697,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.876Z",
+      "validThrough": "2027-01-24T10:43:12.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1732,7 +1732,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/370d319b-a8bd-42a9-8927-2e4dc3cf43b0",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.875Z",
+      "crawledAt": "2026-12-25T10:43:12.301Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1781,7 +1781,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.875Z",
+      "validThrough": "2027-01-24T10:43:12.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1816,7 +1816,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-fachverantwortung/4424e546-dfc4-4eb1-9165-b550410121ee",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.782Z",
+      "crawledAt": "2026-12-25T10:43:12.247Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1865,7 +1865,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.782Z",
+      "validThrough": "2027-01-24T10:43:12.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1900,7 +1900,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-mit-erfahrung-im-akut-und-langzeitbereich/d4c01a83-aae2-4ea8-bec0-ab8010d285e1",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.781Z",
+      "crawledAt": "2026-12-25T10:43:12.246Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1954,7 +1954,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.781Z",
+      "validThrough": "2027-01-24T10:43:12.246Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1989,7 +1989,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/teamleiter-in-pflege/99157345-a9f9-46d0-b807-c3a7a9046229",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.780Z",
+      "crawledAt": "2026-12-25T10:43:12.245Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2038,7 +2038,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.780Z",
+      "validThrough": "2027-01-24T10:43:12.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2072,7 +2072,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachfrau-mann-hauswirtschaft-efz/4ac8d4c8-789d-4899-9cfa-ea35a998c7c7",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.778Z",
+      "crawledAt": "2026-12-25T10:43:12.243Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2123,7 +2123,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.778Z",
+      "validThrough": "2027-01-24T10:43:12.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2158,7 +2158,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege-ags-oder-pflegehelfer-in-srk/ac8a9746-1494-4fba-8ea4-327b16bef2da",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.776Z",
+      "crawledAt": "2026-12-25T10:43:12.242Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2209,7 +2209,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.776Z",
+      "validThrough": "2027-01-24T10:43:12.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2244,7 +2244,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachverantwortung-pflege-pflegeexpertin-apn-oder-fh/6a9f50d8-a917-4c23-8ff6-d08a8506f465",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.775Z",
+      "crawledAt": "2026-12-25T10:43:12.241Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2305,7 +2305,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:37:25.775Z",
+      "validThrough": "2027-01-24T10:43:12.241Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2340,7 +2340,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-oder-fachperson-gesundheit-als-nachtwache/c8254b8e-41ae-4db2-95d7-f9cd7341d7b6",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.773Z",
+      "crawledAt": "2026-12-25T10:43:12.240Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2391,7 +2391,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.773Z",
+      "validThrough": "2027-01-24T10:43:12.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2426,7 +2426,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-entwicklungsperspektiven/24825d9f-86a5-423f-842f-eb60beac273a",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.771Z",
+      "crawledAt": "2026-12-25T10:43:12.239Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2480,7 +2480,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.771Z",
+      "validThrough": "2027-01-24T10:43:12.239Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2515,7 +2515,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit/dde1ac0d-1063-4bbc-9e76-d3c2873364a6",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.770Z",
+      "crawledAt": "2026-12-25T10:43:12.238Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2576,7 +2576,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.770Z",
+      "validThrough": "2027-01-24T10:43:12.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2611,7 +2611,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege-ags-srk/c5879c57-5840-4fe6-987f-54d3d1abf47a",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.768Z",
+      "crawledAt": "2026-12-25T10:43:12.235Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2662,7 +2662,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:37:25.768Z",
+      "validThrough": "2027-01-25T10:43:12.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2696,7 +2696,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege/300c7818-f75c-4b71-a4ee-8c890cc635d5",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.767Z",
+      "crawledAt": "2026-12-25T10:43:12.234Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2747,90 +2747,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:37:25.767Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "concara-ff084f8b1133",
-      "slug": "cuoco-cuoca-efz-60-100-concara-domicil-spitex-bern-bern",
-      "slugByLocale": {
-        "it": "cuoco-cuoca-efz-60-100-concara-domicil-spitex-bern-bern",
-        "en": "cook-cook-efz-60-100-concara-domicil-spitex-bern-bern",
-        "de": "koch-kochin-efz-60-100-concara-bern",
-        "fr": "faire-cuire-cuire-efz-60-100-concara-domicil-spitex-bern-bern"
-      },
-      "company": "Concara (Domicil & Spitex Bern)",
-      "companyKey": "concara",
-      "companyDomain": "concara.ch",
-      "title": "Koch / Köchin EFZ 60-100%",
-      "titleByLocale": {
-        "it": "Cuoco / cuoca EFZ 60-100%",
-        "en": "Cook / cook EFZ 60-100 %",
-        "de": "Koch / Köchin EFZ 60-100%",
-        "fr": "Faire cuire / cuire EFZ 60-100 %"
-      },
-      "description": "Aufgaben:\nAls motivierte und aufgestellte Persönlichkeit interessierst du dich für die Gastronomie in einem Alterszentrum. Ein hohes Qualitätsbewusstsein und das Einhalten der HACCP Richtlinien sind für dich selbstverständlich. Du bringst Verständnis und Einfühlungsvermögen für ältere Menschen mit und freust dich sich in einem lebhaften Team zu arbeiten.\n\nAnforderungen:\n• Ausbildung Koch/Köchin EFZ\n\n• Gute Deutschkenntnisse\n\n• Freude am Umgang mit älteren Menschen in familiärer Atmosphäre\n\n• Gewissenhafte Arbeitsweise und Freude am Veredeln von Lebensmitteln\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 22 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.",
-      "descriptionByLocale": {
-        "it": "Compiti:\nCome personalità motivata e posizionata, siete interessati alla gastronomia in un centro di età. Una consapevolezza di alta qualità e il rispetto delle linee guida HACCP sono una questione ovviamente per voi. Porti comprensione ed empatia alle persone anziane e goditi il lavoro in una squadra vivace.\n\nRequisiti\n• Formazione chef/chef EFZ\n\n• Buona conoscenza del tedesco\n\n• Gioia di trattare con le persone anziane in un ambiente familiare\n\n• Lavoro coscienzioso e godimento della raffinatezza del cibo\n\nOffriamo:\n• 5 settimane di vacanza, da 45 anni 6 settimane, da 55 anni 7 settimane\n\n• Remunerazione funzionale e basata sulle prestazioni e benefici sociali attraenti\n\n• Team competente, impegnato e collaborativo\n\n• Lavoro versatile e impegnativo in un ambiente emozionante e dinamico\n\nDomicil offre ai cittadini anziani servizi stazionari in cura e cura. Con più di 22 sedi e circa 1.600 dipendenti, Domicil è il numero 1 nella cura a lungo termine nel cantone di Berna. Sotto l'ombrello di Concara, lavoriamo insieme a Spitex Bern per una cura integrata a tutto tondo.",
-        "en": "Tasks:\nAs a motivated and positioned personality, you are interested in gastronomy in an age centre. A high quality awareness and compliance with the HACCP guidelines are a matter of course for you. You bring understanding and empathy to older people and enjoy working in a lively team.\n\nRequirements\n• Training chef/chef EFZ\n\n• Good knowledge of German\n\n• Joy of dealing with older people in a family atmosphere\n\n• Conscientious working and enjoyment of refinement of food\n\nWe offer:\n• 5 weeks holiday, from 45 years 6 weeks, from 55 years 7 weeks\n\n• Functional and performance-based remuneration and attractive social benefits\n\n• Competent, committed and collaborative team\n\n• Versatile and demanding work in an exciting and dynamic environment\n\nDomicil offers senior citizens stationary services in care and care. With more than 22 locations and around 1,600 employees, Domicil is the number 1 in long-term care in the canton of Bern. Under the umbrella of Concara, we are working together with Spitex Bern for integrated all-round care.",
-        "de": "Aufgaben:\nAls motivierte und aufgestellte Persönlichkeit interessierst du dich für die Gastronomie in einem Alterszentrum. Ein hohes Qualitätsbewusstsein und das Einhalten der HACCP Richtlinien sind für dich selbstverständlich. Du bringst Verständnis und Einfühlungsvermögen für ältere Menschen mit und freust dich sich in einem lebhaften Team zu arbeiten.\n\nAnforderungen:\n• Ausbildung Koch/Köchin EFZ\n\n• Gute Deutschkenntnisse\n\n• Freude am Umgang mit älteren Menschen in familiärer Atmosphäre\n\n• Gewissenhafte Arbeitsweise und Freude am Veredeln von Lebensmitteln\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 22 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.",
-        "fr": "Tâches :\nPersonnalité motivée et positionnée, vous vous intéressez à la gastronomie dans un centre d'âge. Une sensibilisation de haute qualité et le respect des lignes directrices HACCP sont une question bien sûr pour vous. Vous apportez compréhension et empathie aux personnes âgées et aimez travailler dans une équipe animée.\n\nExigences\n• Chef de la formation/chef EFZ\n\n• Bonne connaissance de l'allemand\n\n• La joie de traiter avec les personnes âgées dans une ambiance familiale\n\n• Travail consciencieux et jouissance du raffinement alimentaire\n\nNous offrons:\n• 5 semaines de vacances, à partir de 45 ans 6 semaines, à partir de 55 ans 7 semaines\n\n• Rémunération fonctionnelle et axée sur les résultats et avantages sociaux intéressants\n\n• Équipe compétente, engagée et collaborative\n\n• Travail polyvalent et exigeant dans un environnement passionnant et dynamique\n\nDomicil offre aux personnes âgées des services fixes de soins. Avec plus de 22 places et environ 1600 employés, Domicil est le numéro 1 des soins de longue durée dans le canton de Berne. Sous l'égide de Concara, nous travaillons avec Spitex Bern pour des soins complets intégrés."
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-efz/ec6bb241-a366-4c82-b6d2-21d0845b9c2b",
-      "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.766Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Steigerhubelstrasse 71, 3008 Bern",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-efz/ec6bb241-a366-4c82-b6d2-21d0845b9c2b",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "koch-kochin-efz-60-100-concara-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "koch-kochin-efz-60-100-concara-bern"
-        ],
-        "en": [
-          "koch-kochin-efz-60-100-concara-bern"
-        ],
-        "fr": [
-          "koch-kochin-efz-60-100-concara-bern"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T09:23:13.738Z",
-      "salaryMin": 68500,
-      "salaryMax": 84500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 84500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:37:25.766Z",
+      "validThrough": "2027-02-04T10:43:12.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2865,7 +2782,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-pflege-und-betreuung-srk-oder-ags/1d0e190a-9aab-48a3-8f4e-85a923c49a76",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.764Z",
+      "crawledAt": "2026-12-25T10:43:12.233Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2937,7 +2854,90 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:37:25.764Z",
+      "validThrough": "2027-01-24T10:43:12.233Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "concara-ff084f8b1133",
+      "slug": "cuoco-cuoca-efz-60-100-concara-domicil-spitex-bern-bern",
+      "slugByLocale": {
+        "it": "cuoco-cuoca-efz-60-100-concara-domicil-spitex-bern-bern",
+        "en": "cook-cook-efz-60-100-concara-domicil-spitex-bern-bern",
+        "de": "koch-kochin-efz-60-100-concara-bern",
+        "fr": "faire-cuire-cuire-efz-60-100-concara-domicil-spitex-bern-bern"
+      },
+      "company": "Concara (Domicil & Spitex Bern)",
+      "companyKey": "concara",
+      "companyDomain": "concara.ch",
+      "title": "Koch / Köchin EFZ 60-100%",
+      "titleByLocale": {
+        "it": "Cuoco / cuoca EFZ 60-100%",
+        "en": "Cook / cook EFZ 60-100 %",
+        "de": "Koch / Köchin EFZ 60-100%",
+        "fr": "Faire cuire / cuire EFZ 60-100 %"
+      },
+      "description": "Aufgaben:\nAls motivierte und aufgestellte Persönlichkeit interessierst du dich für die Gastronomie in einem Alterszentrum. Ein hohes Qualitätsbewusstsein und das Einhalten der HACCP Richtlinien sind für dich selbstverständlich. Du bringst Verständnis und Einfühlungsvermögen für ältere Menschen mit und freust dich sich in einem lebhaften Team zu arbeiten.\n\nAnforderungen:\n• Ausbildung Koch/Köchin EFZ\n\n• Gute Deutschkenntnisse\n\n• Freude am Umgang mit älteren Menschen in familiärer Atmosphäre\n\n• Gewissenhafte Arbeitsweise und Freude am Veredeln von Lebensmitteln\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 22 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.",
+      "descriptionByLocale": {
+        "it": "Compiti:\nCome personalità motivata e posizionata, siete interessati alla gastronomia in un centro di età. Una consapevolezza di alta qualità e il rispetto delle linee guida HACCP sono una questione ovviamente per voi. Porti comprensione ed empatia alle persone anziane e goditi il lavoro in una squadra vivace.\n\nRequisiti\n• Formazione chef/chef EFZ\n\n• Buona conoscenza del tedesco\n\n• Gioia di trattare con le persone anziane in un ambiente familiare\n\n• Lavoro coscienzioso e godimento della raffinatezza del cibo\n\nOffriamo:\n• 5 settimane di vacanza, da 45 anni 6 settimane, da 55 anni 7 settimane\n\n• Remunerazione funzionale e basata sulle prestazioni e benefici sociali attraenti\n\n• Team competente, impegnato e collaborativo\n\n• Lavoro versatile e impegnativo in un ambiente emozionante e dinamico\n\nDomicil offre ai cittadini anziani servizi stazionari in cura e cura. Con più di 22 sedi e circa 1.600 dipendenti, Domicil è il numero 1 nella cura a lungo termine nel cantone di Berna. Sotto l'ombrello di Concara, lavoriamo insieme a Spitex Bern per una cura integrata a tutto tondo.",
+        "en": "Tasks:\nAs a motivated and positioned personality, you are interested in gastronomy in an age centre. A high quality awareness and compliance with the HACCP guidelines are a matter of course for you. You bring understanding and empathy to older people and enjoy working in a lively team.\n\nRequirements\n• Training chef/chef EFZ\n\n• Good knowledge of German\n\n• Joy of dealing with older people in a family atmosphere\n\n• Conscientious working and enjoyment of refinement of food\n\nWe offer:\n• 5 weeks holiday, from 45 years 6 weeks, from 55 years 7 weeks\n\n• Functional and performance-based remuneration and attractive social benefits\n\n• Competent, committed and collaborative team\n\n• Versatile and demanding work in an exciting and dynamic environment\n\nDomicil offers senior citizens stationary services in care and care. With more than 22 locations and around 1,600 employees, Domicil is the number 1 in long-term care in the canton of Bern. Under the umbrella of Concara, we are working together with Spitex Bern for integrated all-round care.",
+        "de": "Aufgaben:\nAls motivierte und aufgestellte Persönlichkeit interessierst du dich für die Gastronomie in einem Alterszentrum. Ein hohes Qualitätsbewusstsein und das Einhalten der HACCP Richtlinien sind für dich selbstverständlich. Du bringst Verständnis und Einfühlungsvermögen für ältere Menschen mit und freust dich sich in einem lebhaften Team zu arbeiten.\n\nAnforderungen:\n• Ausbildung Koch/Köchin EFZ\n\n• Gute Deutschkenntnisse\n\n• Freude am Umgang mit älteren Menschen in familiärer Atmosphäre\n\n• Gewissenhafte Arbeitsweise und Freude am Veredeln von Lebensmitteln\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 22 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.",
+        "fr": "Tâches :\nPersonnalité motivée et positionnée, vous vous intéressez à la gastronomie dans un centre d'âge. Une sensibilisation de haute qualité et le respect des lignes directrices HACCP sont une question bien sûr pour vous. Vous apportez compréhension et empathie aux personnes âgées et aimez travailler dans une équipe animée.\n\nExigences\n• Chef de la formation/chef EFZ\n\n• Bonne connaissance de l'allemand\n\n• La joie de traiter avec les personnes âgées dans une ambiance familiale\n\n• Travail consciencieux et jouissance du raffinement alimentaire\n\nNous offrons:\n• 5 semaines de vacances, à partir de 45 ans 6 semaines, à partir de 55 ans 7 semaines\n\n• Rémunération fonctionnelle et axée sur les résultats et avantages sociaux intéressants\n\n• Équipe compétente, engagée et collaborative\n\n• Travail polyvalent et exigeant dans un environnement passionnant et dynamique\n\nDomicil offre aux personnes âgées des services fixes de soins. Avec plus de 22 places et environ 1600 employés, Domicil est le numéro 1 des soins de longue durée dans le canton de Berne. Sous l'égide de Concara, nous travaillons avec Spitex Bern pour des soins complets intégrés."
+      },
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-efz/ec6bb241-a366-4c82-b6d2-21d0845b9c2b",
+      "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:43:12.233Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Steigerhubelstrasse 71, 3008 Bern",
+      "category": "Ospitalità",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-efz/ec6bb241-a366-4c82-b6d2-21d0845b9c2b",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "koch-kochin-efz-60-100-concara-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-efz-60-100-concara-bern"
+        ],
+        "en": [
+          "koch-kochin-efz-60-100-concara-bern"
+        ],
+        "fr": [
+          "koch-kochin-efz-60-100-concara-bern"
+        ]
+      },
+      "firstSeenAt": "2026-11-06T09:23:13.738Z",
+      "salaryMin": 68500,
+      "salaryMax": 84500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 84500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-04T10:43:12.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2972,7 +2972,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-pflege-wir-ziehen-um-zieh-mit/a2f2827c-de38-472d-850b-e0160d9c353c",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.763Z",
+      "crawledAt": "2026-12-25T10:43:12.232Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3021,7 +3021,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T22:37:25.763Z",
+      "validThrough": "2027-02-09T10:43:12.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3055,7 +3055,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson/90c50db5-7ccc-4928-a368-69cb8f8a08db",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.761Z",
+      "crawledAt": "2026-12-25T10:43:12.231Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3136,7 +3136,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T22:37:25.761Z",
+      "validThrough": "2027-01-24T10:43:12.231Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3171,7 +3171,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-demenzerfahrung/825f97f6-a96f-4292-9a21-879fcaa12b71",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.760Z",
+      "crawledAt": "2026-12-25T10:43:12.230Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3220,7 +3220,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:37:25.760Z",
+      "validThrough": "2027-02-10T10:43:12.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3255,7 +3255,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-oder-fachperson-gesundheit-als-nachtwache/94647241-e8f2-4986-aed9-2d798ed3380b",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.758Z",
+      "crawledAt": "2026-12-25T10:43:12.229Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3306,7 +3306,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:37:25.758Z",
+      "validThrough": "2027-02-09T10:43:12.229Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "concara-652a06e5c220",
+      "slug": "industria-alberghiera-professionale-pulizia-50-70-concara-domicil-spitex-bern-bern",
+      "slugByLocale": {
+        "it": "industria-alberghiera-professionale-pulizia-50-70-concara-domicil-spitex-bern-bern",
+        "en": "professional-hotel-industry-housekeeping-50-70-concara-domicil-spitex-bern-bern",
+        "de": "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern",
+        "fr": "industrie-hoteliere-professionnelle-menage-50-70-concara-domicil-spitex-bern-bern"
+      },
+      "company": "Concara (Domicil & Spitex Bern)",
+      "companyKey": "concara",
+      "companyDomain": "concara.ch",
+      "title": "Fachperson Hotellerie / Hauswirtschaft 50-70%",
+      "titleByLocale": {
+        "it": "Industria alberghiera professionale / Pulizia 50-70 %",
+        "en": "Professional Hotel Industry / Housekeeping 50-70 %",
+        "de": "Fachperson Hotellerie / Hauswirtschaft 50-70%",
+        "fr": "Industrie hôtelière professionnelle / Ménage 50-70 %"
+      },
+      "description": "Aufgaben:\nDu unterstützt das Hauswirtschaftsteam bei Unterhalts-, Zwischen- und Grundreinigungen. Dabei stellst du eine sorgfältige und hygienische Ausführung der Arbeiten sicher. Auch in unserer Wäscherei packst du tatkräftig mit an und kümmerst dich um die fachgerechte Aufbereitung und Pflege der Wäsche. Der Service bei den Mahlzeiten im Speisesaal gehört ebenfalls zu deinen Aufgaben. Dein respektvoller und wertschätzender Umgang, dein Teamgeist sowie deine motivierte und fröhliche Art im Umgang mit Menschen zeichnen dich aus.\n\nAnforderungen:\n• Abschluss als Fachfrau / Fachmann Hauswirtschaft EFZ\n\n• Erfahrung in der Langzeitpflege von Vorteil\n\n• Gute Deutschkenntnisse\n\n• Flexibilität und Bereitschaft für Wochenendeinsätze (Wochenendzulagen)\n\n• Freude an der Arbeit mit Menschen\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Arbeitgeberanteil Prämien für Krankentaggeldversicherung und Pensionskasse höher als gesetzliche Regelungen\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Steigerhubel und im Domicil Ahornweg werden Herzlichkeit und Gastfreundlichkeit grossgeschrieben. Mit deinem Einsatz sorgst du dafür, dass sich unsere Bewohnenden und Gäste in einer sauberen und gepflegten Umgebung im Domicil Steigerhubel und Domicil Ahornweg wohlfühlen.",
+      "descriptionByLocale": {
+        "it": "Compiti:\nSupporta il team di pulizia in manutenzione, pulizia intermedia e di base. Garantisci un'esecuzione attenta e igienica del lavoro. Anche nella nostra lavanderia si prende attivamente cura della preparazione professionale e la cura della lavanderia. Il servizio ai pasti nella sala da pranzo è anche uno dei vostri compiti. Il vostro approccio rispettoso e apprezzativo, il vostro spirito di squadra e il vostro modo motivato e allegro di trattare con le persone vi separano.\n\nRequisiti\n• Laurea come specialista / specialista in pulizia EFZ\n\n• L'esperienza nella cura a lungo termine è utile\n\n• Buona conoscenza del tedesco\n\n• Flessibilità e disponibilità per le assegnazioni del fine settimana (indennità di fine settimana)\n\n• Gioia di lavorare con le persone\n\nOffriamo:\n• 5 settimane di vacanza, da 45 anni 6 settimane, da 55 anni 7 settimane\n\n• Quota del datore di lavoro Premium per l'assicurazione malattia e il fondo pensionistico superiore alle norme di legge\n\n• Lavoro versatile e impegnativo in un ambiente emozionante e dinamico\n\n• Cultura aziendale apprezzata e cultura della leadership orientata al valore\n\nDomicil offre ai cittadini anziani servizi stazionari in cura e cura. Con oltre 20 sedi e circa 1.600 dipendenti, Domicil è il numero 1 nella cura a lungo termine nel Cantone di Berna. Sotto l'ombrello di Concara, lavoriamo insieme a Spitex Bern per una cura integrata a tutto tondo.\n\nNel Domicil Steigerhubel e nel Domicil Ahornweg, il calore e l'ospitalità sono molto importanti. Con il vostro impegno, assicuratevi che i nostri residenti e ospiti si sentano a proprio agio in un ambiente pulito e ben curato nel Domicil Steigerhubel e Domicil Ahornweg.",
+        "en": "Tasks:\nYou support the housekeeping team in maintenance, intermediate and basic cleaning. You ensure a careful and hygienic execution of the work. Also in our laundry you actively take care of the professional preparation and care of the laundry. The service at the meals in the dining room is also one of your tasks. Your respectful and appreciative approach, your team spirit and your motivated and cheerful way of dealing with people set you apart.\n\nRequirements\n• Degree as a specialist / specialist in housekeeping EFZ\n\n• Experience in long-term care is beneficial\n\n• Good knowledge of German\n\n• Flexibility and readiness for weekend assignments (weekend allowances)\n\n• Joy of working with people\n\nWe offer:\n• 5 weeks holiday, from 45 years 6 weeks, from 55 years 7 weeks\n\n• Employer share Premiums for health day allowance insurance and pension fund higher than statutory regulations\n\n• Versatile and demanding work in an exciting and dynamic environment\n\n• Appreciative corporate culture and value-oriented leadership culture\n\nDomicil offers senior citizens stationary services in care and care. With more than 20 locations and around 1,600 employees, Domicil is the number 1 in long-term care in the Canton of Bern. Under the umbrella of Concara, we are working together with Spitex Bern for integrated all-round care.\n\nIn the Domicil Steigerhubel and in the Domicil Ahornweg, warmth and hospitality are very important. With your commitment, you ensure that our residents and guests feel comfortable in a clean and well-kept environment in the Domicil Steigerhubel and Domicil Ahornweg.",
+        "de": "Aufgaben:\nDu unterstützt das Hauswirtschaftsteam bei Unterhalts-, Zwischen- und Grundreinigungen. Dabei stellst du eine sorgfältige und hygienische Ausführung der Arbeiten sicher. Auch in unserer Wäscherei packst du tatkräftig mit an und kümmerst dich um die fachgerechte Aufbereitung und Pflege der Wäsche. Der Service bei den Mahlzeiten im Speisesaal gehört ebenfalls zu deinen Aufgaben. Dein respektvoller und wertschätzender Umgang, dein Teamgeist sowie deine motivierte und fröhliche Art im Umgang mit Menschen zeichnen dich aus.\n\nAnforderungen:\n• Abschluss als Fachfrau / Fachmann Hauswirtschaft EFZ\n\n• Erfahrung in der Langzeitpflege von Vorteil\n\n• Gute Deutschkenntnisse\n\n• Flexibilität und Bereitschaft für Wochenendeinsätze (Wochenendzulagen)\n\n• Freude an der Arbeit mit Menschen\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Arbeitgeberanteil Prämien für Krankentaggeldversicherung und Pensionskasse höher als gesetzliche Regelungen\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Steigerhubel und im Domicil Ahornweg werden Herzlichkeit und Gastfreundlichkeit grossgeschrieben. Mit deinem Einsatz sorgst du dafür, dass sich unsere Bewohnenden und Gäste in einer sauberen und gepflegten Umgebung im Domicil Steigerhubel und Domicil Ahornweg wohlfühlen.",
+        "fr": "Tâches :\nVous aidez l'équipe d'entretien en entretien, nettoyage intermédiaire et de base. Vous assurez une exécution prudente et hygiénique du travail. Aussi dans notre lessive, vous vous occupez activement de la préparation professionnelle et des soins de la lessive. Le service aux repas dans la salle à manger est également l'une de vos tâches. Votre approche respectueuse et reconnaissante, votre esprit d'équipe et votre façon motivée et joyeuse de traiter avec les gens vous distinguent.\n\nExigences\n• Diplôme de spécialiste / spécialiste du ménage EFZ\n\n• L'expérience des soins de longue durée est bénéfique\n\n• Bonne connaissance de l'allemand\n\n• Souplesse et disponibilité pour les affectations de fin de semaine (indemnités de fin de semaine)\n\n• Joy de travailler avec les gens\n\nNous offrons:\n• 5 semaines de vacances, à partir de 45 ans 6 semaines, à partir de 55 ans 7 semaines\n\n• Part de l'employeur Primes pour l'assurance maladie et la caisse de retraite supérieures à la réglementation\n\n• Travail polyvalent et exigeant dans un environnement passionnant et dynamique\n\n• Appréciation de la culture d'entreprise et du leadership axé sur la valeur\n\nDomicil offre aux personnes âgées des services fixes de soins. Avec plus de 20 emplacements et environ 1600 employés, Domicil est le numéro 1 des soins de longue durée dans le canton de Berne. Sous l'égide de Concara, nous travaillons avec Spitex Bern pour des soins complets intégrés.\n\nDans le Domicil Steigerhubel et dans le Domicil Ahornweg, la chaleur et l'hospitalité sont très importantes. Avec votre engagement, vous veillez à ce que nos résidents et clients se sentent à l'aise dans un environnement propre et bien entretenu dans les Domicil Steigerhubel et Domicil Ahornweg."
+      },
+      "needsRetranslation": false,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-hotellerie-hauswirtschaft/5f335818-dea7-4f45-b33a-c9a777310994",
+      "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:43:12.228Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Steigerhubelstrasse 71, 3008 Bern",
+      "category": "Ospitalità",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.domicilbern.ch/offene-stellen/fachperson-hotellerie-hauswirtschaft/5f335818-dea7-4f45-b33a-c9a777310994",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern"
+        ],
+        "en": [
+          "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern"
+        ],
+        "fr": [
+          "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern"
+        ]
+      },
+      "firstSeenAt": "2026-11-24T21:23:50.047Z",
+      "salaryMin": 48000,
+      "salaryMax": 59100,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 48000,
+          "maxValue": 59100,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-23T10:43:12.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3341,7 +3425,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit-oder-dipl-pflegefachperson-mit-tagesverantwortung/1ba8339c-e443-47fc-b6c2-fa3a655b469f",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.757Z",
+      "crawledAt": "2026-12-25T10:43:12.228Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3392,91 +3476,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-19T22:37:25.757Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "concara-652a06e5c220",
-      "slug": "industria-alberghiera-professionale-pulizia-50-70-concara-domicil-spitex-bern-bern",
-      "slugByLocale": {
-        "it": "industria-alberghiera-professionale-pulizia-50-70-concara-domicil-spitex-bern-bern",
-        "en": "professional-hotel-industry-housekeeping-50-70-concara-domicil-spitex-bern-bern",
-        "de": "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern",
-        "fr": "industrie-hoteliere-professionnelle-menage-50-70-concara-domicil-spitex-bern-bern"
-      },
-      "company": "Concara (Domicil & Spitex Bern)",
-      "companyKey": "concara",
-      "companyDomain": "concara.ch",
-      "title": "Fachperson Hotellerie / Hauswirtschaft 50-70%",
-      "titleByLocale": {
-        "it": "Industria alberghiera professionale / Pulizia 50-70 %",
-        "en": "Professional Hotel Industry / Housekeeping 50-70 %",
-        "de": "Fachperson Hotellerie / Hauswirtschaft 50-70%",
-        "fr": "Industrie hôtelière professionnelle / Ménage 50-70 %"
-      },
-      "description": "Aufgaben:\nDu unterstützt das Hauswirtschaftsteam bei Unterhalts-, Zwischen- und Grundreinigungen. Dabei stellst du eine sorgfältige und hygienische Ausführung der Arbeiten sicher. Auch in unserer Wäscherei packst du tatkräftig mit an und kümmerst dich um die fachgerechte Aufbereitung und Pflege der Wäsche. Der Service bei den Mahlzeiten im Speisesaal gehört ebenfalls zu deinen Aufgaben. Dein respektvoller und wertschätzender Umgang, dein Teamgeist sowie deine motivierte und fröhliche Art im Umgang mit Menschen zeichnen dich aus.\n\nAnforderungen:\n• Abschluss als Fachfrau / Fachmann Hauswirtschaft EFZ\n\n• Erfahrung in der Langzeitpflege von Vorteil\n\n• Gute Deutschkenntnisse\n\n• Flexibilität und Bereitschaft für Wochenendeinsätze (Wochenendzulagen)\n\n• Freude an der Arbeit mit Menschen\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Arbeitgeberanteil Prämien für Krankentaggeldversicherung und Pensionskasse höher als gesetzliche Regelungen\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Steigerhubel und im Domicil Ahornweg werden Herzlichkeit und Gastfreundlichkeit grossgeschrieben. Mit deinem Einsatz sorgst du dafür, dass sich unsere Bewohnenden und Gäste in einer sauberen und gepflegten Umgebung im Domicil Steigerhubel und Domicil Ahornweg wohlfühlen.",
-      "descriptionByLocale": {
-        "it": "Compiti:\nSupporta il team di pulizia in manutenzione, pulizia intermedia e di base. Garantisci un'esecuzione attenta e igienica del lavoro. Anche nella nostra lavanderia si prende attivamente cura della preparazione professionale e la cura della lavanderia. Il servizio ai pasti nella sala da pranzo è anche uno dei vostri compiti. Il vostro approccio rispettoso e apprezzativo, il vostro spirito di squadra e il vostro modo motivato e allegro di trattare con le persone vi separano.\n\nRequisiti\n• Laurea come specialista / specialista in pulizia EFZ\n\n• L'esperienza nella cura a lungo termine è utile\n\n• Buona conoscenza del tedesco\n\n• Flessibilità e disponibilità per le assegnazioni del fine settimana (indennità di fine settimana)\n\n• Gioia di lavorare con le persone\n\nOffriamo:\n• 5 settimane di vacanza, da 45 anni 6 settimane, da 55 anni 7 settimane\n\n• Quota del datore di lavoro Premium per l'assicurazione malattia e il fondo pensionistico superiore alle norme di legge\n\n• Lavoro versatile e impegnativo in un ambiente emozionante e dinamico\n\n• Cultura aziendale apprezzata e cultura della leadership orientata al valore\n\nDomicil offre ai cittadini anziani servizi stazionari in cura e cura. Con oltre 20 sedi e circa 1.600 dipendenti, Domicil è il numero 1 nella cura a lungo termine nel Cantone di Berna. Sotto l'ombrello di Concara, lavoriamo insieme a Spitex Bern per una cura integrata a tutto tondo.\n\nNel Domicil Steigerhubel e nel Domicil Ahornweg, il calore e l'ospitalità sono molto importanti. Con il vostro impegno, assicuratevi che i nostri residenti e ospiti si sentano a proprio agio in un ambiente pulito e ben curato nel Domicil Steigerhubel e Domicil Ahornweg.",
-        "en": "Tasks:\nYou support the housekeeping team in maintenance, intermediate and basic cleaning. You ensure a careful and hygienic execution of the work. Also in our laundry you actively take care of the professional preparation and care of the laundry. The service at the meals in the dining room is also one of your tasks. Your respectful and appreciative approach, your team spirit and your motivated and cheerful way of dealing with people set you apart.\n\nRequirements\n• Degree as a specialist / specialist in housekeeping EFZ\n\n• Experience in long-term care is beneficial\n\n• Good knowledge of German\n\n• Flexibility and readiness for weekend assignments (weekend allowances)\n\n• Joy of working with people\n\nWe offer:\n• 5 weeks holiday, from 45 years 6 weeks, from 55 years 7 weeks\n\n• Employer share Premiums for health day allowance insurance and pension fund higher than statutory regulations\n\n• Versatile and demanding work in an exciting and dynamic environment\n\n• Appreciative corporate culture and value-oriented leadership culture\n\nDomicil offers senior citizens stationary services in care and care. With more than 20 locations and around 1,600 employees, Domicil is the number 1 in long-term care in the Canton of Bern. Under the umbrella of Concara, we are working together with Spitex Bern for integrated all-round care.\n\nIn the Domicil Steigerhubel and in the Domicil Ahornweg, warmth and hospitality are very important. With your commitment, you ensure that our residents and guests feel comfortable in a clean and well-kept environment in the Domicil Steigerhubel and Domicil Ahornweg.",
-        "de": "Aufgaben:\nDu unterstützt das Hauswirtschaftsteam bei Unterhalts-, Zwischen- und Grundreinigungen. Dabei stellst du eine sorgfältige und hygienische Ausführung der Arbeiten sicher. Auch in unserer Wäscherei packst du tatkräftig mit an und kümmerst dich um die fachgerechte Aufbereitung und Pflege der Wäsche. Der Service bei den Mahlzeiten im Speisesaal gehört ebenfalls zu deinen Aufgaben. Dein respektvoller und wertschätzender Umgang, dein Teamgeist sowie deine motivierte und fröhliche Art im Umgang mit Menschen zeichnen dich aus.\n\nAnforderungen:\n• Abschluss als Fachfrau / Fachmann Hauswirtschaft EFZ\n\n• Erfahrung in der Langzeitpflege von Vorteil\n\n• Gute Deutschkenntnisse\n\n• Flexibilität und Bereitschaft für Wochenendeinsätze (Wochenendzulagen)\n\n• Freude an der Arbeit mit Menschen\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Arbeitgeberanteil Prämien für Krankentaggeldversicherung und Pensionskasse höher als gesetzliche Regelungen\n\n• Vielseitige und anspruchsvolle Tätigkeit in einem spannenden und dynamischen Umfeld\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Steigerhubel und im Domicil Ahornweg werden Herzlichkeit und Gastfreundlichkeit grossgeschrieben. Mit deinem Einsatz sorgst du dafür, dass sich unsere Bewohnenden und Gäste in einer sauberen und gepflegten Umgebung im Domicil Steigerhubel und Domicil Ahornweg wohlfühlen.",
-        "fr": "Tâches :\nVous aidez l'équipe d'entretien en entretien, nettoyage intermédiaire et de base. Vous assurez une exécution prudente et hygiénique du travail. Aussi dans notre lessive, vous vous occupez activement de la préparation professionnelle et des soins de la lessive. Le service aux repas dans la salle à manger est également l'une de vos tâches. Votre approche respectueuse et reconnaissante, votre esprit d'équipe et votre façon motivée et joyeuse de traiter avec les gens vous distinguent.\n\nExigences\n• Diplôme de spécialiste / spécialiste du ménage EFZ\n\n• L'expérience des soins de longue durée est bénéfique\n\n• Bonne connaissance de l'allemand\n\n• Souplesse et disponibilité pour les affectations de fin de semaine (indemnités de fin de semaine)\n\n• Joy de travailler avec les gens\n\nNous offrons:\n• 5 semaines de vacances, à partir de 45 ans 6 semaines, à partir de 55 ans 7 semaines\n\n• Part de l'employeur Primes pour l'assurance maladie et la caisse de retraite supérieures à la réglementation\n\n• Travail polyvalent et exigeant dans un environnement passionnant et dynamique\n\n• Appréciation de la culture d'entreprise et du leadership axé sur la valeur\n\nDomicil offre aux personnes âgées des services fixes de soins. Avec plus de 20 emplacements et environ 1600 employés, Domicil est le numéro 1 des soins de longue durée dans le canton de Berne. Sous l'égide de Concara, nous travaillons avec Spitex Bern pour des soins complets intégrés.\n\nDans le Domicil Steigerhubel et dans le Domicil Ahornweg, la chaleur et l'hospitalité sont très importantes. Avec votre engagement, vous veillez à ce que nos résidents et clients se sentent à l'aise dans un environnement propre et bien entretenu dans les Domicil Steigerhubel et Domicil Ahornweg."
-      },
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-hotellerie-hauswirtschaft/5f335818-dea7-4f45-b33a-c9a777310994",
-      "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.755Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Steigerhubelstrasse 71, 3008 Bern",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.domicilbern.ch/offene-stellen/fachperson-hotellerie-hauswirtschaft/5f335818-dea7-4f45-b33a-c9a777310994",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern"
-        ],
-        "en": [
-          "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern"
-        ],
-        "fr": [
-          "fachperson-hotellerie-hauswirtschaft-50-70-concara-bern"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T21:23:50.047Z",
-      "salaryMin": 48000,
-      "salaryMax": 59100,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 59100,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:37:25.755Z",
+      "validThrough": "2027-02-20T10:43:12.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3511,7 +3511,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-kueche/3b68c8d5-7979-4257-85cd-09e499b98c3c",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.754Z",
+      "crawledAt": "2026-12-25T10:43:12.227Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3562,7 +3562,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:37:25.754Z",
+      "validThrough": "2027-02-23T10:43:12.227Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3596,7 +3596,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-efz/1c51ebf6-c47e-4872-a9bd-017f9f872ff7",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.752Z",
+      "crawledAt": "2026-12-25T10:43:12.226Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3647,7 +3647,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.752Z",
+      "validThrough": "2027-01-24T10:43:12.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3682,7 +3682,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/senior-fachspezialist-in-payroll/62e6801a-6e7b-4189-acb7-ffa593c5fabb",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.751Z",
+      "crawledAt": "2026-12-25T10:43:12.225Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3731,7 +3731,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:37:25.751Z",
+      "validThrough": "2027-02-24T10:43:12.225Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3765,7 +3765,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-als-co-teamleitung/378778a0-16aa-4940-b603-53360bf7367d",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.749Z",
+      "crawledAt": "2026-12-25T10:43:12.224Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3816,7 +3816,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:37:25.749Z",
+      "validThrough": "2027-02-25T10:43:12.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3850,7 +3850,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-mit-zusatzfunktion-efz/52e893bd-72db-4078-8946-6f8dd379d604",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.745Z",
+      "crawledAt": "2026-12-25T10:43:12.222Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3941,7 +3941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.745Z",
+      "validThrough": "2027-01-24T10:43:12.222Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3976,7 +3976,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachverantwortliche-r-pflege/bca987d3-9cd3-45ce-998c-bf1d774fe6a6",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.744Z",
+      "crawledAt": "2026-12-25T10:43:12.221Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4019,7 +4019,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.744Z",
+      "validThrough": "2027-01-24T10:43:12.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4054,7 +4054,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-mit-fachverantwortung-pflege/ff5c09ac-23f0-4753-bffa-9664a5564cba",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.739Z",
+      "crawledAt": "2026-12-25T10:43:12.220Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4103,7 +4103,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:37:25.739Z",
+      "validThrough": "2027-03-03T10:43:12.220Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4138,7 +4138,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiterin-betreuung-und-pflege-im-nachtdienst/bf0d708f-451c-4463-bae5-d2a5ddc7578d",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.737Z",
+      "crawledAt": "2026-12-25T10:43:12.219Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4203,7 +4203,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:37:25.737Z",
+      "validThrough": "2027-03-15T10:43:12.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4238,7 +4238,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/hauptberufliche-r-berufsbildner-in-pflege/830991e9-1569-427e-b665-8167d11b5fcc",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.735Z",
+      "crawledAt": "2026-12-25T10:43:12.218Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4309,7 +4309,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:37:25.735Z",
+      "validThrough": "2027-03-15T10:43:12.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4344,7 +4344,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/berufsbildungsverantwortliche-r-pflege/751cf4f8-2c55-4b13-9d46-2b46b93c0f10",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.726Z",
+      "crawledAt": "2026-12-25T10:43:12.217Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4415,7 +4415,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:37:25.726Z",
+      "validThrough": "2027-03-15T10:43:12.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4450,7 +4450,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/fachperson-gesundheit/e0ad4541-4270-40f4-9e18-b32f431a9e66",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.723Z",
+      "crawledAt": "2026-12-25T10:43:12.215Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4520,7 +4520,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:37:25.723Z",
+      "validThrough": "2027-03-15T10:43:12.215Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4554,7 +4554,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/koch-koechin-efz/3ca0d99a-6e29-49ee-b63a-d231ecfbce53",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.720Z",
+      "crawledAt": "2026-12-25T10:43:12.214Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4606,7 +4606,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.720Z",
+      "validThrough": "2027-01-24T10:43:12.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4641,7 +4641,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dauernachtwache-als-dipl-pflegefachperson/8a131289-3d81-4ef2-94bc-48763d06f2e9",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.718Z",
+      "crawledAt": "2026-12-25T10:43:12.213Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4692,7 +4692,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:37:25.718Z",
+      "validThrough": "2027-03-18T10:43:12.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4726,7 +4726,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-hf-80/1fd51ffc-60cc-488b-9fb3-a31d1816407e",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.717Z",
+      "crawledAt": "2026-12-25T10:43:12.212Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4775,7 +4775,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:37:25.717Z",
+      "validThrough": "2027-03-23T10:43:12.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4810,7 +4810,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/vorpraktikum-fuer-soziale-und-pflegerische-ausbildung/2b40226d-c2d0-48b6-ad85-1004b3e9e44a",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.715Z",
+      "crawledAt": "2026-12-25T10:43:12.210Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4866,7 +4866,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:37:25.715Z",
+      "validThrough": "2027-03-23T10:43:12.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4901,7 +4901,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/dipl-pflegefachperson-als-hauptberufliche-berufsbildner-in/67ecd14d-19a6-442d-9f1f-9a345b6d960d",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.713Z",
+      "crawledAt": "2026-12-25T10:43:12.209Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4957,7 +4957,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:37:25.713Z",
+      "validThrough": "2027-03-23T10:43:12.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4992,7 +4992,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege-als-pikett-nachtwache/4bbbc1ec-3ae5-45c5-907a-e65ba1635ac2",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.710Z",
+      "crawledAt": "2026-12-25T10:43:12.207Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5048,7 +5048,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:37:25.710Z",
+      "validThrough": "2027-03-23T10:43:12.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5083,7 +5083,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/hauptberufliche-r-berufsbildner-in-pflege-mo-fr-im-tagdienst-60/5e307a85-d9d2-49dd-9ce3-f21e80e916b2",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.708Z",
+      "crawledAt": "2026-12-25T10:43:12.205Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5132,7 +5132,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:37:25.708Z",
+      "validThrough": "2027-03-23T10:43:12.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5166,7 +5166,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-betreuung-und-pflege-ags-oder-pflegehelfer-in-srk/85a5ebb9-de5f-4cec-abbc-39dc26dfea8e",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.706Z",
+      "crawledAt": "2026-12-25T10:43:12.204Z",
       "addressLocality": "Münchenbuchsee",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5222,7 +5222,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:37:25.706Z",
+      "validThrough": "2027-03-24T10:43:12.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5257,7 +5257,7 @@
       "url": "https://jobs.domicilbern.ch/offene-stellen/teamleiter-in-pflege/9cc2753a-67f1-498f-ae57-b9b82d21b7c7",
       "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:37:25.681Z",
+      "crawledAt": "2026-12-25T10:43:12.197Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5313,8 +5313,88 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T22:37:25.681Z",
+      "validThrough": "2027-01-24T10:43:12.197Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "concara-7392fb843fa1",
+      "slug": "collaboratore-trice-service-restaurant-40-concara-domicil-spitex-bern",
+      "slugByLocale": {
+        "de": "mitarbeiter-in-service-restaurant-40-concara-bern",
+        "it": "collaboratore-trice-service-restaurant-40-concara-domicil-spitex-bern",
+        "en": "mitarbeiter-in-service-restaurant-40-concara-bern",
+        "fr": "mitarbeiter-in-service-restaurant-40-concara-bern"
+      },
+      "company": "Concara (Domicil & Spitex Bern)",
+      "companyKey": "concara",
+      "companyDomain": "concara.ch",
+      "title": "Mitarbeiter:in Service Restaurant 40%",
+      "titleByLocale": {
+        "de": "Mitarbeiter:in Service Restaurant 40%",
+        "it": "Collaboratore/trice Service Restaurant 40%",
+        "en": "Associate Service Restaurant 40%",
+        "fr": "Collaborateur/trice Service Restaurant 40%"
+      },
+      "description": "Aufgaben:\n• Du bist verantwortlich für die freundliche, herzliche und aufmerksame Betreuung unserer Gäste vom Empfang bis zur Verabschiedung\n\n• Du stellst ein angenehmes und gepflegtes Gästeerlebnis durch einen serviceorientierten Auftritt sicher\n\n• Du bist die kompetente Ansprechperson für Anliegen und Wünsche unserer Gäste\n\n• Du führst selbständig die Kasse (Inkasso) gemäss Betriebsvorgaben\n\n• Du sorgst für die Einhaltung der wirtschaftlichen und ökologischen Vorgaben sowie der Arbeitssicherheit\n\n• Du hältst die persönlichen und betrieblichen Hygienestandards ein\n\nAnforderungen:\n• Du hast eine Ausbildung als Restaurantsangestellte:r EBA absolviert\n\n• Du bringst Berufserfahrung aus dem Bereich Service mit\n\n• Du hast Verständnis und Einfühlungsvermögen für ältere Menschen\n\n• Du pflegst gute Umgangsformen und bist ein:e Teamplayer:in\n\n• Flexibilität, Einsatzbereitschaft und Verantwortungsbewusstsein zeichnen dich aus\n\n• Du hast gute Deutschkenntnisse\n\n• Du hast ein gepflegtes Erscheinungsbild und arbeitest effizient und sorgfältig\n\n• Du bist bereit, auch an Wochenenden und Feiertagen zu arbeiten\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\n• Eigenverantwortliches Handeln in einem motivierten und fördernden Arbeitsklima\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Schwabgut leben ältere Menschen in familiärer Atmosphäre in elf Hausgemeinschaften, davon wird eine italienisch sprechend mit mediterranem Flair geführt.",
+      "descriptionByLocale": {
+        "de": "Aufgaben:\n• Du bist verantwortlich für die freundliche, herzliche und aufmerksame Betreuung unserer Gäste vom Empfang bis zur Verabschiedung\n\n• Du stellst ein angenehmes und gepflegtes Gästeerlebnis durch einen serviceorientierten Auftritt sicher\n\n• Du bist die kompetente Ansprechperson für Anliegen und Wünsche unserer Gäste\n\n• Du führst selbständig die Kasse (Inkasso) gemäss Betriebsvorgaben\n\n• Du sorgst für die Einhaltung der wirtschaftlichen und ökologischen Vorgaben sowie der Arbeitssicherheit\n\n• Du hältst die persönlichen und betrieblichen Hygienestandards ein\n\nAnforderungen:\n• Du hast eine Ausbildung als Restaurantsangestellte:r EBA absolviert\n\n• Du bringst Berufserfahrung aus dem Bereich Service mit\n\n• Du hast Verständnis und Einfühlungsvermögen für ältere Menschen\n\n• Du pflegst gute Umgangsformen und bist ein:e Teamplayer:in\n\n• Flexibilität, Einsatzbereitschaft und Verantwortungsbewusstsein zeichnen dich aus\n\n• Du hast gute Deutschkenntnisse\n\n• Du hast ein gepflegtes Erscheinungsbild und arbeitest effizient und sorgfältig\n\n• Du bist bereit, auch an Wochenenden und Feiertagen zu arbeiten\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\n• Eigenverantwortliches Handeln in einem motivierten und fördernden Arbeitsklima\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Schwabgut leben ältere Menschen in familiärer Atmosphäre in elf Hausgemeinschaften, davon wird eine italienisch sprechend mit mediterranem Flair geführt.",
+        "it": "Aufgaben:\n• Du bist verantwortlich für die freundliche, herzliche und aufmerksame Betreuung unserer Gäste vom Empfang bis zur Verabschiedung\n\n• Du stellst ein angenehmes und gepflegtes Gästeerlebnis durch einen serviceorientierten Auftritt sicher\n\n• Du bist die kompetente Ansprechperson für Anliegen und Wünsche unserer Gäste\n\n• Du führst selbständig die Kasse (Inkasso) gemäss Betriebsvorgaben\n\n• Du sorgst für die Einhaltung der wirtschaftlichen und ökologischen Vorgaben sowie der Arbeitssicherheit\n\n• Du hältst die persönlichen und betrieblichen Hygienestandards ein\n\nAnforderungen:\n• Du hast eine Ausbildung als Restaurantsangestellte:r EBA absolviert\n\n• Du bringst Berufserfahrung aus dem Bereich Service mit\n\n• Du hast Verständnis und Einfühlungsvermögen für ältere Menschen\n\n• Du pflegst gute Umgangsformen und bist ein:e Teamplayer:in\n\n• Flexibilität, Einsatzbereitschaft und Verantwortungsbewusstsein zeichnen dich aus\n\n• Du hast gute Deutschkenntnisse\n\n• Du hast ein gepflegtes Erscheinungsbild und arbeitest effizient und sorgfältig\n\n• Du bist bereit, auch an Wochenenden und Feiertagen zu arbeiten\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\n• Eigenverantwortliches Handeln in einem motivierten und fördernden Arbeitsklima\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Schwabgut leben ältere Menschen in familiärer Atmosphäre in elf Hausgemeinschaften, davon wird eine italienisch sprechend mit mediterranem Flair geführt.",
+        "en": "Aufgaben:\n• Du bist verantwortlich für die freundliche, herzliche und aufmerksame Betreuung unserer Gäste vom Empfang bis zur Verabschiedung\n\n• Du stellst ein angenehmes und gepflegtes Gästeerlebnis durch einen serviceorientierten Auftritt sicher\n\n• Du bist die kompetente Ansprechperson für Anliegen und Wünsche unserer Gäste\n\n• Du führst selbständig die Kasse (Inkasso) gemäss Betriebsvorgaben\n\n• Du sorgst für die Einhaltung der wirtschaftlichen und ökologischen Vorgaben sowie der Arbeitssicherheit\n\n• Du hältst die persönlichen und betrieblichen Hygienestandards ein\n\nAnforderungen:\n• Du hast eine Ausbildung als Restaurantsangestellte:r EBA absolviert\n\n• Du bringst Berufserfahrung aus dem Bereich Service mit\n\n• Du hast Verständnis und Einfühlungsvermögen für ältere Menschen\n\n• Du pflegst gute Umgangsformen und bist ein:e Teamplayer:in\n\n• Flexibilität, Einsatzbereitschaft und Verantwortungsbewusstsein zeichnen dich aus\n\n• Du hast gute Deutschkenntnisse\n\n• Du hast ein gepflegtes Erscheinungsbild und arbeitest effizient und sorgfältig\n\n• Du bist bereit, auch an Wochenenden und Feiertagen zu arbeiten\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\n• Eigenverantwortliches Handeln in einem motivierten und fördernden Arbeitsklima\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Schwabgut leben ältere Menschen in familiärer Atmosphäre in elf Hausgemeinschaften, davon wird eine italienisch sprechend mit mediterranem Flair geführt.",
+        "fr": "Aufgaben:\n• Du bist verantwortlich für die freundliche, herzliche und aufmerksame Betreuung unserer Gäste vom Empfang bis zur Verabschiedung\n\n• Du stellst ein angenehmes und gepflegtes Gästeerlebnis durch einen serviceorientierten Auftritt sicher\n\n• Du bist die kompetente Ansprechperson für Anliegen und Wünsche unserer Gäste\n\n• Du führst selbständig die Kasse (Inkasso) gemäss Betriebsvorgaben\n\n• Du sorgst für die Einhaltung der wirtschaftlichen und ökologischen Vorgaben sowie der Arbeitssicherheit\n\n• Du hältst die persönlichen und betrieblichen Hygienestandards ein\n\nAnforderungen:\n• Du hast eine Ausbildung als Restaurantsangestellte:r EBA absolviert\n\n• Du bringst Berufserfahrung aus dem Bereich Service mit\n\n• Du hast Verständnis und Einfühlungsvermögen für ältere Menschen\n\n• Du pflegst gute Umgangsformen und bist ein:e Teamplayer:in\n\n• Flexibilität, Einsatzbereitschaft und Verantwortungsbewusstsein zeichnen dich aus\n\n• Du hast gute Deutschkenntnisse\n\n• Du hast ein gepflegtes Erscheinungsbild und arbeitest effizient und sorgfältig\n\n• Du bist bereit, auch an Wochenenden und Feiertagen zu arbeiten\n\nWir bieten:\n• 5 Wochen Ferien, ab 45 Jahren 6 Wochen, ab 55 Jahren 7 Wochen\n\n• Funktions- und leistungsgerechte Entlöhnung sowie attraktive Sozialleistungen\n\n• Kompetentes, engagiertes und kollegiales Team\n\n• Wertschätzende Unternehmenskultur und werteorientierte Führungskultur\n\n• Eigenverantwortliches Handeln in einem motivierten und fördernden Arbeitsklima\n\nDomicil bietet Seniorinnen und Senioren stationäre Dienstleistungen in Pflege und Betreuung an. Mit mehr als 20 Standorten und rund 1'600 Mitarbeitenden ist Domicil die Nummer 1 in der Langzeitpflege im Kanton Bern. Unter dem Dach von Concara engagieren wir uns gemeinsam mit der Spitex Bern für eine integrierte Rundumversorgung.\n\nIm Domicil Schwabgut leben ältere Menschen in familiärer Atmosphäre in elf Hausgemeinschaften, davon wird eine italienisch sprechend mit mediterranem Flair geführt."
+      },
+      "needsRetranslation": true,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-service-restaurant/b7e41383-87e2-470b-83fb-f8edb2f8ded7",
+      "source": "Concara (Domicil & Spitex Bern) Dedicated Parser (Prospective medium 1000278)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:43:12.187Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Normannenstrasse 1, 3018 Bern",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.domicilbern.ch/offene-stellen/mitarbeiter-in-service-restaurant/b7e41383-87e2-470b-83fb-f8edb2f8ded7",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-service-restaurant-40-concara-bern"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-service-restaurant-40-concara-bern"
+      ],
+      "salaryMin": 33600,
+      "salaryMax": 47600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 33600,
+          "maxValue": 47600,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T10:43:12.187Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-18T02:04:42.397Z"
     }
   ]
 }

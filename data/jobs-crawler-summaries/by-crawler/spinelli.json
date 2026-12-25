@@ -1,7 +1,7 @@
 {
   "key": "spinelli",
   "label": "Spinelli",
-  "generatedAt": "2026-12-24T22:40:21.360Z",
+  "generatedAt": "2026-12-25T10:45:40.787Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 6931,
-  "avgDurationMs": 6931,
+  "durationMs": 4378,
+  "avgDurationMs": 4378,
   "durationHistory": [
-    6931
+    4378
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.spinelli.ch/chi-siamo/lavora-con-noi/?jobid=d44c65e36aac68f8#:~:text=Ingegnere%20Elettrotecnico%20o%20Maestro%20Elettricista",
       "source": "spinelli-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T22:40:17.189Z",
+      "crawledAt": "2026-12-25T10:45:37.824Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:40:17.189Z",
+      "validThrough": "2027-03-20T10:45:37.824Z",
       "firstSeenAt": "2026-12-20T09:24:25.526Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -68,5 +68,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }
