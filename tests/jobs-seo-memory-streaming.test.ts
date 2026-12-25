@@ -420,7 +420,9 @@ describe('jobsSeoPages disk-backed HTML retention', () => {
     expect(drain).toBeGreaterThan(-1);
     expect(chunkRelease).toBeGreaterThan(drain);
     expect(chunkGc).toBeGreaterThan(chunkRelease);
-    expect(sweep).toContain("logJobsSeoMem('expired-sweep-progress'");
+    expect(sweep).toContain("logBuildMem('jobsSeoPages: expired-sweep-progress'");
+    // The marker must not walk the million-row registry at each of its 50 lines.
+    expect(sweep.match(/jobsSeoMemDetails\(details, \{ countTracking: false \}\)/g)).toHaveLength(2);
     expect(source).toContain('const EXPIRED_MEM_MILESTONE_EVERY_CHUNKS = 64;');
     // The final partial chunk gets the same treatment before the marker.
     const finalReleaseStart = sweep.lastIndexOf('await releaseExpiredHtmlCacheChunk();');

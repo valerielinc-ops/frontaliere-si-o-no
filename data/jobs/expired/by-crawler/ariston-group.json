@@ -1064,14 +1064,17 @@
       ],
       "en": [
         "fuel-oil-service-technician-neuchatel-region-ariston-group-fontaines-ch-2046",
-        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046"
+        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046"
       ],
       "de": [
         "heizol-servicetechniker-region-neuchatel-ariston-group-fontaines-ch-2046",
-        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046"
+        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046"
       ],
       "fr": [
-        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046"
+        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046"
       ]
     },
     "postalCode": "1700",
@@ -1105,16 +1108,69 @@
       },
       "en": {
         "fuel-oil-service-technician-neuchatel-region-ariston-group-fontaines-ch-2046": "FR",
-        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046": "FR"
+        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046": "FR",
+        "tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046": "NE"
       },
       "de": {
         "heizol-servicetechniker-region-neuchatel-ariston-group-fontaines-ch-2046": "FR",
-        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046": "FR"
+        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046": "FR",
+        "tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046": "NE"
       },
       "fr": {
-        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046": "FR"
+        "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046": "FR",
+        "tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046": "NE"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046",
+        "path": "/cerca-lavoro-neuchatel/tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046",
+        "canton": "NE"
+      },
+      {
+        "locale": "it",
+        "slug": "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "path": "/cerca-lavoro-neuchatel/technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "canton": "NE"
+      },
+      {
+        "locale": "en",
+        "slug": "fuel-oil-service-technician-neuchatel-region-ariston-group-fontaines-ch-2046",
+        "path": "/en/find-jobs-neuchatel/fuel-oil-service-technician-neuchatel-region-ariston-group-fontaines-ch-2046",
+        "canton": "NE"
+      },
+      {
+        "locale": "en",
+        "slug": "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "path": "/en/find-jobs-neuchatel/technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "canton": "NE"
+      },
+      {
+        "locale": "de",
+        "slug": "heizol-servicetechniker-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "path": "/de/jobs-in-neuenburg/heizol-servicetechniker-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "canton": "NE"
+      },
+      {
+        "locale": "de",
+        "slug": "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "path": "/de/jobs-in-neuenburg/technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "canton": "NE"
+      },
+      {
+        "locale": "fr",
+        "slug": "technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "path": "/fr/trouver-emploi-neuchatel/technicien-ne-de-service-mazout-region-neuchatel-ariston-group-fontaines-ch-2046",
+        "canton": "NE"
+      },
+      {
+        "locale": "it",
+        "slug": "tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046",
+        "path": "/cerca-lavoro-ticino/tecnico-del-servizio-olio-combustibile-regione-di-neuchatel-ariston-group-fontaines-ch-2046",
+        "canton": "TI"
+      }
+    ]
   },
   {
     "slug": "ai-agentic-solutions-engineer-ariston-group-milano-it-20121",

@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  OFFENSIVE_CONCEPTS,
   findOffensiveTerms,
   hasOffensiveTerm,
   introducedOffensiveTerms,
@@ -79,6 +80,24 @@ describe('offensive-term-guard: whole tokens, per language', () => {
     expect(hasOffensiveTerm('Pädophile'.normalize('NFD'), 'de')).toBe(true);
     expect(hasOffensiveTerm('SCHEISSE', 'de')).toBe(true);
     expect(findOffensiveTerms('Murder', 'en')).toEqual(['murder']);
+  });
+
+  it('answers plain ASCII text exactly like the token comparison', () => {
+    const terms = OFFENSIVE_CONCEPTS.flatMap(({ stems = [], forms = {} }) => [...stems, ...Object.values(forms).flat()]);
+    const texts = terms.flatMap((term) => [
+      term, term.toUpperCase(), `x ${term}`, `${term}-sample-sa`, `a-${term}-b`, `a/${term}.`, `x${term}`, `${term}x`, `${term}1`, `1${term}`, `(${term})`, `a_${term}_b`,
+    ]).concat(['', ' ', '-', 'aiuto-muratore-sample-sa-lugano-123', 'Customer Analytics Officer', 'a\nmord']);
+    for (const text of texts) {
+      for (const locale of ['it', 'en', 'de', 'fr', '', undefined]) {
+        // The trailing accented letter is its own token: it only turns the shortcut off.
+        expect(findOffensiveTerms(text, locale), `${locale}: ${text}`).toEqual(findOffensiveTerms(`${text} è`, locale));
+        for (const source of ['', 'Ispettore omicidi']) {
+          expect(introducedOffensiveTerms(text, locale ?? '', source), `${locale}: ${text} <- ${source}`)
+            .toEqual(introducedOffensiveTerms(`${text} è`, locale ?? '', source));
+        }
+      }
+    }
+    expect(findOffensiveTerms(undefined)).toEqual([]);
   });
 
   it('a term the employer title carries is not introduced by the translation', () => {

@@ -957,6 +957,10 @@ function plainJobHrefRelativePath(href: string): string | null {
   return relativePath;
 }
 
+function plainJobPageFile(np: typeof npT, distRoot: string, plain: string): string {
+  return `${distRoot}${np.sep}${plain.split('/').join(np.sep)}${np.sep}index.html`;
+}
+
 export function hasEmittedJobDetailPage(
   fs: typeof fsT,
   np: typeof npT,
@@ -968,7 +972,7 @@ export function hasEmittedJobDetailPage(
     const plain = plainJobHrefRelativePath(href);
     if (plain !== null) {
       const distRoot = np.resolve(distDir);
-      const pageFile = `${distRoot}${np.sep}${plain.split('/').join(np.sep)}${np.sep}index.html`;
+      const pageFile = plainJobPageFile(np, distRoot, plain);
       if (!inspectForeignLocales && !shouldEmitLocale(localeOfDistPath(pageFile, distRoot))) return true;
       const memo = jobDetailExistenceMemo;
       if (memo) {
@@ -998,6 +1002,68 @@ export function hasEmittedJobDetailPage(
   }
 }
 
+/** Href che l'archivio di `locale` interroga per uno slug del registro. */
+function archiveJobHref(
+  slug: string,
+  jobPerLocale: Record<HubLocale, Record<string, string>>,
+  locale: HubLocale,
+  currentJobCantons: ReadonlyMap<string, string | null>,
+): string | undefined {
+  const localeHref = jobPerLocale[locale][slug];
+  const registryHref = localeHref || jobPerLocale.it[slug];
+  const registryLocale = localeHref ? locale : 'it';
+  const currentCanton = currentJobCantons.get(slug);
+  return currentCanton
+    ? buildCantonArchiveJobHref(registryLocale, currentCanton, registryHref, slug)
+    : registryHref;
+}
+
+/** Stat in volo insieme: il pool libuv del build ha 16 thread (`build:ci`). */
+const EXISTENCE_PRIME_CONCURRENCY = 64;
+
+/**
+ * Riempie `jobDetailExistenceMemo` con stat asincroni in parallelo, prima delle
+ * passate sincrone che interrogano gli stessi href. Un `existsSync` alla volta
+ * su directory fredde teneva fermo static-pages per oltre cinque minuti per
+ * gamba (run 51710809723: 468 s, di cui 243 di CPU). La domanda posta al disco
+ * e' la stessa, quindi il verdetto e' lo stesso; senza memo aperta la funzione
+ * non fa nulla e ogni chiamata resta sincrona.
+ */
+async function primeJobDetailExistenceMemo(
+  fs: typeof fsT,
+  np: typeof npT,
+  distDir: string,
+  slugs: readonly string[],
+  perLocale: Record<HubLocale, Record<string, string>>,
+  currentJobCantons: ReadonlyMap<string, string | null>,
+): Promise<number> {
+  const memo = jobDetailExistenceMemo;
+  if (!memo) return 0;
+  const distRoot = np.resolve(distDir);
+  const pending = new Set<string>();
+  for (const locale of HUB_LOCALES) {
+    for (const slug of slugs) {
+      const href = archiveJobHref(slug, perLocale, locale, currentJobCantons);
+      const plain = href ? plainJobHrefRelativePath(href) : null;
+      if (plain === null) continue;
+      const pageFile = plainJobPageFile(np, distRoot, plain);
+      if (!INSPECT_FOREIGN_JOB_LOCALES && !shouldEmitLocale(localeOfDistPath(pageFile, distRoot))) continue;
+      if (!memo.has(pageFile)) pending.add(pageFile);
+    }
+  }
+  const files = pending.values();
+  const lane = async (): Promise<void> => {
+    for (let next = files.next(); !next.done; next = files.next()) {
+      const pageFile = next.value;
+      memo.set(pageFile, await new Promise<boolean>((resolve) => {
+        fs.access(pageFile, (err) => resolve(!err));
+      }));
+    }
+  };
+  await Promise.all(Array.from({ length: EXISTENCE_PRIME_CONCURRENCY }, lane));
+  return pending.size;
+}
+
 function emittedJobArchiveItems(
   fs: typeof fsT,
   np: typeof npT,
@@ -1008,18 +1074,9 @@ function emittedJobArchiveItems(
   inspectForeignLocales = INSPECT_FOREIGN_JOB_LOCALES,
   currentJobCantons: ReadonlyMap<string, string | null> = new Map(),
 ): Array<{ slug: string; href: string }> {
-  const localeMap = jobPerLocale[locale];
-  const itMap = jobPerLocale.it;
   const emitted: Array<{ slug: string; href: string }> = [];
   for (const slug of jobSlugs) {
-    const localeHref = localeMap[slug];
-    const itHref = itMap[slug];
-    const registryHref = localeHref || itHref;
-    const registryLocale = localeHref ? locale : 'it';
-    const currentCanton = currentJobCantons.get(slug);
-    const href = currentCanton
-      ? buildCantonArchiveJobHref(registryLocale, currentCanton, registryHref, slug)
-      : registryHref;
+    const href = archiveJobHref(slug, jobPerLocale, locale, currentJobCantons);
     if (!href || !hasEmittedJobDetailPage(fs, np, distDir, href, inspectForeignLocales)) continue;
     emitted.push({ slug, href });
   }
@@ -1045,16 +1102,24 @@ export function countEmittedJobArchivePages(
   return countEmittedJobArchivePagesForLocale(fs, np, distDir, slugs, perLocale, locale, INSPECT_FOREIGN_JOB_LOCALES, currentJobCantons);
 }
 
-/** Count the rendered archive pages from one shared registry read, per locale. */
-export function countEmittedJobArchivePagesByLocale(
+/**
+ * Count the rendered archive pages from one shared registry read, per locale.
+ * Async: inside the static-pages memo window the disk checks run in parallel.
+ */
+export async function countEmittedJobArchivePagesByLocale(
   fs: typeof fsT,
   np: typeof npT,
   rootDir: string,
   distDir: string,
-): Record<HubLocale, number> {
+): Promise<Record<HubLocale, number>> {
   const { slugs, perLocale } = readJobSlugsMap(rootDir);
   const { cantonJobs } = readJobsData(fs, np, rootDir);
   const currentJobCantons = buildCurrentJobCantonIndex(cantonJobs);
+  const startedAt = Date.now();
+  const primed = await primeJobDetailExistenceMemo(fs, np, distDir, slugs, perLocale, currentJobCantons);
+  if (primed > 0) {
+    console.log(`[seo-hubs] job detail existence: ${primed} stat in ${((Date.now() - startedAt) / 1000).toFixed(1)}s`);
+  }
   const counts = {} as Record<HubLocale, number>;
   for (const locale of HUB_LOCALES) {
     counts[locale] = countEmittedJobArchivePagesForLocale(fs, np, distDir, slugs, perLocale, locale, INSPECT_FOREIGN_JOB_LOCALES, currentJobCantons);

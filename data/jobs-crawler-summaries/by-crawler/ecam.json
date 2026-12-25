@@ -1,7 +1,7 @@
 {
   "key": "ecam",
   "label": "Ente Case Anziani Mendrisiotto (ECAM)",
-  "generatedAt": "2026-12-24T22:28:54.844Z",
+  "generatedAt": "2026-12-25T09:07:00.457Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -15,64 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 3218,
-  "avgDurationMs": 3218,
+  "durationMs": 3488,
+  "avgDurationMs": 3488,
   "durationHistory": [
-    3218
+    3488
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "ecam-c57b60dd4503",
-      "slug": "un-a-capostruttura-presso-la-casa-anziani-santa-lucia-arzo-100-ecam-mendrisio",
-      "company": "Ente Case Anziani Mendrisiotto (ECAM)",
-      "companyKey": "ecam",
-      "companyDomain": "ecam.swiss",
-      "title": "un/a Capostruttura presso la Casa Anziani Santa Lucia (Arzo) 100%",
-      "location": "Mendrisio",
-      "canton": "TI",
-      "url": "https://www.ecam.swiss/wp-content/uploads/2026/11/2026_Concorso-Capostruttura-S.-Lucia-100_.pdf",
-      "source": "ECAM Dedicated Parser",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-22T21:06:54.900Z",
-      "addressLocality": "Mendrisio",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6850",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Case per anziani",
-      "currency": "CHF",
-      "featured": false,
-      "postedDate": "",
-      "validThrough": "2027-02-22T21:06:54.900Z",
-      "applyUrl": "https://www.ecam.swiss/lavora-con-noi/opportunita-dimpiego/",
-      "datePosted": "",
-      "postingDateSource": "unknown",
-      "firstSeenAt": "2026-11-24T09:45:19.361Z",
-      "salaryMin": 69500,
-      "salaryMax": 99000,
-      "salarySource": "estimated",
-      "streetAddress": "Mendrisio",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:06:13.799Z",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "ecam-590be7c475e5",
@@ -86,7 +38,7 @@
       "url": "https://www.ecam.swiss/wp-content/uploads/2026/01/Concorso-generale-sito-ECAM-2026.pdf",
       "source": "ECAM Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T22:28:50.919Z",
+      "crawledAt": "2026-12-25T09:06:56.601Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -120,5 +72,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

@@ -234,8 +234,9 @@ import {
  resetIncrementalManifestInputCache,
 } from './shared/incrementalManifest.mjs';
 import { stableJobId } from './shared/stableJobId.mjs';
-import { bindJobCanonActiveOwnerAdmission, loadJobCanonSourceOwners, type JobCanonAliasAdmission } from './shared/jobCanonActiveOwners';
+import { bindJobCanonActiveOwnerAdmission, loadJobCanonSourceOwners, routeCanton, type JobCanonAliasAdmission } from './shared/jobCanonActiveOwners';
 import { loadExactVacancyClaims, stampExactVacancyDestination } from './shared/jobCanonExactVacancyPaths';
+import { collectMasterSlugLeaves, masterSlugRedirectKey, planMasterSlugRedirects, routePolicySlugs, type MasterSlugPlanStats, type MasterSlugRedirect } from './shared/masterSlugRedirects';
 import { filterFastLaneHubInventory } from './shared/fastLaneHubInventory';
 import {
   computeJobsSeoEmitterFingerprints,
@@ -538,7 +539,7 @@ import {
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
-import { registerJobsSeoPagesProducer, setExpiredOffensiveAliases, setExpiredRoutePrefixes, setPreviousJobAliasAdmission } from './shared/buildSignals';
+import { registerJobsSeoPagesProducer, setExpiredOffensiveAliases, setExpiredRoutePrefixes, setMasterSlugRedirects, setPreviousJobAliasAdmission } from './shared/buildSignals';
 import { createPreviousJobAliasOwnership } from './shared/previousJobAliasOwnership';
 import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRows, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
@@ -2079,6 +2080,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  let expiredSliceOverflow: ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity> | undefined;
  // A previous generation's ledger must never reach the job-canon map.
  setExpiredRoutePrefixes(null);
+ setMasterSlugRedirects(null);
  setExpiredOffensiveAliases(null);
  setPreviousJobAliasAdmission();
  try {
@@ -2554,13 +2556,15 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   return size;
  };
 
- const jobsSeoMemDetails = (phaseDetails: BuildMemDetails = {}): BuildMemDetails => {
+ // `countTracking: false` for the sweep's own markers: walking the 1.1 M registry
+ // rows took about 0.9 s at each of the 50 lines.
+ const jobsSeoMemDetails = (phaseDetails: BuildMemDetails = {}, { countTracking = true } = {}): BuildMemDetails => {
   const trafficStats = trafficFilter.memoryStats();
   return {
    validJobs: jobsSeoMemContext.validJobs?.length ?? 0,
    ...stringMapMemoryDetails(jobsSeoMemContext.jobHtmlCache, 'jobHtmlCache'),
    ...stringMapMemoryDetails(jobsSeoMemContext.expiredSoftLandingCache, 'expiredSoftLandingCache'),
-   ...trackingMemoryDetails(jobsSeoMemContext.tracking),
+   ...(countTracking ? trackingMemoryDetails(jobsSeoMemContext.tracking) : {}),
    expiredBySlug: jobsSeoMemContext.expiredBySlug?.size ?? 0,
    orphanGscData: jobsSeoMemContext.orphanGscData?.size ?? 0,
    relatedJobsByCategory: jobsSeoMemContext.relatedJobsByCategory?.size ?? 0,
@@ -14220,7 +14224,9 @@ ${staticAnalyticsHtml}
  const currentAliasLeaves = collectActiveCurrentJobSlugLeaves(validJobs);
  for (const { slug } of implicitPreviousSlugs) previousAliasLeaves.add(slug);
  for (const slug of orphanGscData.keys()) previousAliasLeaves.add(slug);
- const previousAliasOwnership = createPreviousJobAliasOwnership(previousAliasLeaves, registryRoute, currentAliasLeaves);
+ const previousAliasOwnership = createPreviousJobAliasOwnership(
+  previousAliasLeaves, registryRoute, currentAliasLeaves, collectMasterSlugLeaves(validJobs), validJobs,
+ );
  setPreviousJobAliasAdmission({
   admitPreviousJobAlias: previousAliasOwnership.admitWorker,
   admitDestination: previousAliasOwnership.admitWorkerDestination,
@@ -14236,8 +14242,12 @@ ${staticAnalyticsHtml}
   if (hasOffensiveTerm(slug)) expiredArchiveOwners.observeRedirectClaim(job, slug);
   else if (mayNeedCrossLocaleAlias(job, slug, registryRoute)) crossLocaleAliasSlugs.add(slug);
  };
+ let masterSlugClaimsMs = 0;
  function* includeOffensiveRedirectTargets(jobs: Iterable<any>): Generator<any> {
   for (const job of jobs) {
+   const claimsStartedAt = performance.now();
+   previousAliasOwnership.observeMasterClaims(job);
+   masterSlugClaimsMs += performance.now() - claimsStartedAt;
    for (const oldSlugs of Object.values(job.previousSlugsByLocale ?? {})) {
     if (!Array.isArray(oldSlugs)) continue;
     for (const oldSlug of oldSlugs) {
@@ -15340,6 +15350,32 @@ ${staticAnalyticsHtml}
    || activeJobPagePathsForManifest.has(route.slice(0, -1)),
  );
 
+ // Old master-slug addresses with no page copy: redirected by the job-canon
+ // map and left unwritten by the self-heal below. Planned before any
+ // BUILD_LOCALE filter, so every shard agrees with the map owner.
+ let masterSlugRedirects = new Map<string, MasterSlugRedirect>();
+ const masterSlugStats: MasterSlugPlanStats = { candidates: 0, targetNotRendered: 0, excluded: 0, archived: 0, unproven: 0, ambiguous: 0 };
+ const masterSlugPlanStartedAt = performance.now();
+ if (!options.fastLane && sourceOwners && activeOwnerAdmission) {
+  const policySlugs = routePolicySlugs(rootDir);
+  masterSlugRedirects = planMasterSlugRedirects(activeBridgeJobs, {
+   admitsPhysicalBridge: sourceOwners.admitsPhysicalBridge,
+   // The admission lets an unclaimed slug through; skipping a page needs proof.
+   admits: (locale, slug, target) => sourceOwners.forAlias(locale, slug) !== undefined
+    && activeOwnerAdmission(locale, slug, target)
+    && previousAliasOwnership.admitWorkerDestination(locale, slug, target),
+   isRendered: (route) => activeJobPagePathsForManifest.has(route)
+    || activeJobPagePathsForManifest.has(route.slice(0, -1)),
+   isExcluded: (locale, slug) => RESERVED_HUB_SLUGS.has(slug)
+    || isCompanyHubNamespaceSlug(slug, locale)
+    || policySlugs.has(slug),
+   isHeldByArchive: (locale, slug, job) => !previousAliasOwnership.admitsMasterAddress(locale, slug, job),
+  }, masterSlugStats);
+  setMasterSlugRedirects(masterSlugRedirects);
+ }
+ const masterSlugPlanMs = Math.round(performance.now() - masterSlugPlanStartedAt);
+ let masterSlugStubsSkipped = 0;
+
  // Resolve the same active bridge inventory consumed by PR-A before expired
  // soft-landings and self-heal run. Only exact Worker destinations may lose
  // their static output; uncertain paths remain full-content bridges.
@@ -15773,9 +15809,9 @@ ${staticAnalyticsHtml}
   // An empty slot used to bypass the memory marker as well as the drain.
   // Preserve that slot's GC cadence even under JOBS_SEO_MEM_GC=1.
   if (sampleOnly) {
-   logBuildMem('jobsSeoPages: expired-sweep-progress', collector, jobsSeoMemDetails(details), { forceGc: false });
+   logBuildMem('jobsSeoPages: expired-sweep-progress', collector, jobsSeoMemDetails(details, { countTracking: false }), { forceGc: false });
   } else {
-   logJobsSeoMem('expired-sweep-progress', details);
+   logBuildMem('jobsSeoPages: expired-sweep-progress', collector, jobsSeoMemDetails(details, { countTracking: false }), jobsSeoMemOptions);
   }
   expiredSweepTiming = newExpiredSweepTiming();
  };
@@ -16146,7 +16182,17 @@ ${staticAnalyticsHtml}
  expiredSweepTiming = newExpiredSweepTiming();
  expiredSweepClock = new ExpiredSweepClock();
  const sweepStartCounters = expiredSweepTiming;
+ // Records read together, before the sweep needs them: one at a time, each of
+ // the 241,000 reads of a leg blocked the only render thread for 1.3 ms.
+ const EXPIRED_SWEEP_READ_AHEAD = 64;
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
+ if (expiredSlugIndex % EXPIRED_SWEEP_READ_AHEAD === 0) {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
+  await archiveOverflow.readAhead(expiredSweepTasks
+   .slice(expiredSlugIndex, expiredSlugIndex + EXPIRED_SWEEP_READ_AHEAD)
+   .filter((task) => task.slug && !task.blocked && task.owner == null && !task.pathScoped)
+   .map((task) => task.slug));
+ }
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.rest);
  const sweepTask = expiredSweepTasks[expiredSlugIndex];
  const slug = sweepTask.slug;
@@ -16757,8 +16803,12 @@ ${staticAnalyticsHtml}
  // goes live before the shard push and must still answer for it meanwhile.
  // Add the edge copy before considering static suppression. The exact same
  // successful writer call is required by `shouldSkipExpiredJobStaticPage`.
+ // With no requested section the Worker never asks the dataset (its manifest
+ // lists no active section): 770,000 records per language were a rehearsal that
+ // cost 7.6 minutes of the sweep and 1.6 of upload in run 51710809723. The build
+ // that requests a section writes all of its records before the shard push.
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.edgeRecord);
- if (expiredJobEdgeSelected || expiredJobEdgeRequestedSections.length > 0) {
+ if (expiredJobEdgeRequestedSections.length > 0) {
   const pathSection = expiredJobEdgeSectionForPath(relPath, locale);
   const section = expiredJobEdgeSelected || (pathSection && expiredJobEdgeRequestedSections.includes(pathSection))
    ? pathSection
@@ -18810,7 +18860,15 @@ ${staticAnalyticsHtml}
  // A stub here would answer 200 and shadow that redirect.
  const __archiveRoutePrefix = expiredRouteLedger.get(expiredRouteLedgerKey(locale, slug));
  if (__archiveRoutePrefix !== undefined && __archiveRoutePrefix !== expiredRoutePrefix(relPath)) continue;
- // Already served from the edge dataset: without this check the loop would
+ // The job-canon map redirects this slug to its live page: a stub here
+// would answer 200 and shadow that redirect.
+// Only on a canonical section path: the Worker redirects nothing else.
+if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPath)))
+    && routeCanton(locale, withSlash(relPath)) !== null) {
+ masterSlugStubsSkipped++;
+ continue;
+}
+// Already served from the edge dataset: without this check the loop would
  // render over a million archive pages that the writer then drops.
  if (expiredJobEdgeStaticSkipPaths.has(withSlash(relPath))) continue;
  const absFile = np.join(distDir, relPath.replace(/^\//, ''), 'index.html');
@@ -18923,6 +18981,12 @@ ${staticAnalyticsHtml}
  if (skippedUnsafeDistPaths > 0) {
   console.warn(`[jobs-seo-pages] skipped ${skippedUnsafeDistPaths} paths with unsafe dist path segments`);
  }
+ console.log(
+  `[jobs-seo-pages] master-slug redirects: planned=${masterSlugRedirects.size} `
+  + `self-heal stubs skipped=${masterSlugStubsSkipped} planMs=${masterSlugPlanMs} claimsMs=${Math.round(masterSlugClaimsMs)} `
+  + `candidates=${masterSlugStats.candidates} notRendered=${masterSlugStats.targetNotRendered} `
+  + `excluded=${masterSlugStats.excluded} archived=${masterSlugStats.archived} unproven=${masterSlugStats.unproven} ambiguous=${masterSlugStats.ambiguous}`,
+ );
  nativeJobPrefixByLocaleAndSlug.clear();
  // #6134: issue #5864 (run 31798646143) e' morta "right after the self-heal
  // log line" senza un [mem] a dire con quanto heap ci era arrivata. Chiude

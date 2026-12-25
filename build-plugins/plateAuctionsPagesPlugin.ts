@@ -17,6 +17,7 @@ import { inlineScriptJson } from './shared/inlineJsonScript';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { buildSitemapIndexXml, discoverSitemapIndexEntries } from './sitemapAliasPlugin';
 import { cleanNamespaces } from './shared/distNamespaceCleanup';
+import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 import { SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 import { buildPlateAuctionPath, allPlateAuctionCantonCodes, PLATE_AUCTION_INDEX_PAGE_SIZE } from '../services/plateAuctions/paths';
@@ -589,7 +590,16 @@ export function plateAuctionsPagesPlugin(rootDir: string): Plugin {
       publishedDetailRowsByLocaleAndCanton.get(locale)?.get(canton) || [];
     const detailIndexable = plateDetailIndexability(rootDir);
     let written = 0;
+    // These pages are written straight to disk, so WriteCollector's locale
+    // filter never saw them: every leg rendered all four languages (82,340
+    // pages, 132 s, run 51710809723) and the locale prune then deleted three of
+    // them. A leg now renders its own language in full. The leg that owns `it`
+    // also ships the sitemap, whose <lastmod> is read from the HTML of every
+    // listed page (sitemapDerivedLastmod.ts): there the other languages keep
+    // the listed pages and lose only the unlisted ones.
     for (const locale of LOCALES) {
+      const owned = shouldEmitLocale(locale);
+      if (!owned && !shouldEmitLocale('it')) continue;
       for (const view of ['hub', 'rankings'] as const) {
         const rendered = renderPlateAuctionPage({ locale, view, rootDir, distDir, context });
         const out = np.join(distDir, rendered.urlPath, 'index.html'); fs.mkdirSync(np.dirname(out), { recursive: true }); fs.writeFileSync(out, rendered.html, 'utf8'); written++;
@@ -601,13 +611,14 @@ export function plateAuctionsPagesPlugin(rootDir: string): Plugin {
           const directory = renderPlateAuctionPage({ locale, view: 'directory', canton, rootDir, distDir, context });
           const directoryOut = np.join(distDir, directory.urlPath, 'index.html'); fs.mkdirSync(np.dirname(directoryOut), { recursive: true }); fs.writeFileSync(directoryOut, directory.html, 'utf8'); written++;
         }
+        if (!owned) continue;
         const pageCount = Math.ceil(publishedRowsFor(canton, locale).length / PLATE_AUCTION_INDEX_PAGE_SIZE);
         for (let page = 2; page <= pageCount; page++) {
           const paged = renderPlateAuctionPage({ locale, view: 'canton', canton, page, rootDir, distDir, context });
           const pagedOut = np.join(distDir, paged.urlPath, 'index.html'); fs.mkdirSync(np.dirname(pagedOut), { recursive: true }); fs.writeFileSync(pagedOut, paged.html, 'utf8'); written++;
         }
       }
-      for (const row of detailRows) {
+      for (const row of owned ? detailRows : detailRows.filter(detailIndexable)) {
         const rendered = renderPlateAuctionPage({ locale, view: 'detail', canton: row.sourceKey || row.platePrefix, plate: row.normalizedPlate, vehicleType: row.vehicleType, rootDir, distDir, context, detailIndexable: detailIndexable(row) });
         const out = np.join(distDir, rendered.urlPath, 'index.html'); fs.mkdirSync(np.dirname(out), { recursive: true }); fs.writeFileSync(out, rendered.html, 'utf8'); written++;
       }

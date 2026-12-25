@@ -167,6 +167,29 @@ function conceptsInTokens(tokens, locales) {
   return found;
 }
 
+// Slugs and most titles are plain ASCII, where the folding above only lowercases:
+// one regular expression then tells that no term can be there, without building
+// the tokens. The expired sweep of one build asks this many millions of times.
+// Anything else, and every hit, goes through the tokens.
+const ASCII_ONLY = /^[\x00-\x7f]*$/;
+const asciiTermPatterns = new Map();
+
+function asciiTermPattern(locales) {
+  const key = locales.join(',');
+  let pattern = asciiTermPatterns.get(key);
+  if (!pattern) {
+    const forms = locales.flatMap((locale) => [...FORMS_BY_LOCALE[locale].keys()]);
+    pattern = new RegExp(`(?:^|[^a-z0-9])(?:(?:${forms.join('|')})(?![a-z0-9])|${STEMS.map(({ stem }) => stem).join('|')})`, 'i');
+    asciiTermPatterns.set(key, pattern);
+  }
+  return pattern;
+}
+
+function plainTextWithoutTerms(text, locales) {
+  const value = String(text ?? '');
+  return ASCII_ONLY.test(value) && !asciiTermPattern(locales).test(value);
+}
+
 function localesFor(locale) {
   const key = String(locale || '').trim().toLowerCase().slice(0, 2);
   return LOCALES.includes(key) ? [key] : LOCALES;
@@ -181,7 +204,9 @@ function localesFor(locale) {
  * @returns {string[]}
  */
 export function findOffensiveTerms(text, locale) {
-  return [...conceptsInTokens(offensiveTermTokens(text), localesFor(locale))];
+  const locales = localesFor(locale);
+  if (plainTextWithoutTerms(text, locales)) return [];
+  return [...conceptsInTokens(offensiveTermTokens(text), locales)];
 }
 
 /**
@@ -204,7 +229,9 @@ export function hasOffensiveTerm(text, locale) {
  * @returns {string[]}
  */
 export function introducedOffensiveTerms(text, locale, sourceText = '') {
-  const found = conceptsInTokens(offensiveTermTokens(text), localesFor(locale));
+  const locales = localesFor(locale);
+  if (plainTextWithoutTerms(text, locales)) return [];
+  const found = conceptsInTokens(offensiveTermTokens(text), locales);
   if (found.size === 0) return [];
   const inSource = conceptsInTokens(offensiveTermTokens(sourceText), LOCALES);
   return [...found].filter((id) => !inSource.has(id));

@@ -32,18 +32,26 @@ export function startDirWorkers(moduleUrl, exportName, workers = DIR_WALK_WORKER
     slot.job = waiting.shift() ?? null;
     if (slot.job) slot.worker.postMessage([slot.job.parent, slot.job.names]);
   };
+  const close = () => Promise.all(pool.map(({ worker }) => worker.terminate()));
   for (let i = 0; i < workers; i++) {
-    const worker = new Worker(new URL(import.meta.url), {
-      workerData: { role: WORKER_ROLE, moduleUrl, exportName },
-    });
+    let worker;
+    try {
+      worker = new Worker(new URL(import.meta.url), {
+        workerData: { role: WORKER_ROLE, moduleUrl, exportName },
+      });
+    } catch (error) {
+      void close();
+      throw error;
+    }
     const slot = { worker, job: null };
     worker.on('message', ({ value, error }) => {
-      if (error) { fail(new Error(error)); return; }
+      if (error !== undefined) { fail(new Error(error)); return; }
       slot.job.resolve(value);
       next(slot);
     });
     worker.on('error', fail);
-    worker.on('exit', () => { if (slot.job) fail(new Error('directory worker exited')); });
+    // Idle or not: a job sent to an exited worker would never settle.
+    worker.on('exit', () => fail(new Error('directory worker exited')));
     pool.push(slot);
   }
 
@@ -56,9 +64,7 @@ export function startDirWorkers(moduleUrl, exportName, workers = DIR_WALK_WORKER
         if (idle) next(idle);
       });
     },
-    async close() {
-      await Promise.all(pool.map(({ worker }) => worker.terminate()));
-    },
+    close,
   };
 }
 

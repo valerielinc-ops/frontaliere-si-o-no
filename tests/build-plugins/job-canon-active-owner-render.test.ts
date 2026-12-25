@@ -7,6 +7,7 @@ import { captureJobCanonActiveOwners, jobCanonOwnerHandoff } from '../../build-p
 import { buildCanonicalJobDetailPath } from '../../build-plugins/shared/jobDetailPath';
 import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
 import { makeKey, saveWinners } from '../../services/previousSlugWinners';
+import { jobCanonV2ShardKey } from '../../services/jobSlugShards';
 
 vi.mock('../../build-plugins/shared/cantonSection', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../build-plugins/shared/cantonSection')>();
@@ -118,6 +119,177 @@ it('writes the admitted exact bridge and the exact restored archive in the stock
     fs.rmSync(root, { recursive: true, force: true });
   }
 }, 300_000);
+
+it('leaves unwritten exactly the master-slug addresses that the job-canon map redirects', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-master-redirect-'));
+  const data = path.join(root, 'data');
+  const dist = path.join(root, 'dist');
+  // Neither URL names a single posting, so no physical copy is written at the
+  // master slug. The second master slug names a trade its record no longer has.
+  const careers = (id: string, master: string, current: string) => ({
+    ...preparedJob(id, master, `https://careers.example/open-positions/${id}.pdf`, 'Sachbearbeiter Dossiers'),
+    titleByLocale: { it: 'Impiegato dossier', de: 'Sachbearbeiter Dossiers' },
+    slugByLocale: { it: master, de: current, en: 'en-' + current, fr: 'fr-' + current },
+  });
+  const redirected = careers('careers-dossier', 'impiegato-dossier-bern', 'sachbearbeiter-dossiers-bern');
+  const kept = careers('careers-other', 'contabile-bern', 'sachbearbeiter-archiv-bern');
+  const source = 'a'.repeat(40);
+  const generation = '123456789';
+  try {
+    fs.mkdirSync(data);
+    fs.mkdirSync(dist);
+    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+    fs.writeFileSync(path.join(dist, 'index.html'),
+      '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([redirected, kept]));
+    // The registry still names the Ticino section: the self-heal writes a page
+    // there unless the address is redirected. A registry path in the job's own
+    // canton is already left to the Worker.
+    const registered = (slug: string) => buildCanonicalJobDetailPath('de', 'TI', slug);
+    writeAllKnownJobSlugs({
+      [redirected.slug]: { de: registered(redirected.slug) },
+      [kept.slug]: { de: registered(kept.slug) },
+    }, root);
+    const raw = path.join(root, 'source-fixture.json');
+    fs.writeFileSync(raw, JSON.stringify([redirected, kept]));
+    const snapshot = captureJobCanonActiveOwners([raw], source, generation, 'b'.repeat(40));
+    fs.writeFileSync(path.join(root, jobCanonOwnerHandoff), snapshot);
+    vi.stubEnv('BUILD_LOCALE', '');
+    vi.stubEnv('GITHUB_SHA', source);
+    vi.stubEnv('DEPLOY_BUILD_ID', generation);
+    vi.stubEnv('JOB_CANON_ACTIVE_OWNER_REQUIRED', '1');
+    vi.stubEnv('JOB_CANON_ACTIVE_OWNER_SHA256', createHash('sha256').update(snapshot).digest('hex'));
+    const logs: string[] = [];
+    const log = vi.spyOn(console, 'log').mockImplementation((...args) => { logs.push(args.join(' ')); });
+    const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
+    const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
+    const { jobsSeoPagesPlugin } = await import('../../build-plugins/jobsSeoPagesPlugin');
+    const { jobCanonRedirectMapPlugin } = await import('../../build-plugins/jobCanonRedirectMapPlugin');
+    await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
+    (localeJobsSplitPlugin(root).closeBundle as () => void)();
+    await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+    await (jobCanonRedirectMapPlugin(root).closeBundle as () => Promise<void>)();
+    log.mockRestore();
+    const written = (slug: string): boolean => fs.existsSync(path.join(dist, registered(slug), 'index.html'));
+    const published = (slug: string): string | undefined => {
+      const shard = path.join(dist, 'job-canon/v2', jobCanonV2ShardKey(slug) + '.json');
+      return fs.existsSync(shard) ? JSON.parse(fs.readFileSync(shard, 'utf8'))[slug]?.alias?.de : undefined;
+    };
+    expect([written(redirected.slug), published(redirected.slug)]).toEqual([false, route(redirected.slugByLocale.de)]);
+    expect([written(kept.slug), published(kept.slug)]).toEqual([true, undefined]);
+    expect(logs.filter((line) => line.includes('master-slug redirects:'))).toEqual([
+      expect.stringMatching(/planned=3 self-heal stubs skipped=1 planMs=\d+ claimsMs=\d+ candidates=\d+ /),
+    ]);
+  } finally {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}, 300_000);
+
+it('leaves no address without a page or a redirect when each locale builds on its own leg', async () => {
+  const careers = (id: string, master: string, current: string) => ({
+    ...preparedJob(id, master, `https://careers.example/open-positions/${id}.pdf`, 'Sachbearbeiter Dossiers'),
+    titleByLocale: { it: 'Impiegato dossier', de: 'Sachbearbeiter Dossiers' },
+    slugByLocale: { it: master, de: current, en: 'en-' + current, fr: 'fr-' + current },
+  });
+  // Redirected; kept because the old slug names another trade; kept because a
+  // second posting used the same address before.
+  const redirected = careers('careers-dossier', 'impiegato-dossier-bern', 'sachbearbeiter-dossiers-bern');
+  const kept = careers('careers-other', 'contabile-bern', 'sachbearbeiter-archiv-bern');
+  const shared = careers('careers-shared', 'impiegato-dossier-thun', 'sachbearbeiter-dossiers-thun');
+  const rival = {
+    ...careers('careers-rival', 'impiegato-archivio-thun', 'sachbearbeiter-register-thun'),
+    previousSlugsByLocale: { en: [shared.slug], de: [shared.slug], fr: [shared.slug] },
+  };
+  // Not planned: a closed posting of another advertisement used the old address.
+  const taken = careers('careers-taken', 'impiegato-dossier-biel', 'sachbearbeiter-dossiers-biel');
+  const closed = {
+    ...preparedJob('careers-closed', taken.slug, 'https://careers.example/open-positions/closed.pdf', 'Buchhalter'),
+    expiredAt: '2026-12-01T00:00:00.000Z',
+  };
+  const jobs = [redirected, kept, shared, rival, taken];
+  const masters = [redirected.slug, kept.slug, shared.slug, taken.slug];
+  const registered = (locale: 'it' | 'en' | 'de' | 'fr', slug: string) => buildCanonicalJobDetailPath(locale, 'TI', slug);
+  const source = 'a'.repeat(40);
+  const generation = '123456789';
+  const roots: string[] = [];
+  const written: Record<string, boolean> = {};
+  const plans: string[] = [];
+  let aliases: Record<string, Partial<Record<string, string>>> = {};
+  try {
+    for (const leg of ['en', 'de', 'fr', 'it'] as const) {
+      const root = fs.mkdtempSync(path.join(os.tmpdir(), `job-master-leg-${leg}-`));
+      roots.push(root);
+      const data = path.join(root, 'data');
+      const dist = path.join(root, 'dist');
+      fs.mkdirSync(data);
+      fs.mkdirSync(dist);
+      fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+      fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+      fs.writeFileSync(path.join(dist, 'index.html'),
+        '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
+      fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify(jobs));
+      fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([closed]));
+      writeAllKnownJobSlugs(Object.fromEntries(masters.map((slug) => [slug, {
+        it: registered('it', slug), en: registered('en', slug), de: registered('de', slug), fr: registered('fr', slug),
+      }])), root);
+      const raw = path.join(root, 'source-fixture.json');
+      fs.writeFileSync(raw, JSON.stringify(jobs));
+      const snapshot = captureJobCanonActiveOwners([raw], source, generation, 'b'.repeat(40));
+      fs.writeFileSync(path.join(root, jobCanonOwnerHandoff), snapshot);
+      vi.stubEnv('BUILD_LOCALE', leg);
+      vi.stubEnv('GITHUB_SHA', source);
+      vi.stubEnv('DEPLOY_BUILD_ID', generation);
+      vi.stubEnv('JOB_CANON_ACTIVE_OWNER_REQUIRED', '1');
+      vi.stubEnv('JOB_CANON_ACTIVE_OWNER_SHA256', createHash('sha256').update(snapshot).digest('hex'));
+      // Each leg is its own process in the deploy.
+      vi.resetModules();
+      const log = vi.spyOn(console, 'log').mockImplementation((...args) => {
+        const line = args.join(' ');
+        if (line.includes('master-slug redirects:')) plans.push(`${/planned=\d+/.exec(line)![0]} ${/archived=\d+/.exec(line)![0]}`);
+      });
+      const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
+      const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
+      const { jobsSeoPagesPlugin } = await import('../../build-plugins/jobsSeoPagesPlugin');
+      const { jobCanonRedirectMapPlugin } = await import('../../build-plugins/jobCanonRedirectMapPlugin');
+      await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
+      (localeJobsSplitPlugin(root).closeBundle as () => void)();
+      await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+      await (jobCanonRedirectMapPlugin(root).closeBundle as () => Promise<void>)();
+      log.mockRestore();
+      for (const slug of masters) {
+        written[`${leg} ${slug}`] = fs.existsSync(path.join(dist, registered(leg, slug), 'index.html'));
+        const shard = path.join(dist, 'job-canon/v2', jobCanonV2ShardKey(slug) + '.json');
+        // Only the `it` leg owns the Worker map.
+        expect(fs.existsSync(path.join(dist, 'job-canon'))).toBe(leg === 'it');
+        if (leg === 'it' && fs.existsSync(shard)) aliases[slug] = JSON.parse(fs.readFileSync(shard, 'utf8'))[slug]?.alias ?? {};
+      }
+    }
+    // The four legs plan the same list from the same snapshot.
+    expect(plans).toEqual(Array(4).fill('planned=3 archived=3'));
+    for (const locale of ['en', 'de', 'fr'] as const) {
+      for (const slug of masters) {
+        expect(written[`${locale} ${slug}`] || Boolean(aliases[slug]?.[locale]), `${locale} ${slug}`).toBe(true);
+      }
+      expect(written[`${locale} ${redirected.slug}`], locale).toBe(false);
+      expect(aliases[redirected.slug]?.[locale]).toBe(buildCanonicalJobDetailPath(locale, 'BE', redirected.slugByLocale[locale]));
+      expect([written[`${locale} ${kept.slug}`], written[`${locale} ${shared.slug}`]], locale).toEqual([true, true]);
+      // A written page may also have a redirect, used only on a miss: it must
+      // lead to the same posting, never to another claimant of the name.
+      for (const job of [kept, shared]) {
+        const own = buildCanonicalJobDetailPath(locale, 'BE', job.slugByLocale[locale]).replace(/\/$/, '');
+        expect((aliases[job.slug]?.[locale] ?? own).replace(/\/$/, ''), `${locale} ${job.slug}`).toBe(own);
+      }
+    }
+  } finally {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    vi.resetModules();
+    for (const root of roots) fs.rmSync(root, { recursive: true, force: true });
+  }
+}, 600_000);
 
 it('emits an archived translation repair when the registry points the clean slug to another canton', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-offensive-render-'));

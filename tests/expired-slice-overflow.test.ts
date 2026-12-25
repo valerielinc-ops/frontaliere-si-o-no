@@ -913,4 +913,61 @@ describe('expired slice overflow', () => {
       expect(fs.readdirSync(parent)).toEqual([]);
     } finally { index.close(); fs.rmdirSync(parent); }
   });
+
+  it('answers from the bytes read ahead, once, and reads the rest as before', async () => {
+    const index = new ExpiredSliceOverflow<{ title: string }>();
+    const read = vi.spyOn(fs, 'readSync');
+    try {
+      index.keepParsed(1_000_000);
+      for (const name of ['a', 'b', 'c']) index.add([name, `${name}-alias`], { title: `Archive ${name}` }, 0);
+      await index.readAhead(['a', 'a-alias', 'b', 'unknown']);
+      expect(index.diskReadCount).toBe(2);
+      expect([index.get('a'), index.get('b')]).toEqual([{ title: 'Archive a' }, { title: 'Archive b' }]);
+      expect(index.get('a-alias')).toBe(index.get('a'));
+      expect(read).not.toHaveBeenCalled();
+      expect(index.get('c')).toEqual({ title: 'Archive c' });
+      expect(read).toHaveBeenCalledTimes(1);
+      const bytes = index.bytesRead;
+      await index.readAhead(['a', 'b', 'c']);
+      expect(index.bytesRead).toBe(bytes);
+    } finally { vi.restoreAllMocks(); index.close(); }
+  });
+
+  it('stops reading ahead at the byte budget and drops the bytes with the last alias', async () => {
+    const index = new ExpiredSliceOverflow<{ title: string }>();
+    const read = vi.spyOn(fs, 'readSync');
+    const held = () => (index as unknown as { ahead: Map<object, Buffer> }).ahead.size;
+    try {
+      for (const name of ['a', 'b', 'c']) index.add([name, `${name}-alias`], { title: `Archive ${name}` }, 0);
+      const recordBytes = Buffer.byteLength(JSON.stringify({ title: 'Archive a' })) + 1;
+      await index.readAhead(['a', 'b', 'c'], recordBytes * 2);
+      expect(held()).toBe(2);
+      index.delete('a');
+      expect(held()).toBe(2);
+      index.delete('a-alias');
+      expect(held()).toBe(1);
+      expect(index.get('b')).toEqual({ title: 'Archive b' });
+      expect(held()).toBe(0);
+      expect(read).not.toHaveBeenCalled();
+      expect(index.get('c')).toEqual({ title: 'Archive c' });
+      expect(read).toHaveBeenCalledTimes(1);
+    } finally { vi.restoreAllMocks(); index.close(); }
+  });
+
+  it('serves the surviving alias of a deleted record and fails closed on truncated data', async () => {
+    const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-overflow-ahead-'));
+    const index = new ExpiredSliceOverflow<{ title: string }>(parent);
+    try {
+      index.add(['gone', 'kept'], { title: 'Archive' }, 0);
+      index.add(['late'], { title: 'Late' }, 0);
+      await index.readAhead(['gone', 'late']);
+      index.delete('gone');
+      expect(index.get('gone')).toBeUndefined();
+      expect(index.get('kept')).toEqual({ title: 'Archive' });
+      const owned = path.join(parent, fs.readdirSync(parent)[0]);
+      fs.truncateSync(path.join(owned, 'records.jsonl'), 1);
+      await index.readAhead(['late']);
+      expect(() => index.get('late')).toThrow('Incomplete expired slice overflow read');
+    } finally { index.close(); fs.rmdirSync(parent); }
+  });
 });
