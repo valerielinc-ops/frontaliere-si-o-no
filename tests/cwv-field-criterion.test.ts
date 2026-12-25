@@ -194,6 +194,16 @@ describe('lab configs stay anti-regression guards, not acceptance criteria', () 
     },
   );
 
+  // Lighthouse passes the in-page bot gate (emulated phone UA, no webdriver), so
+  // its visits reached GA4 as visitors, experiments included: about a quarter of
+  // direct sessions on 17-24/12/2026. The hits are dropped on the network, so the
+  // audited page stays the one people load.
+  it.each(['lighthouserc.json', 'lighthouserc.desktop.json'])('%s sends no measurement hits', (file) => {
+    const blocked: string[] = read(file).ci.collect.settings.blockedUrlPatterns;
+    expect(blocked).toContain('*/g/collect*');
+    expect(blocked.every((p) => /g\/collect|t\.frontaliereticino\.ch\/(e|s|i\/v0\/e)\//.test(p))).toBe(true);
+  });
+
   it('runs the deciding leg on mobile — the form factor Google ranks on', () => {
     const mobile = read('lighthouserc.json');
     expect(mobile.ci.collect.settings.formFactor).toBe('mobile');

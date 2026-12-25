@@ -8,6 +8,12 @@
       "numberOfRuns": 3,
       "settings": {
         "preset": "desktop",
+        "blockedUrlPatterns": [
+          "*/g/collect*",
+          "*t.frontaliereticino.ch/e/*",
+          "*t.frontaliereticino.ch/s/*",
+          "*t.frontaliereticino.ch/i/v0/e/*"
+        ],
         "maxWaitForLoad": 60000,
         "chromeFlags": "--disable-dev-shm-usage --no-sandbox --disable-gpu"
       }
