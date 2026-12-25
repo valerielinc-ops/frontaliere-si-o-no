@@ -48,6 +48,7 @@ import {
   registerJobsSeoPagesProducer,
   setExpiredOffensiveAliases,
   setExpiredRoutePrefixes,
+  setMasterSlugRedirects,
   resolveJobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
 } from '../build-plugins/shared/buildSignals';
@@ -1282,6 +1283,45 @@ describe('staged job-canon ordering handoff', () => {
     } finally {
       logSpy.mockRestore();
       setExpiredOffensiveAliases(null);
+      setExpiredRoutePrefixes(null);
+    }
+  });
+
+  it('puts a master-slug redirect in place of the archive section of the same address', async () => {
+    delete process.env.BUILD_LOCALE;
+    process.env.BUILD_STAGE = 'single';
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-canon-master-expired-'));
+    const slug = 'synthetic-republished-seller';
+    const registry = { [slug]: Object.fromEntries((['en', 'de'] as const).map(
+      (locale) => [locale, buildCanonicalJobDetailPath(locale, 'BS', slug)],
+    )) };
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'data', 'jobs.json'), '[]');
+    fs.mkdirSync(path.join(root, 'dist', 'data'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'dist', 'data', 'jobs-slug-map.json'), '[]');
+    writeAllKnownJobSlugs(registry, root);
+    setJobCanonOrderingFields([]);
+    const archive = (locale: 'en' | 'de') => expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'LU', slug));
+    setExpiredRoutePrefixes(new Map((['en', 'de'] as const).map(
+      (locale) => [expiredRouteLedgerKey(locale, slug), archive(locale)],
+    )));
+    const target = buildCanonicalJobDetailPath('en', 'LU', 'synthetic-open-seller');
+    setMasterSlugRedirects(new Map([[`en\u0000${slug}`, { locale: 'en', slug, targetPath: target }]]));
+
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    try {
+      const workerPlugin = jobCanonRedirectMapPlugin(root);
+      await (workerPlugin.closeBundle as () => Promise<void>).call(workerPlugin);
+      const entry = JSON.parse(fs.readFileSync(
+        path.join(root, 'dist', 'job-canon', 'v2', `${jobCanonV2ShardKey(slug)}.json`), 'utf8',
+      ))[slug];
+      // The open posting wins over the closed one's section; elsewhere the archive stays.
+      expect(entry.en).toBeUndefined();
+      expect(jobCanonTarget(entry, slug, 'en')).toBe(target);
+      expect(entry.de).toBe(archive('de'));
+    } finally {
+      logSpy.mockRestore();
+      setMasterSlugRedirects(null);
       setExpiredRoutePrefixes(null);
     }
   });

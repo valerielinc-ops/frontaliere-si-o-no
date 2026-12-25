@@ -31,14 +31,43 @@ function advertisement(record: unknown): string | null {
   return parts.every(Boolean) ? parts.join('\u0000') : null;
 }
 
+/** The advertisements more than one open record carries: none of them is "the" copy. */
+function repeatedAdvertisements(openRecords: readonly unknown[]): Set<string> {
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  for (const record of openRecords) {
+    const ad = advertisement(record);
+    if (ad) (seen.has(ad) ? repeated : seen).add(ad);
+  }
+  return repeated;
+}
+
+// The record's address in this language today: the expired page, its sitemap
+// row and its archive link live there. Without a localized slug it is unknown
+// whether the address is a former one, so it counts as standing.
+function standsAt(record: Archive, locale: JobCanonLocale, slug: string): boolean {
+  const current = record.slugByLocale?.[locale];
+  return !current || current === slug;
+}
+
 export function createPreviousJobAliasOwnership(
   activeLeaves: ReadonlySet<string>,
   registryPath: (locale: JobCanonLocale, slug: string) => string | undefined = () => undefined,
   activeCurrentLeaves: ReadonlySet<string> = new Set(),
+  masterLeaves: ReadonlySet<string> = new Set(),
+  openRecords: readonly unknown[] = [],
 ) {
   const archives = new Map<string, string | null>();
   // The one advertisement every archived claimant of a path carries, if any.
   const archiveAds = new Map<string, string | null>();
+  // Paths where a closed record still has its page: never taken over.
+  const standingPaths = new Set<string>();
+  const repeatedAds = repeatedAdvertisements(openRecords);
+  // One closed advertisement, open again exactly once.
+  const republishedAs = (ad: string | null | undefined, job: unknown): boolean =>
+    Boolean(ad) && ad === advertisement(job) && !repeatedAds.has(ad as string);
+  // The same, for the closed records that name an untranslated active slug.
+  const masterClaimAds = new Map<string, string | null>();
   const archiveWorkerOwners = new Map<string, string | null>();
   const archiveWorkerPaths = new Map<string, string | null>();
   const crossLocaleTargetOwners = new Map<string, string | null>();
@@ -66,6 +95,33 @@ export function createPreviousJobAliasOwnership(
   const normalizedTarget = (path: string) => path.replace(/\/+$/, '');
   const candidateKey = (job: ActiveJobSlugMapRow, locale: string): string =>
     JSON.stringify([String(job.id || job.slug || ''), localizedActiveJobSlug(job, locale)]);
+
+  // Every closed record passes here, whether or not the archive index keeps the
+  // slug: an address another advertisement used is never redirected.
+  const observeMasterClaims = (record: Archive & { previousSlugs?: unknown }): void => {
+    if (!masterLeaves.size) return;
+    let ad: string | null | undefined;
+    const claim = (locale: JobCanonLocale, value: unknown): void => {
+      if (typeof value !== 'string' || !masterLeaves.has(value)) return;
+      if (ad === undefined) ad = advertisement(record);
+      // Where the closed record still stands, nothing may replace it.
+      recordOwner(masterClaimAds, workerKey(locale, value), standsAt(record, locale, value) ? null : ad);
+    };
+    const unlocalized = [record.slug, ...(Array.isArray(record.previousSlugs) ? record.previousSlugs : [])];
+    for (const locale of JOB_CANON_LOCALES) {
+      const history = record.previousSlugsByLocale?.[locale];
+      claim(locale, record.slugByLocale?.[locale]);
+      for (const value of unlocalized) claim(locale, value);
+      if (Array.isArray(history)) for (const value of history) claim(locale, value);
+    }
+  };
+
+  /** False for a slug that was not watched: nothing is known about it. */
+  const admitsMasterAddress = (locale: JobCanonLocale, slug: string, job: unknown): boolean => {
+    if (!masterLeaves.has(slug)) return false;
+    const key = workerKey(locale, slug);
+    return !masterClaimAds.has(key) || republishedAs(masterClaimAds.get(key), job);
+  };
 
   // `slugClaims`: the record's expired route claims for `slug`, as the
   // archive owner index already grouped them. Without it they are derived here,
@@ -118,6 +174,7 @@ export function createPreviousJobAliasOwnership(
           recordOwner(archives, path, owner);
           if (ad === undefined) ad = advertisement(record);
           recordOwner(archiveAds, path, ad);
+          if (standsAt(record, locale, slug)) standingPaths.add(path);
         }
         recordArchiveWorkerOwner(locale, slug, path, owner);
       }
@@ -130,10 +187,11 @@ export function createPreviousJobAliasOwnership(
     const owner = archives.get(path);
     const claimant = owner && primaryPosting(job);
     // A posting that was closed and republished under a new id (same employer,
-    // title and place) keeps claiming its old address. Sending that address to
-    // the open copy is what the reader wants; refusing left it on the listing.
-    const ad = archiveAds.get(path);
-    if ((!owner || !claimant || owner !== claimant) && !(ad && ad === advertisement(job))) {
+    // title and place) keeps claiming its former address. Sending that address
+    // to the one open copy is what the reader wants; refusing left it on the
+    // listing. An address where the closed copy still has its page stays.
+    if ((!owner || !claimant || owner !== claimant)
+      && !(!standingPaths.has(path) && republishedAs(archiveAds.get(path), job))) {
       const paths = rejected.get(slug) ?? new Set<string>();
       paths.add(path);
       rejected.set(slug, paths);
@@ -212,6 +270,7 @@ export function createPreviousJobAliasOwnership(
 
   return {
     observeArchive, admitRendered, admitWorker, admitWorkerDestination,
+    observeMasterClaims, admitsMasterAddress,
     observeCrossLocaleTargets, admitCrossLocaleDestination,
     rejected, canRestoreArchive, ownsObservedArchive, archiveLeaves,
   };

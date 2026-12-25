@@ -236,7 +236,7 @@ import {
 import { stableJobId } from './shared/stableJobId.mjs';
 import { bindJobCanonActiveOwnerAdmission, loadJobCanonSourceOwners, routeCanton, type JobCanonAliasAdmission } from './shared/jobCanonActiveOwners';
 import { loadExactVacancyClaims, stampExactVacancyDestination } from './shared/jobCanonExactVacancyPaths';
-import { masterSlugRedirectKey, planMasterSlugRedirects, routePolicySlugs, type MasterSlugPlanStats, type MasterSlugRedirect } from './shared/masterSlugRedirects';
+import { collectMasterSlugLeaves, masterSlugRedirectKey, planMasterSlugRedirects, routePolicySlugs, type MasterSlugPlanStats, type MasterSlugRedirect } from './shared/masterSlugRedirects';
 import { filterFastLaneHubInventory } from './shared/fastLaneHubInventory';
 import {
   computeJobsSeoEmitterFingerprints,
@@ -14222,7 +14222,9 @@ ${staticAnalyticsHtml}
  const currentAliasLeaves = collectActiveCurrentJobSlugLeaves(validJobs);
  for (const { slug } of implicitPreviousSlugs) previousAliasLeaves.add(slug);
  for (const slug of orphanGscData.keys()) previousAliasLeaves.add(slug);
- const previousAliasOwnership = createPreviousJobAliasOwnership(previousAliasLeaves, registryRoute, currentAliasLeaves);
+ const previousAliasOwnership = createPreviousJobAliasOwnership(
+  previousAliasLeaves, registryRoute, currentAliasLeaves, collectMasterSlugLeaves(validJobs), validJobs,
+ );
  setPreviousJobAliasAdmission({
   admitPreviousJobAlias: previousAliasOwnership.admitWorker,
   admitDestination: previousAliasOwnership.admitWorkerDestination,
@@ -14238,8 +14240,12 @@ ${staticAnalyticsHtml}
   if (hasOffensiveTerm(slug)) expiredArchiveOwners.observeRedirectClaim(job, slug);
   else if (mayNeedCrossLocaleAlias(job, slug, registryRoute)) crossLocaleAliasSlugs.add(slug);
  };
+ let masterSlugClaimsMs = 0;
  function* includeOffensiveRedirectTargets(jobs: Iterable<any>): Generator<any> {
   for (const job of jobs) {
+   const claimsStartedAt = performance.now();
+   previousAliasOwnership.observeMasterClaims(job);
+   masterSlugClaimsMs += performance.now() - claimsStartedAt;
    for (const oldSlugs of Object.values(job.previousSlugsByLocale ?? {})) {
     if (!Array.isArray(oldSlugs)) continue;
     for (const oldSlug of oldSlugs) {
@@ -15346,19 +15352,22 @@ ${staticAnalyticsHtml}
  // map and left unwritten by the self-heal below. Planned before any
  // BUILD_LOCALE filter, so every shard agrees with the map owner.
  let masterSlugRedirects = new Map<string, MasterSlugRedirect>();
- const masterSlugStats: MasterSlugPlanStats = { candidates: 0, targetNotRendered: 0, excluded: 0, unproven: 0, ambiguous: 0 };
+ const masterSlugStats: MasterSlugPlanStats = { candidates: 0, targetNotRendered: 0, excluded: 0, archived: 0, unproven: 0, ambiguous: 0 };
  const masterSlugPlanStartedAt = performance.now();
  if (!options.fastLane && sourceOwners && activeOwnerAdmission) {
   const policySlugs = routePolicySlugs(rootDir);
   masterSlugRedirects = planMasterSlugRedirects(activeBridgeJobs, {
    admitsPhysicalBridge: sourceOwners.admitsPhysicalBridge,
-   admits: (locale, slug, target) => activeOwnerAdmission(locale, slug, target)
+   // The admission lets an unclaimed slug through; skipping a page needs proof.
+   admits: (locale, slug, target) => sourceOwners.forAlias(locale, slug) !== undefined
+    && activeOwnerAdmission(locale, slug, target)
     && previousAliasOwnership.admitWorkerDestination(locale, slug, target),
    isRendered: (route) => activeJobPagePathsForManifest.has(route)
     || activeJobPagePathsForManifest.has(route.slice(0, -1)),
    isExcluded: (locale, slug) => RESERVED_HUB_SLUGS.has(slug)
     || isCompanyHubNamespaceSlug(slug, locale)
     || policySlugs.has(slug),
+   isHeldByArchive: (locale, slug, job) => !previousAliasOwnership.admitsMasterAddress(locale, slug, job),
   }, masterSlugStats);
   setMasterSlugRedirects(masterSlugRedirects);
  }
@@ -18959,9 +18968,9 @@ if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPat
  }
  console.log(
   `[jobs-seo-pages] master-slug redirects: planned=${masterSlugRedirects.size} `
-  + `self-heal stubs skipped=${masterSlugStubsSkipped} planMs=${masterSlugPlanMs} `
+  + `self-heal stubs skipped=${masterSlugStubsSkipped} planMs=${masterSlugPlanMs} claimsMs=${Math.round(masterSlugClaimsMs)} `
   + `candidates=${masterSlugStats.candidates} notRendered=${masterSlugStats.targetNotRendered} `
-  + `excluded=${masterSlugStats.excluded} unproven=${masterSlugStats.unproven} ambiguous=${masterSlugStats.ambiguous}`,
+  + `excluded=${masterSlugStats.excluded} archived=${masterSlugStats.archived} unproven=${masterSlugStats.unproven} ambiguous=${masterSlugStats.ambiguous}`,
  );
  nativeJobPrefixByLocaleAndSlug.clear();
  // #6134: issue #5864 (run 31798646143) e' morta "right after the self-heal

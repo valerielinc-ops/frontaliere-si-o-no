@@ -20,8 +20,9 @@ const copy = (id: string, extra: Record<string, unknown> = {}) => ({
   ...extra,
 });
 const active = copy('8743329');
-const admitted = (archived: Array<Record<string, unknown>>, job: Record<string, unknown> = active): boolean => {
-  const ownership = createPreviousJobAliasOwnership(new Set([old]));
+const admitted = (archived: Array<Record<string, unknown>>, open: Array<Record<string, unknown>> = [active]): boolean => {
+  const ownership = createPreviousJobAliasOwnership(new Set([old]), undefined, new Set(), new Set(), open);
+  const job = open[0];
   for (const record of archived) ownership.observeArchive(record as never, old);
   return ownership.admitRendered('de', 'GE', old, job as never);
 };
@@ -42,6 +43,17 @@ describe('old address claimed by an archived copy of the same advertisement', ()
 
   it('stays unredirected when one of the archived claimants is something else', () => {
     expect(admitted([copy('8228829'), copy('7000001', { title: 'Infirmier(ère)' })])).toBe(false);
+  });
+
+  it.each([
+    ['as its localized slug', { slugByLocale: { de: old } }],
+    ['with no localized slug to tell', { slugByLocale: {}, slug: old }],
+  ])('stays where the closed copy still has its page, %s', (_name, extra) => {
+    expect(admitted([copy('8228829', extra)])).toBe(false);
+  });
+
+  it('stays unredirected while two open postings carry the advertisement', () => {
+    expect(admitted([copy('8228829')], [active, copy('8743330')])).toBe(false);
   });
 
   it('publishes the redirect for the destination it admitted', () => {

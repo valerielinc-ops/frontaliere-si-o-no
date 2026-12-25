@@ -37,6 +37,7 @@ export interface MasterSlugPlanStats {
   candidates: number;
   targetNotRendered: number;
   excluded: number;
+  archived: number;
   unproven: number;
   ambiguous: number;
 }
@@ -44,15 +45,29 @@ export interface MasterSlugPlanStats {
 const names = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((name): name is string => typeof name === 'string') : [];
 
+/** Every untranslated address the plan may redirect. */
+export function collectMasterSlugLeaves(jobs: readonly ActiveJobSlugMapRow[]): Set<string> {
+  const leaves = new Set<string>();
+  for (const job of jobs) {
+    for (const locale of JOB_CANON_LOCALES) {
+      const bridge = activeJobEmittedRouteSlugsForLocale(job, locale).find((route) => route.kind === 'master-slug-bridge');
+      if (bridge) leaves.add(bridge.slug);
+    }
+  }
+  return leaves;
+}
+
 export function planMasterSlugRedirects(
   jobs: readonly ActiveJobSlugMapRow[],
-  { admitsPhysicalBridge, admits, isRendered, isExcluded }: {
+  { admitsPhysicalBridge, admits, isRendered, isExcluded, isHeldByArchive }: {
     admitsPhysicalBridge: (route: string, job: unknown) => boolean;
     admits: (locale: JobCanonLocale, slug: string, target: string) => boolean;
     isRendered: (route: string) => boolean;
     isExcluded: (locale: JobCanonLocale, slug: string) => boolean;
+    /** A closed posting that is not this advertisement also used the address. */
+    isHeldByArchive: (locale: JobCanonLocale, slug: string, job: ActiveJobSlugMapRow) => boolean;
   },
-  stats: MasterSlugPlanStats = { candidates: 0, targetNotRendered: 0, excluded: 0, unproven: 0, ambiguous: 0 },
+  stats: MasterSlugPlanStats = { candidates: 0, targetNotRendered: 0, excluded: 0, archived: 0, unproven: 0, ambiguous: 0 },
 ): Map<string, MasterSlugRedirect> {
   const redirects = new Map<string, MasterSlugRedirect>();
   const owners = new Map<string, ActiveJobSlugMapRow>();
@@ -71,6 +86,7 @@ export function planMasterSlugRedirects(
       // The map plugin drops a redirect onto a slug with an offensive term that
       // it cannot find in its own manifest: never skip the page on that bet.
       if (isExcluded(locale, slug) || hasOffensiveTerm(routes[0].slug, locale)) { stats.excluded++; continue; }
+      if (isHeldByArchive(locale, slug, job)) { stats.archived++; continue; }
       if (!admits(locale, slug, targetPath)) { stats.unproven++; continue; }
       const key = masterSlugRedirectKey(locale, slug);
       redirects.set(key, { locale, slug, targetPath });

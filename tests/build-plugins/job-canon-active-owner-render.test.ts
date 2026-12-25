@@ -179,7 +179,7 @@ it('leaves unwritten exactly the master-slug addresses that the job-canon map re
     expect([written(redirected.slug), published(redirected.slug)]).toEqual([false, route(redirected.slugByLocale.de)]);
     expect([written(kept.slug), published(kept.slug)]).toEqual([true, undefined]);
     expect(logs.filter((line) => line.includes('master-slug redirects:'))).toEqual([
-      expect.stringMatching(/planned=3 self-heal stubs skipped=1 planMs=\d+ candidates=\d+ /),
+      expect.stringMatching(/planned=3 self-heal stubs skipped=1 planMs=\d+ claimsMs=\d+ candidates=\d+ /),
     ]);
   } finally {
     vi.restoreAllMocks();
@@ -203,8 +203,14 @@ it('leaves no address without a page or a redirect when each locale builds on it
     ...careers('careers-rival', 'impiegato-archivio-thun', 'sachbearbeiter-register-thun'),
     previousSlugsByLocale: { en: [shared.slug], de: [shared.slug], fr: [shared.slug] },
   };
-  const jobs = [redirected, kept, shared, rival];
-  const masters = [redirected.slug, kept.slug, shared.slug];
+  // Not planned: a closed posting of another advertisement used the old address.
+  const taken = careers('careers-taken', 'impiegato-dossier-biel', 'sachbearbeiter-dossiers-biel');
+  const closed = {
+    ...preparedJob('careers-closed', taken.slug, 'https://careers.example/open-positions/closed.pdf', 'Buchhalter'),
+    expiredAt: '2026-12-01T00:00:00.000Z',
+  };
+  const jobs = [redirected, kept, shared, rival, taken];
+  const masters = [redirected.slug, kept.slug, shared.slug, taken.slug];
   const registered = (locale: 'it' | 'en' | 'de' | 'fr', slug: string) => buildCanonicalJobDetailPath(locale, 'TI', slug);
   const source = 'a'.repeat(40);
   const generation = '123456789';
@@ -225,6 +231,7 @@ it('leaves no address without a page or a redirect when each locale builds on it
       fs.writeFileSync(path.join(dist, 'index.html'),
         '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
       fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify(jobs));
+      fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([closed]));
       writeAllKnownJobSlugs(Object.fromEntries(masters.map((slug) => [slug, {
         it: registered('it', slug), en: registered('en', slug), de: registered('de', slug), fr: registered('fr', slug),
       }])), root);
@@ -241,7 +248,7 @@ it('leaves no address without a page or a redirect when each locale builds on it
       vi.resetModules();
       const log = vi.spyOn(console, 'log').mockImplementation((...args) => {
         const line = args.join(' ');
-        if (line.includes('master-slug redirects:')) plans.push(/planned=\d+/.exec(line)![0]);
+        if (line.includes('master-slug redirects:')) plans.push(`${/planned=\d+/.exec(line)![0]} ${/archived=\d+/.exec(line)![0]}`);
       });
       const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
       const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
@@ -261,7 +268,7 @@ it('leaves no address without a page or a redirect when each locale builds on it
       }
     }
     // The four legs plan the same list from the same snapshot.
-    expect(plans).toEqual(['planned=3', 'planned=3', 'planned=3', 'planned=3']);
+    expect(plans).toEqual(Array(4).fill('planned=3 archived=3'));
     for (const locale of ['en', 'de', 'fr'] as const) {
       for (const slug of masters) {
         expect(written[`${locale} ${slug}`] || Boolean(aliases[slug]?.[locale]), `${locale} ${slug}`).toBe(true);
