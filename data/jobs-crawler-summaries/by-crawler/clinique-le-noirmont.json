@@ -1,7 +1,7 @@
 {
   "key": "clinique-le-noirmont",
   "label": "Clinique Le Noirmont",
-  "generatedAt": "2026-12-25T21:23:16.530Z",
+  "generatedAt": "2026-12-25T21:34:46.660Z",
   "total": 3,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 3,
   "unchangedCount": 3,
-  "durationMs": 6598,
-  "avgDurationMs": 6598,
+  "durationMs": 10176,
+  "avgDurationMs": 10176,
   "durationHistory": [
-    6598
+    10176
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -190,7 +190,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-15T21:23:16.051Z",
+      "validThrough": "2027-03-15T21:34:46.014Z",
       "_meta": {
         "sourceIdentifier": "dl:1073"
       },
@@ -200,7 +200,7 @@
       "salaryMax": 96000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-25T21:23:16.051Z",
+      "crawledAt": "2026-12-25T21:34:46.014Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -237,7 +237,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-29T21:23:16.051Z",
+      "validThrough": "2027-01-29T21:34:46.014Z",
       "_meta": {
         "sourceIdentifier": "dl:1053"
       },
@@ -247,7 +247,7 @@
       "salaryMax": 120000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-25T21:23:16.051Z",
+      "crawledAt": "2026-12-25T21:34:46.014Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -284,7 +284,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-24T21:23:16.051Z",
+      "validThrough": "2027-01-24T21:34:46.014Z",
       "_meta": {
         "sourceIdentifier": "dl:1061"
       },
@@ -294,7 +294,7 @@
       "salaryMax": 16500,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-25T21:23:16.051Z",
+      "crawledAt": "2026-12-25T21:34:46.014Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
