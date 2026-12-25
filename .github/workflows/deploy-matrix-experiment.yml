@@ -52,23 +52,15 @@ jobs:
           sync
           drop() { sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
           t() { local n="$1"; shift; drop; local s=$(date +%s.%N); "$@" >/tmp/o.log 2>&1; local rc=$?; echo "BENCH $n rc=$rc wall_s=$(echo "$(date +%s.%N) - $s" | bc)"; [ $rc -eq 0 ] || tail -5 /tmp/o.log; }
-          for w in 4 8 12 16 24; do
-            t "hreflang-scan workers=$w" env BUILD_LOCALE=en NODE_OPTIONS=--max-old-space-size=6144 node scripts/ci/hreflang-index-manifest.mjs dist --manifest-dir m$w --dry-run --manifest-only --scan-workers $w
-          done
-          source scripts/lib/parallel-tar.sh
-          export PTAR_ZSTD=1
-          for p in 4 8 12 16; do
-            t "ptar parts=$p" ptar_create dist out$p src $p en
-            ls out$p/*.zst | wc -l; du -sm out$p; rm -rf out$p
-          done
-          cat > rd.mjs <<'J'
-          import fs from 'node:fs';
-          const mode = process.argv[2], C = Number(process.argv[3]);
-          const files = []; for (const s of fs.readdirSync('dist/en')) for (const d of fs.readdirSync(`dist/en/${s}`)) files.push(`dist/en/${s}/${d}/index.html`);
-          let i = 0; const op = mode === 'access' ? (f) => new Promise((r) => fs.access(f, () => r())) : (f) => fs.promises.readFile(f, 'utf8');
-          if (mode === 'sync') { for (const f of files) fs.existsSync(f); }
-          else await Promise.all(Array.from({ length: C }, async () => { while (i < files.length) await op(files[i++]); }));
-          J
-          t "existsSync" node rd.mjs sync 1
-          t "access uv=16 c=64" env UV_THREADPOOL_SIZE=16 node rd.mjs access 64
-          for u in 8 16 32 64; do t "readFile uv=$u c=$u" env UV_THREADPOOL_SIZE=$u node rd.mjs read $u; done
+          mkdir -p old/scripts/ci old/scripts/lib; git fetch -q --depth=1 origin main; git archive FETCH_HEAD scripts build-plugins services infra packages types config | tar -xf - -C old
+          ln -s "$PWD/dist" old/dist
+          trio() { local d="$1"; ( cd "$d"
+            bash -c 's=$(date +%s.%N); node scripts/audit-no-dotfile-html.mjs; echo "BENCH '"$d"' dotfile $(echo "$(date +%s.%N) - $s" | bc)"' &
+            bash -c 's=$(date +%s.%N); node scripts/ci/measure-section-tree-layout-metrics.mjs --dist dist --locale en --source-run-id 1 --source-run-attempt 1 --source-sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --tree-limit 52428800 --out /tmp/m-'"$2"'.json; echo "BENCH '"$d"' section-tree $(echo "$(date +%s.%N) - $s" | bc)"' &
+            bash -c 's=$(date +%s.%N); BUILD_LOCALE=en NODE_OPTIONS=--max-old-space-size=6144 node scripts/ci/hreflang-index-manifest.mjs dist --manifest-dir m --dry-run --manifest-only >/tmp/h-'"$2"'.log 2>&1; echo "BENCH '"$d"' hreflang $(echo "$(date +%s.%N) - $s" | bc)"' &
+            wait ); }
+          # le sezioni vere, cosi' la misura degli alberi legge le cartelle finte
+          node -e "const s=Object.entries(require('./scripts/lib/section-shard-slugs.json')).filter(([k])=>!k.startsWith('_')).map(([,v])=>v.en);for(let i=0;i<5;i++)require('fs').renameSync('dist/en/find-jobs-prova-'+i,'dist/en/'+s[i])"
+          for r in 1 2; do drop; trio old old; drop; trio . new; done
+          cmp /tmp/m-old.json /tmp/m-new.json && echo "BENCH metriche identiche"
+          grep -o '"scanDetail":{[^}]*}\|"memoryMB":{[^}]*}' /tmp/h-new.log
