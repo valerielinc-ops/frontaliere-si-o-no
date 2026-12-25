@@ -58,7 +58,7 @@ function readTree(dir: string, base = dir, tree: Record<string, string> = {}): R
 }
 
 /** Run the jobs SEO plugin over disk-backed records only; `budget` undefined = the default. */
-async function sweep(budget?: string, { edgeSections }: { edgeSections?: string } = {}) {
+async function sweep(budget?: string, { edgeSections, writerThread }: { edgeSections?: string; writerThread?: boolean } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-sweep-parse-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -100,6 +100,7 @@ async function sweep(budget?: string, { edgeSections }: { edgeSections?: string 
     vi.stubEnv('BUILD_LOCALE', 'de');
     vi.stubEnv('EXPIRED_SLICE_AUGMENT_CAP', '0');
     if (budget !== undefined) vi.stubEnv('EXPIRED_SWEEP_PARSED_BYTES', budget);
+    vi.stubEnv('JOBS_SEO_WRITER_THREAD', writerThread ? '1' : '');
     const { ExpiredSliceOverflow } = await import('../build-plugins/shared/expiredSliceOverflow');
     // Every alias of a record now gets the same object: a reader that changed
     // it would change the next page, so here it throws instead.
@@ -143,6 +144,8 @@ describe('expired sweep: disk-backed archive records', () => {
       expect(after.tree[page]).toContain(`Sachbearbeitung ${name}`);
     }
     expectSameBytes(after.tree, before.tree);
+    // Production writes the pages from a thread of the collector.
+    expectSameBytes((await sweep(undefined, { writerThread: true })).tree, before.tree);
   }, 600_000);
 
   it('records pages for the edge dataset only when a section is requested', async () => {

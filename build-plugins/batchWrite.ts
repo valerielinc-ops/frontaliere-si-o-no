@@ -20,6 +20,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { Worker } from 'node:worker_threads';
 import { getManifest } from './contentHash';
 import {
  assertNoFileDirectoryPathCollisions,
@@ -29,6 +30,7 @@ import {
  isJobAliasRedirectPath,
  type ClaimOutcome,
 } from './sharedWriteRegistry';
+import { ServiceThread } from './shared/serviceThread';
 import { shouldEmitPath, EMIT_ALL_LOCALES } from './shared/localeEmitFilter';
 import {
  preservePostWalkDerivedOutput,
@@ -209,6 +211,12 @@ export interface WriteCollectorOptions {
  pluginName?: string;
  /** Current derived-output scope, when this collector emits one. */
  postWalkDerivedKind?: PostWalkDerivedKind | null;
+ /**
+  * Create directories and write files on a thread of this collector instead of
+  * the caller's: for collectors with hundreds of thousands of files. The page
+  * leaves the caller's heap as soon as its batch is sent. `close()` ends it.
+  */
+ writerThread?: boolean;
 }
 
 /**
@@ -269,6 +277,7 @@ export class WriteCollector {
  private _writtenPaths = new Set<string>();
  private readonly _concurrency: number;
  private readonly _autoFlushThreshold: number;
+ private readonly _writerThread: ServiceThread<PendingWrite[], number> | null;
 
  constructor(opts?: WriteCollectorOptions) {
  this.skipExisting = opts?.skipExisting ?? false;
@@ -277,6 +286,44 @@ export class WriteCollector {
  this._autoFlushThreshold = opts?.autoFlushThreshold ?? DEFAULT_AUTO_FLUSH_THRESHOLD;
  this._pluginName = opts?.pluginName ?? 'unknown';
  this._postWalkDerivedKind = opts?.postWalkDerivedKind;
+ this._writerThread = opts?.writerThread
+  ? new ServiceThread('fileWriterWorker', new Worker(new URL('./fileWriterWorker.mjs', import.meta.url)))
+  : null;
+ }
+
+ /**
+  * Hand a batch to the writer thread. The thread writes in the order of the
+  * requests, and a batch is sent before the next one can be: two add() of the
+  * same path reach the disk in the order they were made, without a chain.
+  */
+ private async writeOnThread(thread: ServiceThread<PendingWrite[], number>, batch: PendingWrite[]): Promise<number> {
+  const allowed = hasJobAliasRedirectReservations()
+   ? batch.filter((write) => !isJobAliasRedirectPath(write.filePath))
+   : batch;
+  if (allowed.length === 0) return 0;
+  assertNoFileDirectoryPathCollisions(allowed.map((write) => write.filePath));
+  const sent = thread.request(allowed);
+  // The message is a copy. The batch stays for its paths, not for its pages.
+  for (const write of allowed) write.content = '';
+  const written = await sent;
+  // A path reserved while its batch was on the way must not stay on disk.
+  return written - await removeReservedAliasOutputs(allowed);
+ }
+
+ private writeBatch(batch: PendingWrite[], concurrency: number): Promise<number> {
+  if (this._writerThread) return this.writeOnThread(this._writerThread, batch);
+  return this._orderOverlappingPaths
+   ? this.flushOrderedWrites(batch, concurrency)
+   : flushWrites(batch, concurrency);
+ }
+
+ /** Write what is queued and end the writer thread. Nothing can be added after. */
+ async close(): Promise<number> {
+  try {
+   return await this.flush();
+  } finally {
+   await this._writerThread?.close();
+  }
  }
 
  private async flushOrderedWrites(batch: PendingWrite[], concurrency: number): Promise<number> {
@@ -357,10 +404,7 @@ export class WriteCollector {
  if (batch.length === 0) return;
  let flushPromise: Promise<number>;
  // eslint-disable-next-line prefer-const
- flushPromise = (this._orderOverlappingPaths
-  ? this.flushOrderedWrites(batch, this._concurrency)
-  : flushWrites(batch, this._concurrency)
- ).then((written) => {
+ flushPromise = this.writeBatch(batch, this._concurrency).then((written) => {
   this.markWritten(batch);
   return written;
  }).catch((err: unknown) => {
@@ -613,10 +657,7 @@ export class WriteCollector {
  if (remaining.length > 0) {
  let drainPromise: Promise<number>;
  // eslint-disable-next-line prefer-const
- drainPromise = (this._orderOverlappingPaths
-  ? this.flushOrderedWrites(remaining, concurrency)
-  : flushWrites(remaining, concurrency)
- ).then((written) => {
+ drainPromise = this.writeBatch(remaining, concurrency).then((written) => {
   this.markWritten(remaining);
   return written;
  }).finally(() => {

@@ -674,6 +674,10 @@ jobs:
       # the whole corpus reached ~12.9 GiB (run 36148322951): raise this only
       # after an Actions run shows a safe RSS margin.
       JOBS_SEO_FALLBACK_WORKERS: '1'
+      # Directories and files of the jobs pages, about 1.6M per leg, are written
+      # by a thread of their own while the render thread goes on. '0' as a
+      # repository variable puts the writes back on the render thread.
+      JOBS_SEO_WRITER_THREAD: ${{ vars.JOBS_SEO_WRITER_THREAD == '0' && '' || '1' }}
       # Route claims the expired sweep may keep before it evicts them and derives
       # them again, which slows it down sharply. Run 51454681554 peaked at
       # 1,806,306 of the 2,000,000 default (1.21M two days earlier).

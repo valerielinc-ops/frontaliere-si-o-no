@@ -59,6 +59,8 @@ export const ALLOWED_ENV_KEYS = Object.freeze([
   'POST_WALK_IN_FLIGHT',
   // Output-neutral jobs SEO CPU flag: per-closeBundle sector-match memo.
   'JOBS_SEO_SECTOR_MEMO',
+  // Output-neutral: files of the jobs pages written by a thread of their own.
+  'JOBS_SEO_WRITER_THREAD',
   // One-run memory canary compares the former Map with the compact native
   // route index on the same assembled snapshot. Production defaults compact.
   'JOBS_SEO_NATIVE_ROUTE_INDEX',

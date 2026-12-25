@@ -2413,6 +2413,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   pluginName: 'jobsSeoPagesPlugin',
   postWalkDerivedKind: 'bridge',
   autoFlushThreshold: HUB_PAGE_WRITE_FLUSH_THRESHOLD,
+  writerThread: process.env.JOBS_SEO_WRITER_THREAD === '1',
  });
  // `awaitDrainSlot()` still bounds completed background batches. The
  // collector's active Map is now also bounded at the jobs-SEO threshold for
@@ -18970,7 +18971,7 @@ if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPat
 
  /* ── Flush all buffered writes in parallel batches ── */
  const t0 = Date.now();
- const written = await collector.flush();
+ const written = await collector.close();
  const removableBridgeOutputs = (function* () {
   for (const directory of getJobAliasRedirectDirs()) {
    yield {

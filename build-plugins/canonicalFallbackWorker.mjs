@@ -7,22 +7,13 @@
  * loader at the entry point. The pool starts it with `--import tsx`, so the
  * dynamic import of the `.ts` implementation resolves.
  */
-import { parentPort } from 'node:worker_threads';
-
-if (!parentPort) {
-  throw new Error('[canonicalFallbackWorker] must be spawned via worker_threads');
-}
+import { serveRequests } from './shared/serviceThreadHost.mjs';
 
 const implementation = import('../services/jobs/canonicalFallback.ts');
 
-parentPort.on('message', async ({ id, tuples }) => {
-  try {
-    const { canonicalizeFallbackCleaned } = await implementation;
-    const entries = tuples.map(({ key, description, requirements }) => (
-      { key, cleaned: canonicalizeFallbackCleaned(description, requirements) }
-    ));
-    parentPort.postMessage({ id, entries });
-  } catch (error) {
-    parentPort.postMessage({ id, entries: [], error: error instanceof Error ? error.message : String(error) });
-  }
+serveRequests(async (tuples) => {
+  const { canonicalizeFallbackCleaned } = await implementation;
+  return tuples.map(({ key, description, requirements }) => (
+    { key, cleaned: canonicalizeFallbackCleaned(description, requirements) }
+  ));
 });

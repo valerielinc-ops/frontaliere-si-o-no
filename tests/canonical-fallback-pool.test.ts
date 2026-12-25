@@ -13,13 +13,13 @@ const tuple = (n: number): CanonicalFallbackTuple => ({
 
 class FakeWorker extends EventEmitter {
   refs: string[] = [];
-  received: Array<{ id: number; tuples: CanonicalFallbackTuple[] }> = [];
-  postMessage(message: { id: number; tuples: CanonicalFallbackTuple[] }) { this.received.push(message); }
+  received: Array<{ id: number; request: CanonicalFallbackTuple[] }> = [];
+  postMessage(message: { id: number; request: CanonicalFallbackTuple[] }) { this.received.push(message); }
   ref() { this.refs.push('ref'); }
   unref() { this.refs.push('unref'); }
   async terminate() { this.emit('exit', 1); return 1; }
   answer(message = this.received.shift()!) {
-    this.emit('message', { id: message.id, entries: message.tuples.map(({ key }) => ({ key, cleaned: key })) });
+    this.emit('message', { id: message.id, result: message.request.map(({ key }) => ({ key, cleaned: key })) });
   }
 }
 function fakePool(size: number) {
@@ -65,7 +65,7 @@ describe('CanonicalFallbackPool', () => {
     const out = pool.clean([tuple(1), tuple(2)]);
     workers[1].emit('exit', 137);
     await expect(out).rejects.toThrow('exited with code 137');
-    await expect(pool.clean([tuple(3)])).rejects.toThrow('exited with code 137');
+    await expect(pool.clean([tuple(3), tuple(4)])).rejects.toThrow('exited with code 137');
   });
 
   it('closing with a batch out rejects it', async () => {

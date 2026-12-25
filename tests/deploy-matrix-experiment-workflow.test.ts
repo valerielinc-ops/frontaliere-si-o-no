@@ -49,6 +49,7 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       'JOBS_SEO_REUSE_VERIFY_SAMPLE',
       'JOBS_SEO_SAMPLE',
       'JOBS_SEO_SECTOR_MEMO',
+      'JOBS_SEO_WRITER_THREAD',
       'MID_PLUGINS_FAST',
       'PHASE_CPU_PROFILE',
       'POST_WALK_INCREMENTAL',
