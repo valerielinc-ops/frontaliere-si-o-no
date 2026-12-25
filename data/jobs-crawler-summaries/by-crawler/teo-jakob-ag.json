@@ -1,7 +1,7 @@
 {
   "key": "teo-jakob-ag",
   "label": "Teo Jakob AG",
-  "generatedAt": "2026-12-25T09:08:52.422Z",
+  "generatedAt": "2026-12-25T21:07:07.935Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 9737,
-  "avgDurationMs": 9737,
+  "durationMs": 11048,
+  "avgDurationMs": 11048,
   "durationHistory": [
-    9737
+    11048
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://my.jobalino.ch/job/795a6a54b8bfb86ddbd5052c2bcd4267/lernende-detailhandel-efz-moebel-m-w_7895",
       "source": "Teo Jakob AG Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T09:08:42.360Z",
+      "crawledAt": "2026-12-25T21:06:56.543Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "salaryMin": 10000,
       "salaryMax": 18200,
       "salarySource": "estimated",
-      "validThrough": "2027-02-20T09:08:42.360Z",
+      "validThrough": "2027-02-20T21:06:56.543Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -74,5 +74,5 @@
       }
     }
   ],
-  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }
