@@ -16,6 +16,27 @@ import {
 } from '../scripts/lib/target-swiss-locations.mjs';
 import { ALL_CANTON_CODES, TARGET_CANTONS } from '../scripts/lib/crawler-location-config.mjs';
 
+describe('municipality names as whole words', () => {
+  it('finds a name at the start, in the middle and at the end, never inside a word', () => {
+    for (const text of ['Lugano', 'sede di Lugano, centro', 'Ufficio Lugano', 'LUGANO/Paradiso']) {
+      expect(isCantonRelevant(text, 'TI'), text).toBe(true);
+    }
+    for (const text of ['Luganohaus', 'xlugano', 'lugano2']) {
+      expect(isCantonRelevant(text, 'TI'), text).toBe(false);
+    }
+  });
+
+  it('gives the same answer when texts and cantons alternate', () => {
+    for (let round = 0; round < 2; round++) {
+      expect(isCantonRelevant('Lugano', 'TI')).toBe(true);
+      expect(isCantonRelevant('Chur', 'TI')).toBe(false);
+      expect(isCantonRelevant('Chur', 'GR')).toBe(true);
+      expect(isCantonRelevant('Lugano', 'GR')).toBe(false);
+      expect(inferAnyCanton('Zürich')).toBe('ZH');
+    }
+  });
+});
+
 describe('isWorkModeLocationLabel', () => {
   it('flags a work mode written where a city would go (issue 9839)', () => {
     for (const label of ['Remote', ' remote ', 'Home Office', 'HomeOffice', 'Hybrid']) {

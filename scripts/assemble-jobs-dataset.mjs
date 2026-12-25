@@ -5708,6 +5708,15 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
   let assembled = assembledAll;
   let publishedJobs = assembledAll;
   let holdSummary = null;
+  // Every reconciliation below only marks the dataset: nothing reads the two
+  // large files back in between, so each phase writes them once.
+  let activeDatasetPending = false;
+  const flushActiveDataset = () => {
+    if (!activeDatasetPending) return;
+    writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
+    writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
+    activeDatasetPending = false;
+  };
   if (assembledAll !== null) {
     const hold = partitionHeldFromPublication(assembledAll);
     publishedJobs = hold.published;
@@ -5815,9 +5824,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
       console.log(`  🧷 slugByLocale backfill: filled ${slugBackfilled} missing locale entries from canonical slug`);
     }
 
-    writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-    fs.mkdirSync(path.dirname(PUBLIC_JOBS), { recursive: true });
-    writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
+    activeDatasetPending = true;
     console.log(`✅ data/jobs.json assembled: ${assembled.length} jobs from ${listSliceFiles(JOBS_SLICES_DIR).length} slices`);
 
     // --- PostalCode enrichment (ensures 100% postalCode for JobPosting schema) ---
@@ -5850,8 +5857,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
       if (canton && cantonCapitals[canton]) { job.postalCode = cantonCapitals[canton]; postalFilled++; }
     }
     if (postalFilled > 0) {
-      writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-      writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
+      activeDatasetPending = true;
       console.log(`  📮 PostalCode enrichment: corrected/filled ${postalFilled}/${assembled.length} jobs`);
     }
 
@@ -5863,8 +5869,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
       job.qualityScore = total;
     }
     if (qsChanged > 0) {
-      writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-      writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
+      activeDatasetPending = true;
       console.log(`  📊 Quality score: computed for ${assembled.length} jobs (${qsChanged} changed)`);
     }
 
@@ -5875,6 +5880,8 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
     console.log(`✅ data/jobs-meta.json generated: ${publishedJobs.length} total jobs`);
   }
 
+  // On disk before the expired phase, which can refuse a malformed archive.
+  flushActiveDataset();
   finishActiveOutputTiming();
 
   // --- Expired jobs ---
@@ -5895,8 +5902,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
         `  👻 Expired slice ghost reconciliation: removed ${sliceRepair.ghostCount} ghost expired entries, `
         + `merged ${sliceRepair.mergedSlugs} slugs into active previousSlugs`,
       );
-      writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-      writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
+      activeDatasetPending = true;
     }
     const expiredJobs = assembleExpiredJobs();
     const publishHeap = startHeapPhase('expired archive: reconcile and persist');
@@ -5922,8 +5928,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
         if (ghostCount > 0 || mergedSlugs > 0) {
           console.log(`  👻 Ghost reconciliation: removed ${ghostCount} ghost expired entries, merged ${mergedSlugs} slugs into active previousSlugs`);
           // Write back active jobs with merged previousSlugs
-          writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-          writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
+          activeDatasetPending = true;
         }
         persistExpiredArchive(cleanedExpired);
         console.log(`✅ data/expired-jobs.json assembled: ${cleanedExpired.length} expired jobs`);
@@ -5951,8 +5956,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
             const orphanResult = reconcileOrphanSlugs(publishedJobs, orphanSlugs, enrichedData, { dryRun: false });
             if (orphanResult.mergedCount > 0) {
               console.log(`  🔗 Orphan reconciliation: ${orphanResult.mergedCount} slugs merged into active jobs' previousSlugs`);
-              writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-              writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
+              activeDatasetPending = true;
             }
           }
 
@@ -5960,8 +5964,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
           const expResult = reconcileExpiredSlugs(publishedJobs, cleanedExpired, { dryRun: false });
           if (expResult.mergedCount > 0) {
             console.log(`  🔗 Expired reconciliation: ${expResult.mergedCount} slugs merged into active jobs' previousSlugs`);
-            writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-            writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
+            activeDatasetPending = true;
             persistExpiredArchive(cleanedExpired);
           }
         } catch (err) {
@@ -5978,8 +5981,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
             `  🧭 Final previous-slug ownership: redirected ${ownership.moved} route(s), `
             + `pruned ${ownership.emptyLocaleBucketsPruned} empty locale bucket(s)`,
           );
-          writeJson(DATA_JOBS, assembled, { compact: true, streamArray: true });
-          writeJson(PUBLIC_JOBS, assembled.map(publicJobRecord), { compact: true, streamArray: true });
+          activeDatasetPending = true;
         }
       } else {
         persistExpiredArchive(repairedExpiredJobs);
@@ -5990,6 +5992,7 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
   } else {
     console.log('⏭️  Expired jobs skipped (--active-only): archive and expired-slug reconciliation left as-is');
   }
+  flushActiveDataset();
   finishExpiredTiming();
 
   // --- Summaries ---
