@@ -734,12 +734,9 @@ jobs:
       # and shard delta do not change. The repository variable
       # JOBS_SEO_REUSE_SKIP_BLOCKS set to 'none' turns the block back on.
       JOBS_SEO_REUSE_SKIP_BLOCKS: ${{ vars.JOBS_SEO_REUSE_SKIP_BLOCKS || 'expired-soft-landing' }}
-      # Jobs SEO CPU flags, output-neutral (bench, frozen clock, run
-      # 40135693877: base, an identical base2 and these flags differ only on
-      # og/border-wait/*, an external live input): per-closeBundle sector
-      # match memo. ON by default; a
-      # repository variable set to '0' turns it off without a code
-      # change.
+      # Jobs SEO CPU flag, output-neutral (bench, frozen clock, run
+      # 40135693877): per-closeBundle sector match memo. ON by default; the
+      # repository variable set to '0' turns it off without a code change.
       JOBS_SEO_SECTOR_MEMO: ${{ vars.JOBS_SEO_SECTOR_MEMO == '0' && '' || '1' }}
       # Related-search postings pre-pass: sparse gram index + 3-gram
       # intersection (same postings, less CPU). Repository-variable opt-in;
