@@ -146,7 +146,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -218,7 +217,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -621,7 +619,7 @@
       "id": "coople-com-59780c637947",
       "slug": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2",
       "slugByLocale": {
-        "de": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
+        "de": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2v59bs",
         "it": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2",
         "en": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2",
         "fr": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch-2"
@@ -670,7 +668,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -687,7 +684,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:31:44.374Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.374Z"
+      "firstSeenAt": "2026-12-24T21:31:44.374Z",
+      "previousSlugs": [
+        "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-17ba1b51ee7c",
@@ -742,7 +747,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 81000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -827,7 +831,6 @@
         "waiter-waitress-fruhstuck-zurich-coople-com-ch"
       ],
       "firstSeenAt": "2026-12-24T09:19:16.480Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -898,7 +901,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -970,7 +972,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch"
@@ -1050,7 +1051,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -1073,7 +1073,7 @@
       "id": "coople-com-c3a2a322123d",
       "slug": "backer-in-winterthur-migros-winterthur-coople-com-ch-2",
       "slugByLocale": {
-        "de": "backer-in-winterthur-migros-winterthur-coople-com-ch",
+        "de": "backer-in-winterthur-migros-winterthur-coople-com-ch-z60ksa",
         "it": "backer-in-winterthur-migros-winterthur-coople-com-ch-2",
         "en": "backer-in-winterthur-migros-winterthur-coople-com-ch-2",
         "fr": "backer-in-winterthur-migros-winterthur-coople-com-ch-2"
@@ -1122,7 +1122,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -1139,7 +1138,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:31:44.373Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.472Z"
+      "firstSeenAt": "2026-12-24T09:19:16.472Z",
+      "previousSlugs": [
+        "backer-in-winterthur-migros-winterthur-coople-com-ch"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "backer-in-winterthur-migros-winterthur-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-19b7eb22d048",
@@ -1300,9 +1307,9 @@
       "slug": "baker-winterthur-migros-coople-ag-winterthur",
       "slugByLocale": {
         "it": "baker-winterthur-migros-coople-ag-winterthur",
-        "en": "backer-in-winterthur-migros-winterthur-coople-com-ch",
-        "de": "backer-in-winterthur-migros-winterthur-coople-com-ch",
-        "fr": "backer-in-winterthur-migros-winterthur-coople-com-ch"
+        "en": "backer-in-winterthur-migros-winterthur-coople-com-ch-nx1ytz",
+        "de": "backer-in-winterthur-migros-winterthur-coople-com-ch-nx1ytz",
+        "fr": "backer-in-winterthur-migros-winterthur-coople-com-ch-nx1ytz"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1352,13 +1359,16 @@
           "backer-in-winterthur-migros-winterthur-coople-com-ch-3"
         ],
         "en": [
-          "backer-in-winterthur-migros-winterthur-coople-com-ch-3"
+          "backer-in-winterthur-migros-winterthur-coople-com-ch-3",
+          "backer-in-winterthur-migros-winterthur-coople-com-ch"
         ],
         "de": [
-          "backer-in-winterthur-migros-winterthur-coople-com-ch-3"
+          "backer-in-winterthur-migros-winterthur-coople-com-ch-3",
+          "backer-in-winterthur-migros-winterthur-coople-com-ch"
         ],
         "fr": [
-          "backer-in-winterthur-migros-winterthur-coople-com-ch-3"
+          "backer-in-winterthur-migros-winterthur-coople-com-ch-3",
+          "backer-in-winterthur-migros-winterthur-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -1507,7 +1517,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-warenumschlag-fruhschicht-m-w-d-rothenburg-coople-com-ch"
@@ -1587,7 +1596,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -1730,7 +1738,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "service-personal-fur-dinner-im-15-gault-millau-punkte-gesucht-zurich-coople-com-ch"
@@ -1810,7 +1817,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-oder-fage-magenwil-coople-com-ch"
@@ -2054,7 +2060,7 @@
       "id": "coople-com-4cf0ea88bef0",
       "slug": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2",
       "slugByLocale": {
-        "de": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
+        "de": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-vs7s20",
         "it": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2",
         "en": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2",
         "fr": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch-2"
@@ -2119,7 +2125,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:31:44.359Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.359Z"
+      "firstSeenAt": "2026-12-24T21:31:44.359Z",
+      "previousSlugs": [
+        "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-04cc749b48b9",
