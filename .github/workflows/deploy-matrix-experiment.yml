@@ -274,9 +274,17 @@ jobs:
       # same commit could never be byte-compared (`compare_variants`).
       - name: Compute shared build id
         id: build_id
-        run: echo "build_id=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+        run: echo "build_id=$(( $(date +%s%3N) - 86400000 ))" >> "$GITHUB_OUTPUT"
       - name: Checkout
         uses: actions/checkout@v7
+      # Ramo usa e getta: i dati di ieri con il codice di oggi.
+      - name: Dati del 24-12
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 624f72e7bb30222ef6b6a88019c0f8bed36fbc6c
+          rm -rf data
+          git checkout 624f72e7bb30222ef6b6a88019c0f8bed36fbc6c -- data
+          git reset -q
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -463,7 +471,7 @@ jobs:
       # dispatch su 30 misurate hanno una gamba sola, quindi per l'uso reale
       # non cambia niente; un confronto fra varianti diventa sequenziale, che
       # e' il prezzo esplicito di non rubare slot a `tests`.
-      max-parallel: 1
+      max-parallel: 4
       matrix:
         include: ${{ fromJSON(needs.matrix-setup.outputs.matrix) }}
     env:
@@ -521,9 +529,20 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v7
+<<<<<<< HEAD
         with:
           # The job may read other runs (`actions: read`); npm scripts need no token.
           persist-credentials: false
+=======
+      # Ramo usa e getta: i dati di ieri con il codice di oggi.
+      - name: Dati del 24-12
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 624f72e7bb30222ef6b6a88019c0f8bed36fbc6c
+          rm -rf data
+          git checkout 624f72e7bb30222ef6b6a88019c0f8bed36fbc6c -- data
+          git reset -q
+>>>>>>> 9157b604844 (chore(ci): banco usa e getta con i dati del 24-12)
 
       # Review-only Rollup fan-out comparison. Both reserved variants start
       # from this exact checkout; only the transient config value differs.
