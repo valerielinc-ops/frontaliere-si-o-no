@@ -250,6 +250,7 @@ import { fetchUserAlertsCached, invalidateUserAlertsCache } from '@/services/use
 import { suggestSimilarTerms } from '@/services/search/fuzzySearchSuggestions';
 import { useJobCopyAttribution } from '@/hooks/useJobCopyAttribution';
 import { useJobReadingIntent } from '@/hooks/useJobReadingIntent';
+import { useSelectedJobChurnProbe } from '@/hooks/useSelectedJobChurnProbe';
 import { canShowJobAlertPrompt, markJobAlertPromptShown, dismissJobAlertPrompt } from '@/services/jobAlertPromptPolicy';
 import { wasNewsletterAutologinAttempted } from '@/services/newsletterAutologinSignal';
 import { buildPath, parsePath, registerJobSlugMap, getJobMetaForSlug, ensureJobSlugEntriesLoaded, isJobSlugReady, preloadBlogData, JOB_BOARD_CANTON_AGGREGATE } from '@/services/router';
@@ -4647,6 +4648,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // record), closing the timing race that intermittently showed the orphan banner.
  return unscopedJobs.find((j) => matchesRouteSlug(j, lookupSlug)) || null;
  }, [jobs, unscopedJobs, initialJobSlug, bridgeTargetSlug, aliasCanonical, companySlugFilter, locationSlugFilter, searchSlugFilter, editorialLandingDescriptor, isSeededExpiredDetail]);
+ useSelectedJobChurnProbe(selectedJob, jobs, unscopedJobs);
 
  const houseAdContext = useMemo<HouseAdCreativeContext | null>(() => {
   const cantonCode = (selectedJob ? resolveJobCanton(selectedJob) : initialFilterCanton)?.toUpperCase();
