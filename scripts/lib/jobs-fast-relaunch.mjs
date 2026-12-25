@@ -13,10 +13,15 @@ const count = (value) => (Number.isSafeInteger(value) && value >= 0 ? value : nu
 /** Runs that publish nothing because the whole batch went on hold. */
 const ALL_HELD_OUTCOMES = new Set(["offers-deferred", "assets-deferred"]);
 
-/** Offers the next run could take. A deadline refresh alone is no reason to start one. */
+/** Offers the next run could take. A deadline refresh or a daily retry alone is no reason to start one. */
 export function countQueuedOffers(ready, publishedIds, heldIds) {
-  return ready.filter(({ id, deadlineRefresh }) =>
-    !deadlineRefresh && !publishedIds.has(id) && !heldIds.has(id)).length;
+  return ready.filter(({ id, deadlineRefresh, dailyRetry }) =>
+    !deadlineRefresh && !dailyRetry && !publishedIds.has(id) && !heldIds.has(id)).length;
+}
+
+/** Offers this run put on hold for the first time. A daily retry held again moves nothing forward. */
+export function countNewHolds(ready, heldIds) {
+  return ready.filter(({ id, dailyRetry }) => !dailyRetry && heldIds.has(id)).length;
 }
 
 /**

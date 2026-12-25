@@ -2,6 +2,7 @@
 /** Every stop condition of the fast lane relaunch: no chain of runs that publish nothing. */
 import { describe, expect, it } from "vitest";
 import {
+  countNewHolds,
   countQueuedOffers,
   decideFastLaneRelaunch,
   MAX_CONSECUTIVE_RELAUNCHES,
@@ -26,6 +27,17 @@ describe("decideFastLaneRelaunch", () => {
   it("does not count as queued what was published, what went on hold and a deadline refresh", () => {
     const ready = [{ id: "published" }, { id: "held" }, { id: "refresh", deadlineRefresh: true }, { id: "next" }];
     expect(countQueuedOffers(ready, new Set(["published"]), new Set(["held"]))).toBe(1);
+  });
+
+  it("a run that only held its daily retries again does not start another", () => {
+    const ready = [{ id: "retry", dailyRetry: true }, { id: "other-retry", dailyRetry: true }, { id: "next" }];
+    const held = new Set(["retry"]);
+    expect(countNewHolds(ready, held)).toBe(0);
+    expect(countNewHolds(ready, new Set(["retry", "next"]))).toBe(1);
+    expect(countQueuedOffers(ready, new Set(), held)).toBe(1);
+    expect(decideFastLaneRelaunch({
+      outcome: "offers-deferred", offers: 0, heldOffers: countNewHolds(ready, held), queuedRemaining: 1,
+    }, on)).toEqual({ relaunch: false, depth: 0, reason: "no-offer-published" });
   });
 
   it.each([
