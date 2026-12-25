@@ -1,9 +1,9 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-24T22:54:29.615Z",
+  "generatedAt": "2026-12-25T11:08:10.506Z",
   "total": 1,
-  "discovered": 99,
+  "discovered": 98,
   "parsed": 91,
   "lastFetchOutcome": null,
   "fetchReceipt": {
@@ -12,7 +12,7 @@
       "https://absolut-liv.ch/jobs"
     ],
     "phase": "detail",
-    "pages": 103,
+    "pages": 102,
     "httpStatuses": [
       {
         "status": 200,
@@ -224,24 +224,73 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 1,
-  "detailCandidates": 99,
+  "detailCandidates": 98,
   "detailGone": 0,
   "detailRejected": 6,
-  "listedUnpublishedCount": 3,
+  "listedUnpublishedCount": 2,
   "listedRetainedCount": 0,
-  "resurrectedJobs": 0,
+  "resurrectedJobs": 1,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 1,
   "updatedCount": 0,
   "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 123025,
-  "avgDurationMs": 123025,
+  "durationMs": 121864,
+  "avgDurationMs": 121864,
   "durationHistory": [
-    123025
+    121864
   ],
   "newJobs": [
+    {
+      "id": "absolut-liv-ch-1d7c8acf4930",
+      "slug": "bau-projektassistent-in-60-80-absolutliv-ag-region-aarau",
+      "company": "absolutLIV AG",
+      "companyKey": "absolut-liv-ch",
+      "companyDomain": "absolut-liv.ch",
+      "title": "Bau-Projektassistent*in 60 - 80 %",
+      "location": "Region Aarau",
+      "canton": "AG",
+      "url": "https://absolut-liv.ch/jobs/2240-100054-11-1",
+      "source": "absolutLIV AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T11:08:00.682Z",
+      "addressLocality": "Region Aarau",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5034",
+      "streetAddress": "Region Aarau",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-18",
+      "postedDate": "2026-11-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://absolut-liv.ch/jobs/2240-100054-11-1",
+      "needsRetranslation": true,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-16T11:08:00.682Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-25T11:08:00.682Z",
+      "_qualityScore": 84,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [
     {
       "id": "absolut-liv-ch-b3f95d6de771",
       "slug": "gelernte-r-logistiker-in-cfc-nach-lehre-region-aarau-absolutliv-ag-region-aarau",
@@ -280,54 +329,6 @@
       "validThrough": "2027-02-16T22:54:19.673Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T22:54:19.673Z",
-      "_qualityScore": 87,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 19,
-        "completeness": 25
-      }
-    }
-  ],
-  "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "absolut-liv-ch-14d539cad020",
-      "slug": "marketing-personality-sea-media-planning-regione-di-basilea-absolutliv-ag-basel",
-      "company": "absolutLIV AG",
-      "companyKey": "absolut-liv-ch",
-      "companyDomain": "absolut-liv.ch",
-      "title": "Marketing Persönlichkeit SEA & Mediaplanung, Region Basel",
-      "location": "Basel",
-      "canton": "BS",
-      "url": "https://absolut-liv.ch/jobs/2240-100025-5-1",
-      "source": "absolutLIV AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:12:58.751Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4001",
-      "streetAddress": "Basel",
-      "category": "Marketing",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "1840-12-31",
-      "postedDate": "1840-12-31",
-      "postingDateSource": "reported",
-      "applyUrl": "https://absolut-liv.ch/jobs/2240-100025-5-1",
-      "salaryMin": 59000,
-      "salaryMax": 95000,
-      "salarySource": "estimated",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:12:58.751Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:59:29.004Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -338,5 +339,5 @@
     }
   ],
   "unchangedJobs": [],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }
