@@ -63,6 +63,16 @@
 #   SHARD_PUSH_VERIFY — `1` enables an advisory full-vs-delta tree comparison.
 #   SHARD_INCREMENTAL_MANIFEST_DIR — current build manifest directory; defaults
 #                                   to .cache/incremental-manifest.
+#   SHARD_RETAINED_DIR — directory of <locale>.txt lists of archive pages the
+#                  build did not render (scripts/ci/shard-retained.mjs). The
+#                  build manifest declares the list: if one is there without
+#                  the other, or they differ, nothing is published. A shard
+#                  with retained pages is published ONLY as a delta over a
+#                  readable remote: every fallback that would rebuild the tree
+#                  from the staged copy stops instead, and so does a push that
+#                  would lose an archive page. Neither list nor declaration:
+#                  no effect, except that pages kept by an earlier publication
+#                  must all be in the staged copy.
 #   SHARD_DELTA_CDN_REWRITE — `changed` (workflow default) or `off`: in delta
 #                  mode, CDN-rewrite only the files the delta reads (changed +
 #                  unmanifested overlay + 404.html);
@@ -112,6 +122,7 @@ esac
 manifest_dir="${SHARD_INCREMENTAL_MANIFEST_DIR:-$repo_root/.cache/incremental-manifest}"
 manifest_tool="$repo_root/scripts/ci/shard-manifest-delta.mjs"
 verify_tool="$repo_root/scripts/ci/shard-push-verify.mjs"
+retained_tool="$repo_root/scripts/ci/shard-retained.mjs"
 # shard_read_counter / shard_orphan_init / shard_push_with_retry /
 # shard_orphan_flatten_and_push — shared with push-locale-shard.sh and
 # compact-article-shard-history.sh (issue #4881, AGENTS.md #6).
@@ -138,6 +149,27 @@ case "$loc" in
   en|de|fr) sub="$loc/$slug" ;;
   *) echo "::error::unsupported locale '$loc' (expected it|de|en|fr)" >&2; exit 1 ;;
 esac
+
+# Archive pages this build left out of the shard: see SHARD_RETAINED_DIR above.
+# The build's own manifest says whether there are any, so a lost list stops
+# here. The fast overlay only adds pages, from a build that renders just those.
+unset SHARD_RETAINED_LIST
+retained_list=0
+retained_n=0
+if [ "${SHARD_FAST_OVERLAY_ONLY:-}" != 1 ]; then
+  if ! retained_plan="$(node "$retained_tool" --manifest="$manifest_dir/$loc.jsonl" --dir="${SHARD_RETAINED_DIR:-}" --locale="$loc" --scope="$sub")"; then
+    echo "::error::$section-$loc shard: unusable retained list — refusing to publish" >&2
+    printf 'retained pages: unusable list' > "${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc" 2>/dev/null || true
+    exit 1
+  fi
+  retained_list="${retained_plan% *}"
+  retained_n="${retained_plan#* }"
+  if [ "$retained_list" = 1 ]; then export SHARD_RETAINED_LIST="$SHARD_RETAINED_DIR/$loc.txt"; fi
+  if [ "$retained_n" -gt 0 ] && [ "$SHARD_PUSH_MODE" != delta ]; then
+    echo "::error::$section-$loc shard: $retained_n retained pages need SHARD_PUSH_MODE=delta, not $SHARD_PUSH_MODE — refusing to publish" >&2
+    exit 1
+  fi
+fi
 
 SECTION_UPPER="$(echo "$section" | tr a-z A-Z)"
 ORIGIN_HOST="origin-$section-$loc.frontaliereticino.ch"
@@ -235,6 +267,59 @@ mark_jobs_fast_history_cap_recovery() {
   return 0
 }
 
+# A shard with retained pages cannot be rebuilt from the staged copy: stop and
+# leave the published tree as it is. Call as `retained_stop <reason>; exit 1`.
+retained_stop() {
+  echo "::error::$section-$loc shard: $1 — refusing to publish: pages this build did not render exist only on the remote ($retained_n declared retained)" >&2
+  printf 'retained pages: %s' "$1" > "${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc" 2>/dev/null || true
+}
+
+# retained_guard_overlay <clone> <staged_dist>
+# Before a publication that replaces the whole tree: the pages an earlier one
+# kept (.shard-carried) must be in the staged copy. With a list in use, so must
+# every published archive page. Costs one small read when neither applies.
+retained_guard_overlay() {
+  local clone="$1" staged="$2" carried_n previous
+  if ! carried_n="$(shard_read_counter "$clone" .shard-carried)"; then
+    retained_stop 'cannot read how many pages were kept by the last publication'
+    return 1
+  fi
+  if [ "$carried_n" = 0 ] && [ "$retained_list" = 0 ]; then return 0; fi
+  previous="$RUNNER_TEMP/shard-retained-previous-$section-$loc.jsonl"
+  if ! git -C "$clone" show "HEAD:$(shard_delta_manifest_sidecar "$loc")" > "$previous"; then
+    rm -f "$previous"
+    retained_stop 'published manifest missing or unreadable'
+    return 1
+  fi
+  if ! node "$retained_tool" --manifest="$manifest_dir/$loc.jsonl" --dir="${SHARD_RETAINED_DIR:-}" --locale="$loc" --scope="$sub" \
+      --previous="$previous" --root="$staged/$sub"; then
+    rm -f "$previous"
+    retained_stop 'published archive pages would be lost'
+    return 1
+  fi
+  rm -f "$previous"
+}
+
+# retained_drop_history <stage> <published_commit> <message>
+# Replace the commit just published with one that has the same tree and no
+# parents. `--thin` makes git treat what the remote already has as known, and
+# window 0 keeps it from reading old blobs as delta bases: without them a push
+# from a blob-less clone first downloads every blob of the shard. Lazy fetches
+# are refused, so a git that ignores `--thin` fails here instead. The content
+# is already online: a failure only leaves the history for the next push.
+retained_drop_history() {
+  local dir="$1" published="$2" message="$3" commit
+  if shard_delta_add_text "$dir" .shard-deploys 1 0 \
+     && commit="$(git -C "$dir" commit-tree "$(git -C "$dir" write-tree --missing-ok)" -m "$message")" \
+     && GIT_NO_LAZY_FETCH=1 git -C "$dir" -c pack.window=0 push -q --thin \
+          --force-with-lease="refs/heads/main:$published" "$SHARD_REPO" "$commit:refs/heads/main"; then
+    echo "$section-$loc shard: history cap $SHARD_HISTORY_CAP reached (dcount=$dcount) — same tree republished without history"
+    vacancy_terminal_commit="$commit"
+  else
+    echo "::warning::$section-$loc shard: published, but its history could not be dropped — retrying at the next push"
+  fi
+}
+
 push_section_shard() {
   local key_var key_val stage stage_src keyfile src_n prev_n rc missing_deploy_key fallback_token editorial_server_auth=0 source_path_layout manifest_path_layout
   local private_tmp previous_tmpdir
@@ -252,6 +337,10 @@ push_section_shard() {
     fallback_token="$(shard_push_token_for_repo "$SHARD_REPO")"
     if [ -z "$fallback_token" ]; then
       echo "::error::no $key_var secret and no PAT for $SHARD_REPO — cannot publish $loc $section shard" >&2
+      return 1
+    fi
+    if [ "$retained_n" -gt 0 ]; then
+      retained_stop "no $key_var secret, and the PAT path publishes a full overlay"
       return 1
     fi
     missing_deploy_key=1
@@ -346,6 +435,9 @@ push_section_shard() {
     dcount=0
     prev_n=0
     remote_base_sha=''
+    # Set when pages exist only on the remote: the push must land on the commit
+    # that was checked, not on whatever another writer published meanwhile.
+    retained_tip=''
     remote_layout_fanned=0
     delta_path_layout=canonical
     layout_migration=0
@@ -358,6 +450,13 @@ push_section_shard() {
     delta_snapshot=''
     delta_fallback_reason=''
     delta_output="$RUNNER_TEMP/shard-delta-$section-$loc"
+    delta_kept_files="$delta_output/payload-files.txt"
+    delta_history_cap="$SHARD_HISTORY_CAP"
+    if [ "$retained_n" -gt 0 ]; then
+      delta_kept_files="$delta_output/kept-files.txt"
+      # At the cap this shard publishes as usual, then retained_drop_history.
+      delta_history_cap=2147483647
+    fi
     verify_ready=0
     verify_snapshot=''
     verify_base_tree=''
@@ -419,7 +518,7 @@ push_section_shard() {
       if shard_delta_clone_and_prepare \
           "$stage" "$SHARD_REPO" "$current_manifest" "$delta_sidecar" \
           "$sub" "$stage_src/dist" "$manifest_tool" "$delta_output" \
-          "$SHARD_HISTORY_CAP" "$section-$loc shard" "${SHARD_DELTA_FULL_REWRITE_THRESHOLD:-0.9}" \
+          "$delta_history_cap" "$section-$loc shard" "${SHARD_DELTA_FULL_REWRITE_THRESHOLD:-0.9}" \
           "$sub" "$source_path_layout"; then
         delta_snapshot="$delta_output/snapshot.jsonl"
         delta_base_sha="$(git -C "$stage" rev-parse HEAD)"
@@ -435,7 +534,7 @@ push_section_shard() {
             cdn_rewrite_partial=0
           fi
           if ! shard_delta_remove_stale_payload_paths \
-              "$stage" "$sub" "$delta_output/payload-files.txt" "$delta_output/removed.txt" 1 \
+              "$stage" "$sub" "$delta_kept_files" "$delta_output/removed.txt" 1 \
               "$delta_output/manifest-covered-files.txt" "$delta_path_layout"; then
             delta_apply_ok=0
             delta_fallback_reason="${SHARD_DELTA_REASON:-full rewrite tombstone check failed}"
@@ -456,7 +555,7 @@ push_section_shard() {
             delta_fallback_reason="${SHARD_DELTA_REASON:-delta unchanged payload check failed}"
           fi
           if [ "$delta_apply_ok" = 1 ] && ! shard_delta_remove_stale_payload_paths \
-              "$stage" "$sub" "$delta_output/payload-files.txt" "$delta_output/removed.txt" 1 \
+              "$stage" "$sub" "$delta_kept_files" "$delta_output/removed.txt" 1 \
               "$delta_output/manifest-covered-files.txt" "$delta_path_layout"; then
             delta_apply_ok=0
             delta_fallback_reason="${SHARD_DELTA_REASON:-delta tombstone application failed}"
@@ -508,6 +607,18 @@ push_section_shard() {
           if ! shard_delta_add_text "$stage" .shard-filecount "$n" 0; then delta_apply_ok=0; fi
           if ! shard_delta_add_text "$stage" .shard-deploys "$((dcount + 1))" 0; then delta_apply_ok=0; fi
           if ! shard_delta_add_text "$stage" .shard-source "$(shard_source_stamp)" 1; then delta_apply_ok=0; fi
+          if ! carried_n="$(shard_read_counter "$stage" .shard-carried)" \
+             || ! IFS= read -r carried_now < "$delta_output/carried.txt"; then
+            delta_apply_ok=0
+            delta_fallback_reason='kept page counter unreadable'
+          else
+            if [ "$carried_now" -gt 0 ]; then
+              if ! shard_delta_add_text "$stage" .shard-carried "$carried_now" 0; then delta_apply_ok=0; fi
+            elif [ "$carried_n" -gt 0 ]; then
+              if ! shard_delta_remove_file "$stage" .shard-carried; then delta_apply_ok=0; fi
+            fi
+            if [ "$retained_list" = 1 ] || [ "$carried_n" -gt 0 ]; then retained_tip="$delta_base_sha"; fi
+          fi
         fi
         if [ "$delta_apply_ok" != 1 ] && [ -z "$delta_fallback_reason" ]; then
           delta_fallback_reason='delta index update failed'
@@ -526,6 +637,16 @@ push_section_shard() {
         else
           delta_fallback_reason="${SHARD_DELTA_REASON:-remote delta preparation failed}"
         fi
+      fi
+      if [ "$delta_applied" != 1 ] && [ "$retained_n" -gt 0 ]; then
+        # The staged files are hardlinks into dist/: let the caller complete
+        # their CDN rewrite, as after any other failed push.
+        if [ "$cdn_rewrite_deferred" = 1 ]; then
+          printf '%s\n%s\n%s\n' "$stage_src" "$offload_script" "$CDN_BASE_FIXED" \
+            > "$RUNNER_TEMP/shard-cdn-partial-$section-$loc"
+        fi
+        retained_stop "delta not possible ($delta_fallback_reason)"
+        exit 1
       fi
       if [ "$delta_applied" != 1 ]; then
         if [ -z "$delta_snapshot" ] && [ -s "$current_manifest" ] \
@@ -585,6 +706,9 @@ push_section_shard() {
             SHARD_PUSH_MODE=full
           fi
         fi
+        if [ "${SHARD_FAST_OVERLAY_ONLY:-}" != 1 ] && ! retained_guard_overlay "$stage" "$stage_src/dist"; then
+          exit 1
+        fi
         # git-plumbing reads (git show HEAD:<path>), NOT working-tree file
         # checks — --no-checkout NEVER materializes a working-tree file, so a
         # `[ -f "$stage/.shard-deploys" ]` check here was always false (see
@@ -633,6 +757,10 @@ push_section_shard() {
           fi
         fi
       else
+        if [ "$retained_list" = 1 ]; then
+          retained_stop 'the published tree cannot be read'
+          exit 1
+        fi
         if [ "$missing_deploy_key" = 1 ]; then
           echo "::error::$section-$loc shard: HTTPS read failed while the deploy key is missing — refusing to publish without the remote shrink baseline" >&2
           exit 1
@@ -798,6 +926,24 @@ push_section_shard() {
       printf '%s\n%s\n%s\n' "$stage_src" "$offload_script" "$CDN_BASE_FIXED" \
         > "$RUNNER_TEMP/shard-cdn-partial-$section-$loc"
     fi
+    if [ "$retained_list" = 1 ] && [ "$delta_applied" = 1 ]; then
+      if [ "$retained_n" -gt 0 ] && [ "$SHARD_DELTA_LAYOUT_MOVED_PATHS" -gt 0 ]; then
+        retained_stop 'the tree layout is changing'
+        exit 1
+      fi
+      # Each failed retained_drop_history leaves one more commit. Past twice the
+      # cap stop, so it becomes a failed shard and its issue, not a warning.
+      if [ "$retained_n" -gt 0 ] && [ "$dcount" -ge $((SHARD_HISTORY_CAP * 2)) ]; then
+        retained_stop "$dcount publications without dropping the history (cap $SHARD_HISTORY_CAP)"
+        exit 1
+      fi
+      if ! node "$retained_tool" --manifest="$manifest_dir/$loc.jsonl" --dir="$SHARD_RETAINED_DIR" --locale="$loc" --scope="$sub" --stage="$stage" \
+          --previous="$delta_output/previous.jsonl" --payload="$delta_output/payload-files.txt"; then
+        retained_stop 'published archive pages would be lost'
+        exit 1
+      fi
+      shard_phase retained-check
+    fi
     if [ "$delta_applied" = 1 ]; then
       cd "$stage"
       git config user.email "valerielinc@gmail.com"
@@ -860,7 +1006,9 @@ push_section_shard() {
           shard_phase largest-tree
           if [ "$_tree_rc" -eq 0 ]; then
             _push_attempted=1
-            if shard_push_with_retry "$stage" "$SHARD_REPO" "$_delta_commit:main" "$section-$loc shard"; then
+            _delta_ref=main
+            if [ -n "$retained_tip" ]; then _delta_ref=refs/heads/main; fi
+            if shard_push_with_retry "$stage" "$SHARD_REPO" "$_delta_commit:$_delta_ref" "$section-$loc shard" "$retained_tip"; then
               _push_ok=1
               vacancy_terminal_commit="$_delta_commit"
               vacancy_terminal_mode=delta
@@ -874,8 +1022,9 @@ push_section_shard() {
         fi
         # The fast overlay never flattens: its stage holds only the appended
         # files on top of the remote index, so a failed push stays a failure.
+        # Nor does a shard with pages that exist only on the remote.
         if [ "$_push_ok" != 1 ] && [ "$_push_attempted" = 1 ] && [ "$_resumable_active" != 1 ] && [ "$incremental" = 1 ] && [ "$_push_rc" -ne 3 ] \
-          && [ "${SHARD_FAST_OVERLAY_ONLY:-}" != 1 ]; then
+          && [ "${SHARD_FAST_OVERLAY_ONLY:-}" != 1 ] && [ -z "$retained_tip" ]; then
           echo "::warning::$section-$loc shard: delta self-heal required after 3 push attempts — flattening to a fresh orphan commit and retrying"
           if git -C "$stage" checkout-index -a; then
             if shard_orphan_flatten_and_push "$stage" "$SHARD_REPO" "$section-$loc shard ${_sha} (run ${GITHUB_RUN_ID:-local}) [self-heal flatten]" "$section-$loc shard flatten"; then
@@ -888,6 +1037,10 @@ push_section_shard() {
           fi
         fi
         [ "$_push_ok" = 1 ] || { echo "::error::$section-$loc shard push failed (rc=$_push_rc)"; exit "$_push_rc"; }
+        if [ "$retained_n" -gt 0 ] && [ "$dcount" -ge "$SHARD_HISTORY_CAP" ] && [ -n "$vacancy_terminal_commit" ]; then
+          retained_drop_history "$stage" "$vacancy_terminal_commit" "$_delta_message [history dropped]"
+          shard_phase drop-history
+        fi
         if [ "$_resumable_active" != 1 ] && [ -n "$delta_checkpoint_ref" ]; then
           section_shard_checkpoint_cleanup "$stage" "$SHARD_REPO" "$delta_checkpoint_ref" "$section-$loc shard" || true
         fi
@@ -977,7 +1130,7 @@ push_section_shard() {
       # local history and retry as a brand-new orphan commit — a full pack that
       # doesn't negotiate against the broken remote graph — before giving up.
       if [ "$_push_ok" != 1 ] && [ "$_push_attempted" = 1 ] && [ "$incremental" = 1 ] && [ "$_push_rc" -ne 3 ] \
-        && [ "${SHARD_FAST_OVERLAY_ONLY:-}" != 1 ]; then
+        && [ "${SHARD_FAST_OVERLAY_ONLY:-}" != 1 ] && [ "$retained_n" = 0 ]; then
         echo "::warning::$section-$loc shard: 3 incremental push attempts failed — flattening to a fresh orphan commit and retrying"
         if shard_orphan_flatten_and_push "$stage" "$SHARD_REPO" "$section-$loc shard ${_sha} (run ${GITHUB_RUN_ID:-local}) [self-heal flatten]" "$section-$loc shard flatten"; then
           _push_ok=1
