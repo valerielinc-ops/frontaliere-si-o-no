@@ -224,10 +224,13 @@ describe('counts of ads that are gone', () => {
     recordRefreshAttempt(cache, live, 'empty', now);
     recordRefreshAttempt(cache, 'ad-no-longer-there', 'empty', now);
     // overwrites off: nothing is queued, the counts are still pruned
-    const queued = queueLanguageRefresh({
-      candidates, popularity: {}, maxSlots: 0, targets: new Map(), negativeCache: cache, now,
+    const prune = (allSlicesSeen: boolean) => queueLanguageRefresh({
+      candidates, popularity: {}, maxSlots: 0, targets: new Map(), negativeCache: cache, now, allSlicesSeen,
     });
-    expect(queued.pruned).toBe(1);
+    // a slice that could not be read may still hold the ad of a count
+    expect(prune(false).pruned).toBe(0);
+    expect(Object.keys(cache.attempts!)).toHaveLength(2);
+    expect(prune(true).pruned).toBe(1);
     expect(Object.keys(cache.attempts!)).toEqual([live]);
   });
 });

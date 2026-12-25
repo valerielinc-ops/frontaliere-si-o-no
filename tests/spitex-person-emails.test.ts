@@ -18,4 +18,36 @@ describe('personal e-mail addresses in vacancy descriptions', () => {
     expect(stripPersonEmails(kept)).toBe(kept);
     expect(stripPersonEmails('Écrivez à v.muster@exemple.ch', 'fr')).toBe('Écrivez à l’adresse e-mail indiquée dans l’annonce d’origine');
   });
+
+  it('keeps office mailboxes written in two parts', () => {
+    const kept = ['rekrutierung.zh', 'studio.medico', 'pflegeteam.nord', 'pflege.dienst', 'empfang.praxis', 'anmeldung.radiologie',
+      'notfall.station', 'accueil.cabinet', 'secretariat.medical', 'ufficio.personale', 'segreteria.studio', 'risorse.umane']
+      .map((local) => `${local}@beispiel-klinik.ch`).join(', ');
+    expect(stripPersonEmails(kept)).toBe(kept);
+  });
+
+  it('takes an address with a number as a person too', () => {
+    for (const address of ['v.muster2@beispiel.ch', 'vorname.muster84@beispiel.ch']) {
+      expect(stripPersonEmails(`Schreib an ${address}`), address).not.toContain(address);
+    }
+  });
+
+  // One word is a surname only when the ad itself calls somebody so.
+  it('takes a one-word address when the text names that person', () => {
+    for (const text of [
+      'Bei Fragen hilft Vera Muster gerne weiter: muster@beispiel.ch',
+      'Auskunft gibt Frau Muster: muster@beispiel.ch',
+      'Kontakt: Vera Muster, Leiterin Pflege (vera@beispiel.ch)',
+      'Auskunft gibt Frau Vera Muster: vmuster@beispiel.ch',
+      'Herr Müller hilft: mueller2@beispiel.ch',
+    ]) {
+      expect(stripPersonEmails(text), text).not.toMatch(/@beispiel/);
+    }
+  });
+
+  it('keeps a one-word address the text does not tie to a person', () => {
+    for (const text of ['Schreib an muster@beispiel.ch', 'Bereich Finanzen, Leitung offen: finanzen@beispiel.ch']) {
+      expect(stripPersonEmails(text), text).toBe(text);
+    }
+  });
 });

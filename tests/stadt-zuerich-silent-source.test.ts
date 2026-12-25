@@ -11,7 +11,7 @@ const tile = (n: number) => `<li class="job-tile job-id-${n} job-row" data-url="
 describe('Stadt Zürich: a source that never answers', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('is left after a few requests and the run fails without publishing', async () => {
+  const run = (portal: () => Promise<{ html: string; descriptionHtml: string }>) => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const calls = { official: 0, successFactors: 0 };
     vi.stubGlobal('fetch', vi.fn(async (input: string) => {
@@ -20,6 +20,7 @@ describe('Stadt Zürich: a source that never answers', () => {
         const first = /startrow=0$/.test(url);
         return new Response(first ? `<ul>${Array.from({ length: 40 }, (_, i) => tile(i + 1)).join('')}</ul>` : '<ul></ul>');
       }
+      // answers, but holds no vacancy text
       if (url.startsWith('https://career2.successfactors.eu/')) {
         calls.successFactors += 1;
         return new Response('<html><head><title>Sign In</title></head></html>');
@@ -27,14 +28,25 @@ describe('Stadt Zürich: a source that never answers', () => {
       if (/job-detailseite\.\d+\.html$/.test(url)) calls.official += 1;
       throw new TypeError('fetch failed');
     }));
-    const portal = vi.fn(async () => ({ html: '', descriptionHtml: '' }));
+    return {
+      calls,
+      result: fetchAllStadtZuerichJobs({ fetchCurrentDetailPage: portal, fetchCurrentOfficialIndexPage: async () => '' }),
+    };
+  };
 
-    await expect(fetchAllStadtZuerichJobs({
-      fetchCurrentDetailPage: portal,
-      fetchCurrentOfficialIndexPage: async () => '',
-    })).rejects.toThrow(/no vacancy text/);
+  it('is left after a few requests and the run fails without publishing', async () => {
+    const portal = vi.fn(async (): Promise<never> => { throw new TypeError('fetch failed'); });
+    const { calls, result } = run(portal);
+    await expect(result).rejects.toThrow(/no vacancy text/);
     expect(calls.official).toBe(5);
-    expect(calls.successFactors).toBeLessThanOrEqual(25);
-    expect(portal).toHaveBeenCalledTimes(25);
-  }, 60_000);
+    expect(portal).toHaveBeenCalledTimes(5);
+  }, 120_000);
+
+  it('reads every reference of a source that answers without the text', async () => {
+    const portal = vi.fn(async () => ({ html: '', descriptionHtml: '' }));
+    const { calls, result } = run(portal);
+    await expect(result).rejects.toThrow(/no vacancy text/);
+    expect(calls.successFactors).toBe(40);
+    expect(portal).toHaveBeenCalledTimes(40);
+  }, 120_000);
 });

@@ -263,34 +263,36 @@ async function fetchPage(url) {
 
 /* ── Silent source ────────────────────────────────────────── */
 
-// Consecutive misses before a source that has not answered once is left alone:
-// no response at all (timeout, refused), or a page without the vacancy.
+// Consecutive silences before a source that has not answered once is left
+// alone: a timeout, a network error or a 5xx. Any other response is an answer,
+// with or without the vacancy text.
 const UNREACHABLE_LIMIT = 5;
-const NO_TEXT_LIMIT = 25;
 
 /**
  * One request per reference against a source that is down took 368 × 20 s and
  * the run ended on the watchdog. The loop stops only while nothing has ever
  * come back; after one answer every reference is read as before.
  */
-function silentSourceBreaker(label, limit) {
+function silentSourceBreaker(label) {
   let answered = false;
-  let misses = 0;
+  let silences = 0;
   return {
     answered() { answered = true; },
     /** @returns {boolean} true when the loop should stop */
-    missed() {
-      misses += 1;
-      if (answered || misses < limit) return false;
-      console.warn(`  🛑 ${label}: nothing from the first ${misses} requests, the other references are skipped`);
+    failed(err) {
+      // The HTTP status, where a response arrived: on the error itself
+      // (SuccessFactors, browser) or in the message of `fetchPage`.
+      const status = Number(err?.status || /^HTTP (\d{3}) /.exec(String(err?.message || ''))?.[1] || 0);
+      if (status > 0 && status < 500) {
+        answered = true;
+        return false;
+      }
+      silences += 1;
+      if (answered || silences < UNREACHABLE_LIMIT) return false;
+      console.warn(`  🛑 ${label}: no response to the first ${silences} requests, the other references are skipped`);
       return true;
     },
   };
-}
-
-/** `fetchPage` names the status of a response; anything else never got one. */
-function isHttpStatusError(err) {
-  return /^HTTP \d{3} /.test(String(err?.message || ''));
 }
 
 /* ── HTML Parsing — Listing Page ──────────────────────────────
@@ -625,6 +627,9 @@ async function fetchCurrentPortalDetailWithBrowser(context, url, delayMs) {
       // `page.content()` below still captures a server-rendered CSB body if a
       // tenant changes the selector without changing the detail contract.
     });
+    const status = await page.evaluate(() => performance.getEntriesByType('navigation')[0]?.responseStatus || 0)
+      .catch(() => 0);
+    if (status >= 500) throw Object.assign(new Error(`HTTP ${status} from ${url}`), { status });
     return {
       url: page.url(),
       html: await page.content(),
@@ -674,19 +679,16 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
     }
 
     console.log(`  🌐 Current portal detail fallback: ${rowsByRef.size} page(s)`);
-    const breaker = silentSourceBreaker('Current portal detail pages', NO_TEXT_LIMIT);
+    const breaker = silentSourceBreaker('Current portal detail pages');
     for (const [ref, { row, url }] of rowsByRef) {
       try {
         const fetched = fetchCurrentDetailPage
           ? await fetchCurrentDetailPage(url, row)
           : await fetchCurrentPortalDetailWithBrowser(context, url, delayMs);
         const payload = typeof fetched === 'string' ? { html: fetched } : (fetched || {});
-        const description = parseCurrentPortalDetail(payload);
-        if (!description) {
-          if (breaker.missed()) break;
-          continue;
-        }
         breaker.answered();
+        const description = parseCurrentPortalDetail(payload);
+        if (!description) continue;
         if (!currentPortalDetailMatches(row, payload, url)) {
           console.warn(`  ⚠️ Current portal detail identity mismatch: expected ref ${ref} / ${url}`);
           continue;
@@ -695,7 +697,7 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
         publicationByRef?.set(ref, officialAdPublication(payload.html || '', url));
       } catch (err) {
         console.warn(`  ⚠️ Current portal detail failed: ${url} — ${err?.message || err}`);
-        if (breaker.missed()) break;
+        if (breaker.failed(err)) break;
       }
     }
   } finally {
@@ -729,10 +731,9 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
   const byRef = new Map();
   const refs = [...wantedRefs].filter((ref) => /^\d+$/.test(String(ref)));
 
-  const breaker = silentSourceBreaker('SuccessFactors career detail', NO_TEXT_LIMIT);
+  const breaker = silentSourceBreaker('SuccessFactors career detail');
   for (const ref of refs) {
     const pageUrl = successFactorsDetailUrl(ref);
-    let readable = false;
     try {
       let yielded = false;
       for await (const posting of fetchSuccessFactorsJobs(pageUrl, {
@@ -743,7 +744,6 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
         lang: 'de_DE',
       })) {
         yielded = true;
-        readable = true;
         const actualRef = String(posting?.jobReqId || '');
         if (actualRef !== String(ref)) {
           console.warn(`  ⚠️ SuccessFactors reference mismatch: expected ${ref}, got ${actualRef || 'none'} — ${pageUrl}`);
@@ -762,11 +762,11 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
       if (!yielded) {
         console.warn(`  ⚠️ SuccessFactors detail yielded no posting: ${pageUrl}`);
       }
+      breaker.answered();
     } catch (err) {
       console.warn(`  ⚠️ SuccessFactors detail failed: ${pageUrl} — ${err?.message || err}`);
+      if (breaker.failed(err)) break;
     }
-    if (readable) breaker.answered();
-    else if (breaker.missed()) break;
     await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
 
@@ -859,7 +859,7 @@ async function fetchCurrentOfficialAdTexts(wantedRefs, delayMs, publicationByRef
   console.log(`  📰 Current official ad pages listed: ${links.size}`);
 
   const byRef = new Map();
-  const breaker = silentSourceBreaker('Current official ad pages', UNREACHABLE_LIMIT);
+  const breaker = silentSourceBreaker('Current official ad pages');
   for (const [ref, pageUrl] of links) {
     try {
       const html = await fetchPage(pageUrl);
@@ -873,8 +873,7 @@ async function fetchCurrentOfficialAdTexts(wantedRefs, delayMs, publicationByRef
       }
     } catch (err) {
       console.warn(`  ⚠️ Current official ad page failed: ${pageUrl} — ${err?.message || err}`);
-      if (isHttpStatusError(err)) breaker.answered();
-      else if (breaker.missed()) break;
+      if (breaker.failed(err)) break;
     }
     await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
@@ -990,7 +989,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
     throw new Error('Stadt Zürich official ad index returned no usable pages: no posting has its vacancy text');
   }
   console.log(`  📰 Official ad pages listed: ${hrefs.length}`);
-  const breaker = silentSourceBreaker('Official ad pages', UNREACHABLE_LIMIT);
+  const breaker = silentSourceBreaker('Official ad pages');
   for (const href of hrefs) {
     if (wantedRefs.size && [...wantedRefs].every((ref) => byRef.has(ref))) break;
     try {
@@ -1003,8 +1002,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
       }
     } catch (err) {
       console.warn(`  ⚠️ Official ad page failed: ${href} — ${err?.message || err}`);
-      if (isHttpStatusError(err)) breaker.answered();
-      else if (breaker.missed()) break;
+      if (breaker.failed(err)) break;
     }
     await new Promise((r) => setTimeout(r, delayMs));
   }
@@ -1029,7 +1027,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
 async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationByRef) {
   const byRef = new Map();
   const refs = [...wantedRefs].filter((ref) => /^\d+$/.test(String(ref)));
-  const breaker = silentSourceBreaker('Official ad pages by reference', UNREACHABLE_LIMIT);
+  const breaker = silentSourceBreaker('Official ad pages by reference');
   for (const ref of refs) {
     if (wantedRefs.size && [...wantedRefs].every((wantedRef) => byRef.has(String(wantedRef)))) break;
     const pageUrl = `${OFFICIAL_HOST}${OFFICIAL_JOB_DETAIL_PATH}${encodeURIComponent(ref)}.html`;
@@ -1045,8 +1043,7 @@ async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationB
       }
     } catch (err) {
       console.warn(`  ⚠️ Official ad page failed: ${pageUrl} — ${err?.message || err}`);
-      if (isHttpStatusError(err)) breaker.answered();
-      else if (breaker.missed()) break;
+      if (breaker.failed(err)) break;
     }
     await new Promise((r) => setTimeout(r, delayMs));
   }

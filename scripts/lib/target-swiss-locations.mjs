@@ -540,24 +540,42 @@ export function inferSwissTargetCanton(text = '') {
 }
 
 /**
- * Drop from prose the words TEXT_RESCUE_AMBIGUOUS_TOKENS lists, so a canton is
- * never inferred from one of them: "alle" is in almost every German ad and
- * shipped a JYSK posting for Spreitenbach (AG) as Jura. Only the words go: an
- * explicit marker next to them ("Laufen (BL)") still counts. For title and
- * description text; a location field keeps inferSwissTargetCanton as is.
+ * Drop from prose the everyday uses of the words TEXT_RESCUE_AMBIGUOUS_TOKENS
+ * lists, so a canton is not inferred from one of them: "alle" is in almost
+ * every German ad and shipped a JYSK posting for Spreitenbach (AG) as Jura.
+ * Several of those words are real municipalities ("Arbeitsort: Meilen",
+ * "Standort Laufen"), so only these go:
+ *   - a word written in lower case ("alle", the verb "laufen");
+ *   - «Alle Filialen», «Fully remote», where the capital is the sentence's;
+ *   - the German noun in «in dieser Rolle», «eine leitende Rolle»;
+ *   - a company that carries a village's name.
+ * Any other capitalised word still counts. E-mail addresses and URLs are
+ * left alone. For title and description text; a location field keeps
+ * inferSwissTargetCanton as is.
  *
  * @param {string} text
  * @returns {string}
  */
 export function withoutProseAmbiguousPlaceWords(text = '') {
   return String(text || '')
-    .replace(/\b(?:le[\s-]+lieu|la[\s-]+roche)\b/giu, ' · ')
-    .replace(/[\p{L}\p{M}]+/gu, (word) => (
-      TEXT_RESCUE_AMBIGUOUS_TOKENS.has(word.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())
-        ? '·'
-        : word
-    ));
+    .replace(/(?<![\p{L}])(?:Hoffmann[\s-]+La[\s-]+Roche|Bühler[\s-]+(?:Group|AG)|[Ll]e[\s-]+lieu|[Ll]a[\s-]+roche)(?![\p{L}])/gu, ' · ')
+    .replace(/\S+/g, (chunk, at, whole) => (IDENTIFIER_RE.test(chunk)
+      ? chunk
+      : chunk.replace(/[\p{L}\p{M}]+/gu, (word, offset) => {
+        const token = foldFreeTextWord(word);
+        if (!TEXT_RESCUE_AMBIGUOUS_TOKENS.has(token)) return word;
+        if (/^\p{Ll}/u.test(word)) return '·';
+        if (token === 'rolle' && ROLE_NOUN_LEAD_RE.test(whole.slice(0, at + offset))) return '·';
+        const opensSentence = SENTENCE_OPENER_TOKENS.has(token)
+          && /^[ \t]+\p{L}/u.test(whole.slice(at + offset + word.length));
+        return opensSentence ? '·' : word;
+      })));
 }
+
+// Determiner and adverb: capitalised before another word they are no place.
+const SENTENCE_OPENER_TOKENS = new Set(['alle', 'fully']);
+// An article, possessive or participle right before «Rolle»: the role.
+const ROLE_NOUN_LEAD_RE = /(?<![\p{L}])(?:der|die|eine[rn]?|deine[rn]?|ihre[rn]?|diese[rn]?|neue[rn]?|\p{L}+ende[rn]?)[ \t]+$/iu;
 
 export function inferSwissTargetCantonFromProse(text = '') {
   return inferSwissTargetCanton(withoutProseAmbiguousPlaceWords(text));

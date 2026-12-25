@@ -47,6 +47,8 @@ import {
 } from './lib/dedicated-crawler-common.mjs';
 import { exitCrawlerOnError, fetchHtml } from './lib/crawler-template.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
+import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
+import { closureCheckEnabled, probeVacancyPage } from './lib/unlisted-closure-check.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -68,6 +70,9 @@ const JYSK_LISTING_URL = 'https://jobs.de.jysk.ch/offene-stellen';
 const UA =
   process.env.JOBS_CRAWLER_USER_AGENT ||
   'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
+
+const JYSK_MAX_LISTING_PAGES = 30;
+const JYSK_CLOSURE_GAP_MS = 1000;
 
 /* ── Matchers ──────────────────────────────────────────────── */
 function isJyskJob(job) {
@@ -98,38 +103,43 @@ export async function fetchJyskJobUrls(options = {}) {
   console.log(`🔍 Fetching JYSK listing page: ${JYSK_LISTING_URL}`);
 
   try {
-    const html = await fetchHtml(JYSK_LISTING_URL, {
-      fetchImpl,
-      retries: options.retries,
-      retryBaseMs: options.retryBaseMs,
-      timeoutMs,
-      headers: {
-        Accept: 'text/html',
-        'User-Agent': UA,
-      },
-    });
-    if (!/<title[^>]*>[^<]*JYSK Open Positions/i.test(html)) {
-      throw new Error('JYSK discovery failed: listing identity marker missing.');
-    }
-
-    // Extract all /offene-stellen/{slug} links (excluding the listing page itself)
     const urlPattern = /href="(\/offene-stellen\/[^"]+)"/g;
     const urls = new Set();
     let discoveredOccurrences = 0;
-    let match;
-    while ((match = urlPattern.exec(html)) !== null) {
-      discoveredOccurrences += 1;
-      const slug = match[1];
-      // Skip if it's just the listing page or a non-job link
-      if (slug === '/offene-stellen' || slug === '/offene-stellen/') continue;
-      const parsed = new URL(slug, JYSK_LISTING_URL);
-      parsed.hash = '';
-      parsed.search = '';
-      if (parsed.protocol !== 'https:' || parsed.hostname !== JYSK_HOST
-          || !/^\/offene-stellen\/[^/]+$/.test(parsed.pathname)) {
-        throw new Error(`JYSK discovery invariant failed: non-canonical detail URL ${parsed.href}.`);
+    // The Drupal listing is paged (?page=1, ?page=2…): the first page alone
+    // held 40 of 83 vacancies on 25-12.
+    for (let page = 0; ; page += 1) {
+      if (page >= JYSK_MAX_LISTING_PAGES) {
+        throw new Error(`JYSK discovery invariant failed: listing pager beyond ${JYSK_MAX_LISTING_PAGES} pages.`);
       }
-      urls.add(parsed.href);
+      const html = await fetchHtml(page ? `${JYSK_LISTING_URL}?page=${page}` : JYSK_LISTING_URL, {
+        fetchImpl,
+        retries: options.retries,
+        retryBaseMs: options.retryBaseMs,
+        timeoutMs,
+        headers: {
+          Accept: 'text/html',
+          'User-Agent': UA,
+        },
+      });
+
+      if (!/<title[^>]*>[^<]*JYSK Open Positions/i.test(html)) {
+        throw new Error('JYSK discovery failed: listing identity marker missing.');
+      }
+
+      for (const [, slug] of html.matchAll(urlPattern)) {
+        discoveredOccurrences += 1;
+        if (slug === '/offene-stellen' || slug === '/offene-stellen/') continue;
+        const parsed = new URL(slug, JYSK_LISTING_URL);
+        parsed.hash = '';
+        parsed.search = '';
+        if (parsed.protocol !== 'https:' || parsed.hostname !== JYSK_HOST
+            || !/^\/offene-stellen\/[^/]+$/.test(parsed.pathname)) {
+          throw new Error(`JYSK discovery invariant failed: non-canonical detail URL ${parsed.href}.`);
+        }
+        urls.add(parsed.href);
+      }
+      if (!html.includes('pager__item--next')) break;
     }
 
     console.log(`✅ Discovered ${urls.size} JYSK job detail URLs`);
@@ -251,6 +261,37 @@ function validateLocaleCoverage() {
   });
 }
 
+/* ── Closure ───────────────────────────────────────────────── */
+
+/**
+ * The base crawler only refreshes what is listed, so a stored ad that left the
+ * listing stayed published for good (21 of 48 such ads answered 404 on 25-12).
+ * Its own page decides: only a proof of closure retires it, and the first
+ * block stops the reading.
+ */
+export async function splitClosedJyskJobs(jobs, listedUrls, {
+  probe = probeVacancyPage,
+  wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+} = {}) {
+  const listed = new Set(listedUrls);
+  const kept = [];
+  const closed = [];
+  let blocked = false;
+  for (const job of jobs) {
+    if (!blocked && !listed.has(job.url)) {
+      await wait(JYSK_CLOSURE_GAP_MS);
+      const { state, reason } = await probe(job);
+      if (state === 'closed') {
+        closed.push(job);
+        continue;
+      }
+      blocked = String(reason).startsWith('blocked-');
+    }
+    kept.push(job);
+  }
+  return { kept, closed };
+}
+
 /* ── Main ──────────────────────────────────────────────────── */
 async function main() {
   setCrawlerStartTime();
@@ -327,15 +368,22 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isJyskJob) : [];
-  writeJobsCrawlerSlice(JYSK_KEY, _sliceJobs);
+  const { kept, closed } = closureCheckEnabled(JYSK_KEY, { declared: true })
+    ? await splitClosedJyskJobs(_sliceJobs, detailUrls)
+    : { kept: _sliceJobs, closed: [] };
+  if (closed.length > 0) {
+    console.log(`  📦 ${closed.length} ad(s) gone from the listing and closed on their own page: archived.`);
+    archiveRemovedJobsToSlice(closed, JYSK_KEY);
+  }
+  writeJobsCrawlerSlice(JYSK_KEY, kept);
   writeSummaryCrawlerSlice({
     key: JYSK_KEY,
     label: 'JYSK',
     generatedAt: new Date().toISOString(),
-    total: _sliceJobs.length,
+    total: kept.length,
     newCount: crawlDiff.newJobs.length,
     updatedCount: crawlDiff.updatedJobs.length,
-    removedCount: crawlDiff.removedJobs.length,
+    removedCount: crawlDiff.removedJobs.length + closed.length,
     unchangedCount: crawlDiff.unchangedCount,
     durationMs: _durationMs,
     avgDurationMs: _durationMs,

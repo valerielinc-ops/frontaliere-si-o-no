@@ -710,7 +710,7 @@ const LANGUAGE_REFRESH_MAX_SLOTS = Number(process.env.LOCAL_MT_LANGUAGE_REFRESH_
  * The requests of the language refresh, most read jobs first, registered in
  * `targets`. A slot the main queue already holds is not asked twice.
  */
-export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets, negativeCache, now, nextId = 0 }) {
+export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets, negativeCache, now, nextId = 0, allSlicesSeen = false }) {
   const taken = new Set([...targets.values()]
     .map((target) => `${target.file}#${target.jobIdx}#${target.locale}#${target.field}`));
   const byJob = new Map(candidates.map((candidate) => [candidate.job, candidate]));
@@ -729,9 +729,9 @@ export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets
     });
     return { view, source, negativeCacheKey };
   };
-  // `candidates` is every wrong-language slot of every slice, so a count that
-  // matches none of them belongs to nothing any more.
-  const pruned = negativeCache?.attempts
+  // A count that matches no slot belongs to nothing any more, but only when
+  // `candidates` covers every slice: a slice left unread keeps its counts.
+  const pruned = allSlicesSeen && negativeCache?.attempts
     ? pruneRefreshAttempts(negativeCache, new Set(candidates.flatMap(
       ({ job, slots }) => slots.map((slot) => slotKey(job, slot).negativeCacheKey),
     )))
@@ -1708,6 +1708,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   let scannedJobs = 0;
   let unsupportedSourceFallbacks = 0;
   const refreshCandidates = []; // published bodies in the wrong language
+  let unreadSlices = 0;
   // Misura la copertura della coorte <24h nella scansione che stiamo gia'
   // facendo — la corsia freschezza ordina `candidates`, non la coda pending
   // (issue #7362). Stesso `now` per tutta la passata, cosi' la finestra non
@@ -1717,7 +1718,10 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   for (const file of sliceFiles) {
     const filePath = path.join(BY_CRAWLER_DIR, file);
     const data = readJson(filePath);
-    if (!data || !Array.isArray(data.jobs)) continue;
+    if (!data || !Array.isArray(data.jobs)) {
+      unreadSlices += 1;
+      continue;
+    }
 
     // Argos has no Romansh model and the Codex title lane historically only
     // admitted non-empty slots. Apply only the reviewed source-title mappings
@@ -1880,6 +1884,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     negativeCache,
     now: negativeCacheNow,
     nextId,
+    allSlicesSeen: unreadSlices === 0,
   });
   requests.push(...refresh.requests);
   if (refresh.pruned > 0) negativeCacheChanged = true;

@@ -492,13 +492,15 @@ export function buildEmployerJob(key, row) {
   };
 }
 
-const MAX_SAME_ORIGIN_REDIRECTS = 3;
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const withoutEndSlash = (url) => url.origin + url.pathname.replace(/\/+$/, '') + url.search;
 
-// A source's listing and details are read sequentially. A redirect is followed
-// by hand and only inside the employer's own origin, each hop checked against
-// robots.txt again, so a second host or a blocked path is never reached
-// implicitly (ofible.ch answered the crawler VM with a 301 on its listing).
+// A source's listing and details are read sequentially. One redirect is
+// followed by hand: to the address asked for (the configured listing or a
+// listed detail) with or without its final slash, checked against robots.txt
+// again (ofible.ch answered the crawler VM with a 301 on its listing). Anything
+// else stays an error: another page read in its place would look like an empty
+// listing or a wrong vacancy.
 export function createEmployerFetch(config, { fetchImpl = fetch, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), clock = Date.now } = {}) {
   let policy;
   let nextRequestAt = -Infinity;
@@ -514,7 +516,7 @@ export function createEmployerFetch(config, { fetchImpl = fetch, sleep = (ms) =>
       signal: AbortSignal.timeout(30_000),
     });
   }
-  const read = async (url, hops) => {
+  const read = async (url, followed = false) => {
     const target = new URL(url);
     const robotsUrl = new URL('/robots.txt', target);
     if (!policy) {
@@ -529,15 +531,15 @@ export function createEmployerFetch(config, { fetchImpl = fetch, sleep = (ms) =>
     const location = REDIRECT_STATUSES.has(response.status) ? response.headers.get('location') : null;
     if (location) {
       const next = new URL(location, target);
-      if (next.origin === policy.origin && next.href !== target.href && hops < MAX_SAME_ORIGIN_REDIRECTS) {
-        return read(next, hops + 1);
+      if (!followed && next.href !== target.href && withoutEndSlash(next) === withoutEndSlash(target)) {
+        return read(next, true);
       }
       throw new Error(target.href + ' HTTP ' + response.status + ' → ' + next.href);
     }
     if (!response.ok) throw new Error(target.href + ' HTTP ' + response.status);
     return response;
   };
-  return (url) => read(url, 0);
+  return (url) => read(url);
 }
 
 export async function fetchEmployerJobs(key, { fetchSource = createEmployerFetch(EMPLOYERS[key]) } = {}) {

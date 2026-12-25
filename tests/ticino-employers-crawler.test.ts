@@ -164,8 +164,8 @@ it.each([
   expect(EMPLOYERS[key].pdf).toBe(true);
 });
 
-// #23363: ofible.ch answered the crawler VM with a 301 on its own listing.
-it('segue un redirect sulla stessa origine e resta chiuso verso un altro host', async () => {
+// #23363: ofible.ch answered the crawler VM with a 301 to its own listing.
+it('segue il 301 solo verso lo stesso indirizzo con la barra finale', async () => {
   const config = EMPLOYERS.ofible;
   const answers = (location: string) => vi.fn(async (input: URL) => {
     if (input.pathname === '/robots.txt') return new Response('', { status: 404 });
@@ -176,8 +176,11 @@ it('segue un redirect sulla stessa origine e resta chiuso verso un altro host', 
   const fetchSame = createEmployerFetch(config, { fetchImpl: same, sleep: async () => {} });
   expect(await (await fetchSame(config.url)).text()).toBe('pagina');
   expect(same).toHaveBeenCalledTimes(3);
-  const other = answers('https://altro-host.example/lavora-con-noi');
-  await expect(createEmployerFetch(config, { fetchImpl: other, sleep: async () => {} })(config.url))
-    .rejects.toThrow('HTTP 301 → https://altro-host.example/lavora-con-noi');
-  expect(other).toHaveBeenCalledTimes(2);
+  // another page of the same site, or another host, is not the listing
+  for (const elsewhere of [new URL('/', config.url).href, new URL('/news', config.url).href, 'https://altro-host.example/lavora-con-noi/']) {
+    const request = answers(elsewhere);
+    await expect(createEmployerFetch(config, { fetchImpl: request, sleep: async () => {} })(config.url), elsewhere)
+      .rejects.toThrow('HTTP 301 → ' + elsewhere);
+    expect(request).toHaveBeenCalledTimes(2);
+  }
 });

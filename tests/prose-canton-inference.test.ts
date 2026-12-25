@@ -33,4 +33,22 @@ describe('canton inferred from posting prose', () => {
     expect(inferSwissTargetCantonFromProse('Standort in Winterthur für alle')).toBe('ZH');
     expect(inferSwissTargetCanton('Alle')).toBe('JU');
   });
+
+  // Several of the dropped words are municipalities: written as a workplace
+  // they keep their canton.
+  it.each([
+    ['Arbeitsort: Meilen', 'ZH'],
+    ['Standort Laufen', 'BL'],
+    ['Arbeitsort Rolle', 'VD'],
+    ['Arbeitsort Lachen', 'SZ'],
+    ['Lieu de travail: Fully', 'VS'],
+  ])('keeps the municipality in «%s»', (text, canton) => {
+    expect(inferSwissTargetCantonFromProse(text)).toBe(canton);
+  });
+
+  it('reads none of the everyday uses', () => {
+    for (const text of ['In dieser Rolle leiten Sie Projekte', 'Du übernimmst eine koordinierende Rolle', 'wir sind für alle da', 'Alle Filialen suchen Verstärkung', 'Die Systeme laufen rund um die Uhr', 'Fully remote position']) {
+      expect(inferSwissTargetCantonFromProse(text), text).toBe('');
+    }
+  });
 });
