@@ -2598,12 +2598,12 @@
     },
     {
       "id": "transgourmet-df111b9e-556",
-      "slug": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf",
+      "slug": "assistente-cucina-servizio-staff-ristorante-transgourmet-moosseedorf",
       "slugByLocale": {
         "de": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf",
-        "it": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf",
+        "it": "assistente-cucina-servizio-staff-ristorante-transgourmet-moosseedorf",
         "en": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf",
-        "fr": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf"
+        "fr": "assistant-cuisine-service-restaurant-interieur-transgourmet-moosseedorf"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2686,7 +2686,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-25T10:10:20.875Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T10:10:20.875Z"
+      "firstSeenAt": "2026-12-25T10:10:20.875Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf"
+        ],
+        "fr": [
+          "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf"
+        ]
+      }
     },
     {
       "id": "transgourmet-41373187-4ec",

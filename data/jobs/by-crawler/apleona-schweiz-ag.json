@@ -1423,11 +1423,11 @@
     },
     {
       "id": "apleona-schweiz-ag-6c46bf489785",
-      "slug": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon",
+      "slug": "head-of-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon",
       "slugByLocale": {
         "de": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon",
         "fr": "chef-des-services-de-reception-h-f-d-apleona-schweiz-ag-oerlikon",
-        "it": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon",
+        "it": "head-of-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon",
         "en": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon"
       },
       "company": "Apleona Schweiz AG",
@@ -1488,7 +1488,18 @@
       "streetAddress": "Oerlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T10:47:40.334Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon"
+        ],
+        "fr": [
+          "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon"
+        ]
+      },
+      "previousSlugs": [
+        "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon"
+      ]
     },
     {
       "id": "apleona-schweiz-ag-a1c59e5b22e5",

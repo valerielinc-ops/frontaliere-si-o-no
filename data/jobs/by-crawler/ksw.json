@@ -4171,8 +4171,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-empfang-und-pacs-administration-ksw-ch",
         "it": "mitarbeiterin-collaboratore-trice-empfang-e-pacs-administration-kantonsspital-winterthur-ksw-winterthur",
-        "en": "mitarbeiterin-mitarbeiter-empfang-und-pacs-administration-ksw-ch",
-        "fr": "mitarbeiterin-mitarbeiter-empfang-und-pacs-administration-ksw-ch"
+        "en": "reception-and-pacs-administration-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "administration-de-la-reception-et-du-pacs-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -4220,6 +4220,12 @@
       "department": "Management Support Klinischer Bereich B",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-empfang-und-pacs-administration-ksw-ch"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-empfang-und-pacs-administration-ksw-ch"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-empfang-und-pacs-administration-ksw-ch"
         ]
       },

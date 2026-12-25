@@ -2534,12 +2534,12 @@
     },
     {
       "id": "spital-muri-47a37ddfa85f",
-      "slug": "ict-applikationsmanagerin-ict-applikationsmanager-spital-muri-muri-ag",
+      "slug": "gestione-delle-applicazioni-ict-gestione-delle-applicazioni-ict-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "ict-applikationsmanagerin-ict-applikationsmanager-spital-muri-muri-ag",
-        "it": "ict-applikationsmanagerin-ict-applikationsmanager-spital-muri-muri-ag",
-        "en": "ict-applikationsmanagerin-ict-applikationsmanager-spital-muri-muri-ag",
-        "fr": "ict-applikationsmanagerin-ict-applikationsmanager-spital-muri-muri-ag"
+        "it": "gestione-delle-applicazioni-ict-gestione-delle-applicazioni-ict-spital-muri-muri-ag",
+        "en": "ict-application-manager-ict-application-manager-spital-muri-muri-ag",
+        "fr": "gestionnaire-d-applications-tic-gestionnaire-d-applications-tic-spital-muri-muri-ag"
       },
       "company": "Spital Muri",
       "companyKey": "spital-muri",
@@ -2605,7 +2605,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T10:41:36.141Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T10:41:36.141Z"
+      "firstSeenAt": "2026-12-25T10:41:36.141Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-applikationsmanagerin-ict-applikationsmanager-spital-muri-muri-ag"
+        ],
+        "en": [
+          "ict-applikationsmanagerin-ict-applikationsmanager-spital-muri-muri-ag"
+        ],
+        "fr": [
+          "ict-applikationsmanagerin-ict-applikationsmanager-spital-muri-muri-ag"
+        ]
+      }
     },
     {
       "id": "spital-muri-cfc589e85c75",

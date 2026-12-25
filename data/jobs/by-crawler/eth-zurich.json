@@ -13057,12 +13057,12 @@
     },
     {
       "id": "eth-zurich-1d9dedf64b7a",
-      "slug": "fachspezialist-in-eventmanagement-visuelle-kommunikation-eth-zurich-ch",
+      "slug": "specialista-in-event-management-e-comunicazione-visiva-eth-zurich-zurich",
       "slugByLocale": {
         "de": "fachspezialist-in-eventmanagement-visuelle-kommunikation-eth-zurich-ch",
-        "it": "fachspezialist-in-eventmanagement-visuelle-kommunikation-eth-zurich-ch",
-        "en": "fachspezialist-in-eventmanagement-visuelle-kommunikation-eth-zurich-ch",
-        "fr": "fachspezialist-in-eventmanagement-visuelle-kommunikation-eth-zurich-ch"
+        "it": "specialista-in-event-management-e-comunicazione-visiva-eth-zurich-zurich",
+        "en": "specialist-in-event-management-visual-communication-eth-zurich-zurich",
+        "fr": "specialiste-en-gestion-d-evenements-et-communication-visuelle-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -13124,16 +13124,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:14:38.700Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T09:14:38.700Z"
+      "firstSeenAt": "2026-12-25T09:14:38.700Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-eventmanagement-visuelle-kommunikation-eth-zurich-ch"
+        ],
+        "en": [
+          "fachspezialist-in-eventmanagement-visuelle-kommunikation-eth-zurich-ch"
+        ],
+        "fr": [
+          "fachspezialist-in-eventmanagement-visuelle-kommunikation-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-b907e66baec5",
-      "slug": "content-producer-eth-zurich-ch",
+      "slug": "produttore-di-contenuti-eth-zurich-zurich",
       "slugByLocale": {
         "en": "content-producer-eth-zurich-ch",
-        "it": "content-producer-eth-zurich-ch",
-        "de": "content-producer-eth-zurich-ch",
-        "fr": "content-producer-eth-zurich-ch"
+        "it": "produttore-di-contenuti-eth-zurich-zurich",
+        "de": "content-produzent-in-eth-zurich-zurich",
+        "fr": "producteur-de-contenu-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -13195,7 +13206,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:14:38.295Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T09:14:38.295Z"
+      "firstSeenAt": "2026-12-25T09:14:38.295Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "content-producer-eth-zurich-ch"
+        ],
+        "de": [
+          "content-producer-eth-zurich-ch"
+        ],
+        "fr": [
+          "content-producer-eth-zurich-ch"
+        ]
+      }
     }
   ]
 }

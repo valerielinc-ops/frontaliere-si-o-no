@@ -71324,12 +71324,12 @@
     },
     {
       "id": "sta-01e5fc2e00be",
-      "slug": "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
+      "slug": "imbianchino-a-per-lavori-di-imbiancatura-per-clienti-sta-personal-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg",
-        "it": "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
-        "en": "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg",
-        "fr": "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg"
+        "it": "imbianchino-a-per-lavori-di-imbiancatura-per-clienti-sta-personal-ag-wil-sg-st-gallen",
+        "en": "painter-for-customer-painting-work-sta-personal-ag-wil-sg-st-gallen",
+        "fr": "peintre-pour-travaux-de-peinture-chez-les-clients-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -71375,19 +71375,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch"
+          "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch",
+          "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg"
         ],
         "en": [
-          "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch"
+          "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
+          "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch",
+          "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg"
         ],
         "de": [
+          "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
           "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch"
         ],
         "fr": [
-          "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch"
+          "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
+          "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch",
+          "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
         "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch"
       ],
       "salaryMin": 58000,
@@ -71409,7 +71416,7 @@
       "validThrough": "2027-03-25T09:36:59.796Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-25T09:36:59.796Z",
-      "translationHoldSince": "2026-12-25T09:37:37.651Z"
+      "translationHoldReleasedAt": "2026-12-25T17:33:43.447Z"
     },
     {
       "id": "sta-616f98291e12",
@@ -72961,12 +72968,12 @@
     },
     {
       "id": "sta-343eb6893e6e",
-      "slug": "maler-in-come-personalberater-in-sta-personal-ag-luzern",
+      "slug": "imbianchino-a-come-consulente-del-personale-sta-personal-ag-luzern-luzern",
       "slugByLocale": {
         "de": "maler-in-als-personalberater-in-luzern-luzern-sta-ch",
-        "it": "maler-in-come-personalberater-in-sta-personal-ag-luzern",
-        "en": "maler-in-als-personalberater-in-luzern-luzern-sta-ch",
-        "fr": "maler-in-als-personalberater-in-luzern-luzern-sta-ch"
+        "it": "imbianchino-a-come-consulente-del-personale-sta-personal-ag-luzern-luzern",
+        "en": "painter-as-hr-consultant-sta-personal-ag-luzern-luzern",
+        "fr": "peintre-en-tant-que-conseiller-conseillere-en-recrutement-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -73012,10 +73019,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-als-personalberater-in-luzern-luzern-sta-ch",
+          "maler-in-come-personalberater-in-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "maler-in-come-personalberater-in-sta-personal-ag-luzern",
           "maler-in-als-personalberater-in-luzern-luzern-sta-ch"
+        ],
+        "fr": [
+          "maler-in-come-personalberater-in-sta-personal-ag-luzern",
+          "maler-in-als-personalberater-in-luzern-luzern-sta-ch"
+        ],
+        "de": [
+          "maler-in-come-personalberater-in-sta-personal-ag-luzern"
         ]
       },
       "previousSlugs": [
+        "maler-in-come-personalberater-in-sta-personal-ag-luzern",
         "maler-in-als-personalberater-in-luzern-luzern-sta-ch"
       ],
       "salaryMin": 72000,
@@ -73037,7 +73057,7 @@
       "validThrough": "2027-03-25T09:36:59.793Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-25T09:36:59.793Z",
-      "translationHoldSince": "2026-12-25T09:37:37.651Z"
+      "translationHoldReleasedAt": "2026-12-25T17:33:43.447Z"
     },
     {
       "id": "sta-cd69d3028116",

@@ -788,12 +788,12 @@
     },
     {
       "id": "svar-spitalverbund-ar-d76f22b2ae44",
-      "slug": "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau",
+      "slug": "la-cura-della-piscina-dei-dipendenti-lavorando-come-si-adatta-alla-tua-vita-spitalverbund-appenzell-ausserrhoden-svar",
       "slugByLocale": {
         "de": "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau",
-        "it": "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau",
-        "en": "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau",
-        "fr": "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau"
+        "it": "la-cura-della-piscina-dei-dipendenti-lavorando-come-si-adatta-alla-tua-vita-spitalverbund-appenzell-ausserrhoden-svar",
+        "en": "employee-pool-care-working-as-it-fits-your-life-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fr": "soins-de-piscine-des-employes-travailler-comme-il-convient-a-votre-vie-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -856,7 +856,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T10:50:58.824Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-09T13:44:43.978Z"
+      "firstSeenAt": "2026-09-09T13:44:43.978Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau"
+        ],
+        "en": [
+          "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
+          "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-63f750cb75db",
