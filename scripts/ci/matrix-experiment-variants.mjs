@@ -129,6 +129,9 @@ function parseVariantLine(line, lineNumber) {
     }
     env[key] = value;
   }
+  if (env.EXPIRED_ARCHIVE_LEDGER_FROM && env.EXPIRED_ARCHIVE_LEDGER !== '1') {
+    fail(`variant ${JSON.stringify(name)} compares nothing: EXPIRED_ARCHIVE_LEDGER_FROM needs EXPIRED_ARCHIVE_LEDGER=1`);
+  }
 
   return { name, env };
 }

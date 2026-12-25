@@ -360,6 +360,7 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
     });
     expect(JSON.parse(rows[1].env_json).EXPIRED_ARCHIVE_LEDGER_FROM).toBe('self:one');
     expect(() => buildMatrix({ variants: 'two=EXPIRED_ARCHIVE_LEDGER_FROM=../one' })).toThrow(/invalid EXPIRED_ARCHIVE_LEDGER_FROM/);
+    expect(() => buildMatrix({ variants: 'two=EXPIRED_ARCHIVE_LEDGER_FROM=self:one' })).toThrow(/compares nothing/);
     // The name one leg uploads is the name the other downloads.
     expect(WORKFLOW_TEXT).toContain('name: expired-ledger-${{ matrix.locale }}-${{ matrix.variant }}');
     expect(WORKFLOW_TEXT).toContain('name: expired-ledger-${{ matrix.locale }}-${{ steps.expired-ledger-source.outputs.variant }}');

@@ -10,7 +10,9 @@ import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPa
 import {
   EXPIRED_LEDGER_STATUS as STATUS,
   ExpiredArchiveLedger,
-  ExpiredLedgerIndex,
+  expiredLedgerComparisonFile,
+  expiredLedgerIndex,
+  type ExpiredLedgerComparison,
   type ExpiredLedgerLocale,
 } from '../build-plugins/shared/expiredArchiveLedger';
 import { GSC_DEMAND_MIN_IMPRESSED_PATHS } from '../build-plugins/shared/trafficEvidenceFilter';
@@ -22,84 +24,161 @@ let root: string;
 beforeEach(() => { root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-ledger-')); });
 afterEach(() => { fs.rmSync(root, { recursive: true, force: true }); });
 
-type Task = { slug: string; record?: string; noindex?: boolean; status?: number[]; paths?: Partial<Record<ExpiredLedgerLocale, string>>; orphan?: unknown };
+type Task = {
+  slug: string; record?: string; route?: string; orphan?: unknown; status?: number[]; paths?: Partial<Record<ExpiredLedgerLocale, string>>;
+  noindex?: boolean; hreflang?: boolean; titled?: boolean; expiredAt?: string; redirect?: string; sitemap?: number; archive?: number;
+};
+type Build = { previous?: string; taken?: string[]; active?: string[]; locales?: ExpiredLedgerLocale[]; builtAt?: number };
 
 /** One build: `taken` are the paths held when each task starts. */
-function build(name: string, tasks: Task[], { previous, taken = [], active = [] }: { previous?: string; taken?: string[]; active?: string[] } = {}) {
+function build(name: string, tasks: Task[], { previous, taken = [], active = [], locales = ['en'], builtAt = 1_000 }: Build = {}) {
   const lines: string[] = [];
+  const warnings: string[] = [];
   const file = path.join(root, `${name}.jsonl`);
-  const ledger = new ExpiredArchiveLedger({ file, previousFile: previous, ownedLocales: ['en'], builtAt: 1_000, log: (line) => lines.push(line) });
-  for (const { slug, record = 'a'.repeat(16), noindex = true, status = [0, STATUS.won, 0, 0], paths, orphan } of tasks) {
-    const named = { en: `/en/x/${slug}/` };
+  const ledger = ExpiredArchiveLedger.open({
+    file, previousFile: previous, ownedLocales: locales, builtAt, log: (line) => lines.push(line), warn: (line) => warnings.push(line),
+  })!;
+  for (const { slug, record = 'a'.repeat(16), route, orphan, status = [0, STATUS.won, 0, 0], paths, ...rest } of tasks) {
+    const named = { en: route ?? `/en/x/${slug}/` };
     const task = ledger.begin({
       slug, pathScoped: false, named, record, orphan,
       isActiveSlug: () => active.includes(slug),
       isTaken: (candidate) => taken.includes(candidate),
     });
     task.status = [...status];
-    ledger.finish(task, { paths: paths ?? named, noindex, hreflang: false, titled: true, expiredAt: '2026-01-01' });
+    task.redirects[1] = rest.redirect ?? 0;
+    task.sitemap = rest.sitemap ?? 0;
+    task.archive = rest.archive ?? 0;
+    ledger.finish(task, {
+      paths: paths ?? named, noindex: rest.noindex ?? true, hreflang: rest.hreflang ?? false,
+      titled: rest.titled ?? true, expiredAt: rest.expiredAt ?? '2026-01-01',
+    });
   }
   ledger.close();
-  return { file, log: lines.join('\n') };
+  const outcome = expiredLedgerComparisonFile(file);
+  const comparison = fs.existsSync(outcome) ? JSON.parse(fs.readFileSync(outcome, 'utf8')) as ExpiredLedgerComparison : null;
+  return { file, log: lines.join('\n'), warnings: warnings.join('\n'), comparison };
 }
 
 describe('expired archive ledger', () => {
   it('reads back every result when nothing changed', () => {
-    const tasks: Task[] = [{ slug: 'a' }, { slug: 'b', paths: { en: '/en/y/b/' } }, { slug: 'c', orphan: { title: 'x' } }];
+    const tasks: Task[] = [
+      { slug: 'a' }, { slug: 'b', paths: { en: '/en/y/b/' } }, { slug: 'c', orphan: { title: 'x' } }, { slug: 'd', sitemap: 2, archive: 4, redirect: '/en/x/' },
+    ];
     const first = build('one', tasks);
+    expect(first.comparison).toBeNull();
     const second = build('two', tasks, { previous: first.file });
-    expect(second.log).toContain('reusable=3 own_pages=3');
-    expect(second.log).toContain('wrong among reusable=0: none');
-    expect(second.log).toContain('gone=0');
+    expect(second.comparison).toEqual({
+      status: 'compared', previousRows: 4, matched: 4, checked: 4, wrong: 0, wrongByCategory: {}, contentCompared: false,
+    });
+    expect(second.log).toContain('comparison=compared checked=4 wrong=0 page-text=not-compared');
+    expect(second.log).toContain('gone=0 duplicate-keys=0');
+    expect(second.warnings).toBe('');
     expect(fs.readFileSync(second.file, 'utf8')).toBe(fs.readFileSync(first.file, 'utf8'));
   });
 
   it('computes again what is new, changed, indexable, contested or freed', () => {
     const first = build('one', [
-      { slug: 'same' }, { slug: 'changed' }, { slug: 'indexable', noindex: false }, { slug: 'reactivated' }, { slug: 'contested' },
-      { slug: 'freed', status: [0, STATUS.taken, 0, 0] }, { slug: 'still-taken', status: [0, STATUS.taken, 0, 0] }, { slug: 'gone' },
-      { slug: 'closed-again', status: [0, STATUS.active, 0, 0], paths: {} },
+      { slug: 'same' }, { slug: 'changed' }, { slug: 'rerouted' }, { slug: 'searched' }, { slug: 'indexable', noindex: false },
+      { slug: 'reactivated' }, { slug: 'contested' }, { slug: 'freed', status: [0, STATUS.taken, 0, 0] },
+      { slug: 'still-taken', status: [0, STATUS.taken, 0, 0] }, { slug: 'gone' }, { slug: 'closed-again', status: [0, STATUS.active, 0, 0], paths: {} },
     ]);
     const second = build('two', [
-      { slug: 'new' }, { slug: 'same' }, { slug: 'changed', record: 'b'.repeat(16) }, { slug: 'indexable', noindex: false }, { slug: 'reactivated' },
-      { slug: 'contested' }, { slug: 'freed' }, { slug: 'still-taken', status: [0, STATUS.taken, 0, 0] }, { slug: 'closed-again' },
+      { slug: 'new' }, { slug: 'same' }, { slug: 'changed', record: 'b'.repeat(16) }, { slug: 'rerouted', route: '/en/z/rerouted/' },
+      { slug: 'searched', orphan: { clicks: 1 } }, { slug: 'indexable', noindex: false }, { slug: 'reactivated' }, { slug: 'contested' },
+      { slug: 'freed' }, { slug: 'still-taken', status: [0, STATUS.taken, 0, 0] }, { slug: 'closed-again' },
     ], { previous: first.file, taken: ['/en/x/contested/', '/en/x/still-taken/'], active: ['reactivated'] });
     expect(second.log).toContain('reusable=2 own_pages=1');
-    expect(second.log).toContain('recomputed: new=1 record=1 routes=0 orphan=0 indexable=1 contested=2 freed=2');
-    expect(second.log).toContain('gone=1');
-    expect(second.log).toContain('wrong among reusable=0: none');
+    expect(second.log).toContain('recomputed: new=1 duplicate=0 record=1 routes=1 orphan=1 indexable=1 contested=2 freed=2');
+    expect(second.log).toContain('matched=10 gone=1');
+    expect(second.comparison).toMatchObject({ status: 'compared', checked: 2, wrong: 0 });
   });
 
   it('sees a contest on a path the registry does not name', () => {
-    const paths = { en: '/en/y/moved/' };
-    const first = build('one', [{ slug: 'moved', paths }, { slug: 'odd', paths: { en: '/en/y/other-leaf/' } }]);
-    const again = (taken: string[]) => build('two', [{ slug: 'moved', paths }, { slug: 'odd', paths: { en: '/en/y/other-leaf/' } }], { previous: first.file, taken }).log;
+    const tasks: Task[] = [{ slug: 'moved', paths: { en: '/en/y/moved/' } }, { slug: 'odd', paths: { en: '/en/y/other-leaf/' } }];
+    const first = build('one', tasks);
+    const again = (taken: string[]) => build('two', tasks, { previous: first.file, taken }).log;
     expect(again([])).toContain('reusable=2');
     expect(again(['/en/y/moved/', '/en/y/other-leaf/'])).toContain('contested=2');
   });
 
-  it('names the category of a result that would have been read wrong', () => {
+  it.each<[string, Task]>([
+    ['owner', { slug: 'b', status: [0, STATUS.taken, 0, 0] }],
+    ['path', { slug: 'b', paths: { en: '/en/y/b/' } }],
+    ['noindex', { slug: 'b', noindex: false }],
+    ['hreflang', { slug: 'b', hreflang: true }],
+    ['title', { slug: 'b', titled: false }],
+    ['expiredAt', { slug: 'b', expiredAt: '2026-01-02' }],
+    ['redirect', { slug: 'b', redirect: '/en/z/' }],
+    ['sitemap', { slug: 'b', sitemap: 2 }],
+    ['archive', { slug: 'b', archive: 2 }],
+  ])('names %s alone when only that would have been read wrong', (category, changed) => {
     const first = build('one', [{ slug: 'a' }, { slug: 'b' }]);
-    const second = build('two', [{ slug: 'a', noindex: false }, { slug: 'b', status: [0, STATUS.taken, 0, 0] }], { previous: first.file });
-    expect(second.log).toMatch(/wrong among reusable=2: .*noindex=1 \(a\)/);
-    expect(second.log).toContain('owner=1 (b)');
+    const second = build('two', [{ slug: 'a' }, changed], { previous: first.file });
+    expect(second.comparison).toMatchObject({ status: 'compared', checked: 2, wrong: 1, wrongByCategory: { [category]: 1 } });
+    expect(Object.keys(second.comparison!.wrongByCategory)).toEqual([category]);
+    expect(second.warnings).toContain(`${category}=1 (b)`);
   });
 
-  it('never reuses two tasks under one key', () => {
+  it('never reuses two tasks under one key, and counts them', () => {
     const first = build('one', [{ slug: 'twice' }, { slug: 'twice' }]);
-    expect(build('two', [{ slug: 'twice' }], { previous: first.file }).log).toContain('reusable=0');
+    const second = build('two', [{ slug: 'twice' }], { previous: first.file });
+    expect(second.log).toContain('duplicate-keys=1');
+    expect(second.log).toContain('duplicate=1');
+    expect(second.comparison).toMatchObject({ status: 'empty', checked: 0 });
   });
 
-  it('ignores a truncated, foreign or missing ledger', () => {
+  it('does not call a comparison without rows a success', () => {
+    const first = build('one', [{ slug: 'a' }]);
+    for (const [tasks, matched] of [[[{ slug: 'b' }], 0], [[{ slug: 'a', record: 'b'.repeat(16) }], 1], [[], 0]] as Array<[Task[], number]>) {
+      const second = build('two', tasks, { previous: first.file });
+      expect(second.comparison).toMatchObject({ status: 'empty', matched, checked: 0 });
+      expect(second.warnings).toContain('::warning::[expired-ledger] en: comparison=empty checked=0');
+      expect(second.log).not.toContain('comparison=');
+    }
+  });
+
+  it('rejects a damaged, foreign, future or missing ledger and says why', () => {
     const { file } = build('one', [{ slug: 'a' }, { slug: 'b' }]);
     const [header, first, second, footer] = fs.readFileSync(file, 'utf8').trimEnd().split('\n');
-    for (const lines of [[header, first, second], [header, first, footer], [header.replace('"version":1', '"version":0'), first, second, footer]]) {
-      const broken = path.join(root, 'broken.jsonl');
-      fs.writeFileSync(broken, `${lines.join('\n')}\n`);
-      expect(() => ExpiredLedgerIndex.load(broken)).toThrow();
-      expect(build('next', [{ slug: 'a' }], { previous: broken }).log).toContain('previous ledger ignored');
+    const broken = path.join(root, 'broken.jsonl');
+    const cases: Array<[string[] | null, Build, RegExp]> = [
+      [[header, first, second], {}, /missing footer/],
+      [[header, first, footer], {}, /1 rows, footer says 2/],
+      [[header, first, second.replace('/b/', '/c/').replace('"b"', '"c"'), footer], {}, /digest mismatch/],
+      [[header.replace('"version":2', '"version":1'), first, second, footer], {}, /version 1, expected 2/],
+      [[header, first, second, footer.replace('"rows":2', '"rows":2000000000')], {}, /cannot fit/],
+      [[header, first, second, footer], { locales: ['de'] }, /written for en, expected de/],
+      [[header, first, second, footer], { builtAt: 999 }, /invalid date/],
+      [null, {}, /ENOENT/],
+    ];
+    for (const [lines, options, reason] of cases) {
+      fs.rmSync(broken, { force: true });
+      if (lines) fs.writeFileSync(broken, `${lines.join('\n')}\n`);
+      const next = build('next', [{ slug: 'a' }], { previous: broken, ...options });
+      expect(next.comparison).toMatchObject({ status: 'rejected', checked: 0 });
+      expect(next.comparison!.reason).toMatch(reason);
+      expect(next.warnings).toContain('comparison=rejected');
     }
-    expect(build('next', [{ slug: 'a' }], { previous: path.join(root, 'absent.jsonl') }).log).toContain('previous ledger ignored');
+  });
+
+  it('never fails the build when the ledger cannot be written', () => {
+    const warnings: string[] = [];
+    fs.writeFileSync(path.join(root, 'file'), '');
+    const options = { ownedLocales: ['en'] as ExpiredLedgerLocale[], builtAt: 1, warn: (line: string) => warnings.push(line) };
+    expect(ExpiredArchiveLedger.open({ ...options, file: path.join(root, 'file', 'en.jsonl') })).toBeNull();
+    const file = path.join(root, 'full.jsonl');
+    const ledger = ExpiredArchiveLedger.open({ ...options, file })!;
+    // A disk that takes nothing.
+    vi.spyOn(fs, 'writeSync').mockReturnValue(0);
+    try { ledger.close(); } finally { vi.restoreAllMocks(); }
+    expect(warnings).toEqual([expect.stringContaining('not written'), expect.stringContaining('the disk took no bytes')]);
+    expect(fs.readdirSync(root)).toEqual(['file']);
+  });
+
+  it('refuses a locale it has no column for', () => {
+    expect(expiredLedgerIndex('fr')).toBe(3);
+    expect(() => expiredLedgerIndex('es')).toThrow(/unknown locale es/);
   });
 });
 
@@ -159,8 +238,10 @@ async function sweep({ ledger, previous, locale = 'de', names = ['alfa', 'bravo'
     (localeJobsSplitPlugin(site).closeBundle as () => void)();
     await (jobsSeoPagesPlugin(site).closeBundle as () => Promise<void>)();
     const file = path.join(site, '.cache', 'expired-ledger', `${locale}.jsonl`);
+    const comparisonFile = expiredLedgerComparisonFile(file);
+    const comparison = fs.existsSync(comparisonFile) ? JSON.parse(fs.readFileSync(comparisonFile, 'utf8')) as ExpiredLedgerComparison : null;
     const lines = log.mock.calls.map(([line]) => String(line)).filter((line) => line.startsWith('[expired-ledger]'));
-    return { tree: readTree(path.join(site, 'dist')), file, lines: lines.join('\n') };
+    return { tree: readTree(path.join(site, 'dist')), file, comparison, lines: lines.join('\n') };
   } finally {
     vi.useRealTimers();
     vi.restoreAllMocks();
@@ -185,7 +266,10 @@ describe('expired sweep with the shadow ledger', () => {
     expect(common(italian.lines)).toBe(common(on.lines));
 
     const again = await sweep({ ledger: true, previous: on.file });
-    expect(again.lines).toContain('wrong among reusable=0: none');
+    expect(again.comparison).toMatchObject({ status: 'compared', previousRows: 24, matched: 24, checked: 16, wrong: 0 });
+    // Reading an earlier ledger changes no page either.
+    expect(Object.keys(again.tree)).toEqual(Object.keys(off.tree));
+    for (const [file, bytes] of Object.entries(off.tree)) expect(again.tree[file] === bytes, file).toBe(true);
     // Two aged postings, four languages, one current and one former slug each.
     // The pages it would have spared are pages of this language, on disk.
     const aged = Object.keys(on.tree).filter((file) => /(alfa|bravo)-bern\/index\.html$/.test(file));
@@ -196,6 +280,6 @@ describe('expired sweep with the shadow ledger', () => {
     const grown = await sweep({ ledger: true, previous: on.file, names: ['alfa', 'bravo', 'delta'] });
     expect(grown.lines).toContain(`reusable=16 own_pages=${aged.length}`);
     expect(grown.lines).toContain('new=8');
-    expect(grown.lines).toContain('wrong among reusable=0: none');
+    expect(grown.comparison).toMatchObject({ status: 'compared', checked: 16, wrong: 0 });
   }, 600_000);
 });

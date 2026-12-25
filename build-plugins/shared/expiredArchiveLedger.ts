@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { ACTIVE_JOB_PAGE_LOCALES, type ActiveJobPageLocale } from './activeJobPageSelection';
+
 /**
  * What the expired sweep decided for every archive route, in a compact file the
  * next build can read. Shadow only: the sweep still computes and writes every
@@ -13,10 +15,23 @@ import path from 'node:path';
  * language legs of a build (the sweep claims every language's paths in every
  * leg), so its digest, printed at the end, proves it across the legs. `leg` is
  * what only this leg decides (sitemap, archive index).
+ *
+ * The text of the pages is NOT compared: every page also lists open jobs, which
+ * change at each build, so its bytes would always differ. A page read from the
+ * ledger keeps yesterday's text until the archive lane renders it again.
  */
-export const EXPIRED_LEDGER_LOCALES = ['it', 'en', 'de', 'fr'] as const;
-export type ExpiredLedgerLocale = (typeof EXPIRED_LEDGER_LOCALES)[number];
-export const EXPIRED_LEDGER_VERSION = 1;
+export const EXPIRED_LEDGER_LOCALES = ACTIVE_JOB_PAGE_LOCALES;
+export type ExpiredLedgerLocale = ActiveJobPageLocale;
+export const EXPIRED_LEDGER_VERSION = 2;
+/** Shorter than any row, to reject a row count the file cannot hold. */
+const MIN_ROW_BYTES = 40;
+
+/** Position of a locale in every per-language column. */
+export function expiredLedgerIndex(locale: string): number {
+  const index = (EXPIRED_LEDGER_LOCALES as readonly string[]).indexOf(locale);
+  if (index === -1) throw new Error(`expired ledger: unknown locale ${locale}`);
+  return index;
+}
 
 /** Outcome of one task in one language. */
 export const EXPIRED_LEDGER_STATUS = {
@@ -50,7 +65,11 @@ export function expiredLedgerDigest(value: string | Buffer): string {
   return createHash('sha1').update(value).digest('hex').slice(0, 16);
 }
 
-const digest32 = (value: string): number => createHash('sha1').update(value).digest().readUInt32LE(0);
+/** Two words of a 64-bit digest written in hex; an empty one is all zeros. */
+const wordsOf = (digest: string): [number, number] => [
+  Number.parseInt(digest.slice(0, 8) || '0', 16), Number.parseInt(digest.slice(8, 16) || '0', 16),
+];
+const legBits = (sitemap: number, archive: number): number => sitemap | (archive << EXPIRED_LEDGER_LOCALES.length);
 const packStatus = (status: string): number => Number.parseInt(status, 8);
 const statusAt = (packed: number, index: number): number => (packed >> (3 * (EXPIRED_LEDGER_LOCALES.length - 1 - index))) & 7;
 
@@ -64,15 +83,19 @@ function encodePath(value: string, slug: string, named: string | undefined): 1 |
   return value.endsWith(`/${leaf}`) ? `^${value.slice(0, -leaf.length)}` : value;
 }
 
-/** Rows of an earlier build, in about 60 bytes each. */
+/** Rows of an earlier build, in about 85 bytes each. */
 export class ExpiredLedgerIndex {
   readonly rows: number;
-  readonly builtAt: number;
+  /** Rows found more than once under one key. */
+  duplicates = 0;
+  /** Rows a task of this build asked for. */
+  matched = 0;
   private readonly slots: Int32Array;
   private readonly keys: Uint32Array;
   private readonly inputs: Uint32Array;
   private readonly status: Uint16Array;
   private readonly flags: Uint8Array;
+  private readonly leg: Uint8Array;
   private readonly results: Uint32Array;
   private readonly seen: Uint8Array;
   /** Per row and language: 0, or 1 + the index of the stored path in `pathTable`. */
@@ -81,34 +104,42 @@ export class ExpiredLedgerIndex {
   private readonly pathTableIds = new Map<string, number>();
   private used = 0;
 
-  /** Throws on anything but a complete file of this version. */
-  static load(file: string): ExpiredLedgerIndex {
+  /** Throws on anything but an intact file of this version, for these locales, not from the future. */
+  static load(file: string, expected: { locales: string; builtAt: number }): ExpiredLedgerIndex {
     const footer = readFooter(file);
-    const index = new ExpiredLedgerIndex(footer.rows, footer.builtAt);
-    let headerSeen = false;
+    let index: ExpiredLedgerIndex | undefined;
+    const digest = createHash('sha256');
     forEachLine(file, (line) => {
-      if (!headerSeen) {
+      if (line.startsWith('{"type":"footer"')) return;
+      digest.update(line).update('\n');
+      if (!index) {
         const header = JSON.parse(line);
-        if (header?.type !== 'header' || header.version !== EXPIRED_LEDGER_VERSION) throw new Error('unsupported header');
-        headerSeen = true;
-      } else if (line.startsWith('[')) {
-        index.add(JSON.parse(line)[0] as CommonRow);
+        if (header?.type !== 'header') throw new Error('missing header');
+        if (header.version !== EXPIRED_LEDGER_VERSION) throw new Error(`version ${header.version}, expected ${EXPIRED_LEDGER_VERSION}`);
+        if (header.locales !== expected.locales) throw new Error(`written for ${header.locales}, expected ${expected.locales}`);
+        if (!Number.isFinite(header.builtAt) || header.builtAt > expected.builtAt) throw new Error(`invalid date ${header.builtAt}`);
+        index = new ExpiredLedgerIndex(footer.rows, header.builtAt);
+      } else {
+        const [common, leg] = JSON.parse(line) as [CommonRow, [number, number]];
+        index.add(common, leg);
       }
     });
-    index.pathTableIds.clear();
+    if (!index) throw new Error('missing header');
     if (index.used !== footer.rows) throw new Error(`${index.used} rows, footer says ${footer.rows}`);
+    if (digest.digest('hex') !== footer.digest) throw new Error('digest mismatch');
+    index.pathTableIds.clear();
     return index;
   }
 
-  private constructor(rows: number, builtAt: number) {
+  private constructor(rows: number, readonly builtAt: number) {
     this.rows = rows;
-    this.builtAt = builtAt;
     this.slots = new Int32Array(2 ** Math.ceil(Math.log2(Math.max(rows, 1) * 1.5 + 1))).fill(-1);
     this.keys = new Uint32Array(rows * 2);
-    this.inputs = new Uint32Array(rows * 4);
+    this.inputs = new Uint32Array(rows * 6);
     this.status = new Uint16Array(rows);
     this.flags = new Uint8Array(rows);
-    this.results = new Uint32Array(rows * 3);
+    this.leg = new Uint8Array(rows);
+    this.results = new Uint32Array(rows * 6);
     this.seen = new Uint8Array(rows);
     this.pathIds = new Uint32Array(rows * 4);
   }
@@ -124,7 +155,7 @@ export class ExpiredLedgerIndex {
     return slot;
   }
 
-  private add(common: CommonRow): void {
+  private add(common: CommonRow, [sitemap, archive]: [number, number]): void {
     const [slug, scope, record, routes, orphan, status, paths, flags, expiredAt, redirects] = common;
     const row = this.used;
     if (row >= this.rows) throw new Error('more rows than the footer says');
@@ -134,12 +165,18 @@ export class ExpiredLedgerIndex {
     this.keys[row * 2 + 1] = low;
     this.used++;
     // Two tasks under one key cannot be told apart: neither is ever reused.
-    if (this.slots[slot] !== -1) this.seen[this.slots[slot]] = 2;
-    else this.slots[slot] = row;
-    this.inputs.set(inputWords(record, routes, orphan), row * 4);
+    if (this.slots[slot] !== -1) {
+      this.seen[this.slots[slot]] = 2;
+      this.seen[row] = 2;
+      this.duplicates++;
+    } else {
+      this.slots[slot] = row;
+    }
+    this.inputs.set([...wordsOf(record), ...wordsOf(routes), ...wordsOf(orphan)], row * 6);
     this.status[row] = packStatus(status);
     this.flags[row] = flags;
-    this.results.set([digest32(JSON.stringify(paths)), digest32(expiredAt), digest32(JSON.stringify(redirects))], row * 3);
+    this.leg[row] = legBits(sitemap, archive);
+    this.results.set(resultWords(paths, expiredAt, redirects), row * 6);
     if (!Array.isArray(paths)) return;
     for (const [index, entry] of paths.entries()) {
       if (typeof entry !== 'string') continue;
@@ -152,21 +189,25 @@ export class ExpiredLedgerIndex {
     }
   }
 
-  /** Row number, or -1. A row answers once: the second reader gets nothing. */
-  take(slug: string, scope: string): number {
+  /** Row number, or why there is none. A row answers once: a second task with its key gets nothing. */
+  take(slug: string, scope: string): number | 'new' | 'duplicate' {
     const [high, low] = keyOf(slug, scope);
     const row = this.slots[this.slotOf(high, low)];
-    if (row === -1 || this.seen[row] !== 0) return -1;
+    if (row === -1) return 'new';
+    if (this.seen[row] !== 0) return 'duplicate';
     this.seen[row] = 1;
+    this.matched++;
     return row;
   }
 
   changedInput(row: number, record: string, routes: string, orphan: string): 'record' | 'routes' | 'orphan' | null {
-    const words = inputWords(record, routes, orphan);
-    const at = row * 4;
-    if (this.inputs[at] !== words[0] || this.inputs[at + 1] !== words[1]) return 'record';
-    if (this.inputs[at + 2] !== words[2]) return 'routes';
-    return this.inputs[at + 3] === words[3] ? null : 'orphan';
+    const same = (offset: number, digest: string): boolean => {
+      const [high, low] = wordsOf(digest);
+      return this.inputs[row * 6 + offset] === high && this.inputs[row * 6 + offset + 1] === low;
+    };
+    if (!same(0, record)) return 'record';
+    if (!same(2, routes)) return 'routes';
+    return same(4, orphan) ? null : 'orphan';
   }
 
   isNoindex(row: number): boolean { return (this.flags[row] & FLAG_NOINDEX) !== 0; }
@@ -180,18 +221,23 @@ export class ExpiredLedgerIndex {
   }
 
   /** Categories in which `current` differs from the stored result. */
-  differences(row: number, current: CommonRow): string[] {
+  differences(row: number, current: CommonRow, [sitemap, archive]: [number, number]): string[] {
     const [, , , , , status, paths, flags, expiredAt, redirects] = current;
     const out: string[] = [];
-    const at = row * 3;
+    const words = resultWords(paths, expiredAt, redirects);
+    const moved = (offset: number): boolean => (
+      this.results[row * 6 + offset] !== words[offset] || this.results[row * 6 + offset + 1] !== words[offset + 1]);
+    const localeBits = (1 << EXPIRED_LEDGER_LOCALES.length) - 1;
     const flipped = this.flags[row] ^ flags;
     if (this.status[row] !== packStatus(status)) out.push('owner');
-    if (this.results[at] !== digest32(JSON.stringify(paths))) out.push('path');
+    if (moved(0)) out.push('path');
     if (flipped & FLAG_NOINDEX) out.push('noindex');
     if (flipped & FLAG_HREFLANG) out.push('hreflang');
     if (flipped & FLAG_TITLED) out.push('title');
-    if (this.results[at + 1] !== digest32(expiredAt)) out.push('expiredAt');
-    if (this.results[at + 2] !== digest32(JSON.stringify(redirects))) out.push('redirect');
+    if (moved(2)) out.push('expiredAt');
+    if (moved(4)) out.push('redirect');
+    if ((this.leg[row] & localeBits) !== sitemap) out.push('sitemap');
+    if (this.leg[row] >> EXPIRED_LEDGER_LOCALES.length !== archive) out.push('archive');
     return out;
   }
 
@@ -208,23 +254,19 @@ function keyOf(slug: string, scope: string): [number, number] {
   return [digest.readUInt32LE(0), digest.readUInt32LE(4)];
 }
 
-function inputWords(record: string, routes: string, orphan: string): [number, number, number, number] {
-  return [
-    Number.parseInt(record.slice(0, 8) || '0', 16), Number.parseInt(record.slice(8, 16) || '0', 16),
-    Number.parseInt(routes.slice(0, 8) || '0', 16), Number.parseInt(orphan.slice(0, 8) || '0', 16),
-  ];
+function resultWords(paths: CommonRow[6], expiredAt: string, redirects: CommonRow[9]): number[] {
+  return [JSON.stringify(paths), expiredAt, JSON.stringify(redirects)].flatMap((value) => wordsOf(expiredLedgerDigest(value)));
 }
 
-function readFooter(file: string): { rows: number; builtAt: number } {
+function readFooter(file: string): { rows: number; digest: string } {
   const fd = fs.openSync(file, 'r');
   try {
     const { size } = fs.fstatSync(fd);
     const tail = Buffer.alloc(Math.min(size, 4096));
     fs.readSync(fd, tail, 0, tail.length, size - tail.length);
     const footer = JSON.parse(tail.toString('utf8').trimEnd().split('\n').pop() ?? '');
-    if (footer?.type !== 'footer' || !Number.isSafeInteger(footer.rows) || footer.rows < 0 || !Number.isFinite(footer.builtAt)) {
-      throw new Error('missing footer');
-    }
+    if (footer?.type !== 'footer' || !Number.isSafeInteger(footer.rows) || footer.rows < 0) throw new Error('missing footer');
+    if (footer.rows * MIN_ROW_BYTES > size) throw new Error(`${footer.rows} rows cannot fit in ${size} bytes`);
     return footer;
   } finally {
     fs.closeSync(fd);
@@ -254,7 +296,7 @@ function forEachLine(file: string, visit: (line: string) => void): void {
 }
 
 /** Why a result of the previous build could not be read. */
-const RECOMPUTE_REASONS = ['new', 'record', 'routes', 'orphan', 'indexable', 'contested', 'freed'] as const;
+const RECOMPUTE_REASONS = ['new', 'duplicate', 'record', 'routes', 'orphan', 'indexable', 'contested', 'freed'] as const;
 type RecomputeReason = (typeof RECOMPUTE_REASONS)[number];
 
 export type ExpiredLedgerTask = {
@@ -281,10 +323,40 @@ export type ExpiredLedgerOutcome = {
   expiredAt: string;
 };
 
+export type ExpiredLedgerOptions = {
+  file: string;
+  previousFile?: string;
+  ownedLocales: readonly ExpiredLedgerLocale[];
+  builtAt: number;
+  log?: (line: string) => void;
+  warn?: (line: string) => void;
+};
+
+export const expiredLedgerComparisonFile = (ledgerFile: string): string => ledgerFile.replace(/\.jsonl$/, '.comparison.json');
+const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
+
+/** Written beside the ledger when the build was given an earlier one. */
+export type ExpiredLedgerComparison = {
+  /** Only `compared` proves anything: `empty` found no result to check. */
+  status: 'compared' | 'empty' | 'rejected' | 'failed';
+  reason?: string;
+  previousRows: number;
+  matched: number;
+  checked: number;
+  wrong: number;
+  wrongByCategory: Record<string, number>;
+  /** The text of the pages is outside this comparison, by design. */
+  contentCompared: false;
+};
+
 export class ExpiredArchiveLedger {
   private readonly temp: string;
   private readonly fd: number;
   private readonly common = createHash('sha256');
+  private readonly digest = createHash('sha256');
+  private readonly locales: string;
+  private rejected = '';
+  private failure = '';
   private buffer: string[] = [];
   private buffered = 0;
   private bytes = 0;
@@ -300,34 +372,48 @@ export class ExpiredArchiveLedger {
   private ownPages = 0;
   private computeMs = 0;
 
-  constructor(private readonly options: {
-    file: string;
-    previousFile?: string;
-    ownedLocales: readonly ExpiredLedgerLocale[];
-    builtAt: number;
-    log?: (line: string) => void;
-  }) {
+  /** A shadow check never fails the build: without its file it says so and stays out. */
+  static open(options: ExpiredLedgerOptions): ExpiredArchiveLedger | null {
+    try {
+      return new ExpiredArchiveLedger(options);
+    } catch (error) {
+      (options.warn ?? console.warn)(`::warning::[expired-ledger] not written: ${messageOf(error)}`);
+      return null;
+    }
+  }
+
+  private constructor(private readonly options: ExpiredLedgerOptions) {
+    this.locales = options.ownedLocales.join('+');
     fs.mkdirSync(path.dirname(options.file), { recursive: true });
     this.temp = `${options.file}.${process.pid}.tmp`;
     if (options.previousFile) {
       const startedAt = performance.now();
       try {
-        this.previous = ExpiredLedgerIndex.load(options.previousFile);
+        this.previous = ExpiredLedgerIndex.load(options.previousFile, { locales: this.locales, builtAt: options.builtAt });
       } catch (error) {
         // Without a readable ledger everything is computed, as with none.
-        this.log(`previous ledger ignored: ${error instanceof Error ? error.message : String(error)}`);
+        this.rejected = messageOf(error);
       }
       this.loadMs = performance.now() - startedAt;
     }
     this.fd = fs.openSync(this.temp, 'w');
-    this.write(JSON.stringify({ type: 'header', version: EXPIRED_LEDGER_VERSION, builtAt: options.builtAt }));
+    this.write(JSON.stringify({ type: 'header', version: EXPIRED_LEDGER_VERSION, locales: this.locales, builtAt: options.builtAt }));
   }
 
   private log(line: string): void {
-    (this.options.log ?? console.log)(`[expired-ledger] ${this.options.ownedLocales.join('+')}: ${line}`);
+    (this.options.log ?? console.log)(`[expired-ledger] ${this.locales}: ${line}`);
+  }
+
+  private warn(line: string): void {
+    (this.options.warn ?? console.warn)(`::warning::[expired-ledger] ${this.locales}: ${line}`);
   }
 
   private write(line: string): void {
+    this.digest.update(line).update('\n');
+    this.append(line);
+  }
+
+  private append(line: string): void {
     this.buffer.push(line);
     this.buffered += line.length;
     if (this.buffered >= 1024 * 1024) this.flush();
@@ -336,11 +422,19 @@ export class ExpiredArchiveLedger {
   private flush(): void {
     if (this.buffer.length === 0) return;
     const bytes = Buffer.from(`${this.buffer.join('\n')}\n`);
-    let written = 0;
-    while (written < bytes.length) written += fs.writeSync(this.fd, bytes, written);
-    this.bytes += bytes.length;
     this.buffer = [];
     this.buffered = 0;
+    if (this.failure) return;
+    try {
+      for (let written = 0; written < bytes.length;) {
+        const count = fs.writeSync(this.fd, bytes, written);
+        if (count === 0) throw new Error('the disk took no bytes');
+        written += count;
+      }
+      this.bytes += bytes.length;
+    } catch (error) {
+      this.failure = messageOf(error);
+    }
   }
 
   /**
@@ -361,8 +455,8 @@ export class ExpiredArchiveLedger {
       slug: input.slug,
       scope: input.pathScoped ? expiredLedgerDigest(named) : '',
       record: input.record,
-      routes: expiredLedgerDigest(named).slice(0, 8),
-      orphan: input.orphan === undefined ? '' : expiredLedgerDigest(JSON.stringify(input.orphan)).slice(0, 8),
+      routes: expiredLedgerDigest(named),
+      orphan: input.orphan === undefined ? '' : expiredLedgerDigest(JSON.stringify(input.orphan)),
       named: input.named,
       status: [0, 0, 0, 0],
       redirects: [0, 0, 0, 0],
@@ -373,8 +467,9 @@ export class ExpiredArchiveLedger {
       startedAt: 0,
     };
     if (this.previous) {
-      task.row = this.previous.take(task.slug, task.scope);
-      const reason = this.recomputeReason(this.previous, task, input);
+      const found = this.previous.take(task.slug, task.scope);
+      if (typeof found === 'number') task.row = found;
+      const reason = typeof found === 'number' ? this.recomputeReason(this.previous, task, input) : found;
       if (reason) this.recomputed[reason]++;
       else task.reusable = true;
     }
@@ -387,7 +482,6 @@ export class ExpiredArchiveLedger {
     task: ExpiredLedgerTask,
     now: Pick<Parameters<ExpiredArchiveLedger['begin']>[0], 'isActiveSlug' | 'isTaken'>,
   ): RecomputeReason | null {
-    if (task.row === -1) return 'new';
     const changed = previous.changedInput(task.row, task.record, task.routes, task.orphan);
     if (changed) return changed;
     // Indexable pages feed the sitemap, the archive index and the title
@@ -431,7 +525,8 @@ export class ExpiredArchiveLedger {
     ];
     const line = JSON.stringify(common);
     this.common.update(line);
-    this.write(`[${line},[${task.sitemap},${task.archive}]]`);
+    const leg: [number, number] = [task.sitemap, task.archive];
+    this.write(`[${line},${JSON.stringify(leg)}]`);
     this.rows++;
     const ownPages = EXPIRED_LEDGER_LOCALES.filter((locale, index) => (
       task.status[index] === EXPIRED_LEDGER_STATUS.won && this.options.ownedLocales.includes(locale))).length;
@@ -441,7 +536,7 @@ export class ExpiredArchiveLedger {
     this.reusable++;
     this.reusableMs += elapsed;
     this.reusablePages += ownPages;
-    const differences = this.previous.differences(task.row, common);
+    const differences = this.previous.differences(task.row, common, leg);
     if (differences.length > 0) this.wrongTasks++;
     for (const category of differences) {
       const entry = this.wrong.get(category) ?? { count: 0, examples: [] };
@@ -451,18 +546,53 @@ export class ExpiredArchiveLedger {
     }
   }
 
+  /** Never throws: a ledger that could not be written is only reported. */
   close(): void {
-    this.write(JSON.stringify({ type: 'footer', rows: this.rows, builtAt: this.options.builtAt }));
+    const common = this.common.digest('hex');
+    this.append(JSON.stringify({ type: 'footer', rows: this.rows, common, digest: this.digest.digest('hex') }));
     this.flush();
-    fs.closeSync(this.fd);
-    fs.renameSync(this.temp, this.options.file);
-    this.log(`rows=${this.rows} bytes=${this.bytes} own_pages=${this.ownPages} compute_s=${(this.computeMs / 1000).toFixed(1)} common=${this.common.digest('hex')}`);
+    try {
+      fs.closeSync(this.fd);
+      if (this.failure) fs.rmSync(this.temp, { force: true });
+      else fs.renameSync(this.temp, this.options.file);
+    } catch (error) {
+      this.failure ||= messageOf(error);
+    }
+    if (this.failure) this.warn(`not written: ${this.failure}`);
+    else this.log(`rows=${this.rows} bytes=${this.bytes} own_pages=${this.ownPages} compute_s=${(this.computeMs / 1000).toFixed(1)} common=${common}`);
+    if (this.options.previousFile) this.reportComparison();
+  }
+
+  private reportComparison(): void {
     const { previous } = this;
-    if (!previous) return;
-    this.log(`previous rows=${previous.rows} age_h=${((this.options.builtAt - previous.builtAt) / 3_600_000).toFixed(1)} load_ms=${Math.round(this.loadMs)} gone=${previous.unseen}`);
-    this.log(`reusable=${this.reusable} own_pages=${this.reusablePages} compute_s=${(this.reusableMs / 1000).toFixed(1)}`
-      + ` recomputed: ${RECOMPUTE_REASONS.map((reason) => `${reason}=${this.recomputed[reason]}`).join(' ')}`);
-    this.log(`wrong among reusable=${this.wrongTasks}: ${[...this.wrong].sort((left, right) => right[1].count - left[1].count)
-      .map(([category, { count, examples }]) => `${category}=${count} (${examples.join(', ')})`).join(' ') || 'none'}`);
+    const matched = previous?.matched ?? 0;
+    const status = this.rejected ? 'rejected' : this.failure ? 'failed' : this.reusable === 0 ? 'empty' : 'compared';
+    const comparison: ExpiredLedgerComparison = {
+      status,
+      ...(this.rejected || this.failure ? { reason: this.rejected || this.failure } : {}),
+      previousRows: previous?.rows ?? 0,
+      matched,
+      checked: this.reusable,
+      wrong: this.wrongTasks,
+      wrongByCategory: Object.fromEntries([...this.wrong].map(([category, { count }]) => [category, count])),
+      contentCompared: false,
+    };
+    if (previous) {
+      this.log(`previous rows=${previous.rows} matched=${matched} gone=${previous.unseen} duplicate-keys=${previous.duplicates}`
+        + ` age_h=${((this.options.builtAt - previous.builtAt) / 3_600_000).toFixed(1)} load_ms=${Math.round(this.loadMs)}`);
+      this.log(`reusable=${this.reusable} own_pages=${this.reusablePages} compute_s=${(this.reusableMs / 1000).toFixed(1)}`
+        + ` recomputed: ${RECOMPUTE_REASONS.map((reason) => `${reason}=${this.recomputed[reason]}`).join(' ')}`);
+    }
+    const categories = [...this.wrong].sort((left, right) => right[1].count - left[1].count)
+      .map(([category, { count, examples }]) => `${category}=${count} (${examples.join(', ')})`).join(' ');
+    const outcome = `comparison=${status} checked=${this.reusable} wrong=${this.wrongTasks} page-text=not-compared`
+      + `${comparison.reason ? ` reason: ${comparison.reason}` : ''}${categories ? ` ${categories}` : ''}`;
+    if (status === 'compared' && this.wrongTasks === 0) this.log(outcome);
+    else this.warn(outcome);
+    try {
+      fs.writeFileSync(expiredLedgerComparisonFile(this.options.file), `${JSON.stringify(comparison)}\n`);
+    } catch (error) {
+      this.warn(`comparison file not written: ${messageOf(error)}`);
+    }
   }
 }
