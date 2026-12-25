@@ -307,6 +307,34 @@ describe('strip by rename (SECTION_STRIP_MOVE_MIN_FREE_GIB)', () => {
     expect(fs.existsSync(path.join(f.runnerTemp, 'stripped-subtrees-it'))).toBe(false);
   });
 
+  it('reuses the count the push saved, and walks the subtree when that count is unusable', () => {
+    const PATH_BODY = dfOutput('/dev/root', 40 * GIB);
+    const run = (saved: string | null, pushed = true) => {
+      const f = makeFixture();
+      const workspace = path.join(f.tmp, 'runner-workspace');
+      fs.mkdirSync(workspace);
+      const sub = `en/${(SLUGS.ticino as Record<string, string>).en}`;
+      fs.mkdirSync(path.join(f.distDir, sub), { recursive: true });
+      for (const n of ['a', 'b', 'c']) fs.writeFileSync(path.join(f.distDir, sub, `${n}.html`), 'x');
+      if (pushed) fs.writeFileSync(path.join(f.runnerTemp, 'shard-ok-ticino-en'), '');
+      if (saved !== null) fs.writeFileSync(path.join(f.runnerTemp, 'shard-srcn-ticino-en'), saved);
+      runBash('bash scripts/lib/strip-section-subtree.sh ticino en "$TARGET"', {
+        ...liveEnv(f.runnerTemp),
+        TARGET: f.distDir,
+        PATH: fakeDf(f.tmp, PATH_BODY),
+        RUNNER_WORKSPACE: workspace,
+        SECTION_STRIP_MOVE_MIN_FREE_GIB: '40',
+      });
+      expect(fs.existsSync(path.join(f.distDir, sub))).toBe(false);
+      return fs.readFileSync(path.join(f.runnerTemp, 'shard-stripped-en'), 'utf8');
+    };
+    expect(run('7')).toBe('7');
+    expect(run(null)).toBe('3');
+    expect(run('')).toBe('3');
+    expect(run('0')).toBe('3');
+    expect(run('7', false)).toBe('3');
+  });
+
   it('deletes as before when space is short, unreadable or on another filesystem', () => {
     expect(strip(dfOutput('/dev/root', 40 * GIB - 1)).moved).toBe(0);
     expect(strip('exit 1').moved).toBe(0);

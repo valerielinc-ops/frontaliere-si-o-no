@@ -125,7 +125,15 @@ if [[ "$move_min_gib" =~ ^[1-9][0-9]*$ ]] && [ -d "${RUNNER_WORKSPACE:-}" ]; the
   read -r moved_fs avail_kb < <(df -Pk "$moved_root" 2>/dev/null | awk 'NR == 2 { print $1, $4 }') || true
   if [ -n "$dist_fs" ] && [ "$dist_fs" = "${moved_fs:-}" ] && [ ! -e "$moved_root/$section" ] \
     && [[ "${avail_kb:-}" =~ ^[0-9]+$ ]] && [ "$avail_kb" -ge $((move_min_gib * 1048576)) ]; then
-    n_moved="$(find "${dist_dir:?}/$sub" -type f 2>/dev/null | wc -l | tr -d ' ')"
+    # push-section-shard.sh already counted this same subtree right after
+    # staging it; walk it again only when that count is missing.
+    n_moved=''
+    if [ "$push_failed" = 0 ]; then
+      n_moved="$(cat "${RUNNER_TEMP:-/tmp}/shard-srcn-$section-$loc" 2>/dev/null || true)"
+    fi
+    if [[ ! "$n_moved" =~ ^[1-9][0-9]*$ ]]; then
+      n_moved="$(find "${dist_dir:?}/$sub" -type f 2>/dev/null | wc -l | tr -d ' ')"
+    fi
     if [[ "$n_moved" =~ ^[0-9]+$ ]] && mv "${dist_dir:?}/$sub" "$moved_root/$section" 2>/dev/null; then
       n_stripped="$n_moved"
       echo "[strip] $sub renamed out of dist ($((avail_kb / 1048576)) GiB free)"
