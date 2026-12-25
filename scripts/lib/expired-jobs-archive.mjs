@@ -22,6 +22,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { writeJsonAtomic } from './atomic-write-json.mjs';
 import { compareExpiredAt } from './compare-expired-at.mjs';
+import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import {
   addPreviousSlugForLocale,
   appendSlugDisambiguator,
@@ -1061,13 +1062,19 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
       ? owners.find((owner) => entry.id && owner.id === entry.id)
       : owners.find((owner) => jobDetailRouteClaimsOverlap(routeClaims(owner), incomingClaims)) || owners[0];
     if (!record) return null;
+    // A legacy record without an id takes the one of the posting it stands for.
+    const adoptId = () => {
+      if (record.id || !entry.id) return false;
+      record.id = entry.id;
+      return true;
+    };
     const held = localeRouteKeys(record, { expired: true });
     const incoming = localeRouteKeys(entry, { expired: true });
     const unserved = [...incoming].filter((routeKey) => {
       if (held.has(routeKey) || activeRouteKeys.has(routeKey)) return false;
       return (routeHolders.get(routeKey) || 0) === 0; // else another record holds it (not this one: `held` is checked above)
     });
-    if (unserved.length === 0) return { record, changed: false };
+    if (unserved.length === 0) return { record, changed: adoptId() };
     // Merge on a copy first: a route the record cannot represent must not be
     // dropped with the payload, so the caller keeps `entry` instead. Only the
     // two fields the merge writes are copied and adopted: every other field
@@ -1120,6 +1127,7 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
         else delete record[field];
       }
     });
+    adoptId();
     return { record, changed: true };
   };
 
@@ -1403,6 +1411,43 @@ function carryRemovedRoutesOntoLiveTwin(active, removed, source) {
   }
 }
 
+/**
+ * A published ad is not also expired: the archived records holding its id or
+ * one of its current addresses hand their routes to it and leave the archive.
+ * `publishedJobs` are changed in place; call `commit()` only after the active
+ * slice is written, so an interrupted run leaves the duplicate for the next one
+ * and never loses an address.
+ *
+ * @returns {{released: number, commit: () => void}}
+ */
+export function releasePublishedFromArchive(publishedJobs, crawlerKey, opts = {}) {
+  const dir = opts.dir || DEFAULT_EXPIRED_SLICES_DIR;
+  const shards = readExpiredSliceShards(crawlerKey, { dir });
+  const rows = shards.flatMap((shard) => shard.rows);
+  const addresses = (job) => Object.entries(job?.slugByLocale || {}).map(([locale, slug]) => `${locale}:${slug}`);
+  const released = new Set();
+  for (const job of publishedJobs) {
+    const own = new Set(addresses(job));
+    for (const record of rows) {
+      if (released.has(record)) continue;
+      if (!(record.id && record.id === job.id) && !addresses(record).some((key) => own.has(key))) continue;
+      // A legacy record has no canton, and without one its routes are unknown:
+      // the town it names gives it, as at build time.
+      const placed = record.canton ? record : { ...record, canton: inferSwissTargetCanton(record.location) || undefined };
+      if (carryRemovedRoutesOntoLiveTwin(job, placed, `release-published-from-archive/${crawlerKey}`)) {
+        released.add(record);
+      }
+    }
+  }
+  return {
+    released: released.size,
+    commit: () => {
+      if (released.size === 0) return;
+      writeExpiredSliceRows(crawlerKey, rows.filter((record) => !released.has(record)), { dir, existing: shards });
+    },
+  };
+}
+
 export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
   if (!crawlerKey) return 0;
   if (!Array.isArray(removedJobs)) return 0;
@@ -1522,6 +1567,8 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
           // payload whose history could not carry those routes.
           continue;
         }
+        const adoptsId = !entry.id && Boolean(prev.id);
+        if (adoptsId) entry.id = prev.id;
         const previousMetadata = firstSeenMetadata(prev);
         const previousKey = archiveRouteOwnerKey(prev);
         identityIndex.remove(prev); // the replaced record no longer owns its identities or routes
@@ -1536,6 +1583,10 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
           || previousMetadata !== firstSeenMetadata(entry)
           || metadataChanged;
       } else {
+        if (!prev.id && entry.id) {
+          prev.id = entry.id;
+          metadataChanged = true;
+        }
         metadataChanged = update(prev, () => {
           const routeEvidenceMerged = mergeExpiredRouteEvidence(
             prev,

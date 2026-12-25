@@ -48,6 +48,17 @@ async function readPage(url, urlPolicy, fetchImpl) {
   return result;
 }
 
+// The canton of Zug writes its Rotkreuz campus «Risch-Rotkreuz»
+// (municipality-village): taken only when every part is a locality of the same
+// single canton.
+function localityCantons(locality) {
+  const lookup = (name) => swissMunicipalityCantons(name, { includeOfficialLocalities: true });
+  const whole = lookup(locality);
+  if (whole.length || !locality.includes('-')) return whole;
+  const parts = locality.split('-').map(lookup);
+  return parts.every((part) => part.length === 1 && part[0] === parts[0][0]) ? parts[0] : [];
+}
+
 async function parseVacancy({ id, url, text, tenant, companyKey, urlPolicy, fetchImpl, crawledAt }) {
   const { company, canton, detailOrigin, detailPath } = tenant;
   const detail = await readPage(url, urlPolicy, fetchImpl).catch((error) => {
@@ -74,7 +85,7 @@ async function parseVacancy({ id, url, text, tenant, companyKey, urlPolicy, fetc
       continue;
     }
     const locality = (source.addressLocality || source.location || '').trim();
-    const matches = swissMunicipalityCantons(locality, { includeOfficialLocalities: true });
+    const matches = localityCantons(locality);
     if (matches.length !== 1) continue;
     const resolved = resolveVacancyCanton(locality, { fallbackCanton: null });
     const declaredCanton = normalizeSwissCantonCode(source.addressRegion);

@@ -52,6 +52,22 @@ export function clearRefreshAttempt(cache, key) {
 }
 
 /**
+ * Drop the counts no current slot can read: the ad is gone, or its source or
+ * stored text changed. `liveKeys` must cover every slot of the whole corpus.
+ *
+ * @returns {number} how many counts were dropped
+ */
+export function pruneRefreshAttempts(cache, liveKeys) {
+  let dropped = 0;
+  for (const key of Object.keys(cache?.attempts || {})) {
+    if (liveKeys.has(key)) continue;
+    delete cache.attempts[key];
+    dropped += 1;
+  }
+  return dropped;
+}
+
+/**
  * The refresh requests of one worker run that failed on their own text.
  *
  * @param {object} run

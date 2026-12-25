@@ -24,6 +24,7 @@ import {
   fetchEfgRequisitions,
 } from '../scripts/update-efg-jobs.mjs';
 import {
+  splitClosedJyskJobs,
   assertJyskAdapterParity,
   buildJyskCrawlerEnv,
   ensureAdapterSeedUrls as ensureJysk,
@@ -304,6 +305,41 @@ describe('EFG Oracle discovery invariants', () => {
 });
 
 describe('JYSK SSR discovery invariants', () => {
+  it('reads every page of the listing', async () => {
+    const marker = '<title>Switzerland (German) | JYSK Open Positions</title>';
+    const requested: string[] = [];
+    const paged = async (input: string | URL) => {
+      const page = Number(new URL(String(input)).searchParams.get('page') || 0);
+      requested.push(String(input));
+      return new Response(`${marker}<a href="/offene-stellen/verkauf-${page}">job</a>${page < 2 ? '<li class="pager__item pager__item--next"></li>' : ''}`);
+    };
+    await expect(fetchJyskJobUrls({ fetchImpl: paged, timeoutMs: 1000 })).resolves.toMatchObject({
+      urls: [0, 1, 2].map((page) => `https://jobs.de.jysk.ch/offene-stellen/verkauf-${page}`),
+    });
+    expect(requested).toHaveLength(3);
+  });
+
+  it('retires an unlisted ad only when its own page proves it closed', async () => {
+    const jobs = ['listed', 'gone', 'open', 'blocked', 'after'].map((name) => ({ url: `https://jobs.de.jysk.ch/offene-stellen/${name}` }));
+    const states: Record<string, { state: string; reason: string }> = {
+      gone: { state: 'closed', reason: 'http-404' },
+      open: { state: 'open', reason: 'job-posting' },
+      blocked: { state: 'unknown', reason: 'blocked-429' },
+    };
+    const read: string[] = [];
+    const { kept, closed } = await splitClosedJyskJobs(jobs, [jobs[0].url], {
+      wait: async () => {},
+      probe: async (job: { url: string }) => {
+        const name = job.url.split('/').pop()!;
+        read.push(name);
+        return states[name];
+      },
+    });
+    expect(closed).toEqual([jobs[1]]);
+    expect(kept).toEqual([jobs[0], jobs[2], jobs[3], jobs[4]]);
+    expect(read).toEqual(['gone', 'open', 'blocked']);
+  });
+
   it('routes detail-page fetches through the host-scoped clean egress by default', () => {
     expect(buildJyskCrawlerEnv({}).JOBS_CRAWLER_FETCH_PROXY).toBe('jobs.de.jysk.ch');
     expect(buildJyskCrawlerEnv({ JOBS_CRAWLER_FETCH_PROXY: 'custom.example' }).JOBS_CRAWLER_FETCH_PROXY)

@@ -64,6 +64,7 @@ import { languageRefreshSlots } from './lib/translation-language-refresh.mjs';
 import {
   REFRESH_TEXT_REJECTIONS,
   clearRefreshAttempt,
+  pruneRefreshAttempts,
   recordRefreshAttempt,
   refreshAttemptState,
   refreshWorkerFailures,
@@ -709,13 +710,32 @@ const LANGUAGE_REFRESH_MAX_SLOTS = Number(process.env.LOCAL_MT_LANGUAGE_REFRESH_
  * The requests of the language refresh, most read jobs first, registered in
  * `targets`. A slot the main queue already holds is not asked twice.
  */
-export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets, negativeCache, now, nextId = 0 }) {
+export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets, negativeCache, now, nextId = 0, allSlicesSeen = false }) {
   const taken = new Set([...targets.values()]
     .map((target) => `${target.file}#${target.jobIdx}#${target.locale}#${target.field}`));
   const byJob = new Map(candidates.map((candidate) => [candidate.job, candidate]));
   const ordered = maxSlots > 0
     ? orderMopupJobsByTraffic(candidates.map((candidate) => candidate.job), popularity, candidates.length).selected
     : [];
+  const slotKey = (job, { locale, field, sourceLang }) => {
+    const view = { ...job, sourceLang };
+    const source = mopupSourceText(view, field, MIN_DESC_CHARS);
+    const negativeCacheKey = negativeMopupCacheKey({
+      text: prepareArgosRequestText(source, sourceLang, field),
+      from: sourceLang,
+      to: locale,
+      field,
+      existing: String(job.descriptionByLocale?.[locale] || '').trim(),
+    });
+    return { view, source, negativeCacheKey };
+  };
+  // A count that matches no slot belongs to nothing any more, but only when
+  // `candidates` covers every slice: a slice left unread keeps its counts.
+  const pruned = allSlicesSeen && negativeCache?.attempts
+    ? pruneRefreshAttempts(negativeCache, new Set(candidates.flatMap(
+      ({ job, slots }) => slots.map((slot) => slotKey(job, slot).negativeCacheKey),
+    )))
+    : 0;
   const requests = [];
   const jobs = [];
   let id = nextId;
@@ -726,15 +746,7 @@ export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets
     const { file, jobIdx, slots } = byJob.get(job);
     for (const { locale, field, sourceLang } of slots) {
       if (taken.has(`${file}#${jobIdx}#${locale}#${field}`)) continue;
-      const view = { ...job, sourceLang };
-      const source = mopupSourceText(view, field, MIN_DESC_CHARS);
-      const negativeCacheKey = negativeMopupCacheKey({
-        text: prepareArgosRequestText(source, sourceLang, field),
-        from: sourceLang,
-        to: locale,
-        field,
-        existing: String(job.descriptionByLocale?.[locale] || '').trim(),
-      });
+      const { view, source, negativeCacheKey } = slotKey(job, { locale, field, sourceLang });
       const attempts = refreshAttemptState(negativeCache, negativeCacheKey, now);
       if (attempts === 'exhausted') { exhausted += 1; continue; }
       if (attempts === 'waiting') { waiting += 1; continue; }
@@ -753,7 +765,7 @@ export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets
       jobs.push({ file, jobIdx });
     }
   }
-  return { requests, jobs, deferred, waiting, exhausted };
+  return { requests, jobs, deferred, waiting, exhausted, pruned };
 }
 
 /**
@@ -1696,6 +1708,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   let scannedJobs = 0;
   let unsupportedSourceFallbacks = 0;
   const refreshCandidates = []; // published bodies in the wrong language
+  let unreadSlices = 0;
   // Misura la copertura della coorte <24h nella scansione che stiamo gia'
   // facendo — la corsia freschezza ordina `candidates`, non la coda pending
   // (issue #7362). Stesso `now` per tutta la passata, cosi' la finestra non
@@ -1705,7 +1718,10 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   for (const file of sliceFiles) {
     const filePath = path.join(BY_CRAWLER_DIR, file);
     const data = readJson(filePath);
-    if (!data || !Array.isArray(data.jobs)) continue;
+    if (!data || !Array.isArray(data.jobs)) {
+      unreadSlices += 1;
+      continue;
+    }
 
     // Argos has no Romansh model and the Codex title lane historically only
     // admitted non-empty slots. Apply only the reviewed source-title mappings
@@ -1868,8 +1884,10 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     negativeCache,
     now: negativeCacheNow,
     nextId,
+    allSlicesSeen: unreadSlices === 0,
   });
   requests.push(...refresh.requests);
+  if (refresh.pruned > 0) negativeCacheChanged = true;
   for (const { file, jobIdx } of refresh.jobs) {
     const key = `${file}#${jobIdx}`;
     if (!jobSeen.has(key)) { jobSeen.add(key); jobsInScope.push({ file, jobIdx }); }

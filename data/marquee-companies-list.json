@@ -1,9 +1,9 @@
 {
   "_source": "hand-curated public-knowledge list (replaces LinkedIn for autonomous run)",
   "_curatedAt": "2026-05-10",
-  "_count": 118,
-  "_alreadyCrawled": 50,
-  "_candidates": 69,
+  "_count": 117,
+  "_alreadyCrawled": 51,
+  "_candidates": 66,
   "_note": "Re-run this script anytime to refresh `alreadyCrawled` flags from COMPANY_HQ.",
   "companies": [
     {
@@ -15,22 +15,6 @@
       "size_bucket": "XL",
       "ats_hint": "Workday",
       "alreadyCrawled": true
-    },
-    {
-      "name": "Credit Suisse (UBS Group AG)",
-      "slug_suggestion": "credit-suisse",
-      "hq_canton": "ZH",
-      "hq_city": "Zurich",
-      "sector": "banking",
-      "size_bucket": "XL",
-      "ats_hint": "Workday",
-      "alreadyCrawled": false,
-      "ats_hint_confidence": 0.5,
-      "ats_hint_evidence": [
-        "page has detectable job-listing structure (custom ATS)"
-      ],
-      "ats_hint_career_url": "https://www.ubs.com/global/en/careers.html",
-      "ats_hint_detected_at": "2026-05-10T11:38:44.744Z"
     },
     {
       "name": "Raiffeisen Schweiz",

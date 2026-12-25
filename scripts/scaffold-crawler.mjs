@@ -10,7 +10,7 @@
  *   node scripts/scaffold-crawler.mjs my-company
  *   node scripts/scaffold-crawler.mjs my-company --name "My Company SA" --domain mycompany.ch --lang de --ats workday
  *   node scripts/scaffold-crawler.mjs roche --ats workday --url "https://roche.wd3.myworkdayjobs.com/roche"
- *   node scripts/scaffold-crawler.mjs --marquee credit-suisse        # auto-pull name/canton/ats from marquee list
+ *   node scripts/scaffold-crawler.mjs --marquee <slug>        # auto-pull name/canton/ats from marquee list
  *
  * Options:
  *   --name        Company display name (default: Title Case of key)
@@ -77,7 +77,7 @@ Options:
 Examples:
   node scripts/scaffold-crawler.mjs hes-so-valais --name "HES-SO Valais" --domain hes-so.ch --lang fr --url "https://www.hes-so.ch/careers"
   node scripts/scaffold-crawler.mjs roche --ats workday --url "https://roche.wd3.myworkdayjobs.com/roche"
-  node scripts/scaffold-crawler.mjs --marquee credit-suisse
+  node scripts/scaffold-crawler.mjs --marquee <slug>
 `);
   process.exit(0);
 }
@@ -105,7 +105,7 @@ function getOption(flag, defaultValue = '') {
  * Saves typing on `--name`, `--domain`, `--ats`, and `--url` for the
  * curated 119-company marquee list.
  *
- * @param {string} slug Lower-case slug (e.g. `'credit-suisse'`).
+ * @param {string} slug Lower-case slug (e.g. `'eth-zurich'`).
  * @returns {object|null} Marquee record or null when missing/unreadable.
  */
 function loadMarqueeEntry(slug) {
