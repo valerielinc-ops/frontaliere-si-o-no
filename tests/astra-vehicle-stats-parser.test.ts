@@ -10,6 +10,7 @@ import {
   SWISS_CANTON_CODES,
 } from "../scripts/lib/astra-vehicle-stats-parser.mjs";
 import {
+  astraDate,
   astraWeekNumber,
   astraWeeklyIncrease,
 } from "../services/astraVehiclePeriods";
@@ -145,8 +146,30 @@ describe("ASTRA year-to-date totals", () => {
     expect(astraWeekNumber("2026-W02")).toBe(2);
   });
 
+  it("takes week 1 as its own total", () => {
+    expect(astraWeeklyIncrease(history, "2026-W01", "ticinoTotal")).toBe(300);
+  });
+
+  it("does not count a previous report without a total as zero", () => {
+    for (const ticinoTotal of [0, -1]) {
+      const points = [
+        { period: "2026-W10", ticinoTotal },
+        { period: "2026-W11", ticinoTotal: 5000 },
+      ];
+      expect(astraWeeklyIncrease(points, "2026-W11", "ticinoTotal")).toBeNull();
+    }
+  });
+
+  it("reads only real ASTRA dates", () => {
+    expect(astraDate("15.12.2026")?.toISOString()).toBe(
+      "2026-12-15T00:00:00.000Z",
+    );
+    for (const value of ["31.02.2026", "2026-12", "", null, undefined]) {
+      expect(astraDate(value)).toBeNull();
+    }
+  });
+
   it("gives no weekly value without the previous report of the same year", () => {
-    expect(astraWeeklyIncrease(history, "2026-W01", "ticinoTotal")).toBeNull();
     expect(astraWeeklyIncrease(history, "2026-W04", "ticinoTotal")).toBeNull();
     expect(astraWeeklyIncrease(history, "2026-W06", "ticinoTotal")).toBeNull();
     expect(astraWeekNumber("2026-09")).toBeNull();
@@ -154,5 +177,31 @@ describe("ASTRA year-to-date totals", () => {
 
   it("gives no weekly value when the total was revised down", () => {
     expect(astraWeeklyIncrease(history, "2026-W05", "ticinoTotal")).toBeNull();
+  });
+});
+
+describe("ASTRA workbook text cells", () => {
+  it("reads a header with a missing cell and strings split in several runs", async () => {
+    const runs = (ref: string, ...parts: string[]) =>
+      `<c r="${ref}" t="inlineStr"><is>${parts.map((part) => `<r><t>${part}</t></r>`).join("")}</is></c>`;
+    // Column B has no <c> at all in the header row.
+    const rows = [
+      `<row r="1">${runs("A1", "Anzahl ", "Fahrzeuge")}${runs("C1", "Erstinverkehrsetzung_", "Kanton")}${runs("D1", "Treibstoff")}</row>`,
+      `<row r="2"><c r="A2"><v>2</v></c>${runs("C2", "T", "I")}<c r="D2" t="s"><v>0</v></c></row>`,
+    ].join("");
+    const zip = new AdmZip();
+    zip.addFile(
+      "xl/sharedStrings.xml",
+      Buffer.from("<sst><si><r><t>Elek</t></r><r><t>trisch</t></r></si></sst>"),
+    );
+    zip.addFile(
+      "xl/worksheets/sheet10.xml",
+      Buffer.from(`<worksheet><sheetData>${rows}</sheetData></worksheet>`),
+    );
+
+    const result = await aggregateWeeklyXlsx(zip.toBuffer());
+
+    expect(result.byCanton.TI.total).toBe(2);
+    expect(result.byCanton.TI.electric).toBe(2);
   });
 });

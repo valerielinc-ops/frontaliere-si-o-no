@@ -20,6 +20,7 @@ import {
   type VehicleMetrics,
 } from "@/services/astraVehicleStatsService";
 import {
+  astraDate,
   astraWeekNumber,
   astraWeeklyIncrease,
 } from "@/services/astraVehiclePeriods";
@@ -111,6 +112,20 @@ function FuelMix({
   );
 }
 
+/** Year-to-date caption of the monthly flows, with the date NEUZU runs to. */
+function monthlyFlowDetail(
+  data: AstraVehicleStatsData,
+  locale: string,
+  t: Translate,
+): string {
+  const end = astraDate(data.datasets?.neuzu?.periodEnd);
+  return end
+    ? t("stats.vehicleYtdThroughDate", {
+        date: end.toLocaleDateString(locale, { timeZone: "UTC" }),
+      })
+    : t("stats.vehicleNewDetail");
+}
+
 function sortCantonRows(
   rows: MonthlyCantonVehicleMetrics[],
 ): MonthlyCantonVehicleMetrics[] {
@@ -132,9 +147,6 @@ function SwitzerlandPanel({
   t: Translate;
 }) {
   const monthly = data.monthly.latest;
-  const yearToDateDetail = t("stats.vehicleNewDetail", {
-    period: monthly.period,
-  });
   const rows = useMemo(
     () => sortCantonRows(monthly.byCanton),
     [monthly.byCanton],
@@ -168,7 +180,7 @@ function SwitzerlandPanel({
         <MetricCard
           label={t("stats.vehicleNew")}
           value={formatNumber(monthly.national.newRegistrations.total, locale)}
-          detail={yearToDateDetail}
+          detail={monthlyFlowDetail(data, locale, t)}
           icon={<CalendarDays className="h-4 w-4 text-success" />}
         />
         <MetricCard
@@ -327,7 +339,7 @@ function TicinoPanel({
         <MetricCard
           label={t("stats.vehicleTicinoNew")}
           value={formatNumber(ticino.newRegistrations.total, locale)}
-          detail={t("stats.vehicleNewDetail", { period: monthly.period })}
+          detail={monthlyFlowDetail(data, locale, t)}
           icon={<CarFront className="h-4 w-4 text-success" />}
         />
         <MetricCard

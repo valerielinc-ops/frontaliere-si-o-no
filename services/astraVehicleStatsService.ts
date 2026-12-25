@@ -90,6 +90,11 @@ export interface MonthlyVehicleHistoryPoint {
 export interface AstraVehicleStatsData {
   schemaVersion: number;
   generatedAt: string;
+  /**
+   * Aggregates the worker keeps in the same document for reuse. Only the end
+   * of the NEUZU period is read here (`dd.mm.yyyy`).
+   */
+  datasets?: { neuzu?: { periodEnd?: string | null } };
   lastUpdated: string;
   daily: {
     dataAsOf: string | null;

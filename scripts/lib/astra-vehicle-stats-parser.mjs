@@ -103,8 +103,10 @@ function parseNumber(value) {
 }
 
 function findColumn(headers, aliases) {
+  // Array.from, not map: a header cell that is absent from the XML leaves a
+  // hole, which Map would reject as an entry.
   const normalized = new Map(
-    headers.map((header, index) => [normalizeHeader(header), index]),
+    Array.from(headers, (header, index) => [normalizeHeader(header), index]),
   );
   for (const alias of aliases) {
     const index = normalized.get(normalizeHeader(alias));
@@ -431,16 +433,18 @@ function columnIndexFromReference(reference) {
   return Math.max(0, index - 1);
 }
 
+// A string with mixed formatting is split over several `<t>` runs.
+function joinTextRuns(xml) {
+  return [...xml.matchAll(/<t(?: [^>]*)?>([\s\S]*?)<\/t>/g)]
+    .map((match) => decodeXmlEntities(match[1]))
+    .join("");
+}
+
 function parseSharedStrings(xml) {
   return String(xml)
     .split("<si>")
     .slice(1)
-    .map((chunk) => {
-      const body = chunk.split("</si>")[0] || "";
-      return [...body.matchAll(/<t(?: [^>]*)?>([\s\S]*?)<\/t>/g)]
-        .map((match) => decodeXmlEntities(match[1]))
-        .join("");
-    });
+    .map((chunk) => joinTextRuns(chunk.split("</si>")[0] || ""));
 }
 
 function parseXmlRow(rowXml, sharedStrings) {
@@ -457,12 +461,10 @@ function parseXmlRow(rowXml, sharedStrings) {
     const reference = xmlAttribute(attributes, "r");
     const type = xmlAttribute(attributes, "t");
     const index = columnIndexFromReference(reference);
-    const inline = body.match(
-      /<is>[\s\S]*?<t(?: [^>]*)?>([\s\S]*?)<\/t>[\s\S]*?<\/is>/,
-    );
+    const inline = body.match(/<is>([\s\S]*?)<\/is>/);
     const valueNode = body.match(/<v>([\s\S]*?)<\/v>/);
     let value = "";
-    if (inline) value = decodeXmlEntities(inline[1]);
+    if (inline) value = joinTextRuns(inline[1]);
     else if (valueNode) value = decodeXmlEntities(valueNode[1]);
     if (type === "s" && value !== "")
       value = sharedStrings[Number(value)] ?? "";
