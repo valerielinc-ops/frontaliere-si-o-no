@@ -459,7 +459,7 @@ jobs:
       # dispatch su 30 misurate hanno una gamba sola, quindi per l'uso reale
       # non cambia niente; un confronto fra varianti diventa sequenziale, che
       # e' il prezzo esplicito di non rubare slot a `tests`.
-      max-parallel: 1
+      max-parallel: 4
       matrix:
         include: ${{ fromJSON(needs.matrix-setup.outputs.matrix) }}
     env:
