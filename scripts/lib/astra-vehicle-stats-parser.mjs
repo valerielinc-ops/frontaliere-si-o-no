@@ -154,20 +154,19 @@ export function canonicalFuel(value, hybridCode = "") {
     .toLowerCase();
 
   if (!fuel.trim()) return "other";
-  if (
-    fuel.includes("plug") ||
-    fuel.includes("ovc-hev") ||
-    fuel.includes("ovc-fchv") ||
-    (fuel.includes("hybrid") &&
-      (fuel.includes("elektr") || fuel.includes("electric"))) ||
-    ((fuel.includes("benzin") ||
-      fuel.includes("petrol") ||
-      fuel.includes("essence") ||
-      fuel.includes("diesel")) &&
-      (fuel.includes("elektr") || fuel.includes("electric")))
-  ) {
+  // `\b` keeps NOVC (not charged from the grid) apart from OVC (plug-in).
+  if (fuel.includes("plug") || /\bovc-(hev|fchv)/.test(fuel)) {
     return "plugInHybrid";
   }
+  const electric = fuel.includes("elektr") || fuel.includes("electric");
+  const combustion = [
+    "hybrid",
+    "benzin",
+    "petrol",
+    "essence",
+    "diesel",
+  ].some((word) => fuel.includes(word));
+  if (electric && combustion) return "hybrid";
   if (
     fuel.includes("elektr") ||
     fuel.includes("electric") ||
@@ -290,6 +289,7 @@ function createAccumulator(headers, dataset) {
   let periodEnd = null;
   let latestYear = null;
   let latestWeek = null;
+  let namesPlugIns = false;
 
   function addRow(row) {
     if (!row || row.every((value) => !normalizeText(value))) return;
@@ -297,8 +297,10 @@ function createAccumulator(headers, dataset) {
       columns.weight >= 0 ? parseNumber(row[columns.weight]) : null;
     const weight =
       explicitWeight !== null && explicitWeight > 0 ? explicitWeight : 1;
+    const fuelName = columns.fuel >= 0 ? normalizeText(row[columns.fuel]) : "";
+    if (/plug-?in/i.test(fuelName)) namesPlugIns = true;
     const fuel = canonicalFuel(
-      columns.fuel >= 0 ? row[columns.fuel] : "",
+      fuelName,
       columns.hybrid >= 0 ? row[columns.hybrid] : "",
     );
     const co2 =
@@ -358,6 +360,16 @@ function createAccumulator(headers, dataset) {
   return {
     addRow,
     finish() {
+      // NEUZU_W names plug-ins in the fuel column ("Benzin / Elektrisch
+      // (Plug-in)"). NEUZU, BEST and GEBR do not, and their Hybridcode is N/A
+      // for mild hybrids and plug-ins alike: there the two cannot be told
+      // apart, so `hybrid` holds every hybrid and `plugInHybrid` stays at zero.
+      if (!namesPlugIns) {
+        for (const bucket of [national, ...byCanton.values()]) {
+          bucket.hybrid += bucket.plugInHybrid;
+          bucket.plugInHybrid = 0;
+        }
+      }
       return {
         dataset,
         sourceRows,

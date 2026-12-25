@@ -652,6 +652,7 @@ const frStats: Record<string, string> = {
  'stats.vehicleFuel.electric': 'Électrique',
  'stats.vehicleFuel.plugInHybrid': 'Hybride rechargeable',
  'stats.vehicleFuel.hybrid': 'Hybride',
+'stats.vehicleFuel.anyHybrid': 'Hybrides (rechargeables comprises)',
  'stats.vehicleFuel.petrol': 'Essence',
  'stats.vehicleFuel.diesel': 'Diesel',
  'stats.vehicleFuel.gas': 'Gaz',

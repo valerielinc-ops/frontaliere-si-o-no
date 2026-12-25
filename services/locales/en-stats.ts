@@ -652,6 +652,7 @@ const enStats: Record<string, string> = {
  'stats.vehicleFuel.electric': 'Electric',
  'stats.vehicleFuel.plugInHybrid': 'Plug-in hybrid',
  'stats.vehicleFuel.hybrid': 'Hybrid',
+'stats.vehicleFuel.anyHybrid': 'Hybrids (incl. plug-in)',
  'stats.vehicleFuel.petrol': 'Petrol',
  'stats.vehicleFuel.diesel': 'Diesel',
  'stats.vehicleFuel.gas': 'Gas',

@@ -12,10 +12,24 @@ import it_ from "../services/locales/it-stats";
 
 const source = vi.hoisted(() => ({
   periodEnd: "15.09.2026" as string | undefined,
+  hybrid: 0,
+  plugInHybrid: 0,
 }));
 
 vi.mock("@/services/astraVehicleStatsService", () => {
-  const metrics = (total: number) => ({ total, electric: 0, fuelMix: [] });
+  const metrics = (total: number) => {
+    const { hybrid, plugInHybrid } = source;
+    return {
+      total,
+      electric: 0,
+      hybrid,
+      plugInHybrid,
+      fuelMix: [
+        { key: "plugInHybrid", count: plugInHybrid, share: 0 },
+        { key: "hybrid", count: hybrid, share: 0 },
+      ],
+    };
+  };
   return {
     ASTRA_SOURCE_LINK: "https://www.astra.admin.ch/",
     fetchAstraVehicleStats: async () => ({
@@ -72,6 +86,41 @@ describe("vehicle observatory year-to-date wording", () => {
   afterEach(() => {
     cleanup();
     source.periodEnd = "15.09.2026";
+    source.hybrid = 0;
+    source.plugInHybrid = 0;
+  });
+
+  // Data saved before the split has every hybrid under `plugInHybrid`; files
+  // that cannot separate them put every hybrid under `hybrid`.
+  it.each(["hybrid", "plugInHybrid"] as const)(
+    "does not call a mixed hybrid total plug-in (%s only)",
+    async (key) => {
+      source[key] = 7;
+      const { view } = await openTicino();
+
+      expect(
+        screen.getAllByText(it_["stats.vehicleFuel.anyHybrid"]).length,
+      ).toBeGreaterThan(0);
+      expect(view.container.textContent).not.toContain(
+        it_["stats.vehicleFuel.plugInHybrid"],
+      );
+    },
+  );
+
+  it("names the two kinds apart when the source separated them", async () => {
+    source.hybrid = 7;
+    source.plugInHybrid = 3;
+    await openTicino();
+
+    expect(
+      screen.getAllByText(it_["stats.vehicleFuel.plugInHybrid"]).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(it_["stats.vehicleFuel.hybrid"]).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.queryByText(it_["stats.vehicleFuel.anyHybrid"]),
+    ).toBeNull();
   });
 
   it("fills every text parameter in both sections", async () => {

@@ -28,10 +28,11 @@ describe("ASTRA vehicle statistics parser", () => {
 
     expect(result.national.total).toBe(3);
     expect(result.national.electric).toBe(1);
-    expect(result.national.plugInHybrid).toBe(1);
+    expect(result.national.hybrid).toBe(1);
+    expect(result.national.plugInHybrid).toBe(0);
     expect(result.byCanton.TI.total).toBe(2);
     expect(result.byCanton.TI.diesel).toBe(1);
-    expect(result.byCanton.ZH.plugInHybrid).toBe(1);
+    expect(result.byCanton.ZH.hybrid).toBe(1);
     expect(result.dataAsOf).toBe("01.09.2026");
   });
 
@@ -61,7 +62,7 @@ describe("ASTRA vehicle statistics parser", () => {
     expect(SWISS_CANTON_CODES).toHaveLength(26);
     expect(normalizeCanton("TI")).toBe("TI");
     expect(normalizeCanton("LI")).toBeNull();
-    expect(canonicalFuel("Diesel / Elektrisch")).toBe("plugInHybrid");
+    expect(canonicalFuel("Diesel / Elektrisch")).toBe("hybrid");
 
     const result = aggregateRows(
       ["Kanton", "Treibstoff", "Anzahl Fahrzeuge"],
@@ -203,5 +204,43 @@ describe("ASTRA workbook text cells", () => {
 
     expect(result.byCanton.TI.total).toBe(2);
     expect(result.byCanton.TI.electric).toBe(2);
+  });
+});
+
+// Fuel and hybrid-code strings as they appear in the ASTRA files.
+describe("ASTRA hybrid classification", () => {
+  const headers = ["Kanton", "Treibstoff", "Hybridcode", "Anzahl Fahrzeuge"];
+
+  it("keeps NOVC apart from OVC", () => {
+    expect(canonicalFuel("Benzin / Elektrisch", "NOVC-HEV")).toBe("hybrid");
+    expect(canonicalFuel("Benzin / Elektrisch", "OVC-HEV")).toBe("plugInHybrid");
+    expect(canonicalFuel("Wasserstoff / Elektrisch", "NOVC-FCHV")).toBe("electric");
+    expect(canonicalFuel("Elektrisch", "N/A")).toBe("electric");
+  });
+
+  it("separates plug-ins when the file names them in the fuel column", () => {
+    const result = aggregateRows(headers, [
+      ["TI", "Benzin / Elektrisch (Plug-in)", "N/A", "3"],
+      ["TI", "Diesel / Elektrisch (Plug-in)", "OVC-HEV", "1"],
+      ["TI", "Benzin / Elektrisch", "N/A", "5"],
+      ["TI", "Diesel / Elektrisch", "NOVC-HEV", "2"],
+    ]);
+
+    expect(result.byCanton.TI.plugInHybrid).toBe(4);
+    expect(result.byCanton.TI.hybrid).toBe(7);
+  });
+
+  it("counts all hybrids together when the file does not name plug-ins", () => {
+    const result = aggregateRows(headers, [
+      ["TI", "Benzin / Elektrisch", "OVC-HEV", "3"],
+      ["TI", "Benzin / Elektrisch", "N/A", "5"],
+      ["TI", "Benzin / Elektrisch", "NOVC-HEV", "2"],
+    ]);
+
+    for (const metrics of [result.national, result.byCanton.TI]) {
+      expect(metrics.hybrid).toBe(10);
+      expect(metrics.plugInHybrid).toBe(0);
+      expect(metrics.total).toBe(10);
+    }
   });
 });

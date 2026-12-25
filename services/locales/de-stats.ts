@@ -652,6 +652,7 @@ const deStats: Record<string, string> = {
  'stats.vehicleFuel.electric': 'Elektrisch',
  'stats.vehicleFuel.plugInHybrid': 'Plug-in-Hybrid',
  'stats.vehicleFuel.hybrid': 'Hybrid',
+'stats.vehicleFuel.anyHybrid': 'Hybride (inkl. Plug-in)',
  'stats.vehicleFuel.petrol': 'Benzin',
  'stats.vehicleFuel.diesel': 'Diesel',
  'stats.vehicleFuel.gas': 'Gas',
