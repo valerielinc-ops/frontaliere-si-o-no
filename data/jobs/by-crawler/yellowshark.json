@@ -3421,7 +3421,7 @@
       "slugByLocale": {
         "it": "tecnico-di-automazione-idraulica-e-automazione-industriale-m-f-100-yellowshark-ag-basel-bs",
         "en": "automation-technician-hydraulics-industrial-automation-m-f-100-yellowshark-ag-basel-bs",
-        "de": "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch",
+        "de": "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch-biibf1",
         "fr": "automaticien-en-hydraulique-et-automatisation-industrielle-h-f-100-yellowshark-ag-basel-bs"
       },
       "company": "yellowshark AG",
@@ -3482,6 +3482,9 @@
         ],
         "fr": [
           "hydraulique-automatique-et-automatisation-industrielle-h-f-100-yellowshark-ag-basel-bs",
+          "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch"
+        ],
+        "de": [
           "automatiker-hydraulik-038-industrielle-automation-m-w-100-basel-bs-yellowshark-ch"
         ]
       },
@@ -68823,7 +68826,6 @@
         ]
       },
       "firstSeenAt": "2026-12-24T09:22:21.765Z",
-      "needsRetranslation": true,
       "salaryMin": 65000,
       "salaryMax": 95000,
       "salarySource": "estimated",
@@ -69417,7 +69419,6 @@
         ]
       },
       "firstSeenAt": "2026-12-24T09:22:21.754Z",
-      "needsRetranslation": true,
       "salaryMin": 89000,
       "salaryMax": 153500,
       "salarySource": "estimated",
@@ -69832,7 +69833,6 @@
         ]
       },
       "firstSeenAt": "2026-12-24T21:23:22.450Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -70017,7 +70017,7 @@
       "slugByLocale": {
         "de": "schreiner-m-w-zurich-zh-yellowshark-ch",
         "it": "falegname-m-f-yellowshark-ag-zurich-zh-9e86b9",
-        "en": "carpenter-m-f-yellowshark-ag-zurich-zh",
+        "en": "carpenter-m-f-yellowshark-ag-zurich-zh-bgtjuz",
         "fr": "menuisier-h-f-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
@@ -70068,14 +70068,16 @@
           "schreiner-m-w-zurich-zh-yellowshark-ch"
         ],
         "en": [
-          "schreiner-m-w-zurich-zh-yellowshark-ch"
+          "schreiner-m-w-zurich-zh-yellowshark-ch",
+          "carpenter-m-f-yellowshark-ag-zurich-zh"
         ],
         "fr": [
           "schreiner-m-w-zurich-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-m-w-zurich-zh-yellowshark-ch"
+        "schreiner-m-w-zurich-zh-yellowshark-ch",
+        "carpenter-m-f-yellowshark-ag-zurich-zh"
       ],
       "salaryMin": 79000,
       "salaryMax": 116000,
@@ -70246,7 +70248,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa069597/",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "softwareentwickler-sps-steuerung-80-100-m-w-st-gallen-sg-yellowshark-ch"
@@ -70567,7 +70568,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 74500,
       "salaryMax": 116000,
       "salarySource": "estimated",
