@@ -558,7 +558,8 @@ export function inferSwissTargetCanton(text = '') {
  */
 export function withoutProseAmbiguousPlaceWords(text = '') {
   return String(text || '')
-    .replace(/(?<![\p{L}])(?:Hoffmann[\s-]+La[\s-]+Roche|Bühler[\s-]+(?:Group|AG)|[Ll]e[\s-]+lieu|[Ll]a[\s-]+roche)(?![\p{L}])/gu, ' · ')
+    // No lookbehind: this module reaches the browser (older WebKit).
+    .replace(/(^|[^\p{L}])(?:Hoffmann[\s-]+La[\s-]+Roche|Bühler[\s-]+(?:Group|AG)|[Ll]e[\s-]+lieu|[Ll]a[\s-]+roche)(?![\p{L}])/gu, '$1 · ')
     .replace(/\S+/g, (chunk, at, whole) => (IDENTIFIER_RE.test(chunk)
       ? chunk
       : chunk.replace(/[\p{L}\p{M}]+/gu, (word, offset) => {
@@ -575,7 +576,7 @@ export function withoutProseAmbiguousPlaceWords(text = '') {
 // Determiner and adverb: capitalised before another word they are no place.
 const SENTENCE_OPENER_TOKENS = new Set(['alle', 'fully']);
 // An article, possessive or participle right before «Rolle»: the role.
-const ROLE_NOUN_LEAD_RE = /(?<![\p{L}])(?:der|die|eine[rn]?|deine[rn]?|ihre[rn]?|diese[rn]?|neue[rn]?|\p{L}+ende[rn]?)[ \t]+$/iu;
+const ROLE_NOUN_LEAD_RE = /(?:^|[^\p{L}])(?:der|die|eine[rn]?|deine[rn]?|ihre[rn]?|diese[rn]?|neue[rn]?|\p{L}+ende[rn]?)[ \t]+$/iu;
 
 export function inferSwissTargetCantonFromProse(text = '') {
   return inferSwissTargetCanton(withoutProseAmbiguousPlaceWords(text));

@@ -697,6 +697,7 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
         publicationByRef?.set(ref, officialAdPublication(payload.html || '', url));
       } catch (err) {
         console.warn(`  ⚠️ Current portal detail failed: ${url} — ${err?.message || err}`);
+        // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
         if (breaker.failed(err)) break;
       }
     }
@@ -765,6 +766,7 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
       breaker.answered();
     } catch (err) {
       console.warn(`  ⚠️ SuccessFactors detail failed: ${pageUrl} — ${err?.message || err}`);
+      // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
       if (breaker.failed(err)) break;
     }
     await new Promise((resolve) => setTimeout(resolve, delayMs));
@@ -873,6 +875,7 @@ async function fetchCurrentOfficialAdTexts(wantedRefs, delayMs, publicationByRef
       }
     } catch (err) {
       console.warn(`  ⚠️ Current official ad page failed: ${pageUrl} — ${err?.message || err}`);
+      // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
       if (breaker.failed(err)) break;
     }
     await new Promise((resolve) => setTimeout(resolve, delayMs));
@@ -1002,6 +1005,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
       }
     } catch (err) {
       console.warn(`  ⚠️ Official ad page failed: ${href} — ${err?.message || err}`);
+      // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
       if (breaker.failed(err)) break;
     }
     await new Promise((r) => setTimeout(r, delayMs));
@@ -1043,6 +1047,7 @@ async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationB
       }
     } catch (err) {
       console.warn(`  ⚠️ Official ad page failed: ${pageUrl} — ${err?.message || err}`);
+      // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
       if (breaker.failed(err)) break;
     }
     await new Promise((r) => setTimeout(r, delayMs));
