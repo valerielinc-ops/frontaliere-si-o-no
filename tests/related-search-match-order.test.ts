@@ -58,6 +58,13 @@ describe('TokenIndex.matchingJobs', () => {
         (job, idx) => accept(job, idx) && (!cantonCodes || cantonCodes.has(job.canton)));
       const found = index.matchingJobs('it', tokens, maxJobs, minScore, accept as never, { cantonCodes, within: role ?? undefined });
       expect(found.map((job) => (job as unknown as Job).id)).toEqual(expected);
+      // A probe may stop early, but its floor holds exactly when the listing's does.
+      const floor = 1 + Math.floor(rand() * 5);
+      if (floor <= maxJobs) {
+        const probed = index.matchingJobs('it', tokens, maxJobs, minScore, accept as never,
+          { cantonCodes, within: role ?? undefined, stopWhenAtLeast: floor });
+        expect(probed.length >= floor).toBe(expected.length >= floor);
+      }
 
       if (expected.some((idx) => lists.some((list) => !list.includes(idx)))) orFilled++;
       if (role) restricted++;
