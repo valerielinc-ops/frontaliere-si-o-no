@@ -10,6 +10,8 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { GSC_DEMAND_MIN_IMPRESSED_PATHS } from '../build-plugins/shared/trafficEvidenceFilter';
+import { EXPIRED_JOB_EDGE_DATASET_PREFIX } from '../scripts/lib/expired-job-edge-dataset.mjs';
 import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
@@ -21,7 +23,7 @@ const ALIASES = 6;
 const description = 'Die Verwaltung sucht eine erfahrene Fachperson für die Sachbearbeitung. Das Team arbeitet eng mit der Personalabteilung zusammen und begleitet die Mitarbeitenden im gesamten Ablauf. Die Aufgaben umfassen die Planung, die Bearbeitung von Anfragen, die administrative Unterstützung und die Zusammenarbeit mit verschiedenen internen Stellen.';
 
 /** An archived Bern posting whose aliases sort between those of the others. */
-function archivedRow(name: string) {
+function archivedRow(name: string, expiredAt = daysAgo(10)) {
   const byLocale = <T>(value: (locale: Locale) => T) => Object.fromEntries(LOCALES.map((locale) => [locale, value(locale)]));
   const title = `Sachbearbeitung ${name}`;
   const slugByLocale = byLocale((locale) => `${locale}-sachbearbeitung-${name}-bern`);
@@ -33,7 +35,7 @@ function archivedRow(name: string) {
     location: 'Bern', canton: 'BE', addressLocality: 'Bern', postalCode: '3011',
     description: `${description} ${name}`, descriptionByLocale: byLocale((locale) => `${description} ${locale} ${name}`),
     requirements: ['Erfahrung in der Verwaltung', 'Deutsch'], sourceIdentity: `url:https://example.invalid/jobs/${name}`,
-    expiredAt: daysAgo(10),
+    expiredAt,
   };
 }
 
@@ -55,7 +57,7 @@ function readTree(dir: string, base = dir, tree: Record<string, string> = {}): R
 }
 
 /** Run the jobs SEO plugin over disk-backed records only; `budget` undefined = the default. */
-async function sweep(budget?: string) {
+async function sweep(budget?: string, { edgeSections }: { edgeSections?: string } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-sweep-parse-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -69,7 +71,22 @@ async function sweep(budget?: string) {
     fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
     fs.writeFileSync(path.join(dist, 'index.html'),
       '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
-    const rows = NAMES.map(archivedRow);
+    // With `edgeSections`, also '', the rows are old and without traffic: the
+    // edge dataset would take them.
+    const rows = NAMES.map((name) => archivedRow(name, edgeSections === undefined ? undefined : daysAgo(120)));
+    if (edgeSections !== undefined) {
+      vi.stubEnv('EXPIRED_JOB_EDGE_SECTIONS', edgeSections);
+      fs.writeFileSync(path.join(data, 'evidence-index.json'), JSON.stringify({
+        windowDays: 90,
+        gsc: { pages: Object.fromEntries(Array.from({ length: GSC_DEMAND_MIN_IMPRESSED_PATHS }, (_, i) => [`/impressed-${i}/`, 1])) },
+        expiredJobGa4Traffic: {
+          generatedAt: daysAgo(0),
+          dateRange: { startDate: daysAgo(90).slice(0, 10), endDate: daysAgo(1).slice(0, 10) },
+          pages: {},
+          coverage: { complete: true, returnedRows: 0, reportedRows: 0 },
+        },
+      }));
+    }
     fs.writeFileSync(path.join(data, 'jobs.json'), '[]');
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
     fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(rows));
@@ -120,5 +137,21 @@ describe('expired sweep: disk-backed archive records', () => {
     }
     expect(Object.keys(after.tree)).toEqual(Object.keys(before.tree));
     for (const [file, bytes] of Object.entries(before.tree)) expect(after.tree[file] === bytes, file).toBe(true);
+  }, 600_000);
+
+  it('records pages for the edge dataset only when a section is requested', async () => {
+    const manifestOf = (tree: Record<string, string>) => JSON.parse(tree[`${EXPIRED_JOB_EDGE_DATASET_PREFIX.slice(1)}/de/manifest.json`]);
+    const requested = await sweep(undefined, { edgeSections: 'berna' });
+    expect(manifestOf(requested.tree).activeSections).toEqual(['berna']);
+    expect(manifestOf(requested.tree).pageCount).toBeGreaterThan(0);
+
+    const idle = await sweep(undefined, { edgeSections: '' });
+    // Still a valid manifest, so the Worker and the upload keep the "off" state.
+    expect(manifestOf(idle.tree)).toMatchObject({ pageCount: 0, shardIds: [], availableSections: [], activeSections: [], coverage: { complete: true } });
+    for (const name of NAMES) {
+      const page = path.join(buildCanonicalJobDetailPath('de', 'BE', `de-stelle-0-${name}-bern`), 'index.html').replace(/^\/+/, '');
+      expect(idle.tree[page]).toContain(`Sachbearbeitung ${name}`);
+      expect(requested.tree[page]).toBeUndefined();
+    }
   }, 600_000);
 });

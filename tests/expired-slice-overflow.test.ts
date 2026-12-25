@@ -913,4 +913,40 @@ describe('expired slice overflow', () => {
       expect(fs.readdirSync(parent)).toEqual([]);
     } finally { index.close(); fs.rmdirSync(parent); }
   });
+
+  it('answers from the bytes read ahead, once, and reads the rest as before', async () => {
+    const index = new ExpiredSliceOverflow<{ title: string }>();
+    const read = vi.spyOn(fs, 'readSync');
+    try {
+      index.keepParsed(1_000_000);
+      for (const name of ['a', 'b', 'c']) index.add([name, `${name}-alias`], { title: `Archive ${name}` }, 0);
+      await index.readAhead(['a', 'a-alias', 'b', 'unknown']);
+      expect(index.diskReadCount).toBe(2);
+      expect([index.get('a'), index.get('b')]).toEqual([{ title: 'Archive a' }, { title: 'Archive b' }]);
+      expect(index.get('a-alias')).toBe(index.get('a'));
+      expect(read).not.toHaveBeenCalled();
+      expect(index.get('c')).toEqual({ title: 'Archive c' });
+      expect(read).toHaveBeenCalledTimes(1);
+      const bytes = index.bytesRead;
+      await index.readAhead(['a', 'b', 'c']);
+      expect(index.bytesRead).toBe(bytes);
+    } finally { vi.restoreAllMocks(); index.close(); }
+  });
+
+  it('keeps no read-ahead bytes for a deleted record and still fails closed on truncated data', async () => {
+    const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-overflow-ahead-'));
+    const index = new ExpiredSliceOverflow<{ title: string }>(parent);
+    try {
+      index.add(['gone', 'kept'], { title: 'Archive' }, 0);
+      index.add(['late'], { title: 'Late' }, 0);
+      await index.readAhead(['gone', 'late']);
+      index.delete('gone');
+      expect(index.get('gone')).toBeUndefined();
+      expect(index.get('kept')).toEqual({ title: 'Archive' });
+      const owned = path.join(parent, fs.readdirSync(parent)[0]);
+      fs.truncateSync(path.join(owned, 'records.jsonl'), 1);
+      await index.readAhead(['late']);
+      expect(() => index.get('late')).toThrow('Incomplete expired slice overflow read');
+    } finally { index.close(); fs.rmdirSync(parent); }
+  });
 });
