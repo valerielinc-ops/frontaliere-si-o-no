@@ -63,6 +63,7 @@ import {
   getExpiredOffensiveAliases,
   getVerifiedExpiredTermPaths,
   getExpiredRoutePrefixes,
+  getMasterSlugRedirects,
   getPreviousJobAliasAdmission,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
@@ -86,6 +87,7 @@ const STAGE_OPERATIONS = [
   'active-job',
   'expired-route',
   'expired-offensive-alias',
+  'master-slug-alias',
 ] as const;
 const LOCALE_INDEX = new Map<JobCanonLocale, number>(JOB_CANON_LOCALES.map((locale, index) => [locale, index]));
 const WORKER_LOCALE_MASK = (1 << JOB_CANON_LOCALES.length) - 1;
@@ -1194,6 +1196,15 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
               clearStageBuffer(expiredRouteBuffer);
             }
           }
+          const masterSlugRedirects = getMasterSlugRedirects();
+          if (masterSlugRedirects) {
+            const masterBuffer = newBuffer();
+            for (const { slug, locale, targetPath } of masterSlugRedirects.values()) {
+              pushRecord(masterBuffer, 'master-slug-alias', slug, locale, targetPath);
+            }
+            flushAll(masterBuffer);
+            clearStageBuffer(masterBuffer);
+          }
           const expiredOffensiveAliases = getExpiredOffensiveAliases();
           if (expiredOffensiveAliases) {
             const aliasBuffer = newBuffer();
@@ -1594,6 +1605,15 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           forEachStagedLine(operationPath('expired-offensive-alias'), (slug, locale, target) => {
             if (!admitsHistoricalAlias(locale, slug, target)) return;
             if (currentPrefixes.get(slug)?.[locale] !== undefined || unpublishedPrefixes.get(slug)?.has(locale)) return;
+            const entry = entryFor(bucket, slug);
+            const alias = (entry.alias ??= Object.create(null) as Partial<Record<JobCanonLocale, string>>);
+            alias[locale] = target;
+            delete entry[locale];
+          });
+
+          // The SEO self-heal left these addresses unwritten because of this very
+          // list: every one is published, or it would answer 404.
+          forEachStagedLine(operationPath('master-slug-alias'), (slug, locale, target) => {
             const entry = entryFor(bucket, slug);
             const alias = (entry.alias ??= Object.create(null) as Partial<Record<JobCanonLocale, string>>);
             alias[locale] = target;
