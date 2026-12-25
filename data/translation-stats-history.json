@@ -1,111 +1,5 @@
 [
   {
-    "timestamp": "2026-11-27T22:11:22.476Z",
-    "label": "before",
-    "total": 35167,
-    "needsRetranslation": 2673,
-    "suppressed": 69,
-    "incomplete": 2704,
-    "complete": 32463,
-    "slotsPresent": 32463,
-    "flaggedAmongSlotsPresent": 141,
-    "verifiedTranslated": 32322,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 35138,
-    "languageVerified": 33479,
-    "missingByLocale": {
-      "it": 765,
-      "en": 527,
-      "de": 39,
-      "fr": 565
-    },
-    "queueAge": {
-      "count": 2673,
-      "withTimestamp": 2673,
-      "oldestAgeDays": 228.5,
-      "p50AgeDays": 26.5,
-      "p90AgeDays": 146.4,
-      "buckets": {
-        "0-1d": 223,
-        "1-2d": 87,
-        "2-7d": 337,
-        "0-7d": 647,
-        "7-30d": 758,
-        "30-90d": 703,
-        "90-180d": 468,
-        "180d+": 97
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": null,
-    "genderFormRepair": {
-      "measured": false,
-      "status": "cohort-captured",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 900,
-      "sampled": 120,
-      "processed": 0,
-      "residual": 0,
-      "residualRate": null
-    },
-    "publicationHold": {
-      "held": 128,
-      "byCrawler": {
-        "seco-jobroom": 128
-      }
-    },
-    "predicateVersion": "a9ad9af258e5b246",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 715,
-      "complete": 629
-    },
-    "topPending": [
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 519
-      },
-      {
-        "company": "Calida AG",
-        "pending": 192
-      },
-      {
-        "company": "VOLG",
-        "pending": 167
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 93
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 92
-      },
-      {
-        "company": "Medbase",
-        "pending": 88
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 56
-      },
-      {
-        "company": "PwC Switzerland",
-        "pending": 51
-      },
-      {
-        "company": "yellowshark AG",
-        "pending": 51
-      },
-      {
-        "company": "Galaxus",
-        "pending": 41
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-28T00:45:00.754Z",
     "label": "after",
     "total": 35151,
@@ -28889,5 +28783,113 @@
         }
       }
     }
+  },
+  {
+    "timestamp": "2026-12-25T07:41:08.384Z",
+    "label": "before",
+    "total": 36286,
+    "needsRetranslation": 1475,
+    "suppressed": 102,
+    "incomplete": 1519,
+    "complete": 34767,
+    "slotsPresent": 34767,
+    "flaggedAmongSlotsPresent": 28,
+    "verifiedTranslated": 34739,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 36260,
+    "languageVerified": 35026,
+    "missingByLocale": {
+      "it": 359,
+      "en": 363,
+      "de": 30,
+      "fr": 357
+    },
+    "queueAge": {
+      "count": 1475,
+      "withTimestamp": 1475,
+      "oldestAgeDays": 255.8,
+      "p50AgeDays": 26.4,
+      "p90AgeDays": 146.3,
+      "buckets": {
+        "0-1d": 155,
+        "1-2d": 79,
+        "2-7d": 148,
+        "0-7d": 382,
+        "7-30d": 412,
+        "30-90d": 317,
+        "90-180d": 313,
+        "180d+": 51
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": null,
+    "genderFormRepair": {
+      "measured": false,
+      "status": "cohort-captured",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 355,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null
+    },
+    "publicationHold": {
+      "held": 122,
+      "byCrawler": {
+        "ch": 12,
+        "fachkraft": 20,
+        "seco-jobroom": 90
+      }
+    },
+    "predicateVersion": "3540b6d5eaa890ea",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 1025,
+      "complete": 946
+    },
+    "topPending": [
+      {
+        "company": "Spitex Limmat Aare Reuss AG",
+        "pending": 127
+      },
+      {
+        "company": "Sigma Suisse SA",
+        "pending": 120
+      },
+      {
+        "company": "fenaco",
+        "pending": 99
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 98
+      },
+      {
+        "company": "Asanti AG",
+        "pending": 55
+      },
+      {
+        "company": "fachkraft.ch GmbH",
+        "pending": 49
+      },
+      {
+        "company": "Genossenschaft Migros Ostschweiz",
+        "pending": 42
+      },
+      {
+        "company": "ZFV-Unternehmungen",
+        "pending": 37
+      },
+      {
+        "company": "Spital Lachen",
+        "pending": 31
+      },
+      {
+        "company": "Stadt Zürich",
+        "pending": 27
+      }
+    ]
   }
 ]
