@@ -18784,12 +18784,16 @@ ${staticAnalyticsHtml}
  if (!Object.prototype.hasOwnProperty.call(tracking, slug)) continue;
  const paths = tracking[slug];
  for (const locale of localeList) {
+ // Per-locale shard build (BUILD_LOCALE): the tombstone is written under this
+ // locale's prefix and every check below only reads, so another language's
+ // paths (3 of 4 in a CI leg, ~1.9M) stop here. No-op in the all-locale build.
+ if (!shouldEmitLocale(locale)) continue;
  const trackedPath = paths?.[locale];
  if (!trackedPath) continue;
  const pathResolution = resolveExpiredPathForEmission(locale, trackedPath, slug);
  if (pathResolution.kind === 'skip') continue;
  const relPath = pathResolution.path;
- if (pathResolution.canonicalizedLegacySection && shouldEmitLocale(locale)) {
+ if (pathResolution.canonicalizedLegacySection) {
   expiredLegacySectionCanonicalized++;
  }
  const emissionPaths = pathResolution.canonicalizedLegacySection
@@ -18806,11 +18810,6 @@ ${staticAnalyticsHtml}
  // A stub here would answer 200 and shadow that redirect.
  const __archiveRoutePrefix = expiredRouteLedger.get(expiredRouteLedgerKey(locale, slug));
  if (__archiveRoutePrefix !== undefined && __archiveRoutePrefix !== expiredRoutePrefix(relPath)) continue;
- // Per-locale shard build (BUILD_LOCALE): the self-healing tombstone is
- // written under this locale's prefix, so skip it for locales this shard
- // doesn't own (Fase 1c, same class as the bridge loops above). No-op in the
- // all-locale build (the it/main shard still heals every locale).
- if (!shouldEmitLocale(locale)) continue;
  // Already served from the edge dataset: without this check the loop would
  // render over a million archive pages that the writer then drops.
  if (expiredJobEdgeStaticSkipPaths.has(withSlash(relPath))) continue;

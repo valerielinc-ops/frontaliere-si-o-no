@@ -17,7 +17,7 @@ import { describe, expect, it } from 'vitest';
 const source = readFileSync(resolve(process.cwd(), 'build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
 
 describe('jobsSeoPagesPlugin self-heal backpressure', () => {
-  const start = source.indexOf('the self-healing tombstone is');
+  const start = source.indexOf('the tombstone is written under this');
   const end = source.indexOf('Preserved ${historicalFallbackCount} historical tracking paths', start);
   const loop = source.slice(start, end);
 
