@@ -1,7 +1,8 @@
 /**
- * One defective offer (missing logo, moved route, failing render) must not stop
- * the fast lane for the others: it is deferred alone and retried with backoff.
- * Failures that touch many employers in the same run stay fail-closed.
+ * One defective offer (missing logo, failing render) must not stop the fast lane
+ * for the others: it is deferred alone and retried with backoff. Failures that
+ * touch many employers in the same run stay fail-closed. An offer that only
+ * waits (new address not published yet) is held the same way but is no defect.
  */
 
 /**
@@ -65,12 +66,14 @@ export function splitHeldOffers(candidates, holds, now, hashFor) {
 /**
  * Collects the defects of one run. A defect is saved as soon as it is found, also
  * if the run fails later: otherwise the next run would pick the same batch and
- * fail the same way. A systemic run saves nothing and undoes what it saved: a
- * missing logo folder must not put healthy offers on hold.
+ * fail the same way. A systemic run saves no defect and undoes those it saved: a
+ * missing logo folder must not put healthy offers on hold. `heldIds` are the
+ * offers whose hold was written.
  */
 export function createOfferDefects({ employerForId, save, undo, batchSize = 0 }) {
   const employerLimit = defectiveEmployerLimit(batchSize);
   const reasons = new Map();
+  const heldIds = new Set();
   let saved = [];
   const quietly = async (action) => {
     try {
@@ -79,15 +82,34 @@ export function createOfferDefects({ employerForId, save, undo, batchSize = 0 })
       console.error(`[jobs-fast] defective offer holds NOT updated: ${error?.message || error}`);
     }
   };
+  const hold = (entries) => quietly(async () => {
+    await save(entries);
+    for (const { id } of entries) heldIds.add(id);
+  });
   const undoSaved = async (why) => {
     const ids = saved;
     saved = [];
     if (ids.length === 0) return;
     await quietly(() => undo(ids));
+    for (const id of ids) heldIds.delete(id);
     console.warn(`[jobs-fast] undone holds=${ids.length} reason=${why}`);
   };
   return {
+    heldIds,
     undoSaved,
+    /**
+     * Offers that are fine but cannot be published yet. Each waits with the same
+     * backoff as a defect, does not count towards the employer limit and keeps
+     * its wait if the run turns systemic.
+     */
+    async postpone(waiting, stage) {
+      const entries = [...waiting].map(([id, detail]) => ({ id, reason: `${stage}: ${detail}` }));
+      if (entries.length === 0) return;
+      for (const [id, detail] of waiting)
+        console.warn(`[jobs-fast] waiting offer id=${id} reason=${stage} detail=${detail}`);
+      console.warn(`[jobs-fast] waiting offers=${entries.length} reason=${stage}`);
+      await hold(entries);
+    },
     async defer(defects, stage, errorProps = {}) {
       const entries = [];
       for (const [id, detail] of defects) {
@@ -106,7 +128,7 @@ export function createOfferDefects({ employerForId, save, undo, batchSize = 0 })
       }
       // Counted before the write: a failed write may still have been applied.
       saved.push(...entries.map(({ id }) => id));
-      await quietly(() => save(entries));
+      await hold(entries);
     },
   };
 }
