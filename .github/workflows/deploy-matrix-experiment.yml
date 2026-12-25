@@ -529,11 +529,9 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v7
-<<<<<<< HEAD
         with:
           # The job may read other runs (`actions: read`); npm scripts need no token.
           persist-credentials: false
-=======
       # Ramo usa e getta: i dati di ieri con il codice di oggi.
       - name: Dati del 24-12
         run: |
@@ -542,7 +540,6 @@ jobs:
           rm -rf data
           git checkout 624f72e7bb30222ef6b6a88019c0f8bed36fbc6c -- data
           git reset -q
->>>>>>> 9157b604844 (chore(ci): banco usa e getta con i dati del 24-12)
 
       # Review-only Rollup fan-out comparison. Both reserved variants start
       # from this exact checkout; only the transient config value differs.
