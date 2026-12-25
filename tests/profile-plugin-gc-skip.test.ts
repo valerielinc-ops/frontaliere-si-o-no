@@ -102,7 +102,8 @@ describe('profileGcMinGrowthMb', () => {
 });
 
 describe('shouldForceGcAfterPlugin', () => {
-  const last = { heapUsed: 6400 * MB, rss: 8400 * MB };
+  // Below 256 / 0.15 MB of heap the fixed threshold decides.
+  const last = { heapUsed: 900 * MB, rss: 1800 * MB };
 
   it('always collects without a threshold', () => {
     expect(shouldForceGcAfterPlugin(last, last, 0)).toBe(true);
@@ -123,6 +124,13 @@ describe('shouldForceGcAfterPlugin', () => {
 
   it('collects when RSS alone grew by the threshold (collected-but-unreturned pages)', () => {
     expect(shouldForceGcAfterPlugin({ heapUsed: last.heapUsed, rss: last.rss + 300 * MB }, last, 256)).toBe(true);
+  });
+
+  it('asks a growth worth the longer pause on the large heap left after jobs-seo-pages', () => {
+    const large = { heapUsed: 6000 * MB, rss: 7000 * MB };
+    expect(shouldForceGcAfterPlugin({ heapUsed: large.heapUsed + 850 * MB, rss: large.rss + 850 * MB }, large, 256)).toBe(false);
+    expect(shouldForceGcAfterPlugin({ heapUsed: large.heapUsed + 900 * MB, rss: large.rss }, large, 256)).toBe(true);
+    expect(shouldForceGcAfterPlugin({ heapUsed: large.heapUsed, rss: large.rss + 900 * MB }, large, 256)).toBe(true);
   });
 });
 

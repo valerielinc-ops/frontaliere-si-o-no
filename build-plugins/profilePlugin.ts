@@ -118,6 +118,15 @@ export function profileGcMinGrowthMb(env: NodeJS.ProcessEnv = process.env): numb
   return Number.isFinite(raw) && raw > 0 ? raw : 0;
 }
 
+/**
+ * Il costo di una GC forzata cresce con l'heap vivo: 0,7 s a 900 MB, 3-4 s a
+ * 6 GB. Dopo jobs-seo-pages (picco gia' passato) la soglia fissa di 256 MB
+ * faceva pagare 16 chiamate per pochi MB (run 51710809723), quindi la crescita
+ * richiesta e' anche almeno questa quota dell'heap rimasto dopo l'ultima GC.
+ * Prima del picco l'heap e' sotto 1 GB e vale ancora la soglia fissa.
+ */
+const GC_MIN_GROWTH_HEAP_SHARE = 0.15;
+
 export type GcBaseline = { heapUsed: number; rss: number };
 
 /**
@@ -131,7 +140,7 @@ export function shouldForceGcAfterPlugin(
   thresholdMb: number,
 ): boolean {
   if (!(thresholdMb > 0) || last === null) return true;
-  const limit = thresholdMb * 1048576;
+  const limit = Math.max(thresholdMb * 1048576, last.heapUsed * GC_MIN_GROWTH_HEAP_SHARE);
   return before.heapUsed - last.heapUsed >= limit || before.rss - last.rss >= limit;
 }
 
