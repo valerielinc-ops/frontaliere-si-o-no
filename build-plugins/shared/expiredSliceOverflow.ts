@@ -21,6 +21,9 @@ import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-sl
 type Entry = { offset: number; length: number; recency: number; aliases: number };
 
 /** Disk-backed long tail: retain alias/recency metadata, not every description. */
+/** A record averages 16 KB, but one with a long history reaches megabytes. */
+const READ_AHEAD_MAX_BYTES = 32 * 1024 * 1024;
+
 export class ExpiredSliceOverflow<T> {
   private entries = new Map<string, Entry>();
   private dir?: string;
@@ -139,16 +142,21 @@ export class ExpiredSliceOverflow<T> {
   /**
    * Read together the records the next get() calls will ask for. Only a hint:
    * the bytes of the previous call are dropped, and a record missing here (never
-   * announced, evicted or not readable) is read by get() as before.
+   * announced, evicted, past `maxBytes` or not readable) is read by get() as
+   * before.
    */
-  async readAhead(slugs: readonly string[]): Promise<void> {
+  async readAhead(slugs: readonly string[], maxBytes = READ_AHEAD_MAX_BYTES): Promise<void> {
     this.ahead.clear();
     const fd = this.fd;
     if (fd === undefined) return;
     const wanted = new Set<Entry>();
+    let wantedBytes = 0;
     for (const slug of slugs) {
       const entry = this.entries.get(slug);
-      if (entry && !this.parsed.has(entry)) wanted.add(entry);
+      if (!entry || this.parsed.has(entry) || wanted.has(entry)) continue;
+      wantedBytes += entry.length;
+      if (wantedBytes > maxBytes) break;
+      wanted.add(entry);
     }
     if (wanted.size === 0) return;
     const startedAt = performance.now();

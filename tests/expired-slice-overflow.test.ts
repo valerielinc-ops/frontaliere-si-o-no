@@ -933,7 +933,28 @@ describe('expired slice overflow', () => {
     } finally { vi.restoreAllMocks(); index.close(); }
   });
 
-  it('keeps no read-ahead bytes for a deleted record and still fails closed on truncated data', async () => {
+  it('stops reading ahead at the byte budget and drops the bytes with the last alias', async () => {
+    const index = new ExpiredSliceOverflow<{ title: string }>();
+    const read = vi.spyOn(fs, 'readSync');
+    const held = () => (index as unknown as { ahead: Map<object, Buffer> }).ahead.size;
+    try {
+      for (const name of ['a', 'b', 'c']) index.add([name, `${name}-alias`], { title: `Archive ${name}` }, 0);
+      const recordBytes = Buffer.byteLength(JSON.stringify({ title: 'Archive a' })) + 1;
+      await index.readAhead(['a', 'b', 'c'], recordBytes * 2);
+      expect(held()).toBe(2);
+      index.delete('a');
+      expect(held()).toBe(2);
+      index.delete('a-alias');
+      expect(held()).toBe(1);
+      expect(index.get('b')).toEqual({ title: 'Archive b' });
+      expect(held()).toBe(0);
+      expect(read).not.toHaveBeenCalled();
+      expect(index.get('c')).toEqual({ title: 'Archive c' });
+      expect(read).toHaveBeenCalledTimes(1);
+    } finally { vi.restoreAllMocks(); index.close(); }
+  });
+
+  it('serves the surviving alias of a deleted record and fails closed on truncated data', async () => {
     const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-overflow-ahead-'));
     const index = new ExpiredSliceOverflow<{ title: string }>(parent);
     try {

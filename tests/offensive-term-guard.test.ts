@@ -91,6 +91,10 @@ describe('offensive-term-guard: whole tokens, per language', () => {
       for (const locale of ['it', 'en', 'de', 'fr', '', undefined]) {
         // The trailing accented letter is its own token: it only turns the shortcut off.
         expect(findOffensiveTerms(text, locale), `${locale}: ${text}`).toEqual(findOffensiveTerms(`${text} è`, locale));
+        for (const source of ['', 'Ispettore omicidi']) {
+          expect(introducedOffensiveTerms(text, locale ?? '', source), `${locale}: ${text} <- ${source}`)
+            .toEqual(introducedOffensiveTerms(`${text} è`, locale ?? '', source));
+        }
       }
     }
     expect(findOffensiveTerms(undefined)).toEqual([]);
