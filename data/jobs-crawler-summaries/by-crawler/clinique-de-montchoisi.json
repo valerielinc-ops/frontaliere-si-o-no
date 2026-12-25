@@ -1,7 +1,7 @@
 {
   "key": "clinique-de-montchoisi",
   "label": "Clinique de Montchoisi",
-  "generatedAt": "2026-12-24T23:03:42.966Z",
+  "generatedAt": "2026-12-25T11:00:31.565Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 99313,
-  "avgDurationMs": 99313,
+  "durationMs": 89980,
+  "avgDurationMs": 89980,
   "durationHistory": [
-    99313
+    89980
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -39,7 +39,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163870689-stagiaire-service-aux-patients-guest-relation-",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T23:03:33.302Z",
+      "crawledAt": "2026-12-25T11:00:22.114Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -60,7 +60,7 @@
       "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:03:33.302Z",
+      "validThrough": "2027-01-24T11:00:22.114Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163870500-stagiaire-f-b-restauration-",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T23:03:33.301Z",
+      "crawledAt": "2026-12-25T11:00:22.113Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:03:33.301Z",
+      "validThrough": "2027-01-24T11:00:22.113Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -134,7 +134,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000161095099-cm-assc",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T23:03:33.302Z",
+      "crawledAt": "2026-12-25T11:00:22.115Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -150,12 +150,14 @@
       "datePosted": "2026-11-11T14:20:13.369Z",
       "postedDate": "2026-11-11T14:20:13.369Z",
       "postingDateSource": "reported",
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 2059,
       "firstSeenAt": "2026-11-13T09:29:22.840Z",
       "salaryMin": 85000,
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T23:03:33.302Z",
+      "validThrough": "2027-02-10T11:00:22.115Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 88,
       "_qualityBreakdown": {
@@ -180,7 +182,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168183474-tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T23:03:33.300Z",
+      "crawledAt": "2026-12-25T11:00:22.112Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -201,7 +203,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:03:33.300Z",
+      "validThrough": "2027-03-21T11:00:22.112Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -225,7 +227,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168207709-assc-assistant-e-en-soins-et-sante-communautaire",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T23:03:33.299Z",
+      "crawledAt": "2026-12-25T11:00:22.111Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -246,7 +248,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:03:33.299Z",
+      "validThrough": "2027-03-21T11:00:22.111Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -257,5 +259,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

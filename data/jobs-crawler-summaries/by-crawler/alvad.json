@@ -1,7 +1,7 @@
 {
   "key": "alvad",
   "label": "ALVAD",
-  "generatedAt": "2026-12-24T23:03:51.043Z",
+  "generatedAt": "2026-12-25T11:00:38.347Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 3849,
-  "avgDurationMs": 3849,
+  "durationMs": 4282,
+  "avgDurationMs": 4282,
   "durationHistory": [
-    3849
+    4282
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.alvad.ch/Kontakt/Arbeiten-Sie-mit-uns/PXG7q/?jobid=ff82d1085629098f#:~:text=Stage%2052%20settimane",
       "source": "alvad-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T23:03:48.329Z",
+      "crawledAt": "2026-12-25T11:00:35.186Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T23:03:48.329Z",
+      "validThrough": "2027-03-20T11:00:35.186Z",
       "firstSeenAt": "2026-12-20T09:36:43.118Z",
       "experienceLevel": "intern",
       "classifierHints": {
@@ -86,11 +86,11 @@
       "applyUrl": "https://www.alvad.ch/Kontakt/Arbeiten-Sie-mit-uns/PXG7q/?jobid=0017e83564455cec#:~:text=Impiegata%2Fo%20amministrativa%2Fo%20(grado%20d%E2%80%99impiego%3A%2080%20%E2%80%93%20100%25)",
       "source": "alvad-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T23:03:48.328Z",
+      "crawledAt": "2026-12-25T11:00:35.185Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T23:03:48.328Z",
+      "validThrough": "2027-03-20T11:00:35.185Z",
       "firstSeenAt": "2026-12-20T09:36:43.117Z",
       "category": "admin",
       "experienceLevel": "junior",
@@ -113,5 +113,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

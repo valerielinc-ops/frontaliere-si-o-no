@@ -1,7 +1,7 @@
 {
   "crawlerKey": "implenia",
-  "assembledAt": "2026-12-24T23:01:55.830Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T10:58:59.836Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "implenia-97bd43b55aa1",
@@ -34,7 +34,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Kalkulation-Zentralschweiz-%28wmd%29%2C-80-100/12911-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:43.199Z",
+      "crawledAt": "2026-12-25T10:58:47.297Z",
       "addressLocality": "Aarau",
       "postalCode": "5000",
       "streetAddress": "Aarau",
@@ -92,7 +92,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:43.199Z",
+      "validThrough": "2027-01-24T10:58:47.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbuchhalter-%28mwd%29%2C-Olten-und-Bern%2C-80/13663-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:30.327Z",
+      "crawledAt": "2026-12-25T10:58:46.027Z",
       "addressLocality": "Aarauerstrasse 11 Postfach-4601 Olten",
       "postalCode": "4600",
       "streetAddress": "Aarauerstrasse 11 Postfach-4601 Olten",
@@ -146,23 +146,23 @@
       "applyUrl": "https://jobs.implenia.com/job/Immobilienbuchhalter-%28mwd%29%2C-Olten-und-Bern%2C-80/13663-de_DE",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
-        ],
         "it": [
           "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
         ],
         "en": [
           "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
         ],
+        "de": [
+          "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
+        ],
         "fr": [
           "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
         ]
       },
-      "previousSlugs": [
-        "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
-      ],
       "firstSeenAt": "2026-12-16T23:11:43.196Z",
       "salaryMin": 78800,
       "salaryMax": 167600,
@@ -178,10 +178,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:08:30.327Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-03-17T10:58:46.027Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-2067316acf69",
@@ -214,7 +212,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Ingenieurbau-Betonbau/14294-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:30.026Z",
+      "crawledAt": "2026-12-25T10:58:46.670Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -265,10 +263,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:08:30.026Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-03-18T10:58:46.670Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-52ac0162e846",
@@ -301,7 +297,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Verkehrswegebau-Tiefbau/14295-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:29.887Z",
+      "crawledAt": "2026-12-25T10:58:46.599Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -352,10 +348,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:08:29.887Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-03-18T10:58:46.599Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-1224f84b9f44",
@@ -388,7 +382,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-Modernisierung-%28wmd%29%2C-80-100%2C-Opfikon/14135-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.980Z",
+      "crawledAt": "2026-12-25T10:58:46.279Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -444,7 +438,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T23:01:42.980Z",
+      "validThrough": "2027-02-18T10:58:46.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -478,7 +472,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-HLKS-f%C3%BCr-Datacenter-%28wmd%29-100%2C-Opfikon/13777-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.891Z",
+      "crawledAt": "2026-12-25T10:58:45.706Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -530,7 +524,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:01:42.891Z",
+      "validThrough": "2027-03-18T10:58:45.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -564,7 +558,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Fachspezialist-Bauphysik-&-Akustik-%28mwd%29%2C-Opfikon%2C-80-100/12967-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:29.410Z",
+      "crawledAt": "2026-12-25T10:58:45.571Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -613,10 +607,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:08:29.410Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-01-24T10:58:45.571Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7803783c62eb",
@@ -649,7 +641,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Technischer-Leiterin-%28mwd%29%2C-Z%C3%BCrich%2C-80/14078-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.556Z",
+      "crawledAt": "2026-12-25T10:58:45.442Z",
       "addressLocality": "Zürich (Masch",
       "postalCode": "8005",
       "streetAddress": "Maschinenstrasse 11",
@@ -698,7 +690,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:01:41.556Z",
+      "validThrough": "2027-02-11T10:58:45.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -732,7 +724,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-%28mwd%29%2C-Zug%2C-70-100/13437-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:28.858Z",
+      "crawledAt": "2026-12-25T10:58:45.220Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "streetAddress": "Feldpark 3",
@@ -784,10 +776,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T11:08:28.858Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-02-15T10:58:45.220Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-d0ca2c2701bf",
@@ -820,7 +810,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Contact-Center-Transformation-%28mwd%29%2C-Winterthur%2C-80-100/14165-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:28.428Z",
+      "crawledAt": "2026-12-25T10:58:45.081Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -880,10 +870,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T11:08:28.428Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-02-22T10:58:45.081Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-1b9cdac52d2a",
@@ -916,7 +904,7 @@
       "url": "https://jobs.implenia.com/job/Customer-Consultant-Bewirtschaftung-%28mwd%29%2C-Winterthur%2C-60-100/12689-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:27.986Z",
+      "crawledAt": "2026-12-25T10:58:44.920Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -972,10 +960,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:08:27.986Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-01-24T10:58:44.920Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-4d41ff39ddbd",
@@ -1008,7 +994,7 @@
       "url": "https://jobs.implenia.com/job/Projektleitung-Immobilienbuchhaltung-%28mwd%29%2C-Winterthur-oder-Opfikon%2C-60-100/13858-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:27.746Z",
+      "crawledAt": "2026-12-25T10:58:44.781Z",
       "addressLocality": "Technikumstrasse 61 Postfach-8400 Winterthur",
       "postalCode": "8400",
       "streetAddress": "Technikumstrasse 61 Postfach-8400 Winterthur",
@@ -1057,10 +1043,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:27.746Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-01-24T10:58:44.781Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-5015a2c7b343",
@@ -1093,7 +1077,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Bewirtschaftungsspezialist-%28mwd%29%2C-Regionaleinsatz%2C-80/14225-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.321Z",
+      "crawledAt": "2026-12-25T10:58:44.224Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Grosspeteranlage 5+7",
@@ -1155,7 +1139,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:42.321Z",
+      "validThrough": "2027-03-17T10:58:44.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1189,7 +1173,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Umbau-Region-ZH-%28wmd%29/14256-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:43.035Z",
+      "crawledAt": "2026-12-25T10:58:46.758Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1238,7 +1222,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:01:43.035Z",
+      "validThrough": "2027-03-18T10:58:46.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1272,7 +1256,7 @@
       "url": "https://jobs.implenia.com/job/%28Junior%29-Immobilienbewirtschafter-%28mwd%29%2C-Basel-Grosspeteranlage%2C-70/14288-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:27.041Z",
+      "crawledAt": "2026-12-25T10:58:46.385Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Grosspeteranlage 5+7",
@@ -1321,10 +1305,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:08:27.041Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-03-18T10:58:46.385Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6757e4009d22",
@@ -1357,7 +1339,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumanagement-%28mwd%29%2C-Basel%2C-80-100/14100-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.078Z",
+      "crawledAt": "2026-12-25T10:58:43.945Z",
       "addressLocality": "Olten",
       "postalCode": "4600",
       "streetAddress": "Olten",
@@ -1406,7 +1388,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:01:41.078Z",
+      "validThrough": "2027-02-19T10:58:43.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1440,7 +1422,7 @@
       "url": "https://jobs.implenia.com/job/Head-BIM-Digital-Construction-ICE-%28wmd%29/14126-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.361Z",
+      "crawledAt": "2026-12-25T10:58:44.060Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1483,7 +1465,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:41.361Z",
+      "validThrough": "2027-03-17T10:58:44.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1517,7 +1499,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Geologe-%28wmd%29/14257-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.352Z",
+      "crawledAt": "2026-12-25T10:58:44.588Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1566,7 +1548,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:40.352Z",
+      "validThrough": "2027-03-17T10:58:44.588Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1600,7 +1582,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Rohbau%2C-Ausbau-und-Architektur-Data-Center/13774-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.218Z",
+      "crawledAt": "2026-12-25T10:58:43.488Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1656,7 +1638,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:40.218Z",
+      "validThrough": "2027-01-24T10:58:43.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1690,7 +1672,7 @@
       "url": "https://jobs.implenia.com/job/Projektingenieur-%28wmd%29-Civil%2C-Structural-&-Architectural-Data-Center/13775-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.090Z",
+      "crawledAt": "2026-12-25T10:58:44.663Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1739,7 +1721,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:40.090Z",
+      "validThrough": "2027-01-24T10:58:44.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1773,7 +1755,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Kommerzielle-Immobilien-%28mwd%29%2C-Basel-%28St%C3%BCcki-Park%29%2C-60/14151-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.953Z",
+      "crawledAt": "2026-12-25T10:58:44.377Z",
       "addressLocality": "Basilea Città",
       "postalCode": "4057",
       "streetAddress": "Basilea Città",
@@ -1823,7 +1805,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:39.953Z",
+      "validThrough": "2027-03-03T10:58:44.377Z",
       "validThroughSource": "last-observed-window",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3084,
@@ -1860,7 +1842,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-mit-Vermietungsaufgaben-%28mwd%29%2C-Baden%2C-50/14060-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.780Z",
+      "crawledAt": "2026-12-25T10:58:43.309Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -1909,7 +1891,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:01:39.780Z",
+      "validThrough": "2027-02-12T10:58:43.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1943,7 +1925,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-CMSM-%28mwd%29%2C-Bern%2C-80-100/14202-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.594Z",
+      "crawledAt": "2026-12-25T10:58:43.141Z",
       "addressLocality": "Laupenstrasse 19 Postfach-3001 Bern",
       "postalCode": "3004",
       "streetAddress": "Laupenstrasse 19 Postfach-3001 Bern",
@@ -1992,7 +1974,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:39.594Z",
+      "validThrough": "2027-03-03T10:58:43.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2026,7 +2008,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Wallisellen%2C-80-100/14169-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.387Z",
+      "crawledAt": "2026-12-25T10:58:42.962Z",
       "addressLocality": "Wallisellen",
       "postalCode": "8304",
       "streetAddress": "Industriestrasse 43",
@@ -2075,7 +2057,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T23:01:39.387Z",
+      "validThrough": "2027-02-23T10:58:42.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2109,7 +2091,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Baden%2C-80-100/14066-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.150Z",
+      "crawledAt": "2026-12-25T10:58:42.773Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2158,7 +2140,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:01:39.150Z",
+      "validThrough": "2027-02-12T10:58:42.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2192,7 +2174,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Tunnelbau-%28mwd%29-80-100/9854-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.865Z",
+      "crawledAt": "2026-12-25T10:58:42.470Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2259,7 +2241,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.865Z",
+      "validThrough": "2027-01-24T10:58:42.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2293,7 +2275,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Tunnelbau-%28mwd%29-80-100/10973-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.714Z",
+      "crawledAt": "2026-12-25T10:58:42.395Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2342,7 +2324,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.714Z",
+      "validThrough": "2027-01-24T10:58:42.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2376,7 +2358,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Projektleiterin-Spezialtiefbau%2C-80-100/11845-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.588Z",
+      "crawledAt": "2026-12-25T10:58:42.327Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2440,7 +2422,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.588Z",
+      "validThrough": "2027-01-24T10:58:42.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2474,7 +2456,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Umbau%2C-Opfikon/10421-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.529Z",
+      "crawledAt": "2026-12-25T10:58:42.260Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2526,7 +2508,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:38.529Z",
+      "validThrough": "2027-03-03T10:58:42.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2560,7 +2542,7 @@
       "url": "https://jobs.implenia.com/job/Juniorprojektleiter-Elektro-%28mwd%29%2C-Gisikon%2C-80-100/13043-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.449Z",
+      "crawledAt": "2026-12-25T10:58:42.005Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -2614,7 +2596,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:38.449Z",
+      "validThrough": "2027-01-24T10:58:42.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2648,7 +2630,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Elektroplanung-%28mwd%29%2C-Gisikon-Opfikon-Bern%29/13041-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.310Z",
+      "crawledAt": "2026-12-25T10:58:41.931Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -2704,7 +2686,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.310Z",
+      "validThrough": "2027-01-24T10:58:41.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2738,7 +2720,7 @@
       "url": "https://jobs.implenia.com/job/Sicherheitsw%C3%A4rter-Sicherheitschef/12496-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.252Z",
+      "crawledAt": "2026-12-25T10:58:41.865Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2791,7 +2773,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.252Z",
+      "validThrough": "2027-01-24T10:58:41.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2825,7 +2807,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Project-Manager-Data-Center-%28mfd%29%2C-Opfikon%2C-80-100/14180-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T23:01:38.179Z",
+      "crawledAt": "2026-12-25T10:58:41.472Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -2874,7 +2856,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:38.179Z",
+      "validThrough": "2027-03-03T10:58:41.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2952,7 +2934,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T23:01:38.112Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-3191e0ab8a7d",
@@ -2985,7 +2969,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-im-Infrastrukturbereich-%28wmd%29/12818-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.967Z",
+      "crawledAt": "2026-12-25T10:58:41.800Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3034,7 +3018,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:01:37.967Z",
+      "validThrough": "2027-03-17T10:58:41.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3068,7 +3052,7 @@
       "url": "https://jobs.implenia.com/job/Payroll-Generalist-%28mwd%29-60%2C-Opfikon/14199-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.896Z",
+      "crawledAt": "2026-12-25T10:58:41.327Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3111,7 +3095,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:37.896Z",
+      "validThrough": "2027-03-17T10:58:41.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3145,7 +3129,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Elektrotechnik-%28wmd%29/13245-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.829Z",
+      "crawledAt": "2026-12-25T10:58:41.626Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3201,7 +3185,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:37.829Z",
+      "validThrough": "2027-01-24T10:58:41.626Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3235,7 +3219,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-GUTU-%28wmd%29%2C-80-100%2C-Luzern/14191-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.694Z",
+      "crawledAt": "2026-12-25T10:58:41.266Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3286,7 +3270,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:01:37.694Z",
+      "validThrough": "2027-03-08T10:58:41.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3320,7 +3304,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-GUTU-Spezialprojekte%2C-Opfikon/13876-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.248Z",
+      "crawledAt": "2026-12-25T10:58:40.577Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3372,7 +3356,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:36.248Z",
+      "validThrough": "2027-03-03T10:58:40.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3406,7 +3390,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiterin-Lehrger%C3%BCstbau-und-Br%C3%BCckenbau%2C-80-100/12594-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.157Z",
+      "crawledAt": "2026-12-25T10:58:40.480Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3455,7 +3439,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:36.157Z",
+      "validThrough": "2027-01-24T10:58:40.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3489,7 +3473,7 @@
       "url": "https://jobs.implenia.com/job/Health-and-Safety-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-100/14064-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T23:01:36.028Z",
+      "crawledAt": "2026-12-25T10:58:40.390Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3541,7 +3525,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:36.028Z",
+      "validThrough": "2027-03-03T10:58:40.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3804,7 +3788,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T23:01:37.506Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-f6bd8e90cfec",
@@ -3892,7 +3878,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T23:01:37.446Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-0837b16de240",
@@ -3925,7 +3913,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Sanit%C3%A4r-%28mwd%29%2C-Opfikon%2C-100/13680-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.964Z",
+      "crawledAt": "2026-12-25T10:58:40.327Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3983,7 +3971,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.964Z",
+      "validThrough": "2027-01-24T10:58:40.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4017,7 +4005,7 @@
       "url": "https://jobs.implenia.com/job/Polier-im-Lehrger%C3%BCst-und-Br%C3%BCckenbau-100-%28wm%29/12585-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.900Z",
+      "crawledAt": "2026-12-25T10:58:40.261Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4081,7 +4069,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.900Z",
+      "validThrough": "2027-01-24T10:58:40.261Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4115,7 +4103,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Bauphysik-&-Nachhaltigkeit-%28mwd%29/13800-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.747Z",
+      "crawledAt": "2026-12-25T10:58:40.197Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4163,7 +4151,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.747Z",
+      "validThrough": "2027-01-24T10:58:40.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4197,7 +4185,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Cost-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-80-100/13859-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.602Z",
+      "crawledAt": "2026-12-25T10:58:41.139Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4254,7 +4242,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.602Z",
+      "validThrough": "2027-01-24T10:58:41.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4288,7 +4276,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Project-Risk-&-Value-Manager-Hochbau-%28mwd%29%2C-Opfikon%2C-80-100/13794-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.446Z",
+      "crawledAt": "2026-12-25T10:58:41.054Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4346,7 +4334,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:01:35.446Z",
+      "validThrough": "2027-03-05T10:58:41.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4380,7 +4368,7 @@
       "url": "https://jobs.implenia.com/job/%28Senior%29-Legal-Counsel-%28mwd%29%2C-Opfikon%2C-80-100/13724-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.370Z",
+      "crawledAt": "2026-12-25T10:58:40.974Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4435,7 +4423,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:01:35.370Z",
+      "validThrough": "2027-01-29T10:58:40.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4469,7 +4457,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Schadstoffsanierung-%28wmd%29/12756-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.225Z",
+      "crawledAt": "2026-12-25T10:58:40.899Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4551,7 +4539,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.225Z",
+      "validThrough": "2027-01-24T10:58:40.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4644,7 +4632,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T23:01:35.154Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-6585a21897b2",
@@ -4732,7 +4722,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T23:01:35.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-ba382bc12add",
@@ -4815,7 +4807,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T23:01:34.902Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-13c7ac911508",
@@ -4848,7 +4842,7 @@
       "url": "https://jobs.implenia.com/job/Vertragsmanager-%28wmd%29-80-100/11477-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.713Z",
+      "crawledAt": "2026-12-25T10:58:46.984Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -4901,7 +4895,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:01:42.713Z",
+      "validThrough": "2027-03-19T10:58:46.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4935,7 +4929,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Innenausbau-%C2%ABThe-Alpinist%C2%BB%2C-100%2C-Andermatt/14324-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.572Z",
+      "crawledAt": "2026-12-25T10:58:47.132Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4986,7 +4980,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:01:42.572Z",
+      "validThrough": "2027-03-18T10:58:47.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5020,7 +5014,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Br%C3%BCckenbau-Betonbau-100-%28mwd%29/12524-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.206Z",
+      "crawledAt": "2026-12-25T10:58:46.912Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
@@ -5085,7 +5079,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T23:01:42.206Z",
+      "validThrough": "2027-03-25T10:58:46.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5119,7 +5113,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Ausf%C3%BChrung-Instandsetzung-%28wmd%29/13602-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.064Z",
+      "crawledAt": "2026-12-25T10:58:46.842Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -5168,7 +5162,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:42.064Z",
+      "validThrough": "2027-01-24T10:58:46.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5202,7 +5196,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Schadstoffsanierung-%28wmd%29/14246-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.975Z",
+      "crawledAt": "2026-12-25T10:58:46.218Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5255,7 +5249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:01:41.975Z",
+      "validThrough": "2027-03-18T10:58:46.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5289,7 +5283,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Penth%C3%A4user-%28wmd%29%2C-100%2C-Andermatt/14155-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.915Z",
+      "crawledAt": "2026-12-25T10:58:45.836Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -5340,7 +5334,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:01:41.915Z",
+      "validThrough": "2027-03-18T10:58:45.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5431,7 +5425,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T23:01:41.833Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-9dff3905c177",
@@ -5516,7 +5512,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T23:01:41.770Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-015ff8f9dbbb",
@@ -5549,7 +5547,7 @@
       "url": "https://jobs.implenia.com/job/Maschineningenieur-%28wmd%29/13248-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:23:14.111Z",
+      "crawledAt": "2026-12-25T10:58:45.639Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5598,10 +5596,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:23:14.111Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T11:08:30.656Z"
+      "validThrough": "2027-03-17T10:58:45.639Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-72f4e3c467d3",
@@ -5634,7 +5630,7 @@
       "url": "https://jobs.implenia.com/job/Global-Strategy-Business-Partner-Buildings-%28mwd%29%2C-Opfikon%2C-100/14277-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.431Z",
+      "crawledAt": "2026-12-25T10:58:44.121Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5684,7 +5680,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T23:01:41.431Z",
+      "validThrough": "2027-03-19T10:58:44.121Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -5719,7 +5715,7 @@
       "url": "https://jobs.implenia.com/job/Standortleiter-Wohnimmobilien-%28mwd%29%2C-Luzern%2C-80-100/14254-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.793Z",
+      "crawledAt": "2026-12-25T10:58:43.796Z",
       "addressLocality": "Zihlmattweg 46 Postfach-6002 Luzern",
       "postalCode": "6003",
       "streetAddress": "Zihlmattweg 46 Postfach-6002 Luzern",
@@ -5768,7 +5764,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:01:40.793Z",
+      "validThrough": "2027-03-17T10:58:43.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5802,7 +5798,7 @@
       "url": "https://jobs.implenia.com/job/Real-Estate-Site-Manager-%28mwd%29%2C-Zentralschweiz%2C-80-100/14038-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.638Z",
+      "crawledAt": "2026-12-25T10:58:43.602Z",
       "addressLocality": "Lucerna",
       "postalCode": "6010",
       "streetAddress": "Lucerna",
@@ -5851,7 +5847,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:01:40.638Z",
+      "validThrough": "2027-02-17T10:58:43.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5885,7 +5881,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Umbau%2C-Opfikon/13438-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.526Z",
+      "crawledAt": "2026-12-25T10:58:40.718Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5931,7 +5927,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:36.526Z",
+      "validThrough": "2027-03-03T10:58:40.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5965,7 +5961,7 @@
       "url": "https://jobs.implenia.com/job/Werkstudent-Tax-Compliance-%28mwd%29%2C-Opfikon%2C-60/14013-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.394Z",
+      "crawledAt": "2026-12-25T10:58:40.660Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6014,7 +6010,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:01:36.394Z",
+      "validThrough": "2027-01-28T10:58:40.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6048,7 +6044,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Neubau-GUTU%2C-Gisikon/12695-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.387Z",
+      "crawledAt": "2026-12-25T10:58:40.008Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6104,7 +6100,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:37.387Z",
+      "validThrough": "2027-03-03T10:58:40.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6138,7 +6134,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Holzbau-%28mwd%29%2C-80-100/12920-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.316Z",
+      "crawledAt": "2026-12-25T10:58:39.825Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -6204,7 +6200,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:37.316Z",
+      "validThrough": "2027-01-24T10:58:39.825Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6238,7 +6234,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Holzbau-%28mwd%29%2C-80-100/12918-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.251Z",
+      "crawledAt": "2026-12-25T10:58:39.695Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -6299,7 +6295,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:37.251Z",
+      "validThrough": "2027-01-24T10:58:39.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6333,7 +6329,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Neubau-Gisikon-%28wmd%29/13684-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.191Z",
+      "crawledAt": "2026-12-25T10:58:39.569Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6382,7 +6378,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:37.191Z",
+      "validThrough": "2027-01-24T10:58:39.569Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6416,7 +6412,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Heizung-%28mwd%29%2C-Gisikon%2C-80-100/10333-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.133Z",
+      "crawledAt": "2026-12-25T10:58:39.505Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -6467,7 +6463,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:37.133Z",
+      "validThrough": "2027-01-24T10:58:39.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6501,7 +6497,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Holzbau%2C-%28mwd%29%2C-80-100/12872-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.065Z",
+      "crawledAt": "2026-12-25T10:58:39.314Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -6557,7 +6553,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:37.065Z",
+      "validThrough": "2027-01-24T10:58:39.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6591,7 +6587,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumeister-Luzern-%28wmd%29/12839-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.933Z",
+      "crawledAt": "2026-12-25T10:58:39.149Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6649,7 +6645,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:36.933Z",
+      "validThrough": "2027-01-24T10:58:39.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6683,7 +6679,7 @@
       "url": "https://jobs.implenia.com/job/Projektassistenz-GUTU-%28wmd%29%2C-Gisikon%2C-80-100/14101-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.786Z",
+      "crawledAt": "2026-12-25T10:58:39.078Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6732,7 +6728,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T23:01:36.786Z",
+      "validThrough": "2027-02-12T10:58:39.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6766,7 +6762,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Holzbau%2C-%28mwd%29%2C-80-100/10512-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.717Z",
+      "crawledAt": "2026-12-25T10:58:38.917Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -6831,7 +6827,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:36.717Z",
+      "validThrough": "2027-01-24T10:58:38.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6865,7 +6861,7 @@
       "url": "https://jobs.implenia.com/job/Zimmermann-EFZ-%28mwd%29%2C-80-100/13057-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.585Z",
+      "crawledAt": "2026-12-25T10:58:38.763Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -6917,7 +6913,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:36.585Z",
+      "validThrough": "2027-01-24T10:58:38.763Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6951,7 +6947,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Digitales-Bauen-%28wmd%29%2C-80-100%2C-Gisikon/14271-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.498Z",
+      "crawledAt": "2026-12-25T10:58:43.427Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -7002,8 +6998,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:01:40.498Z",
+      "validThrough": "2027-03-17T10:58:43.427Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "implenia-2924445f220a",
+      "slug": "hse-specialista-w-m-d-100-opfikon-st-gallen-implenia-glattpark-opfikon",
+      "slugByLocale": {
+        "de": "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch",
+        "it": "hse-specialista-w-m-d-100-opfikon-st-gallen-implenia-glattpark-opfikon",
+        "fr": "hse-specialiste-w-m-d-100-opfikon-st-gallen-implenia-glattpark-opfikon",
+        "en": "hse-specialista-w-m-d-100-opfikon-st-gallen-implenia-glattpark-opfikon"
+      },
+      "company": "Implenia",
+      "companyKey": "implenia",
+      "companyDomain": "implenia.com",
+      "title": "HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen",
+      "titleByLocale": {
+        "de": "HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen",
+        "it": "HSE Specialista (w/m/d) 100%, Opfikon / St. Gallen",
+        "en": "HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen",
+        "fr": "HSE Spécialiste (w/m/d) 100%, Opfikon / St. Gallen"
+      },
+      "description": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+      "descriptionByLocale": {
+        "de": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "it": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "en": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "fr": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar."
+      },
+      "location": "Glattpark (Opfikon)",
+      "canton": "ZH",
+      "url": "https://jobs.implenia.com/job/HSE-Specialist-%28wmd%29-100%2C-Opfikon-St_-Gallen/14227-de_DE",
+      "source": "Implenia Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:58:41.388Z",
+      "addressLocality": "Glattpark (Opfikon)",
+      "postalCode": "8152",
+      "streetAddress": "Thurgauerstrasse 101A",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Construction & Construction Services (civil engineering, building construction, real estate)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.implenia.com/job/HSE-Specialist-%28wmd%29-100%2C-Opfikon-St_-Gallen/14227-de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch"
+        ],
+        "en": [
+          "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch"
+        ],
+        "fr": [
+          "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch"
+      ],
+      "salaryMin": 76000,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 76000,
+          "maxValue": 113500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-17T10:58:41.388Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-16T23:11:33.826Z"
     }
   ]
 }
