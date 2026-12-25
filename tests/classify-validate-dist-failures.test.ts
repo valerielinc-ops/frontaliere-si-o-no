@@ -148,7 +148,10 @@ describe('validate-dist failure classification', () => {
     // 2026-11-04: raised 32 → 33 by classifying the sitemap family coverage
     // regression gate, which was wired into post-deploy validation but missing
     // from the shared table.
-    expect(Object.keys(QUALITY_GATES).length).toBeLessThanOrEqual(33);
+    // 2026-12-25: raised 33 → 34 for `audit:all/job-offensive-emission`, same
+    // case: a registered auditor missing from the table. It loosens nothing,
+    // because its report always passes: it only counts.
+    expect(Object.keys(QUALITY_GATES).length).toBeLessThanOrEqual(34);
     const topLevel = Object.keys(QUALITY_GATES).filter((g) => !g.startsWith('audit:all/'));
     expect(topLevel).toHaveLength(15);
     // Every entry carries a rationale string, not a bare flag.
