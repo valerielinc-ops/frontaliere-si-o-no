@@ -191,6 +191,8 @@ export function stripContactPII(text) {
 const EMAIL_RX = /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu;
 const PERSON_LOCAL_PART_RX = /^\p{L}+(?:-\p{L}+)*(?:[._]\p{L}{2,}(?:-\p{L}+)*){1,2}\d{0,4}$/u;
 const SINGLE_WORD_LOCAL_PART_RX = /^\p{L}{3,}\d{0,4}$/u;
+// «name.initial@…»: a person only when the ad writes the name too.
+const TRAILING_INITIAL_LOCAL_PART_RX = /^\p{L}{2,}(?:-\p{L}+)*[._]\p{L}\d{0,4}$/u;
 // Written without accents: the address part is folded before the lookup.
 const MAILBOX_WORDS = new Set((
   // de
@@ -247,13 +249,26 @@ function personNames(text) {
   return names;
 }
 
-function namesOnePerson(address, names) {
+// «Ruth Lang» or «Lang Ruth» for ruth.l, with or without a cue around it.
+function writesNameWithInitial(text, name, initial) {
+  const pairs = text.matchAll(new RegExp(`(?<![\\p{L}])(${PERSON_WORD})(?=[ \\t]+(${PERSON_WORD}|\\p{Lu}\\.))`, 'gu'));
+  for (const [, first, second] of pairs) {
+    const [one, two] = [fold(first), fold(second)];
+    if ((one === name && two.startsWith(initial)) || (two === name && one.startsWith(initial))) return true;
+  }
+  return false;
+}
+
+function namesOnePerson(address, names, text) {
   const [local, domain] = address.toLowerCase().split('@');
   const words = local.replace(/\d+$/u, '').split(/[._-]/u).map(fold);
   // A mailbox word, or a word the domain repeats (the town of
   // «aarau.nord@spitex-aarau.ch»), makes it the employer's own address.
   if (words.some((word) => MAILBOX_WORDS.has(word) || (word.length > 2 && fold(domain).includes(word)))) return false;
   if (PERSON_LOCAL_PART_RX.test(local)) return true;
+  if (TRAILING_INITIAL_LOCAL_PART_RX.test(local)) {
+    return names.has(words[0]) || writesNameWithInitial(text, words[0], words[1]);
+  }
   return SINGLE_WORD_LOCAL_PART_RX.test(local) && names.has(words[0]);
 }
 
@@ -271,7 +286,7 @@ export function stripPersonEmails(text, lang = 'de') {
   let names;
   return text.replace(EMAIL_RX, (address) => {
     names ||= personNames(text);
-    return namesOnePerson(address, names) ? placeholder : address;
+    return namesOnePerson(address, names, text) ? placeholder : address;
   });
 }
 

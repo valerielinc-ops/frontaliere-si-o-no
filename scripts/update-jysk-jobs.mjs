@@ -47,7 +47,7 @@ import {
 } from './lib/dedicated-crawler-common.mjs';
 import { exitCrawlerOnError, fetchHtml } from './lib/crawler-template.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
-import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
+import { archiveRemovedJobsToSlice, releasePublishedFromArchive } from './lib/expired-jobs-archive.mjs';
 import { closureCheckEnabled, probeVacancyPage } from './lib/unlisted-closure-check.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 
@@ -276,20 +276,23 @@ export async function splitClosedJyskJobs(jobs, listedUrls, {
   const listed = new Set(listedUrls);
   const kept = [];
   const closed = [];
+  const live = [];
   let blocked = false;
   for (const job of jobs) {
-    if (!blocked && !listed.has(job.url)) {
+    if (listed.has(job.url)) live.push(job);
+    else if (!blocked) {
       await wait(JYSK_CLOSURE_GAP_MS);
       const { state, reason } = await probe(job);
       if (state === 'closed') {
         closed.push(job);
         continue;
       }
+      if (state === 'open') live.push(job);
       blocked = String(reason).startsWith('blocked-');
     }
     kept.push(job);
   }
-  return { kept, closed };
+  return { kept, closed, live };
 }
 
 /* ── Main ──────────────────────────────────────────────────── */
@@ -368,14 +371,19 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isJyskJob) : [];
-  const { kept, closed } = closureCheckEnabled(JYSK_KEY, { declared: true })
+  const { kept, closed, live } = closureCheckEnabled(JYSK_KEY, { declared: true })
     ? await splitClosedJyskJobs(_sliceJobs, detailUrls)
-    : { kept: _sliceJobs, closed: [] };
+    : { kept: _sliceJobs, closed: [], live: [] };
   if (closed.length > 0) {
     console.log(`  📦 ${closed.length} ad(s) gone from the listing and closed on their own page: archived.`);
+    // Archive first: interrupted here, the next run reads the page again and
+    // removes the duplicate; the other order would lose the address.
     archiveRemovedJobsToSlice(closed, JYSK_KEY);
   }
+  const archive = releasePublishedFromArchive(live, JYSK_KEY);
+  if (archive.released > 0) console.log(`  ♻️ ${archive.released} expired record(s) of published ads folded back into them.`);
   writeJobsCrawlerSlice(JYSK_KEY, kept);
+  archive.commit();
   writeSummaryCrawlerSlice({
     key: JYSK_KEY,
     label: 'JYSK',

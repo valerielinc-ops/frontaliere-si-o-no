@@ -33,6 +33,18 @@ describe('personal e-mail addresses in vacancy descriptions', () => {
   });
 
   // One word is a surname only when the ad itself calls somebody so.
+  it('takes a first name with an initial when the text writes the name', () => {
+    for (const text of [
+      'Fragen beantwortet Ruth Muster: ruth.m@beispiel.ch',
+      'Auskunft: Muster Ruth, ruth_m@beispiel.ch',
+      'Melde dich bei Frau Ruth, ruth.m@beispiel.ch',
+    ]) {
+      expect(stripPersonEmails(text), text).not.toContain('@beispiel');
+    }
+    const unnamed = 'Bewerbungen an haus.b@beispiel.ch';
+    expect(stripPersonEmails(unnamed)).toBe(unnamed);
+  });
+
   it('takes a one-word address when the text names that person', () => {
     for (const text of [
       'Bei Fragen hilft Vera Muster gerne weiter: muster@beispiel.ch',
