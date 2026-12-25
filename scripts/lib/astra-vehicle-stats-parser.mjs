@@ -445,9 +445,15 @@ function parseSharedStrings(xml) {
 
 function parseXmlRow(rowXml, sharedStrings) {
   const values = [];
-  for (const match of rowXml.matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>/g)) {
+  // An empty cell is written self-closed (`<c r="AD2" s="1"/>`). It has to be
+  // matched as a cell of its own: otherwise it runs on into the next `</c>` and
+  // takes that cell's raw value (often a shared-string index) as its own, which
+  // is how weekly CO2 averages of several thousand g/km were produced.
+  for (const match of rowXml.matchAll(
+    /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,
+  )) {
     const attributes = match[1];
-    const body = match[2];
+    const body = match[2] ?? "";
     const reference = xmlAttribute(attributes, "r");
     const type = xmlAttribute(attributes, "t");
     const index = columnIndexFromReference(reference);
@@ -469,6 +475,10 @@ function parseXmlRow(rowXml, sharedStrings) {
  * Parse the public NEUZU_W workbook.  The workbook's `Data` sheet is an
  * already aggregated table (Anzahl Fahrzeuge), so the parser weights each
  * row rather than counting it as one vehicle.
+ *
+ * The sheet holds every registration since 1 January, so the totals returned
+ * here are year-to-date and `period` is the last week they include. They are
+ * not the count of that week.
  */
 export async function aggregateWeeklyXlsx(buffer, { dataset = "weekly" } = {}) {
   let AdmZip;

@@ -592,6 +592,7 @@ async function main() {
       monthlyLatest.byCanton.find((row) => row.code === "TI")?.stock.total || 0,
     ),
   );
+  // Year-to-date total as published by NEUZU_W, not the latest week alone.
   emitOutput("ticino_weekly", String(weeklyLatest.byCanton.TI?.total || 0));
 }
 
