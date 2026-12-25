@@ -1,7 +1,7 @@
 {
   "crawlerKey": "implenia",
-  "assembledAt": "2026-12-24T23:01:55.830Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T10:58:59.836Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "implenia-97bd43b55aa1",
@@ -34,7 +34,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Kalkulation-Zentralschweiz-%28wmd%29%2C-80-100/12911-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:43.199Z",
+      "crawledAt": "2026-12-25T10:58:47.297Z",
       "addressLocality": "Aarau",
       "postalCode": "5000",
       "streetAddress": "Aarau",
@@ -92,7 +92,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:43.199Z",
+      "validThrough": "2027-01-24T10:58:47.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbuchhalter-%28mwd%29%2C-Olten-und-Bern%2C-80/13663-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:30.327Z",
+      "crawledAt": "2026-12-25T10:58:46.027Z",
       "addressLocality": "Aarauerstrasse 11 Postfach-4601 Olten",
       "postalCode": "4600",
       "streetAddress": "Aarauerstrasse 11 Postfach-4601 Olten",
@@ -146,23 +146,23 @@
       "applyUrl": "https://jobs.implenia.com/job/Immobilienbuchhalter-%28mwd%29%2C-Olten-und-Bern%2C-80/13663-de_DE",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
-        ],
         "it": [
           "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
         ],
         "en": [
           "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
         ],
+        "de": [
+          "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
+        ],
         "fr": [
           "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
         ]
       },
-      "previousSlugs": [
-        "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
-      ],
       "firstSeenAt": "2026-12-16T23:11:43.196Z",
       "salaryMin": 78800,
       "salaryMax": 167600,
@@ -178,10 +178,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:08:30.327Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-03-17T10:58:46.027Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-2067316acf69",
@@ -214,7 +212,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Ingenieurbau-Betonbau/14294-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:30.026Z",
+      "crawledAt": "2026-12-25T10:58:46.670Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -265,10 +263,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:08:30.026Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-03-18T10:58:46.670Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-52ac0162e846",
@@ -301,7 +297,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Verkehrswegebau-Tiefbau/14295-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:29.887Z",
+      "crawledAt": "2026-12-25T10:58:46.599Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -352,10 +348,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:08:29.887Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-03-18T10:58:46.599Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-1224f84b9f44",
@@ -388,7 +382,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-Modernisierung-%28wmd%29%2C-80-100%2C-Opfikon/14135-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.980Z",
+      "crawledAt": "2026-12-25T10:58:46.279Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -444,7 +438,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T23:01:42.980Z",
+      "validThrough": "2027-02-18T10:58:46.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -478,7 +472,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-HLKS-f%C3%BCr-Datacenter-%28wmd%29-100%2C-Opfikon/13777-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.891Z",
+      "crawledAt": "2026-12-25T10:58:45.706Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -530,7 +524,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:01:42.891Z",
+      "validThrough": "2027-03-18T10:58:45.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -564,7 +558,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Fachspezialist-Bauphysik-&-Akustik-%28mwd%29%2C-Opfikon%2C-80-100/12967-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:29.410Z",
+      "crawledAt": "2026-12-25T10:58:45.571Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -613,10 +607,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:08:29.410Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-01-24T10:58:45.571Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7803783c62eb",
@@ -649,7 +641,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Technischer-Leiterin-%28mwd%29%2C-Z%C3%BCrich%2C-80/14078-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.556Z",
+      "crawledAt": "2026-12-25T10:58:45.442Z",
       "addressLocality": "Zürich (Masch",
       "postalCode": "8005",
       "streetAddress": "Maschinenstrasse 11",
@@ -698,7 +690,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:01:41.556Z",
+      "validThrough": "2027-02-11T10:58:45.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -732,7 +724,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-%28mwd%29%2C-Zug%2C-70-100/13437-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:28.858Z",
+      "crawledAt": "2026-12-25T10:58:45.220Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "streetAddress": "Feldpark 3",
@@ -784,16 +776,14 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T11:08:28.858Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-02-15T10:58:45.220Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-d0ca2c2701bf",
       "slug": "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
       "slugByLocale": {
-        "it": "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
+        "it": "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
         "en": "project-manager-contact-center-transformation-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm",
         "de": "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
         "fr": "gestionnaire-de-projet-centre-de-contact-transformation-h-f-d-winterthur-80-100-implenia-winterthur-roter-turm"
@@ -820,7 +810,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Contact-Center-Transformation-%28mwd%29%2C-Winterthur%2C-80-100/14165-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:28.428Z",
+      "crawledAt": "2026-12-25T10:58:45.081Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -843,14 +833,12 @@
       "previousSlugs": [
         "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
         "project-manager-contatto-centro-trasformazione-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm",
-        "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
-        "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm"
+        "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
-          "project-manager-contatto-centro-trasformazione-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm",
-          "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm"
+          "project-manager-contatto-centro-trasformazione-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm"
         ],
         "en": [
           "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
@@ -882,10 +870,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T11:08:28.428Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-02-22T10:58:45.081Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-1b9cdac52d2a",
@@ -918,7 +904,7 @@
       "url": "https://jobs.implenia.com/job/Customer-Consultant-Bewirtschaftung-%28mwd%29%2C-Winterthur%2C-60-100/12689-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:27.986Z",
+      "crawledAt": "2026-12-25T10:58:44.920Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -974,10 +960,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:08:27.986Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-01-24T10:58:44.920Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-4d41ff39ddbd",
@@ -1010,7 +994,7 @@
       "url": "https://jobs.implenia.com/job/Projektleitung-Immobilienbuchhaltung-%28mwd%29%2C-Winterthur-oder-Opfikon%2C-60-100/13858-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:27.746Z",
+      "crawledAt": "2026-12-25T10:58:44.781Z",
       "addressLocality": "Technikumstrasse 61 Postfach-8400 Winterthur",
       "postalCode": "8400",
       "streetAddress": "Technikumstrasse 61 Postfach-8400 Winterthur",
@@ -1059,10 +1043,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:08:27.746Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-01-24T10:58:44.781Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-5015a2c7b343",
@@ -1095,7 +1077,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Bewirtschaftungsspezialist-%28mwd%29%2C-Regionaleinsatz%2C-80/14225-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.321Z",
+      "crawledAt": "2026-12-25T10:58:44.224Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Grosspeteranlage 5+7",
@@ -1157,7 +1139,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:42.321Z",
+      "validThrough": "2027-03-17T10:58:44.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1191,7 +1173,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Umbau-Region-ZH-%28wmd%29/14256-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:43.035Z",
+      "crawledAt": "2026-12-25T10:58:46.758Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1240,7 +1222,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:01:43.035Z",
+      "validThrough": "2027-03-18T10:58:46.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1274,7 +1256,7 @@
       "url": "https://jobs.implenia.com/job/%28Junior%29-Immobilienbewirtschafter-%28mwd%29%2C-Basel-Grosspeteranlage%2C-70/14288-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:27.041Z",
+      "crawledAt": "2026-12-25T10:58:46.385Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Grosspeteranlage 5+7",
@@ -1323,10 +1305,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:08:27.041Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T23:01:43.213Z"
+      "validThrough": "2027-03-18T10:58:46.385Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6757e4009d22",
@@ -1359,7 +1339,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumanagement-%28mwd%29%2C-Basel%2C-80-100/14100-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.078Z",
+      "crawledAt": "2026-12-25T10:58:43.945Z",
       "addressLocality": "Olten",
       "postalCode": "4600",
       "streetAddress": "Olten",
@@ -1408,7 +1388,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:01:41.078Z",
+      "validThrough": "2027-02-19T10:58:43.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1442,7 +1422,7 @@
       "url": "https://jobs.implenia.com/job/Head-BIM-Digital-Construction-ICE-%28wmd%29/14126-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.361Z",
+      "crawledAt": "2026-12-25T10:58:44.060Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1485,7 +1465,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:41.361Z",
+      "validThrough": "2027-03-17T10:58:44.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1519,7 +1499,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Geologe-%28wmd%29/14257-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.352Z",
+      "crawledAt": "2026-12-25T10:58:44.588Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1568,7 +1548,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:40.352Z",
+      "validThrough": "2027-03-17T10:58:44.588Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1602,7 +1582,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Rohbau%2C-Ausbau-und-Architektur-Data-Center/13774-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.218Z",
+      "crawledAt": "2026-12-25T10:58:43.488Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1658,7 +1638,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:40.218Z",
+      "validThrough": "2027-01-24T10:58:43.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1692,7 +1672,7 @@
       "url": "https://jobs.implenia.com/job/Projektingenieur-%28wmd%29-Civil%2C-Structural-&-Architectural-Data-Center/13775-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.090Z",
+      "crawledAt": "2026-12-25T10:58:44.663Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1741,7 +1721,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:40.090Z",
+      "validThrough": "2027-01-24T10:58:44.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1765,17 +1745,17 @@
       },
       "description": "Als führender Immobilien-Dienstleister bieten wir unseren Kunden im Bereich Kommerzielle Immobilien ein umfassendes Dienstleistungspaket für Retail-Liegenschaften, Areale und Geschäftshäuser an.\n\nVon der kaufmännischen und technischen Bewirtschaftung, über Marketing und Vermarktung, bis hin zur Zwischennutzung und Community Management.\n\nZur Unterstützung unseres Teams Kommerzielle Immobilien Mitte in Basel suchen wir nach Vereinbarung eine dynamische und fachkompetente Persönlichkeit als\n\nSachbearbeiter Kommerzielle Immobilien (m/w/d)\n\nBasel (Office: Stücki Park), 60%\n\nDas bewegst du:\n\n• Du unterstützt die kaufmännische Leitung sowie den Real Estate Site Manager bei sämtlichen administrativen Belangen innerhalb des zu betreuenden Portefeuilles sowie bei der Vermietung von unterschiedlichen Nutzungsarten\n\n• Telefonische und schriftliche Kontakte mit Mietern, Hauswarten, Handwerkern und Ämtern gehören weiter zu deinem Aufgabengebiet\n\n• Du prüfst Bewerbungen, bist zuständig für das Einholen von Referenzen sowie das Erstellen von Mietverträgen für Nebenobjekte\n\n• Wohnungsbesichtigungen planst du, führst du durch und übernimmst die Nachbearbeitung\n\n• Du kontrollierst, kontierst und verarbeitest diverse Zahlungen, dabei verrechnest du Kreditorenrechnungen weiter und erstellst Debitorenrechnungen\n\n• Reportings, wie Umsatzmeldungen und Parkingeinnahmen werden von dir erstellt und überwacht\n\nDeshalb gelingt es dir:\n\n• Eine kaufmännische Grundausbildung und mind. 3 Jahre kaufmännische Berufserfahrung bringst du mit (Weiterbildung und Erfahrung im Immobilienbereich sind von Vorteil)\n\n• Du verfügst über stilsichere Deutsch- und Englischkenntnisse in Wort und Schrift (französisch mündlich von Vorteil)\n\n• Du besitzt gute MS-Office Anwenderkenntnisse\n\n• Du bist ein Teamplayer und arbeitest selbständig sowie strukturiert\n\n• Deine flexible, belastbare und kundenorientierte Persönlichkeit mit viel Eigeninitiative zeichnet dich aus\n\nHier einige unserer Benefits:\n\n• Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n\n• Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n\n• Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n\n• Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa",
       "descriptionByLocale": {
-        "it": "In qualità di fornitore leader di servizi immobiliari, offriamo ai nostri clienti nel settore degli immobili commerciali un pacchetto di servizi completo per immobili di vendita al dettaglio, superfici ed edifici commerciali.\n\nDalla gestione commerciale e tecnica, al marketing e marketing, all'uso temporaneo e alla gestione della comunità.\n\nPer supportare il nostro team del Centro immobiliare commerciale a Basilea, cerchiamo una personalità dinamica e competente su appuntamento\n\nImpiegato immobiliare commerciale (m/f/d)\n\nBasilea (Sede: Stücki Park), 60%\n\nQuesto è ciò che muovi:\n\n• Supporti la direzione commerciale e il direttore del cantiere immobiliare in tutte le questioni amministrative relative al portafoglio da gestire nonché nelle locazioni di diverse tipologie d'uso\n\n• Fanno parte della vostra responsabilità anche i contatti telefonici e scritti con locatari, custodi, commercianti e autorità\n\n• Esamini le richieste, sei responsabile dell'ottenimento di referenze e della stesura di contratti di affitto per proprietà secondarie\n\n• Pianifichi e realizzi le visite degli appartamenti e ti occupi del lavoro successivo\n\n• Controlli, rendi conto ed elabori vari pagamenti, fatturando fatture fornitore e creando fatture debitore\n\n• Rapporti come quelli sulle vendite e sui ricavi dei parcheggi vengono creati e monitorati da te\n\nEcco perché hai successo:\n\n• Possiedi una formazione commerciale di base e almeno 3 anni di esperienza professionale commerciale (la formazione continua e l'esperienza nel settore immobiliare costituiscono un vantaggio)\n\n• Conoscenza fluente del tedesco e dell'inglese scritto e parlato (il francese orale è un vantaggio)\n\n• Hai una buona conoscenza degli utenti di MS Office\n\n• Sei un giocatore di squadra e lavori in modo indipendente e strutturato\n\n• La tua personalità flessibile, resiliente e orientata al cliente con molta iniziativa ti distingue\n\nEcco alcuni dei nostri vantaggi:\n\n• Orario di lavoro: Viviamo lavorando in mobilità con orari di lavoro individuali (annuali) e/o lavoro part-time. È possibile lavorare in casa fino al 40%. Per noi l’equilibrio tra lavoro e vita privata è molto importante, perché per noi sono importanti dipendenti equilibrati e rilassati. È possibile acquistare vacanze aggiuntive.\n\n• Mobilità e cibo: ricevi un contributo per il tuo cellulare. Diamo anche un contributo per i vostri pasti.\n\n• Formazione e perfezionamento: il sostegno ai dipendenti è una parte importante della nostra cultura. Approfittate del generoso sostegno alla formazione interna ed esterna e al perfezionamento. Offriamo opportunità di carriera nelle funzioni gestionali, specialistiche e di progetto\n\n• Stipendio: con noi puoi aspettarti una retribuzione basata sul mercato con assoluta parità salariale per tutti i sessi. Le prestazioni della cassa pensione sono interessanti e potete scegliere tra diversi modelli quella che fa per voi. L’assicurazione contro gli infortuni copre il reparto ospedaliero privato.\n\nPuoi trovare maggiori informazioni sui nostri vantaggi nella nostra pagina dedicata alle carriere.\n\n#Wincasa",
-        "en": "As a leading real estate service provider, we offer our customers a comprehensive package of services for retail properties, areas and commercial buildings in the area of commercial real estate.\n\nFrom commercial and technical management, marketing and marketing, to intermediate use and community management.\n\nTo support our team Commercial Real Estate Center in Basel, we are looking for an agreement to create a dynamic and competent personality as a\n\nAgent Commercial Real Estate (m/f/d)\n\nBasel (Office: Stücki Park), 60%\n\nYou move it.\n\n• You support the commercial management and the Real Estate Site Manager in all administrative matters within the Portef Eliles to be looked after and in the rental of different types of use\n\n• Telephone and written contacts with tenants, housekeepers, craftsmen and offices are still part of your area of responsibility\n\n• You check applications, are responsible for obtaining references and creating rental contracts for ancillary properties\n\n• You will take care of your accommodation, do the post-processing\n\n• You control, control and process various payments, you continue to charge creditor bills and you start debitor bills\n\n• Reportings, such as sales reports and parking revenues are created and monitored by you\n\nSo you're gonna be fine.\n\n• A basic commercial training and a basic basic level. 3 years of commercial experience you bring with you (further training and experience in the real estate sector are of advantage)\n\n• You have a knowledge of German and English in words and writing (French orally of advantage)\n\n• You have good MS-Office user knowledge\n\n• You are a team player and work independently and structured\n\n• Your flexible, resilient and customer-oriented personality with a lot of self-initiative distinguishes you\n\nHere are some of our ones:\n\n• Working hours: We live mobile work with individual (year) working time and/or part-time work. Up to 40% of the home office is possible. Work-life balance is highly recommended, because balanced and recovered employees are important to us. Purchase of additional holidays is possible.\n\n• Mobility and catering: You will receive a contribution for your mobile phone. We will also contribute to your catering.\n\n• Training and further education: Sponsoring employees is an important part of our culture. Benefit from generous support in internal and external training and further education. We offer career opportunities in management, specialist and project functions\n\n• Salär: With us, a market-oriented compensation with absolute equal pay for all genders awaits you. Pension fund benefits are attractive and you can choose from different models that suit you. The accident insurance covers the private hospital department.\n\nFor more information about our free range of benefits, please visit our career page.\n\n#Wincasa",
-        "de": "Als führender Immobilien-Dienstleister bieten wir unseren Kunden im Bereich Kommerzielle Immobilien ein umfassendes Dienstleistungspaket für Retail-Liegenschaften, Areale und Geschäftshäuser an.\n\nVon der kaufmännischen und technischen Bewirtschaftung, über Marketing und Vermarktung, bis hin zur Zwischennutzung und Community Management.\n\nZur Unterstützung unseres Teams Kommerzielle Immobilien Mitte in Basel suchen wir nach Vereinbarung eine dynamische und fachkompetente Persönlichkeit als\n\nSachbearbeiter Kommerzielle Immobilien (m/w/d)\n\nBasel (Office: Stücki Park), 60%\n\nDas bewegst du:\n\n• Du unterstützt die kaufmännische Leitung sowie den Real Estate Site Manager bei sämtlichen administrativen Belangen innerhalb des zu betreuenden Portefeuilles sowie bei der Vermietung von unterschiedlichen Nutzungsarten\n\n• Telefonische und schriftliche Kontakte mit Mietern, Hauswarten, Handwerkern und Ämtern gehören weiter zu deinem Aufgabengebiet\n\n• Du prüfst Bewerbungen, bist zuständig für das Einholen von Referenzen sowie das Erstellen von Mietverträgen für Nebenobjekte\n\n• Wohnungsbesichtigungen planst du, führst du durch und übernimmst die Nachbearbeitung\n\n• Du kontrollierst, kontierst und verarbeitest diverse Zahlungen, dabei verrechnest du Kreditorenrechnungen weiter und erstellst Debitorenrechnungen\n\n• Reportings, wie Umsatzmeldungen und Parkingeinnahmen werden von dir erstellt und überwacht\n\nDeshalb gelingt es dir:\n\n• Eine kaufmännische Grundausbildung und mind. 3 Jahre kaufmännische Berufserfahrung bringst du mit (Weiterbildung und Erfahrung im Immobilienbereich sind von Vorteil)\n\n• Du verfügst über stilsichere Deutsch- und Englischkenntnisse in Wort und Schrift (französisch mündlich von Vorteil)\n\n• Du besitzt gute MS-Office Anwenderkenntnisse\n\n• Du bist ein Teamplayer und arbeitest selbständig sowie strukturiert\n\n• Deine flexible, belastbare und kundenorientierte Persönlichkeit mit viel Eigeninitiative zeichnet dich aus\n\nHier einige unserer Benefits:\n\n• Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n\n• Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n\n• Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n\n• Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa",
-        "fr": "En tant que prestataire leader de services immobiliers, nous proposons à nos clients du secteur de l'immobilier commercial une offre de services complète pour les immeubles commerciaux, les zones et les bâtiments commerciaux.\n\nDe la gestion commerciale et technique, au marketing et marketing, en passant par l'intérim et le community management.\n\nPour soutenir notre équipe du Centre Immobilier Commercial à Bâle, nous recherchons sur rendez-vous une personnalité dynamique et compétente\n\nCommis immobilier commercial (h/f/d)\n\nBâle (Bureau: Stücki Park), 60%\n\nVoici ce que vous déplacez:\n\n• Vous accompagnez la direction commerciale et le gestionnaire du site immobilier dans toutes les questions administratives au sein du portefeuille à gérer ainsi que dans la location de différents types d'usage\n\n• Les contacts téléphoniques et écrits avec les locataires, les gardiens, les commerçants et les autorités font également partie de votre domaine de responsabilité.\n\n• Vous étudiez les dossiers, êtes responsable de l'obtention des références et de la rédaction des contrats de location des propriétés secondaires\n\n• Vous planifiez et réalisez les visites d'appartements et vous occupez du suivi des travaux\n\n• Vous contrôlez, comptabilisez et traitez divers paiements, facturez les factures fournisseurs et créez les factures débiteurs.\n\n• Les rapports tels que les rapports de ventes et les revenus de stationnement sont créés et surveillés par vous.\n\nC'est pourquoi vous réussissez:\n\n• Vous disposez d'une formation commerciale de base et d'au moins 3 ans d'expérience professionnelle commerciale (une formation complémentaire et une expérience dans le secteur immobilier sont un avantage)\n\n• Vous maîtrisez couramment l'allemand et l'anglais écrits et parlés (le français oral est un avantage)\n\n• Vous avez de bonnes connaissances utilisateur de MS Office\n\n• Vous avez l'esprit d'équipe et travaillez de manière autonome et structurée\n\n• Votre personnalité flexible, résiliente et orientée client avec beaucoup d'initiative vous distingue\n\nVoici quelques-uns de nos avantages:\n\n• Horaires de travail: Nous vivons un travail mobile avec des horaires de travail individuels (annuels) et/ou un travail à temps partiel. Jusqu'à 40 % de travail à domicile est possible. L'équilibre entre vie professionnelle et vie privée est très important pour nous, car des employés équilibrés et détendus sont importants pour nous. L'achat de vacances supplémentaires est possible.\n\n• Mobilité et alimentation: Vous recevez une contribution pour votre téléphone portable. Nous apportons également une contribution à vos repas.\n\n• Formation et perfectionnement: Soutenir les employés est un élément important de notre culture. Bénéficiez d’un soutien généreux pour la formation interne et externe et la formation continue. Nous offrons des opportunités de carrière dans des fonctions de gestion, de spécialisation et de projet\n\n• Salaire: chez nous, vous pouvez vous attendre à une rémunération basée sur le marché avec une égalité salariale absolue pour tous les sexes. Les prestations de la caisse de pension sont attractives et vous pouvez choisir parmi différents modèles celle qui vous convient. L'assurance accident couvre la division hospitalière privée.\n\nVous pouvez trouver plus d’informations sur nos avantages sur notre page carrières.\n\n#Wincasa"
+        "it": "In qualità di fornitore leader di servizi immobiliari, offriamo ai nostri clienti nel settore degli immobili commerciali un pacchetto di servizi completo per immobili di vendita al dettaglio, superfici ed edifici commerciali.\n\nDalla gestione commerciale e tecnica, al marketing e marketing, all'uso temporaneo e alla gestione della comunità.\n\nPer supportare il nostro team del Centro immobiliare commerciale a Basilea, cerchiamo una personalità dinamica e competente su appuntamento\n\nImpiegato immobiliare commerciale (m/f/d)\n\nBasilea (Sede: Stücki Park), 60%\n\nQuesto è ciò che muovi:\n\n- Affianchi la direzione commerciale ed il direttore del cantiere immobiliare in tutte le questioni amministrative all'interno del portafoglio da gestire nonché nelle locazioni di diverse tipologie d'uso\n- Fanno parte della vostra responsabilità anche i contatti telefonici e scritti con inquilini, custodi, artigiani e autorità\n- Controlli le richieste, sei responsabile dell'ottenimento di referenze e della stesura di contratti di affitto per immobili secondari\n- Pianifichi ed effettui le visite degli appartamenti e ti occupi del lavoro di follow-up\n- Controlli, rendi conto ed elabori vari pagamenti, fatture fatture fornitore e creazione fatture debitore\n- Rapporti come quelli sulle vendite e sulle entrate dei parcheggi vengono creati e monitorati da te\n\nEcco perché hai successo:\n\n- Possiedi una formazione commerciale di base e almeno 3 anni di esperienza professionale commerciale (la formazione continua e l'esperienza nel settore immobiliare costituiscono un vantaggio)\n- Conoscenza fluente della lingua tedesca e inglese scritta e parlata (il francese orale costituisce un vantaggio)\n- Hai una buona conoscenza degli utenti di MS Office\n- Sei un giocatore di squadra e lavori in modo indipendente e strutturato\n- La tua personalità flessibile, resiliente e orientata al cliente con molta iniziativa ti distingue\n\nEcco alcuni dei nostri vantaggi:\n\n- Orario di lavoro: viviamo di lavoro mobile con orari di lavoro individuali (annuali) e/o lavoro part-time. È possibile lavorare in casa fino al 40%. Per noi l’equilibrio tra lavoro e vita privata è molto importante, perché per noi sono importanti dipendenti equilibrati e rilassati. È possibile acquistare vacanze aggiuntive.\n- Mobilità e cibo: ricevi un contributo per il tuo cellulare. Diamo anche un contributo per i vostri pasti.\n- Formazione e perfezionamento: il sostegno ai dipendenti è una parte importante della nostra cultura. Approfittate del generoso sostegno alla formazione interna ed esterna e al perfezionamento. Offriamo opportunità di carriera nelle funzioni gestionali, specialistiche e di progetto\n- Stipendio: con noi puoi aspettarti una remunerazione basata sul mercato con assoluta parità salariale per tutti i sessi. Le prestazioni della cassa pensione sono interessanti e potete scegliere tra diversi modelli quella che fa per voi. L’assicurazione contro gli infortuni copre il reparto ospedaliero privato.\n\nPuoi trovare maggiori informazioni sui nostri vantaggi nella nostra pagina dedicata alle carriere.\n\n#Wincasa",
+        "en": "As a leading real estate service provider, we offer our customers a comprehensive package of services for retail properties, areas and commercial buildings in the area of commercial real estate.\n\nFrom commercial and technical management, marketing and marketing, to intermediate use and community management.\n\nTo support our team Commercial Real Estate Center in Basel, we are looking for an agreement to create a dynamic and competent personality as a\n\nAgent Commercial Real Estate (m/f/d)\n\nBasel (Office: Stücki Park), 60%\n\nYou move it.\n\n- You support the commercial management and the Real Estate Site Manager in all administrative matters within the Portef Eliles to be looked after and in the rental of different types of use\n- Telephone and written contacts with tenants, housekeepers, craftsmen and offices are still part of your area of responsibility\n- You check applications, are responsible for obtaining references and creating rental contracts for ancillary properties\n- You plan a house tour, you do the post-processing\n- You control, control and process various payments, you continue to charge creditor bills and start debitor bills\n- Reportings, such as sales reports and parking revenues are created and monitored by you\n\nSo you're gonna be fine.\n\n- A basic commercial training and a basic principle. 3 years of commercial experience bring you with (further training and experience in the real estate sector are of advantage)\n- You have a knowledge of German and English in words and writing (French orally of advantage)\n- You have good MS-Office user knowledge\n- You are a team player and work independently and structured\n- Your flexible, resilient and customer-oriented personality with a lot of self-initiative distinguishes you\n\nHere are some of our ones:\n\n- Working hours: We live mobile working with individual (year) working hours and/or part-time work. Up to 40% of the home office is possible. Work-life balance is great for us, because balanced and recovered employees are important to us. Purchase of additional holidays is possible.\n- Mobility and catering: You will receive a contribution for the mobile phone. We will also make a contribution for your catering.\n- Training and further education: Sponsoring employees is an important part of our culture. Benefit from generous support in internal and external training and further education. We offer career opportunities in management, specialist and project functions\n- Salär: With us, a market-oriented salary with absolute equal pay for all genders awaits you. Pension fund benefits are attractive and you can choose from different models that suit you. The accident insurance covers the private hospital department.\n\nFor more information about our free range of benefits, please visit our career page.\n\n#Wincasa",
+        "de": "Als führender Immobilien-Dienstleister bieten wir unseren Kunden im Bereich Kommerzielle Immobilien ein umfassendes Dienstleistungspaket für Retail-Liegenschaften, Areale und Geschäftshäuser an.\n\nVon der kaufmännischen und technischen Bewirtschaftung, über Marketing und Vermarktung, bis hin zur Zwischennutzung und Community Management.\n\nZur Unterstützung unseres Teams Kommerzielle Immobilien Mitte in Basel suchen wir nach Vereinbarung eine dynamische und fachkompetente Persönlichkeit als\n\n**Sachbearbeiter Kommerzielle Immobilien (m/w/d)**\n\nBasel (Office: Stücki Park), 60%\n\n## Das bewegst du:\n\n- Du unterstützt die kaufmännische Leitung sowie den Real Estate Site Manager bei sämtlichen administrativen Belangen innerhalb des zu betreuenden Portefeuilles sowie bei der Vermietung von unterschiedlichen Nutzungsarten\n- Telefonische und schriftliche Kontakte mit Mietern, Hauswarten, Handwerkern und Ämtern gehören weiter zu deinem Aufgabengebiet\n- Du prüfst Bewerbungen, bist zuständig für das Einholen von Referenzen sowie das Erstellen von Mietverträgen für Nebenobjekte\n- Wohnungsbesichtigungen planst du, führst du durch und übernimmst die Nachbearbeitung\n- Du kontrollierst, kontierst und verarbeitest diverse Zahlungen, dabei verrechnest du Kreditorenrechnungen weiter und erstellst Debitorenrechnungen\n- Reportings, wie Umsatzmeldungen und Parkingeinnahmen werden von dir erstellt und überwacht\n\n## Deshalb gelingt es dir:\n\n- Eine kaufmännische Grundausbildung und mind. 3 Jahre kaufmännische Berufserfahrung bringst du mit (Weiterbildung und Erfahrung im Immobilienbereich sind von Vorteil)\n- Du verfügst über stilsichere Deutsch- und Englischkenntnisse in Wort und Schrift (französisch mündlich von Vorteil)\n- Du besitzt gute MS-Office Anwenderkenntnisse\n- Du bist ein Teamplayer und arbeitest selbständig sowie strukturiert\n- Deine flexible, belastbare und kundenorientierte Persönlichkeit mit viel Eigeninitiative zeichnet dich aus\n\n## Hier einige unserer Benefits:\n\n- Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n- Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n- Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n- Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa",
+        "fr": "En tant que prestataire leader de services immobiliers, nous proposons à nos clients du secteur de l'immobilier commercial une offre de services complète pour les immeubles commerciaux, les zones et les bâtiments commerciaux.\n\nDe la gestion commerciale et technique, au marketing et marketing, en passant par l'intérim et le community management.\n\nPour soutenir notre équipe du Centre Immobilier Commercial à Bâle, nous recherchons sur rendez-vous une personnalité dynamique et compétente\n\nCommis immobilier commercial (h/f/d)\n\nBâle (Bureau: Stücki Park), 60%\n\nVoici ce que vous déplacez:\n\n- Vous accompagnez la direction commerciale et le gestionnaire du site immobilier dans toutes les questions administratives au sein du portefeuille à gérer ainsi que dans la location de différents types d'usage\n- Les contacts téléphoniques et écrits avec les locataires, les gardiens, les artisans et les autorités font également partie de votre domaine de responsabilité\n- Vous contrôlez les candidatures, êtes responsable de l'obtention des références et de la rédaction des contrats de location des biens secondaires\n- Vous planifiez et réalisez les visites des appartements et vous occupez du suivi des travaux\n- Vous contrôlez, comptabilisez et traitez divers paiements, facturez les factures fournisseurs et créez les factures débiteurs\n- Des rapports tels que les rapports de ventes et les revenus de stationnement sont créés et surveillés par vous\n\nC'est pourquoi vous réussissez:\n\n- Vous disposez d'une formation commerciale de base et d'au moins 3 ans d'expérience professionnelle commerciale (une formation complémentaire et une expérience dans le secteur immobilier sont un avantage)\n- Vous maîtrisez couramment l'allemand et l'anglais, écrits et parlés (le français oral est un avantage)\n- Vous avez de bonnes connaissances utilisateur de MS Office\n- Vous avez l'esprit d'équipe et travaillez de manière autonome et structurée\n- Votre personnalité flexible, résiliente et orientée client avec beaucoup d'initiative vous distingue\n\nVoici quelques-uns de nos avantages:\n\n- Horaires de travail: Nous vivons un travail mobile avec des horaires de travail individuels (annuels) et/ou à temps partiel. Jusqu'à 40 % de travail à domicile est possible. L'équilibre entre vie professionnelle et vie privée est très important pour nous, car des employés équilibrés et détendus sont importants pour nous. L'achat de vacances supplémentaires est possible.\n- Mobilité et alimentation: Vous recevez une contribution pour votre téléphone portable. Nous apportons également une contribution à vos repas.\n- Formation et perfectionnement: Soutenir les collaborateurs est un élément important de notre culture. Bénéficiez d’un soutien généreux pour la formation interne et externe et la formation continue. Nous offrons des opportunités de carrière dans des fonctions de gestion, de spécialisation et de projet\n- Salaire: Chez nous, vous pouvez vous attendre à une rémunération basée sur le marché avec une égalité salariale absolue pour tous les sexes. Les prestations de la caisse de pension sont attractives et vous pouvez choisir parmi différents modèles celle qui vous convient. L'assurance accident couvre la division hospitalière privée.\n\nVous pouvez trouver plus d’informations sur nos avantages sur notre page carrières.\n\n#Wincasa"
       },
       "location": "Basilea Città",
       "canton": "BS",
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Kommerzielle-Immobilien-%28mwd%29%2C-Basel-%28St%C3%BCcki-Park%29%2C-60/14151-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.953Z",
+      "crawledAt": "2026-12-25T10:58:44.377Z",
       "addressLocality": "Basilea Città",
       "postalCode": "4057",
       "streetAddress": "Basilea Città",
@@ -1825,10 +1805,11 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:39.953Z",
+      "validThrough": "2027-03-03T10:58:44.377Z",
       "validThroughSource": "last-observed-window",
       "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 3084
+      "localeMismatchSuppressedLen": 3084,
+      "retranslationAttempts": 1
     },
     {
       "id": "implenia-7c216af37dd1",
@@ -1861,7 +1842,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-mit-Vermietungsaufgaben-%28mwd%29%2C-Baden%2C-50/14060-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.780Z",
+      "crawledAt": "2026-12-25T10:58:43.309Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -1910,7 +1891,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:01:39.780Z",
+      "validThrough": "2027-02-12T10:58:43.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1944,7 +1925,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-CMSM-%28mwd%29%2C-Bern%2C-80-100/14202-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.594Z",
+      "crawledAt": "2026-12-25T10:58:43.141Z",
       "addressLocality": "Laupenstrasse 19 Postfach-3001 Bern",
       "postalCode": "3004",
       "streetAddress": "Laupenstrasse 19 Postfach-3001 Bern",
@@ -1993,7 +1974,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:39.594Z",
+      "validThrough": "2027-03-03T10:58:43.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2027,7 +2008,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Wallisellen%2C-80-100/14169-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.387Z",
+      "crawledAt": "2026-12-25T10:58:42.962Z",
       "addressLocality": "Wallisellen",
       "postalCode": "8304",
       "streetAddress": "Industriestrasse 43",
@@ -2076,7 +2057,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T23:01:39.387Z",
+      "validThrough": "2027-02-23T10:58:42.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2110,7 +2091,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Baden%2C-80-100/14066-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:39.150Z",
+      "crawledAt": "2026-12-25T10:58:42.773Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2159,7 +2140,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:01:39.150Z",
+      "validThrough": "2027-02-12T10:58:42.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2193,7 +2174,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Tunnelbau-%28mwd%29-80-100/9854-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.865Z",
+      "crawledAt": "2026-12-25T10:58:42.470Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2260,7 +2241,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.865Z",
+      "validThrough": "2027-01-24T10:58:42.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2294,7 +2275,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Tunnelbau-%28mwd%29-80-100/10973-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.714Z",
+      "crawledAt": "2026-12-25T10:58:42.395Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2343,7 +2324,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.714Z",
+      "validThrough": "2027-01-24T10:58:42.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2377,7 +2358,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Projektleiterin-Spezialtiefbau%2C-80-100/11845-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.588Z",
+      "crawledAt": "2026-12-25T10:58:42.327Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2441,7 +2422,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.588Z",
+      "validThrough": "2027-01-24T10:58:42.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2475,7 +2456,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Umbau%2C-Opfikon/10421-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.529Z",
+      "crawledAt": "2026-12-25T10:58:42.260Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2527,7 +2508,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:38.529Z",
+      "validThrough": "2027-03-03T10:58:42.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2561,7 +2542,7 @@
       "url": "https://jobs.implenia.com/job/Juniorprojektleiter-Elektro-%28mwd%29%2C-Gisikon%2C-80-100/13043-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.449Z",
+      "crawledAt": "2026-12-25T10:58:42.005Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -2615,7 +2596,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:38.449Z",
+      "validThrough": "2027-01-24T10:58:42.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2649,7 +2630,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Elektroplanung-%28mwd%29%2C-Gisikon-Opfikon-Bern%29/13041-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.310Z",
+      "crawledAt": "2026-12-25T10:58:41.931Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -2705,7 +2686,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.310Z",
+      "validThrough": "2027-01-24T10:58:41.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2739,7 +2720,7 @@
       "url": "https://jobs.implenia.com/job/Sicherheitsw%C3%A4rter-Sicherheitschef/12496-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:38.252Z",
+      "crawledAt": "2026-12-25T10:58:41.865Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2792,7 +2773,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:38.252Z",
+      "validThrough": "2027-01-24T10:58:41.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2826,7 +2807,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Project-Manager-Data-Center-%28mfd%29%2C-Opfikon%2C-80-100/14180-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T23:01:38.179Z",
+      "crawledAt": "2026-12-25T10:58:41.472Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -2875,7 +2856,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:38.179Z",
+      "validThrough": "2027-03-03T10:58:41.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2953,7 +2934,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T23:01:38.112Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-3191e0ab8a7d",
@@ -2986,7 +2969,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-im-Infrastrukturbereich-%28wmd%29/12818-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.967Z",
+      "crawledAt": "2026-12-25T10:58:41.800Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3035,7 +3018,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:01:37.967Z",
+      "validThrough": "2027-03-17T10:58:41.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3069,7 +3052,7 @@
       "url": "https://jobs.implenia.com/job/Payroll-Generalist-%28mwd%29-60%2C-Opfikon/14199-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.896Z",
+      "crawledAt": "2026-12-25T10:58:41.327Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3112,7 +3095,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:01:37.896Z",
+      "validThrough": "2027-03-17T10:58:41.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3146,7 +3129,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Elektrotechnik-%28wmd%29/13245-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.829Z",
+      "crawledAt": "2026-12-25T10:58:41.626Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3202,7 +3185,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:37.829Z",
+      "validThrough": "2027-01-24T10:58:41.626Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3236,7 +3219,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-GUTU-%28wmd%29%2C-80-100%2C-Luzern/14191-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.694Z",
+      "crawledAt": "2026-12-25T10:58:41.266Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3287,7 +3270,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:01:37.694Z",
+      "validThrough": "2027-03-08T10:58:41.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3321,7 +3304,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-GUTU-Spezialprojekte%2C-Opfikon/13876-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.248Z",
+      "crawledAt": "2026-12-25T10:58:40.577Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3373,7 +3356,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:36.248Z",
+      "validThrough": "2027-03-03T10:58:40.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3407,7 +3390,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiterin-Lehrger%C3%BCstbau-und-Br%C3%BCckenbau%2C-80-100/12594-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.157Z",
+      "crawledAt": "2026-12-25T10:58:40.480Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3456,7 +3439,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:36.157Z",
+      "validThrough": "2027-01-24T10:58:40.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3490,7 +3473,7 @@
       "url": "https://jobs.implenia.com/job/Health-and-Safety-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-100/14064-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T23:01:36.028Z",
+      "crawledAt": "2026-12-25T10:58:40.390Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3542,7 +3525,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:36.028Z",
+      "validThrough": "2027-03-03T10:58:40.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3805,7 +3788,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T23:01:37.506Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-f6bd8e90cfec",
@@ -3893,7 +3878,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T23:01:37.446Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-0837b16de240",
@@ -3926,7 +3913,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Sanit%C3%A4r-%28mwd%29%2C-Opfikon%2C-100/13680-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.964Z",
+      "crawledAt": "2026-12-25T10:58:40.327Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3984,7 +3971,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.964Z",
+      "validThrough": "2027-01-24T10:58:40.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4018,7 +4005,7 @@
       "url": "https://jobs.implenia.com/job/Polier-im-Lehrger%C3%BCst-und-Br%C3%BCckenbau-100-%28wm%29/12585-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.900Z",
+      "crawledAt": "2026-12-25T10:58:40.261Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4082,7 +4069,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.900Z",
+      "validThrough": "2027-01-24T10:58:40.261Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4116,7 +4103,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Bauphysik-&-Nachhaltigkeit-%28mwd%29/13800-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.747Z",
+      "crawledAt": "2026-12-25T10:58:40.197Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4164,7 +4151,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.747Z",
+      "validThrough": "2027-01-24T10:58:40.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4198,7 +4185,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Cost-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-80-100/13859-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.602Z",
+      "crawledAt": "2026-12-25T10:58:41.139Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4255,7 +4242,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.602Z",
+      "validThrough": "2027-01-24T10:58:41.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4289,7 +4276,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Project-Risk-&-Value-Manager-Hochbau-%28mwd%29%2C-Opfikon%2C-80-100/13794-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.446Z",
+      "crawledAt": "2026-12-25T10:58:41.054Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4347,7 +4334,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:01:35.446Z",
+      "validThrough": "2027-03-05T10:58:41.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4381,7 +4368,7 @@
       "url": "https://jobs.implenia.com/job/%28Senior%29-Legal-Counsel-%28mwd%29%2C-Opfikon%2C-80-100/13724-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.370Z",
+      "crawledAt": "2026-12-25T10:58:40.974Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4436,7 +4423,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:01:35.370Z",
+      "validThrough": "2027-01-29T10:58:40.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4470,7 +4457,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Schadstoffsanierung-%28wmd%29/12756-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:35.225Z",
+      "crawledAt": "2026-12-25T10:58:40.899Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4552,7 +4539,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:35.225Z",
+      "validThrough": "2027-01-24T10:58:40.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4645,7 +4632,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T23:01:35.154Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-6585a21897b2",
@@ -4733,7 +4722,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T23:01:35.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-ba382bc12add",
@@ -4816,7 +4807,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T23:01:34.902Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-13c7ac911508",
@@ -4849,7 +4842,7 @@
       "url": "https://jobs.implenia.com/job/Vertragsmanager-%28wmd%29-80-100/11477-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.713Z",
+      "crawledAt": "2026-12-25T10:58:46.984Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -4902,7 +4895,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:01:42.713Z",
+      "validThrough": "2027-03-19T10:58:46.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4936,7 +4929,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Innenausbau-%C2%ABThe-Alpinist%C2%BB%2C-100%2C-Andermatt/14324-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.572Z",
+      "crawledAt": "2026-12-25T10:58:47.132Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4987,7 +4980,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:01:42.572Z",
+      "validThrough": "2027-03-18T10:58:47.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5021,7 +5014,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Br%C3%BCckenbau-Betonbau-100-%28mwd%29/12524-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.206Z",
+      "crawledAt": "2026-12-25T10:58:46.912Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
@@ -5086,7 +5079,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T23:01:42.206Z",
+      "validThrough": "2027-03-25T10:58:46.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5120,7 +5113,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Ausf%C3%BChrung-Instandsetzung-%28wmd%29/13602-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:42.064Z",
+      "crawledAt": "2026-12-25T10:58:46.842Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -5169,7 +5162,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:42.064Z",
+      "validThrough": "2027-01-24T10:58:46.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5203,7 +5196,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Schadstoffsanierung-%28wmd%29/14246-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.975Z",
+      "crawledAt": "2026-12-25T10:58:46.218Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5256,7 +5249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:01:41.975Z",
+      "validThrough": "2027-03-18T10:58:46.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5290,7 +5283,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Penth%C3%A4user-%28wmd%29%2C-100%2C-Andermatt/14155-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.915Z",
+      "crawledAt": "2026-12-25T10:58:45.836Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -5341,7 +5334,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:01:41.915Z",
+      "validThrough": "2027-03-18T10:58:45.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5432,7 +5425,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T23:01:41.833Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-9dff3905c177",
@@ -5456,7 +5451,7 @@
       "description": "Du möchtest die SAP- und Applikationslandschaft eines führenden Bau- und Immobiliendienstleisters aktiv mitgestalten? Für unsere Group IT suchen wir eine erfahrene Persönlichkeit, die die fachlich-technische Verantwortung für die Applikationen und Prozesse in den Bereichen Logistics & Sales inklusive Procurement übernimmt. Der Schwerpunkt liegt auf SAP SD und SAP MM sowie deren Integration mit angrenzenden SAP-Modulen und branchenspezifischen Anwendungen. Dabei arbeitest du eng mit den Fachbereichen, internen IT-Teams und externen Partnern zusammen und gestaltest die Weiterentwicklung stabiler und zukunftsfähiger Lösungen aktiv mit.\n\nDein Arbeitsort ist unser Hauptsitz im Ambassador House in Opfikon bei Zürich. Teilweises Arbeiten im Homeoffice ist möglich.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du übernimmst die fachlich-technische Lead-Verantwortung für die Applikations- und Prozesslandschaft Logistics & Sales inklusive Procurement mit Schwerpunkt auf SAP SD und SAP MM, ohne disziplinarische Führungsverantwortung.\n\n• Du stellst gemeinsam mit internen Spezialisten und externen Partnern den stabilen Betrieb, die Weiterentwicklung und das Lifecycle Management der verantworteten Anwendungen sicher, einschliesslich SAP S/4HANA und relevanter Bestandssysteme.\n\n• Du analysierst Anforderungen aus Sales, Logistik und Einkauf, entwickelst nachhaltige Lösungskonzepte und optimierst End-to-End-Prozesse von der Kundenauftragserfassung und Fakturierung bis zur Beschaffung und Rechnungsprüfung.\n\n• Du verantwortest die technische Abstimmung und Integration mit angrenzenden SAP-Modulen, insbesondere FI/CO, sowie branchenspezifischen Anwendungen wie RIB und weiteren Bauapplikationen.\n\n• Du erstellst und prüfst Spezifikationen, koordinierst Customizing, Implementierungen und Tests, begleitest Releases und Changes und stellst die nachhaltige Bearbeitung komplexer Incidents sowie die Dokumentation sicher.\n\n• Du bringst deine Expertise in Projekte, Architektur- und Roadmap-Themen sowie die Harmonisierung von Prozessen und Systemen ein und fungierst als zentrale technische Ansprechperson für interne und externe Stakeholder.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du verfügst über ein abgeschlossenes Studium in (Wirtschafts-)Informatik, Betriebswirtschaft mit IT-Schwerpunkt oder eine vergleichbare Qualifikation. Ergänzend bringst du mehrjährige Berufserfahrung als Senior SAP Consultant, Solution Expert oder Application Manager mit.\n\n• Du verfügst über sehr gute Kenntnisse in SAP SD oder SAP MM und bringst fundierte Praxiserfahrung im jeweils anderen Modul mit. Idealerweise bist du bereits mit SAP S/4HANA vertraut und verfügst über ein umfassendes Verständnis der End-to-End-Prozesse Order-to-Cash und Procure-to-Pay.\n\n• Du bringst fundierte Erfahrung im SAP Customizing, in der funktionalen Lösungsarchitektur sowie in der Integration angrenzender SAP-Module, insbesondere FI/CO, mit. Auch Anforderungsanalysen, Spezifikationen, Testing und Release-Prozesse sind dir bestens vertraut.\n\n• Du hast Erfahrung im Applikationsbetrieb sowie in der Koordination von Incidents, Changes und externen Dienstleistern. Kenntnisse branchenspezifischer Anwendungen und Prozesse im Bauumfeld, insbesondere RIB/iTWO oder vergleichbarer Lösungen, sind von Vorteil.\n\n• Du überzeugst durch ausgeprägte analytische und konzeptionelle Fähigkeiten, eine pragmatische und lösungsorientierte Arbeitsweise sowie die Fähigkeit, komplexe technische Themen eigenständig zu strukturieren und fachliche Verantwortung ohne disziplinarische Führungsfunktion zu übernehmen.\n\n• Du verfügst über ausgeprägte Kommunikations- und Stakeholder-Management-Fähigkeiten und arbeitest gerne mit Fachbereichen, IT-Spezialisten und externen Partnern zusammen.\n\n• Dabei kommunizierst du sehr gut auf Deutsch und Englisch, sowohl mündlich als auch schriftlich.\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
       "descriptionByLocale": {
         "it": "Vuoi plasmare attivamente il paesaggio SAP e l'applicazione di un fornitore leader di servizi di costruzione e immobiliare? Per il nostro Gruppo IT, stiamo cercando una personalità esperta che si assume la responsabilità tecnica per le applicazioni e i processi nei settori della Logistica & Vendite, compresi gli appalti. Il focus è su SAP SD e SAP MM e la loro integrazione con i moduli SAP adiacenti e le applicazioni specifiche per il settore. Lavorate a stretto contatto con i dipartimenti, i team IT interni e i partner esterni e partecipate attivamente allo sviluppo di soluzioni stabili e sostenibili.\n\nIl vostro posto di lavoro è la nostra sede presso la Ambasciatrice House di Opfikon vicino a Zurigo. Il lavoro parziale nell'ufficio di casa è possibile.\n\n## Compiti\n\nQuali compiti vi attendono come Senior Expert Logistics & Sales (m/f/d), Opfikon, 80-100%?\n\n• L'utente si assume la responsabilità di leader tecnico per l'applicazione e il processo landscape Logistics & Sales, inclusi gli appalti con un focus su SAP SD e SAP MM, senza responsabilità di gestione disciplinare.\n\n• Insieme a specialisti interni e partner esterni, garantisci un funzionamento stabile, un ulteriore sviluppo e una gestione del ciclo di vita delle applicazioni responsabili, tra cui SAP S/4HANA e i relativi sistemi esistenti.\n\n• Analizzerai i requisiti delle vendite, della logistica e dell'acquisto, svilupperai concetti di soluzioni sostenibili e ottimizza i processi end-to-end dall'entrata dell'ordine del cliente e dalla fatturazione all'approvvigionamento e alla fatturazione.\n\n• Sarete responsabili del coordinamento tecnico e dell'integrazione con i moduli SAP adiacenti, in particolare FI/CO, nonché delle applicazioni specifiche per il settore, come RIB e altre applicazioni per l'edilizia.\n\n• Creare e testare specifiche, coordinare la personalizzazione, implementazioni e test, accompagnare release e modifiche e garantire la gestione sostenibile di incidenti complessi e documentazione.\n\n• Porti la tua esperienza a progetti, architetture e roadmap, nonché all'armonizzazione dei processi e dei sistemi e agisci come il contatto tecnico centrale per gli stakeholder interni ed esterni.\n\n## Requisiti\n\nQuali requisiti porti come Senior Expert Logistics & Sales (m/f/d), Opfikon, 80-100%?\n\n• Hai completato gli studi in informatica (economica), amministrazione aziendale con un focus IT o una qualifica paragonabile. Inoltre, si porterà diversi anni di esperienza professionale come consulente senior SAP, esperto di soluzioni o Application Manager.\n\n• Hai una buona conoscenza di SAP SD o SAP MM e fai un'esperienza pratica approfondita nell'altro modulo. Idealmente, hai già familiarità con SAP S/4HANA e hai una comprensione completa dei processi end-to-end Order-to-Cash e Procure-to-Pay.\n\n• Porterai un'esperienza approfondita nella personalizzazione di SAP, nell'architettura delle soluzioni funzionali e nell'integrazione dei moduli SAP adiacenti, in particolare FI/CO. Hai anche familiarità con i requisiti di analisi, specifiche, test e processi di rilascio.\n\n• Hai esperienza nelle operazioni di applicazione e nel coordinamento di incidenti, cambiamenti e fornitori di servizi esterni. La conoscenza delle applicazioni e dei processi specifici del settore nell'ambiente edilizio, in particolare RIB/iTWO o soluzioni comparabili, è un vantaggio.\n\n• Convinci con forti capacità analitiche e concettuali, un metodo di lavoro pragmatico e orientato alla soluzione, nonché la capacità di strutturare in modo indipendente argomenti tecnici complessi e assumere responsabilità professionale senza una funzione di leadership disciplinare.\n\n• Hai forti capacità di comunicazione e di gestione degli stakeholder e di lavorare con aree specialistiche, specialisti IT e partner esterni.\n\n• Si comunica molto bene in tedesco e inglese, sia verbalmente che per iscritto.\n\n## Vantaggi\n\n• Un ambiente di lavoro multiculturale con la possibilità di plasmare un futuro degno di vivere\n\n• Tecnologie all'avanguardia e un luogo di lavoro contemporaneo in un'azienda sostenibile\n\n• Una società che promuove il talento e la formazione dei propri dipendenti\n\n• La sicurezza di un gruppo finanziariamente sano e a larga base con radici forti in Svizzera\n\n• Modelli di lavoro flessibili con fino al 40% ufficio domestico\n\n• Eccellente assicurazione di viaggio per voi e coloro che vivono nella stessa famiglia\n\n• Una selezione emozionante di vantaggi:\n\n• 5 settimane di vacanza (6 settimane dall'età 50) e 9 giorni di ponte pagati\n\n• un fondo pensione interno con una copertura molto buona e 3 livelli di contributo\n\n• numerosi sconti sui noti fornitori di prodotti e servizi\n\nPerché i nostri dipendenti amano lavorare per noi, si raccontano nel seguente video: https://youtu.be/wtuhlIfjJq8.\n\n## Qual è il processo di applicazione a Implenia?\n\nA Implenia, puoi aspettarti un processo di applicazione semplice e trasparente:\n\n• Applicazione online con CV\n\n• Chiamata iniziale personale per telefono, digitalmente o sul sito\n\n• Seconda riunione e fase di offerta\n\n## Che altro è importante per noi\n\nA Implenia, apprezziamo e viviamo la diversità. Il nostro processo di reclutamento si concentra quindi sulla promozione della diversità, dell'uguaglianza e dell'inclusione.\n\n## Informazioni su Implenia\n\nIn qualità di fornitore leader di servizi edili e immobiliari svizzeri, Implenia sviluppa, realizza e gestisce spazi abitativi, ambienti di lavoro e infrastrutture per le generazioni future in Svizzera e Germania. Implenia offre anche progetti di tunnelling e infrastrutture correlate in altri mercati. L'azienda combina il know-how di unità di consulenza, sviluppo, pianificazione e esecuzione altamente qualificate sotto un tetto in un fornitore di servizi di costruzione e immobiliare integrato e multinazionale. Con sede a Opfikon nei pressi di Zurigo, Implenia impiega oltre 8.000 persone (FTE) in tutta Europa e raggiunge un fatturato di 3,5 miliardi di franchi nel 2025. Maggiori informazioni su implenia.com.\n\n*Chiediamo ai reclutatori di non presentare CV non richiesti. Tutte le conclusioni non sono considerate e non costituiscono un obbligo.",
-        "en": "You want to actively shape the SAP and application landscape of a leading construction and real estate service provider? For our Group IT we are looking for an experienced person who takes over the technical responsibility for the applications and processes in the areas of logistics & sales including peach. The focus is on SAP SD and SAP MM as well as their integration with adjacent SAP modules and industry-specific applications.\n\nYou work closely with the departments, internal IT teams and external partners and actively shape the further development of stable and sustainable solutions.\n\nYour place of work is our headquarters in the Ambassador House in Oppikon near Zurich. Partial work is possible at the Home Office.\n\nTasks\n\nWhat tasks do you expect as Senior Expert Logistics & Sales (m/f/d), Oppikon, 80-100%?\n\n• You take over the technical and technical lead responsibility for the application and process landscape of logistics & sales including the focus on the focus on SAP SD and SAP MM, without disciplinary management responsibility.\n\n• Together with internal specialists and external partners, you ensure stable operation, further development and lifecycle management of the responsible applications, including SAP S/4HANA and relevant existing systems.\n\n• You analyze requirements from sales, logistics and purchasing, develop sustainable solution concepts and optimize end-to-end processes from customer order acquisition and billing to procurement and auditing.\n\n• You are responsible for technical coordination and integration with adjacent SAP modules, in particular FI/CO, as well as industry-specific applications such as RIB and other construction applications.\n\n• You will first and test specifications, coordinate customization, implementations and tests, accompany Releases and Changes, and ensure the sustainable processing of complex incidents and documentation.\n\n• You bring your expertise in projects, architecture and roadmap topics, as well as the harmonisation of processes and systems, and you are the main technical contact person for internal and external stakeholders.\n\nRequirements\n\nWhat requirements do you have as Senior Expert Logistics & Sales (m/f/d), Oppikon, 80-100%?\n\n• You have a degree in (business) computer science, business administration with IT focus or a comparable qualification. In addition, you will have several years of professional experience as a Senior SAP Consultant, Solution Expert or Application Manager.\n\n• You have very good knowledge of SAP SD or SAP MM and have a solid practical experience in each other module. Ideally, you are already familiar with SAP S/4HANA and have a comprehensive understanding of the end-to-end processes Order-to-Cash and Procure-to-Pay.\n\n• You will also have a solid experience in SAP Customizing, functional solution architecture and integration of adjacent SAP modules, especially FI/CO. You will also be very familiar with requirements analysis, specifications, and release processes.\n\n• You have experience in application operation as well as in the coordination of incident, change and external service providers. Knowledge of industry-specific applications and processes in the construction environment, in particular RIB/iTWO or comparable solutions, is of benefit.\n\n• You convince yourself of your own analytical and conceptual skills, pragmatic and solution-oriented working methods, and the ability to structure complex technical topics independently and to assume professional responsibility without disciplinary leadership.\n\n• You have strong communication and stakeholder management skills and like to work with departments, IT specialists and external partners.\n\n• You communicate very well in German and English, both orally and in writing.\n\nThe Commission\n\n• A multicultural working environment with the chance to shape a future worth living\n\n• The most modern technologies and a modern workplace in a sustainable company\n\n• A company that promotes talent and the further training of its employees\n\n• The safety of a financially sound, broadly positioned group with strong roots in Switzerland\n\n• Flexible working models with up to 40% HomeOffice\n\n• Excellent travel insurance for you and the same household\n\n• An exciting selection of the following:\n\n• 5 weeks holidays (6 weeks from age 50) and 9 days of paid bridge\n\n• a pension fund with very good coverage and 3 levels of contributions\n\n• numerous discounts on well-known suppliers of product and services\n\nWhy our employees like to work with us, they tell you in the following video: https://youtu.be/wtuhlIfjJq8.\n\nHow does the application process at Implenia work?\n\nA simple and transparent application process awaits you at Implenia:\n\n• Online application with CV\n\n• Personal first call by telephone, digital or on site\n\n• Second interview and offer phase\n\nWhat is still important to us\n\nAt Implenia, we value and live diversity. Our recruitment process is therefore focused on promoting diversity, equality and inclusion.\n\nAbout Implenia\n\nAs a leading Swiss construction and real estate service provider, Implenia develops, realizes and manages habitats, working environments and infrastructure for future generations in Switzerland and Germany. In addition, Implenia offers tunnelling and related infrastructure projects in other markets. The company combines the know-how of highly qualified consulting, development, planning and execution units under one roof to form an integrated, multinational leading construction and real estate service provider.\n\nHeadquartered in Oppikon near Zurich, Implenia employs more than 8,000 people across Europe (FTE) and generated sales of CHF 3.5 billion in 2025. For more information, please visit implenia.com.\n\n*We ask the recruitment agencies not to submit unsolicited CVs. All submissions are not taken into account and are not an obligation.",
+        "en": "You want to actively shape the SAP and application landscape of a leading construction and real estate service provider? For our Group IT we are looking for an experienced person who takes over the technical responsibility for the applications and processes in the areas of logistics & sales including peach. The focus is on SAP SD and SAP MM as well as their integration with adjacent SAP modules and industry-specific applications.\n\nYou work closely with the departments, internal IT teams and external partners and actively shape the further development of stable and sustainable solutions.\n\nYour place of work is our headquarters in the Ambassador House in Oppikon near Zurich. Partial work is possible at the Home Office.\n\nTasks\n\nWhat tasks do you expect as Senior Expert Logistics & Sales (m/f/d), Oppikon, 80-100%?\n\n• You take over the technical and technical lead responsibility for the application and process landscape of logistics & sales including the focus on the focus on SAP SD and SAP MM, without disciplinary management responsibility.\n\n• Together with internal specialists and external partners, you ensure stable operation, further development and lifecycle management of the responsible applications, including SAP S/4HANA and relevant existing systems.\n\n• You analyze requirements from sales, logistics and purchasing, develop sustainable solution concepts and optimize end-to-end processes from customer order registration and billing to procurement and auditing.\n\n• You are responsible for technical coordination and integration with adjacent SAP modules, in particular FI/CO, as well as industry-specific applications such as RIB and other construction applications.\n\n• You will first and test specifications, coordinate customization, implementations and tests, accompany Releases and Changes, and ensure the sustainable processing of complex incidents and documentation.\n\n• You bring your expertise in projects, architecture and roadmap topics, as well as the harmonisation of processes and systems, and you are the main technical contact person for internal and external stakeholders.\n\nRequirements\n\nWhat requirements do you have as Senior Expert Logistics & Sales (m/f/d), Oppikon, 80-100%?\n\n• You have a degree in (business) computer science, business administration with IT focus or a comparable qualification. In addition, you will have several years of professional experience as a Senior SAP Consultant, Solution Expert or Application Manager.\n\n• You have very good knowledge of SAP SD or SAP MM and have a solid practical experience in each other module. Ideally, you are already familiar with SAP S/4HANA and have a comprehensive understanding of the end-to-end processes Order-to-Cash and Procure-to-Pay.\n\n• You will also have a solid experience in SAP Customizing, functional solution architecture and integration of adjacent SAP modules, especially FI/CO. You will also be very familiar with requirements analysis, specifications, and release processes.\n\n• You have experience in application operation as well as in the coordination of incident, change and external service providers. Knowledge of industry-specific applications and processes in the construction environment, in particular RIB/iTWO or comparable solutions, is of benefit.\n\n• You convince yourself of your own analytical and conceptual skills, pragmatic and solution-oriented working methods, and the ability to structure complex technical topics independently and to assume professional responsibility without disciplinary leadership.\n\n• You have strong communication and stakeholder management skills and like to work with departments, IT specialists and external partners.\n\n• You communicate very well in German and English, both orally and in writing.\n\nThe Commission\n\n• A multicultural working environment with the chance to shape a future worth living\n\n• The most modern technologies and a modern workplace in a sustainable company\n\n• A company that promotes talent and the further training of its employees\n\n• The safety of a financially sound, broadly positioned group with strong roots in Switzerland\n\n• Flexible working models with up to 40% HomeOffice\n\n• Excellent travel insurance for you and the same household\n\n• An exciting selection of the following:\n\n• 5 weeks holidays (6 weeks from age 50) and 9 days of paid bridge\n\n• a pension fund with very good coverage and 3 levels of contributions\n\n• numerous discounts on well-known suppliers of product and services\n\nWhy our employees like to work with us, they tell you in the following video: https://youtu.be/wtuhlIfjJq8.\n\nHow does the application process at Implenia work?\n\nA simple and transparent application process awaits you at Implenia:\n\n• Online application with CV\n\n• Personal first call by telephone, digital or on site\n\n• Second interview and offer phase\n\nWhat is still important to us\n\nAt Implenia, we value and live diversity. Our recruitment process is therefore focused on promoting diversity, equality and inclusion.\n\nAbout Implenia\n\nAs a leading Swiss construction and real estate service provider, Implenia develops, realizes and manages habitats, working environments and infrastructure for future generations in Switzerland and Germany. In addition, Implenia offers tunnelling and related infrastructure projects in other markets. The company combines the know-how of highly qualified consulting, development, planning and execution units under one roof to form an integrated, multinational leading construction and real estate service provider.\n\nHeadquartered in Oppikon near Zurich, Implenia employs more than 8,000 people across Europe (FTE) and generated sales of CHF 3.5 billion in 2025. For more information, please visit implenia.com.\n\n*We ask the recruitment agencies not to submit unsolicited CVs. All submissions are not taken into account and are not an obligation.",
         "de": "Du möchtest die SAP- und Applikationslandschaft eines führenden Bau- und Immobiliendienstleisters aktiv mitgestalten? Für unsere Group IT suchen wir eine erfahrene Persönlichkeit, die die fachlich-technische Verantwortung für die Applikationen und Prozesse in den Bereichen Logistics & Sales inklusive Procurement übernimmt. Der Schwerpunkt liegt auf SAP SD und SAP MM sowie deren Integration mit angrenzenden SAP-Modulen und branchenspezifischen Anwendungen. Dabei arbeitest du eng mit den Fachbereichen, internen IT-Teams und externen Partnern zusammen und gestaltest die Weiterentwicklung stabiler und zukunftsfähiger Lösungen aktiv mit.\n\nDein Arbeitsort ist unser Hauptsitz im Ambassador House in Opfikon bei Zürich. Teilweises Arbeiten im Homeoffice ist möglich.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du übernimmst die fachlich-technische Lead-Verantwortung für die Applikations- und Prozesslandschaft Logistics & Sales inklusive Procurement mit Schwerpunkt auf SAP SD und SAP MM, ohne disziplinarische Führungsverantwortung.\n\n• Du stellst gemeinsam mit internen Spezialisten und externen Partnern den stabilen Betrieb, die Weiterentwicklung und das Lifecycle Management der verantworteten Anwendungen sicher, einschliesslich SAP S/4HANA und relevanter Bestandssysteme.\n\n• Du analysierst Anforderungen aus Sales, Logistik und Einkauf, entwickelst nachhaltige Lösungskonzepte und optimierst End-to-End-Prozesse von der Kundenauftragserfassung und Fakturierung bis zur Beschaffung und Rechnungsprüfung.\n\n• Du verantwortest die technische Abstimmung und Integration mit angrenzenden SAP-Modulen, insbesondere FI/CO, sowie branchenspezifischen Anwendungen wie RIB und weiteren Bauapplikationen.\n\n• Du erstellst und prüfst Spezifikationen, koordinierst Customizing, Implementierungen und Tests, begleitest Releases und Changes und stellst die nachhaltige Bearbeitung komplexer Incidents sowie die Dokumentation sicher.\n\n• Du bringst deine Expertise in Projekte, Architektur- und Roadmap-Themen sowie die Harmonisierung von Prozessen und Systemen ein und fungierst als zentrale technische Ansprechperson für interne und externe Stakeholder.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Senior Expert Logistics & Sales (m/w/d), Opfikon, 80-100%?\n\n• Du verfügst über ein abgeschlossenes Studium in (Wirtschafts-)Informatik, Betriebswirtschaft mit IT-Schwerpunkt oder eine vergleichbare Qualifikation. Ergänzend bringst du mehrjährige Berufserfahrung als Senior SAP Consultant, Solution Expert oder Application Manager mit.\n\n• Du verfügst über sehr gute Kenntnisse in SAP SD oder SAP MM und bringst fundierte Praxiserfahrung im jeweils anderen Modul mit. Idealerweise bist du bereits mit SAP S/4HANA vertraut und verfügst über ein umfassendes Verständnis der End-to-End-Prozesse Order-to-Cash und Procure-to-Pay.\n\n• Du bringst fundierte Erfahrung im SAP Customizing, in der funktionalen Lösungsarchitektur sowie in der Integration angrenzender SAP-Module, insbesondere FI/CO, mit. Auch Anforderungsanalysen, Spezifikationen, Testing und Release-Prozesse sind dir bestens vertraut.\n\n• Du hast Erfahrung im Applikationsbetrieb sowie in der Koordination von Incidents, Changes und externen Dienstleistern. Kenntnisse branchenspezifischer Anwendungen und Prozesse im Bauumfeld, insbesondere RIB/iTWO oder vergleichbarer Lösungen, sind von Vorteil.\n\n• Du überzeugst durch ausgeprägte analytische und konzeptionelle Fähigkeiten, eine pragmatische und lösungsorientierte Arbeitsweise sowie die Fähigkeit, komplexe technische Themen eigenständig zu strukturieren und fachliche Verantwortung ohne disziplinarische Führungsfunktion zu übernehmen.\n\n• Du verfügst über ausgeprägte Kommunikations- und Stakeholder-Management-Fähigkeiten und arbeitest gerne mit Fachbereichen, IT-Spezialisten und externen Partnern zusammen.\n\n• Dabei kommunizierst du sehr gut auf Deutsch und Englisch, sowohl mündlich als auch schriftlich.\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
         "fr": "Voulez-vous façonner activement le SAP et le paysage d'application d'un fournisseur de services immobiliers et de construction leader? Pour notre groupe IT, nous recherchons une personnalité expérimentée qui assume la responsabilité technique des applications et des processus dans les domaines de la logistique et des ventes, y compris l'approvisionnement. L'accent est mis sur SAP SD et SAP MM ainsi que sur leur intégration avec les modules SAP adjacents et les applications spécifiques à l'industrie. Vous travaillez en étroite collaboration avec les départements, les équipes informatiques internes et les partenaires externes et participez activement au développement de solutions stables et durables.\n\nVotre lieu de travail est notre siège à Ambassador House à Opfikon près de Zurich. Un travail partiel dans le bureau à domicile est possible.\n\n## Tâches\n\nQuelles tâches vous attendent en tant que Senior Expert Logistics & Sales (h/f/d), Opfikon, 80-100%?\n\n• Vous assumez la responsabilité technique du paysage des applications et des processus Logistique & Ventes, y compris l'approvisionnement, en mettant l'accent sur SAP SD et SAP MM, sans responsabilité disciplinaire de gestion.\n\n• Avec des spécialistes internes et des partenaires externes, vous veillez à la stabilité du fonctionnement, au développement et à la gestion du cycle de vie des applications responsables, y compris SAP S/4HANA et des systèmes existants.\n\n• Vous analyserez les exigences de vente, de logistique et d'achat, développerez des concepts de solutions durables et optimiserez les processus de bout en bout de l'entrée des commandes et de la facturation des clients à l'approvisionnement et la facturation.\n\n• Vous serez responsable de la coordination technique et de l'intégration avec les modules SAP adjacents, en particulier FI/CO, ainsi que des applications spécifiques à l'industrie telles que RIB et d'autres applications de construction.\n\n• Vous créez et testez des spécifications, coordonnez la personnalisation, les implémentations et les tests, accompagnez les rejets et les changements et assurez la gestion durable des incidents complexes et de la documentation.\n\n• Vous apportez votre expertise aux projets, à l'architecture et aux thèmes de la feuille de route, ainsi qu'à l'harmonisation des processus et des systèmes et faites office de contact technique central pour les intervenants internes et externes.\n\n## Exigences\n\nQuelles exigences apportez-vous en tant que Senior Expert Logistics & Sales (h/f/d), Opfikon, 80-100%?\n\n• Vous avez terminé des études en informatique (économique), en administration des affaires avec un objectif informatique ou une qualification comparable. De plus, vous apporterez plusieurs années d'expérience professionnelle en tant que consultant principal SAP, expert en solutions ou gestionnaire d'applications.\n\n• Vous avez une très bonne connaissance de SAP SD ou SAP MM et apportez une expérience pratique approfondie dans l'autre module. Idéalement, vous connaissez déjà SAP S/4HANA et vous avez une compréhension complète des processus de bout en bout Ordre en caisse et Procure-to-Pay.\n\n• Vous apporteraz une expérience approfondie dans la personnalisation SAP, l'architecture de solutions fonctionnelles et l'intégration de modules SAP adjacents, en particulier FI/CO. Vous connaissez aussi l'analyse des exigences, les spécifications, les tests et les processus de libération.\n\n• Vous avez de l'expérience dans les opérations d'application et dans la coordination des incidents, des changements et des fournisseurs de services externes. La connaissance des applications et des processus propres à l'industrie dans l'environnement du bâtiment, en particulier les solutions RIB/iTWO ou les solutions comparables, est un avantage.\n\n• Vous convainquez avec de solides compétences analytiques et conceptuelles, une méthode de travail pragmatique et orientée vers la solution ainsi que la capacité de structurer indépendamment des sujets techniques complexes et d'assumer la responsabilité professionnelle sans une fonction de leadership disciplinaire.\n\n• Vous avez de solides compétences en communication et gestion des intervenants et aimez travailler avec des domaines spécialisés, des spécialistes en TI et des partenaires externes.\n\n• Vous communiquez très bien en allemand et en anglais, tant verbalement que par écrit.\n\n## Avantages\n\n• Un environnement de travail multiculturel avec la possibilité de façonner un futur qui mérite d'être vécu\n\n• Technologies de pointe et lieu de travail contemporain dans une entreprise durable\n\n• Une entreprise qui promeut le talent et la formation de ses employés\n\n• La sécurité d'un groupe en bonne santé financière et à base large ayant de solides racines en Suisse\n\n• Modèles de travail flexibles avec jusqu'à 40% de bureau à domicile\n\n• Excellente assurance voyage pour vous et ceux qui vivent dans le même ménage\n\n• Une sélection passionnante de bénéfices:\n\n• 5 semaines de vacances (6 semaines à partir de 50 ans) et 9 jours de pont payés\n\n• un fonds de pension interne avec une très bonne couverture et 3 niveaux de cotisation\n\n• de nombreux rabais sur les fournisseurs connus de produits et services\n\nPourquoi nos employés aiment travailler pour nous, ils vous disent eux-mêmes dans la vidéo suivante: https://youtu.be/wtuhlIfjJq8.\n\n## Quel est le processus de demande à Implenia?\n\nÀ Implenia, vous pouvez vous attendre à un processus de demande simple et transparent:\n\n• Demande en ligne avec CV\n\n• Appel personnel initial par téléphone, numériquement ou sur place\n\n• Deuxième réunion et phase d ' offre\n\n## Ce qui est important pour nous\n\nChez Implenia, nous apprécions et vivons la diversité. Notre processus de recrutement est donc axé sur la promotion de la diversité, de l'égalité et de l'inclusion.\n\n## À propos d'Implenia\n\nEn tant que premier fournisseur suisse de services immobiliers et de construction, Implenia développe, réalise et gère des espaces de vie, des environnements de travail et des infrastructures pour les générations futures en Suisse et en Allemagne. Implenia propose également des projets de tunnel et d'infrastructures connexes sur d'autres marchés. La société combine le savoir-faire d'unités hautement qualifiées de conseil, de développement, de planification et d'exécution sous un même toit en un fournisseur intégré de services de construction et d'immobilier de premier plan. Basée à Opfikon près de Zurich, Implenia emploie plus de 8 000 personnes (ETP) en Europe et a réalisé un chiffre d'affaires de 3,5 milliards de CHF en 2025. Plus d'informations sur implenia.com.\n\n*Nous demandons aux recruteurs de ne pas soumettre de CV non sollicités. Toutes les présentations ne sont pas considérées et ne constituent pas une obligation."
       },
@@ -5516,7 +5511,10 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T23:01:41.770Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1,
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T10:58:47.320Z"
     },
     {
       "id": "implenia-015ff8f9dbbb",
@@ -5549,7 +5547,7 @@
       "url": "https://jobs.implenia.com/job/Maschineningenieur-%28wmd%29/13248-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:23:14.111Z",
+      "crawledAt": "2026-12-25T10:58:45.639Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5598,10 +5596,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:23:14.111Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T11:08:30.656Z"
+      "validThrough": "2027-03-17T10:58:45.639Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-72f4e3c467d3",
@@ -5625,7 +5621,7 @@
       "description": "Für den Leiter der Division Buildings suchen wir Sie als Global Strategy Business Partner Buildings . Sie sind seine rechte Hand bei der Entwicklung und Umsetzung der Divisionsstrategie. Ihr Arbeitsort befindet sich am Hauptsitz von Implenia im Ambassador House in Opfikon, Zürich.\n\n## Aufgaben\n\nWelche Aufgaben erwarten Sie als Global Strategy Business Partner Buildings (m/w/d), Opfikon, 100%?\n\n1.Strategische Unterstützung und Sparring für den Leiter der Division Buildings\n\n• Planung, Vorbereitung und Durchführung von Sitzungen des Country Executive Committee Switzerland sowie der Leadership Meetings der Division\n\n• Erstellung von Präsentationen und Entscheidungsunterlagen für interne und externe Anspruchsgruppen, einschliesslich Geschäftsleitung und Verwaltungsrat\n\n• Inhaltliche Unterstützung bei Kommunikation, beispielsweise für Kundenanfragen, Stellungnahmen, Interviews sowie für die externe und interne Kommunikation\n\n2.Unterstützen im Tagesgeschäft des Divisionsleiters\n\n• Planen und Durchführen von Sitzungen des Country Executive Committees Switzerland und der Leadership Meetings der Division\n\n• Aufbereiten von Präsentationen für interne und externe Anspruchsgruppen (inkl. Verwaltungsrat, Geschäftsleitung)\n\n3.Leiten oder Mitarbeit von/bei vielfältigen divisionsrelevanten Projekten im Auftrag des Divisionsleiters\n\n• Leitung und Begleitung strategischer Projekte, beispielsweise in den Bereichen M&A, Operations, Leadership Development und konzernübergreifende Initiativen\n\n• Aktive Einbringung eigener Ideen und Impulse zur Weiterentwicklung von Implenia und der Division Buildings\n\n## Anforderungen\n\nWelche Anforderungen bringen Sie als Global Strategy Business Partner Buildings (m/w/d), Opfikon, 100% mit?\n\n• Abgeschlossenes Hochschulstudium (Master, MBA oder PhD) in Wirtschafts- oder Ingenieurwissenschaften mit hervorragenden akademischen Leistungen und ausseruniversitärem Engagement\n\n• Mehrjährige Erfahrung in einer Top-Tier-Unternehmensberatung oder fundierte Strategieerfahrung in einem Industrieunternehmen\n\n• Ausgeprägte analytische Fähigkeiten, kombiniert mit kreativem und unternehmerischem Denken\n\n• Selbstständige, strukturierte und ergebnisorientierte Arbeitsweise mit hohem Qualitätsanspruch, auch unter Zeitdruck\n\n• Kommunikationsstärke, souveränes Auftreten sowie ein hohes Mass an Sozialkompetenz, Integrität und Diskretion\n\n• Ausgezeichnete Deutsch- und Englischkenntnisse in Wort und Schrift; Französischkenntnisse sind von Vorteil\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für Sie und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, erfahren Sie in diesem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
       "descriptionByLocale": {
         "it": "Per il Capo della Divisione Edifici, ti stiamo cercando come Global Strategy Business Partner Buildings. Sono la sua destra nello sviluppo e nell'attuazione della strategia divisionale. Il suo posto di lavoro è presso la sede di Implenia presso la Ambasciatrice House di Opfikon, Zurigo.\n\n## Compiti\n\nQuali compiti ti aspetti come Global Strategy Business Partner Buildings (m/f/d), Opfikon, 100%?\n\nSupporto 1.Strategico e sparring per il Capo della Divisione Edifici\n\n• Pianificazione, preparazione e attuazione delle riunioni del Comitato Esecutivo del Paese Svizzera e delle riunioni di Leadership della Divisione\n\n• Preparazione di presentazioni e documenti decisionali per gli stakeholder interni ed esterni, compresa la gestione e il consiglio di amministrazione\n\n• Supporto dei contenuti nella comunicazione, ad esempio per le richieste dei clienti, dichiarazioni, interviste e per la comunicazione esterna e interna\n\nSupporto nell'attività quotidiana del Direttore Divisione\n\n• Pianificazione e conduzione delle riunioni del Comitato Esecutivo del Paese Svizzera e delle riunioni di Leadership della Divisione\n\n• Preparazione di presentazioni per gli stakeholder interni ed esterni (incl. Consiglio di Amministrazione, gestione)\n\n3.Direzione o cooperazione con una vasta gamma di progetti rilevanti per la divisione per conto del Direttore Divisione\n\n• Gestione e supporto di progetti strategici, per esempio nelle aree di M&A, operazioni, sviluppo di leadership e iniziative di gruppo\n\n• Contributo attivo di proprie idee e impulsi per l'ulteriore sviluppo di Implenia e della divisione Buildings\n\n## Requisiti\n\nQuali requisiti porti come Global Strategy Business Partner Buildings (m/f/d), Opfikon, 100%?\n\n• Studi universitari completi (Master, MBA o PhD) in economia o ingegneria con eccezionali risultati accademici e impegno extra-universitario\n\n• Diversi anni di esperienza in una consulenza di gestione superiore o un'esperienza strategica approfondita in un'azienda industriale\n\n• Forte capacità analitiche combinate con il pensiero creativo e imprenditoriale\n\n• Metodo di lavoro indipendente, strutturato e orientato al risultato con elevati standard di qualità, anche sotto pressione del tempo\n\n• Forza di comunicazione, apparenza sovrana e alto grado di competenza sociale, integrità e discrezione\n\n• Ottima conoscenza del tedesco e dell'inglese nelle parole e nella scrittura; La conoscenza del francese è benefica\n\n## Vantaggi\n\n• Un ambiente di lavoro multiculturale con la possibilità di plasmare un futuro degno di vivere\n\n• Tecnologie all'avanguardia e un luogo di lavoro contemporaneo in un'azienda sostenibile\n\n• Una società che promuove il talento e la formazione dei propri dipendenti\n\n• La sicurezza di un gruppo finanziariamente sano con radici forti in Svizzera\n\n• Modelli di lavoro flessibili con fino al 40% ufficio domestico\n\n• Eccellente assicurazione di viaggio per voi e coloro che vivono nella stessa famiglia\n\n• Una selezione emozionante di vantaggi:\n\n• 5 settimane di vacanza (6 settimane dall'età 50) e 9 giorni di ponte pagati\n\n• un fondo pensione interno con una copertura molto buona e 3 livelli di contributo\n\n• numerosi sconti sui noti fornitori di prodotti e servizi\n\nPotete scoprire perché i nostri dipendenti amano lavorare per noi in questo video: https://youtu.be/wtuhlIfjJq8.\n\n## Qual è il processo di applicazione a Implenia?\n\nA Implenia, puoi aspettarti un processo di applicazione semplice e trasparente:\n\n• Applicazione online con CV\n\n• Chiamata iniziale personale per telefono, digitalmente o sul sito\n\n• Seconda riunione e fase di offerta\n\n## Che altro è importante per noi\n\nA Implenia, apprezziamo e viviamo la diversità. Il nostro processo di reclutamento mira quindi a promuovere la diversità, l'uguaglianza e l'inclusione.\n\n## Informazioni su Implenia\n\nCome fornitore leader di servizi edili e immobiliari svizzeri, Implenia sviluppa, realizza e gestisce spazi abitativi, ambienti di lavoro e infrastrutture per le generazioni future in Svizzera e in Germania. Implenia offre anche progetti di tunnelling e infrastrutture correlate in altri mercati. L'azienda combina il know-how di unità di consulenza, sviluppo, pianificazione e esecuzione altamente qualificate sotto un tetto in un fornitore di servizi di costruzione e immobiliare integrato, multinazionale leader. Con sede a Opfikon vicino a Zurigo, Implenia impiega oltre 8.000 persone (FTE) in tutta Europa e ha raggiunto un fatturato di 3,5 miliardi di franchi nel 2025. Maggiori informazioni su implenia.com.\n\n*Chiediamo ai reclutatori di non presentare CV non richiesti. Tutte le conclusioni non sono considerate e non costituiscono un obbligo.",
-        "en": "For the Head of the Buildings Division, we are looking for you as a Global Strategy Business Partner Buildings. You are his right hand in the development and implementation of the Division Strategy. Your work location is at the headquarters of Implenia in the Ambassador House in Oppikon, Zurich.\n\nTasks\n\nWhat tasks do you expect as a Global Strategy Business Partner Buildings (m/f/d), Oppikon, 100%?\n\n1.Strategic support and sparring for the Head of the Buildings Division\n\n• Planning, preparation and implementation of meetings of the Country Executive Committee Switzerland and the Division's \"Fashion\"\n\n• Preparation of presentations and decision-making documents for internal and external stakeholders, including management and board of directors\n\n• Content support for communication, for example for customer inquiries, opinions, interviews and for external and internal communication\n\n2.Support in the daily business of the Division Head\n\n• Planning and conducting meetings of the Country Executive Committee Switzerland and the Division's Leadership Meetings\n\n• Preparation of presentations for internal and external stakeholders (including board of directors, management)\n\n3.Head or co-operation of various projects relevant to the division on behalf of the division manager\n\n• Management and monitoring of strategic projects, for example in the areas of M&A, Operations, Leadership Development and cross-group initiatives\n\n• Active input of own ideas and impulses for the further development of Implenia and the Division Buildings\n\nRequirements\n\nWhat requirements do you have as a Global Strategy Business Partner Buildings (m/f/d), Oppikon, 100%?\n\n• Graduated degree (Master, MBA or PhD) in economics or engineering with outstanding academic achievements and extracurricular commitment\n\n• Multi-year experience in top-tier consulting or in-depth strategy experience in an industrial company\n\n• Expressed analytical skills combined with creative and entrepreneurial thinking\n\n• Self-employed, structured and result-oriented working methods with high quality standards, even under time pressure\n\n• Strength of communication, sovereign appearance and a high level of social competence, integrity and discretion\n\n• Excellent knowledge of German and English in word and writing; French skills are advantageous\n\nThe Commission\n\n• A multicultural working environment with the chance to shape a future worth living\n\n• The most modern technologies and a modern workplace in a sustainable company\n\n• A company that promotes talent and the further training of its employees\n\n• The safety of a financially sound, broadly positioned group with strong roots in Switzerland\n\n• Flexible working models with up to 40% HomeOffice\n\n• Excellent travel insurance for you and persons living in the same household\n\n• An exciting selection of the following:\n\n• 5 weeks holidays (6 weeks from age 50) and 9 days of paid bridge\n\n• a pension fund with very good coverage and 3 levels of contributions\n\n• numerous discounts on well-known suppliers of product and services\n\nWhy our employees like to work with us, you can find out in this video: https://youtu.be/wtuhlIfjJq8.\n\nHow does the application process at Implenia work?\n\nA simple and transparent application process awaits you at Implenia:\n\n• Online application with CV\n\n• Personal first call by telephone, digital or on site\n\n• Second interview and offer phase\n\nWhat is still important to us\n\nAt Implenia, we value and live diversity. Our recruitment process is therefore focused on promoting diversity, equality and inclusion.\n\nAbout Implenia\n\nAs a leading Swiss construction and real estate service provider, Implenia develops, realizes and manages habitats, working environments and infrastructure for future generations in Switzerland and Germany. In addition, Implenia offers tunnelling and related infrastructure projects in other markets. The company combines the know-how of highly qualified consulting, development, planning and execution units under one roof to form an integrated, multinational leading construction and real estate service provider.\n\nHeadquartered in Oppikon near Zurich, Implenia employs more than 8,000 people across Europe (FTE) and generated sales of CHF 3.5 billion in 2025. For more information, please visit implenia.com.\n\n*We ask the recruitment agencies not to submit unsolicited CVs. All submissions are not taken into account and are not an obligation.",
+        "en": "For the Head of the Buildings Division, we are looking for you as a Global Strategy Business Partner Buildings. You are his right hand in the development and implementation of the Division Strategy. Your work location is at the headquarters of Implenia in the Ambassador House in Oppikon, Zurich.\n\nTasks\n\nWhat tasks do you expect as a Global Strategy Business Partner Buildings (m/f/d), Oppikon, 100%?\n\n1.Strategic support and sparring for the Head of the Buildings Division\n\n• Planning, preparation and implementation of meetings of the Country Executive Committee Switzerland and the Division's \"Fashion\"\n\n• Preparation of presentations and decision-making documents for internal and external stakeholders, including management and board of directors\n\n• Content support for communication, for example for customer inquiries, opinions, interviews and for external and internal communication\n\n2.Support in the daily business of the Division Head\n\n• Planning and conducting meetings of the Country Executive Committee Switzerland and the Division's Leadership Meetings\n\n• Preparation of presentations for internal and external stakeholders (including board of directors, management)\n\n3.Head or co-operation of various projects relevant to the division on behalf of the division manager\n\n• Management and monitoring of strategic projects, for example in the areas of M&A, Operations, Leadership Development and cross-group initiatives\n\n• Active input of own ideas and impulses for the further development of Implenia and the Division Buildings\n\nRequirements\n\nWhat requirements do you bring with you as a Global Strategy Business Partner Buildings (m/f/d), Oppikon, 100%?\n\n• Graduated degree (Master, MBA or PhD) in economics or engineering with outstanding academic achievements and extracurricular commitment\n\n• Multi-year experience in top-tier consulting or in-depth strategy experience in an industrial company\n\n• Expressed analytical skills combined with creative and entrepreneurial thinking\n\n• Self-employed, structured and result-oriented working methods with high quality standards, even under time pressure\n\n• Strength of communication, sovereign appearance and a high level of social competence, integrity and discretion\n\n• Excellent knowledge of German and English in word and writing; French skills are advantageous\n\nThe Commission\n\n• A multicultural working environment with the chance to shape a future worth living\n\n• The most modern technologies and a modern workplace in a sustainable company\n\n• A company that promotes talent and the further training of its employees\n\n• The safety of a financially sound, broadly positioned group with strong roots in Switzerland\n\n• Flexible working models with up to 40% HomeOffice\n\n• Excellent travel insurance for you and persons living in the same household\n\n• An exciting selection of the following:\n\n• 5 weeks holidays (6 weeks from age 50) and 9 days of paid bridge\n\n• a pension fund with very good coverage and 3 levels of contributions\n\n• numerous discounts on well-known suppliers of product and services\n\nWhy our employees like to work with us, you can find out in this video: https://youtu.be/wtuhlIfjJq8.\n\nHow does the application process at Implenia work?\n\nA simple and transparent application process awaits you at Implenia:\n\n• Online application with CV\n\n• Personal first call by telephone, digital or on site\n\n• Second interview and offer phase\n\nWhat is still important to us\n\nAt Implenia, we value and live diversity. Our recruitment process is therefore focused on promoting diversity, equality and inclusion.\n\nAbout Implenia\n\nAs a leading Swiss construction and real estate service provider, Implenia develops, realizes and manages habitats, working environments and infrastructure for future generations in Switzerland and Germany. In addition, Implenia offers tunnelling and related infrastructure projects in other markets. The company combines the know-how of highly qualified consulting, development, planning and execution units under one roof to form an integrated, multinational leading construction and real estate service provider.\n\nHeadquartered in Oppikon near Zurich, Implenia employs more than 8,000 people across Europe (FTE) and generated sales of CHF 3.5 billion in 2025. For more information, please visit implenia.com.\n\n*We ask the recruitment agencies not to submit unsolicited CVs. All submissions are not taken into account and are not an obligation.",
         "de": "Für den Leiter der Division Buildings suchen wir Sie als Global Strategy Business Partner Buildings . Sie sind seine rechte Hand bei der Entwicklung und Umsetzung der Divisionsstrategie. Ihr Arbeitsort befindet sich am Hauptsitz von Implenia im Ambassador House in Opfikon, Zürich.\n\n## Aufgaben\n\nWelche Aufgaben erwarten Sie als Global Strategy Business Partner Buildings (m/w/d), Opfikon, 100%?\n\n1.Strategische Unterstützung und Sparring für den Leiter der Division Buildings\n\n• Planung, Vorbereitung und Durchführung von Sitzungen des Country Executive Committee Switzerland sowie der Leadership Meetings der Division\n\n• Erstellung von Präsentationen und Entscheidungsunterlagen für interne und externe Anspruchsgruppen, einschliesslich Geschäftsleitung und Verwaltungsrat\n\n• Inhaltliche Unterstützung bei Kommunikation, beispielsweise für Kundenanfragen, Stellungnahmen, Interviews sowie für die externe und interne Kommunikation\n\n2.Unterstützen im Tagesgeschäft des Divisionsleiters\n\n• Planen und Durchführen von Sitzungen des Country Executive Committees Switzerland und der Leadership Meetings der Division\n\n• Aufbereiten von Präsentationen für interne und externe Anspruchsgruppen (inkl. Verwaltungsrat, Geschäftsleitung)\n\n3.Leiten oder Mitarbeit von/bei vielfältigen divisionsrelevanten Projekten im Auftrag des Divisionsleiters\n\n• Leitung und Begleitung strategischer Projekte, beispielsweise in den Bereichen M&A, Operations, Leadership Development und konzernübergreifende Initiativen\n\n• Aktive Einbringung eigener Ideen und Impulse zur Weiterentwicklung von Implenia und der Division Buildings\n\n## Anforderungen\n\nWelche Anforderungen bringen Sie als Global Strategy Business Partner Buildings (m/w/d), Opfikon, 100% mit?\n\n• Abgeschlossenes Hochschulstudium (Master, MBA oder PhD) in Wirtschafts- oder Ingenieurwissenschaften mit hervorragenden akademischen Leistungen und ausseruniversitärem Engagement\n\n• Mehrjährige Erfahrung in einer Top-Tier-Unternehmensberatung oder fundierte Strategieerfahrung in einem Industrieunternehmen\n\n• Ausgeprägte analytische Fähigkeiten, kombiniert mit kreativem und unternehmerischem Denken\n\n• Selbstständige, strukturierte und ergebnisorientierte Arbeitsweise mit hohem Qualitätsanspruch, auch unter Zeitdruck\n\n• Kommunikationsstärke, souveränes Auftreten sowie ein hohes Mass an Sozialkompetenz, Integrität und Diskretion\n\n• Ausgezeichnete Deutsch- und Englischkenntnisse in Wort und Schrift; Französischkenntnisse sind von Vorteil\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für Sie und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, erfahren Sie in diesem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
         "fr": "Pour le Chef de la Division Bâtiments, nous vous recherchons comme Global Strategy Business Partner Buildings. Ils sont sa main droite dans l'élaboration et la mise en œuvre de la stratégie divisionnaire. Son lieu de travail est au siège d'Implenia à Ambassador House à Opfikon, Zurich.\n\n## Tâche\n\nQuelles tâches attendez-vous en tant que Global Strategy Business Partner Buildings (h/f/d), Opfikon, 100%?\n\n1.Appui stratégique au chef de la Division des bâtiments\n\n• Planification, préparation et mise en œuvre des réunions du Comité exécutif de pays Suisse et des réunions de direction de la Division\n\n• Préparation de présentations et de documents de décision à l'intention des parties prenantes internes et externes, y compris la direction et le conseil d'administration\n\n• Soutien au contenu dans la communication, par exemple pour les demandes de renseignements des clients, les déclarations, les entrevues et la communication externe et interne\n\nAppui aux activités quotidiennes du directeur de division\n\n• Planification et organisation des réunions du Comité exécutif de pays Suisse et des réunions de direction de la Division\n\n• Préparation de présentations pour les intervenants internes et externes (y compris le conseil d'administration, la direction)\n\n3. Direction ou coopération avec un large éventail de projets intéressant la division pour le compte du gestionnaire de la division\n\n• Gestion et soutien de projets stratégiques, par exemple dans les domaines des fusions-acquisitions, des opérations, du développement du leadership et des initiatives intergroupes\n\n• Contribution active de ses propres idées et impulsions pour le développement futur d'Implenia et de la division Bâtiments\n\n## Exigences\n\nQuelles exigences apportez-vous en tant que Global Strategy Business Partner Buildings (h/f/d), Opfikon, 100%?\n\n• Études universitaires terminées (Master, MBA ou doctorat) en économie ou en génie avec des réalisations universitaires exceptionnelles et un engagement extra-universitaire\n\n• Plusieurs années d'expérience dans un conseil en management de haut niveau ou une expérience stratégique approfondie dans une entreprise industrielle\n\n• Fortes compétences analytiques associées à la pensée créative et entrepreneuriale\n\n• Méthode de travail indépendante, structurée et axée sur les résultats avec des normes de qualité élevées, même sous la pression du temps\n\n• Force de communication, apparence souveraine et grande compétence sociale, intégrité et discrétion\n\n• Excellente connaissance de l'allemand et de l'anglais en mots et en écriture; La connaissance du français est bénéfique\n\n## Avantages\n\n• Un environnement de travail multiculturel avec la chance de façonner un avenir digne de vie\n\n• Des technologies de pointe et un lieu de travail contemporain dans une entreprise durable\n\n• Une entreprise qui promeut le talent et la formation de ses employés\n\n• La sécurité d'un groupe en bonne santé financière et à base large ayant de solides racines en Suisse\n\n• Modèles de travail flexibles avec jusqu'à 40% de bureaux à domicile\n\n• Excellente assurance voyage pour vous et ceux qui vivent dans le même ménage\n\n• Une sélection passionnante de bénéfices:\n\n• 5 semaines de vacances (6 semaines à partir de 50 ans) et 9 jours de pont payés\n\n• un fonds de pension interne avec une très bonne couverture et 3 niveaux de cotisation\n\n• de nombreux rabais sur les fournisseurs connus de produits et services\n\nVous pouvez découvrir pourquoi nos employés aiment travailler pour nous dans cette vidéo: https://youtu.be/wtuhlIfjJq8.\n\n## Quel est le processus de demande à Implenia?\n\nÀ Implenia, vous pouvez vous attendre à un processus de demande simple et transparent:\n\n• Demande en ligne avec CV\n\n• Appel personnel initial par téléphone, numériquement ou sur place\n\n• Deuxième réunion et phase d ' offre\n\n## Ce qui est important pour nous\n\nChez Implenia, nous valorisons et vivons la diversité. Notre processus de recrutement vise donc à promouvoir la diversité, l'égalité et l'inclusion.\n\n## À propos d'Implenia\n\nEn tant que premier fournisseur suisse de services immobiliers et de construction, Implenia développe, réalise et gère des espaces de vie, des environnements de travail et des infrastructures pour les générations futures en Suisse et en Allemagne. Implenia propose également des projets de tunnel et d'infrastructures connexes sur d'autres marchés. L'entreprise combine le savoir-faire d'unités hautement qualifiées de conseil, de développement, de planification et d'exécution sous un même toit en un fournisseur intégré de services immobiliers et de construction. Basée à Opfikon près de Zurich, Implenia emploie plus de 8 000 personnes (ETP) en Europe et a réalisé un chiffre d'affaires de 3,5 milliards de CHF en 2025. Plus d'informations sur implenia.com.\n\n*Nous demandons aux recruteurs de ne pas soumettre de CV non sollicités. Toutes les présentations ne sont pas considérées et ne constituent pas une obligation."
       },
@@ -5634,7 +5630,7 @@
       "url": "https://jobs.implenia.com/job/Global-Strategy-Business-Partner-Buildings-%28mwd%29%2C-Opfikon%2C-100/14277-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:41.431Z",
+      "crawledAt": "2026-12-25T10:58:44.121Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5684,8 +5680,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T23:01:41.431Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-19T10:58:44.121Z",
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "implenia-1c44368039fa",
@@ -5718,7 +5715,7 @@
       "url": "https://jobs.implenia.com/job/Standortleiter-Wohnimmobilien-%28mwd%29%2C-Luzern%2C-80-100/14254-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.793Z",
+      "crawledAt": "2026-12-25T10:58:43.796Z",
       "addressLocality": "Zihlmattweg 46 Postfach-6002 Luzern",
       "postalCode": "6003",
       "streetAddress": "Zihlmattweg 46 Postfach-6002 Luzern",
@@ -5767,7 +5764,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:01:40.793Z",
+      "validThrough": "2027-03-17T10:58:43.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5801,7 +5798,7 @@
       "url": "https://jobs.implenia.com/job/Real-Estate-Site-Manager-%28mwd%29%2C-Zentralschweiz%2C-80-100/14038-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.638Z",
+      "crawledAt": "2026-12-25T10:58:43.602Z",
       "addressLocality": "Lucerna",
       "postalCode": "6010",
       "streetAddress": "Lucerna",
@@ -5850,7 +5847,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:01:40.638Z",
+      "validThrough": "2027-02-17T10:58:43.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5884,7 +5881,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Umbau%2C-Opfikon/13438-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.526Z",
+      "crawledAt": "2026-12-25T10:58:40.718Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5930,7 +5927,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:01:36.526Z",
+      "validThrough": "2027-03-03T10:58:40.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5964,7 +5961,7 @@
       "url": "https://jobs.implenia.com/job/Werkstudent-Tax-Compliance-%28mwd%29%2C-Opfikon%2C-60/14013-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.394Z",
+      "crawledAt": "2026-12-25T10:58:40.660Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6013,7 +6010,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:01:36.394Z",
+      "validThrough": "2027-01-28T10:58:40.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6047,7 +6044,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Neubau-GUTU%2C-Gisikon/12695-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.387Z",
+      "crawledAt": "2026-12-25T10:58:40.008Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6103,7 +6100,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:01:37.387Z",
+      "validThrough": "2027-03-03T10:58:40.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6137,7 +6134,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Holzbau-%28mwd%29%2C-80-100/12920-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.316Z",
+      "crawledAt": "2026-12-25T10:58:39.825Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -6203,7 +6200,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:37.316Z",
+      "validThrough": "2027-01-24T10:58:39.825Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6237,7 +6234,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Holzbau-%28mwd%29%2C-80-100/12918-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.251Z",
+      "crawledAt": "2026-12-25T10:58:39.695Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -6298,7 +6295,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:37.251Z",
+      "validThrough": "2027-01-24T10:58:39.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6332,7 +6329,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Neubau-Gisikon-%28wmd%29/13684-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.191Z",
+      "crawledAt": "2026-12-25T10:58:39.569Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6381,7 +6378,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:37.191Z",
+      "validThrough": "2027-01-24T10:58:39.569Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6415,7 +6412,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Heizung-%28mwd%29%2C-Gisikon%2C-80-100/10333-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.133Z",
+      "crawledAt": "2026-12-25T10:58:39.505Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -6466,7 +6463,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:37.133Z",
+      "validThrough": "2027-01-24T10:58:39.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6500,7 +6497,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Holzbau%2C-%28mwd%29%2C-80-100/12872-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:37.065Z",
+      "crawledAt": "2026-12-25T10:58:39.314Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -6556,7 +6553,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:01:37.065Z",
+      "validThrough": "2027-01-24T10:58:39.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6590,7 +6587,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumeister-Luzern-%28wmd%29/12839-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.933Z",
+      "crawledAt": "2026-12-25T10:58:39.149Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6648,7 +6645,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:36.933Z",
+      "validThrough": "2027-01-24T10:58:39.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6682,7 +6679,7 @@
       "url": "https://jobs.implenia.com/job/Projektassistenz-GUTU-%28wmd%29%2C-Gisikon%2C-80-100/14101-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.786Z",
+      "crawledAt": "2026-12-25T10:58:39.078Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6731,7 +6728,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T23:01:36.786Z",
+      "validThrough": "2027-02-12T10:58:39.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6765,7 +6762,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Holzbau%2C-%28mwd%29%2C-80-100/10512-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.717Z",
+      "crawledAt": "2026-12-25T10:58:38.917Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -6830,7 +6827,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:36.717Z",
+      "validThrough": "2027-01-24T10:58:38.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6864,7 +6861,7 @@
       "url": "https://jobs.implenia.com/job/Zimmermann-EFZ-%28mwd%29%2C-80-100/13057-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:36.585Z",
+      "crawledAt": "2026-12-25T10:58:38.763Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -6916,7 +6913,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:01:36.585Z",
+      "validThrough": "2027-01-24T10:58:38.763Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6950,7 +6947,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Digitales-Bauen-%28wmd%29%2C-80-100%2C-Gisikon/14271-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:01:40.498Z",
+      "crawledAt": "2026-12-25T10:58:43.427Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -7001,8 +6998,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:01:40.498Z",
+      "validThrough": "2027-03-17T10:58:43.427Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "implenia-2924445f220a",
+      "slug": "hse-specialista-w-m-d-100-opfikon-st-gallen-implenia-glattpark-opfikon",
+      "slugByLocale": {
+        "de": "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch",
+        "it": "hse-specialista-w-m-d-100-opfikon-st-gallen-implenia-glattpark-opfikon",
+        "fr": "hse-specialiste-w-m-d-100-opfikon-st-gallen-implenia-glattpark-opfikon",
+        "en": "hse-specialista-w-m-d-100-opfikon-st-gallen-implenia-glattpark-opfikon"
+      },
+      "company": "Implenia",
+      "companyKey": "implenia",
+      "companyDomain": "implenia.com",
+      "title": "HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen",
+      "titleByLocale": {
+        "de": "HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen",
+        "it": "HSE Specialista (w/m/d) 100%, Opfikon / St. Gallen",
+        "en": "HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen",
+        "fr": "HSE Spécialiste (w/m/d) 100%, Opfikon / St. Gallen"
+      },
+      "description": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+      "descriptionByLocale": {
+        "de": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "it": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "en": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "fr": "Sicherheit ist für Sie mehr als eine Vorschrift? In dieser Schlüsselrolle als HSE Specialist, gestalten Sie unsere Sicherheitskultur aktiv mit, beraten Führungskräfte und tragen dazu bei, dass unsere Mitarbeitenden jeden Tag gesund und sicher nach Hause kommen. Wir suchen Sie für der Regionen Ostschweiz.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nBeratung und Unterstützung: Berät und unterstützt die Linienverantwortlichen in allen Fragen der Arbeitssicherheit, des Gesundheits- und Umweltschutzes unter Berücksichtigung der internen Vorgaben.\n\n•\nProjektbegleitung: Begleitet zugewiesene Projekte, unterstützt bei der Integration der HSE-Anforderungen und berät bei der Umsetzung geeigneter Schutzmassnahmen.\n\n•\nGefahrenermittlung und Risikobeurteilung: Unterstützt die Linie bei der Ermittlung von Gefährdungen, der Beurteilung von Risiken sowie der Festlegung und Überprüfung geeigneter Massnahmen.\n\n•\nKontrollen und Inspektionen: Plant und führt HSE-Inspektionen durch, dokumentiert Feststellungen und überprüft die Wirksamkeit der umgesetzten Massnahmen.\n\n•\nSchulung und Sensibilisierung: Unterstützt die Linie bei Instruktionen, Schulungen, Onboarding und der Kommunikation von HSE-Vorgaben.\n\n•\nEreignismanagement: Unterstützt bei der Untersuchung und Dokumentation von Unfällen, Beinaheunfällen und Berufskrankheiten sowie bei der Ableitung von Präventionsmassnahmen.\n\n•\nPrävention und Notfallorganisation: Unterstützt bei der Umsetzung von Sicherheitskampagnen, Präventionsprogrammen und der betrieblichen Notfallorganisation.\n\n•\nFachliche Koordination: Koordiniert bei Bedarf interne und externe HSE-Fachspezialisten und unterstützt die Zusammenarbeit zwischen Projekten, Regionen und Fachstellen.\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als HSE Specialist (w/m/d) 100%, Opfikon / St. Gallen?\n\n•\nEine abgeschlossene Ausbildung als Sicherheitsfachmann/-frau oder Spezialist für Arbeitssicherheit und Gesundheitsschutz (ASGS) mit eidgenössischem Fachausweis\n\n•\n2 bis 10 Jahre Berufserfahrung in einer ähnlichen Position\n\n•\nSprachen: Fliessend Deutsch. Von Vorteil: Italienisch und/oder Englisch\n\n•\nFundierte Kenntnisse der Schweizer Vorschriften und Standards im Bereich Arbeitssicherheit, Gesundheits- und Umweltschutz\n\n•\nErfahrung in der Durchführung von Gefahrenermittlungen, Risikobeurteilungen sowie Sicherheits- und Umweltinspektionen\n\n•\nAusgeprägte Beratungs- und Kommunikationskompetenz sowie die Fähigkeit, Führungskräfte und Mitarbeitende für Sicherheitsthemen zu sensibilisieren\n\n•\nBereitschaft zu regelmässiger Reisetätigkeit innerhalb der Region Ostschweiz\n\nBenefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com.\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar."
+      },
+      "location": "Glattpark (Opfikon)",
+      "canton": "ZH",
+      "url": "https://jobs.implenia.com/job/HSE-Specialist-%28wmd%29-100%2C-Opfikon-St_-Gallen/14227-de_DE",
+      "source": "Implenia Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T10:58:41.388Z",
+      "addressLocality": "Glattpark (Opfikon)",
+      "postalCode": "8152",
+      "streetAddress": "Thurgauerstrasse 101A",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Construction & Construction Services (civil engineering, building construction, real estate)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.implenia.com/job/HSE-Specialist-%28wmd%29-100%2C-Opfikon-St_-Gallen/14227-de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch"
+        ],
+        "en": [
+          "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch"
+        ],
+        "fr": [
+          "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "hse-specialist-w-m-d-100-opfikon-st-gallen-implenia-ch"
+      ],
+      "salaryMin": 76000,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 76000,
+          "maxValue": 113500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-17T10:58:41.388Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-16T23:11:33.826Z"
     }
   ]
 }

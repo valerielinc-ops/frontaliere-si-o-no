@@ -1,7 +1,7 @@
 {
   "key": "spital-zofingen",
   "label": "Spital Zofingen",
-  "generatedAt": "2026-12-24T23:13:03.140Z",
+  "generatedAt": "2026-12-25T10:57:56.571Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 18498,
-  "avgDurationMs": 18498,
+  "durationMs": 13064,
+  "avgDurationMs": 13064,
   "durationHistory": [
-    18498
+    13064
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/dipl-expertin-experte-notfallpflege-nds-hf-auf-abruf-im-stundenlohn/4ff7ead5-26cd-499f-86b8-ba93e4fe2ddf",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:12:46.155Z",
+      "crawledAt": "2026-12-25T10:57:44.958Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:12:46.155Z",
+      "validThrough": "2027-01-24T10:57:44.958Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/unterassistentin-unterassistent/022c5975-bba7-4f22-8570-991aff8b62f3",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:12:45.835Z",
+      "crawledAt": "2026-12-25T10:57:44.650Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:12:45.835Z",
+      "validThrough": "2027-01-24T10:57:44.650Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -131,7 +131,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/unterassistentin-unterassistent/ed33a153-c972-4a12-ba4e-48de6f0dd228",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:12:45.527Z",
+      "crawledAt": "2026-12-25T10:57:44.358Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:12:45.527Z",
+      "validThrough": "2027-01-24T10:57:44.358Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -176,7 +176,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/assistenzaerztin-assistenzarzt/554d4f8b-7715-4437-9e32-30ca5bbfd66e",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:12:45.192Z",
+      "crawledAt": "2026-12-25T10:57:44.055Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -199,7 +199,7 @@
       "salaryMax": 124000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T23:12:45.192Z",
+      "validThrough": "2027-01-24T10:57:44.055Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -222,7 +222,7 @@
       "url": "https://jobs.spitalzofingen.ch/offene-stellen/dipl-fachperson-operationstechnik-hf/0123e931-abcf-46a2-bdf1-c8e9c245079e",
       "source": "Spital Zofingen Dedicated Parser (jobs.spitalzofingen.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:12:44.868Z",
+      "crawledAt": "2026-12-25T10:57:43.742Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -245,7 +245,7 @@
       "salaryMax": 102500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T23:12:44.868Z",
+      "validThrough": "2027-02-16T10:57:43.742Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -256,5 +256,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

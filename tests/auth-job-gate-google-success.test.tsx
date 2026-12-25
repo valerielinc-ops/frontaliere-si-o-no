@@ -25,6 +25,8 @@ vi.mock('@/services/analytics', () => ({ Analytics: analytics }));
 const firebaseAuth = vi.hoisted(() => ({
   redirectResult: null as unknown,
   sessionUser: null as unknown,
+  redirectError: null as unknown,
+  credentialError: null as unknown,
 }));
 
 const reader = {
@@ -44,9 +46,15 @@ vi.mock('firebase/auth', () => ({
     static credential() { return {}; }
     setCustomParameters() {}
   },
-  signInWithCredential: vi.fn(async () => ({ user: reader })),
+  signInWithCredential: vi.fn(async () => {
+    if (firebaseAuth.credentialError) throw firebaseAuth.credentialError;
+    return { user: reader };
+  }),
   signInWithPopup: vi.fn(async () => ({ user: reader })),
-  getRedirectResult: vi.fn(async () => firebaseAuth.redirectResult),
+  getRedirectResult: vi.fn(async () => {
+    if (firebaseAuth.redirectError) throw firebaseAuth.redirectError;
+    return firebaseAuth.redirectResult;
+  }),
   onAuthStateChanged: vi.fn((_auth: unknown, next: (user: unknown) => void) => {
     next(firebaseAuth.sessionUser);
     return () => {};
@@ -136,6 +144,8 @@ beforeEach(() => {
   window.sessionStorage.clear();
   firebaseAuth.redirectResult = null;
   firebaseAuth.sessionUser = null;
+  firebaseAuth.redirectError = null;
+  firebaseAuth.credentialError = null;
   window.history.replaceState({}, '', JOB_PATH);
   document.head.querySelectorAll('script[src*="accounts.google.com/gsi/client"]').forEach((s) => s.remove());
   const script = document.createElement('script');
@@ -226,5 +236,97 @@ describe('a Google sign-in from a job gate is counted once', () => {
     window.sessionStorage.clear();
     await gisCredential(other, 'btn');
     expect(successes()).toEqual([]);
+  });
+});
+
+describe('a failed Google sign-in from a job gate reaches auth_fail', () => {
+  const failures = () => analytics.trackJobAuthFunnel.mock.calls
+    .filter(([action]) => action === 'auth_fail')
+    .map(([, details]) => details);
+  const authError = (code: string) => Object.assign(new Error(`Firebase: ${reader.email} (${code}).`), { code });
+  const failed = {
+    method: 'google',
+    surface: 'inline',
+    authState: 'anonymous',
+    variant: 'arm-b',
+    experimentId: 'jobgate-v7',
+    jobSlug: 'magazziniere-esempio-chiasso',
+  };
+
+  /** The GIS callback with a credential Firebase refuses (button, One Tap). */
+  async function refusedCredential(page: Page) {
+    await page.auth.promptOneTap({ surface: 'job_gate_inline' });
+    await settle();
+    await page.config()!.callback({ credential: 'token', select_by: 'user' });
+    await settle();
+  }
+
+  async function redirectReturn(page: Page, provider: string) {
+    window.sessionStorage.setItem('auth_redirect_provider', provider);
+    window.sessionStorage.setItem('auth_redirect_path', JOB_PATH);
+    const firebaseSdk = await import('firebase/auth');
+    renderHook(() => page.auth.useAuth());
+    await vi.waitFor(() => expect(firebaseSdk.getRedirectResult).toHaveBeenCalled());
+    await settle();
+  }
+
+  it('from the GIS credential, with the provider code and nothing personal', async () => {
+    const page = await loadPage();
+    page.auth.saveAuthJobContext(gate);
+    firebaseAuth.credentialError = authError('auth/network-request-failed');
+    await refusedCredential(page);
+
+    expect(failures()).toEqual([{ ...failed, errorCode: 'auth/network-request-failed' }]);
+    expect(analytics.trackJobAuthGate).toHaveBeenCalledExactlyOnceWith('fail', expect.objectContaining({ method: 'google' }));
+    expect(JSON.stringify(failures())).not.toContain('@');
+  });
+
+  it('from the return from the redirect', async () => {
+    const page = await loadPage();
+    page.auth.saveAuthJobContext(gate);
+    firebaseAuth.redirectError = authError('auth/account-exists-with-different-credential');
+    await redirectReturn(page, 'google');
+
+    expect(failures()).toEqual([{ ...failed, errorCode: 'auth/account-exists-with-different-credential' }]);
+  });
+
+  it('not for an exception after Google already answered', async () => {
+    const page = await loadPage();
+    page.auth.saveAuthJobContext(gate);
+    // Throws inside the success branch, before the redirect marker is removed.
+    firebaseAuth.redirectResult = {
+      user: reader,
+      get operationType(): string { throw new Error('after the answer'); },
+    };
+    await redirectReturn(page, 'google');
+
+    expect(window.sessionStorage.getItem('auth_redirect_provider')).toBe('google');
+    expect(failures()).toEqual([]);
+  });
+
+  it.each(['auth/popup-closed-by-user', 'auth/redirect-cancelled-by-user', 'auth/user-cancelled'])(
+    'not when the visitor closed it (%s)',
+    async (code) => {
+      const page = await loadPage();
+      page.auth.saveAuthJobContext(gate);
+      firebaseAuth.redirectError = authError(code);
+      await redirectReturn(page, 'google');
+
+      expect(failures()).toEqual([]);
+    },
+  );
+
+  it('not for another provider, and not without a gate', async () => {
+    const page = await loadPage();
+    page.auth.saveAuthJobContext(gate);
+    firebaseAuth.redirectError = authError('auth/internal-error');
+    await redirectReturn(page, 'facebook');
+    expect(failures()).toEqual([]);
+
+    const other = await loadPage();
+    window.sessionStorage.clear();
+    firebaseAuth.credentialError = authError('auth/internal-error');
+    await refusedCredential(other);
+    expect(failures()).toEqual([]);
   });
 });

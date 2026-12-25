@@ -1,22 +1,21 @@
 {
   "key": "comadur-swatch-group",
   "label": "comadur-swatch-group",
-  "generatedAt": "2026-12-24T22:01:01.172Z",
-  "total": 1,
+  "generatedAt": "2026-12-25T10:15:20.502Z",
+  "total": 0,
   "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 329376,
-  "avgDurationMs": 329376,
+  "removedCount": 1,
+  "unchangedCount": 0,
+  "durationMs": 364684,
+  "avgDurationMs": 364684,
   "durationHistory": [
-    329376
+    364684
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "id": "company-7udfv5",
       "slug": "contabile-comadur-sa-le-locle",
@@ -62,5 +61,6 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "unchangedJobs": [],
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

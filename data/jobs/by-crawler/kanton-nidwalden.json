@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kanton-nidwalden",
-  "assembledAt": "2026-12-24T09:54:20.098Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T10:12:45.137Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "kanton-nidwalden-5882",
@@ -19,7 +19,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:54:10.697Z",
+      "crawledAt": "2026-12-25T10:12:34.784Z",
       "title": "Ergotherapeut/in",
       "titleByLocale": {
         "it": "Terapista occupazionale",
@@ -59,6 +59,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ergotherapeut-in-kanton-nidwalden-stans-53c55c31"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "ergotherapeut-in-kanton-nidwalden-stans-53c55c31"
@@ -70,9 +73,6 @@
           "ergotherapeut-in-kanton-nidwalden-stans-53c55c31"
         ]
       },
-      "previousSlugs": [
-        "ergotherapeut-in-kanton-nidwalden-stans-53c55c31"
-      ],
       "firstSeenAt": "2026-12-23T21:12:50.320Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:54:10.697Z",
+      "validThrough": "2027-01-24T10:12:34.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -107,7 +107,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:54:09.168Z",
+      "crawledAt": "2026-12-25T10:12:33.272Z",
       "title": "Sozialberater/in Flüchtlingsbereich",
       "titleByLocale": {
         "it": "Consulente sociale nel settore dei rifugiati",
@@ -148,6 +148,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sozialberater-in-fluchtlingsbereich-kanton-nidwalden-stans-c5241a32"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sozialberater-in-fluchtlingsbereich-kanton-nidwalden-stans-c5241a32"
@@ -159,9 +162,6 @@
           "sozialberater-in-fluchtlingsbereich-kanton-nidwalden-stans-c5241a32"
         ]
       },
-      "previousSlugs": [
-        "sozialberater-in-fluchtlingsbereich-kanton-nidwalden-stans-c5241a32"
-      ],
       "firstSeenAt": "2026-12-23T21:12:48.792Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -177,7 +177,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:54:09.168Z",
+      "validThrough": "2027-01-24T10:12:33.272Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +196,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:54:07.663Z",
+      "crawledAt": "2026-12-25T10:12:32.026Z",
       "title": "Polizist/in Kriminalpolizei Fachbereich Wirtschaftsdelikte",
       "titleByLocale": {
         "it": "Agente di polizia, Dipartimento dei Crimini Economici",
@@ -237,6 +237,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "polizist-in-kriminalpolizei-fachbereich-wirtschaftsdelikte-kanton-nidwalden-stans-98fd5999"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "polizist-in-kriminalpolizei-fachbereich-wirtschaftsdelikte-kanton-nidwalden-stans-98fd5999"
@@ -248,9 +251,6 @@
           "polizist-in-kriminalpolizei-fachbereich-wirtschaftsdelikte-kanton-nidwalden-stans-98fd5999"
         ]
       },
-      "previousSlugs": [
-        "polizist-in-kriminalpolizei-fachbereich-wirtschaftsdelikte-kanton-nidwalden-stans-98fd5999"
-      ],
       "firstSeenAt": "2026-12-23T21:12:47.417Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -266,7 +266,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T09:54:07.663Z",
+      "validThrough": "2027-02-09T10:12:32.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +285,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:54:06.146Z",
+      "crawledAt": "2026-12-25T10:12:30.423Z",
       "title": "Leiter/in Untersuchungs- und Strafgefängnis",
       "titleByLocale": {
         "it": "Capo delle Inchieste e del Carcere Penitenziario",
@@ -362,7 +362,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T09:54:06.146Z",
+      "validThrough": "2027-02-25T10:12:30.423Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -381,7 +381,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:54:04.882Z",
+      "crawledAt": "2026-12-25T10:12:28.655Z",
       "title": "Lehrperson Grundstufe (Mutterschaftsvertretung)",
       "titleByLocale": {
         "it": "Insegnante di livello primario (rappresentazione di maternità)",
@@ -419,6 +419,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "lehrperson-grundstufe-mutterschaftsvertretung-kanton-nidwalden-stans-02435b72"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "lehrperson-grundstufe-mutterschaftsvertretung-kanton-nidwalden-stans-02435b72"
@@ -430,9 +433,6 @@
           "lehrperson-grundstufe-mutterschaftsvertretung-kanton-nidwalden-stans-02435b72"
         ]
       },
-      "previousSlugs": [
-        "lehrperson-grundstufe-mutterschaftsvertretung-kanton-nidwalden-stans-02435b72"
-      ],
       "firstSeenAt": "2026-12-23T21:12:44.310Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -448,7 +448,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:54:04.882Z",
+      "validThrough": "2027-01-24T10:12:28.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -467,7 +467,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:54:03.726Z",
+      "crawledAt": "2026-12-25T10:12:27.185Z",
       "title": "Wissenschaftliche/r Mitarbeiter/in",
       "titleByLocale": {
         "it": "Ricercatore associato",
@@ -544,7 +544,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:54:03.726Z",
+      "validThrough": "2027-03-03T10:12:27.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -563,7 +563,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:54:01.641Z",
+      "crawledAt": "2026-12-25T10:12:25.706Z",
       "title": "Sozialarbeiter/in Bsc",
       "titleByLocale": {
         "it": "Laurea in Assistente Sociale",
@@ -604,6 +604,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sozialarbeiter-in-bsc-kanton-nidwalden-stans-7d8d874d"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sozialarbeiter-in-bsc-kanton-nidwalden-stans-7d8d874d"
@@ -615,9 +618,6 @@
           "sozialarbeiter-in-bsc-kanton-nidwalden-stans-7d8d874d"
         ]
       },
-      "previousSlugs": [
-        "sozialarbeiter-in-bsc-kanton-nidwalden-stans-7d8d874d"
-      ],
       "firstSeenAt": "2026-12-23T21:12:41.320Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -633,7 +633,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:54:01.641Z",
+      "validThrough": "2027-03-03T10:12:25.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -652,7 +652,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:54:00.207Z",
+      "crawledAt": "2026-12-25T10:12:24.203Z",
       "title": "Berufsbeiständin/Berufsbeistand",
       "titleByLocale": {
         "it": "Assistente professionale",
@@ -692,6 +692,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "berufsbeistandin-berufsbeistand-kanton-nidwalden-stans-1717e3b3"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "berufsbeistandin-berufsbeistand-kanton-nidwalden-stans-1717e3b3"
@@ -703,9 +706,6 @@
           "berufsbeistandin-berufsbeistand-kanton-nidwalden-stans-1717e3b3"
         ]
       },
-      "previousSlugs": [
-        "berufsbeistandin-berufsbeistand-kanton-nidwalden-stans-1717e3b3"
-      ],
       "firstSeenAt": "2026-12-23T21:12:39.867Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -721,7 +721,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:54:00.207Z",
+      "validThrough": "2027-03-03T10:12:24.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -740,7 +740,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:58.840Z",
+      "crawledAt": "2026-12-25T10:12:22.675Z",
       "title": "HR Projektleiter/in / HR Business Partner/in",
       "titleByLocale": {
         "it": "HR Project Manager / HR Business Partner",
@@ -816,7 +816,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:53:58.840Z",
+      "validThrough": "2027-03-04T10:12:22.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +835,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:57.537Z",
+      "crawledAt": "2026-12-25T10:12:21.164Z",
       "title": "Behördenmitglied KESB",
       "titleByLocale": {
         "it": "Consigliere KESB",
@@ -875,6 +875,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "behordenmitglied-kesb-kanton-nidwalden-stans-6e2de9de"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "behordenmitglied-kesb-kanton-nidwalden-stans-6e2de9de"
@@ -886,9 +889,6 @@
           "behordenmitglied-kesb-kanton-nidwalden-stans-6e2de9de"
         ]
       },
-      "previousSlugs": [
-        "behordenmitglied-kesb-kanton-nidwalden-stans-6e2de9de"
-      ],
       "firstSeenAt": "2026-12-23T21:12:36.961Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -904,7 +904,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T09:53:57.537Z",
+      "validThrough": "2027-03-07T10:12:21.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -923,7 +923,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:56.064Z",
+      "crawledAt": "2026-12-25T10:12:19.656Z",
       "title": "Sachbearbeiter/in Wertschriftenkontrolle",
       "titleByLocale": {
         "it": "Responsabile del Controllo dei Titoli",
@@ -964,6 +964,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiter-in-wertschriftenkontrolle-kanton-nidwalden-stans-c39222d0"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-wertschriftenkontrolle-kanton-nidwalden-stans-c39222d0"
@@ -975,9 +978,6 @@
           "sachbearbeiter-in-wertschriftenkontrolle-kanton-nidwalden-stans-c39222d0"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-in-wertschriftenkontrolle-kanton-nidwalden-stans-c39222d0"
-      ],
       "firstSeenAt": "2026-12-23T21:12:35.402Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -993,7 +993,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T09:53:56.064Z",
+      "validThrough": "2027-03-11T10:12:19.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1012,7 +1012,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:54.004Z",
+      "crawledAt": "2026-12-25T10:12:18.278Z",
       "title": "Juristische/r Mitarbeiter/in",
       "titleByLocale": {
         "it": "Juristische/r Collaboratore/trice",
@@ -1081,7 +1081,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T09:53:54.004Z",
+      "validThrough": "2027-03-11T10:12:18.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1100,7 +1100,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:52.801Z",
+      "crawledAt": "2026-12-25T10:12:16.680Z",
       "title": "Assistent/in der Staatsanwaltschaft",
       "titleByLocale": {
         "it": "Assistente presso l'Ufficio del Pubblico Ministero",
@@ -1140,6 +1140,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "assistent-in-der-staatsanwaltschaft-kanton-nidwalden-stans-10c3f2bc"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-der-staatsanwaltschaft-kanton-nidwalden-stans-10c3f2bc"
@@ -1151,9 +1154,6 @@
           "assistent-in-der-staatsanwaltschaft-kanton-nidwalden-stans-10c3f2bc"
         ]
       },
-      "previousSlugs": [
-        "assistent-in-der-staatsanwaltschaft-kanton-nidwalden-stans-10c3f2bc"
-      ],
       "firstSeenAt": "2026-12-23T21:12:32.370Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -1169,7 +1169,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T09:53:52.801Z",
+      "validThrough": "2027-03-17T10:12:16.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1188,7 +1188,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:51.365Z",
+      "crawledAt": "2026-12-25T10:12:15.212Z",
       "title": "Sachbearbeiter/in Berufsbeistandschaft",
       "titleByLocale": {
         "it": "Assistenza Professionale per Assistenti Sociali",
@@ -1229,6 +1229,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiter-in-berufsbeistandschaft-kanton-nidwalden-stans-d6175d87"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-berufsbeistandschaft-kanton-nidwalden-stans-d6175d87"
@@ -1240,9 +1243,6 @@
           "sachbearbeiter-in-berufsbeistandschaft-kanton-nidwalden-stans-d6175d87"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-in-berufsbeistandschaft-kanton-nidwalden-stans-d6175d87"
-      ],
       "firstSeenAt": "2026-12-23T21:12:31.141Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -1258,7 +1258,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:53:51.365Z",
+      "validThrough": "2027-03-18T10:12:15.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1277,7 +1277,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:49.737Z",
+      "crawledAt": "2026-12-25T10:12:13.729Z",
       "title": "Fachfrau / Fachmann Betriebsunterhalt EFZ",
       "titleByLocale": {
         "it": "Specialista (EFZ) Specialista nella Manutenzione",
@@ -1317,6 +1317,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachfrau-fachmann-betriebsunterhalt-efz-kanton-nidwalden-stans-c1517a77"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-fachmann-betriebsunterhalt-efz-kanton-nidwalden-stans-c1517a77"
@@ -1328,9 +1331,6 @@
           "fachfrau-fachmann-betriebsunterhalt-efz-kanton-nidwalden-stans-c1517a77"
         ]
       },
-      "previousSlugs": [
-        "fachfrau-fachmann-betriebsunterhalt-efz-kanton-nidwalden-stans-c1517a77"
-      ],
       "firstSeenAt": "2026-12-23T21:12:29.618Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -1346,7 +1346,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:53:49.737Z",
+      "validThrough": "2027-03-18T10:12:13.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1365,7 +1365,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:48.387Z",
+      "crawledAt": "2026-12-25T10:12:12.264Z",
       "title": "Praktikum / Zwischenjahr «Einblick in die Welt der Bibliothek»",
       "titleByLocale": {
         "it": "Tirocinio / Anno sabbatico \"Approfondimento sul mondo della biblioteca\"",
@@ -1406,6 +1406,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "praktikum-zwischenjahr-einblick-in-die-welt-der-bibliothek-kanton-nidwalden-stans-347642a4"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "praktikum-zwischenjahr-einblick-in-die-welt-der-bibliothek-kanton-nidwalden-stans-347642a4"
@@ -1417,9 +1420,6 @@
           "praktikum-zwischenjahr-einblick-in-die-welt-der-bibliothek-kanton-nidwalden-stans-347642a4"
         ]
       },
-      "previousSlugs": [
-        "praktikum-zwischenjahr-einblick-in-die-welt-der-bibliothek-kanton-nidwalden-stans-347642a4"
-      ],
       "firstSeenAt": "2026-12-23T21:12:28.068Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -1435,7 +1435,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:53:48.387Z",
+      "validThrough": "2027-03-18T10:12:12.264Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1454,7 +1454,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:47.178Z",
+      "crawledAt": "2026-12-25T10:12:10.932Z",
       "title": "Prorektor/in Mittelschule Kollegium St. Fidelis",
       "titleByLocale": {
         "it": "Vice Preside Scuola Media Kollegium St. Fidelis",
@@ -1495,6 +1495,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "prorektor-in-mittelschule-kollegium-st-fidelis-kanton-nidwalden-stans-a948de96"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "prorektor-in-mittelschule-kollegium-st-fidelis-kanton-nidwalden-stans-a948de96"
@@ -1506,9 +1509,6 @@
           "prorektor-in-mittelschule-kollegium-st-fidelis-kanton-nidwalden-stans-a948de96"
         ]
       },
-      "previousSlugs": [
-        "prorektor-in-mittelschule-kollegium-st-fidelis-kanton-nidwalden-stans-a948de96"
-      ],
       "firstSeenAt": "2026-12-23T21:12:26.418Z",
       "salaryMin": 104500,
       "salaryMax": 168500,
@@ -1524,7 +1524,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:53:47.178Z",
+      "validThrough": "2027-03-18T10:12:10.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1543,7 +1543,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:45.353Z",
+      "crawledAt": "2026-12-25T10:12:09.903Z",
       "title": "Fachperson Kommunikation – Schwerpunkt Web und digitale Kommunikation",
       "titleByLocale": {
         "it": "Specialista in Comunicazione – Focalizzazione sulla Comunicazione Web e Digitale",
@@ -1620,7 +1620,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:53:45.353Z",
+      "validThrough": "2027-03-18T10:12:09.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1639,7 +1639,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:43.605Z",
+      "crawledAt": "2026-12-25T10:12:08.209Z",
       "title": "Dienstchefin / Dienstchef Kriminalpolizei",
       "titleByLocale": {
         "it": "Capo servizio / Capo servizio Polizia Criminale",
@@ -1680,6 +1680,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dienstchefin-dienstchef-kriminalpolizei-kanton-nidwalden-stans-01ea11d7"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "dienstchefin-dienstchef-kriminalpolizei-kanton-nidwalden-stans-01ea11d7"
@@ -1691,9 +1694,6 @@
           "dienstchefin-dienstchef-kriminalpolizei-kanton-nidwalden-stans-01ea11d7"
         ]
       },
-      "previousSlugs": [
-        "dienstchefin-dienstchef-kriminalpolizei-kanton-nidwalden-stans-01ea11d7"
-      ],
       "firstSeenAt": "2026-12-23T21:12:23.479Z",
       "salaryMin": 104500,
       "salaryMax": 168500,
@@ -1709,7 +1709,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T09:53:43.605Z",
+      "validThrough": "2027-03-21T10:12:08.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1728,7 +1728,7 @@
       "companyDomain": "nw.ch",
       "source": "Kanton Nidwalden (jobs.nw.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:53:42.123Z",
+      "crawledAt": "2026-12-25T10:12:04.836Z",
       "title": "Kantonsgerichtsschreiber/in",
       "titleByLocale": {
         "it": "Cancelliere del tribunale cantonale",
@@ -1769,6 +1769,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "kantonsgerichtsschreiber-in-kanton-nidwalden-stans-6a883a9a"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "kantonsgerichtsschreiber-in-kanton-nidwalden-stans-6a883a9a"
@@ -1780,9 +1783,6 @@
           "kantonsgerichtsschreiber-in-kanton-nidwalden-stans-6a883a9a"
         ]
       },
-      "previousSlugs": [
-        "kantonsgerichtsschreiber-in-kanton-nidwalden-stans-6a883a9a"
-      ],
       "firstSeenAt": "2026-12-23T21:12:21.905Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
@@ -1798,7 +1798,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T09:53:42.123Z",
+      "validThrough": "2027-03-22T10:12:04.836Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1229,6 +1229,43 @@ function trackGoogleJobGateSignIn(
  });
 }
 
+/** The candidate closed or dropped Google's window: a choice, not a failed sign-in. */
+const VOLUNTARY_GOOGLE_AUTH_CODES = new Set([
+ 'auth/popup-closed-by-user',
+ 'auth/cancelled-popup-request',
+ 'auth/redirect-cancelled-by-user',
+ 'auth/user-cancelled',
+]);
+
+/**
+ * The failures of the same two ways in that nothing awaits (see
+ * trackGoogleJobGateSignIn), counted as the board counts its own `auth_fail`.
+ * Only the provider's code leaves, never a message or an address.
+ */
+function trackGoogleJobGateFailure(
+ Analytics: typeof import('@/services/analytics').Analytics,
+ context: AuthJobContext | null,
+ error: unknown,
+ pathname: string,
+): void {
+ if (!context || context.gateDismissed || !isJobBoardSectionPathname(pathname)) return;
+ const code = String((error as { code?: unknown } | null)?.code ?? '');
+ if (VOLUNTARY_GOOGLE_AUTH_CODES.has(code)) return;
+ const funnel = {
+  surface: context.surface || ('unknown' as const),
+  authState: 'anonymous' as const,
+  variant: context.variant,
+  experimentId: context.experimentId,
+  jobSlug: context.slug,
+ };
+ Analytics.trackJobAuthGate('fail', { ...funnel, method: 'google' });
+ Analytics.trackJobAuthFunnel('auth_fail', {
+  ...funnel,
+  method: 'google',
+  errorCode: /^auth\/[a-z0-9-]+$/.test(code) ? code : 'unknown',
+ });
+}
+
 /** Read and clear the saved job context (one-shot). Returns null if none was saved. */
 export function consumeAuthJobContext(): AuthJobContext | null {
  try {
@@ -1608,7 +1645,10 @@ function scheduleAuthObserver() {
  }
  
  // Handle redirect result (from signInWithRedirect on mobile / fallback)
+ // Whether the provider answered: what throws after that is not a failed sign-in.
+ let providerAnswered = false;
  _authModule.getRedirectResult(authInstance).then(async (result: any) => {
+ providerAnswered = true;
  logAuthDebug('useAuth:getRedirectResult:resolved', {
  hasResult: Boolean(result),
  hasUser: Boolean(result?.user),
@@ -1666,6 +1706,13 @@ function scheduleAuthObserver() {
  code: error?.code || null,
  message: error?.message || null,
  });
+ // Only the provider's own refusal of a pending Google redirect.
+ if (providerAnswered || sessionStorage.getItem('auth_redirect_provider') !== 'google') return;
+ const jobGateContext = peekAuthJobContext();
+ const returnPath = (sessionStorage.getItem('auth_redirect_path') || window.location.pathname).split('?')[0];
+ import('@/services/analytics').then(({ Analytics }) => {
+ trackGoogleJobGateFailure(Analytics, jobGateContext, error, returnPath);
+ }).catch(failure => reportCaughtError(failure, 'auth.redirectAnalytics'));
  });
 
  _authModule.onAuthStateChanged(authInstance, (u: any) => {
@@ -1989,12 +2036,14 @@ export async function initOneTap(): Promise<boolean> {
 /** Handle One Tap credential response and register the base terms relationship. */
 async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
  oneTapPromptActive = false;
+ let signedIn = false;
  try {
  await ensureFirebaseAuth();
  const authInstance = getAuthInstance();
  if (!authInstance || !_authModule) return;
  const credential = _authModule.GoogleAuthProvider.credential(response.credential);
  const result = await _authModule.signInWithCredential(authInstance, credential);
+ signedIn = true;
  mirrorAuthSessionMarker(result.user);
  clearOneTapCooldown();
  const { Analytics } = await import('@/services/analytics');
@@ -2041,6 +2090,8 @@ async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
  const { Analytics } = await import('@/services/analytics');
  Analytics.trackExperimentUIInteraction('auth', 'google', 'onetap', 'error', 'stage=credential', 'auth.google.onetap.error');
  Analytics.trackUIInteraction('auth', 'google', 'login', 'onetap-error');
+ // Not after the sign-in itself succeeded: what failed then is what came next.
+ if (!signedIn) trackGoogleJobGateFailure(Analytics, peekAuthJobContext(), error, window.location.pathname);
  }
 }
 

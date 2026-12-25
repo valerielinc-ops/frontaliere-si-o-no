@@ -1,7 +1,7 @@
 {
   "crawlerKey": "belimo",
-  "assembledAt": "2026-12-24T10:06:24.093Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T10:20:12.470Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "belimo-53f227ebfaa7",
@@ -34,7 +34,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Produktionsmitarbeiterin-Montage-Nachtschicht-%282300-0600-Uhr%29-%28tempor%C3%A4r%29-Z%C3%BCri-8340/1165653755/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:12.563Z",
+      "crawledAt": "2026-12-25T10:20:00.687Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:06:12.563Z",
+      "validThrough": "2027-01-24T10:20:00.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Project-Manager-Equipment-Engineering-Z%C3%BCri-8340/1458518874/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:12.118Z",
+      "crawledAt": "2026-12-25T10:20:00.244Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -139,6 +139,9 @@
       "jobReqId": "1458518874",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "project-manager-equipment-engineering-belimo-hinwil"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "project-manager-equipment-engineering-belimo-hinwil"
@@ -147,9 +150,6 @@
           "project-manager-equipment-engineering-belimo-hinwil"
         ]
       },
-      "previousSlugs": [
-        "project-manager-equipment-engineering-belimo-hinwil"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-23T21:06:15.259Z",
       "salaryMin": 79000,
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:06:12.118Z",
+      "validThrough": "2027-03-23T10:20:00.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-Social-Media-Operations-%2880-100%29-Zuri-8340/1458448674/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:11.668Z",
+      "crawledAt": "2026-12-25T10:19:59.791Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -250,7 +250,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:06:11.668Z",
+      "validThrough": "2027-03-16T10:19:59.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -284,7 +284,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Intern-Distributed-Control-of-Advanced-HVAC-Applications-%28100%29-Zuri-8340/1458508874/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:11.214Z",
+      "crawledAt": "2026-12-25T10:19:59.344Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -320,7 +320,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T10:06:11.214Z",
+      "validThrough": "2027-02-05T10:19:59.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -354,7 +354,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-SI-Initiative-%2880-100%29-Zuri-8340/1458448774/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:10.766Z",
+      "crawledAt": "2026-12-25T10:19:58.903Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -398,7 +398,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:06:10.766Z",
+      "validThrough": "2027-03-16T10:19:58.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -432,7 +432,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-Data-Protection-and-AI-Regulatory-Readiness-%28100%29-Zuri-8340/1458449474/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:10.315Z",
+      "crawledAt": "2026-12-25T10:19:58.460Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -482,7 +482,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:06:10.315Z",
+      "validThrough": "2027-03-16T10:19:58.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -516,7 +516,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-Sustainability-Communications-%28100%29-Zuri-8340/1458448874/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:09.872Z",
+      "crawledAt": "2026-12-25T10:19:58.019Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -566,7 +566,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:06:09.872Z",
+      "validThrough": "2027-03-16T10:19:58.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -600,7 +600,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-Process-and-Efficiency-Analysis-in-Manufacturing-%28100%29-Zuri-8340/1458448974/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:09.420Z",
+      "crawledAt": "2026-12-25T10:19:57.573Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -650,7 +650,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:06:09.420Z",
+      "validThrough": "2027-03-16T10:19:57.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -684,7 +684,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-Operational-Excellence-Academy-&-Training-Development-%28100%29-Zuri-8340/1458449074/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:08.969Z",
+      "crawledAt": "2026-12-25T10:19:57.130Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -734,7 +734,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:06:08.969Z",
+      "validThrough": "2027-03-16T10:19:57.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -768,7 +768,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-Drive-Train-Modeling-&-Simulation-%28100%29-Zuri-8340/1458458174/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:08.514Z",
+      "crawledAt": "2026-12-25T10:19:56.682Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -818,7 +818,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:06:08.514Z",
+      "validThrough": "2027-03-17T10:19:56.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -852,7 +852,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Intern-Context-aware-actuators-with-embedded-sensors-%28100%29-Zuri-8340/1458509074/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:08.066Z",
+      "crawledAt": "2026-12-25T10:19:56.233Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -902,7 +902,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T10:06:08.066Z",
+      "validThrough": "2027-02-05T10:19:56.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -936,7 +936,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-AI-Agentic-Engineering-%28100%29-Zuri-8340/1458449974/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:07.615Z",
+      "crawledAt": "2026-12-25T10:19:55.788Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -986,7 +986,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:06:07.615Z",
+      "validThrough": "2027-03-16T10:19:55.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1020,7 +1020,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-Industrial-Knowledge-Graph-Integration-%28100%29-Zuri-8340/1458449874/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:07.171Z",
+      "crawledAt": "2026-12-25T10:19:55.349Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1070,7 +1070,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:06:07.171Z",
+      "validThrough": "2027-03-16T10:19:55.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1104,7 +1104,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Technical-Project-Manager-Product-Engineer-%2880-100%29-Zuri-8340/1165759955/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:06.721Z",
+      "crawledAt": "2026-12-25T10:19:54.900Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1161,7 +1161,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T10:06:06.721Z",
+      "validThrough": "2027-02-07T10:19:54.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1195,7 +1195,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Abteilungsleiterin-Logistik-%28100%29-Z%C3%BCri-8340/1165397955/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:06.275Z",
+      "crawledAt": "2026-12-25T10:19:54.450Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1245,7 +1245,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T10:06:06.275Z",
+      "validThrough": "2027-01-24T10:19:54.450Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1279,7 +1279,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Group-FP&A-Manager-Planning-&-Forecasting-%2880-100%29-Zuri-8340/1458491074/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:05.822Z",
+      "crawledAt": "2026-12-25T10:19:54.010Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1329,7 +1329,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:06:05.822Z",
+      "validThrough": "2027-03-21T10:19:54.010Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1363,7 +1363,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Order-Processing-Specialist-Z%C3%BCri-8340/1458393874/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:05.380Z",
+      "crawledAt": "2026-12-25T10:19:53.556Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1410,7 +1410,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T10:06:05.380Z",
+      "validThrough": "2027-03-09T10:19:53.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1444,7 +1444,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Projektleiterin-Konzernbereich-Produktion-Zuri-8340/1458392374/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:04.936Z",
+      "crawledAt": "2026-12-25T10:19:53.106Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1494,7 +1494,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T10:06:04.936Z",
+      "validThrough": "2027-03-09T10:19:53.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1528,7 +1528,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Planerberater-Zentralschweiz-%2880-100%29-Z%C3%BCri-8340/1458283974/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:04.490Z",
+      "crawledAt": "2026-12-25T10:19:52.663Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1578,7 +1578,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T10:06:04.490Z",
+      "validThrough": "2027-02-21T10:19:52.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1612,7 +1612,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Product-Engineer-HVAC-Applications-%2880-100%29-Zuri-8340/1458494374/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:04.048Z",
+      "crawledAt": "2026-12-25T10:19:52.207Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1648,7 +1648,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:06:04.048Z",
+      "validThrough": "2027-03-21T10:19:52.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1682,7 +1682,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Senior-Product-Owner-Cybersecurity-%2880-100%29-Zuri-8340/1458385474/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:03.596Z",
+      "crawledAt": "2026-12-25T10:19:51.751Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1726,7 +1726,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T10:06:03.596Z",
+      "validThrough": "2027-03-08T10:19:51.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1760,7 +1760,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Teamleitung-Montage-Wochenendschicht-Z%C3%BCri-8340/1458488874/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:03.145Z",
+      "crawledAt": "2026-12-25T10:19:51.310Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1810,7 +1810,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:06:03.145Z",
+      "validThrough": "2027-03-21T10:19:51.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1844,7 +1844,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-System-Engineer-Cloud-Technologies-%2880-100%29-Z%C3%BCri-8340/1165657455/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:02.700Z",
+      "crawledAt": "2026-12-25T10:19:50.859Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1891,7 +1891,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:06:02.700Z",
+      "validThrough": "2027-01-24T10:19:50.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1925,7 +1925,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Produktionsmitarbeiterin-Montage-Abendschicht-%281400-2300-Uhr%29-%28tempor%C3%A4r%29-Z%C3%BCri-8340/1165653655/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:02.260Z",
+      "crawledAt": "2026-12-25T10:19:50.411Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -1975,7 +1975,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:06:02.260Z",
+      "validThrough": "2027-01-24T10:19:50.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2009,7 +2009,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Instandhaltungsfachmann-frau-%28100%29-Z%C3%BCri-8340/1164972655/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:01.815Z",
+      "crawledAt": "2026-12-25T10:19:49.958Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2061,7 +2061,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:06:01.815Z",
+      "validThrough": "2027-01-24T10:19:49.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2095,7 +2095,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Technischer-Spezialist-Fertigungsmittel-&-Arbeitsplatzbau-%28100%29-Z%C3%BCri-8340/1458469674/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:01.364Z",
+      "crawledAt": "2026-12-25T10:19:49.510Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2145,7 +2145,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:06:01.364Z",
+      "validThrough": "2027-03-18T10:19:49.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2179,7 +2179,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Internship-Mechanical-Valve-Development-&-CFD-Simulation-%28100%29-Zuri-8340/1458461974/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:06:00.913Z",
+      "crawledAt": "2026-12-25T10:19:49.066Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2229,7 +2229,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:06:00.913Z",
+      "validThrough": "2027-03-17T10:19:49.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2263,7 +2263,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Logistikerin-%28tempor%C3%A4r%29-Z%C3%BCri-8340/1165121155/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:06:00.382Z",
+      "crawledAt": "2026-12-25T10:19:48.543Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2336,7 +2336,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:06:00.382Z",
+      "validThrough": "2027-01-24T10:19:48.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2370,7 +2370,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Global-Supplier-Auditorin-%2880-100%29-Z%C3%BCri-8340/1458461874/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:05:59.933Z",
+      "crawledAt": "2026-12-25T10:19:48.079Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2417,7 +2417,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:05:59.933Z",
+      "validThrough": "2027-03-17T10:19:48.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2451,7 +2451,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Senior-SAP-Solution-Architect-EWM-%2880-100%29-Z%C3%BCri-8340/1165476355/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:05:59.474Z",
+      "crawledAt": "2026-12-25T10:19:47.632Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2507,7 +2507,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:05:59.474Z",
+      "validThrough": "2027-01-24T10:19:47.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2541,7 +2541,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Senior-Manufacturing-Process-Improvement-Engineer-Zuri-8340/1458452474/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:05:59.025Z",
+      "crawledAt": "2026-12-25T10:19:47.184Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2577,7 +2577,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:05:59.025Z",
+      "validThrough": "2027-03-16T10:19:47.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2611,7 +2611,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Senior-Process-Industrialization-Engineer-Zuri-8340/1458448474/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:05:58.573Z",
+      "crawledAt": "2026-12-25T10:19:46.732Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2647,7 +2647,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:05:58.573Z",
+      "validThrough": "2027-03-16T10:19:46.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2681,7 +2681,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Training-&-Learning-Operations-Specialist-%2850%29-Z%C3%BCri-8340/1165803355/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:05:58.122Z",
+      "crawledAt": "2026-12-25T10:19:46.281Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2721,7 +2721,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T10:05:58.122Z",
+      "validThrough": "2027-02-14T10:19:46.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2755,7 +2755,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Global-Category-Manager-Mechanics-Plastic-Solutions-Zuri-8340/1165792755/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:05:57.671Z",
+      "crawledAt": "2026-12-25T10:19:45.831Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2799,7 +2799,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T10:05:57.671Z",
+      "validThrough": "2027-02-11T10:19:45.831Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2833,7 +2833,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Technical-Documentation-Specialist-Product-Data-50-Z%C3%BCri-8340/1458369974/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:05:57.161Z",
+      "crawledAt": "2026-12-25T10:19:45.318Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2873,7 +2873,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T10:05:57.161Z",
+      "validThrough": "2027-03-07T10:19:45.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2907,7 +2907,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Senior-Entwicklungsingenieurin-Mechanik-Technische-Projektleitung-%2880-100-%29-Z%C3%BCri-8340/1165744155/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:05:56.688Z",
+      "crawledAt": "2026-12-25T10:19:44.868Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -2957,7 +2957,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T10:05:56.688Z",
+      "validThrough": "2027-02-03T10:19:44.868Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2991,7 +2991,7 @@
       "url": "https://jobsredirect.belimo.com/job/Hinwil-Lehrstelle-als-Fachfrau-mann-Betriebsunterhalt-EFZ-Z%C3%BCri-8340/1165066855/",
       "source": "Belimo Dedicated Parser (SuccessFactors Career Site Builder)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:05:56.106Z",
+      "crawledAt": "2026-12-25T10:19:44.283Z",
       "addressLocality": "Hinwil",
       "addressRegion": "Zürich",
       "streetAddress": "Brunnenbachstrasse 1",
@@ -3056,7 +3056,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:05:56.106Z",
+      "validThrough": "2027-01-24T10:19:44.283Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -74,7 +74,7 @@ function sameOwner(a: Owner, b: Owner): boolean {
 
 // Owner evidence requires an explicit canton. The rendering resolver also
 // accepts more inputs, but inferred locations and truncated names are not proof.
-function explicitCantonScope(canton: unknown): string | null {
+export function explicitCantonScope(canton: unknown): string | null {
   if (typeof canton !== 'string' || !canton.trim()) return null;
   const scope = resolveCantonGroup(canton);
   return scope && ALL_CANTON_CODES.includes(scope) ? scope : null;
@@ -112,7 +112,8 @@ export function captureJobCanonActiveOwners(files: readonly string[], sourceSha:
   return JSON.stringify({ schema: SCHEMA, sourceSha, generation, sliceTree, sliceCount: files.length, claims }) + '\n';
 }
 
-function routeCanton(locale: JobCanonLocale, route: string): string | null {
+/** The canton of a canonical job detail path, or null for any other path. */
+export function routeCanton(locale: JobCanonLocale, route: string): string | null {
   const pieces = route.split('/');
   if (pieces[0] !== '' || pieces.at(-1) !== '' || pieces.length !== (locale === 'it' ? 4 : 5)) return null;
   if (locale !== 'it' && pieces[1] !== locale) return null;

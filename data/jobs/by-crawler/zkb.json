@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zkb",
-  "assembledAt": "2026-12-24T21:56:39.994Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T10:30:44.892Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "zkb-8107adbe0ee6",
@@ -35,7 +35,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/51-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:28.415Z",
+      "crawledAt": "2026-12-25T10:30:33.113Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:56:28.415Z",
+      "validThrough": "2027-01-24T10:30:33.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/65-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:28.095Z",
+      "crawledAt": "2026-12-25T10:30:32.800Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -186,7 +186,7 @@
       },
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:56:28.095Z",
+      "validThrough": "2027-01-24T10:30:32.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +221,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden/70-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:27.763Z",
+      "crawledAt": "2026-12-25T10:30:32.474Z",
       "addressLocality": "Rüti",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -281,7 +281,7 @@
       },
       "streetAddress": "Rüti",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:56:27.763Z",
+      "validThrough": "2027-01-24T10:30:32.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -316,7 +316,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden/75-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:27.438Z",
+      "crawledAt": "2026-12-25T10:30:32.161Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -366,7 +366,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T21:56:27.438Z",
+      "validThrough": "2027-02-27T10:30:32.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -401,7 +401,7 @@
       "url": "https://jobs.zkb.ch/job/Product-Manager-Workplace-Client-Engineering-%28mwd%29/77-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:27.099Z",
+      "crawledAt": "2026-12-25T10:30:31.849Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -465,9 +465,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:27.099Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-24T10:30:31.849Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-d89f1c6e6915",
@@ -500,7 +499,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-DevOps-Engineer-Application-Integration-%28mwd%29/78-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:26.786Z",
+      "crawledAt": "2026-12-25T10:30:31.502Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -593,7 +592,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:26.786Z",
+      "validThrough": "2027-03-15T10:30:31.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -627,7 +626,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-MQ-Engineer-im-Bereich-Application-Integration-%28mwd%29/81-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:26.458Z",
+      "crawledAt": "2026-12-25T10:30:31.191Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -689,7 +688,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:26.458Z",
+      "validThrough": "2027-01-24T10:30:31.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -724,7 +723,7 @@
       "url": "https://jobs.zkb.ch/job/Solution-Architect-Workplace-Client-Engineering-%28mwd%29/83-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:26.114Z",
+      "crawledAt": "2026-12-25T10:30:30.885Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -795,9 +794,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-03T21:56:26.114Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-02-04T10:30:30.885Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-ddf88de57042",
@@ -831,7 +829,7 @@
       "url": "https://jobs.zkb.ch/job/Steuerberaterin-mit-Mandatsverantwortung/86-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:25.787Z",
+      "crawledAt": "2026-12-25T10:30:30.563Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -889,7 +887,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:25.787Z",
+      "validThrough": "2027-01-24T10:30:30.563Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -924,7 +922,7 @@
       "url": "https://jobs.zkb.ch/job/Privileged-Access-Management-%28PAM%29-Security-Engineer-%28mwd%29/85-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:25.474Z",
+      "crawledAt": "2026-12-25T10:30:30.255Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1015,9 +1013,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:25.474Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-15T10:30:30.255Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-c5aceadb028d",
@@ -1051,7 +1048,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Developer-im-SAP-S4HANA-Finance-%28mwd%29/95-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:25.155Z",
+      "crawledAt": "2026-12-25T10:30:29.931Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1121,9 +1118,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:25.155Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-24T10:30:29.931Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-0771583d1d9f",
@@ -1156,7 +1152,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Business-Engineer-Billing-%26-Payments-%28mwd%29/57-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:24.831Z",
+      "crawledAt": "2026-12-25T10:30:29.625Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1218,7 +1214,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:24.831Z",
+      "validThrough": "2027-01-24T10:30:29.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1252,7 +1248,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Product-Manager-Business-Engineer-ServiceNow-%28mwd%29/58-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:24.494Z",
+      "crawledAt": "2026-12-25T10:30:29.307Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1319,7 +1315,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-30T21:56:24.494Z",
+      "validThrough": "2027-01-30T10:30:29.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1354,7 +1350,7 @@
       "url": "https://jobs.zkb.ch/job/System-Architektin-f%C3%BCr-die-Banksteuerung-%28wmd%29/93-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:24.163Z",
+      "crawledAt": "2026-12-25T10:30:28.983Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1404,7 +1400,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-26T21:56:24.163Z",
+      "validThrough": "2027-02-27T10:30:28.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1439,7 +1435,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden/71-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:23.837Z",
+      "crawledAt": "2026-12-25T10:30:28.664Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1489,7 +1485,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:23.837Z",
+      "validThrough": "2027-01-24T10:30:28.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1524,7 +1520,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/107-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:23.505Z",
+      "crawledAt": "2026-12-25T10:30:28.343Z",
       "addressLocality": "Andelfingen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1574,7 +1570,7 @@
       },
       "streetAddress": "Andelfingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T21:56:23.505Z",
+      "validThrough": "2027-02-27T10:30:28.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1608,7 +1604,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Business-Engineer-Digitalisierung-Anlagegesch%C3%A4ft-%28mwd%29/96-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:23.182Z",
+      "crawledAt": "2026-12-25T10:30:28.015Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1658,7 +1654,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:23.182Z",
+      "validThrough": "2027-01-24T10:30:28.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1692,7 +1688,7 @@
       "url": "https://jobs.zkb.ch/job/Software-Engineer-Cash-%26-Collateral-Mgmt_-%28mwd%29/103-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:22.849Z",
+      "crawledAt": "2026-12-25T10:30:27.701Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1739,7 +1735,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-26T21:56:22.849Z",
+      "validThrough": "2027-02-27T10:30:27.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1774,7 +1770,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-BauImmobilien-Fokus-Neukundenakquise-Ostschweiz/121-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:22.533Z",
+      "crawledAt": "2026-12-25T10:30:27.360Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1824,7 +1820,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-26T21:56:22.533Z",
+      "validThrough": "2027-02-27T10:30:27.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1859,7 +1855,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-Markt-Schweiz-Fokus-Neukundenakquise-Ostschweiz/119-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:22.222Z",
+      "crawledAt": "2026-12-25T10:30:27.019Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1909,7 +1905,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-26T21:56:22.222Z",
+      "validThrough": "2027-02-27T10:30:27.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1944,7 +1940,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-BauImmobilien-Fokus-Neukundenakquise-Bern/118-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:21.910Z",
+      "crawledAt": "2026-12-25T10:30:26.695Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1994,7 +1990,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-26T21:56:21.910Z",
+      "validThrough": "2027-02-27T10:30:26.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2029,7 +2025,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-Markt-Schweiz-Fokus-Neukundenakquise-Basel/116-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:21.586Z",
+      "crawledAt": "2026-12-25T10:30:26.384Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2079,7 +2075,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-26T21:56:21.586Z",
+      "validThrough": "2027-02-27T10:30:26.384Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2114,7 +2110,7 @@
       "url": "https://jobs.zkb.ch/job/Vertriebsmanagerin-Privatkunden/53-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:21.270Z",
+      "crawledAt": "2026-12-25T10:30:26.067Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2164,7 +2160,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-26T21:56:21.270Z",
+      "validThrough": "2027-02-27T10:30:26.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2199,7 +2195,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Direktbank/64-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:20.936Z",
+      "crawledAt": "2026-12-25T10:30:25.732Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2249,7 +2245,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:20.936Z",
+      "validThrough": "2027-01-24T10:30:25.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2284,7 +2280,7 @@
       "url": "https://jobs.zkb.ch/job/Beraterin-Frontoffice-Leasing-Exp_/148-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:20.611Z",
+      "crawledAt": "2026-12-25T10:30:25.408Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2334,7 +2330,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-03T21:56:20.611Z",
+      "validThrough": "2027-03-04T10:30:25.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2369,7 +2365,7 @@
       "url": "https://jobs.zkb.ch/job/Lektorin-%26-%C3%9Cbersetzerin/120-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:20.295Z",
+      "crawledAt": "2026-12-25T10:30:25.092Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2419,7 +2415,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-02-26T21:56:20.295Z",
+      "validThrough": "2027-02-27T10:30:25.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2453,7 +2449,7 @@
       "url": "https://jobs.zkb.ch/job/Solution-Architekt-f%C3%BCr-AI-in-Software-Entwicklung-%28mwd%29/123-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:19.951Z",
+      "crawledAt": "2026-12-25T10:30:24.782Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2530,7 +2526,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:19.951Z",
+      "validThrough": "2027-03-15T10:30:24.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2565,7 +2561,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin/99-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:19.632Z",
+      "crawledAt": "2026-12-25T10:30:24.454Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2615,7 +2611,7 @@
       },
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:56:19.632Z",
+      "validThrough": "2027-03-04T10:30:24.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2649,7 +2645,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Innovation-Manager-%28mwd%29/144-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:19.300Z",
+      "crawledAt": "2026-12-25T10:30:24.104Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2699,7 +2695,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-03T21:56:19.300Z",
+      "validThrough": "2027-03-04T10:30:24.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2733,7 +2729,7 @@
       "url": "https://jobs.zkb.ch/job/Business-Analyst-Billing-%26-Payments-%28mwd%29/159-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:18.975Z",
+      "crawledAt": "2026-12-25T10:30:23.791Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2780,7 +2776,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-03T21:56:18.975Z",
+      "validThrough": "2027-03-04T10:30:23.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2815,7 +2811,7 @@
       "url": "https://jobs.zkb.ch/job/Teamleiterin-Steuern/87-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:18.653Z",
+      "crawledAt": "2026-12-25T10:30:23.475Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2865,7 +2861,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:18.653Z",
+      "validThrough": "2027-01-24T10:30:23.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2900,7 +2896,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Business-Engineer-HR-SuccessFactors/163-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:18.335Z",
+      "crawledAt": "2026-12-25T10:30:23.166Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2970,7 +2966,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-07T21:56:18.335Z",
+      "validThrough": "2027-03-08T10:30:23.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3005,7 +3001,7 @@
       "url": "https://jobs.zkb.ch/job/Spezialistin-Refinanzierung-Treasury/155-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:18.012Z",
+      "crawledAt": "2026-12-25T10:30:22.846Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3055,7 +3051,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-07T21:56:18.012Z",
+      "validThrough": "2027-03-08T10:30:22.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3090,7 +3086,7 @@
       "url": "https://jobs.zkb.ch/job/Fachexpertein-Digital-Banking/161-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:17.698Z",
+      "crawledAt": "2026-12-25T10:30:22.529Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3140,7 +3136,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-07T21:56:17.698Z",
+      "validThrough": "2027-03-08T10:30:22.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3175,7 +3171,7 @@
       "url": "https://jobs.zkb.ch/job/Enterprise-IT-Technology-Architect-%28mwd%29/45-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:17.371Z",
+      "crawledAt": "2026-12-25T10:30:22.195Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3224,7 +3220,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-24T21:56:17.371Z",
+      "validThrough": "2027-03-25T10:30:22.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3259,7 +3255,7 @@
       "url": "https://jobs.zkb.ch/job/Relationship-Manager-Key-Clients-%28mwd%29/142-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:17.019Z",
+      "crawledAt": "2026-12-25T10:30:21.885Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3308,7 +3304,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-24T21:56:17.019Z",
+      "validThrough": "2027-03-25T10:30:21.885Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3343,7 +3339,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/176-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:16.705Z",
+      "crawledAt": "2026-12-25T10:30:21.550Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3393,7 +3389,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:56:16.705Z",
+      "validThrough": "2027-01-24T10:30:21.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3428,7 +3424,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/175-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:16.350Z",
+      "crawledAt": "2026-12-25T10:30:21.210Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3478,7 +3474,7 @@
       },
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:56:16.350Z",
+      "validThrough": "2027-03-09T10:30:21.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3513,7 +3509,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/174-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:16.024Z",
+      "crawledAt": "2026-12-25T10:30:20.877Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3563,7 +3559,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-08T21:56:16.024Z",
+      "validThrough": "2027-03-09T10:30:20.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3598,7 +3594,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/181-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:15.660Z",
+      "crawledAt": "2026-12-25T10:30:20.548Z",
       "addressLocality": "Kanton Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3648,7 +3644,7 @@
       },
       "streetAddress": "Kanton Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:56:15.660Z",
+      "validThrough": "2027-03-09T10:30:20.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3683,7 +3679,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/173-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:15.341Z",
+      "crawledAt": "2026-12-25T10:30:20.233Z",
       "addressLocality": "Affoltern a",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3733,7 +3729,7 @@
       },
       "streetAddress": "Affoltern a",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:56:15.341Z",
+      "validThrough": "2027-03-09T10:30:20.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3768,7 +3764,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/167-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:14.979Z",
+      "crawledAt": "2026-12-25T10:30:19.847Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3818,7 +3814,7 @@
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:56:14.979Z",
+      "validThrough": "2027-01-24T10:30:19.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3853,7 +3849,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/169-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:14.660Z",
+      "crawledAt": "2026-12-25T10:30:19.529Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3903,7 +3899,7 @@
       },
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:56:14.660Z",
+      "validThrough": "2027-01-24T10:30:19.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3938,7 +3934,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/165-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:14.339Z",
+      "crawledAt": "2026-12-25T10:30:19.215Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3988,7 +3984,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:56:14.339Z",
+      "validThrough": "2027-01-24T10:30:19.215Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4023,7 +4019,7 @@
       "url": "https://jobs.zkb.ch/job/Firmenkundenbetreuerin-BauImmobilien-Fokus-Neukundenakquise-Aargau/178-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:13.933Z",
+      "crawledAt": "2026-12-25T10:30:18.892Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4073,7 +4069,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-08T21:56:13.933Z",
+      "validThrough": "2027-03-09T10:30:18.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4108,7 +4104,7 @@
       "url": "https://jobs.zkb.ch/job/Sales-Managerin-Firmenkunden/170-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:13.607Z",
+      "crawledAt": "2026-12-25T10:30:18.579Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4158,7 +4154,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-08T21:56:13.607Z",
+      "validThrough": "2027-03-09T10:30:18.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4192,7 +4188,7 @@
       "url": "https://jobs.zkb.ch/job/Kundenberaterin-Privatkunden-Affluent/156-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:13.297Z",
+      "crawledAt": "2026-12-25T10:30:18.256Z",
       "addressLocality": "Fehraltorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4270,7 +4266,7 @@
       },
       "streetAddress": "Fehraltorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:56:13.297Z",
+      "validThrough": "2027-03-15T10:30:18.256Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4304,7 +4300,7 @@
       "url": "https://jobs.zkb.ch/job/Business-Partner-%28Assistentin%29-Key-Clients-%28mwd%29/208-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:12.905Z",
+      "crawledAt": "2026-12-25T10:30:17.906Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4354,7 +4350,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:12.905Z",
+      "validThrough": "2027-03-15T10:30:17.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4389,7 +4385,7 @@
       "url": "https://jobs.zkb.ch/job/Sachbearbeiterin-Steuern-%28befristet%29/172-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:12.571Z",
+      "crawledAt": "2026-12-25T10:30:17.581Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4443,7 +4439,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:12.571Z",
+      "validThrough": "2027-03-15T10:30:17.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4478,7 +4474,7 @@
       "url": "https://jobs.zkb.ch/job/Teamleiterin-Support-Vertriebsdesktop/162-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:12.229Z",
+      "crawledAt": "2026-12-25T10:30:17.231Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4528,7 +4524,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:12.229Z",
+      "validThrough": "2027-03-15T10:30:17.231Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4562,7 +4558,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Projektleiterin-Business-Analyse-Finanzierungen/207-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:11.887Z",
+      "crawledAt": "2026-12-25T10:30:16.860Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4612,7 +4608,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:11.887Z",
+      "validThrough": "2027-03-15T10:30:16.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4647,7 +4643,7 @@
       "url": "https://jobs.zkb.ch/job/Spezialistin-Prozesse-und-Projekte-Finanzierungen/217-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:11.487Z",
+      "crawledAt": "2026-12-25T10:30:16.528Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4697,7 +4693,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:11.487Z",
+      "validThrough": "2027-03-15T10:30:16.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4732,7 +4728,7 @@
       "url": "https://jobs.zkb.ch/job/Produktmanager-Finanzierungsgesch%C3%A4ft-%28mwd%29/130-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:11.174Z",
+      "crawledAt": "2026-12-25T10:30:16.178Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4782,7 +4778,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-02T21:56:11.174Z",
+      "validThrough": "2027-03-03T10:30:16.178Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4817,7 +4813,7 @@
       "url": "https://jobs.zkb.ch/job/DevOps-Teamleiterin-Mobile-Apps/205-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:10.816Z",
+      "crawledAt": "2026-12-25T10:30:15.845Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4867,7 +4863,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:10.816Z",
+      "validThrough": "2027-03-16T10:30:15.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4902,7 +4898,7 @@
       "url": "https://jobs.zkb.ch/job/DevOps-Teamleiterin-eBanking-Services/212-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:10.472Z",
+      "crawledAt": "2026-12-25T10:30:15.528Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4952,7 +4948,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:10.472Z",
+      "validThrough": "2027-03-16T10:30:15.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4987,7 +4983,7 @@
       "url": "https://jobs.zkb.ch/job/Fachspezialistin-Financial-Crime-Compliance/220-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:10.154Z",
+      "crawledAt": "2026-12-25T10:30:15.204Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5034,7 +5030,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:10.154Z",
+      "validThrough": "2027-03-16T10:30:15.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5069,7 +5065,7 @@
       "url": "https://jobs.zkb.ch/job/Platform-Engineer-PostgreSQL-%28mwd%29/66-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:09.766Z",
+      "crawledAt": "2026-12-25T10:30:14.874Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5125,7 +5121,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:09.766Z",
+      "validThrough": "2027-01-24T10:30:14.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5160,7 +5156,7 @@
       "url": "https://jobs.zkb.ch/job/Active-Sourcing-Spezialistin/222-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:09.433Z",
+      "crawledAt": "2026-12-25T10:30:14.550Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5204,7 +5200,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-18T21:56:09.433Z",
+      "validThrough": "2027-03-18T10:30:14.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5239,7 +5235,7 @@
       "url": "https://jobs.zkb.ch/job/Sachbearbeiterin-Verarbeitung-Anlagen-%26-Vorsorge/215-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:09.113Z",
+      "crawledAt": "2026-12-25T10:30:14.228Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5289,7 +5285,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-15T21:56:09.113Z",
+      "validThrough": "2027-03-16T10:30:14.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5324,7 +5320,7 @@
       "url": "https://jobs.zkb.ch/job/DevOps-Teamleiterin-f%C3%BCr-den-Zahlungsverkehr/219-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:08.779Z",
+      "crawledAt": "2026-12-25T10:30:13.890Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5374,7 +5370,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-19T21:56:08.779Z",
+      "validThrough": "2027-03-19T10:30:13.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5408,7 +5404,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Spezialistin-Sales-%26-Marketing-Prozesse/225-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:08.461Z",
+      "crawledAt": "2026-12-25T10:30:13.541Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5458,7 +5454,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-23T21:56:08.461Z",
+      "validThrough": "2027-01-24T10:30:13.541Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5492,7 +5488,7 @@
       "url": "https://jobs.zkb.ch/job/Relationship-Managerin-Investment-Funds-Finanzdienstleister-Schweiz/224-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:08.127Z",
+      "crawledAt": "2026-12-25T10:30:13.119Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5542,7 +5538,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-19T21:56:08.127Z",
+      "validThrough": "2027-03-19T10:30:13.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5577,7 +5573,7 @@
       "url": "https://jobs.zkb.ch/job/Teamleiterin-Privatkunden/229-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:07.810Z",
+      "crawledAt": "2026-12-25T10:30:12.791Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5627,7 +5623,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:56:07.810Z",
+      "validThrough": "2027-03-19T10:30:12.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5662,7 +5658,7 @@
       "url": "https://jobs.zkb.ch/job/Mitarbeiterin-Geb%C3%A4udetechnik/226-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:07.494Z",
+      "crawledAt": "2026-12-25T10:30:12.465Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5711,7 +5707,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-24T21:56:07.494Z",
+      "validThrough": "2027-03-25T10:30:12.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5746,7 +5742,7 @@
       "url": "https://jobs.zkb.ch/job/AI-Engineer-%28mwd%29/243-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:07.139Z",
+      "crawledAt": "2026-12-25T10:30:12.149Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5796,7 +5792,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-23T21:56:07.139Z",
+      "validThrough": "2027-03-23T10:30:12.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5831,7 +5827,7 @@
       "url": "https://jobs.zkb.ch/job/DevOps-Engineer-JavaKotlin-Handel-%28mwd%29/240-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:06.819Z",
+      "crawledAt": "2026-12-25T10:30:11.826Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5881,7 +5877,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-23T21:56:06.819Z",
+      "validThrough": "2027-03-23T10:30:11.826Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5915,7 +5911,7 @@
       "url": "https://jobs.zkb.ch/job/Senior-Business-Risk-Managerin-Firmenkundengesch%C3%A4ft/239-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:06.497Z",
+      "crawledAt": "2026-12-25T10:30:11.491Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5965,7 +5961,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-23T21:56:06.497Z",
+      "validThrough": "2027-03-23T10:30:11.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5999,7 +5995,7 @@
       "url": "https://jobs.zkb.ch/job/Key-Account-Managerin-Multinationals-%28wmd%29/223-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:06.174Z",
+      "crawledAt": "2026-12-25T10:30:11.179Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6049,7 +6045,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-23T21:56:06.174Z",
+      "validThrough": "2027-03-23T10:30:11.179Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6084,7 +6080,7 @@
       "url": "https://jobs.zkb.ch/job/DevOps-Engineer-mit-Schwerpunkt-Java-im-Bereich-Dokumentenmanagement-%28mwd%29/241-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:05.841Z",
+      "crawledAt": "2026-12-25T10:30:10.849Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6134,7 +6130,7 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-23T21:56:05.841Z",
+      "validThrough": "2027-03-24T10:30:10.849Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6169,7 +6165,7 @@
       "url": "https://jobs.zkb.ch/job/DevOps-Solution-Engineer-Network%2C-Security-%26-Communication-%28mwd%29/233-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:05.496Z",
+      "crawledAt": "2026-12-25T10:30:10.530Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6216,9 +6212,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-23T21:56:05.496Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-24T10:30:10.530Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-dce53ceb72cd",
@@ -6252,7 +6247,7 @@
       "url": "https://jobs.zkb.ch/job/DevOps-Engineer-SAP-BW-%26-SAP-PaPM-%28mwd%29/232-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:05.171Z",
+      "crawledAt": "2026-12-25T10:30:10.186Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6312,16 +6307,16 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-24T21:56:05.171Z",
+      "validThrough": "2027-03-24T10:30:10.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "zkb-00913e706f13",
       "slug": "gestione-delle-relazioni-clienti-chiave-m-f-d-zurcher-kantonalbank-zurich-b0caf0",
       "slugByLocale": {
-        "de": "relationship-manager-key-clients-exp-m-w-d-zkb-zurich",
         "it": "gestione-delle-relazioni-clienti-chiave-m-f-d-zurcher-kantonalbank-zurich-b0caf0",
         "en": "relationship-manager-key-clients-exp-m-w-d-zkb-zurich",
+        "de": "relationship-manager-key-clients-exp-m-w-d-zkb-zurich",
         "fr": "gestionnaire-de-relations-clients-cles-h-f-d-zurcher-kantonalbank-zurich-b0caf0"
       },
       "company": "Zürcher Kantonalbank",
@@ -6329,24 +6324,25 @@
       "companyDomain": "zkb.ch",
       "title": "Relationship Manager Key Clients Exp. (m/w/d)",
       "titleByLocale": {
-        "de": "Relationship Manager Key Clients Exp. (m/w/d)",
         "it": "Gestione delle relazioni Clienti chiave (m/f/d)",
         "en": "Relationship Manager Key Clients (m/f/d)",
+        "de": "Relationship Manager Key Clients Exp. (m/w/d)",
         "fr": "Gestionnaire de relations Clients clés (h/f/d)"
       },
       "description": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nNutze die Chance, gemeinsam mit uns in einer stärkenbasierten Führungskultur erfolgreich zu sein. Für unser Private Banking Key Clients Team suchen wir eine ambitionierte und motivierte Persönlichkeit mit hoher Eigeninitiative, die mit Leidenschaft Herausforderungen annimmt, in interdisziplinären Teams Private Banking Kundschaft (Business Volumen CHF 5 bis 30 Mio.) strategisch berät und Lösungen konzeptionell erarbeitet. Verstehst du es, langjährige und vertrauensvolle Beziehungen zu Schlüsselkundinnen und Schlüsselkunden aufzubauen und zu pflegen? Hast du Freude an komplexen Aufgabenstellungen und bist offen, Herausforderungen in einem spannenden, breitgefächerten Aufgabengebiet anzunehmen und dich stetig weiterzuentwickeln? Dann bist du in dieser Rolle genau richtig.\n\nDeine Aufgaben\n\n- Ganzheitliche Beratung und Begleitung unserer Key Clients auf Ebene des Gesamtvermögens inklusive Aufbau, Umsetzung und laufende Optimierung von individuellen Kundenlösungen\n\n- Erarbeiten und Umsetzen von komplexen Vermögenskonzepten zusammen mit internen Spezialistinnen und Spezialisten (Anlage-Advisors, Finanzplaner:innen, Steuer- und Erbrechtsexpert:innen, Finanzierungsconsultants, Immobilienschätzer:innen etc.)\n\n- Sicherstellen der hohen Qualität der individuellen Kundenlösungen sowie der Einhaltung regulatorischer Anforderungen\n\n- Systematisches Auf- und Ausbauen eines internen und externen Netzwerks, um nachhaltiges Wachstum und langfristige Kundenbeziehungen zu fördern\n\nDein Profil\n\n- Abgeschlossene weiterführende Grundausbildung (Uni, FH) sowie idealerweise gezielte Weiterbildungen im Finanzbereich (z.B. DAS, MAS, MBA, CFA, AZEK, etc.)\n\n- Mehrjährige Erfahrung im Aufbau, der Entwicklung und Pflege von Kundenbeziehungen im Private-Banking-Umfeld\n\n- Fähigkeit, sich bei bestehenden Key Clients als strategische Partnerin bzw. strategischer Partner in sämtlichen Vermögensfragen zu positionieren und das eigene Netzwerk gezielt zu erweitern\n\n- Vertieftes Fachwissen in mindestens einem der folgenden Bereiche ist von Vorteil: komplexe Finanzierungen, Steuerfragen, rechtliche Aspekte von Nachfolge- und Vermögensstrukturierungen, Begleitung von Liquidity-Events\n\n- Ausgeprägte Ziel-, Leistungs- und Abschlussorientierung sowie eine strukturierte und zuverlässige Arbeitsweise\n\n- Sehr gute Deutsch- und Englischkenntnisse, jede weitere Sprache ist ein Pluspunkt",
       "descriptionByLocale": {
-        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nNutze die Chance, gemeinsam mit uns in einer stärkenbasierten Führungskultur erfolgreich zu sein. Für unser Private Banking Key Clients Team suchen wir eine ambitionierte und motivierte Persönlichkeit mit hoher Eigeninitiative, die mit Leidenschaft Herausforderungen annimmt, in interdisziplinären Teams Private Banking Kundschaft (Business Volumen CHF 5 bis 30 Mio.) strategisch berät und Lösungen konzeptionell erarbeitet. Verstehst du es, langjährige und vertrauensvolle Beziehungen zu Schlüsselkundinnen und Schlüsselkunden aufzubauen und zu pflegen? Hast du Freude an komplexen Aufgabenstellungen und bist offen, Herausforderungen in einem spannenden, breitgefächerten Aufgabengebiet anzunehmen und dich stetig weiterzuentwickeln? Dann bist du in dieser Rolle genau richtig.\n\nDeine Aufgaben\n\n- Ganzheitliche Beratung und Begleitung unserer Key Clients auf Ebene des Gesamtvermögens inklusive Aufbau, Umsetzung und laufende Optimierung von individuellen Kundenlösungen\n\n- Erarbeiten und Umsetzen von komplexen Vermögenskonzepten zusammen mit internen Spezialistinnen und Spezialisten (Anlage-Advisors, Finanzplaner:innen, Steuer- und Erbrechtsexpert:innen, Finanzierungsconsultants, Immobilienschätzer:innen etc.)\n\n- Sicherstellen der hohen Qualität der individuellen Kundenlösungen sowie der Einhaltung regulatorischer Anforderungen\n\n- Systematisches Auf- und Ausbauen eines internen und externen Netzwerks, um nachhaltiges Wachstum und langfristige Kundenbeziehungen zu fördern\n\nDein Profil\n\n- Abgeschlossene weiterführende Grundausbildung (Uni, FH) sowie idealerweise gezielte Weiterbildungen im Finanzbereich (z.B. DAS, MAS, MBA, CFA, AZEK, etc.)\n\n- Mehrjährige Erfahrung im Aufbau, der Entwicklung und Pflege von Kundenbeziehungen im Private-Banking-Umfeld\n\n- Fähigkeit, sich bei bestehenden Key Clients als strategische Partnerin bzw. strategischer Partner in sämtlichen Vermögensfragen zu positionieren und das eigene Netzwerk gezielt zu erweitern\n\n- Vertieftes Fachwissen in mindestens einem der folgenden Bereiche ist von Vorteil: komplexe Finanzierungen, Steuerfragen, rechtliche Aspekte von Nachfolge- und Vermögensstrukturierungen, Begleitung von Liquidity-Events\n\n- Ausgeprägte Ziel-, Leistungs- und Abschlussorientierung sowie eine strukturierte und zuverlässige Arbeitsweise\n\n- Sehr gute Deutsch- und Englischkenntnisse, jede weitere Sprache ist ein Pluspunkt",
         "it": "La Banca vicina\n\nLa Zürcher Kantonalbank è la seconda più grande banca universale e la più grande banca cantonale in Svizzera. Con forti radici regionali nell'area economica di Zurigo, siamo stati per stabilità, fiducia e azione sostenibile per oltre 150 anni. Ci assumiamo la responsabilità per i nostri clienti, dipendenti e società e quindi creiamo un valore aggiunto reale per la regione.\n\nCogliete l'opportunità di avere successo insieme a noi in una cultura di leadership basata sulla forza. Per il nostro team di Private Banking Key Clients, stiamo cercando una personalità ambiziosa e motivata con un alto livello di iniziativa, che accetta le sfide con passione, fornisce consulenza strategica ai clienti bancari privati in team interdisciplinari (volume di business da 5 a 30 milioni di franchi) e sviluppa soluzioni concettualmente. Capisci come costruire e mantenere relazioni di lunga data e di fiducia con i clienti chiave? Vi piacciono i compiti complessi e siete aperti ad affrontare le sfide in una vasta gamma di compiti emozionante e in costante sviluppo? Allora hai esattamente ragione in questo ruolo.\n\nI tuoi compiti\n\n- Consulenza e supporto completi dei nostri clienti chiave a livello di attività totali, tra cui l'istituzione, l'implementazione e l'ottimizzazione continua delle singole soluzioni cliente\n\n- Sviluppare e implementare concetti patrimoniali complessi insieme a specialisti interni (consulenti di investimento, pianificatori finanziari, esperti di diritto tributario e ereditario, consulenti di finanziamento, valutatori immobiliari, ecc.)\n\n- Garantire l'alta qualità delle singole soluzioni clienti e il rispetto dei requisiti normativi\n\n- Stabilimento sistemico e espansione di una rete interna ed esterna per promuovere la crescita sostenibile e le relazioni con i clienti a lungo termine\n\nIl tuo profilo\n\n- Completati ulteriori corsi di formazione di base (uni, FH) nonché una formazione mirata idealmente nel settore finanziario (ad esempio DAS, MAS, MBA, CFA, AZEK, ecc.)\n\n- Diversi anni di esperienza nello stabilire, sviluppare e mantenere i rapporti con i clienti nell'ambiente bancario privato\n\n- Capacità di posizionarsi come partner strategico in tutti i problemi di asset con i client chiave esistenti e di espandere la propria rete in modo mirato\n\n- L'esperienza approfondita in almeno una delle seguenti aree è vantaggiosa: finanziamento complesso, questioni fiscali, aspetti legali di successione e asset-structuring, supporto di eventi di liquidità\n\n- Forte obiettivo, performance e orientamento finale nonché un metodo di lavoro strutturato e affidabile\n\n- Conoscenza molto buona di tedesco e inglese, ogni altra lingua è un plus",
         "en": "The Near Bank\n\nThe Zürcher Kantonalbank is the second largest universal bank and the largest cantonal bank in Switzerland. With strong regional roots in the Zurich economic area, we have stood for stability, trust and sustainable action for more than 150 years. We take responsibility for our customers, employees and society and thus create real added value for the region.\n\nTake the opportunity to be successful together with us in a strength-based leadership culture. For our Private Banking Key Clients team, we are looking for an ambitious and motivated personality with a high level of initiative, who accepts challenges with passion, provides strategic advice to private banking customers in interdisciplinary teams (business volume CHF 5 to 30 million) and develops solutions conceptually. Do you understand how to build and maintain long-standing and trusting relationships with key customers? Do you enjoy complex tasks and are open to taking on challenges in an exciting, broad range of tasks and constantly developing? Then you are exactly right in this role.\n\nYour tasks\n\n- Comprehensive advice and support of our key clients at the level of total assets including the establishment, implementation and ongoing optimization of individual customer solutions\n\n- Developing and implementing complex asset concepts together with internal specialists (investment advisors, financial planners, tax and inheritance law experts, financing consultants, real estate valuers, etc.)\n\n- Ensuring the high quality of individual customer solutions and compliance with regulatory requirements\n\n- Systematic establishment and expansion of an internal and external network to promote sustainable growth and long-term customer relationships\n\nYour profile\n\n- Completed further basic training (uni, FH) as well as ideally targeted further training in the financial sector (e.g. DAS, MAS, MBA, CFA, AZEK, etc.)\n\n- Several years of experience in establishing, developing and maintaining customer relationships in the private banking environment\n\n- Ability to position itself as a strategic partner in all asset issues with existing key clients and to expand its own network in a targeted manner\n\n- In-depth expertise in at least one of the following areas is advantageous: complex financing, tax issues, legal aspects of succession and asset structuring, support of liquidity events\n\n- Strong goal, performance and final orientation as well as a structured and reliable working method\n\n- Very good knowledge of German and English, every other language is a plus",
+        "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nNutze die Chance, gemeinsam mit uns in einer stärkenbasierten Führungskultur erfolgreich zu sein. Für unser Private Banking Key Clients Team suchen wir eine ambitionierte und motivierte Persönlichkeit mit hoher Eigeninitiative, die mit Leidenschaft Herausforderungen annimmt, in interdisziplinären Teams Private Banking Kundschaft (Business Volumen CHF 5 bis 30 Mio.) strategisch berät und Lösungen konzeptionell erarbeitet. Verstehst du es, langjährige und vertrauensvolle Beziehungen zu Schlüsselkundinnen und Schlüsselkunden aufzubauen und zu pflegen? Hast du Freude an komplexen Aufgabenstellungen und bist offen, Herausforderungen in einem spannenden, breitgefächerten Aufgabengebiet anzunehmen und dich stetig weiterzuentwickeln? Dann bist du in dieser Rolle genau richtig.\n\nDeine Aufgaben\n\n- Ganzheitliche Beratung und Begleitung unserer Key Clients auf Ebene des Gesamtvermögens inklusive Aufbau, Umsetzung und laufende Optimierung von individuellen Kundenlösungen\n\n- Erarbeiten und Umsetzen von komplexen Vermögenskonzepten zusammen mit internen Spezialistinnen und Spezialisten (Anlage-Advisors, Finanzplaner:innen, Steuer- und Erbrechtsexpert:innen, Finanzierungsconsultants, Immobilienschätzer:innen etc.)\n\n- Sicherstellen der hohen Qualität der individuellen Kundenlösungen sowie der Einhaltung regulatorischer Anforderungen\n\n- Systematisches Auf- und Ausbauen eines internen und externen Netzwerks, um nachhaltiges Wachstum und langfristige Kundenbeziehungen zu fördern\n\nDein Profil\n\n- Abgeschlossene weiterführende Grundausbildung (Uni, FH) sowie idealerweise gezielte Weiterbildungen im Finanzbereich (z.B. DAS, MAS, MBA, CFA, AZEK, etc.)\n\n- Mehrjährige Erfahrung im Aufbau, der Entwicklung und Pflege von Kundenbeziehungen im Private-Banking-Umfeld\n\n- Fähigkeit, sich bei bestehenden Key Clients als strategische Partnerin bzw. strategischer Partner in sämtlichen Vermögensfragen zu positionieren und das eigene Netzwerk gezielt zu erweitern\n\n- Vertieftes Fachwissen in mindestens einem der folgenden Bereiche ist von Vorteil: komplexe Finanzierungen, Steuerfragen, rechtliche Aspekte von Nachfolge- und Vermögensstrukturierungen, Begleitung von Liquidity-Events\n\n- Ausgeprägte Ziel-, Leistungs- und Abschlussorientierung sowie eine strukturierte und zuverlässige Arbeitsweise\n\n- Sehr gute Deutsch- und Englischkenntnisse, jede weitere Sprache ist ein Pluspunkt",
         "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous avons défendu la stabilité, la confiance et l'action durable depuis plus de 150 ans. Nous assumons la responsabilité de nos clients, de nos employés et de notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nProfitez de l'occasion pour réussir avec nous dans une culture de leadership fondée sur la force. Pour notre équipe Private Banking Key Clients, nous recherchons une personnalité ambitieuse et motivée avec un haut niveau d'initiative, qui accepte les défis avec passion, fournit des conseils stratégiques aux clients de la banque privée dans des équipes interdisciplinaires (volume d'affaires CHF 5 à 30 millions) et développe des solutions conceptuelles. Comprenez-vous comment établir et maintenir des relations de longue date et de confiance avec des clients clés? Appréciez-vous des tâches complexes et êtes-vous ouvert à relever des défis dans un large éventail de tâches passionnantes et en constante évolution? Alors vous avez raison dans ce rôle.\n\nVos tâches\n\n- Conseils et soutien complets de nos clients clés au niveau de l'ensemble des actifs, y compris l'établissement, la mise en œuvre et l'optimisation continue des solutions client individuelles\n\n- Développer et mettre en œuvre des concepts d'actifs complexes avec des spécialistes internes (conseillers en investissement, planificateurs financiers, experts en droit fiscal et successoral, consultants en financement, évaluateurs immobiliers, etc.)\n\n- Assurer la haute qualité des solutions individuelles des clients et la conformité aux exigences réglementaires\n\n- Mise en place et expansion systématiques d'un réseau interne et externe pour promouvoir une croissance durable et des relations client à long terme\n\nVotre profil\n\n- Achevé la formation de base (uni, FH) ainsi que la formation de base dans le secteur financier (par exemple DAS, MAS, MBA, CFA, AZEK, etc.)\n\n- Plusieurs années d'expérience dans l'établissement, le développement et le maintien de relations client dans l'environnement bancaire privé\n\n- Capacité de se positionner comme un partenaire stratégique dans tous les problèmes d'actifs avec les clients clés existants et d'élargir son propre réseau de manière ciblée\n\n- Une expertise approfondie dans au moins un des domaines suivants est avantageuse: financement complexe, questions fiscales, aspects juridiques de la succession et de la structuration des actifs, soutien aux opérations de liquidité\n\n- Objectif fort, performance et orientation finale ainsi qu'une méthode de travail structurée et fiable\n\n- Très bonne connaissance de l'allemand et de l'anglais, toutes les autres langues sont un plus"
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://jobs.zkb.ch/job/Relationship-Manager-Key-Clients-Exp_-%28mwd%29/249-de_DE/",
       "source": "Zürcher Kantonalbank Dedicated Parser (SuccessFactors NES)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:56:04.841Z",
+      "crawledAt": "2026-12-25T10:30:09.829Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6364,10 +6360,20 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.zkb.ch/job/Relationship-Manager-Key-Clients-Exp_-%28mwd%29/249-de_DE/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "249",
+      "previousSlugsByLocale": {
+        "it": [
+          "relationship-manager-key-clients-exp-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "relationship-manager-key-clients-exp-m-w-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "relationship-manager-key-clients-exp-m-w-d-zkb-zurich"
+      ],
+      "firstSeenAt": "2026-12-24T21:56:04.841Z",
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -6383,17 +6389,8 @@
       },
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-24T21:56:04.841Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:56:04.841Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "relationship-manager-key-clients-exp-m-w-d-zkb-zurich"
-        ],
-        "fr": [
-          "relationship-manager-key-clients-exp-m-w-d-zkb-zurich"
-        ]
-      }
+      "validThrough": "2027-03-25T10:30:09.829Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

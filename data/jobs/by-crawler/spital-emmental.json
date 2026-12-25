@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-emmental",
-  "assembledAt": "2026-12-24T10:41:26.775Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T10:51:15.823Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "spital-emmental-12559b75cbe0",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4083116",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:14.304Z",
+      "crawledAt": "2026-12-25T10:50:58.504Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -104,7 +104,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:14.304Z",
+      "validThrough": "2027-01-24T10:50:58.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -138,7 +138,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4084472",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:13.918Z",
+      "crawledAt": "2026-12-25T10:50:58.059Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -253,7 +253,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:13.918Z",
+      "validThrough": "2027-01-24T10:50:58.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -287,7 +287,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4083187",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:13.538Z",
+      "crawledAt": "2026-12-25T10:50:57.628Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -416,7 +416,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:13.538Z",
+      "validThrough": "2027-01-24T10:50:57.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +451,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4084718",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:13.157Z",
+      "crawledAt": "2026-12-25T10:50:57.181Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -520,7 +520,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:13.157Z",
+      "validThrough": "2027-01-24T10:50:57.181Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -554,7 +554,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4087980",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:12.773Z",
+      "crawledAt": "2026-12-25T10:50:56.795Z",
       "addressLocality": "Langnau",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -656,7 +656,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:41:12.773Z",
+      "validThrough": "2027-01-24T10:50:56.795Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -691,7 +691,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4088502",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:12.381Z",
+      "crawledAt": "2026-12-25T10:50:56.357Z",
       "addressLocality": "Langnau",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -746,7 +746,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:41:12.381Z",
+      "validThrough": "2027-01-24T10:50:56.357Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -781,7 +781,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4088500",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:11.969Z",
+      "crawledAt": "2026-12-25T10:50:55.961Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -806,23 +806,23 @@
       "pensumMax": 80,
       "pensum": "80%",
       "contractDuration": "temporary",
+      "previousSlugs": [
+        "ernahrungsberater-in-bsc-zmb-zmc-a-spital-emmental-burgdorf"
+      ],
       "previousSlugsByLocale": {
-        "de": [
+        "it": [
           "ernahrungsberater-in-bsc-zmb-zmc-a-spital-emmental-burgdorf"
         ],
         "en": [
           "ernahrungsberater-in-bsc-zmb-zmc-a-spital-emmental-burgdorf"
         ],
-        "fr": [
+        "de": [
           "ernahrungsberater-in-bsc-zmb-zmc-a-spital-emmental-burgdorf"
         ],
-        "it": [
+        "fr": [
           "ernahrungsberater-in-bsc-zmb-zmc-a-spital-emmental-burgdorf"
         ]
       },
-      "previousSlugs": [
-        "ernahrungsberater-in-bsc-zmb-zmc-a-spital-emmental-burgdorf"
-      ],
       "firstSeenAt": "2026-10-19T21:13:16.086Z",
       "salaryMin": 70500,
       "salaryMax": 105500,
@@ -853,7 +853,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:11.969Z",
+      "validThrough": "2027-01-24T10:50:55.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -888,7 +888,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4090435",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:11.583Z",
+      "crawledAt": "2026-12-25T10:50:55.557Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -957,7 +957,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:11.583Z",
+      "validThrough": "2027-01-24T10:50:55.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -992,7 +992,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4090482",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:11.174Z",
+      "crawledAt": "2026-12-25T10:50:55.081Z",
       "addressLocality": "Langnau",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1058,7 +1058,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:41:11.174Z",
+      "validThrough": "2027-01-24T10:50:55.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1093,7 +1093,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4090437",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:10.726Z",
+      "crawledAt": "2026-12-25T10:50:54.690Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1166,7 +1166,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:10.726Z",
+      "validThrough": "2027-01-24T10:50:54.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1200,7 +1200,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4091486",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:10.287Z",
+      "crawledAt": "2026-12-25T10:50:54.305Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1269,7 +1269,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T10:41:10.287Z",
+      "validThrough": "2027-01-25T10:50:54.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1304,7 +1304,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4095788",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:09.851Z",
+      "crawledAt": "2026-12-25T10:50:53.912Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1427,7 +1427,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T10:41:09.851Z",
+      "validThrough": "2027-02-01T10:50:53.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1462,7 +1462,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4095791",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:09.445Z",
+      "crawledAt": "2026-12-25T10:50:53.525Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1544,7 +1544,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T10:41:09.445Z",
+      "validThrough": "2027-02-01T10:50:53.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1579,7 +1579,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4095841",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:08.981Z",
+      "crawledAt": "2026-12-25T10:50:53.052Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1720,7 +1720,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T10:41:08.981Z",
+      "validThrough": "2027-02-01T10:50:53.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1755,7 +1755,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4095251",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:08.600Z",
+      "crawledAt": "2026-12-25T10:50:52.664Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1839,7 +1839,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T10:41:08.600Z",
+      "validThrough": "2027-01-31T10:50:52.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1874,7 +1874,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4095900",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:08.222Z",
+      "crawledAt": "2026-12-25T10:50:52.279Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1943,7 +1943,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:08.222Z",
+      "validThrough": "2027-01-24T10:50:52.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1978,7 +1978,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4097714",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:07.843Z",
+      "crawledAt": "2026-12-25T10:50:51.852Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2047,7 +2047,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T10:41:07.843Z",
+      "validThrough": "2027-02-04T10:50:51.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2082,7 +2082,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4097864",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:07.441Z",
+      "crawledAt": "2026-12-25T10:50:51.459Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2151,7 +2151,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T10:41:07.441Z",
+      "validThrough": "2027-02-04T10:50:51.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2185,7 +2185,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4097698",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:06.969Z",
+      "crawledAt": "2026-12-25T10:50:51.070Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2254,7 +2254,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:41:06.969Z",
+      "validThrough": "2027-02-03T10:50:51.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2288,7 +2288,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4097709",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:06.417Z",
+      "crawledAt": "2026-12-25T10:50:50.656Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2363,7 +2363,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:41:06.417Z",
+      "validThrough": "2027-02-03T10:50:50.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2397,7 +2397,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4097703",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:06.036Z",
+      "crawledAt": "2026-12-25T10:50:50.272Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2489,7 +2489,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:41:06.036Z",
+      "validThrough": "2027-02-03T10:50:50.272Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2524,7 +2524,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4098992",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:05.659Z",
+      "crawledAt": "2026-12-25T10:50:49.891Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2609,7 +2609,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:05.659Z",
+      "validThrough": "2027-01-24T10:50:49.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2644,7 +2644,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4099187",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:05.280Z",
+      "crawledAt": "2026-12-25T10:50:49.504Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2713,7 +2713,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-08T10:41:05.280Z",
+      "validThrough": "2027-02-08T10:50:49.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2748,7 +2748,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4100749",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:04.875Z",
+      "crawledAt": "2026-12-25T10:50:49.119Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2817,7 +2817,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T10:41:04.875Z",
+      "validThrough": "2027-02-09T10:50:49.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2852,7 +2852,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4100649",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:04.493Z",
+      "crawledAt": "2026-12-25T10:50:48.728Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2925,7 +2925,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T10:41:04.493Z",
+      "validThrough": "2027-02-20T10:50:48.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2960,7 +2960,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4102800",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:04.111Z",
+      "crawledAt": "2026-12-25T10:50:48.337Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3023,7 +3023,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:04.111Z",
+      "validThrough": "2027-01-24T10:50:48.337Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3057,7 +3057,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4102670",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:03.730Z",
+      "crawledAt": "2026-12-25T10:50:47.953Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3128,7 +3128,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:03.730Z",
+      "validThrough": "2027-01-24T10:50:47.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3163,7 +3163,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4104454",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:03.349Z",
+      "crawledAt": "2026-12-25T10:50:47.564Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3254,7 +3254,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T10:41:03.349Z",
+      "validThrough": "2027-02-20T10:50:47.564Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3289,7 +3289,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4104452",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:02.969Z",
+      "crawledAt": "2026-12-25T10:50:47.175Z",
       "addressLocality": "Langnau",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3340,7 +3340,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:41:02.969Z",
+      "validThrough": "2027-01-24T10:50:47.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3374,7 +3374,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4104457",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:02.584Z",
+      "crawledAt": "2026-12-25T10:50:46.786Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3445,7 +3445,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:02.584Z",
+      "validThrough": "2027-01-24T10:50:46.786Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3480,7 +3480,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4105915",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:02.200Z",
+      "crawledAt": "2026-12-25T10:50:46.399Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3551,7 +3551,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T10:41:02.200Z",
+      "validThrough": "2027-01-24T10:50:46.399Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3585,7 +3585,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4106087",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:01.822Z",
+      "crawledAt": "2026-12-25T10:50:46.017Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3654,7 +3654,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T10:41:01.822Z",
+      "validThrough": "2027-02-22T10:50:46.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3688,7 +3688,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4106830",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:01.380Z",
+      "crawledAt": "2026-12-25T10:50:45.627Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3713,10 +3713,12 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "contractDuration": "permanent",
+      "previousSlugs": [
+        "medical-practice-assistant-a-spital-emmental-burgdorf",
+        "medizinische-n-praxisassistent-in-a-spital-emmental-burgdorf",
+        "medizinische-n-praxisassistent-in-oder-fachperson-gesundheit-a-in-der-radiologie-spital"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "medizinische-n-praxisassistent-in-oder-fachperson-gesundheit-a-in-der-radiologie-spital"
-        ],
         "it": [
           "medizinische-n-praxisassistent-in-a-spital-emmental-burgdorf",
           "medizinische-n-praxisassistent-in-oder-fachperson-gesundheit-a-in-der-radiologie-spital"
@@ -3725,15 +3727,13 @@
           "medical-practice-assistant-a-spital-emmental-burgdorf",
           "medizinische-n-praxisassistent-in-oder-fachperson-gesundheit-a-in-der-radiologie-spital"
         ],
+        "de": [
+          "medizinische-n-praxisassistent-in-oder-fachperson-gesundheit-a-in-der-radiologie-spital"
+        ],
         "fr": [
           "medizinische-n-praxisassistent-in-oder-fachperson-gesundheit-a-in-der-radiologie-spital"
         ]
       },
-      "previousSlugs": [
-        "medical-practice-assistant-a-spital-emmental-burgdorf",
-        "medizinische-n-praxisassistent-in-a-spital-emmental-burgdorf",
-        "medizinische-n-praxisassistent-in-oder-fachperson-gesundheit-a-in-der-radiologie-spital"
-      ],
       "firstSeenAt": "2026-11-24T21:14:20.439Z",
       "salaryMin": 84000,
       "salaryMax": 119000,
@@ -3764,7 +3764,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T10:41:01.380Z",
+      "validThrough": "2027-02-23T10:50:45.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3799,7 +3799,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4106701",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:00.967Z",
+      "crawledAt": "2026-12-25T10:50:45.234Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3870,7 +3870,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T10:41:00.967Z",
+      "validThrough": "2027-02-22T10:50:45.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3905,7 +3905,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4109560",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:00.583Z",
+      "crawledAt": "2026-12-25T10:50:44.848Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3982,7 +3982,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T10:41:00.583Z",
+      "validThrough": "2027-02-20T10:50:44.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4016,7 +4016,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4111155",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:00.198Z",
+      "crawledAt": "2026-12-25T10:50:44.459Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4054,11 +4054,11 @@
           "apotheker-in-spital-emmental-burgdorf",
           "apotheker-in-a-spital-emmental-burgdorf"
         ],
-        "fr": [
-          "apotheker-in-spital-emmental-burgdorf",
+        "de": [
           "apotheker-in-a-spital-emmental-burgdorf"
         ],
-        "de": [
+        "fr": [
+          "apotheker-in-spital-emmental-burgdorf",
           "apotheker-in-a-spital-emmental-burgdorf"
         ]
       },
@@ -4092,7 +4092,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T10:41:00.198Z",
+      "validThrough": "2027-03-04T10:50:44.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4127,7 +4127,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4113350",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:59.818Z",
+      "crawledAt": "2026-12-25T10:50:44.072Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4196,7 +4196,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T10:40:59.818Z",
+      "validThrough": "2027-03-09T10:50:44.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4230,7 +4230,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4113346",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:59.429Z",
+      "crawledAt": "2026-12-25T10:50:43.682Z",
       "addressLocality": "Langnau",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4285,7 +4285,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:40:59.429Z",
+      "validThrough": "2027-03-09T10:50:43.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4319,7 +4319,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4114683",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:59.043Z",
+      "crawledAt": "2026-12-25T10:50:43.289Z",
       "addressLocality": "Langnau",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4381,7 +4381,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:40:59.043Z",
+      "validThrough": "2027-01-24T10:50:43.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4416,7 +4416,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4116567",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:58.662Z",
+      "crawledAt": "2026-12-25T10:50:42.902Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4499,7 +4499,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T10:40:58.662Z",
+      "validThrough": "2027-03-15T10:50:42.902Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4533,7 +4533,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4117973",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:58.281Z",
+      "crawledAt": "2026-12-25T10:50:42.512Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4611,7 +4611,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T10:40:58.281Z",
+      "validThrough": "2027-03-18T10:50:42.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4646,7 +4646,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4117648",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:57.901Z",
+      "crawledAt": "2026-12-25T10:50:42.128Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4722,7 +4722,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T10:40:57.901Z",
+      "validThrough": "2027-03-18T10:50:42.128Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4757,7 +4757,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4118284",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:57.520Z",
+      "crawledAt": "2026-12-25T10:50:41.743Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4823,7 +4823,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T10:40:57.520Z",
+      "validThrough": "2027-03-18T10:50:41.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4858,7 +4858,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4119480",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:57.141Z",
+      "crawledAt": "2026-12-25T10:50:41.358Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4927,7 +4927,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T10:40:57.141Z",
+      "validThrough": "2027-03-19T10:50:41.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4961,7 +4961,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4119744",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:56.760Z",
+      "crawledAt": "2026-12-25T10:50:40.973Z",
       "addressLocality": "Langnau",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5016,7 +5016,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:40:56.760Z",
+      "validThrough": "2027-03-19T10:50:40.973Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5051,7 +5051,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4121035",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:56.329Z",
+      "crawledAt": "2026-12-25T10:50:40.546Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5127,7 +5127,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T10:40:56.329Z",
+      "validThrough": "2027-03-23T10:50:40.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5161,7 +5161,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4121902",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:55.918Z",
+      "crawledAt": "2026-12-25T10:50:40.113Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5230,7 +5230,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T10:40:55.918Z",
+      "validThrough": "2027-03-24T10:50:40.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5265,7 +5265,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4121530",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:55.502Z",
+      "crawledAt": "2026-12-25T10:50:39.719Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5345,7 +5345,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T10:40:55.502Z",
+      "validThrough": "2027-03-24T10:50:39.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5380,7 +5380,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4121578",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:55.100Z",
+      "crawledAt": "2026-12-25T10:50:39.333Z",
       "addressLocality": "Langnau",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5435,7 +5435,7 @@
       },
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:40:55.100Z",
+      "validThrough": "2027-03-24T10:50:39.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5470,7 +5470,7 @@
       "url": "https://live.solique.ch/spital-emmental/job/details/4121536",
       "source": "Spital Emmental Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:40:54.668Z",
+      "crawledAt": "2026-12-25T10:50:38.899Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5539,7 +5539,7 @@
       },
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T10:40:54.668Z",
+      "validThrough": "2027-03-24T10:50:38.899Z",
       "validThroughSource": "last-observed-window"
     }
   ]

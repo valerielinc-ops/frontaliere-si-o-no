@@ -89,7 +89,7 @@ describe('seoHubs — no literal markdown leaks into hub listings', () => {
 });
 
 describe('seoHubs — pagination ladder', () => {
-  it('counts the archive navigator from emitted detail pages, not the historical registry tail', () => {
+  it('counts the archive navigator from emitted detail pages, not the historical registry tail', async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-archive-pages-'));
     try {
       const distDir = path.join(root, 'dist');
@@ -117,7 +117,7 @@ describe('seoHubs — pagination ladder', () => {
 
       expect(Math.ceil(Object.keys(registry).length / JOBS_PAGE_SIZE)).toBe(71);
       expect(countEmittedJobArchivePages(fs, path, root, distDir, 'it')).toBe(67);
-      const pagesByLocale = countEmittedJobArchivePagesByLocale(fs, path, root, distDir);
+      const pagesByLocale = await countEmittedJobArchivePagesByLocale(fs, path, root, distDir);
       expect(pagesByLocale.it).toBe(67);
       expect(pagesByLocale.en).toBe(61);
       expect(countEmittedJobArchivePages(fs, path, root, distDir, 'en')).toBe(pagesByLocale.en);

@@ -1,16 +1,16 @@
 {
   "key": "efg-international",
   "label": "EFG",
-  "generatedAt": "2026-12-24T21:57:10.236Z",
+  "generatedAt": "2026-12-25T10:31:15.970Z",
   "total": 26,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 26,
-  "durationMs": 16786,
-  "avgDurationMs": 16786,
+  "durationMs": 17636,
+  "avgDurationMs": 17636,
   "durationHistory": [
-    16786
+    17636
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -102,7 +102,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.239Z",
+      "crawledAt": "2026-12-25T10:31:11.758Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "salaryMin": 49500,
@@ -113,7 +113,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:57:06.239Z",
+      "validThrough": "2027-02-25T10:31:11.758Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.234Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6613",
@@ -226,7 +226,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.235Z",
+      "crawledAt": "2026-12-25T10:31:11.753Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "salaryMin": 115500,
@@ -237,7 +237,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:57:06.235Z",
+      "validThrough": "2027-03-02T10:31:11.753Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.654Z",
       "experienceLevel": "senior",
@@ -286,7 +286,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.228Z",
+      "crawledAt": "2026-12-25T10:31:11.746Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 97500,
@@ -297,7 +297,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:57:06.228Z",
+      "validThrough": "2027-02-19T10:31:11.746Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:19:37.019Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6562",
@@ -347,7 +347,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.224Z",
+      "crawledAt": "2026-12-25T10:31:11.742Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -358,7 +358,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:57:06.224Z",
+      "validThrough": "2027-02-04T10:31:11.742Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-05T21:13:58.262Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6560",
@@ -408,7 +408,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.219Z",
+      "crawledAt": "2026-12-25T10:31:11.737Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 106000,
@@ -430,7 +430,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T21:57:06.219Z",
+      "validThrough": "2027-01-24T10:31:11.737Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T22:20:59.183Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6550",
@@ -479,7 +479,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.214Z",
+      "crawledAt": "2026-12-25T10:31:11.732Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 141500,
@@ -490,7 +490,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:57:06.214Z",
+      "validThrough": "2027-02-02T10:31:11.732Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.747Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6549",
@@ -540,7 +540,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.209Z",
+      "crawledAt": "2026-12-25T10:31:11.726Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 85000,
@@ -551,7 +551,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:57:06.209Z",
+      "validThrough": "2027-02-02T10:31:11.726Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.740Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6548",
@@ -601,7 +601,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.204Z",
+      "crawledAt": "2026-12-25T10:31:11.722Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -612,7 +612,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:57:06.204Z",
+      "validThrough": "2027-02-12T10:31:11.722Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.873Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6541",
@@ -662,7 +662,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.201Z",
+      "crawledAt": "2026-12-25T10:31:11.718Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -673,7 +673,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:57:06.201Z",
+      "validThrough": "2027-02-12T10:31:11.718Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.870Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6515",
@@ -723,7 +723,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.198Z",
+      "crawledAt": "2026-12-25T10:31:11.715Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -734,7 +734,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:57:06.198Z",
+      "validThrough": "2027-02-25T10:31:11.715Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.211Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6496",
@@ -781,7 +781,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.193Z",
+      "crawledAt": "2026-12-25T10:31:11.711Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-09-14T14:56:06+00:00",
@@ -797,7 +797,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:57:06.193Z",
+      "validThrough": "2027-01-24T10:31:11.711Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "_qualityScore": 99,
@@ -924,7 +924,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.189Z",
+      "crawledAt": "2026-12-25T10:31:11.706Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-09-16T14:22:35+00:00",
@@ -940,7 +940,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6436",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T21:57:06.189Z",
+      "validThrough": "2027-01-24T10:31:11.706Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 100,
@@ -1052,7 +1052,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.156Z",
+      "crawledAt": "2026-12-25T10:31:11.674Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 176500,
@@ -1074,7 +1074,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T21:57:06.156Z",
+      "validThrough": "2027-03-03T10:31:11.674Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.635Z",
       "experienceLevel": "senior",
@@ -1123,7 +1123,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.153Z",
+      "crawledAt": "2026-12-25T10:31:11.671Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -1134,7 +1134,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:57:06.153Z",
+      "validThrough": "2027-02-22T10:31:11.671Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:47.178Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6349",
@@ -1251,7 +1251,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.150Z",
+      "crawledAt": "2026-12-25T10:31:11.668Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-01-19T13:28:38+00:00",
@@ -1268,7 +1268,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6066",
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:57:06.150Z",
+      "validThrough": "2027-01-24T10:31:11.668Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 100,
@@ -1313,7 +1313,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.147Z",
+      "crawledAt": "2026-12-25T10:31:11.665Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-07-20T07:37:07+00:00",
@@ -1330,7 +1330,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6039",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T21:57:06.147Z",
+      "validThrough": "2027-01-24T10:31:11.665Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 97,
@@ -1448,7 +1448,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.125Z",
+      "crawledAt": "2026-12-25T10:31:11.642Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "sourceLang": "en",
@@ -1476,7 +1476,7 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T21:57:06.125Z",
+      "validThrough": "2027-01-24T10:31:11.642Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "_qualityScore": 100,
@@ -1584,7 +1584,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.122Z",
+      "crawledAt": "2026-12-25T10:31:11.639Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 76000,
@@ -1606,7 +1606,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:57:06.122Z",
+      "validThrough": "2027-03-16T10:31:11.639Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:50:03.050Z",
       "experienceLevel": "mid",
@@ -1716,7 +1716,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.118Z",
+      "crawledAt": "2026-12-25T10:31:11.635Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 106000,
@@ -1738,7 +1738,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T21:57:06.118Z",
+      "validThrough": "2027-03-19T10:31:11.635Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T01:04:49.546Z",
       "experienceLevel": "senior",
@@ -1787,7 +1787,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.113Z",
+      "crawledAt": "2026-12-25T10:31:11.630Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "experienceLevel": "intern",
@@ -1799,7 +1799,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:57:06.113Z",
+      "validThrough": "2027-02-02T10:31:11.630Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-10T21:30:00.911Z",
       "_qualityScore": 99,
@@ -1847,7 +1847,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-24T21:57:06.106Z",
+      "crawledAt": "2026-12-25T10:31:11.622Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 76000,
@@ -1869,7 +1869,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T21:57:06.106Z",
+      "validThrough": "2027-03-24T10:31:11.622Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T13:45:08.842Z",
       "_qualityScore": 99,
@@ -2323,5 +2323,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

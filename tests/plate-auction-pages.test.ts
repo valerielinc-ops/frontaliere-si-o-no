@@ -1,8 +1,8 @@
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { loadPlateAuctionContext, plateAuctionsPagesPlugin, renderPlateAuctionPage } from '../build-plugins/plateAuctionsPagesPlugin';
 import { allPlateAuctionCantonCodes, buildPlateAuctionPath, PLATE_AUCTION_INDEX_PAGE_SIZE } from '../services/plateAuctions/paths';
 import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
@@ -517,6 +517,57 @@ describe('plate-auction static pages', () => {
       expect(robotsAt(cantonPath), cantonPath).not.toMatch(/noindex/);
       expect(sitemap).toContain(`<loc>https://frontaliereticino.ch${cantonPath}</loc>`);
     }
+  });
+
+  it('a locale leg writes only its own pages, and the it leg keeps every page the sitemap dates', async () => {
+    const htmlUnder = (dir: string): string[] => (existsSync(dir)
+      ? (readdirSync(dir, { recursive: true }) as string[]).filter((file) => file.endsWith('.html')).sort()
+      : []);
+    const build = async (buildLocale: string | undefined) => {
+      const rootDir = fixtureRoot({ auctionCount: 41, withDist: true });
+      const pages: Record<string, number> = { [buildPlateAuctionPath({ locale: 'de', view: 'detail', canton: 'GR', plate: 'GR8' })]: 3 };
+      for (let index = 0; index < GSC_DEMAND_MIN_IMPRESSED_PATHS; index++) pages[`/fixture-impressed-${index}/`] = 1;
+      writeFileSync(join(rootDir, 'data', 'evidence-index.json'), JSON.stringify({ windowDays: GSC_DEMAND_WINDOW_DAYS, gsc: { pages } }), 'utf8');
+      vi.stubEnv('BUILD_LOCALE', buildLocale ?? '');
+      vi.stubEnv('DEPLOY_BUILD_ID', '1798187465151');
+      vi.resetModules();
+      try {
+        const { plateAuctionsPagesPlugin: plugin } = await import('../build-plugins/plateAuctionsPagesPlugin');
+        const closeBundle = plugin(rootDir).closeBundle;
+        if (typeof closeBundle !== 'function') throw new Error('plate-auction plugin has no closeBundle hook');
+        await closeBundle();
+      } finally {
+        vi.unstubAllEnvs();
+        vi.resetModules();
+      }
+      const dist = join(rootDir, 'dist');
+      return {
+        dist,
+        files: htmlUnder(dist),
+        sitemap: readFileSync(join(dist, 'sitemap-plate-auctions.xml'), 'utf8'),
+      };
+    };
+    const all = await build(undefined);
+    const en = await build('en');
+    const it = await build('it');
+    const isForeign = (file: string) => /^(?:en|de|fr)\//.test(file);
+
+    // Own pages: same set, same bytes.
+    expect(en.files).toEqual(all.files.filter((file) => file.startsWith('en/')));
+    expect(it.files.filter((file) => !isForeign(file))).toEqual(all.files.filter((file) => !isForeign(file)));
+    for (const leg of [en, it]) {
+      for (const file of leg.files) {
+        expect(readFileSync(join(leg.dist, file), 'utf8'), file).toBe(readFileSync(join(all.dist, file), 'utf8'));
+      }
+      expect(leg.sitemap).toBe(all.sitemap);
+    }
+    // The it leg ships the sitemap: every listed page must still be readable,
+    // and nothing unlisted of another language is rendered for the prune.
+    const listed = [...it.sitemap.matchAll(/<loc>https:\/\/frontaliereticino\.ch\/([^<]+)<\/loc>/g)].map((match) => `${match[1]}index.html`);
+    expect(listed.length).toBeGreaterThan(100);
+    expect(listed.filter((file) => !it.files.includes(file))).toEqual([]);
+    expect(it.files.filter((file) => isForeign(file) && !listed.includes(file))).toEqual([]);
+    expect(it.files.length).toBeLessThan(all.files.length);
   });
 
   it('removes stale detail namespaces and numbered sitemaps before regenerating', async () => {

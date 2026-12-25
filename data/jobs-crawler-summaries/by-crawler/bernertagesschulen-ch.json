@@ -1,7 +1,7 @@
 {
   "key": "bernertagesschulen-ch",
   "label": "Verein Berner Tagesschulen",
-  "generatedAt": "2026-12-24T21:31:01.934Z",
+  "generatedAt": "2026-12-25T09:19:12.321Z",
   "total": 7,
   "discovered": 7,
   "parsed": 7,
@@ -71,18 +71,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 7,
-  "durationMs": 22180,
-  "avgDurationMs": 22180,
+  "unchangedCount": 6,
+  "durationMs": 22261,
+  "avgDurationMs": 22261,
   "durationHistory": [
-    22180
+    22261
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "bernertagesschulen-ch-0b4a106e7af3",
       "slug": "anstellung-come-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne",
@@ -95,7 +93,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/leiterin-leiter-staedtische-kitas-boezingen-soleil-1151",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:30:53.039Z",
+      "crawledAt": "2026-12-25T09:19:03.226Z",
       "addressLocality": "Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -119,7 +117,7 @@
       "salaryMax": 141000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:30:53.039Z",
+      "validThrough": "2027-03-08T09:19:03.226Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -128,7 +126,10 @@
         "translation": 25,
         "completeness": 23
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "bernertagesschulen-ch-c13631d674d0",
       "slug": "assunzione-come-professionista-dell-assistenza-all-infanzia-fabek-verein-berner-tagesschulen-spiez",
@@ -141,7 +142,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachperson-betreuung-kind-fabek-1152",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:30:53.038Z",
+      "crawledAt": "2026-12-25T09:19:03.225Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -164,7 +165,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:30:53.038Z",
+      "validThrough": "2027-03-08T09:19:03.225Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -186,7 +187,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/eine-einen-mitarbeiterin-mitarbeiter-mit-paedagogischer-ausbildung-1155",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:30:53.037Z",
+      "crawledAt": "2026-12-25T09:19:03.224Z",
       "addressLocality": "Grossaffoltern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -209,7 +210,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:30:53.037Z",
+      "validThrough": "2027-03-16T09:19:03.224Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -231,7 +232,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/lerncoach-1154",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:30:53.037Z",
+      "crawledAt": "2026-12-25T09:19:03.224Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -254,7 +255,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:30:53.037Z",
+      "validThrough": "2027-03-16T09:19:03.224Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -276,7 +277,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachperson-fruehe-kindheit-m-f-d-1156",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:30:53.036Z",
+      "crawledAt": "2026-12-25T09:19:03.222Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -299,7 +300,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:30:53.036Z",
+      "validThrough": "2027-03-16T09:19:03.222Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -321,7 +322,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/stellvertretende-standortleitung-1157",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:30:53.035Z",
+      "crawledAt": "2026-12-25T09:19:03.221Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -344,7 +345,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:30:53.035Z",
+      "validThrough": "2027-03-19T09:19:03.221Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -366,7 +367,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/sozialpaedagoge-sozialpaedagogin-1158",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:30:53.034Z",
+      "crawledAt": "2026-12-25T09:19:03.219Z",
       "addressLocality": "Toffen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -389,7 +390,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:30:53.034Z",
+      "validThrough": "2027-03-23T09:19:03.219Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -400,5 +401,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

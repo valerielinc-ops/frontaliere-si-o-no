@@ -207,6 +207,8 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   'rewarded_application_offer_requested',
   'assisted_application_choose_external',
   'assisted_application_choose_paid',
+  // The paid choice shown at "Candidati" closed with neither path taken.
+  'assisted_application_choice_dismissed',
   'rewarded_application_offer_viewed',
   'rewarded_ad_opt_in',
   'rewarded_ad_granted',

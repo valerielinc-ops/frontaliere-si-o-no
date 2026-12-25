@@ -30374,22 +30374,28 @@
       "surveillance-pool-student-pool-student-universitatsspital-basel-basel",
       "surveillance-etudiant-de-la-piscine-etudiant-de-la-piscine-universitatsspital-basel-basel",
       "surveillance-pool-student-universitatsspital-basel",
-      "surveillance-etudiant-de-la-piscine-universitatsspital-basel"
+      "surveillance-etudiant-de-la-piscine-universitatsspital-basel",
+      "supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel",
+      "supervision-pool-student-pool-student-universitatsspital-basel-basel",
+      "supervision-eleve-de-piscine-eleve-de-piscine-universitatsspital-basel-basel"
     ],
     "previousSlugsByLocale": {
       "de": [
         "uberwachungs-poolstudentin-poolstudent-unispital-basel-ch"
       ],
       "it": [
-        "uberwachungs-poolstudentin-poolstudent-unispital-basel-ch"
+        "uberwachungs-poolstudentin-poolstudent-unispital-basel-ch",
+        "supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel"
       ],
       "en": [
         "surveillance-pool-student-pool-student-universitatsspital-basel-basel",
-        "surveillance-pool-student-universitatsspital-basel"
+        "surveillance-pool-student-universitatsspital-basel",
+        "supervision-pool-student-pool-student-universitatsspital-basel-basel"
       ],
       "fr": [
         "surveillance-etudiant-de-la-piscine-etudiant-de-la-piscine-universitatsspital-basel-basel",
-        "surveillance-etudiant-de-la-piscine-universitatsspital-basel"
+        "surveillance-etudiant-de-la-piscine-universitatsspital-basel",
+        "supervision-eleve-de-piscine-eleve-de-piscine-universitatsspital-basel-basel"
       ]
     },
     "postalCode": "4031",
@@ -30418,16 +30424,44 @@
       },
       "en": {
         "surveillance-pool-student-pool-student-universitatsspital-basel-basel": "BS",
-        "surveillance-pool-student-universitatsspital-basel": "BS"
+        "surveillance-pool-student-universitatsspital-basel": "BS",
+        "supervision-pool-student-pool-student-universitatsspital-basel-basel": "BS"
       },
       "de": {
         "uberwachungs-poolstudentin-poolstudent-unispital-basel-ch": "BS"
       },
       "fr": {
         "surveillance-etudiant-de-la-piscine-etudiant-de-la-piscine-universitatsspital-basel-basel": "BS",
-        "surveillance-etudiant-de-la-piscine-universitatsspital-basel": "BS"
+        "surveillance-etudiant-de-la-piscine-universitatsspital-basel": "BS",
+        "supervision-eleve-de-piscine-eleve-de-piscine-universitatsspital-basel-basel": "BS"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel",
+        "path": "/cerca-lavoro-ticino/supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel",
+        "path": "/en/find-jobs-basel/supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "de",
+        "slug": "supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel",
+        "path": "/de/jobs-in-basel/supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "fr",
+        "slug": "supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel",
+        "path": "/fr/trouver-emploi-bale/supervisione-studente-di-piscina-studente-di-piscina-universitatsspital-basel-basel",
+        "canton": "BASILEA"
+      }
+    ]
   },
   {
     "slug": "administrative-r-collaboratore-trice-in-patienten-services-universitatsspital-basel-45e962bc",

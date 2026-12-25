@@ -36,6 +36,7 @@ import type { AdmitActiveAliasDestination, AdmitPreviousJobAlias } from './jobCa
  */
 
 import type { ExpiredArchiveRow } from './expiredArchiveIndex';
+import type { MasterSlugRedirect } from './masterSlugRedirects';
 
 function makeSignal(): { promise: Promise<void>; resolve: () => void } {
   let resolveFn: () => void = () => {};
@@ -92,6 +93,7 @@ type PreviousJobAliasAdmission = {
 };
 let previousJobAliasAdmission: PreviousJobAliasAdmission | undefined;
 let expiredRoutePrefixes: ReadonlyMap<string, string> | null = null;
+let masterSlugRedirects: ReadonlyMap<string, MasterSlugRedirect> | null = null;
 let expiredOffensiveAliases: ReadonlyMap<string, string> | null = null;
 let verifiedExpiredTermPaths: ReadonlySet<string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
@@ -376,6 +378,19 @@ export function setExpiredRoutePrefixes(prefixes: ReadonlyMap<string, string> | 
 
 export function getExpiredRoutePrefixes(): ReadonlyMap<string, string> | null {
   return expiredRoutePrefixes;
+}
+
+/**
+ * Master-slug addresses of active postings that the jobs SEO self-heal leaves
+ * unwritten (`shared/masterSlugRedirects`); the job-canon map publishes every
+ * one of them. `null` = not planned (fast lane, no jobs).
+ */
+export function setMasterSlugRedirects(redirects: ReadonlyMap<string, MasterSlugRedirect> | null): void {
+  masterSlugRedirects = redirects;
+}
+
+export function getMasterSlugRedirects(): ReadonlyMap<string, MasterSlugRedirect> | null {
+  return masterSlugRedirects;
 }
 
 /** Carry renderer ownership decisions into the same build's Worker plan. */

@@ -856,48 +856,37 @@ jobs:
 
           BUILD_LOCALE_FOR_LOG="${BUILD_LOCALE:-all}"
           BUILD_LOG="/tmp/build-${BUILD_LOCALE_FOR_LOG}.log"
-          # Same V8 flags as package.json build:ci, so every variant (and the
-          # build:ci fallback below) measures what production runs.
-          BUILD_NODE_OPTIONS='--max-old-space-size=14336 --expose-gc --max-semi-space-size=64'
+          # Every variant goes through the two-process build of production
+          # (scripts/ci/build-staged.mjs); the instruments below only add Node
+          # flags to it. A direct `vite build` keeps the ~6 GB Rollup graph
+          # alive under the SSG emitters: runs 51753898309, 51754516644 and
+          # 51754607193 ran out of heap that way, measuring nothing.
+          # A variant may already carry its own flags.
+          export BUILD_EXTRA_NODE_OPTIONS="${BUILD_EXTRA_NODE_OPTIONS:-}"
           # freeze_clock: every variant sees the same "now" (the run build id),
           # so wall-clock instants printed into pages cannot differ between
           # variants built hours apart and compare_variants stays a RAW
           # sha256 comparison, with nothing masked.
           if [ -n "${BENCH_FROZEN_CLOCK_MS:-}" ]; then
-            BUILD_NODE_OPTIONS="$BUILD_NODE_OPTIONS --import=${GITHUB_WORKSPACE}/scripts/ci/bench-frozen-clock.mjs"
+            BUILD_EXTRA_NODE_OPTIONS="$BUILD_EXTRA_NODE_OPTIONS --import=${GITHUB_WORKSPACE}/scripts/ci/bench-frozen-clock.mjs"
             echo "[frozen-clock] Date.now()=${BENCH_FROZEN_CLOCK_MS} ($(date -u -d "@$((BENCH_FROZEN_CLOCK_MS / 1000))" +%FT%TZ))"
           fi
           if [ "${CPU_PROFILE:-}" = '1' ]; then
             mkdir -p /tmp/cpuprof
             rm -f /tmp/cpuprof/*.cpuprofile
-            BUILD_NODE_OPTIONS="$BUILD_NODE_OPTIONS --cpu-prof --cpu-prof-dir=/tmp/cpuprof"
+            BUILD_EXTRA_NODE_OPTIONS="$BUILD_EXTRA_NODE_OPTIONS --cpu-prof --cpu-prof-interval=5000 --cpu-prof-dir=/tmp/cpuprof"
             echo "[cpu-profile] enabled dir=/tmp/cpuprof"
           fi
           if [ "${HEAP_PROFILE:-}" = '1' ]; then
             mkdir -p /tmp/heap-profile
             rm -f /tmp/heap-profile/*.heapprofile
-            BUILD_NODE_OPTIONS="$BUILD_NODE_OPTIONS --heap-prof --heap-prof-dir=/tmp/heap-profile"
+            BUILD_EXTRA_NODE_OPTIONS="$BUILD_EXTRA_NODE_OPTIONS --heap-prof --heap-prof-dir=/tmp/heap-profile"
             echo "[heap-profile] enabled dir=/tmp/heap-profile"
           fi
           if [ -n "${BUILD_STOP_AFTER:-}" ]; then
             echo "[build-stop-after] requested=${BUILD_STOP_AFTER} (skip post-build SPA asset verification)"
-            export NODE_OPTIONS="$BUILD_NODE_OPTIONS"
-            ./node_modules/.bin/vite build --minify esbuild 2>&1 | tee "$BUILD_LOG"
+            npm run build:ci:stage 2>&1 | tee "$BUILD_LOG"
             build_exit="${PIPESTATUS[0]}"
-          elif [ "${CPU_PROFILE:-}" = '1' ] || [ -n "${BENCH_FROZEN_CLOCK_MS:-}" ]; then
-            echo '[cpu-profile/freeze-clock] using direct Vite invocation so NODE_OPTIONS is not overwritten by build:ci'
-            export NODE_OPTIONS="$BUILD_NODE_OPTIONS"
-            set +e
-            ./node_modules/.bin/vite build --minify esbuild 2>&1 | tee "$BUILD_LOG"
-            build_exit="${PIPESTATUS[0]}"
-            set -e
-            if [ "$build_exit" -eq 0 ]; then
-              if ./node_modules/.bin/tsx scripts/verify-spa-entry-assets.mjs; then
-                :
-              else
-                build_exit="$?"
-              fi
-            fi
           else
             npm run build:ci 2>&1 | tee "$BUILD_LOG"
             build_exit="${PIPESTATUS[0]}"

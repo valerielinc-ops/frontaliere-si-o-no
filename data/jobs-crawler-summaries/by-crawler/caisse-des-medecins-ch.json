@@ -1,7 +1,7 @@
 {
   "key": "caisse-des-medecins-ch",
   "label": "Caisse des médecins",
-  "generatedAt": "2026-12-24T22:40:10.735Z",
+  "generatedAt": "2026-12-25T10:53:26.109Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -62,19 +62,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 29235,
-  "avgDurationMs": 29235,
+  "durationMs": 25375,
+  "avgDurationMs": 25375,
   "durationHistory": [
-    29235
+    25375
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "caisse-des-medecins-ch-3bc662d15643",
-      "slug": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins",
+      "slug": "servizio-di-assistenza-agente-scrivania-1-livello-m-f-100-cdd-10-mesi-caisse-des-medecins-thonex-ge",
       "company": "Caisse des médecins",
       "companyKey": "caisse-des-medecins-ch",
       "companyDomain": "caisse-des-medecins.ch",
@@ -84,7 +85,7 @@
       "url": "https://caisse-des-medecins.ch/job/agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:39:53.581Z",
+      "crawledAt": "2026-12-25T10:53:11.358Z",
       "addressLocality": "Thônex (GE)",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -100,26 +101,24 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://caisse-des-medecins.ch/job/agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois/",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-24T22:39:53.581Z",
       "salaryMin": 75500,
       "salaryMax": 130500,
       "salarySource": "estimated",
       "postalCode": "1226",
       "streetAddress": "Thônex (GE)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:39:53.581Z",
+      "validThrough": "2027-03-25T10:53:11.358Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:39:53.581Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -134,7 +133,7 @@
       "url": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T22:39:53.583Z",
+      "crawledAt": "2026-12-25T10:53:11.359Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -157,7 +156,7 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:39:53.583Z",
+      "validThrough": "2027-02-03T10:53:11.359Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -168,5 +167,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

@@ -1,15 +1,15 @@
 {
   "key": "medtronic",
   "label": "Medtronic",
-  "generatedAt": "2026-12-24T22:14:31.986Z",
+  "generatedAt": "2026-12-25T10:52:55.788Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
-  "lastFetchOutcome": "exhausted_retry",
+  "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "retryable-http-response",
+  "abortKind": "workday-rate-limit-cooldown",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb",
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5",
   "workdayRateLimit": {
     "tenant": "https://medtronic.wd1.myworkdayjobs.com/wday/cxs/medtronic/MedtronicCareers",
     "firstRateLimitedAt": "2026-12-22T11:03:46.821Z",
     "lastRateLimitedAt": "2026-12-24T22:14:31.990Z",
     "consecutiveRuns": 4,
     "nextAttemptAfter": "2026-12-26T22:14:31.990Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }

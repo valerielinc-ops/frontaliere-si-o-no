@@ -1,7 +1,7 @@
 {
   "key": "oerlikon",
   "label": "Oerlikon",
-  "generatedAt": "2026-12-24T21:14:05.719Z",
+  "generatedAt": "2026-12-25T09:14:23.792Z",
   "total": 9,
   "discovered": null,
   "parsed": 9,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 13286,
-  "avgDurationMs": 13286,
+  "durationMs": 13593,
+  "avgDurationMs": 13593,
   "durationHistory": [
-    13286
+    13593
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "oerlikon-a35dc5a2898f",
-      "slug": "sr-global-process-owner-controlling-and-fp-a-oerlikon-ch",
+      "slug": "senior-global-process-owner-controllo-e-fp-a-oerlikon-pfaffikon-sz",
       "company": "Oerlikon",
       "companyKey": "oerlikon",
       "companyDomain": "oerlikon.com",
@@ -35,7 +36,7 @@
       "url": "https://careers.oerlikon.com/job/Sr_-Global-Process-Owner-Controlling-and-FP&A/105619-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:13:55.398Z",
+      "crawledAt": "2026-12-25T09:14:12.990Z",
       "addressLocality": "Pfäffikon, SZ",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -52,26 +53,25 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://careers.oerlikon.com/job/Sr_-Global-Process-Owner-Controlling-and-FP&A/105619-en_US",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-24T21:13:55.398Z",
       "salaryMin": 167000,
       "salaryMax": 354000,
       "salarySource": "estimated",
       "streetAddress": "Pfäffikon, SZ",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:13:55.398Z",
+      "validThrough": "2027-03-25T09:14:12.990Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:13:55.398Z",
-      "_qualityScore": 82,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     },
     {
       "id": "oerlikon-543e7e2fa77a",
-      "slug": "sr-global-process-owner-finance-accounting-tax-operations-oerlikon-ch",
+      "slug": "sr-global-process-owner-finanza-accounting-tax-operations-oerlikon-pfaffikon-sz",
       "company": "Oerlikon",
       "companyKey": "oerlikon",
       "companyDomain": "oerlikon.com",
@@ -81,7 +81,7 @@
       "url": "https://careers.oerlikon.com/job/Sr_-Global-Process-Owner-Finance-Accounting-&-Tax-Operations/105618-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:13:55.002Z",
+      "crawledAt": "2026-12-25T09:14:12.580Z",
       "addressLocality": "Pfäffikon, SZ",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -98,25 +98,23 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://careers.oerlikon.com/job/Sr_-Global-Process-Owner-Finance-Accounting-&-Tax-Operations/105618-en_US",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-24T21:13:55.002Z",
       "salaryMin": 96000,
       "salaryMax": 143500,
       "salarySource": "estimated",
       "streetAddress": "Pfäffikon, SZ",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:13:55.002Z",
+      "validThrough": "2027-03-25T09:14:12.580Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:13:55.002Z",
-      "_qualityScore": 89,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -131,7 +129,7 @@
       "url": "https://careers.oerlikon.com/job/Marketing-&-Communications-Coordinator/104785-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:13:54.622Z",
+      "crawledAt": "2026-12-25T09:14:12.218Z",
       "addressLocality": "München, DEU",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -153,7 +151,7 @@
       "salarySource": "estimated",
       "streetAddress": "München, DEU",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:13:54.622Z",
+      "validThrough": "2027-03-25T09:14:12.218Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -175,7 +173,7 @@
       "url": "https://careers.oerlikon.com/job/Compliance-and-Audit-Specialist/105595-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T21:13:54.206Z",
+      "crawledAt": "2026-12-25T09:14:11.812Z",
       "addressLocality": "Mendrisio, TI",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -198,7 +196,7 @@
       "salarySource": "estimated",
       "streetAddress": "Mendrisio, TI",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:13:54.206Z",
+      "validThrough": "2027-03-24T09:14:11.812Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -220,7 +218,7 @@
       "url": "https://careers.oerlikon.com/job/Automatiker-%28gn%29-im-Anlagenbau/103438-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:13:53.814Z",
+      "crawledAt": "2026-12-25T09:14:11.435Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -243,7 +241,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:13:53.814Z",
+      "validThrough": "2027-01-24T09:14:11.435Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -265,7 +263,7 @@
       "url": "https://careers.oerlikon.com/job/Inbetriebnahme-%28gn%29-Engineer/104462-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:13:53.420Z",
+      "crawledAt": "2026-12-25T09:14:11.049Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -288,7 +286,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:13:53.420Z",
+      "validThrough": "2027-01-24T09:14:11.049Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -310,7 +308,7 @@
       "url": "https://careers.oerlikon.com/job/Techniker-%28gn%29-Pr%C3%BCffeld/104518-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:13:53.025Z",
+      "crawledAt": "2026-12-25T09:14:10.674Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -333,7 +331,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T21:13:53.025Z",
+      "validThrough": "2027-01-24T09:14:10.674Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -355,7 +353,7 @@
       "url": "https://careers.oerlikon.com/job/Servicetechniker-%28gn%29/104661-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:13:52.634Z",
+      "crawledAt": "2026-12-25T09:14:10.278Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -378,7 +376,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:13:52.634Z",
+      "validThrough": "2027-02-09T09:14:10.278Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -400,7 +398,7 @@
       "url": "https://careers.oerlikon.com/job/Project-Manager-%28gn%29/104915-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:13:52.240Z",
+      "crawledAt": "2026-12-25T09:14:09.875Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -423,7 +421,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:13:52.240Z",
+      "validThrough": "2027-02-23T09:14:09.875Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -434,5 +432,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

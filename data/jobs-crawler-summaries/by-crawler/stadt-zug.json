@@ -1,7 +1,7 @@
 {
   "key": "stadt-zug",
   "label": "Stadt Zug",
-  "generatedAt": "2026-12-24T21:20:40.635Z",
+  "generatedAt": "2026-12-25T09:49:01.258Z",
   "total": 11,
   "discovered": 11,
   "parsed": 11,
@@ -17,16 +17,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 11,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 27660,
-  "avgDurationMs": 27660,
+  "unchangedCount": 11,
+  "durationMs": 28030,
+  "avgDurationMs": 28030,
   "durationHistory": [
-    27660
+    28030
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "stadt-zug-3ad1a20fc568445c9b6aea9abdfbf775",
       "externalId": "3ad1a20fc568445c9b6aea9abdfbf775",
@@ -37,7 +39,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:30.648Z",
+      "crawledAt": "2026-12-25T09:48:50.843Z",
       "title": "Sachbearbeiter/in Feuerwehramt",
       "needsRetranslation": false,
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/Sachbearbeiter-in-Feuerwehramt",
@@ -68,7 +70,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:30.648Z",
+      "validThrough": "2027-03-24T09:48:50.843Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -88,7 +90,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:29.113Z",
+      "crawledAt": "2026-12-25T09:48:49.343Z",
       "title": "Sachbearbeiter/in Werkhof",
       "needsRetranslation": false,
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/Sachbearbeiter-in-Werkhof",
@@ -119,7 +121,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:29.113Z",
+      "validThrough": "2027-03-24T09:48:49.343Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -139,7 +141,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:27.618Z",
+      "crawledAt": "2026-12-25T09:48:47.881Z",
       "title": "Badmeister/in",
       "needsRetranslation": false,
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/Badmeister-in",
@@ -170,7 +172,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:27.618Z",
+      "validThrough": "2027-03-24T09:48:47.881Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -190,7 +192,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:26.101Z",
+      "crawledAt": "2026-12-25T09:48:46.371Z",
       "title": "Praktikantin/Praktikant Schulsozialarbeit",
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/inaktive-inserate/Praktikant-in-Schulsozialarbeit",
       "applyUrl": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/inaktive-inserate/Praktikant-in-Schulsozialarbeit",
@@ -220,7 +222,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:26.101Z",
+      "validThrough": "2027-03-24T09:48:46.371Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -240,7 +242,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:24.640Z",
+      "crawledAt": "2026-12-25T09:48:44.842Z",
       "title": "Prorektor/in Sonderpädagogik",
       "needsRetranslation": false,
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/Prorektor-in-Sonderpaedagogik",
@@ -271,7 +273,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:24.640Z",
+      "validThrough": "2027-03-24T09:48:44.842Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -291,7 +293,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:23.163Z",
+      "crawledAt": "2026-12-25T09:48:43.335Z",
       "title": "Praktikant/in der Wirtschaftsmittelschule",
       "needsRetranslation": false,
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/Praktikant-in-der-Wirtschaftsmittelschule",
@@ -322,7 +324,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:23.163Z",
+      "validThrough": "2027-03-24T09:48:43.335Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -342,7 +344,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:21.603Z",
+      "crawledAt": "2026-12-25T09:48:41.870Z",
       "title": "Bibliotheksmitarbeiter/in",
       "needsRetranslation": true,
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/inaktive-inserate/Bibliotheksmitarbeiter-in",
@@ -373,7 +375,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:21.603Z",
+      "validThrough": "2027-03-24T09:48:41.870Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -393,7 +395,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:20.098Z",
+      "crawledAt": "2026-12-25T09:48:40.363Z",
       "title": "Chefbadmeister/in Strandbad Zug",
       "needsRetranslation": false,
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/ChefbadmeisterIn-Strandbad-Zug",
@@ -424,7 +426,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:20.098Z",
+      "validThrough": "2027-03-24T09:48:40.363Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -444,7 +446,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:18.634Z",
+      "crawledAt": "2026-12-25T09:48:38.840Z",
       "title": "Praktikantinnen/Praktikanten für die Kinderbetreuung",
       "needsRetranslation": false,
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/praktikantinnen-praktikanten-fuer-die-kinderbetreuung",
@@ -475,7 +477,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:18.634Z",
+      "validThrough": "2027-03-24T09:48:38.840Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -495,7 +497,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:17.157Z",
+      "crawledAt": "2026-12-25T09:48:37.357Z",
       "title": "Praktikant/in Eventmanagement Musikschule Zug",
       "needsRetranslation": false,
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/Praktikant-in-Eventmanagement-Musikschule-Zug",
@@ -526,7 +528,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:17.157Z",
+      "validThrough": "2027-03-24T09:48:37.357Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -546,7 +548,7 @@
       "companyDomain": "stadtzug.ch",
       "source": "Stadt Zug (stadtzug.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T21:20:15.745Z",
+      "crawledAt": "2026-12-25T09:48:35.989Z",
       "title": "Projektleiter/in Tiefbau und Abfallwirtschaft",
       "url": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/Projektleiter-in-Tiefbau-und-Abfallwirtschaft",
       "applyUrl": "https://stadtzug.ch/de/ueber-die-stadt-zug/arbeiten/offene-stellen/Projektleiter-in-Tiefbau-und-Abfallwirtschaft",
@@ -576,7 +578,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:20:15.745Z",
+      "validThrough": "2027-03-24T09:48:35.989Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -587,7 +589,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

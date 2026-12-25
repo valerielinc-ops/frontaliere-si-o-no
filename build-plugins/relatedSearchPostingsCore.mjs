@@ -8,13 +8,10 @@
  * Two index strategies, same output:
  *   - dense  (default): index EVERY 2- and 3-gram of every haystack, then look
  *     up the grams of each requested token. This is the historical behaviour.
- *   - sparse (RELATED_SEARCH_POSTINGS_SPARSE=1): index ONLY the grams a
- *     requested token can ever look up. `candidateJobsForToken` reads just
- *     numeric keys for only the width-2/3 grams a requested token can read.
- *     A gram's posting list only depends on which haystacks contain it, so
- *     restricting the index to queried grams leaves every result unchanged.
- *     Numeric keys also avoid a short-lived substring allocation for every
- *     haystack position.
+ *   - sparse (RELATED_SEARCH_POSTINGS_SPARSE=1): list the distinct words of the
+ *     corpus with the jobs of each, index only the word grams a requested token
+ *     can read, and unite the job lists of the words that contain the token.
+ *     Numeric gram keys avoid a short-lived substring per position.
  *
  * @module relatedSearchPostingsCore
  */
@@ -183,10 +180,9 @@ function buildDenseGramIndex(haystacks) {
 }
 
 /**
- * Same lists as the dense index for every wanted gram; unwanted grams absent.
- * Job indexes are pushed in ascending order exactly once per (gram, job), as
- * in the dense build.
- * @param {string[]} haystacks
+ * For every wanted gram, the indexes of the texts that contain it; unwanted
+ * grams absent. Indexes are pushed in ascending order, once per (gram, text).
+ * @param {string[]} haystacks the texts to index (the sparse path passes words)
  * @param {{ wanted2: Set<number>, wanted3: Set<number> }} wanted
  * @returns {{ grams2: Map<number, number[]>, grams3: Map<number, number[]> }}
  */
@@ -227,6 +223,68 @@ function buildSparseGramIndex(haystacks, wanted) {
   return { grams2, grams3 };
 }
 
+/**
+ * The distinct words of the haystacks (maximal ASCII alphanumeric runs) and,
+ * for each, the jobs that contain it, ascending.
+ *
+ * For a token of two or more alphanumeric characters, a haystack includes it
+ * exactly when one of its words does. Any other token has no gram, hence no
+ * candidates, on the dense path too.
+ * Searching short distinct words instead of 35k haystacks of ~2,400 characters is
+ * what makes a token cheap: the haystack scan was 48.6 s of the 57 s of the en
+ * pre-pass in run 51710809723.
+ * @param {string[]} haystacks
+ * @returns {{ words: string[], jobsByWord: number[][] }}
+ */
+function buildVocabulary(haystacks) {
+  /** @type {Map<string, number>} */
+  const wordIndex = new Map();
+  /** @type {string[]} */
+  const words = [];
+  /** @type {number[][]} */
+  const jobsByWord = [];
+  const wordPattern = /[a-z0-9]{2,}/g;
+  for (let jobIdx = 0; jobIdx < haystacks.length; jobIdx++) {
+    for (const word of haystacks[jobIdx].match(wordPattern) ?? []) {
+      const known = wordIndex.get(word);
+      if (known === undefined) {
+        wordIndex.set(word, words.length);
+        words.push(word);
+        jobsByWord.push([jobIdx]);
+        continue;
+      }
+      const list = jobsByWord[known];
+      if (list[list.length - 1] !== jobIdx) list.push(jobIdx);
+    }
+  }
+  return { words, jobsByWord };
+}
+
+/**
+ * Union of the job lists of `wordIdxs`, ascending and without duplicates.
+ * `marks` is an all-zero scratch array with one slot per job, left all zero.
+ * @param {number[]} wordIdxs
+ * @param {number[][]} jobsByWord
+ * @param {Uint8Array} marks
+ * @returns {number[]}
+ */
+function unionOfJobs(wordIdxs, jobsByWord, marks) {
+  if (wordIdxs.length === 0) return [];
+  if (wordIdxs.length === 1) return jobsByWord[wordIdxs[0]].slice();
+  let from = marks.length;
+  let to = -1;
+  for (const wordIdx of wordIdxs) {
+    const list = jobsByWord[wordIdx];
+    for (const jobIdx of list) marks[jobIdx] = 1;
+    from = Math.min(from, list[0]);
+    to = Math.max(to, list[list.length - 1]);
+  }
+  const out = [];
+  for (let jobIdx = from; jobIdx <= to; jobIdx++) if (marks[jobIdx] === 1) out.push(jobIdx);
+  marks.fill(0, from, to + 1);
+  return out;
+}
+
 /** @param {number[]} sorted @param {number} value */
 function sortedHas(sorted, value) {
   let lo = 0;
@@ -242,11 +300,10 @@ function sortedHas(sorted, value) {
 }
 
 /**
- * Candidates = jobs containing EVERY 3-gram of the token (the dense path uses
- * only the rarest one). Any job whose haystack contains the token contains all
- * its 3-grams, so this is still a superset of the true matches, in the same
- * ascending order; the `includes` filter that follows therefore returns the
- * identical list while running on far fewer haystacks.
+ * Candidates = texts containing EVERY 3-gram of the token (the dense path uses
+ * only the rarest one). Any text that contains the token contains all its
+ * 3-grams, so this is a superset of the true matches, in ascending order; the
+ * `includes` filter that follows removes the others.
  * @param {string} token
  * @param {{ grams2: Map<number, number[]>, grams3: Map<number, number[]> }} grams
  * @returns {number[]}
@@ -299,8 +356,10 @@ export function computeTokenPostings({ jobs, locale, tokens, sparse = false, tim
     t = now;
   }
 
-  const sparseGrams = sparse
-    ? buildSparseGramIndex(haystacks, wantedGramsForTokens(tokens))
+  // Sparse: the grams index the vocabulary, not the haystacks.
+  const vocabulary = sparse ? buildVocabulary(haystacks) : null;
+  const wordGrams = vocabulary
+    ? buildSparseGramIndex(vocabulary.words, wantedGramsForTokens(tokens))
     : null;
   const denseGrams = sparse ? null : buildDenseGramIndex(haystacks);
   if (timings) {
@@ -333,13 +392,17 @@ export function computeTokenPostings({ jobs, locale, tokens, sparse = false, tim
 
   /** @type {Array<{ token: string, list: number[] }>} */
   const entries = new Array(tokens.length);
+  const marks = new Uint8Array(vocabulary ? jobs.length : 0);
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i];
-    const candidates = sparse
-      ? (sparseGrams ? intersectedCandidatesForToken(token, sparseGrams) : [])
-      : candidateJobsForToken(token);
+    if (vocabulary && wordGrams) {
+      const wordIdxs = intersectedCandidatesForToken(token, wordGrams)
+        .filter((wordIdx) => vocabulary.words[wordIdx].includes(token));
+      entries[i] = { token, list: unionOfJobs(wordIdxs, vocabulary.jobsByWord, marks) };
+      continue;
+    }
     const list = [];
-    for (const idx of candidates) {
+    for (const idx of candidateJobsForToken(token)) {
       if (haystacks[idx].includes(token)) list.push(idx);
     }
     entries[i] = { token, list };

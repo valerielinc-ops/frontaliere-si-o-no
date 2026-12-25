@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "kind": "article",
+  "slotDay": "2026-12-24",
+  "builtAt": "2026-12-25T09:40:09.326Z",
+  "script": {
+    "version": 1,
+    "id": "article-2026-12-24",
+    "kind": "article",
+    "day": "2026-12-24",
+    "sourceUrl": "https://frontaliereticino.ch/articoli-svizzera/aufenthaltsbewilligung-b-quellensteuer/",
+    "sourceLabel": "frontaliereticino.ch · Aufenthaltsbewilligung B e Quellensteuer 2026: tutto…",
+    "scenes": [
+      {
+        "type": "hook",
+        "show": {
+          "kicker": "PERMESSO B E TASSE 2026",
+          "title": "La tassazione 2026 cambia per chi ha il permesso B?"
+        },
+        "say": "La tassazione 2026 cambia per chi ha il permesso B?"
+      },
+      {
+        "type": "number",
+        "say": "Nel 2026 le aliquote della Quellensteuer variano per reddito e cantone. A Zurigo l'aliquota può arrivare al 13,2 per cento.",
+        "show": {
+          "label": "Aliquote a Zurigo",
+          "value": 13.2,
+          "unit": "%",
+          "note": "Fino al 13,2% sul reddito"
+        }
+      },
+      {
+        "type": "percent",
+        "say": "Il cantone di Zug offre aliquote minime basse. Partono dal 3,5 per cento.",
+        "show": {
+          "value": 3.5,
+          "label": "Aliquota minima a Zug",
+          "restLabel": "Confronto tra cantoni"
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Verifica le aliquote nel tuo cantone. Confrontale con altri cantoni. Usa calcolatori online per stimare.",
+        "show": {
+          "title": "Checklist operativa",
+          "items": [
+            "Verifica aliquote cantonali",
+            "Confronta con altri cantoni",
+            "Usa calcolatori online"
+          ]
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Salva questo video. Ti aiuta a gestire meglio la tua busta paga nel 2026.",
+        "show": {
+          "text": "Salva per gestire la tua busta paga"
+        }
+      },
+      {
+        "type": "document",
+        "say": "Consulta un esperto fiscale se hai redditi complessi. Valuta beni immobili in più cantoni.",
+        "show": {
+          "title": "Consulenza fiscale",
+          "lines": [
+            "Valuta impatto su busta paga",
+            "Gestisci redditi complessi"
+          ],
+          "stamp": "2026"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve: il permesso B subisce variazioni fiscali. Controlla il tuo cantone e calcola l'imposta. Usa i tool online per prevedere la tua tassazione alla fonte nel 2026.",
+        "show": {
+          "title": "In breve",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Permesso B e imposta alla fonte"
+            },
+            {
+              "badge": "2",
+              "text": "Aliquote variabili per cantone"
+            },
+            {
+              "badge": "3",
+              "text": "Usa calcolatori online"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a un collega. L'articolo completo è sul sito, link in bio.",
+        "show": {
+          "question": "Mandalo a un collega?",
+          "cta": "Articolo completo: link in bio"
+        }
+      }
+    ],
+    "summary": "Novità sulla tassazione alla fonte 2026 per i titolari di permesso B in Svizzera: aliquote, confronti cantonali e checklist operativa.",
+    "searchKeyword": "La tassazione 2026 cambia per chi ha il permesso B?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "confronto-it-ch",
+    "hashtags": [
+      "#frontalieri",
+      "#svizzera",
+      "#tasse"
+    ]
+  },
+  "ledgerItems": [
+    {
+      "id": "aufenthaltsbewilligung-b-quellensteuer",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/aufenthaltsbewilligung-b-quellensteuer/",
+      "views": 7
+    }
+  ],
+  "lines": [],
+  "video": {
+    "bytes": 11701320,
+    "sha256": "93bc3bd41f3d88a43a3468cd95cdee483837a562461c61491159714f821b9b23",
+    "durationMs": 54166,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "money",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "La tassazione 2026 cambia per chi ha il permesso B?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "confronto-it-ch",
+    "theme": "attuale",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "meaning": {
+    "calls": 14,
+    "claims": [
+      {
+        "n": 1,
+        "scene": 1,
+        "channel": "card",
+        "text": "La tassazione 2026 cambia per chi ha il permesso B?",
+        "verdetto": "sostenuta",
+        "citazione": "Novità fiscali potrebbero impattare la tua busta paga dal 2026, con possibili cambiamenti nelle aliquote e nella gestione della Quellensteuer.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 2,
+        "scene": 2,
+        "channel": "voce",
+        "text": "Nel 2026 le aliquote della Quellensteuer variano per reddito e cantone.",
+        "verdetto": "sostenuta",
+        "citazione": "La Quellensteuer è l'imposta alla fonte applicata a questi lavoratori, con aliquote che variano in base al cantone e al reddito.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 3,
+        "scene": 2,
+        "channel": "voce",
+        "text": "A Zurigo l'aliquota può arrivare al 13,2 per cento.",
+        "verdetto": "sostenuta",
+        "citazione": "nel Cantone di Zurigo, le aliquote della Quellensteuer possono variare dal 4% al 13,2% in base al reddito annuo.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 4,
+        "scene": 2,
+        "channel": "card",
+        "text": "Aliquote a Zurigo: 13.2 % (Fino al 13,2% sul reddito)",
+        "verdetto": "sostenuta",
+        "citazione": "nel Cantone di Zurigo, le aliquote della Quellensteuer possono variare dal 4% al 13,2% in base al reddito annuo.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 5,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Il cantone di Zug offre aliquote minime basse.",
+        "verdetto": "sostenuta",
+        "citazione": "il cantone di Zug offre aliquote più basse rispetto a Ginevra, con un'aliquota minima del 3,5% contro il 6,5%.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 6,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Partono dal 3,5 per cento.",
+        "verdetto": "sostenuta",
+        "citazione": "il cantone di Zug offre aliquote più basse rispetto a Ginevra, con un'aliquota minima del 3,5% contro il 6,5%.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 7,
+        "scene": 3,
+        "channel": "card",
+        "text": "3.5 per cento — Aliquota minima a Zug (il resto: Confronto tra cantoni)",
+        "verdetto": "sostenuta",
+        "citazione": "il cantone di Zug offre aliquote più basse rispetto a Ginevra, con un'aliquota minima del 3,5% contro il 6,5%.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 8,
+        "scene": 4,
+        "channel": "voce",
+        "text": "Verifica le aliquote nel tuo cantone.",
+        "verdetto": "sostenuta",
+        "citazione": "Verifica le aliquote della Quellensteuer applicate nel tuo cantone di residenza.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 9,
+        "scene": 4,
+        "channel": "voce",
+        "text": "Confrontale con altri cantoni.",
+        "verdetto": "sostenuta",
+        "citazione": "Confronta le aliquote con quelle degli altri cantoni.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 10,
+        "scene": 4,
+        "channel": "voce",
+        "text": "Usa calcolatori online per stimare.",
+        "verdetto": "sostenuta",
+        "citazione": "Utilizza strumenti di calcolo online per prevedere la tua tassazione nel 2026.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 11,
+        "scene": 4,
+        "channel": "card",
+        "text": "Verifica aliquote cantonali",
+        "verdetto": "sostenuta",
+        "citazione": "Verifica le aliquote della Quellensteuer applicate nel tuo cantone di residenza.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 12,
+        "scene": 4,
+        "channel": "card",
+        "text": "Confronta con altri cantoni",
+        "verdetto": "sostenuta",
+        "citazione": "Confronta le aliquote con quelle degli altri cantoni.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 13,
+        "scene": 4,
+        "channel": "card",
+        "text": "Usa calcolatori online",
+        "verdetto": "sostenuta",
+        "citazione": "Utilizza strumenti di calcolo online per prevedere la tua tassazione nel 2026.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 14,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Consulta un esperto fiscale se hai redditi complessi.",
+        "verdetto": "sostenuta",
+        "citazione": "Consulta un professionista fiscale se necessario: specialmente se hai redditi complessi o possiedi beni immobili in più cantoni.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 15,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Valuta beni immobili in più cantoni.",
+        "verdetto": "sostenuta",
+        "citazione": "Consulta un professionista fiscale se necessario: specialmente se hai redditi complessi o possiedi beni immobili in più cantoni.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 16,
+        "scene": 6,
+        "channel": "card",
+        "text": "Consulenza fiscale: Valuta impatto su busta paga Gestisci redditi complessi",
+        "verdetto": "sostenuta",
+        "citazione": "Consulta un professionista fiscale se necessario: specialmente se hai redditi complessi o possiedi beni immobili in più cantoni.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 17,
+        "scene": 7,
+        "channel": "voce",
+        "text": "In breve: il permesso B subisce variazioni fiscali.",
+        "verdetto": "sostenuta",
+        "citazione": "Novità fiscali potrebbero impattare la tua busta paga dal 2026, con possibili cambiamenti nelle aliquote e nella gestione della Quellensteuer.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 18,
+        "scene": 7,
+        "channel": "voce",
+        "text": "Controlla il tuo cantone e calcola l'imposta.",
+        "verdetto": "sostenuta",
+        "citazione": "Verifica le aliquote della Quellensteuer applicate nel tuo cantone di residenza.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 19,
+        "scene": 7,
+        "channel": "voce",
+        "text": "Usa i tool online per prevedere la tua tassazione alla fonte nel 2026.",
+        "verdetto": "sostenuta",
+        "citazione": "Utilizza strumenti di calcolo online per prevedere la tua tassazione nel 2026.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 20,
+        "scene": 7,
+        "channel": "card",
+        "text": "1: Permesso B e imposta alla fonte",
+        "verdetto": "sostenuta",
+        "citazione": "La Quellensteuer è l'imposta alla fonte applicata a questi lavoratori, con aliquote che variano in base al cantone e al reddito.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 21,
+        "scene": 7,
+        "channel": "card",
+        "text": "2: Aliquote variabili per cantone",
+        "verdetto": "sostenuta",
+        "citazione": "La tassazione alla fonte per i titolari di B-Bewilligung può variare significativamente da un cantone all'altro.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 22,
+        "scene": 7,
+        "channel": "card",
+        "text": "3: Usa calcolatori online",
+        "verdetto": "sostenuta",
+        "citazione": "Utilizza strumenti di calcolo online per prevedere la tua tassazione nel 2026.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      }
+    ],
+    "hooks": [
+      {
+        "g": 0,
+        "text": "La tassazione 2026 cambia per chi ha il permesso B?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Novità fiscali potrebbero impattare la tua busta paga dal 2026, con possibili cambiamenti nelle aliquote e nella gestione della Quellensteuer.",
+        "concretezza": 2,
+        "posta": 3,
+        "sorpresa": 1,
+        "punti": 6
+      },
+      {
+        "g": 1,
+        "text": "È vero che la tassa alla fonte è uguale ovunque?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "La tassazione alla fonte per i titolari di B-Bewilligung può variare significativamente da un cantone all'altro.",
+        "concretezza": 1,
+        "posta": 2,
+        "sorpresa": 2,
+        "punti": 5
+      },
+      {
+        "g": 2,
+        "text": "Quanto paghi di imposta alla fonte con il permesso B?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "nel Cantone di Zurigo, le aliquote della Quellensteuer possono variare dal 4% al 13,2% in base al reddito annuo.",
+        "concretezza": 3,
+        "posta": 3,
+        "sorpresa": 1,
+        "punti": 7
+      }
+    ],
+    "hookChoice": {
+      "writer": 0,
+      "final": 0,
+      "swapped": false
+    },
+    "freshness": {
+      "verdetto": "attuale",
+      "motivo": "L'articolo tratta di regole e previsioni fiscali valide per l'anno 2026, che è l'anno corrente.",
+      "citazione": "Novità fiscali potrebbero impattare la tua busta paga dal 2026"
+    },
+    "modelCalls": 14
+  },
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-24.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-24-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-24.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-24-0.jpg"
+    }
+  }
+}

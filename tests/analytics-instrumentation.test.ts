@@ -146,7 +146,7 @@ describe('analytics.ts — app_error message truncation vs GA4 100-char cap (#45
     // spurious backlog issue (#5061).
     const exceptionBlock = analyticsSrc.match(/const classifiableMessage[\s\S]*?log\('exception',[\s\S]*?\}\);/);
     expect(exceptionBlock).not.toBeNull();
-    expect(exceptionBlock![0]).toMatch(/description:\s*truncate\(`\[\$\{type\}\]\s*\$\{classifiableMessage\}`/);
+    expect(exceptionBlock![0]).toMatch(/description:\s*truncate\(`\[\$\{type\}\]\s*\$\{loopPoint\}\$\{classifiableMessage\}`/);
     expect(exceptionBlock![0]).not.toMatch(/description:\s*truncate\(`\[\$\{type\}\]\s*\$\{decodedMessage\}`/);
   });
 });

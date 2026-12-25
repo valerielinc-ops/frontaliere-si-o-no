@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zurich-insurance-sede-ticino",
-  "assembledAt": "2026-12-24T23:01:04.627Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-25T10:58:26.123Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1381007557",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "specialista-in-sinistri-uvg-e-ktg-nelle-richieste-di-sinistro-dei-dipendenti-de-fr-it-m-f-d-zurich-insurance-1381007557",
         "en": "damage-specialist-uvg-and-ktg-in-employee-damage-de-fr-it-m-f-d-zurich-insurance-zurich-1381007557",
-        "de": "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede",
+        "de": "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich-1381007557",
         "fr": "specialiste-des-dommages-uvg-et-ktg-en-dommages-aux-employes-de-fr-it-h-f-d-zurich-insurance-zurich-1381007557"
       },
       "company": "Zurich Insurance",
@@ -35,7 +35,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-UVG-und-KTG-im-Mitarbeiterschaden-DEFRIT-%28mwd%29/1381007557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-24",
       "postedDate": "2026-12-24",
       "postingDateSource": "reported",
@@ -71,7 +71,8 @@
           "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich-1381007557"
         ],
         "de": [
-          "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich"
+          "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich",
+          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede"
         ],
         "fr": [
           "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich",
@@ -95,7 +96,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T23:00:53.937Z",
+      "validThrough": "2027-03-24T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -104,7 +105,7 @@
       "slugByLocale": {
         "it": "gestione-delle-fondazioni-collettive-m-f-d-zurich-insurance-zurich-1380963857",
         "en": "management-of-the-m-f-d-collective-foundations-zurich-insurance-zurich-1380963857",
-        "de": "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "de": "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-zurich-1380963857",
         "fr": "gestion-des-fondations-collectives-h-f-d-zurich-insurance-zurich-1380963857"
       },
       "company": "Zurich Insurance",
@@ -130,7 +131,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Gesch%C3%A4ftsf%C3%BChrung-der-Sammelstiftungen-%28mwd%29/1380963857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-23",
       "postedDate": "2026-12-23",
       "postingDateSource": "reported",
@@ -164,7 +165,7 @@
           "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-zurich-1380963857"
         ],
         "de": [
-          "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-zurich-1380963857"
+          "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-sede-ticino-zurich"
         ],
         "fr": [
           "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-sede-ticino-zurich",
@@ -187,7 +188,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T23:00:53.937Z",
+      "validThrough": "2027-03-23T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +223,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Contact-Center-Solution-Specialist-%28mwd%29/1380796457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
@@ -272,7 +273,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:00:53.937Z",
+      "validThrough": "2027-03-22T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -307,7 +308,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Business-Innovation-Manager-%28mwd%29/1380794757/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
@@ -356,7 +357,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:00:53.937Z",
+      "validThrough": "2027-03-22T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -391,7 +392,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Working-student-Data-Science-&-AI-%2860-80%29-12-months/1380709257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
@@ -441,7 +442,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:00:53.937Z",
+      "validThrough": "2027-03-21T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -476,7 +477,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-BVG-Mahnwesen-DEITFR-%28mwd%29/1380557257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
@@ -526,7 +527,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:00:53.937Z",
+      "validThrough": "2027-03-18T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -561,7 +562,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Project-Management-Officer-DILI-%28mwd%29/1380575457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
@@ -611,7 +612,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:00:53.937Z",
+      "validThrough": "2027-03-18T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -646,7 +647,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Working-Student-Finance-Transformation-%2880-100%29-12-months/1374028457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-17",
       "postedDate": "2026-12-17",
       "postingDateSource": "reported",
@@ -690,7 +691,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:00:53.937Z",
+      "validThrough": "2027-03-17T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -725,7 +726,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-MF-Auslandschaden-%28mwd%29/1379628357/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-09",
       "postedDate": "2026-12-09",
       "postingDateSource": "reported",
@@ -769,7 +770,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:00:53.937Z",
+      "validThrough": "2027-03-09T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -804,7 +805,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-Sach-und-Haft-%28mwd%29/1379041557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-12-02",
       "postedDate": "2026-12-02",
       "postingDateSource": "reported",
@@ -848,7 +849,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:00:53.937Z",
+      "validThrough": "2027-03-02T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -883,7 +884,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Junior-Regressspezialist-DEIT-%28mwd%29/1378804057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-11-30",
       "postedDate": "2026-11-30",
       "postingDateSource": "reported",
@@ -927,7 +928,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:00:53.937Z",
+      "validThrough": "2027-02-28T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -962,7 +963,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Sachbearbeiter-Schaden-Assistance-FR-%28mwd%29/1378497257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-11-25",
       "postedDate": "2026-11-25",
       "postingDateSource": "reported",
@@ -981,9 +982,10 @@
       "featured": false,
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "previousSlugs": [
-        "sachbearbeiter-schaden-assistance-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "sachbearbeiter-schaden-assistance-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "sachbearbeiter-schaden-assistance-m-w-d-zurich-insurance-zurich-1378497257"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1009,7 +1011,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:00:53.937Z",
+      "validThrough": "2027-02-23T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1044,7 +1046,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-BVG-Sachbearbeiter-Versichertenverwaltung-FR-%28mwd%29/1375453757/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-11-19",
       "postedDate": "2026-11-19",
       "postingDateSource": "reported",
@@ -1063,9 +1065,10 @@
       "featured": false,
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "previousSlugs": [
-        "bvg-sachbearbeiter-versichertenverwaltung-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "bvg-sachbearbeiter-versichertenverwaltung-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "bvg-personale-amministrazione-assicurazione-m-f-d-zurich-insurance-zurich-1375453757"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1097,7 +1100,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:00:53.937Z",
+      "validThrough": "2027-02-17T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1132,7 +1135,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Treasurer-EME-and-Life-%28100%29/1377395657/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-11-12",
       "postedDate": "2026-11-12",
       "postingDateSource": "reported",
@@ -1182,7 +1185,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:00:53.937Z",
+      "validThrough": "2027-02-10T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1217,7 +1220,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-Kundenteam-KTG-%28mwd%29/1377269857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-11-11",
       "postedDate": "2026-11-11",
       "postingDateSource": "reported",
@@ -1275,7 +1278,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:00:53.937Z",
+      "validThrough": "2027-02-09T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1310,7 +1313,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-Kundenteam-UVG-%28mwd%29/1376454257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-11-02",
       "postedDate": "2026-11-02",
       "postingDateSource": "reported",
@@ -1360,7 +1363,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:00:53.937Z",
+      "validThrough": "2027-01-31T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1395,7 +1398,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Werkstudent-Schaden-SOS-&-Assistance-%28mwd%29%2C-befristet-f%C3%BCr-mind_-1-Jahr/1376447957/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-11-02",
       "postedDate": "2026-11-02",
       "postingDateSource": "reported",
@@ -1447,7 +1450,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:00:53.937Z",
+      "validThrough": "2027-01-31T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1482,7 +1485,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Kriens-Spezialist-Kundenteam-KTG-%28mwd%29/826021702/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-11-01",
       "postedDate": "2026-11-01",
       "postingDateSource": "reported",
@@ -1537,7 +1540,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:00:53.937Z",
+      "validThrough": "2027-01-30T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1572,7 +1575,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Versicherungsexperte-KMU-%28mwd%29-80-100/1375790557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-10-26",
       "postedDate": "2026-10-26",
       "postingDateSource": "reported",
@@ -1624,7 +1627,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T23:00:53.937Z",
+      "validThrough": "2027-01-24T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1659,7 +1662,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-VIP-Kundenbetreuer-im-Direct-Sales-DEFR-%28mwd%29/1374699257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-10-13",
       "postedDate": "2026-10-13",
       "postingDateSource": "reported",
@@ -1705,7 +1708,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:00:53.937Z",
+      "validThrough": "2027-01-24T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1740,7 +1743,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-SOS-First-Level-IT-FR-%28mwd%29/1374166557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-10-07",
       "postedDate": "2026-10-07",
       "postingDateSource": "reported",
@@ -1792,7 +1795,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:00:53.937Z",
+      "validThrough": "2027-01-24T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1827,7 +1830,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Organisations-und-Sprachtalent-im-Schaden-SOS-247-%28mwd%29/1373613557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-09-30",
       "postedDate": "2026-09-30",
       "postingDateSource": "reported",
@@ -1874,7 +1877,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:00:53.937Z",
+      "validThrough": "2027-01-24T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1909,7 +1912,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Senior-Property-&-Casualty-Risk-Manager-80-100/1373463257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-09-29",
       "postedDate": "2026-09-29",
       "postingDateSource": "reported",
@@ -1952,7 +1955,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:00:53.937Z",
+      "validThrough": "2027-01-24T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1987,7 +1990,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Crissier-Gestionnaire-de-sinistres-maladie-%28hfd%29-80-100/1362611857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-09-27",
       "postedDate": "2026-09-27",
       "postingDateSource": "reported",
@@ -2052,7 +2055,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:00:53.937Z",
+      "validThrough": "2027-01-24T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2087,7 +2090,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Lead-Data-Solutions-Engineer-Einzelleben-%28mwd%29/1362412057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-09-25",
       "postedDate": "2026-09-25",
       "postingDateSource": "reported",
@@ -2146,7 +2149,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:00:53.937Z",
+      "validThrough": "2027-01-24T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2181,7 +2184,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Crissier-Gestionnaire-de-sinistres-accidents-%28hfd%29/1372924257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "crawledAt": "2026-12-25T10:58:04.409Z",
       "datePosted": "2026-09-23",
       "postedDate": "2026-09-23",
       "postingDateSource": "reported",
@@ -2229,7 +2232,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T23:00:53.937Z",
+      "validThrough": "2027-01-24T10:58:04.409Z",
       "validThroughSource": "last-observed-window"
     }
   ]

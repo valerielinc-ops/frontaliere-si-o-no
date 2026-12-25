@@ -1,7 +1,7 @@
 {
   "key": "clinique-de-genolier",
   "label": "Clinique de Genolier",
-  "generatedAt": "2026-12-24T22:27:42.847Z",
+  "generatedAt": "2026-12-25T11:05:09.871Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 84643,
-  "avgDurationMs": 84643,
+  "durationMs": 92622,
+  "avgDurationMs": 92622,
   "durationHistory": [
-    84643
+    92622
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,7 +40,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165042160-infirmier-ere-pool",
       "source": "Clinique de Genolier Dedicated Parser (SMN public board CDG)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:27:34.071Z",
+      "crawledAt": "2026-12-25T11:04:59.824Z",
       "addressLocality": "Genolier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:27:34.071Z",
+      "validThrough": "2027-03-04T11:04:59.824Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -72,5 +72,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }
