@@ -274,9 +274,17 @@ jobs:
       # same commit could never be byte-compared (`compare_variants`).
       - name: Compute shared build id
         id: build_id
-        run: echo "build_id=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+        run: echo "build_id=$(( $(date +%s%3N) - 86400000 ))" >> "$GITHUB_OUTPUT"
       - name: Checkout
         uses: actions/checkout@v7
+      # Ramo usa e getta: i dati di ieri con il codice di oggi.
+      - name: Dati del 24-12
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 624f72e7bb30222ef6b6a88019c0f8bed36fbc6c
+          rm -rf data
+          git checkout 624f72e7bb30222ef6b6a88019c0f8bed36fbc6c -- data
+          git reset -q
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -521,6 +529,14 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v7
+      # Ramo usa e getta: i dati di ieri con il codice di oggi.
+      - name: Dati del 24-12
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 624f72e7bb30222ef6b6a88019c0f8bed36fbc6c
+          rm -rf data
+          git checkout 624f72e7bb30222ef6b6a88019c0f8bed36fbc6c -- data
+          git reset -q
 
       # Review-only Rollup fan-out comparison. Both reserved variants start
       # from this exact checkout; only the transient config value differs.
