@@ -6670,29 +6670,36 @@
       "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft-5d473336",
       "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft",
       "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft",
-      "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft"
+      "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft",
+      "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+      "commissioning-qualification-engineer-cqe-m-f-d-coopers-basel-landschaft"
     ],
     "previousSlugsByLocale": {
       "it": [
         "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft-5d473336",
         "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft",
         "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft",
-        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft"
+        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft",
+        "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+        "commissioning-qualification-engineer-cqe-m-f-d-coopers-basel-landschaft"
       ],
       "en": [
         "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft",
         "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft",
-        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft"
+        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft",
+        "commissioning-qualification-engineer-cqe-m-f-d-coopers-basel-landschaft"
       ],
       "de": [
         "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft",
         "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft",
-        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft"
+        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft",
+        "commissioning-qualification-engineer-cqe-m-f-d-coopers-basel-landschaft"
       ],
       "fr": [
         "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft",
         "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft",
-        "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft"
+        "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft",
+        "commissioning-qualification-engineer-cqe-m-f-d-coopers-basel-landschaft"
       ]
     },
     "streetAddress": "Basel-Landschaft",
@@ -6710,25 +6717,29 @@
         "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft-5d473336": "BL",
         "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft": "BL",
         "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft": "BL",
-        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft": "BL"
+        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft": "BL",
+        "commissioning-qualification-engineer-cqe-m-f-d-coopers-basel-landschaft": "BL"
       },
       "en": {
         "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft-5d473336": "BL",
         "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft": "BL",
         "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft": "BL",
-        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft": "BL"
+        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft": "BL",
+        "commissioning-qualification-engineer-cqe-m-f-d-coopers-basel-landschaft": "BL"
       },
       "de": {
         "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft-5d473336": "BL",
         "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft": "BL",
         "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft": "BL",
-        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft": "BL"
+        "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft": "BL",
+        "commissioning-qualification-engineer-cqe-m-f-d-coopers-basel-landschaft": "BL"
       },
       "fr": {
         "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft-5548d27a": "BL",
         "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft": "BL",
         "commissioning-qualification-engineer-cqe-m-w-d-coopers-basel-landschaft": "BL",
-        "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft": "BL"
+        "commissioning-qualification-ingenieur-cqe-m-w-d-coopers-group-ag-basel-landschaft": "BL",
+        "commissioning-qualification-engineer-cqe-m-f-d-coopers-basel-landschaft": "BL"
       }
     },
     "sourceIdentityHistory": [
@@ -6741,6 +6752,32 @@
         "sourceIdentity": "url:https://www.coopers.ch/en/jobs/detail.php?refcode=80n9vi",
         "firstSeenAt": "2026-09-25T14:51:01.578Z",
         "title": "Commissioning & Qualification Engineer (CQE) (m/w/d)"
+      }
+    ],
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+        "path": "/cerca-lavoro-ticino/commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+        "path": "/en/find-jobs-basel/commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "de",
+        "slug": "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+        "path": "/de/jobs-in-basel/commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "fr",
+        "slug": "commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+        "path": "/fr/trouver-emploi-bale/commissioning-qualification-ingegnere-cqe-m-w-d-coopers-group-ag-basel-landschaft-fc41a6006e",
+        "canton": "BASILEA"
       }
     ]
   },

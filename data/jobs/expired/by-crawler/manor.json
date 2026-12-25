@@ -7215,7 +7215,72 @@
     "expiredAt": "2026-12-02T15:03:48.659Z",
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://positions.manor.ch/job/chur-mitarbeiterin-service-bks-50/1379207455"
+    "sourceIdentity": "url:https://positions.manor.ch/job/chur-mitarbeiterin-service-bks-50/1379207455",
+    "previousSlugsByLocale": {
+      "it": [
+        "addetto-a-al-servizio-bks-50-manor-ag-chur",
+        "collaboratore-trice-in-service-bks-50-manor-ag-chur"
+      ],
+      "en": [
+        "service-employee-bks-50-manor-ag-chur",
+        "manor-mitarbeiter-in-service-bks-50-chur"
+      ],
+      "de": [
+        "manor-mitarbeiter-in-service-bks-50-chur"
+      ],
+      "fr": [
+        "collaborateur-rice-au-service-bks-50-manor-ag-chur",
+        "manor-mitarbeiter-in-service-bks-50-chur"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "collaboratore-trice-in-service-bks-50-manor-ag-chur": "GR"
+      },
+      "en": {
+        "service-employee-bks-50-manor-ag-chur": "GR",
+        "manor-mitarbeiter-in-service-bks-50-chur": "GR"
+      },
+      "de": {
+        "manor-mitarbeiter-in-service-bks-50-chur": "GR"
+      },
+      "fr": {
+        "collaborateur-rice-au-service-bks-50-manor-ag-chur": "GR",
+        "manor-mitarbeiter-in-service-bks-50-chur": "GR"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "addetto-a-al-servizio-bks-50-manor-ag-chur",
+        "path": "/cerca-lavoro-ticino/addetto-a-al-servizio-bks-50-manor-ag-chur",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-a-al-servizio-bks-50-manor-ag-chur",
+        "path": "/en/find-jobs-graubunden/addetto-a-al-servizio-bks-50-manor-ag-chur",
+        "canton": "GR"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-a-al-servizio-bks-50-manor-ag-chur",
+        "path": "/de/jobs-in-graubunden/addetto-a-al-servizio-bks-50-manor-ag-chur",
+        "canton": "GR"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-a-al-servizio-bks-50-manor-ag-chur",
+        "path": "/fr/trouver-emploi-grisons/addetto-a-al-servizio-bks-50-manor-ag-chur",
+        "canton": "GR"
+      }
+    ],
+    "previousSlugs": [
+      "addetto-a-al-servizio-bks-50-manor-ag-chur",
+      "collaboratore-trice-in-service-bks-50-manor-ag-chur",
+      "service-employee-bks-50-manor-ag-chur",
+      "collaborateur-rice-au-service-bks-50-manor-ag-chur"
+    ]
   },
   {
     "slug": "manor-mitarbeiter-in-verkauf-heim-haushalt-80-bern",
