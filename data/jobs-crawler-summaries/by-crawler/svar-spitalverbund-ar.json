@@ -1,7 +1,7 @@
 {
   "key": "svar-spitalverbund-ar",
   "label": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
-  "generatedAt": "2026-12-25T10:51:17.899Z",
+  "generatedAt": "2026-12-25T22:38:05.615Z",
   "total": 11,
   "discovered": null,
   "parsed": 10,
@@ -13,30 +13,31 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 10,
-  "durationMs": 18725,
-  "avgDurationMs": 18725,
+  "durationMs": 17084,
+  "avgDurationMs": 17084,
   "durationHistory": [
-    18725
+    17084
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "svar-spitalverbund-ar-d76f22b2ae44",
-      "slug": "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau",
+      "slug": "la-cura-della-piscina-dei-dipendenti-lavorando-come-si-adatta-alla-tua-vita-spitalverbund-appenzell-ausserrhoden-svar",
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
       "companyDomain": "svar.ch",
       "title": "Mitarbeiterpool Pflege - Arbeiten, wie es zu Deinem Leben passt!",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Herisau",
       "canton": "AR",
       "url": "https://live.solique.ch/svar/job/details/4120600",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:50:58.824Z",
+      "crawledAt": "2026-12-25T22:37:48.429Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -54,24 +55,23 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://live.solique.ch/svar/job/details/4120600",
       "externalId": "4120600",
+      "firstSeenAt": "2026-09-09T13:44:43.978Z",
       "salaryMin": 80000,
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:50:58.824Z",
+      "validThrough": "2027-01-24T22:37:48.429Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-09T13:44:43.978Z",
-      "_qualityScore": 82,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -87,7 +87,7 @@
       "url": "https://live.solique.ch/svar/job/details/4115992",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:51:02.479Z",
+      "crawledAt": "2026-12-25T22:37:52.316Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -111,7 +111,7 @@
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:51:02.479Z",
+      "validThrough": "2027-03-19T22:37:52.316Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -134,7 +134,7 @@
       "url": "https://live.solique.ch/svar/job/details/4117406",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:51:02.093Z",
+      "crawledAt": "2026-12-25T22:37:51.931Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -158,7 +158,7 @@
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:51:02.093Z",
+      "validThrough": "2027-03-21T22:37:51.931Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -181,7 +181,7 @@
       "url": "https://live.solique.ch/svar/job/details/4071363",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:51:01.619Z",
+      "crawledAt": "2026-12-25T22:37:51.547Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -205,7 +205,7 @@
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:51:01.619Z",
+      "validThrough": "2027-03-21T22:37:51.547Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -228,7 +228,7 @@
       "url": "https://live.solique.ch/svar/job/details/4071326",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:51:01.226Z",
+      "crawledAt": "2026-12-25T22:37:51.160Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -252,7 +252,7 @@
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:51:01.226Z",
+      "validThrough": "2027-03-21T22:37:51.160Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -275,7 +275,7 @@
       "url": "https://live.solique.ch/svar/job/details/4097295",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:51:00.839Z",
+      "crawledAt": "2026-12-25T22:37:50.641Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -298,7 +298,7 @@
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:51:00.839Z",
+      "validThrough": "2027-03-25T22:37:50.641Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -321,7 +321,7 @@
       "url": "https://live.solique.ch/svar/job/details/4121087",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:51:00.456Z",
+      "crawledAt": "2026-12-25T22:37:50.191Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -345,7 +345,7 @@
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:51:00.456Z",
+      "validThrough": "2027-03-22T22:37:50.191Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -368,7 +368,7 @@
       "url": "https://live.solique.ch/svar/job/details/4121781",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:51:00.066Z",
+      "crawledAt": "2026-12-25T22:37:49.775Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -392,7 +392,7 @@
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:51:00.066Z",
+      "validThrough": "2027-01-25T22:37:49.775Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -414,7 +414,7 @@
       "url": "https://live.solique.ch/svar/job/details/4121817",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:50:59.622Z",
+      "crawledAt": "2026-12-25T22:37:49.327Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -438,7 +438,7 @@
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:50:59.622Z",
+      "validThrough": "2027-03-23T22:37:49.327Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -461,7 +461,7 @@
       "url": "https://live.solique.ch/svar/job/details/4121959",
       "source": "Spitalverbund Appenzell Ausserrhoden (SVAR) Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:50:59.238Z",
+      "crawledAt": "2026-12-25T22:37:48.897Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -485,7 +485,7 @@
       "salarySource": "estimated",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:50:59.238Z",
+      "validThrough": "2027-03-23T22:37:48.897Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -545,5 +545,5 @@
       }
     }
   ],
-  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

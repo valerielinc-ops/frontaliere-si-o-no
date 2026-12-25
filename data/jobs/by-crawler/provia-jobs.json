@@ -1,7 +1,7 @@
 {
   "crawlerKey": "provia-jobs",
-  "assembledAt": "2026-12-25T10:55:46.356Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-25T22:42:22.420Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "provia-jobs-c2f8d0c8ab0c",
@@ -34,7 +34,7 @@
       "url": "https://www.provia.jobs/executive/jobs/finance_manager_senior_accountant_m_w_d__e453",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.387Z",
+      "crawledAt": "2026-12-25T22:42:06.209Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.387Z",
+      "validThrough": "2027-01-24T22:42:06.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://www.provia.jobs/executive/jobs/sap_solution_architect_s_4hana_m_w_d__e452",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.387Z",
+      "crawledAt": "2026-12-25T22:42:06.209Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -164,7 +164,179 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.387Z",
+      "validThrough": "2027-01-24T22:42:06.209Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "provia-jobs-07289794eea7",
+      "slug": "medico-primario-medica-primaria-m-f-d-provia-executive-gmbh-zurich-zurich",
+      "slugByLocale": {
+        "it": "medico-primario-medica-primaria-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "chief-physician-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "de": "chefarzt-chefarztin-m-w-d-provia-executive-gmbh-zurich",
+        "fr": "medecin-chef-medecin-cheffe-h-f-d-provia-executive-gmbh-zurich-zurich"
+      },
+      "company": "Provia Executive GmbH",
+      "companyKey": "provia-jobs",
+      "companyDomain": "provia.jobs",
+      "title": "Chefarzt / Chefärztin (m/w/d)",
+      "titleByLocale": {
+        "it": "Medico primario / Medica primaria (m/f/d)",
+        "en": "Chief Physician (m/f/d)",
+        "de": "Chefarzt / Chefärztin (m/w/d)",
+        "fr": "Médecin-chef / Médecin-cheffe (h/f/d)"
+      },
+      "description": "Für eine etablierte medizinische Institution in der Deutschschweiz begleiten wir aktuell die Besetzung einer ärztlichen Führungsposition mit hoher fachlicher und organisatorischer Verantwortung.\nGesucht wird eine erfahrene, integrative und führungsstarke Persönlichkeit als:\nChefarzt / Chefärztin (m/w/d)\nDie Position richtet sich an erfahrene Fachärztinnen und Fachärzte mit mehrjähriger klinischer Erfahrung, Führungskompetenz und dem Anspruch, medizinische Qualität mit verantwortungsvoller Führung zu verbinden.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Ärztliche Leitung der Abteilung\n- Organisatorische Gesamtverantwortung innerhalb des verantworteten Bereichs\n- Sicherstellung einer hohen medizinischen und fachlichen Qualität\n- Führung und Weiterentwicklung des ärztlichen Bereichs\n- Koordination der medizinischen und organisatorischen Abläufe\n- Förderung einer integrativen und teamorientierten Zusammenarbeit\n- Übernahme einer zentralen Führungsfunktion innerhalb der medizinischen Organisation\nGesuchtes Profil\n- Anerkannte Facharztausbildung\n- Mehrjährige klinische Erfahrung\n- Nachgewiesene Führungserfahrung\n- Integrative und teamorientierte Persönlichkeit\n- Ausgeprägtes Verantwortungs- und Qualitätsbewusstsein\n- Hohe Sozial- und Kommunikationskompetenz\n- Strukturierte und lösungsorientierte Arbeitsweise\n- Souveränes und professionelles Auftreten\nDie Position bietet\n- Ärztliche Führungsposition mit hoher Verantwortung\n- Gestaltungsmöglichkeiten innerhalb des verantworteten Bereichs\n- Langfristige berufliche Perspektive\n- Attraktive und zeitgemässe Anstellungsbedingungen\n- Professionelles medizinisches Umfeld\n- Persönliche und absolut vertrauliche Begleitung im gesamten Auswahlprozess\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
+      "descriptionByLocale": {
+        "it": "Per un istituto medico consolidato in Svizzera tedesca, sosteniamo attualmente la nomina di una posizione di gestione medica con alta responsabilità professionale e organizzativa.\nUna personalità esperta, inclusiva e forte da leadership è ricercata come:\nPrincipale medico (m/f/d)\nLa posizione è rivolta a specialisti esperti con diversi anni di esperienza clinica, capacità di leadership e l'aspirazione a combinare la qualità medica con la leadership responsabile.\nPerpetuo\nZurigo\nPROVIA Esecutivo\nLe posizioni chiave a livello esecutivo – sotto assoluta riservatezza e con standard di qualità senza compromessi.\nCon riservatezza assoluta. Processi chiari. Risultati ingannevoli.\nPer i decisori con le richieste più elevate.\nPer i candidati che si aspettano discrezione ed eccellenza.\nSpazio di responsabilità\n- Gestione medica del dipartimento\n- Responsabilità complessiva organizzativa nell'area responsabile\n- Garantire alta qualità medica e professionale\n- Gestione e sviluppo del campo medico\n- Coordinamento dei processi medici e organizzativi\n- Promuovere la cooperazione inclusiva e orientata al team\n- Prendere un ruolo di leadership centrale all'interno dell'organizzazione medica\nProfilo ricercato\n- Formazione specialistica migliorata\n- Anni multipli di esperienza clinica\n- Esperienza di leadership dimostrata\n- Personalità integrata e orientata al team\n- Forte responsabilità e consapevolezza della qualità\n- Elevate competenze sociali e di comunicazione\n- Metodo di lavoro strutturato e orientato alla soluzione\n- Aspetto sovrano e professionale\nLa posizione offre\n- Posizione di leadership medica con alta responsabilità\n- Possibilità di progettazione nell'area responsabile\n- Prospettive professionali a lungo termine\n- Condizioni di lavoro attraenti e contemporanee\n- Ambiente medico professionale\n- Supporto personale e completamente confidenziale durante il processo di selezione\nProcesso di applicazione discreto\nIl contatto viene effettuato esclusivamente confidenziale tramite il pulsante dell'applicazione.\nPROVIA Executive gestisce tutte le richieste e le applicazioni con assoluta discrezione.",
+        "en": "For an established medical institution in German-speaking Switzerland, we currently support the appointment of a medical management position with high professional and organizational responsibility.\nAn experienced, inclusive and leadership-strong personality is sought as:\nChief physician (m/f/d)\nThe position is aimed at experienced specialists with several years of clinical experience, leadership skills and the aspiration to combine medical quality with responsible leadership.\nPerpetual\nZurich\nPROVIA Executive\nKey positions at executive level – under absolute confidentiality and with uncompromising quality standards.\nAbsolute confidentiality. Clear processes. Binding results.\nFor decision makers with the highest demands.\nFor candidates who expect discretion and excellence.\nArea of responsibility\n- Medical management of the department\n- Organizational overall responsibility within the responsible area\n- Ensuring high medical and professional quality\n- Management and further development of the medical field\n- Coordination of medical and organizational processes\n- Promoting inclusive and team-oriented cooperation\n- Taking on a central leadership role within the medical organization\nProfile sought\n- Approved specialist training\n- Multiple years of clinical experience\n- Demonstrated leadership experience\n- Integrative and team-oriented personality\n- Strong responsibility and quality awareness\n- High social and communication skills\n- Structured and solution-oriented working method\n- Sovereign and professional appearance\nThe position offers\n- Medical leadership position with high responsibility\n- Design possibilities within the responsible area\n- Long-term professional perspective\n- Attractive and contemporary employment conditions\n- Professional medical environment\n- Personal and completely confidential support throughout the selection process\nDiscreet application process\nContact is made exclusively confidentially via the application button.\nPROVIA Executive handles all requests and applications with absolute discretion.",
+        "de": "Für eine etablierte medizinische Institution in der Deutschschweiz begleiten wir aktuell die Besetzung einer ärztlichen Führungsposition mit hoher fachlicher und organisatorischer Verantwortung.\nGesucht wird eine erfahrene, integrative und führungsstarke Persönlichkeit als:\nChefarzt / Chefärztin (m/w/d)\nDie Position richtet sich an erfahrene Fachärztinnen und Fachärzte mit mehrjähriger klinischer Erfahrung, Führungskompetenz und dem Anspruch, medizinische Qualität mit verantwortungsvoller Führung zu verbinden.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Ärztliche Leitung der Abteilung\n- Organisatorische Gesamtverantwortung innerhalb des verantworteten Bereichs\n- Sicherstellung einer hohen medizinischen und fachlichen Qualität\n- Führung und Weiterentwicklung des ärztlichen Bereichs\n- Koordination der medizinischen und organisatorischen Abläufe\n- Förderung einer integrativen und teamorientierten Zusammenarbeit\n- Übernahme einer zentralen Führungsfunktion innerhalb der medizinischen Organisation\nGesuchtes Profil\n- Anerkannte Facharztausbildung\n- Mehrjährige klinische Erfahrung\n- Nachgewiesene Führungserfahrung\n- Integrative und teamorientierte Persönlichkeit\n- Ausgeprägtes Verantwortungs- und Qualitätsbewusstsein\n- Hohe Sozial- und Kommunikationskompetenz\n- Strukturierte und lösungsorientierte Arbeitsweise\n- Souveränes und professionelles Auftreten\nDie Position bietet\n- Ärztliche Führungsposition mit hoher Verantwortung\n- Gestaltungsmöglichkeiten innerhalb des verantworteten Bereichs\n- Langfristige berufliche Perspektive\n- Attraktive und zeitgemässe Anstellungsbedingungen\n- Professionelles medizinisches Umfeld\n- Persönliche und absolut vertrauliche Begleitung im gesamten Auswahlprozess\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
+        "fr": "Pour une institution médicale établie en Suisse germanophone, nous soutenons actuellement la nomination d'un poste de direction médicale à haute responsabilité professionnelle et organisationnelle.\nUne personnalité expérimentée, inclusive et forte en leadership est recherchée:\nMédecin-chef (h/f/d)\nLe poste est destiné à des spécialistes expérimentés ayant plusieurs années d'expérience clinique, des compétences en leadership et l'aspiration à combiner qualité médicale et leadership responsable.\nPerpétuelle\nZurich\nDirecteur de PROVIA\nPostes clés au niveau des cadres – sous une confidentialité absolue et avec des normes de qualité sans compromis.\nLa confidentialité absolue. Processus clairs. Des résultats contraignants.\nPour les décideurs les plus exigeants.\nPour les candidats qui attendent discrétion et excellence.\nDomaine de responsabilité\n- Gestion médicale du département\n- Responsabilité globale de l'organisation dans le domaine responsable\n- Assurer une qualité médicale et professionnelle élevée\n- Gestion et poursuite du développement du domaine médical\n- Coordination des processus médicaux et organisationnels\n- Promouvoir une coopération ouverte et axée sur l ' équipe\n- Assurer un rôle central de direction au sein de l'organisation médicale\nProfil recherché\n- Formation spécialisée approuvée\n- Plusieurs années d'expérience clinique\n- Expérience de leadership démontrée\n- Personnalité intégrative et axée sur l'équipe\n- Forte responsabilité et sensibilisation à la qualité\n- Compétences sociales et de communication élevées\n- Méthode de travail structurée et axée sur la solution\n- Aspect souverain et professionnel\nLa position offre\n- Poste de direction médicale à haute responsabilité\n- Possibilités de conception dans le domaine responsable\n- Perspectives professionnelles à long terme\n- Conditions d'emploi attractives et contemporaines\n- Milieu médical professionnel\n- Soutien personnel et entièrement confidentiel tout au long du processus de sélection\nProcessus de demande discret\nLe contact est fait exclusivement confidentiellement via le bouton d'application.\nPROVIA Executive traite toutes les demandes et applications avec une discrétion absolue."
+      },
+      "location": "Zürich, Zürich",
+      "canton": "ZH",
+      "url": "https://www.provia.jobs/executive/jobs/chefarzt_chef%c3%a4rztin_m_w_d__e459",
+      "source": "Provia Executive GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T22:42:06.208Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "category": "health",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-04",
+      "postedDate": "2026-08-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.provia.jobs/executive/jobs/chefarzt_chef%c3%a4rztin_m_w_d__e459",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "en": [
+          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "de": [
+          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T00:09:04.767Z",
+      "salaryMin": 122500,
+      "salaryMax": 174000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 122500,
+          "maxValue": 174000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T22:42:06.208Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "provia-jobs-f9b3b441d57b",
+      "slug": "medico-specialista-medica-specialista-m-f-d-provia-executive-gmbh-zurich-zurich",
+      "slugByLocale": {
+        "it": "medico-specialista-medica-specialista-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "specialist-physician-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "de": "facharzt-facharztin-m-w-d-provia-executive-gmbh-zurich",
+        "fr": "medecin-specialiste-h-f-d-provia-executive-gmbh-zurich-zurich"
+      },
+      "company": "Provia Executive GmbH",
+      "companyKey": "provia-jobs",
+      "companyDomain": "provia.jobs",
+      "title": "Facharzt / Fachärztin (m/w/d)",
+      "titleByLocale": {
+        "it": "Medico specialista / Medica specialista (m/f/d)",
+        "en": "Specialist Physician (m/f/d)",
+        "de": "Facharzt / Fachärztin (m/w/d)",
+        "fr": "Médecin spécialiste (h/f/d)"
+      },
+      "description": "Für etablierte medizinische Institutionen in der Deutschschweiz begleiten wir aktuell die Besetzung anspruchsvoller ärztlicher Positionen.\nGesucht werden fachlich versierte und verantwortungsbewusste Persönlichkeiten als:\nFacharzt / Fachärztin (m/w/d)\nDie Position richtet sich an Ärztinnen und Ärzte mit abgeschlossener Facharztausbildung, klinischer Erfahrung sowie ausgeprägter Sozial- und Kommunikationskompetenz.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Medizinische Versorgung stationärer Patientinnen und Patienten\n- Führung ambulanter Sprechstunden\n- Sicherstellung einer fachlich hochwertigen medizinischen Betreuung\n- Unterstützung der ärztlichen Leitung bei strukturellen Aufgaben\n- Mitarbeit bei der Ausbildung von Assistenzärztinnen und Assistenzärzten\n- Unterstützung der Leitung innerhalb des jeweiligen Fachbereichs\n- Interdisziplinäre Zusammenarbeit mit medizinischen und pflegerischen Fachpersonen\nGesuchtes Profil\n- Abgeschlossene Facharztausbildung\n- Fundierte klinische Erfahrung\n- Gute soziale und kommunikative Kompetenz\n- Verantwortungsbewusste und initiative Persönlichkeit\n- Belastbarkeit und professionelles Auftreten\n- Strukturierte und selbständige Arbeitsweise\n- Ausgeprägtes medizinisches Qualitätsbewusstsein\nDie Position bietet\n- Anspruchsvolle fachärztliche Tätigkeit\n- Langfristige berufliche Perspektive\n- Attraktive und zeitgemässe Anstellungsbedingungen\n- Unterschiedliche Möglichkeiten hinsichtlich des Arbeitspensums\n- Professionelles medizinisches Umfeld\n- Absolute Diskretion während des gesamten Auswahlprozesses\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
+      "descriptionByLocale": {
+        "it": "Per le istituzioni mediche consolidate in Svizzera di lingua tedesca, attualmente accompagniamo il riempimento di posizioni mediche esigenti.\nLe personalità professionali e responsabili sono ricercate come:\nSpecialista / Specialista (m/f/d)\nLa posizione è rivolta a medici con formazione specialistica completa, esperienza clinica e forti capacità sociali e di comunicazione.\nPerpetuo\nZurigo\nPROVIA Esecutivo\nLe posizioni chiave a livello esecutivo – sotto assoluta riservatezza e con standard di qualità senza compromessi.\nCon riservatezza assoluta. Processi chiari. Risultati ingannevoli.\nPer i decisori con le richieste più elevate.\nPer i candidati che si aspettano discrezione ed eccellenza.\nSpazio di responsabilità\n- Assistenza medica per gli ospedali\n- Ore di consultazione ambulatoriale\n- Assicurare cure mediche di alta qualità\n- Sostegno alla gestione medica nei compiti strutturali\n- Cooperazione nella formazione degli assistenti medici\n- Supporto per la gestione all'interno del rispettivo reparto\n- Cooperazione interdisciplinare con i professionisti della medicina e della cura\nProfilo ricercato\n- Formazione specializzata completata\n- Esperienza clinica sana\n- Buone competenze sociali e di comunicazione\n- Personalità responsabile e di iniziativa\n- Resilienza e aspetto professionale\n- Metodo di lavoro strutturato e indipendente\n- Forte consapevolezza della qualità medica\nLa posizione offre\n- Lavoro specializzato esigente\n- Prospettive professionali a lungo termine\n- Condizioni di lavoro attraenti e contemporanee\n- Varie possibilità di carico di lavoro\n- Ambiente medico professionale\n- assoluta discrezione durante il processo di selezione\nProcesso di applicazione discreto\nIl contatto viene effettuato esclusivamente confidenziale tramite il pulsante dell'applicazione.\nPROVIA Executive gestisce tutte le richieste e le applicazioni con assoluta discrezione.",
+        "en": "For established medical institutions in German-speaking Switzerland, we currently accompany the filling of demanding medical positions.\nProfessionally experienced and responsible personalities are sought as:\nSpecialist / Specialist (m/f/d)\nThe position is aimed at doctors with completed specialist training, clinical experience and strong social and communication skills.\nPerpetual\nZurich\nPROVIA Executive\nKey positions at executive level – under absolute confidentiality and with uncompromising quality standards.\nAbsolute confidentiality. Clear processes. Binding results.\nFor decision makers with the highest demands.\nFor candidates who expect discretion and excellence.\nArea of responsibility\n- Medical care for inpatients\n- Outpatient consultation hours\n- Ensuring high-quality medical care\n- Support for medical management in structural tasks\n- Cooperation in the training of assistant doctors\n- Support for management within the respective department\n- Interdisciplinary cooperation with medical and nursing professionals\nProfile sought\n- Specialist training completed\n- Sound clinical experience\n- Good social and communication skills\n- Responsible and initiative personality\n- Resilience and professional appearance\n- Structured and independent working method\n- Strong medical quality awareness\nThe position offers\n- Demanding specialist work\n- Long-term professional perspective\n- Attractive and contemporary employment conditions\n- Different possibilities regarding workload\n- Professional medical environment\n- Absolute discretion throughout the selection process\nDiscreet application process\nContact is made exclusively confidentially via the application button.\nPROVIA Executive handles all requests and applications with absolute discretion.",
+        "de": "Für etablierte medizinische Institutionen in der Deutschschweiz begleiten wir aktuell die Besetzung anspruchsvoller ärztlicher Positionen.\nGesucht werden fachlich versierte und verantwortungsbewusste Persönlichkeiten als:\nFacharzt / Fachärztin (m/w/d)\nDie Position richtet sich an Ärztinnen und Ärzte mit abgeschlossener Facharztausbildung, klinischer Erfahrung sowie ausgeprägter Sozial- und Kommunikationskompetenz.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Medizinische Versorgung stationärer Patientinnen und Patienten\n- Führung ambulanter Sprechstunden\n- Sicherstellung einer fachlich hochwertigen medizinischen Betreuung\n- Unterstützung der ärztlichen Leitung bei strukturellen Aufgaben\n- Mitarbeit bei der Ausbildung von Assistenzärztinnen und Assistenzärzten\n- Unterstützung der Leitung innerhalb des jeweiligen Fachbereichs\n- Interdisziplinäre Zusammenarbeit mit medizinischen und pflegerischen Fachpersonen\nGesuchtes Profil\n- Abgeschlossene Facharztausbildung\n- Fundierte klinische Erfahrung\n- Gute soziale und kommunikative Kompetenz\n- Verantwortungsbewusste und initiative Persönlichkeit\n- Belastbarkeit und professionelles Auftreten\n- Strukturierte und selbständige Arbeitsweise\n- Ausgeprägtes medizinisches Qualitätsbewusstsein\nDie Position bietet\n- Anspruchsvolle fachärztliche Tätigkeit\n- Langfristige berufliche Perspektive\n- Attraktive und zeitgemässe Anstellungsbedingungen\n- Unterschiedliche Möglichkeiten hinsichtlich des Arbeitspensums\n- Professionelles medizinisches Umfeld\n- Absolute Diskretion während des gesamten Auswahlprozesses\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
+        "fr": "Pour les établissements médicaux établis en Suisse germanophone, nous accompagnons actuellement le recrutement de postes médicaux exigeants.\nDes personnalités professionnellement expérimentées et responsables sont recherchées:\nSpécialiste / Spécialiste (h/f/d)\nCe poste est destiné aux médecins ayant une formation spécialisée complète, une expérience clinique et de solides compétences sociales et de communication.\nPerpétuelle\nZurich\nDirecteur de PROVIA\nPostes clés au niveau des cadres – sous une confidentialité absolue et avec des normes de qualité sans compromis.\nLa confidentialité absolue. Processus clairs. Des résultats contraignants.\nPour les décideurs les plus exigeants.\nPour les candidats qui attendent discrétion et excellence.\nDomaine de responsabilité\n- Soins médicaux pour les malades hospitalisés\n- Heures de consultation externe\n- Assurer des soins médicaux de qualité\n- Soutien à la gestion médicale dans les tâches structurelles\n- Coopération à la formation des médecins adjoints\n- Soutien à la gestion au sein du département concerné\n- Coopération interdisciplinaire avec les professionnels de la santé et des soins infirmiers\nProfil recherché\n- Formation de spécialistes terminée\n- Bonne expérience clinique\n- Bonnes compétences sociales et en communication\n- Personnalité responsable et initiative\n- Résilience et apparence professionnelle\n- Méthode de travail structurée et indépendante\n- Forte sensibilisation à la qualité médicale\nLa position offre\n- Demande de travail de spécialiste\n- Perspectives professionnelles à long terme\n- Conditions d'emploi attractives et contemporaines\n- Différentes possibilités concernant la charge de travail\n- Milieu médical professionnel\n- Pouvoir discrétionnaire absolu tout au long du processus de sélection\nProcessus de demande discret\nLe contact est fait exclusivement confidentiellement via le bouton d'application.\nPROVIA Executive traite toutes les demandes et applications avec une discrétion absolue."
+      },
+      "location": "Zürich, Zürich",
+      "canton": "ZH",
+      "url": "https://www.provia.jobs/executive/jobs/facharzt_fach%c3%a4rztin_m_w_d__e458",
+      "source": "Provia Executive GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T22:42:06.208Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "category": "health",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-04",
+      "postedDate": "2026-08-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.provia.jobs/executive/jobs/facharzt_fach%c3%a4rztin_m_w_d__e458",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "en": [
+          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "de": [
+          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T00:09:04.768Z",
+      "salaryMin": 90500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 90500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T22:42:06.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +370,7 @@
       "url": "https://www.provia.jobs/executive/jobs/leitung_pflege_und_betreuung_m_w_d__e457",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.386Z",
+      "crawledAt": "2026-12-25T22:42:06.208Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -252,7 +424,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.386Z",
+      "validThrough": "2027-01-24T22:42:06.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +458,7 @@
       "url": "https://www.provia.jobs/executive/jobs/dipl_pflegefachperson_hf_fh_m_w_d__e456",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.386Z",
+      "crawledAt": "2026-12-25T22:42:06.208Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -342,179 +514,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.386Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "provia-jobs-07289794eea7",
-      "slug": "medico-primario-medica-primaria-m-f-d-provia-executive-gmbh-zurich-zurich",
-      "slugByLocale": {
-        "it": "medico-primario-medica-primaria-m-f-d-provia-executive-gmbh-zurich-zurich",
-        "en": "chief-physician-m-f-d-provia-executive-gmbh-zurich-zurich",
-        "de": "chefarzt-chefarztin-m-w-d-provia-executive-gmbh-zurich",
-        "fr": "medecin-chef-medecin-cheffe-h-f-d-provia-executive-gmbh-zurich-zurich"
-      },
-      "company": "Provia Executive GmbH",
-      "companyKey": "provia-jobs",
-      "companyDomain": "provia.jobs",
-      "title": "Chefarzt / Chefärztin (m/w/d)",
-      "titleByLocale": {
-        "it": "Medico primario / Medica primaria (m/f/d)",
-        "en": "Chief Physician (m/f/d)",
-        "de": "Chefarzt / Chefärztin (m/w/d)",
-        "fr": "Médecin-chef / Médecin-cheffe (h/f/d)"
-      },
-      "description": "Für eine etablierte medizinische Institution in der Deutschschweiz begleiten wir aktuell die Besetzung einer ärztlichen Führungsposition mit hoher fachlicher und organisatorischer Verantwortung.\nGesucht wird eine erfahrene, integrative und führungsstarke Persönlichkeit als:\nChefarzt / Chefärztin (m/w/d)\nDie Position richtet sich an erfahrene Fachärztinnen und Fachärzte mit mehrjähriger klinischer Erfahrung, Führungskompetenz und dem Anspruch, medizinische Qualität mit verantwortungsvoller Führung zu verbinden.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Ärztliche Leitung der Abteilung\n- Organisatorische Gesamtverantwortung innerhalb des verantworteten Bereichs\n- Sicherstellung einer hohen medizinischen und fachlichen Qualität\n- Führung und Weiterentwicklung des ärztlichen Bereichs\n- Koordination der medizinischen und organisatorischen Abläufe\n- Förderung einer integrativen und teamorientierten Zusammenarbeit\n- Übernahme einer zentralen Führungsfunktion innerhalb der medizinischen Organisation\nGesuchtes Profil\n- Anerkannte Facharztausbildung\n- Mehrjährige klinische Erfahrung\n- Nachgewiesene Führungserfahrung\n- Integrative und teamorientierte Persönlichkeit\n- Ausgeprägtes Verantwortungs- und Qualitätsbewusstsein\n- Hohe Sozial- und Kommunikationskompetenz\n- Strukturierte und lösungsorientierte Arbeitsweise\n- Souveränes und professionelles Auftreten\nDie Position bietet\n- Ärztliche Führungsposition mit hoher Verantwortung\n- Gestaltungsmöglichkeiten innerhalb des verantworteten Bereichs\n- Langfristige berufliche Perspektive\n- Attraktive und zeitgemässe Anstellungsbedingungen\n- Professionelles medizinisches Umfeld\n- Persönliche und absolut vertrauliche Begleitung im gesamten Auswahlprozess\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
-      "descriptionByLocale": {
-        "it": "Per un istituto medico consolidato in Svizzera tedesca, sosteniamo attualmente la nomina di una posizione di gestione medica con alta responsabilità professionale e organizzativa.\nUna personalità esperta, inclusiva e forte da leadership è ricercata come:\nPrincipale medico (m/f/d)\nLa posizione è rivolta a specialisti esperti con diversi anni di esperienza clinica, capacità di leadership e l'aspirazione a combinare la qualità medica con la leadership responsabile.\nPerpetuo\nZurigo\nPROVIA Esecutivo\nLe posizioni chiave a livello esecutivo – sotto assoluta riservatezza e con standard di qualità senza compromessi.\nCon riservatezza assoluta. Processi chiari. Risultati ingannevoli.\nPer i decisori con le richieste più elevate.\nPer i candidati che si aspettano discrezione ed eccellenza.\nSpazio di responsabilità\n- Gestione medica del dipartimento\n- Responsabilità complessiva organizzativa nell'area responsabile\n- Garantire alta qualità medica e professionale\n- Gestione e sviluppo del campo medico\n- Coordinamento dei processi medici e organizzativi\n- Promuovere la cooperazione inclusiva e orientata al team\n- Prendere un ruolo di leadership centrale all'interno dell'organizzazione medica\nProfilo ricercato\n- Formazione specialistica migliorata\n- Anni multipli di esperienza clinica\n- Esperienza di leadership dimostrata\n- Personalità integrata e orientata al team\n- Forte responsabilità e consapevolezza della qualità\n- Elevate competenze sociali e di comunicazione\n- Metodo di lavoro strutturato e orientato alla soluzione\n- Aspetto sovrano e professionale\nLa posizione offre\n- Posizione di leadership medica con alta responsabilità\n- Possibilità di progettazione nell'area responsabile\n- Prospettive professionali a lungo termine\n- Condizioni di lavoro attraenti e contemporanee\n- Ambiente medico professionale\n- Supporto personale e completamente confidenziale durante il processo di selezione\nProcesso di applicazione discreto\nIl contatto viene effettuato esclusivamente confidenziale tramite il pulsante dell'applicazione.\nPROVIA Executive gestisce tutte le richieste e le applicazioni con assoluta discrezione.",
-        "en": "For an established medical institution in German-speaking Switzerland, we currently support the appointment of a medical management position with high professional and organizational responsibility.\nAn experienced, inclusive and leadership-strong personality is sought as:\nChief physician (m/f/d)\nThe position is aimed at experienced specialists with several years of clinical experience, leadership skills and the aspiration to combine medical quality with responsible leadership.\nPerpetual\nZurich\nPROVIA Executive\nKey positions at executive level – under absolute confidentiality and with uncompromising quality standards.\nAbsolute confidentiality. Clear processes. Binding results.\nFor decision makers with the highest demands.\nFor candidates who expect discretion and excellence.\nArea of responsibility\n- Medical management of the department\n- Organizational overall responsibility within the responsible area\n- Ensuring high medical and professional quality\n- Management and further development of the medical field\n- Coordination of medical and organizational processes\n- Promoting inclusive and team-oriented cooperation\n- Taking on a central leadership role within the medical organization\nProfile sought\n- Approved specialist training\n- Multiple years of clinical experience\n- Demonstrated leadership experience\n- Integrative and team-oriented personality\n- Strong responsibility and quality awareness\n- High social and communication skills\n- Structured and solution-oriented working method\n- Sovereign and professional appearance\nThe position offers\n- Medical leadership position with high responsibility\n- Design possibilities within the responsible area\n- Long-term professional perspective\n- Attractive and contemporary employment conditions\n- Professional medical environment\n- Personal and completely confidential support throughout the selection process\nDiscreet application process\nContact is made exclusively confidentially via the application button.\nPROVIA Executive handles all requests and applications with absolute discretion.",
-        "de": "Für eine etablierte medizinische Institution in der Deutschschweiz begleiten wir aktuell die Besetzung einer ärztlichen Führungsposition mit hoher fachlicher und organisatorischer Verantwortung.\nGesucht wird eine erfahrene, integrative und führungsstarke Persönlichkeit als:\nChefarzt / Chefärztin (m/w/d)\nDie Position richtet sich an erfahrene Fachärztinnen und Fachärzte mit mehrjähriger klinischer Erfahrung, Führungskompetenz und dem Anspruch, medizinische Qualität mit verantwortungsvoller Führung zu verbinden.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Ärztliche Leitung der Abteilung\n- Organisatorische Gesamtverantwortung innerhalb des verantworteten Bereichs\n- Sicherstellung einer hohen medizinischen und fachlichen Qualität\n- Führung und Weiterentwicklung des ärztlichen Bereichs\n- Koordination der medizinischen und organisatorischen Abläufe\n- Förderung einer integrativen und teamorientierten Zusammenarbeit\n- Übernahme einer zentralen Führungsfunktion innerhalb der medizinischen Organisation\nGesuchtes Profil\n- Anerkannte Facharztausbildung\n- Mehrjährige klinische Erfahrung\n- Nachgewiesene Führungserfahrung\n- Integrative und teamorientierte Persönlichkeit\n- Ausgeprägtes Verantwortungs- und Qualitätsbewusstsein\n- Hohe Sozial- und Kommunikationskompetenz\n- Strukturierte und lösungsorientierte Arbeitsweise\n- Souveränes und professionelles Auftreten\nDie Position bietet\n- Ärztliche Führungsposition mit hoher Verantwortung\n- Gestaltungsmöglichkeiten innerhalb des verantworteten Bereichs\n- Langfristige berufliche Perspektive\n- Attraktive und zeitgemässe Anstellungsbedingungen\n- Professionelles medizinisches Umfeld\n- Persönliche und absolut vertrauliche Begleitung im gesamten Auswahlprozess\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
-        "fr": "Pour une institution médicale établie en Suisse germanophone, nous soutenons actuellement la nomination d'un poste de direction médicale à haute responsabilité professionnelle et organisationnelle.\nUne personnalité expérimentée, inclusive et forte en leadership est recherchée:\nMédecin-chef (h/f/d)\nLe poste est destiné à des spécialistes expérimentés ayant plusieurs années d'expérience clinique, des compétences en leadership et l'aspiration à combiner qualité médicale et leadership responsable.\nPerpétuelle\nZurich\nDirecteur de PROVIA\nPostes clés au niveau des cadres – sous une confidentialité absolue et avec des normes de qualité sans compromis.\nLa confidentialité absolue. Processus clairs. Des résultats contraignants.\nPour les décideurs les plus exigeants.\nPour les candidats qui attendent discrétion et excellence.\nDomaine de responsabilité\n- Gestion médicale du département\n- Responsabilité globale de l'organisation dans le domaine responsable\n- Assurer une qualité médicale et professionnelle élevée\n- Gestion et poursuite du développement du domaine médical\n- Coordination des processus médicaux et organisationnels\n- Promouvoir une coopération ouverte et axée sur l ' équipe\n- Assurer un rôle central de direction au sein de l'organisation médicale\nProfil recherché\n- Formation spécialisée approuvée\n- Plusieurs années d'expérience clinique\n- Expérience de leadership démontrée\n- Personnalité intégrative et axée sur l'équipe\n- Forte responsabilité et sensibilisation à la qualité\n- Compétences sociales et de communication élevées\n- Méthode de travail structurée et axée sur la solution\n- Aspect souverain et professionnel\nLa position offre\n- Poste de direction médicale à haute responsabilité\n- Possibilités de conception dans le domaine responsable\n- Perspectives professionnelles à long terme\n- Conditions d'emploi attractives et contemporaines\n- Milieu médical professionnel\n- Soutien personnel et entièrement confidentiel tout au long du processus de sélection\nProcessus de demande discret\nLe contact est fait exclusivement confidentiellement via le bouton d'application.\nPROVIA Executive traite toutes les demandes et applications avec une discrétion absolue."
-      },
-      "location": "Zürich, Zürich",
-      "canton": "ZH",
-      "url": "https://www.provia.jobs/executive/jobs/chefarzt_chef%c3%a4rztin_m_w_d__e459",
-      "source": "Provia Executive GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.385Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "health",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-04",
-      "postedDate": "2026-08-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.provia.jobs/executive/jobs/chefarzt_chef%c3%a4rztin_m_w_d__e459",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
-        ],
-        "en": [
-          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
-        ],
-        "de": [
-          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
-        ],
-        "fr": [
-          "chefarzt-chefarztin-m-w-d-zurich-zurich-provia-jobs-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T00:09:04.767Z",
-      "salaryMin": 122500,
-      "salaryMax": 174000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 122500,
-          "maxValue": 174000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.385Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "provia-jobs-f9b3b441d57b",
-      "slug": "medico-specialista-medica-specialista-m-f-d-provia-executive-gmbh-zurich-zurich",
-      "slugByLocale": {
-        "it": "medico-specialista-medica-specialista-m-f-d-provia-executive-gmbh-zurich-zurich",
-        "en": "specialist-physician-m-f-d-provia-executive-gmbh-zurich-zurich",
-        "de": "facharzt-facharztin-m-w-d-provia-executive-gmbh-zurich",
-        "fr": "medecin-specialiste-h-f-d-provia-executive-gmbh-zurich-zurich"
-      },
-      "company": "Provia Executive GmbH",
-      "companyKey": "provia-jobs",
-      "companyDomain": "provia.jobs",
-      "title": "Facharzt / Fachärztin (m/w/d)",
-      "titleByLocale": {
-        "it": "Medico specialista / Medica specialista (m/f/d)",
-        "en": "Specialist Physician (m/f/d)",
-        "de": "Facharzt / Fachärztin (m/w/d)",
-        "fr": "Médecin spécialiste (h/f/d)"
-      },
-      "description": "Für etablierte medizinische Institutionen in der Deutschschweiz begleiten wir aktuell die Besetzung anspruchsvoller ärztlicher Positionen.\nGesucht werden fachlich versierte und verantwortungsbewusste Persönlichkeiten als:\nFacharzt / Fachärztin (m/w/d)\nDie Position richtet sich an Ärztinnen und Ärzte mit abgeschlossener Facharztausbildung, klinischer Erfahrung sowie ausgeprägter Sozial- und Kommunikationskompetenz.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Medizinische Versorgung stationärer Patientinnen und Patienten\n- Führung ambulanter Sprechstunden\n- Sicherstellung einer fachlich hochwertigen medizinischen Betreuung\n- Unterstützung der ärztlichen Leitung bei strukturellen Aufgaben\n- Mitarbeit bei der Ausbildung von Assistenzärztinnen und Assistenzärzten\n- Unterstützung der Leitung innerhalb des jeweiligen Fachbereichs\n- Interdisziplinäre Zusammenarbeit mit medizinischen und pflegerischen Fachpersonen\nGesuchtes Profil\n- Abgeschlossene Facharztausbildung\n- Fundierte klinische Erfahrung\n- Gute soziale und kommunikative Kompetenz\n- Verantwortungsbewusste und initiative Persönlichkeit\n- Belastbarkeit und professionelles Auftreten\n- Strukturierte und selbständige Arbeitsweise\n- Ausgeprägtes medizinisches Qualitätsbewusstsein\nDie Position bietet\n- Anspruchsvolle fachärztliche Tätigkeit\n- Langfristige berufliche Perspektive\n- Attraktive und zeitgemässe Anstellungsbedingungen\n- Unterschiedliche Möglichkeiten hinsichtlich des Arbeitspensums\n- Professionelles medizinisches Umfeld\n- Absolute Diskretion während des gesamten Auswahlprozesses\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
-      "descriptionByLocale": {
-        "it": "Per le istituzioni mediche consolidate in Svizzera di lingua tedesca, attualmente accompagniamo il riempimento di posizioni mediche esigenti.\nLe personalità professionali e responsabili sono ricercate come:\nSpecialista / Specialista (m/f/d)\nLa posizione è rivolta a medici con formazione specialistica completa, esperienza clinica e forti capacità sociali e di comunicazione.\nPerpetuo\nZurigo\nPROVIA Esecutivo\nLe posizioni chiave a livello esecutivo – sotto assoluta riservatezza e con standard di qualità senza compromessi.\nCon riservatezza assoluta. Processi chiari. Risultati ingannevoli.\nPer i decisori con le richieste più elevate.\nPer i candidati che si aspettano discrezione ed eccellenza.\nSpazio di responsabilità\n- Assistenza medica per gli ospedali\n- Ore di consultazione ambulatoriale\n- Assicurare cure mediche di alta qualità\n- Sostegno alla gestione medica nei compiti strutturali\n- Cooperazione nella formazione degli assistenti medici\n- Supporto per la gestione all'interno del rispettivo reparto\n- Cooperazione interdisciplinare con i professionisti della medicina e della cura\nProfilo ricercato\n- Formazione specializzata completata\n- Esperienza clinica sana\n- Buone competenze sociali e di comunicazione\n- Personalità responsabile e di iniziativa\n- Resilienza e aspetto professionale\n- Metodo di lavoro strutturato e indipendente\n- Forte consapevolezza della qualità medica\nLa posizione offre\n- Lavoro specializzato esigente\n- Prospettive professionali a lungo termine\n- Condizioni di lavoro attraenti e contemporanee\n- Varie possibilità di carico di lavoro\n- Ambiente medico professionale\n- assoluta discrezione durante il processo di selezione\nProcesso di applicazione discreto\nIl contatto viene effettuato esclusivamente confidenziale tramite il pulsante dell'applicazione.\nPROVIA Executive gestisce tutte le richieste e le applicazioni con assoluta discrezione.",
-        "en": "For established medical institutions in German-speaking Switzerland, we currently accompany the filling of demanding medical positions.\nProfessionally experienced and responsible personalities are sought as:\nSpecialist / Specialist (m/f/d)\nThe position is aimed at doctors with completed specialist training, clinical experience and strong social and communication skills.\nPerpetual\nZurich\nPROVIA Executive\nKey positions at executive level – under absolute confidentiality and with uncompromising quality standards.\nAbsolute confidentiality. Clear processes. Binding results.\nFor decision makers with the highest demands.\nFor candidates who expect discretion and excellence.\nArea of responsibility\n- Medical care for inpatients\n- Outpatient consultation hours\n- Ensuring high-quality medical care\n- Support for medical management in structural tasks\n- Cooperation in the training of assistant doctors\n- Support for management within the respective department\n- Interdisciplinary cooperation with medical and nursing professionals\nProfile sought\n- Specialist training completed\n- Sound clinical experience\n- Good social and communication skills\n- Responsible and initiative personality\n- Resilience and professional appearance\n- Structured and independent working method\n- Strong medical quality awareness\nThe position offers\n- Demanding specialist work\n- Long-term professional perspective\n- Attractive and contemporary employment conditions\n- Different possibilities regarding workload\n- Professional medical environment\n- Absolute discretion throughout the selection process\nDiscreet application process\nContact is made exclusively confidentially via the application button.\nPROVIA Executive handles all requests and applications with absolute discretion.",
-        "de": "Für etablierte medizinische Institutionen in der Deutschschweiz begleiten wir aktuell die Besetzung anspruchsvoller ärztlicher Positionen.\nGesucht werden fachlich versierte und verantwortungsbewusste Persönlichkeiten als:\nFacharzt / Fachärztin (m/w/d)\nDie Position richtet sich an Ärztinnen und Ärzte mit abgeschlossener Facharztausbildung, klinischer Erfahrung sowie ausgeprägter Sozial- und Kommunikationskompetenz.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Medizinische Versorgung stationärer Patientinnen und Patienten\n- Führung ambulanter Sprechstunden\n- Sicherstellung einer fachlich hochwertigen medizinischen Betreuung\n- Unterstützung der ärztlichen Leitung bei strukturellen Aufgaben\n- Mitarbeit bei der Ausbildung von Assistenzärztinnen und Assistenzärzten\n- Unterstützung der Leitung innerhalb des jeweiligen Fachbereichs\n- Interdisziplinäre Zusammenarbeit mit medizinischen und pflegerischen Fachpersonen\nGesuchtes Profil\n- Abgeschlossene Facharztausbildung\n- Fundierte klinische Erfahrung\n- Gute soziale und kommunikative Kompetenz\n- Verantwortungsbewusste und initiative Persönlichkeit\n- Belastbarkeit und professionelles Auftreten\n- Strukturierte und selbständige Arbeitsweise\n- Ausgeprägtes medizinisches Qualitätsbewusstsein\nDie Position bietet\n- Anspruchsvolle fachärztliche Tätigkeit\n- Langfristige berufliche Perspektive\n- Attraktive und zeitgemässe Anstellungsbedingungen\n- Unterschiedliche Möglichkeiten hinsichtlich des Arbeitspensums\n- Professionelles medizinisches Umfeld\n- Absolute Diskretion während des gesamten Auswahlprozesses\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
-        "fr": "Pour les établissements médicaux établis en Suisse germanophone, nous accompagnons actuellement le recrutement de postes médicaux exigeants.\nDes personnalités professionnellement expérimentées et responsables sont recherchées:\nSpécialiste / Spécialiste (h/f/d)\nCe poste est destiné aux médecins ayant une formation spécialisée complète, une expérience clinique et de solides compétences sociales et de communication.\nPerpétuelle\nZurich\nDirecteur de PROVIA\nPostes clés au niveau des cadres – sous une confidentialité absolue et avec des normes de qualité sans compromis.\nLa confidentialité absolue. Processus clairs. Des résultats contraignants.\nPour les décideurs les plus exigeants.\nPour les candidats qui attendent discrétion et excellence.\nDomaine de responsabilité\n- Soins médicaux pour les malades hospitalisés\n- Heures de consultation externe\n- Assurer des soins médicaux de qualité\n- Soutien à la gestion médicale dans les tâches structurelles\n- Coopération à la formation des médecins adjoints\n- Soutien à la gestion au sein du département concerné\n- Coopération interdisciplinaire avec les professionnels de la santé et des soins infirmiers\nProfil recherché\n- Formation de spécialistes terminée\n- Bonne expérience clinique\n- Bonnes compétences sociales et en communication\n- Personnalité responsable et initiative\n- Résilience et apparence professionnelle\n- Méthode de travail structurée et indépendante\n- Forte sensibilisation à la qualité médicale\nLa position offre\n- Demande de travail de spécialiste\n- Perspectives professionnelles à long terme\n- Conditions d'emploi attractives et contemporaines\n- Différentes possibilités concernant la charge de travail\n- Milieu médical professionnel\n- Pouvoir discrétionnaire absolu tout au long du processus de sélection\nProcessus de demande discret\nLe contact est fait exclusivement confidentiellement via le bouton d'application.\nPROVIA Executive traite toutes les demandes et applications avec une discrétion absolue."
-      },
-      "location": "Zürich, Zürich",
-      "canton": "ZH",
-      "url": "https://www.provia.jobs/executive/jobs/facharzt_fach%c3%a4rztin_m_w_d__e458",
-      "source": "Provia Executive GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.385Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "health",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-04",
-      "postedDate": "2026-08-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.provia.jobs/executive/jobs/facharzt_fach%c3%a4rztin_m_w_d__e458",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
-        ],
-        "en": [
-          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
-        ],
-        "de": [
-          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
-        ],
-        "fr": [
-          "facharzt-facharztin-m-w-d-zurich-zurich-provia-jobs-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T00:09:04.768Z",
-      "salaryMin": 90500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 90500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.385Z",
+      "validThrough": "2027-01-24T22:42:06.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -548,7 +548,7 @@
       "url": "https://www.provia.jobs/executive/jobs/inspektor_in_f%c3%bcr_elektroinstallationen_m_w_d__e469",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.384Z",
+      "crawledAt": "2026-12-25T22:42:06.207Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -605,7 +605,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.384Z",
+      "validThrough": "2027-01-24T22:42:06.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +639,7 @@
       "url": "https://www.provia.jobs/executive/jobs/oberarzt_ober%c3%a4rztin_m_w_d__e460",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.384Z",
+      "crawledAt": "2026-12-25T22:42:06.207Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -691,16 +691,16 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.384Z",
+      "validThrough": "2027-01-24T22:42:06.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "provia-jobs-26a5e550709c",
       "slug": "account-manager-m-f-d-provia-executive-gmbh-zentralschweiz",
       "slugByLocale": {
-        "de": "account-manager-m-w-d-provia-executive-gmbh-zentralschweiz",
         "it": "account-manager-m-f-d-provia-executive-gmbh-zentralschweiz",
         "en": "account-manager-m-f-d-provia-executive-gmbh-zentralschweiz",
+        "de": "account-manager-m-w-d-provia-executive-gmbh-zentralschweiz",
         "fr": "gestionnaire-de-comptes-h-f-d-provia-executive-gmbh-zentralschweiz-nidwalden"
       },
       "company": "Provia Executive GmbH",
@@ -708,16 +708,16 @@
       "companyDomain": "provia.jobs",
       "title": "Account Manager (m/w/d)",
       "titleByLocale": {
-        "de": "Account Manager (m/w/d)",
         "it": "Account Manager (m/f/d)",
         "en": "Account Manager (m/f/d)",
+        "de": "Account Manager (m/w/d)",
         "fr": "Gestionnaire de comptes (h/f/d)"
       },
       "description": "Für ein international ausgerichtetes Technologieumfeld wird eine vertriebsstarke Persönlichkeit gesucht, die Kundenbeziehungen überwiegend über digitale Kommunikationskanäle betreut und weiterentwickelt. Im Mittelpunkt stehen der systematische Ausbau bestehender Kundenpotenziale, die Gewinnung neuer Kunden sowie eine professionelle technische Lösungsberatung aus der Distanz.\nGesucht wird eine fachlich überzeugende und verantwortungsbewusste Persönlichkeit als:\nAccount Manager (m/w/d)\nDie Position verbindet digitalen Vertrieb, technische Kundenberatung und aktive Marktbearbeitung in einem technologisch geprägten Umfeld.\nUnbefristet\nNidwalden\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Systematische Entwicklung des Umsatzes bei bestehenden Kunden sowie gezielte Gewinnung neuer Geschäftsbeziehungen\n- Betreuung eines definierten Kunden- und Marktgebiets mit Schwerpunkt auf digitalen und virtuellen Vertriebskanälen\n- Analyse konkreter Kundenanforderungen und Erarbeitung geeigneter technischer Lösungsansätze\n- Konsequente Bearbeitung von Leads, Verkaufschancen und Angeboten über den gesamten Vertriebsprozess hinweg\n- Aktive Neukundenansprache über Outbound-Telefonie und weitere digitale Kontaktkanäle\n- Durchführung virtueller Produktpräsentationen sowie lösungsorientierte Beratung zu technischen Anwendungen\n- Koordination mit internen Fachbereichen zur Sicherstellung einer konsistenten und professionellen Kundenbetreuung\nGesuchtes Profil\n- Sehr gute Kommunikationsfähigkeit in Deutsch, Französisch und Englisch\n- Ausgeprägte Vertriebsorientierung in Verbindung mit technischem Hintergrund oder hoher technischer Affinität\n- Strukturierte und zuverlässige Arbeitsweise mit ausgeprägtem Organisationstalent\n- Fähigkeit, Kundenbeziehungen auch ohne kontinuierlichen persönlichen Vor-Ort-Kontakt professionell aufzubauen und zu entwickeln\n- Teamorientierte Persönlichkeit mit hoher Bereitschaft zur internen Zusammenarbeit\n- Erfahrung im Remote Sales beziehungsweise im virtuellen Vertrieb von Vorteil\nDie Position bietet\n- Verantwortungsvolle Vertriebsfunktion mit eigenem Gestaltungsspielraum\n- Tätigkeit in einem professionellen, international geprägten Technologieumfeld\n- Vergütungsmodell mit leistungsabhängigen Komponenten\n- Strukturierte Einarbeitung sowie fachliche Trainings und persönliche Entwicklungsmöglichkeiten\n- Flexible Arbeitszeiten und Möglichkeit für Homeoffice\n- Zusätzliche Leistungen unter anderem im Bereich Vorsorge, Gesundheitsförderung, Parkplatz und Loyalitätsleistungen\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
       "descriptionByLocale": {
-        "de": "Für ein international ausgerichtetes Technologieumfeld wird eine vertriebsstarke Persönlichkeit gesucht, die Kundenbeziehungen überwiegend über digitale Kommunikationskanäle betreut und weiterentwickelt. Im Mittelpunkt stehen der systematische Ausbau bestehender Kundenpotenziale, die Gewinnung neuer Kunden sowie eine professionelle technische Lösungsberatung aus der Distanz.\nGesucht wird eine fachlich überzeugende und verantwortungsbewusste Persönlichkeit als:\nAccount Manager (m/w/d)\nDie Position verbindet digitalen Vertrieb, technische Kundenberatung und aktive Marktbearbeitung in einem technologisch geprägten Umfeld.\nUnbefristet\nNidwalden\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Systematische Entwicklung des Umsatzes bei bestehenden Kunden sowie gezielte Gewinnung neuer Geschäftsbeziehungen\n- Betreuung eines definierten Kunden- und Marktgebiets mit Schwerpunkt auf digitalen und virtuellen Vertriebskanälen\n- Analyse konkreter Kundenanforderungen und Erarbeitung geeigneter technischer Lösungsansätze\n- Konsequente Bearbeitung von Leads, Verkaufschancen und Angeboten über den gesamten Vertriebsprozess hinweg\n- Aktive Neukundenansprache über Outbound-Telefonie und weitere digitale Kontaktkanäle\n- Durchführung virtueller Produktpräsentationen sowie lösungsorientierte Beratung zu technischen Anwendungen\n- Koordination mit internen Fachbereichen zur Sicherstellung einer konsistenten und professionellen Kundenbetreuung\nGesuchtes Profil\n- Sehr gute Kommunikationsfähigkeit in Deutsch, Französisch und Englisch\n- Ausgeprägte Vertriebsorientierung in Verbindung mit technischem Hintergrund oder hoher technischer Affinität\n- Strukturierte und zuverlässige Arbeitsweise mit ausgeprägtem Organisationstalent\n- Fähigkeit, Kundenbeziehungen auch ohne kontinuierlichen persönlichen Vor-Ort-Kontakt professionell aufzubauen und zu entwickeln\n- Teamorientierte Persönlichkeit mit hoher Bereitschaft zur internen Zusammenarbeit\n- Erfahrung im Remote Sales beziehungsweise im virtuellen Vertrieb von Vorteil\nDie Position bietet\n- Verantwortungsvolle Vertriebsfunktion mit eigenem Gestaltungsspielraum\n- Tätigkeit in einem professionellen, international geprägten Technologieumfeld\n- Vergütungsmodell mit leistungsabhängigen Komponenten\n- Strukturierte Einarbeitung sowie fachliche Trainings und persönliche Entwicklungsmöglichkeiten\n- Flexible Arbeitszeiten und Möglichkeit für Homeoffice\n- Zusätzliche Leistungen unter anderem im Bereich Vorsorge, Gesundheitsförderung, Parkplatz und Loyalitätsleistungen\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
         "it": "Per un ambiente tecnologico orientato a livello internazionale, è ricercata una personalità che gestisce e sviluppa principalmente le relazioni con i clienti attraverso canali di comunicazione digitale. L'attenzione è rivolta all'espansione sistematica del potenziale dei clienti esistenti, all'acquisizione di nuovi clienti e alla consulenza di soluzioni tecniche professionali a distanza.\nUna personalità professionalmente convincente e responsabile è ricercata come:\nAccount Manager (m/f/d)\nLa posizione combina vendite digitali, consulenza tecnica del cliente e sviluppo attivo del mercato in un ambiente tecnologicamente sagomato.\nPerpetuo\nNidwalden\nPROVIA Esecutivo\nLe posizioni chiave a livello esecutivo – sotto assoluta riservatezza e con standard di qualità senza compromessi.\nCon riservatezza assoluta. Processi chiari. Risultati ingannevoli.\nPer i decisori con le più alte richieste.\nPer i candidati che si aspettano discrezione ed eccellenza.\nSpazio di responsabilità\n- Sviluppo sistematico delle vendite per i clienti esistenti e acquisizione mirata di nuove relazioni commerciali\n- Supporto per un'area clienti e di mercato definita con un focus sui canali di vendita digitali e virtuali\n- Analisi di specifiche esigenze del cliente e sviluppo di soluzioni tecniche adeguate\n- Trattamento coerente di lead, opportunità di vendita e offerte durante il processo di vendita\n- Nuovo contatto con i clienti attivo tramite telefonia in uscita e altri canali di contatto digitali\n- Attuazione delle presentazioni di prodotti virtuali e consulenza orientata alla soluzione sulle applicazioni tecniche\n- Coordinamento con i dipartimenti interni per garantire un supporto clienti coerente e professionale\nProfilo ricercato\n- Molto buone capacità di comunicazione in tedesco, francese e inglese\n- Forte orientamento di vendita in relazione a uno sfondo tecnico o ad alta affinità tecnica\n- Metodo di lavoro strutturato e affidabile con un forte talento organizzativo\n- Capacità di stabilire e sviluppare professionalmente relazioni con i clienti anche senza contatto personale continuo\n- Personalità orientata al team con elevata disponibilità a collaborare internamente\n- L'esperienza nelle vendite remote o vendite virtuali è un vantaggio\nLa posizione offre\n- Funzione di distribuzione responsabile con il proprio scopo creativo\n- Lavorare in un ambiente tecnologico professionale e a livello internazionale\n- Modello di compensazione con componenti correlati alle prestazioni\n- Conoscenze strutturate, formazione professionale e opportunità di sviluppo personale\n- Orario di lavoro flessibile e possibilità di ufficio domestico\n- Servizi aggiuntivi in settori quali prevenzione, promozione della salute, parcheggio e servizi di fidelizzazione\nProcesso di applicazione discreto\nIl contatto viene effettuato esclusivamente confidenziale tramite il pulsante dell'applicazione.\nPROVIA Executive gestisce tutte le richieste e le applicazioni con assoluta discrezione.",
         "en": "For an internationally oriented technology environment, a sales-strong personality is sought who primarily manages and develops customer relationships via digital communication channels. The focus is on the systematic expansion of existing customer potential, the acquisition of new customers and professional technical solution consulting from a distance.\nA professionally convincing and responsible personality is sought as:\nAccount Manager (m/f/d)\nThe position combines digital sales, technical customer advice and active market development in a technologically shaped environment.\nPerpetual\nNidwalden\nPROVIA Executive\nKey positions at executive level – under absolute confidentiality and with uncompromising quality standards.\nAbsolute confidentiality. Clear processes. Binding results.\nFor decision-makers with the highest demands.\nFor candidates who expect discretion and excellence.\nArea of responsibility\n- Systematic development of sales for existing customers as well as targeted acquisition of new business relationships\n- Support for a defined customer and market area with a focus on digital and virtual sales channels\n- Analysis of specific customer requirements and development of suitable technical solutions\n- Consistent processing of leads, sales opportunities and offers throughout the sales process\n- Active new customer contact via outbound telephony and other digital contact channels\n- Implementation of virtual product presentations as well as solution-oriented advice on technical applications\n- Coordination with internal departments to ensure consistent and professional customer support\nProfile sought\n- Very good communication skills in German, French and English\n- Strong sales orientation in connection with a technical background or high technical affinity\n- Structured and reliable working method with a strong organisational talent\n- Ability to professionally establish and develop customer relationships even without continuous personal on-site contact\n- Team-oriented personality with high willingness to cooperate internally\n- Experience in remote sales or virtual sales is an advantage\nThe position offers\n- Responsible distribution function with its own creative scope\n- Working in a professional, internationally shaped technology environment\n- Compensation model with performance-related components\n- Structured familiarisation as well as professional training and personal development opportunities\n- Flexible working hours and possibility for home office\n- Additional services in areas such as prevention, health promotion, parking and loyalty services\nDiscreet application process\nContact is made exclusively confidentially via the application button.\nPROVIA Executive handles all requests and applications with absolute discretion.",
+        "de": "Für ein international ausgerichtetes Technologieumfeld wird eine vertriebsstarke Persönlichkeit gesucht, die Kundenbeziehungen überwiegend über digitale Kommunikationskanäle betreut und weiterentwickelt. Im Mittelpunkt stehen der systematische Ausbau bestehender Kundenpotenziale, die Gewinnung neuer Kunden sowie eine professionelle technische Lösungsberatung aus der Distanz.\nGesucht wird eine fachlich überzeugende und verantwortungsbewusste Persönlichkeit als:\nAccount Manager (m/w/d)\nDie Position verbindet digitalen Vertrieb, technische Kundenberatung und aktive Marktbearbeitung in einem technologisch geprägten Umfeld.\nUnbefristet\nNidwalden\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Systematische Entwicklung des Umsatzes bei bestehenden Kunden sowie gezielte Gewinnung neuer Geschäftsbeziehungen\n- Betreuung eines definierten Kunden- und Marktgebiets mit Schwerpunkt auf digitalen und virtuellen Vertriebskanälen\n- Analyse konkreter Kundenanforderungen und Erarbeitung geeigneter technischer Lösungsansätze\n- Konsequente Bearbeitung von Leads, Verkaufschancen und Angeboten über den gesamten Vertriebsprozess hinweg\n- Aktive Neukundenansprache über Outbound-Telefonie und weitere digitale Kontaktkanäle\n- Durchführung virtueller Produktpräsentationen sowie lösungsorientierte Beratung zu technischen Anwendungen\n- Koordination mit internen Fachbereichen zur Sicherstellung einer konsistenten und professionellen Kundenbetreuung\nGesuchtes Profil\n- Sehr gute Kommunikationsfähigkeit in Deutsch, Französisch und Englisch\n- Ausgeprägte Vertriebsorientierung in Verbindung mit technischem Hintergrund oder hoher technischer Affinität\n- Strukturierte und zuverlässige Arbeitsweise mit ausgeprägtem Organisationstalent\n- Fähigkeit, Kundenbeziehungen auch ohne kontinuierlichen persönlichen Vor-Ort-Kontakt professionell aufzubauen und zu entwickeln\n- Teamorientierte Persönlichkeit mit hoher Bereitschaft zur internen Zusammenarbeit\n- Erfahrung im Remote Sales beziehungsweise im virtuellen Vertrieb von Vorteil\nDie Position bietet\n- Verantwortungsvolle Vertriebsfunktion mit eigenem Gestaltungsspielraum\n- Tätigkeit in einem professionellen, international geprägten Technologieumfeld\n- Vergütungsmodell mit leistungsabhängigen Komponenten\n- Strukturierte Einarbeitung sowie fachliche Trainings und persönliche Entwicklungsmöglichkeiten\n- Flexible Arbeitszeiten und Möglichkeit für Homeoffice\n- Zusätzliche Leistungen unter anderem im Bereich Vorsorge, Gesundheitsförderung, Parkplatz und Loyalitätsleistungen\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
         "fr": "Pour un environnement technologique orienté vers l'international, une personnalité forte en termes de ventes est recherchée qui gère et développe principalement les relations client via les canaux de communication numériques. L'accent est mis sur l'expansion systématique du potentiel client existant, l'acquisition de nouveaux clients et le conseil technique professionnel à distance.\nUne personnalité professionnellement convaincante et responsable est recherchée:\nGestionnaire de comptes (h/f/d)\nLa position combine ventes numériques, conseils techniques à la clientèle et développement actif du marché dans un environnement technologique.\nPerpétuelle\nNidwalden\nDirecteur de PROVIA\nPostes clés au niveau des cadres – sous une confidentialité absolue et avec des normes de qualité sans compromis.\nLa confidentialité absolue. Processus clairs. Des résultats contraignants.\nPour les décideurs qui ont les plus hautes exigences.\nPour les candidats qui attendent discrétion et excellence.\nDomaine de responsabilité\n- Développement systématique des ventes pour les clients existants et acquisition ciblée de nouvelles relations d'affaires\n- Prise en charge d'un client et d'une zone de marché définie, en mettant l'accent sur les canaux de vente numériques et virtuels\n- Analyse des besoins spécifiques des clients et développement de solutions techniques appropriées\n- Traitement cohérent des pistes, des débouchés et des offres tout au long du processus de vente\n- Nouveau contact client actif via la téléphonie sortante et d'autres canaux de contact numériques\n- Mise en œuvre de présentations de produits virtuels ainsi que de conseils axés sur la solution sur les applications techniques\n- Coordination avec les ministères internes pour assurer un soutien à la clientèle cohérent et professionnel\nProfil recherché\n- Très bonnes compétences en communication en allemand, français et anglais\n- Forte orientation des ventes en lien avec un fond technique ou une affinité technique élevée\n- Méthode de travail structurée et fiable avec un fort talent organisationnel\n- Capacité d'établir et de développer des relations professionnelles avec les clients même sans contact personnel continu sur place\n- Personnalité orientée vers l'équipe, très disposée à coopérer en interne\n- L'expérience des ventes à distance ou virtuelles est un avantage\nLa position offre\n- Fonction de distribution responsable avec sa propre portée créative\n- Travailler dans un environnement technologique professionnel et international\n- Modèle de rémunération avec composants liés à la performance\n- Familiarisation structurée et possibilités de formation professionnelle et de développement personnel\n- Horaires de travail flexibles et possibilité de bureau à domicile\n- Services supplémentaires dans des domaines tels que la prévention, la promotion de la santé, le stationnement et la fidélisation\nProcessus de demande discret\nLe contact est fait exclusivement confidentiellement via le bouton d'application.\nPROVIA Executive traite toutes les demandes et applications avec une discrétion absolue."
       },
       "location": "Zentralschweiz, Nidwalden",
@@ -725,7 +725,7 @@
       "url": "https://www.provia.jobs/executive/jobs/account_manager_e474",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.383Z",
+      "crawledAt": "2026-12-25T22:42:06.206Z",
       "addressLocality": "Zentralschweiz",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -745,6 +745,24 @@
       "applyUrl": "https://www.provia.jobs/executive/jobs/account_manager_e474",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
+        ],
+        "en": [
+          "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
+        ],
+        "de": [
+          "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
+        ],
+        "fr": [
+          "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-24T22:16:36.724Z",
       "salaryMin": 72000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -759,26 +777,96 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.383Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:16:36.724Z",
+      "validThrough": "2027-01-24T22:42:06.206Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "provia-jobs-9358588fbc31",
+      "slug": "responsabile-di-progetto-per-impianti-idraulici-m-f-d-provia-executive-gmbh-zurich-zurich",
+      "slugByLocale": {
+        "it": "responsabile-di-progetto-per-impianti-idraulici-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "en": "plumbing-project-manager-m-f-d-provia-executive-gmbh-zurich-zurich",
+        "de": "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich",
+        "fr": "responsable-de-projet-en-installations-sanitaires-h-f-d-provia-executive-gmbh-zurich-zurich"
+      },
+      "company": "Provia Executive GmbH",
+      "companyKey": "provia-jobs",
+      "companyDomain": "provia.jobs",
+      "title": "Projektleiter Sanitär (m/w/d)",
+      "titleByLocale": {
+        "it": "Responsabile di progetto per impianti idraulici (m/f/d)",
+        "en": "Plumbing Project Manager (m/f/d)",
+        "de": "Projektleiter Sanitär (m/w/d)",
+        "fr": "Responsable de projet en installations sanitaires (h/f/d)"
+      },
+      "description": "Im Bereich Gebäudetechnik werden Sanitärprojekte mittlerer bis grösserer Dimension umgesetzt. Die Projektleitung übernimmt dabei Verantwortung von der Planung bis zur Realisierung. Für diese Aufgabe wird eine selbstständige Persönlichkeit mit Ambitionen für den nächsten Karriereschritt gesucht.\nGesucht wird eine fachlich überzeugende und verantwortungsbewusste Persönlichkeit als:\nProjektleiter Sanitär (m/w/d)\nDie Position verbindet eigenständige Projektverantwortung mit der Möglichkeit, sich innerhalb von zwei bis fünf Jahren zur Abteilungsleitung Sanitär zu entwickeln.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Sanitärprojekte mittlerer bis grösserer Dimension eigenständig führen und bis zur Umsetzung begleiten\n- Zugewiesene Projekte organisieren und die Zusammenarbeit im Projektteam koordinieren\n- Offerten für Sanitärprojekte erarbeiten\n- An der Planung und technischen Umsetzung mitwirken\n- Den Einkauf bei der Auswahl und Beschaffung von Leistungen und Material unterstützen\nGesuchtes Profil\n- Mehrjährige Berufserfahrung im Sanitärbereich und in der Projektleitung\n- Abgeschlossene Ausbildung als Gebäudetechnikplaner Sanitär oder eine gleichwertige Qualifikation\n- Höhere Fachausbildung von Vorteil\n- Selbstständige Arbeitsweise und Bereitschaft, Verantwortung für Projekte zu übernehmen\n- Ambition, sich fachlich und persönlich für eine spätere Abteilungsleitung weiterzuentwickeln\n- Kundenorientiertes Auftreten, Teamfähigkeit und Belastbarkeit\nDie Position bietet\n- Perspektive auf die Abteilungsleitung Sanitär innerhalb von zwei bis fünf Jahren\n- Verantwortung für Sanitärprojekte mittlerer bis grösserer Dimension\n- Möglichkeiten zur fachlichen Entwicklung durch interne und externe Weiterbildung\n- Raum, Abläufe mitzugestalten und Verantwortung zu übernehmen\n- Mindestens fünf Wochen Ferien mit der Möglichkeit, zusätzliche Ferientage zu erwerben\n- Firmenfahrzeug mit Tankkarte und Option zur privaten Nutzung\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
+      "descriptionByLocale": {
+        "it": "Nell'ambito della tecnologia di costruzione, vengono implementati progetti sanitari di dimensioni medio-grandi. La gestione del progetto si assume la responsabilità di pianificare l'implementazione. Per questo compito si cerca una personalità indipendente con ambizioni per il prossimo passo di carriera.\nUna personalità professionalmente convincente e responsabile è ricercata come:\nResponsabile del progetto Sanitary (m/f/d)\nLa posizione combina la responsabilità del progetto indipendente con l'opportunità di svilupparsi nella gestione dipartimentale della sanificazione entro due o cinque anni.\nPerpetuo\nZurigo\nPROVIA Esecutivo\nLe posizioni chiave a livello esecutivo – sotto assoluta riservatezza e con standard di qualità senza compromessi.\nCon riservatezza assoluta. Processi chiari. Risultati ingannevoli.\nPer i decisori con le richieste più elevate.\nPer i candidati che si aspettano discrezione ed eccellenza.\nSpazio di responsabilità\n- Piombo progetti sanitari di medie e grandi dimensioni indipendentemente e li accompagnano fino all'implementazione\n- Organizza progetti assegnati e coordina la cooperazione nel team di progetto\n- Sviluppo di offerte per progetti sanitari\n- Partecipazione alla progettazione e alla realizzazione tecnica\n- Sostegno all'acquisto nella selezione e nell'approvvigionamento di servizi e materiali\nProfilo ricercato\n- Diversi anni di esperienza professionale nel settore sanitario e nella gestione dei progetti\n- Formazione completa come pianificatore di costruzione per impianti sanitari o qualifica equivalente\n- Formazione tecnica superiore benefica\n- Metodi di lavoro indipendenti e volontà di assumersi la responsabilità di progetti\n- Ambizione di sviluppare professionalmente e personalmente per la successiva gestione del dipartimento\n- aspetto orientato al cliente, lavoro di squadra e resilienza\nLa posizione offre\n- Prospettiva sulla gestione dipartimentale dei servizi igienico-sanitari entro due o cinque anni\n- Responsabilità per progetti sanitari di dimensione medio-grandi\n- Opportunità di sviluppo professionale attraverso la formazione interna ed esterna\n- Spazio per modellare i processi e assumersi la responsabilità\n- Almeno cinque settimane di vacanze con la possibilità di acquistare vacanze aggiuntive\n- Veicolo aziendale con carta carburante e opzione per uso privato\nProcesso di applicazione discreto\nIl contatto viene effettuato esclusivamente confidenziale tramite il pulsante dell'applicazione.\nPROVIA Executive gestisce tutte le richieste e le applicazioni con assoluta discrezione.",
+        "en": "In the area of building technology, sanitary projects of medium to larger dimensions are implemented. Project management assumes responsibility from planning to implementation. For this task, an independent personality with ambitions for the next career step is sought.\nA professionally convincing and responsible personality is sought as:\nProject Manager Sanitary (m/f/d)\nThe position combines independent project responsibility with the opportunity to develop into departmental management of sanitation within two to five years.\nPerpetual\nZurich\nPROVIA Executive\nKey positions at executive level – under absolute confidentiality and with uncompromising quality standards.\nAbsolute confidentiality. Clear processes. Binding results.\nFor decision makers with the highest demands.\nFor candidates who expect discretion and excellence.\nArea of responsibility\n- Lead sanitary projects of medium to larger dimensions independently and accompany them until implementation\n- Organise assigned projects and coordinate cooperation in the project team\n- Developing offers for sanitary projects\n- Participating in planning and technical implementation\n- Support purchasing in the selection and procurement of services and materials\nProfile sought\n- Several years of professional experience in the sanitary sector and in project management\n- Completed training as a building engineering planner for sanitary facilities or equivalent qualification\n- Higher technical training beneficial\n- Independent working methods and willingness to take responsibility for projects\n- Ambition to develop professionally and personally for later department management\n- Customer-oriented appearance, teamwork and resilience\nThe position offers\n- Perspective on the departmental management of sanitation within two to five years\n- Responsibility for sanitation projects of medium to larger dimension\n- Opportunities for professional development through internal and external training\n- Space to shape processes and take responsibility\n- At least five weeks of holidays with the possibility to purchase additional holidays\n- Company vehicle with fuel card and option for private use\nDiscreet application process\nContact is made exclusively confidentially via the application button.\nPROVIA Executive handles all requests and applications with absolute discretion.",
+        "de": "Im Bereich Gebäudetechnik werden Sanitärprojekte mittlerer bis grösserer Dimension umgesetzt. Die Projektleitung übernimmt dabei Verantwortung von der Planung bis zur Realisierung. Für diese Aufgabe wird eine selbstständige Persönlichkeit mit Ambitionen für den nächsten Karriereschritt gesucht.\nGesucht wird eine fachlich überzeugende und verantwortungsbewusste Persönlichkeit als:\nProjektleiter Sanitär (m/w/d)\nDie Position verbindet eigenständige Projektverantwortung mit der Möglichkeit, sich innerhalb von zwei bis fünf Jahren zur Abteilungsleitung Sanitär zu entwickeln.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Sanitärprojekte mittlerer bis grösserer Dimension eigenständig führen und bis zur Umsetzung begleiten\n- Zugewiesene Projekte organisieren und die Zusammenarbeit im Projektteam koordinieren\n- Offerten für Sanitärprojekte erarbeiten\n- An der Planung und technischen Umsetzung mitwirken\n- Den Einkauf bei der Auswahl und Beschaffung von Leistungen und Material unterstützen\nGesuchtes Profil\n- Mehrjährige Berufserfahrung im Sanitärbereich und in der Projektleitung\n- Abgeschlossene Ausbildung als Gebäudetechnikplaner Sanitär oder eine gleichwertige Qualifikation\n- Höhere Fachausbildung von Vorteil\n- Selbstständige Arbeitsweise und Bereitschaft, Verantwortung für Projekte zu übernehmen\n- Ambition, sich fachlich und persönlich für eine spätere Abteilungsleitung weiterzuentwickeln\n- Kundenorientiertes Auftreten, Teamfähigkeit und Belastbarkeit\nDie Position bietet\n- Perspektive auf die Abteilungsleitung Sanitär innerhalb von zwei bis fünf Jahren\n- Verantwortung für Sanitärprojekte mittlerer bis grösserer Dimension\n- Möglichkeiten zur fachlichen Entwicklung durch interne und externe Weiterbildung\n- Raum, Abläufe mitzugestalten und Verantwortung zu übernehmen\n- Mindestens fünf Wochen Ferien mit der Möglichkeit, zusätzliche Ferientage zu erwerben\n- Firmenfahrzeug mit Tankkarte und Option zur privaten Nutzung\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
+        "fr": "Dans le domaine de la technologie du bâtiment, des projets sanitaires de dimensions moyennes à plus grandes sont mis en œuvre. La gestion du projet assume la responsabilité de la planification à la mise en oeuvre. Pour cette tâche, une personnalité indépendante avec des ambitions pour la prochaine étape de carrière est recherchée.\nUne personnalité professionnellement convaincante et responsable est recherchée:\nGestionnaire de projet Sanitaire (h/f/d)\nCe poste combine la responsabilité indépendante du projet et la possibilité de se transformer en gestion ministérielle de l'assainissement d'ici deux à cinq ans.\nPerpétuelle\nZurich\nDirecteur de PROVIA\nPostes clés au niveau des cadres – sous une confidentialité absolue et avec des normes de qualité sans compromis.\nLa confidentialité absolue. Processus clairs. Des résultats contraignants.\nPour les décideurs les plus exigeants.\nPour les candidats qui attendent discrétion et excellence.\nDomaine de responsabilité\n- Diriger les projets sanitaires de dimensions moyennes à grandes indépendamment et les accompagner jusqu'à leur mise en œuvre\n- Organiser les projets assignés et coordonner la coopération au sein de l'équipe de projet\n- Développer des offres pour des projets sanitaires\n- Participation à la planification et à la mise en œuvre technique\n- Appuyer l'achat dans la sélection et l'achat de services et de matériel\nProfil recherché\n- Plusieurs années d'expérience professionnelle dans le secteur sanitaire et dans la gestion de projets\n- Formation complète en tant que planificateur d'ingénierie du bâtiment pour les installations sanitaires ou qualification équivalente\n- Formation technique supérieure bénéfique\n- Méthodes de travail indépendantes et volonté de prendre en charge les projets\n- L'ambition de se développer professionnellement et personnellement pour la gestion ultérieure du département\n- Aspect orienté client, travail d'équipe et résilience\nLa position offre\n- Point de vue sur la gestion ministérielle de l'assainissement dans les deux à cinq ans\n- Responsabilité pour les projets d'assainissement de dimension moyenne à plus grande\n- Possibilités de perfectionnement professionnel grâce à une formation interne et externe\n- Espace pour façonner les processus et prendre des responsabilités\n- Au moins cinq semaines de vacances avec la possibilité d'acheter des vacances supplémentaires\n- Véhicule d'entreprise avec carte carburant et option pour usage privé\nProcessus de demande discret\nLe contact est fait exclusivement confidentiellement via le bouton d'application.\nPROVIA Executive traite toutes les demandes et applications avec une discrétion absolue."
+      },
+      "location": "Zürich, Zürich",
+      "canton": "ZH",
+      "url": "https://www.provia.jobs/executive/jobs/projektleiter_sanit%c3%a4r_m_w_d__e476",
+      "source": "Provia Executive GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T22:42:06.195Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-25",
+      "postedDate": "2026-09-25",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.provia.jobs/executive/jobs/projektleiter_sanit%c3%a4r_m_w_d__e476",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch",
+        "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
-        ],
-        "de": [
-          "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
-        ],
         "it": [
-          "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
+          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch",
+          "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich"
         ],
         "en": [
-          "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
+          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "de": [
+          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
+        ],
+        "fr": [
+          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
         ]
       },
-      "previousSlugs": [
-        "account-manager-m-w-d-zentralschweiz-nidwalden-provia-jobs-ch"
-      ]
+      "firstSeenAt": "2026-12-19T00:09:04.725Z",
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T22:42:06.195Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "provia-jobs-d5adb26e7205",
@@ -811,7 +899,7 @@
       "url": "https://www.provia.jobs/executive/jobs/versicherungs_finanzberater_in_m_w_d__e475",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.373Z",
+      "crawledAt": "2026-12-25T22:42:06.195Z",
       "addressLocality": "Schindellegi",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -863,7 +951,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.373Z",
+      "validThrough": "2027-01-24T22:42:06.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -897,7 +985,7 @@
       "url": "https://www.provia.jobs/executive/jobs/versicherungs_finanzberater_in_quer_und_neueinsteiger_m_w_d__e477",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.372Z",
+      "crawledAt": "2026-12-25T22:42:06.194Z",
       "addressLocality": "Schindellegi",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -952,182 +1040,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.372Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "provia-jobs-9358588fbc31",
-      "slug": "responsabile-di-progetto-per-impianti-idraulici-m-f-d-provia-executive-gmbh-zurich-zurich",
-      "slugByLocale": {
-        "it": "responsabile-di-progetto-per-impianti-idraulici-m-f-d-provia-executive-gmbh-zurich-zurich",
-        "en": "plumbing-project-manager-m-f-d-provia-executive-gmbh-zurich-zurich",
-        "de": "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich",
-        "fr": "responsable-de-projet-en-installations-sanitaires-h-f-d-provia-executive-gmbh-zurich-zurich"
-      },
-      "company": "Provia Executive GmbH",
-      "companyKey": "provia-jobs",
-      "companyDomain": "provia.jobs",
-      "title": "Projektleiter Sanitär (m/w/d)",
-      "titleByLocale": {
-        "it": "Responsabile di progetto per impianti idraulici (m/f/d)",
-        "en": "Plumbing Project Manager (m/f/d)",
-        "de": "Projektleiter Sanitär (m/w/d)",
-        "fr": "Responsable de projet en installations sanitaires (h/f/d)"
-      },
-      "description": "Im Bereich Gebäudetechnik werden Sanitärprojekte mittlerer bis grösserer Dimension umgesetzt. Die Projektleitung übernimmt dabei Verantwortung von der Planung bis zur Realisierung. Für diese Aufgabe wird eine selbstständige Persönlichkeit mit Ambitionen für den nächsten Karriereschritt gesucht.\nGesucht wird eine fachlich überzeugende und verantwortungsbewusste Persönlichkeit als:\nProjektleiter Sanitär (m/w/d)\nDie Position verbindet eigenständige Projektverantwortung mit der Möglichkeit, sich innerhalb von zwei bis fünf Jahren zur Abteilungsleitung Sanitär zu entwickeln.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Sanitärprojekte mittlerer bis grösserer Dimension eigenständig führen und bis zur Umsetzung begleiten\n- Zugewiesene Projekte organisieren und die Zusammenarbeit im Projektteam koordinieren\n- Offerten für Sanitärprojekte erarbeiten\n- An der Planung und technischen Umsetzung mitwirken\n- Den Einkauf bei der Auswahl und Beschaffung von Leistungen und Material unterstützen\nGesuchtes Profil\n- Mehrjährige Berufserfahrung im Sanitärbereich und in der Projektleitung\n- Abgeschlossene Ausbildung als Gebäudetechnikplaner Sanitär oder eine gleichwertige Qualifikation\n- Höhere Fachausbildung von Vorteil\n- Selbstständige Arbeitsweise und Bereitschaft, Verantwortung für Projekte zu übernehmen\n- Ambition, sich fachlich und persönlich für eine spätere Abteilungsleitung weiterzuentwickeln\n- Kundenorientiertes Auftreten, Teamfähigkeit und Belastbarkeit\nDie Position bietet\n- Perspektive auf die Abteilungsleitung Sanitär innerhalb von zwei bis fünf Jahren\n- Verantwortung für Sanitärprojekte mittlerer bis grösserer Dimension\n- Möglichkeiten zur fachlichen Entwicklung durch interne und externe Weiterbildung\n- Raum, Abläufe mitzugestalten und Verantwortung zu übernehmen\n- Mindestens fünf Wochen Ferien mit der Möglichkeit, zusätzliche Ferientage zu erwerben\n- Firmenfahrzeug mit Tankkarte und Option zur privaten Nutzung\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
-      "descriptionByLocale": {
-        "it": "Nell'ambito della tecnologia di costruzione, vengono implementati progetti sanitari di dimensioni medio-grandi. La gestione del progetto si assume la responsabilità di pianificare l'implementazione. Per questo compito si cerca una personalità indipendente con ambizioni per il prossimo passo di carriera.\nUna personalità professionalmente convincente e responsabile è ricercata come:\nResponsabile del progetto Sanitary (m/f/d)\nLa posizione combina la responsabilità del progetto indipendente con l'opportunità di svilupparsi nella gestione dipartimentale della sanificazione entro due o cinque anni.\nPerpetuo\nZurigo\nPROVIA Esecutivo\nLe posizioni chiave a livello esecutivo – sotto assoluta riservatezza e con standard di qualità senza compromessi.\nCon riservatezza assoluta. Processi chiari. Risultati ingannevoli.\nPer i decisori con le richieste più elevate.\nPer i candidati che si aspettano discrezione ed eccellenza.\nSpazio di responsabilità\n- Piombo progetti sanitari di medie e grandi dimensioni indipendentemente e li accompagnano fino all'implementazione\n- Organizza progetti assegnati e coordina la cooperazione nel team di progetto\n- Sviluppo di offerte per progetti sanitari\n- Partecipazione alla progettazione e alla realizzazione tecnica\n- Sostegno all'acquisto nella selezione e nell'approvvigionamento di servizi e materiali\nProfilo ricercato\n- Diversi anni di esperienza professionale nel settore sanitario e nella gestione dei progetti\n- Formazione completa come pianificatore di costruzione per impianti sanitari o qualifica equivalente\n- Formazione tecnica superiore benefica\n- Metodi di lavoro indipendenti e volontà di assumersi la responsabilità di progetti\n- Ambizione di sviluppare professionalmente e personalmente per la successiva gestione del dipartimento\n- aspetto orientato al cliente, lavoro di squadra e resilienza\nLa posizione offre\n- Prospettiva sulla gestione dipartimentale dei servizi igienico-sanitari entro due o cinque anni\n- Responsabilità per progetti sanitari di dimensione medio-grandi\n- Opportunità di sviluppo professionale attraverso la formazione interna ed esterna\n- Spazio per modellare i processi e assumersi la responsabilità\n- Almeno cinque settimane di vacanze con la possibilità di acquistare vacanze aggiuntive\n- Veicolo aziendale con carta carburante e opzione per uso privato\nProcesso di applicazione discreto\nIl contatto viene effettuato esclusivamente confidenziale tramite il pulsante dell'applicazione.\nPROVIA Executive gestisce tutte le richieste e le applicazioni con assoluta discrezione.",
-        "en": "In the area of building technology, sanitary projects of medium to larger dimensions are implemented. Project management assumes responsibility from planning to implementation. For this task, an independent personality with ambitions for the next career step is sought.\nA professionally convincing and responsible personality is sought as:\nProject Manager Sanitary (m/f/d)\nThe position combines independent project responsibility with the opportunity to develop into departmental management of sanitation within two to five years.\nPerpetual\nZurich\nPROVIA Executive\nKey positions at executive level – under absolute confidentiality and with uncompromising quality standards.\nAbsolute confidentiality. Clear processes. Binding results.\nFor decision makers with the highest demands.\nFor candidates who expect discretion and excellence.\nArea of responsibility\n- Lead sanitary projects of medium to larger dimensions independently and accompany them until implementation\n- Organise assigned projects and coordinate cooperation in the project team\n- Developing offers for sanitary projects\n- Participating in planning and technical implementation\n- Support purchasing in the selection and procurement of services and materials\nProfile sought\n- Several years of professional experience in the sanitary sector and in project management\n- Completed training as a building engineering planner for sanitary facilities or equivalent qualification\n- Higher technical training beneficial\n- Independent working methods and willingness to take responsibility for projects\n- Ambition to develop professionally and personally for later department management\n- Customer-oriented appearance, teamwork and resilience\nThe position offers\n- Perspective on the departmental management of sanitation within two to five years\n- Responsibility for sanitation projects of medium to larger dimension\n- Opportunities for professional development through internal and external training\n- Space to shape processes and take responsibility\n- At least five weeks of holidays with the possibility to purchase additional holidays\n- Company vehicle with fuel card and option for private use\nDiscreet application process\nContact is made exclusively confidentially via the application button.\nPROVIA Executive handles all requests and applications with absolute discretion.",
-        "de": "Im Bereich Gebäudetechnik werden Sanitärprojekte mittlerer bis grösserer Dimension umgesetzt. Die Projektleitung übernimmt dabei Verantwortung von der Planung bis zur Realisierung. Für diese Aufgabe wird eine selbstständige Persönlichkeit mit Ambitionen für den nächsten Karriereschritt gesucht.\nGesucht wird eine fachlich überzeugende und verantwortungsbewusste Persönlichkeit als:\nProjektleiter Sanitär (m/w/d)\nDie Position verbindet eigenständige Projektverantwortung mit der Möglichkeit, sich innerhalb von zwei bis fünf Jahren zur Abteilungsleitung Sanitär zu entwickeln.\nUnbefristet\nZürich\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Sanitärprojekte mittlerer bis grösserer Dimension eigenständig führen und bis zur Umsetzung begleiten\n- Zugewiesene Projekte organisieren und die Zusammenarbeit im Projektteam koordinieren\n- Offerten für Sanitärprojekte erarbeiten\n- An der Planung und technischen Umsetzung mitwirken\n- Den Einkauf bei der Auswahl und Beschaffung von Leistungen und Material unterstützen\nGesuchtes Profil\n- Mehrjährige Berufserfahrung im Sanitärbereich und in der Projektleitung\n- Abgeschlossene Ausbildung als Gebäudetechnikplaner Sanitär oder eine gleichwertige Qualifikation\n- Höhere Fachausbildung von Vorteil\n- Selbstständige Arbeitsweise und Bereitschaft, Verantwortung für Projekte zu übernehmen\n- Ambition, sich fachlich und persönlich für eine spätere Abteilungsleitung weiterzuentwickeln\n- Kundenorientiertes Auftreten, Teamfähigkeit und Belastbarkeit\nDie Position bietet\n- Perspektive auf die Abteilungsleitung Sanitär innerhalb von zwei bis fünf Jahren\n- Verantwortung für Sanitärprojekte mittlerer bis grösserer Dimension\n- Möglichkeiten zur fachlichen Entwicklung durch interne und externe Weiterbildung\n- Raum, Abläufe mitzugestalten und Verantwortung zu übernehmen\n- Mindestens fünf Wochen Ferien mit der Möglichkeit, zusätzliche Ferientage zu erwerben\n- Firmenfahrzeug mit Tankkarte und Option zur privaten Nutzung\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
-        "fr": "Dans le domaine de la technologie du bâtiment, des projets sanitaires de dimensions moyennes à plus grandes sont mis en œuvre. La gestion du projet assume la responsabilité de la planification à la mise en oeuvre. Pour cette tâche, une personnalité indépendante avec des ambitions pour la prochaine étape de carrière est recherchée.\nUne personnalité professionnellement convaincante et responsable est recherchée:\nGestionnaire de projet Sanitaire (h/f/d)\nCe poste combine la responsabilité indépendante du projet et la possibilité de se transformer en gestion ministérielle de l'assainissement d'ici deux à cinq ans.\nPerpétuelle\nZurich\nDirecteur de PROVIA\nPostes clés au niveau des cadres – sous une confidentialité absolue et avec des normes de qualité sans compromis.\nLa confidentialité absolue. Processus clairs. Des résultats contraignants.\nPour les décideurs les plus exigeants.\nPour les candidats qui attendent discrétion et excellence.\nDomaine de responsabilité\n- Diriger les projets sanitaires de dimensions moyennes à grandes indépendamment et les accompagner jusqu'à leur mise en œuvre\n- Organiser les projets assignés et coordonner la coopération au sein de l'équipe de projet\n- Développer des offres pour des projets sanitaires\n- Participation à la planification et à la mise en œuvre technique\n- Appuyer l'achat dans la sélection et l'achat de services et de matériel\nProfil recherché\n- Plusieurs années d'expérience professionnelle dans le secteur sanitaire et dans la gestion de projets\n- Formation complète en tant que planificateur d'ingénierie du bâtiment pour les installations sanitaires ou qualification équivalente\n- Formation technique supérieure bénéfique\n- Méthodes de travail indépendantes et volonté de prendre en charge les projets\n- L'ambition de se développer professionnellement et personnellement pour la gestion ultérieure du département\n- Aspect orienté client, travail d'équipe et résilience\nLa position offre\n- Point de vue sur la gestion ministérielle de l'assainissement dans les deux à cinq ans\n- Responsabilité pour les projets d'assainissement de dimension moyenne à plus grande\n- Possibilités de perfectionnement professionnel grâce à une formation interne et externe\n- Espace pour façonner les processus et prendre des responsabilités\n- Au moins cinq semaines de vacances avec la possibilité d'acheter des vacances supplémentaires\n- Véhicule d'entreprise avec carte carburant et option pour usage privé\nProcessus de demande discret\nLe contact est fait exclusivement confidentiellement via le bouton d'application.\nPROVIA Executive traite toutes les demandes et applications avec une discrétion absolue."
-      },
-      "location": "Zürich, Zürich",
-      "canton": "ZH",
-      "url": "https://www.provia.jobs/executive/jobs/projektleiter_sanit%c3%a4r_m_w_d__e476",
-      "source": "Provia Executive GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.372Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-25",
-      "postedDate": "2026-09-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.provia.jobs/executive/jobs/projektleiter_sanit%c3%a4r_m_w_d__e476",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch",
-        "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch",
-          "projektleiter-sanitar-m-w-d-provia-executive-gmbh-zurich"
-        ],
-        "en": [
-          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
-        ],
-        "de": [
-          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
-        ],
-        "fr": [
-          "projektleiter-sanitar-m-w-d-zurich-zurich-provia-jobs-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T00:09:04.725Z",
-      "salaryMin": 79000,
-      "salaryMax": 116000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 116000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.372Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "provia-jobs-03e98cf514d2",
-      "slug": "responsabile-mandati-pmi-assicurazioni-m-f-provia-executive-gmbh-rotkreuz-zug",
-      "slugByLocale": {
-        "it": "responsabile-mandati-pmi-assicurazioni-m-f-provia-executive-gmbh-rotkreuz-zug",
-        "en": "sme-client-manager-insurance-m-f-provia-executive-gmbh-rotkreuz-zug",
-        "de": "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch",
-        "fr": "responsable-de-mandats-pme-assurances-h-f-provia-executive-gmbh-rotkreuz-zug"
-      },
-      "company": "Provia Executive GmbH",
-      "companyKey": "provia-jobs",
-      "companyDomain": "provia.jobs",
-      "title": "Mandatsleiter KMU – Versicherungen (m/w)",
-      "titleByLocale": {
-        "it": "Responsabile mandati PMI – assicurazioni (m/f)",
-        "en": "SME Client Manager – Insurance (m/f)",
-        "de": "Mandatsleiter KMU – Versicherungen (m/w)",
-        "fr": "Responsable de mandats PME – Assurances (h/f)"
-      },
-      "description": "Für ein etabliertes und modern aufgestelltes Unternehmen im Schweizer Versicherungsumfeld begleiten wir aktuell die Besetzung einer verantwortungsvollen Position im KMU-Geschäft mit langfristiger Perspektive.\nGesucht wird eine erfahrene, verantwortungsbewusste und unternehmerisch denkende Persönlichkeit als:\nMandatsleiter KMU – Versicherungen (m/w)\nDie Position richtet sich an erfahrene Versicherungsfachpersonen mit fundierter Kenntnis des Schweizer KMU-Marktes, einem etablierten Kundenportfolio und dem Anspruch, Kundenbeziehungen langfristig, eigenverantwortlich und professionell zu führen.\nUnbefristet\nZug\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Eigenverantwortliche Betreuung und Beratung von KMU-Kunden im Schweizer Versicherungsmarkt\n- Verantwortung für bestehende Kundenbeziehungen und das persönlich betreute Versicherungsportfolio\n- Ganzheitliche Beratung von Unternehmen mit rund 10 bis 200 Mitarbeitenden\n- Betreuung und Weiterentwicklung von Mandaten mit Schwerpunkt im Nichtleben-Geschäft\n- Aufbau und nachhaltige Pflege langfristiger Kundenbeziehungen\n- Selbstständige Organisation und Steuerung der Kundenaktivitäten innerhalb des verantworteten Portfolios\n- Professionelle Begleitung der Kunden bei Versicherungsfragen und der Weiterentwicklung ihrer Versicherungslösungen\n- Betreuung des Marktgebiets mit Schwerpunkt Deutschschweiz\nGesuchtes Profil\n- Mehrjährige Erfahrung als Versicherungsberater, KMU-Berater, Mandatsleiter oder Kundenbetreuer im Schweizer Versicherungsmarkt\n- Fundierte Erfahrung im Nichtleben-Geschäft sowie ausgewiesene Kenntnisse im KMU-Segment\n- Aktuell betreutes Nichtleben-Portfolio von mindestens CHF 1 Mio. exkl. UVG, idealerweise ab CHF 1.5 Mio.\n- Mindestens VBV-Zertifizierung oder eine entsprechende anerkannte Qualifikation\n- Sehr gute Deutschkenntnisse\n- Professionelles, vertrauenswürdiges und verbindliches Auftreten\n- Ausgeprägte Zuverlässigkeit, Eigenverantwortung und unternehmerisches Denken\n- Stabiler und nachvollziehbarer beruflicher Werdegang sowie einwandfreier Leumund\n6-10 Jahre\nDie Position bietet\n- Hohes Mass an unternehmerischer Freiheit und Eigenverantwortung\n- Attraktives erfolgsorientiertes Vergütungsmodell mit 60 % der erwirtschafteten Courtagen und Provisionen\n- Vergütung im Bereich Einzelleben auf Provisionsbasis\n- Beteiligung des Unternehmens zu 50 % an den Sozialleistungen\n- Sehr guter BVG-Plan\n- Hohe Flexibilität bei der Gestaltung der eigenen Tätigkeit\n- Ein Präsenztag pro Woche in Zumikon, jeweils am Dienstag\n- Langfristige Perspektive innerhalb eines professionellen Schweizer Versicherungsumfelds\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
-      "descriptionByLocale": {
-        "it": "Per una società consolidata e moderna nell'ambiente assicurativo svizzero, stiamo attualmente sostenendo il riempimento di una posizione responsabile nel business delle PMI con una prospettiva a lungo termine.\nUna personalità esperta, responsabile e imprenditoriale è ricercata come:\nCapo delle PMI – Assicurazione (m/f)\nLa posizione è rivolta a professionisti assicurativi esperti con una conoscenza approfondita del mercato delle PMI svizzere, un portafoglio clienti consolidato e l'aspirazione a condurre relazioni con i clienti a lungo termine, indipendentemente e professionalmente.\nPerpetuo\nTreno\nPROVIA Esecutivo\nLe posizioni chiave a livello esecutivo – sotto assoluta riservatezza e con standard di qualità senza compromessi.\nCon riservatezza assoluta. Processi chiari. Risultati ingannevoli.\nPer i decisori con le richieste più elevate.\nPer i candidati che si aspettano discrezione ed eccellenza.\nSpazio di responsabilità\n- Supporto e consulenza auto-responsabili per i clienti delle PMI nel mercato assicurativo svizzero\n- Responsabilità per le relazioni con i clienti esistenti e il portafoglio assicurativo gestito personalmente\n- Consulenza completa per aziende con circa 10 a 200 dipendenti\n- Sostegno e ulteriore sviluppo di mandati con un focus sul business non-life\n- Costruire e mantenere in modo sostenibile le relazioni con i clienti a lungo termine\n- Organizzazione indipendente e gestione delle attività dei clienti all'interno del portafoglio responsabile\n- Supporto professionale per i clienti in materia assicurativa e sviluppo ulteriore delle loro soluzioni assicurative\n- Cura della zona di mercato con un focus sulla Svizzera tedesca\nProfilo ricercato\n- Diversi anni di esperienza come consulente assicurativo, consulente per le PMI, responsabile del mandato o responsabile del conto nel mercato assicurativo svizzero\n- Esperienza sonora nel business non-vita e conoscenza comprovata nel segmento PMI\n- Attualmente il portafoglio non-vita gestito di almeno 1 milione di franchi escl. UVG, idealmente da CHF 1,5 milioni.\n- Almeno certificazione VBV o qualifica riconosciuta equivalente\n- Molto buona conoscenza del tedesco\n- Aspetto professionale, affidabile e vincolante\n- Forte affidabilità, responsabilità personale e pensiero imprenditoriale\n- Una carriera professionale stabile e tracciabile e una reputazione impeccabile\n6-10 anni\nLa posizione offre\n- Alto grado di libertà imprenditoriale e responsabilità personale\n- Attraente modello di remunerazione orientata alle prestazioni con il 60% dei giudizi e delle commissioni generate\n- Retribuzioni individuali su base di commissione\n- 50 % partecipazione dell'impresa alle prestazioni sociali\n- Ottimo piano BVG\n- Alta flessibilità nella progettazione della propria attività\n- Un giorno di partecipazione alla settimana a Zumikon, ogni martedì\n- Prospettive a lungo termine in un ambiente assicurativo svizzero professionale\nProcesso di applicazione discreto\nIl contatto viene effettuato esclusivamente confidenziale tramite il pulsante dell'applicazione.\nPROVIA Executive gestisce tutte le richieste e le applicazioni con assoluta discrezione.",
-        "en": "For an established and modern company in the Swiss insurance environment, we are currently supporting the filling of a responsible position in the SME business with a long-term perspective.\nAn experienced, responsible and entrepreneurial personality is sought as:\nHead of SME – Insurance (m/f)\nThe position is aimed at experienced insurance professionals with in-depth knowledge of the Swiss SME market, an established customer portfolio and the aspiration to lead customer relationships in the long term, independently and professionally.\nPerpetual\nTrain\nPROVIA Executive\nKey positions at executive level – under absolute confidentiality and with uncompromising quality standards.\nAbsolute confidentiality. Clear processes. Binding results.\nFor decision makers with the highest demands.\nFor candidates who expect discretion and excellence.\nArea of responsibility\n- Self-responsible support and advice for SME customers in the Swiss insurance market\n- Responsibility for existing customer relationships and the personally managed insurance portfolio\n- Comprehensive advice for companies with around 10 to 200 employees\n- Support and further development of mandates with a focus on non-life business\n- Building and sustainably maintaining long-term customer relationships\n- Independent organization and management of customer activities within the portfolio responsible\n- Professional support for customers in insurance matters and the further development of their insurance solutions\n- Care of the market area with a focus on German-speaking Switzerland\nProfile sought\n- Several years of experience as an insurance consultant, SME consultant, mandate manager or account manager in the Swiss insurance market\n- Sound experience in the non-life business and proven knowledge in the SME segment\n- Currently managed non-life portfolio of at least CHF 1 million excl. UVG, ideally from CHF 1.5 million.\n- At least VBV certification or equivalent recognised qualification\n- Very good knowledge of German\n- Professional, trustworthy and binding appearance\n- Strong reliability, personal responsibility and entrepreneurial thinking\n- Stable and traceable professional career as well as impeccable reputation\n6-10 years\nThe position offers\n- High degree of entrepreneurial freedom and personal responsibility\n- Attractive performance-oriented remuneration model with 60% of courtages and commissions generated\n- Individual remuneration on a commission basis\n- 50 % participation of the undertaking in social benefits\n- Very good BVG plan\n- High flexibility in designing your own activity\n- One attendance day per week in Zumikon, each on Tuesday\n- Long-term perspective within a professional Swiss insurance environment\nDiscreet application process\nContact is made exclusively confidentially via the application button.\nPROVIA Executive handles all requests and applications with absolute discretion.",
-        "de": "Für ein etabliertes und modern aufgestelltes Unternehmen im Schweizer Versicherungsumfeld begleiten wir aktuell die Besetzung einer verantwortungsvollen Position im KMU-Geschäft mit langfristiger Perspektive.\nGesucht wird eine erfahrene, verantwortungsbewusste und unternehmerisch denkende Persönlichkeit als:\nMandatsleiter KMU – Versicherungen (m/w)\nDie Position richtet sich an erfahrene Versicherungsfachpersonen mit fundierter Kenntnis des Schweizer KMU-Marktes, einem etablierten Kundenportfolio und dem Anspruch, Kundenbeziehungen langfristig, eigenverantwortlich und professionell zu führen.\nUnbefristet\nZug\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Eigenverantwortliche Betreuung und Beratung von KMU-Kunden im Schweizer Versicherungsmarkt\n- Verantwortung für bestehende Kundenbeziehungen und das persönlich betreute Versicherungsportfolio\n- Ganzheitliche Beratung von Unternehmen mit rund 10 bis 200 Mitarbeitenden\n- Betreuung und Weiterentwicklung von Mandaten mit Schwerpunkt im Nichtleben-Geschäft\n- Aufbau und nachhaltige Pflege langfristiger Kundenbeziehungen\n- Selbstständige Organisation und Steuerung der Kundenaktivitäten innerhalb des verantworteten Portfolios\n- Professionelle Begleitung der Kunden bei Versicherungsfragen und der Weiterentwicklung ihrer Versicherungslösungen\n- Betreuung des Marktgebiets mit Schwerpunkt Deutschschweiz\nGesuchtes Profil\n- Mehrjährige Erfahrung als Versicherungsberater, KMU-Berater, Mandatsleiter oder Kundenbetreuer im Schweizer Versicherungsmarkt\n- Fundierte Erfahrung im Nichtleben-Geschäft sowie ausgewiesene Kenntnisse im KMU-Segment\n- Aktuell betreutes Nichtleben-Portfolio von mindestens CHF 1 Mio. exkl. UVG, idealerweise ab CHF 1.5 Mio.\n- Mindestens VBV-Zertifizierung oder eine entsprechende anerkannte Qualifikation\n- Sehr gute Deutschkenntnisse\n- Professionelles, vertrauenswürdiges und verbindliches Auftreten\n- Ausgeprägte Zuverlässigkeit, Eigenverantwortung und unternehmerisches Denken\n- Stabiler und nachvollziehbarer beruflicher Werdegang sowie einwandfreier Leumund\n6-10 Jahre\nDie Position bietet\n- Hohes Mass an unternehmerischer Freiheit und Eigenverantwortung\n- Attraktives erfolgsorientiertes Vergütungsmodell mit 60 % der erwirtschafteten Courtagen und Provisionen\n- Vergütung im Bereich Einzelleben auf Provisionsbasis\n- Beteiligung des Unternehmens zu 50 % an den Sozialleistungen\n- Sehr guter BVG-Plan\n- Hohe Flexibilität bei der Gestaltung der eigenen Tätigkeit\n- Ein Präsenztag pro Woche in Zumikon, jeweils am Dienstag\n- Langfristige Perspektive innerhalb eines professionellen Schweizer Versicherungsumfelds\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
-        "fr": "Pour une entreprise établie et moderne dans l'environnement d'assurance suisse, nous soutenons actuellement la création d'une position responsable dans l'entreprise PME dans une perspective à long terme.\nUne personnalité expérimentée, responsable et entrepreneuriale est recherchée:\nResponsable de PME – Assurances (h/f)\nCe poste s'adresse aux professionnels expérimentés de l'assurance possédant une connaissance approfondie du marché suisse des PME, un portefeuille de clients bien établi et l'aspiration à diriger les relations client à long terme, indépendamment et professionnellement.\nPerpétuelle\nTrain\nDirecteur de PROVIA\nPostes clés au niveau des cadres – sous une confidentialité absolue et avec des normes de qualité sans compromis.\nLa confidentialité absolue. Processus clairs. Des résultats contraignants.\nPour les décideurs les plus exigeants.\nPour les candidats qui attendent discrétion et excellence.\nDomaine de responsabilité\n- Soutien et conseils auto-responsables aux PME du marché suisse de l'assurance\n- Responsabilité des relations client existantes et du portefeuille d'assurances géré personnellement\n- Conseils complets pour les entreprises de 10 à 200 salariés\n- Appui et poursuite de l ' élaboration de mandats axés sur les entreprises non-vie\n- Établissement et maintien durable de relations client à long terme\n- Organisation et gestion indépendantes des activités clientes au sein du portefeuille responsable\n- Assistance professionnelle aux clients en matière d'assurance et développement de leurs solutions d'assurance\n- Prise en charge du marché en Suisse germanophone\nProfil recherché\n- Plusieurs années d'expérience en tant que consultant en assurance, consultant PME, gestionnaire de mandat ou gestionnaire de compte sur le marché suisse de l'assurance\n- Une bonne expérience des entreprises non-vie et des connaissances éprouvées dans le segment PME\n- Portefeuille non-vie actuellement géré d'au moins CHF 1 million excl. UVG, idéalement à partir de CHF 1,5 millions.\n- Au moins une certification VBV ou une qualification reconnue équivalente\n- Très bonne connaissance de l'allemand\n- Aspect professionnel, fiable et contraignant\n- Forte fiabilité, responsabilité personnelle et esprit d'entreprise\n- Une carrière professionnelle stable et traçable ainsi qu'une réputation impeccable\n6-10 ans\nLa position offre\n- Degré élevé de liberté entrepreneuriale et de responsabilité personnelle\n- Modèle de rémunération axé sur la performance attrayant avec 60 % des paris et commissions générés\n- Rémunération individuelle par commission\n- Participation de 50 % de l'entreprise aux prestations sociales\n- Très bon plan BVG\n- Haute flexibilité dans la conception de votre propre activité\n- Une journée de présence par semaine à Zumikon, le mardi\n- Perspectives à long terme dans un environnement d'assurance suisse professionnel\nProcessus de demande discret\nLe contact est fait exclusivement confidentiellement via le bouton d'application.\nPROVIA Executive traite toutes les demandes et applications avec une discrétion absolue."
-      },
-      "location": "Rotkreuz, Zug",
-      "canton": "ZG",
-      "url": "https://www.provia.jobs/executive/jobs/mandatsleiter_kmu_versicherungen_m_w__e481",
-      "source": "Provia Executive GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.371Z",
-      "addressLocality": "Rotkreuz",
-      "addressRegion": "ZG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6343",
-      "streetAddress": "Rotkreuz",
-      "category": "finance",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-09",
-      "postedDate": "2026-09-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.provia.jobs/executive/jobs/mandatsleiter_kmu_versicherungen_m_w__e481",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch",
-        "mandatsleiter-kmu-versicherungen-m-w-provia-executive-gmbh-rotkreuz"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
-        ],
-        "en": [
-          "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
-        ],
-        "de": [
-          "mandatsleiter-kmu-versicherungen-m-w-provia-executive-gmbh-rotkreuz"
-        ],
-        "fr": [
-          "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T00:09:04.716Z",
-      "salaryMin": 100500,
-      "salaryMax": 213000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 100500,
-          "maxValue": 213000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.371Z",
+      "validThrough": "2027-01-24T22:42:06.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1161,7 +1074,7 @@
       "url": "https://www.provia.jobs/executive/jobs/verkaufsberater_aussendienst_gesundheitssoftware_100_m_w_d__e492",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.370Z",
+      "crawledAt": "2026-12-25T22:42:06.193Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1217,7 +1130,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:55:32.370Z",
+      "validThrough": "2027-03-22T22:42:06.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1251,7 +1164,7 @@
       "url": "https://www.provia.jobs/executive/jobs/mandatsleiter_kmu_versicherungen_m_w__e482",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.370Z",
+      "crawledAt": "2026-12-25T22:42:06.193Z",
       "addressLocality": "Zumikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1304,7 +1217,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:55:32.370Z",
+      "validThrough": "2027-01-24T22:42:06.193Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "provia-jobs-03e98cf514d2",
+      "slug": "responsabile-mandati-pmi-assicurazioni-m-f-provia-executive-gmbh-rotkreuz-zug",
+      "slugByLocale": {
+        "it": "responsabile-mandati-pmi-assicurazioni-m-f-provia-executive-gmbh-rotkreuz-zug",
+        "en": "sme-client-manager-insurance-m-f-provia-executive-gmbh-rotkreuz-zug",
+        "de": "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch",
+        "fr": "responsable-de-mandats-pme-assurances-h-f-provia-executive-gmbh-rotkreuz-zug"
+      },
+      "company": "Provia Executive GmbH",
+      "companyKey": "provia-jobs",
+      "companyDomain": "provia.jobs",
+      "title": "Mandatsleiter KMU – Versicherungen (m/w)",
+      "titleByLocale": {
+        "it": "Responsabile mandati PMI – assicurazioni (m/f)",
+        "en": "SME Client Manager – Insurance (m/f)",
+        "de": "Mandatsleiter KMU – Versicherungen (m/w)",
+        "fr": "Responsable de mandats PME – Assurances (h/f)"
+      },
+      "description": "Für ein etabliertes und modern aufgestelltes Unternehmen im Schweizer Versicherungsumfeld begleiten wir aktuell die Besetzung einer verantwortungsvollen Position im KMU-Geschäft mit langfristiger Perspektive.\nGesucht wird eine erfahrene, verantwortungsbewusste und unternehmerisch denkende Persönlichkeit als:\nMandatsleiter KMU – Versicherungen (m/w)\nDie Position richtet sich an erfahrene Versicherungsfachpersonen mit fundierter Kenntnis des Schweizer KMU-Marktes, einem etablierten Kundenportfolio und dem Anspruch, Kundenbeziehungen langfristig, eigenverantwortlich und professionell zu führen.\nUnbefristet\nZug\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Eigenverantwortliche Betreuung und Beratung von KMU-Kunden im Schweizer Versicherungsmarkt\n- Verantwortung für bestehende Kundenbeziehungen und das persönlich betreute Versicherungsportfolio\n- Ganzheitliche Beratung von Unternehmen mit rund 10 bis 200 Mitarbeitenden\n- Betreuung und Weiterentwicklung von Mandaten mit Schwerpunkt im Nichtleben-Geschäft\n- Aufbau und nachhaltige Pflege langfristiger Kundenbeziehungen\n- Selbstständige Organisation und Steuerung der Kundenaktivitäten innerhalb des verantworteten Portfolios\n- Professionelle Begleitung der Kunden bei Versicherungsfragen und der Weiterentwicklung ihrer Versicherungslösungen\n- Betreuung des Marktgebiets mit Schwerpunkt Deutschschweiz\nGesuchtes Profil\n- Mehrjährige Erfahrung als Versicherungsberater, KMU-Berater, Mandatsleiter oder Kundenbetreuer im Schweizer Versicherungsmarkt\n- Fundierte Erfahrung im Nichtleben-Geschäft sowie ausgewiesene Kenntnisse im KMU-Segment\n- Aktuell betreutes Nichtleben-Portfolio von mindestens CHF 1 Mio. exkl. UVG, idealerweise ab CHF 1.5 Mio.\n- Mindestens VBV-Zertifizierung oder eine entsprechende anerkannte Qualifikation\n- Sehr gute Deutschkenntnisse\n- Professionelles, vertrauenswürdiges und verbindliches Auftreten\n- Ausgeprägte Zuverlässigkeit, Eigenverantwortung und unternehmerisches Denken\n- Stabiler und nachvollziehbarer beruflicher Werdegang sowie einwandfreier Leumund\n6-10 Jahre\nDie Position bietet\n- Hohes Mass an unternehmerischer Freiheit und Eigenverantwortung\n- Attraktives erfolgsorientiertes Vergütungsmodell mit 60 % der erwirtschafteten Courtagen und Provisionen\n- Vergütung im Bereich Einzelleben auf Provisionsbasis\n- Beteiligung des Unternehmens zu 50 % an den Sozialleistungen\n- Sehr guter BVG-Plan\n- Hohe Flexibilität bei der Gestaltung der eigenen Tätigkeit\n- Ein Präsenztag pro Woche in Zumikon, jeweils am Dienstag\n- Langfristige Perspektive innerhalb eines professionellen Schweizer Versicherungsumfelds\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
+      "descriptionByLocale": {
+        "it": "Per una società consolidata e moderna nell'ambiente assicurativo svizzero, stiamo attualmente sostenendo il riempimento di una posizione responsabile nel business delle PMI con una prospettiva a lungo termine.\nUna personalità esperta, responsabile e imprenditoriale è ricercata come:\nCapo delle PMI – Assicurazione (m/f)\nLa posizione è rivolta a professionisti assicurativi esperti con una conoscenza approfondita del mercato delle PMI svizzere, un portafoglio clienti consolidato e l'aspirazione a condurre relazioni con i clienti a lungo termine, indipendentemente e professionalmente.\nPerpetuo\nTreno\nPROVIA Esecutivo\nLe posizioni chiave a livello esecutivo – sotto assoluta riservatezza e con standard di qualità senza compromessi.\nCon riservatezza assoluta. Processi chiari. Risultati ingannevoli.\nPer i decisori con le richieste più elevate.\nPer i candidati che si aspettano discrezione ed eccellenza.\nSpazio di responsabilità\n- Supporto e consulenza auto-responsabili per i clienti delle PMI nel mercato assicurativo svizzero\n- Responsabilità per le relazioni con i clienti esistenti e il portafoglio assicurativo gestito personalmente\n- Consulenza completa per aziende con circa 10 a 200 dipendenti\n- Sostegno e ulteriore sviluppo di mandati con un focus sul business non-life\n- Costruire e mantenere in modo sostenibile le relazioni con i clienti a lungo termine\n- Organizzazione indipendente e gestione delle attività dei clienti all'interno del portafoglio responsabile\n- Supporto professionale per i clienti in materia assicurativa e sviluppo ulteriore delle loro soluzioni assicurative\n- Cura della zona di mercato con un focus sulla Svizzera tedesca\nProfilo ricercato\n- Diversi anni di esperienza come consulente assicurativo, consulente per le PMI, responsabile del mandato o responsabile del conto nel mercato assicurativo svizzero\n- Esperienza sonora nel business non-vita e conoscenza comprovata nel segmento PMI\n- Attualmente il portafoglio non-vita gestito di almeno 1 milione di franchi escl. UVG, idealmente da CHF 1,5 milioni.\n- Almeno certificazione VBV o qualifica riconosciuta equivalente\n- Molto buona conoscenza del tedesco\n- Aspetto professionale, affidabile e vincolante\n- Forte affidabilità, responsabilità personale e pensiero imprenditoriale\n- Una carriera professionale stabile e tracciabile e una reputazione impeccabile\n6-10 anni\nLa posizione offre\n- Alto grado di libertà imprenditoriale e responsabilità personale\n- Attraente modello di remunerazione orientata alle prestazioni con il 60% dei giudizi e delle commissioni generate\n- Retribuzioni individuali su base di commissione\n- 50 % partecipazione dell'impresa alle prestazioni sociali\n- Ottimo piano BVG\n- Alta flessibilità nella progettazione della propria attività\n- Un giorno di partecipazione alla settimana a Zumikon, ogni martedì\n- Prospettive a lungo termine in un ambiente assicurativo svizzero professionale\nProcesso di applicazione discreto\nIl contatto viene effettuato esclusivamente confidenziale tramite il pulsante dell'applicazione.\nPROVIA Executive gestisce tutte le richieste e le applicazioni con assoluta discrezione.",
+        "en": "For an established and modern company in the Swiss insurance environment, we are currently supporting the filling of a responsible position in the SME business with a long-term perspective.\nAn experienced, responsible and entrepreneurial personality is sought as:\nHead of SME – Insurance (m/f)\nThe position is aimed at experienced insurance professionals with in-depth knowledge of the Swiss SME market, an established customer portfolio and the aspiration to lead customer relationships in the long term, independently and professionally.\nPerpetual\nTrain\nPROVIA Executive\nKey positions at executive level – under absolute confidentiality and with uncompromising quality standards.\nAbsolute confidentiality. Clear processes. Binding results.\nFor decision makers with the highest demands.\nFor candidates who expect discretion and excellence.\nArea of responsibility\n- Self-responsible support and advice for SME customers in the Swiss insurance market\n- Responsibility for existing customer relationships and the personally managed insurance portfolio\n- Comprehensive advice for companies with around 10 to 200 employees\n- Support and further development of mandates with a focus on non-life business\n- Building and sustainably maintaining long-term customer relationships\n- Independent organization and management of customer activities within the portfolio responsible\n- Professional support for customers in insurance matters and the further development of their insurance solutions\n- Care of the market area with a focus on German-speaking Switzerland\nProfile sought\n- Several years of experience as an insurance consultant, SME consultant, mandate manager or account manager in the Swiss insurance market\n- Sound experience in the non-life business and proven knowledge in the SME segment\n- Currently managed non-life portfolio of at least CHF 1 million excl. UVG, ideally from CHF 1.5 million.\n- At least VBV certification or equivalent recognised qualification\n- Very good knowledge of German\n- Professional, trustworthy and binding appearance\n- Strong reliability, personal responsibility and entrepreneurial thinking\n- Stable and traceable professional career as well as impeccable reputation\n6-10 years\nThe position offers\n- High degree of entrepreneurial freedom and personal responsibility\n- Attractive performance-oriented remuneration model with 60% of courtages and commissions generated\n- Individual remuneration on a commission basis\n- 50 % participation of the undertaking in social benefits\n- Very good BVG plan\n- High flexibility in designing your own activity\n- One attendance day per week in Zumikon, each on Tuesday\n- Long-term perspective within a professional Swiss insurance environment\nDiscreet application process\nContact is made exclusively confidentially via the application button.\nPROVIA Executive handles all requests and applications with absolute discretion.",
+        "de": "Für ein etabliertes und modern aufgestelltes Unternehmen im Schweizer Versicherungsumfeld begleiten wir aktuell die Besetzung einer verantwortungsvollen Position im KMU-Geschäft mit langfristiger Perspektive.\nGesucht wird eine erfahrene, verantwortungsbewusste und unternehmerisch denkende Persönlichkeit als:\nMandatsleiter KMU – Versicherungen (m/w)\nDie Position richtet sich an erfahrene Versicherungsfachpersonen mit fundierter Kenntnis des Schweizer KMU-Marktes, einem etablierten Kundenportfolio und dem Anspruch, Kundenbeziehungen langfristig, eigenverantwortlich und professionell zu führen.\nUnbefristet\nZug\nPROVIA Executive\nBesetzung von Schlüsselpositionen auf Executive-Niveau – unter absoluter Vertraulichkeit und mit kompromisslosem Qualitätsanspruch.\nAbsolute Vertraulichkeit. Klare Prozesse. Verbindliche Resultate.\nFür Entscheidungsträger mit höchsten Ansprüchen.\nFür Kandidaten, die Diskretion und Exzellenz erwarten.\nVerantwortungsbereich\n- Eigenverantwortliche Betreuung und Beratung von KMU-Kunden im Schweizer Versicherungsmarkt\n- Verantwortung für bestehende Kundenbeziehungen und das persönlich betreute Versicherungsportfolio\n- Ganzheitliche Beratung von Unternehmen mit rund 10 bis 200 Mitarbeitenden\n- Betreuung und Weiterentwicklung von Mandaten mit Schwerpunkt im Nichtleben-Geschäft\n- Aufbau und nachhaltige Pflege langfristiger Kundenbeziehungen\n- Selbstständige Organisation und Steuerung der Kundenaktivitäten innerhalb des verantworteten Portfolios\n- Professionelle Begleitung der Kunden bei Versicherungsfragen und der Weiterentwicklung ihrer Versicherungslösungen\n- Betreuung des Marktgebiets mit Schwerpunkt Deutschschweiz\nGesuchtes Profil\n- Mehrjährige Erfahrung als Versicherungsberater, KMU-Berater, Mandatsleiter oder Kundenbetreuer im Schweizer Versicherungsmarkt\n- Fundierte Erfahrung im Nichtleben-Geschäft sowie ausgewiesene Kenntnisse im KMU-Segment\n- Aktuell betreutes Nichtleben-Portfolio von mindestens CHF 1 Mio. exkl. UVG, idealerweise ab CHF 1.5 Mio.\n- Mindestens VBV-Zertifizierung oder eine entsprechende anerkannte Qualifikation\n- Sehr gute Deutschkenntnisse\n- Professionelles, vertrauenswürdiges und verbindliches Auftreten\n- Ausgeprägte Zuverlässigkeit, Eigenverantwortung und unternehmerisches Denken\n- Stabiler und nachvollziehbarer beruflicher Werdegang sowie einwandfreier Leumund\n6-10 Jahre\nDie Position bietet\n- Hohes Mass an unternehmerischer Freiheit und Eigenverantwortung\n- Attraktives erfolgsorientiertes Vergütungsmodell mit 60 % der erwirtschafteten Courtagen und Provisionen\n- Vergütung im Bereich Einzelleben auf Provisionsbasis\n- Beteiligung des Unternehmens zu 50 % an den Sozialleistungen\n- Sehr guter BVG-Plan\n- Hohe Flexibilität bei der Gestaltung der eigenen Tätigkeit\n- Ein Präsenztag pro Woche in Zumikon, jeweils am Dienstag\n- Langfristige Perspektive innerhalb eines professionellen Schweizer Versicherungsumfelds\nDiskreter Bewerbungsprozess\nDie Kontaktaufnahme erfolgt ausschliesslich vertraulich über den Bewerbungsbutton.\nPROVIA Executive behandelt sämtliche Anfragen und Bewerbungen mit absoluter Diskretion.",
+        "fr": "Pour une entreprise établie et moderne dans l'environnement d'assurance suisse, nous soutenons actuellement la création d'une position responsable dans l'entreprise PME dans une perspective à long terme.\nUne personnalité expérimentée, responsable et entrepreneuriale est recherchée:\nResponsable de PME – Assurances (h/f)\nCe poste s'adresse aux professionnels expérimentés de l'assurance possédant une connaissance approfondie du marché suisse des PME, un portefeuille de clients bien établi et l'aspiration à diriger les relations client à long terme, indépendamment et professionnellement.\nPerpétuelle\nTrain\nDirecteur de PROVIA\nPostes clés au niveau des cadres – sous une confidentialité absolue et avec des normes de qualité sans compromis.\nLa confidentialité absolue. Processus clairs. Des résultats contraignants.\nPour les décideurs les plus exigeants.\nPour les candidats qui attendent discrétion et excellence.\nDomaine de responsabilité\n- Soutien et conseils auto-responsables aux PME du marché suisse de l'assurance\n- Responsabilité des relations client existantes et du portefeuille d'assurances géré personnellement\n- Conseils complets pour les entreprises de 10 à 200 salariés\n- Appui et poursuite de l ' élaboration de mandats axés sur les entreprises non-vie\n- Établissement et maintien durable de relations client à long terme\n- Organisation et gestion indépendantes des activités clientes au sein du portefeuille responsable\n- Assistance professionnelle aux clients en matière d'assurance et développement de leurs solutions d'assurance\n- Prise en charge du marché en Suisse germanophone\nProfil recherché\n- Plusieurs années d'expérience en tant que consultant en assurance, consultant PME, gestionnaire de mandat ou gestionnaire de compte sur le marché suisse de l'assurance\n- Une bonne expérience des entreprises non-vie et des connaissances éprouvées dans le segment PME\n- Portefeuille non-vie actuellement géré d'au moins CHF 1 million excl. UVG, idéalement à partir de CHF 1,5 millions.\n- Au moins une certification VBV ou une qualification reconnue équivalente\n- Très bonne connaissance de l'allemand\n- Aspect professionnel, fiable et contraignant\n- Forte fiabilité, responsabilité personnelle et esprit d'entreprise\n- Une carrière professionnelle stable et traçable ainsi qu'une réputation impeccable\n6-10 ans\nLa position offre\n- Degré élevé de liberté entrepreneuriale et de responsabilité personnelle\n- Modèle de rémunération axé sur la performance attrayant avec 60 % des paris et commissions générés\n- Rémunération individuelle par commission\n- Participation de 50 % de l'entreprise aux prestations sociales\n- Très bon plan BVG\n- Haute flexibilité dans la conception de votre propre activité\n- Une journée de présence par semaine à Zumikon, le mardi\n- Perspectives à long terme dans un environnement d'assurance suisse professionnel\nProcessus de demande discret\nLe contact est fait exclusivement confidentiellement via le bouton d'application.\nPROVIA Executive traite toutes les demandes et applications avec une discrétion absolue."
+      },
+      "location": "Rotkreuz, Zug",
+      "canton": "ZG",
+      "url": "https://www.provia.jobs/executive/jobs/mandatsleiter_kmu_versicherungen_m_w__e481",
+      "source": "Provia Executive GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T22:42:06.193Z",
+      "addressLocality": "Rotkreuz",
+      "addressRegion": "ZG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6343",
+      "streetAddress": "Rotkreuz",
+      "category": "finance",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-09",
+      "postedDate": "2026-09-09",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.provia.jobs/executive/jobs/mandatsleiter_kmu_versicherungen_m_w__e481",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch",
+        "mandatsleiter-kmu-versicherungen-m-w-provia-executive-gmbh-rotkreuz"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
+        ],
+        "en": [
+          "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
+        ],
+        "de": [
+          "mandatsleiter-kmu-versicherungen-m-w-provia-executive-gmbh-rotkreuz"
+        ],
+        "fr": [
+          "mandatsleiter-kmu-versicherungen-m-w-rotkreuz-zug-provia-jobs-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T00:09:04.716Z",
+      "salaryMin": 100500,
+      "salaryMax": 213000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 100500,
+          "maxValue": 213000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T22:42:06.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1338,7 +1338,7 @@
       "url": "https://www.provia.jobs/executive/jobs/treuh%c3%a4nder_mit_mandatsverantwortung_80_100_m_w_d__e493",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.369Z",
+      "crawledAt": "2026-12-25T22:42:06.192Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1394,7 +1394,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:55:32.369Z",
+      "validThrough": "2027-03-22T22:42:06.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1428,7 +1428,7 @@
       "url": "https://www.provia.jobs/executive/jobs/chief_financial_officer_cfo_bau_immobilien_m_w_d__e494",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.368Z",
+      "crawledAt": "2026-12-25T22:42:06.191Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1482,7 +1482,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:55:32.368Z",
+      "validThrough": "2027-03-22T22:42:06.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1516,7 +1516,7 @@
       "url": "https://www.provia.jobs/executive/jobs/senior_projektleiter_heizung_m_w_d__e495",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.367Z",
+      "crawledAt": "2026-12-25T22:42:06.189Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1570,7 +1570,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:55:32.367Z",
+      "validThrough": "2027-03-22T22:42:06.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1604,7 +1604,7 @@
       "url": "https://www.provia.jobs/executive/jobs/projektleiter_hlks_m_w_d__e497",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:55:32.364Z",
+      "crawledAt": "2026-12-25T22:42:06.184Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1658,7 +1658,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:55:32.364Z",
+      "validThrough": "2027-03-22T22:42:06.184Z",
       "validThroughSource": "last-observed-window"
     }
   ]
