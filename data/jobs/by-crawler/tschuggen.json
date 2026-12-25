@@ -1,7 +1,7 @@
 {
   "crawlerKey": "tschuggen",
-  "assembledAt": "2026-12-24T11:13:21.758Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T11:02:30.380Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "tschuggen-56a9c7f49cb6",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1109/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:07.396Z",
+      "crawledAt": "2026-12-25T11:02:19.165Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T11:13:07.396Z",
+      "validThrough": "2027-02-04T11:02:19.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1409/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:06.659Z",
+      "crawledAt": "2026-12-25T11:02:18.468Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -189,7 +189,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T11:13:06.659Z",
+      "validThrough": "2027-02-17T11:02:18.468Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1406/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:05.958Z",
+      "crawledAt": "2026-12-25T11:02:17.724Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -280,7 +280,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T11:13:05.958Z",
+      "validThrough": "2027-02-18T11:02:17.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -314,7 +314,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1407/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:05.253Z",
+      "crawledAt": "2026-12-25T11:02:17.041Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -334,23 +334,23 @@
       "requirementsByLocale": {},
       "department": "Housekeeping",
       "hotelName": "Hotel Eden Roc",
+      "previousSlugs": [
+        "housekeeping-attendant-m-w-d-tschuggen-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "housekeeping-attendant-m-w-d-tschuggen-ch"
-        ],
         "it": [
           "housekeeping-attendant-m-w-d-tschuggen-ch"
         ],
         "en": [
           "housekeeping-attendant-m-w-d-tschuggen-ch"
         ],
+        "de": [
+          "housekeeping-attendant-m-w-d-tschuggen-ch"
+        ],
         "fr": [
           "housekeeping-attendant-m-w-d-tschuggen-ch"
         ]
       },
-      "previousSlugs": [
-        "housekeeping-attendant-m-w-d-tschuggen-ch"
-      ],
       "firstSeenAt": "2026-11-19T21:40:49.739Z",
       "salaryMin": 55000,
       "salaryMax": 68500,
@@ -368,7 +368,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T11:13:05.253Z",
+      "validThrough": "2027-02-18T11:02:17.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -402,7 +402,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1405/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:04.519Z",
+      "crawledAt": "2026-12-25T11:02:16.318Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -454,7 +454,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:13:04.519Z",
+      "validThrough": "2027-02-22T11:02:16.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -488,7 +488,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1410/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:03.804Z",
+      "crawledAt": "2026-12-25T11:02:15.612Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -546,7 +546,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:13:03.804Z",
+      "validThrough": "2027-02-22T11:02:15.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -580,7 +580,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1408/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:03.074Z",
+      "crawledAt": "2026-12-25T11:02:14.903Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -631,7 +631,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T11:13:03.074Z",
+      "validThrough": "2027-02-22T11:02:14.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -665,7 +665,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1413/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:02.353Z",
+      "crawledAt": "2026-12-25T11:02:14.174Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -716,7 +716,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T11:13:02.353Z",
+      "validThrough": "2027-02-24T11:02:14.174Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -750,7 +750,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1414/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:01.643Z",
+      "crawledAt": "2026-12-25T11:02:13.470Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -801,7 +801,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T11:13:01.643Z",
+      "validThrough": "2027-02-24T11:02:13.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +835,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1415/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:00.955Z",
+      "crawledAt": "2026-12-25T11:02:12.785Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -886,7 +886,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T11:13:00.955Z",
+      "validThrough": "2027-02-24T11:02:12.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -920,7 +920,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1404/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:00.233Z",
+      "crawledAt": "2026-12-25T11:02:12.095Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -942,10 +942,11 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
+      "previousSlugs": [
+        "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
-        ],
         "it": [
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
@@ -954,15 +955,14 @@
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
+        "de": [
+          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
         "fr": [
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
-      "previousSlugs": [
-        "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
-      ],
       "firstSeenAt": "2026-11-27T21:33:11.803Z",
       "salaryMin": 39600,
       "salaryMax": 59600,
@@ -980,7 +980,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T11:13:00.233Z",
+      "validThrough": "2027-02-26T11:02:12.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1014,7 +1014,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1418/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:12:59.480Z",
+      "crawledAt": "2026-12-25T11:02:11.615Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1033,10 +1033,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "hotelName": "Hotel Eden Roc",
+      "previousSlugs": [
+        "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
-        ],
         "it": [
           "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
           "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
@@ -1045,15 +1046,14 @@
           "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
           "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
+        "de": [
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
         "fr": [
           "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
           "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
-      "previousSlugs": [
-        "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
-      ],
       "firstSeenAt": "2026-12-02T14:56:35.153Z",
       "salaryMin": 56000,
       "salaryMax": 82000,
@@ -1071,7 +1071,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:12:59.480Z",
+      "validThrough": "2027-03-03T11:02:11.615Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1105,7 +1105,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1419/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:12:58.991Z",
+      "crawledAt": "2026-12-25T11:02:10.891Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1156,7 +1156,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:12:58.991Z",
+      "validThrough": "2027-03-03T11:02:10.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1190,7 +1190,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1420/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:12:58.514Z",
+      "crawledAt": "2026-12-25T11:02:10.197Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1210,23 +1210,23 @@
       "requirementsByLocale": {},
       "department": "Administration",
       "hotelName": "Hotel Eden Roc",
+      "previousSlugs": [
+        "restaurant-manager-m-w-d-tschuggen-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "restaurant-manager-m-w-d-tschuggen-ch"
-        ],
         "it": [
           "restaurant-manager-m-w-d-tschuggen-ch"
         ],
         "en": [
           "restaurant-manager-m-w-d-tschuggen-ch"
         ],
+        "de": [
+          "restaurant-manager-m-w-d-tschuggen-ch"
+        ],
         "fr": [
           "restaurant-manager-m-w-d-tschuggen-ch"
         ]
       },
-      "previousSlugs": [
-        "restaurant-manager-m-w-d-tschuggen-ch"
-      ],
       "firstSeenAt": "2026-12-07T21:31:58.349Z",
       "salaryMin": 55000,
       "salaryMax": 68500,
@@ -1244,7 +1244,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:12:58.514Z",
+      "validThrough": "2027-03-08T11:02:10.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1278,7 +1278,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1423/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:12:57.795Z",
+      "crawledAt": "2026-12-25T11:02:09.476Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1329,7 +1329,7 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T11:12:57.795Z",
+      "validThrough": "2027-03-09T11:02:09.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1363,7 +1363,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1425/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:12:57.072Z",
+      "crawledAt": "2026-12-25T11:02:08.776Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1441,7 +1441,321 @@
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:12:57.072Z",
+      "validThrough": "2027-03-15T11:02:08.776Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "tschuggen-23ff48fe719b",
+      "slug": "responsabile-riservazioni-e-revenue-m-f-assunzione-annuale-a-tempo-indeterminato-tschuggen-collection-ascona",
+      "slugByLocale": {
+        "it": "responsabile-riservazioni-e-revenue-m-f-assunzione-annuale-a-tempo-indeterminato-tschuggen-collection-ascona",
+        "en": "reservation-revenue-manager-m-f-d-on-a-permanent-annual-contract-tschuggen-collection-ascona",
+        "de": "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch",
+        "fr": "gestionnaire-des-reservations-et-des-revenus-h-f-d-sous-contrat-annuel-permanent-tschuggen-collection-ascona"
+      },
+      "company": "Tschuggen Collection",
+      "companyKey": "tschuggen",
+      "companyDomain": "tschuggencollection.ch",
+      "title": "Reservation & Revenue Manager (m/w/d) in unbefristeter Jahresanstellung",
+      "titleByLocale": {
+        "it": "Responsabile Riservazioni e Revenue (m/f) – assunzione annuale a tempo indeterminato",
+        "en": "Reservation & Revenue Manager (m/f) – Permanent Annual Employment",
+        "de": "Reservation & Revenue Manager (m/w/d) in unbefristeter Jahresanstellung",
+        "fr": "Responsable Réservations et Revenue (m/f) – emploi annuel à durée indéterminée"
+      },
+      "description": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nWir suchen Sie ab dem 1. Februar 2027 oder nach Vereinbarung\nSie sind ein leidenschaftlicher und empathischer Gastgeber, wertschätzend & respektvoll?\nDann sind Sie bei uns richtig.\n\nIHR PROFIL\n• Erfahrung in derselben oder einer vergleichbaren Position\n• Deutsch und Englisch Bedingung, jede weitere Sprache von Vorteil\n• Ausgeprägtes Servicedenken, Organisationstalent\n• Freundliches Auftreten, Höflichkeit gegenüber Gästen\n• Gepflegtes Erscheinungsbild\n\nIHRE AUFGABEN\n• Führung der Reservations Abteilung\n• Aktiver Verkauf aller Dienstleistungen und Produkte\n• Upselling und Crossselling von Zimmern, F&B Outlets, Spa und Extra Leistungen\n• Entgegennahme und Bearbeitung von Anfragen, Offerten und Reservationen\n• Sicherstellung der 24-Stunden-Bearbeitungsfrist inklusive der Sicherstellung einer Abteilungsbesetzung an 7 Tagen die Woche\n• Verantwortung Bereich Revenue\n• Verwaltung von Zimmerkontingenten auf sämtlichen Verkaufskanälen\n• Drehscheibenfunktion zwischen Reservation und den Abteilungen Front Office, Housekeeping, Concierge, Food & Beverage, Spa und Marketing\n• Erstellung von Rapporten, Statistiken und Analysen\n• Kostenkontrolle sowie Massnahmen zur Umsatzsteigerung und Kostenoptimierung\n• Sicherstellung des internen und externen Informationsflusses\n• Training, Förderung und Motivation der Mitarbeitenden\n• Mitarbeit bei der Rekrutierung in Zusammenarbeit mit Human Resources\n• Überwachung und Optimierung der Betriebsabläufe gemäss Qualitäts- und Sicherheitsstandards\n• Entgegennahme und Bearbeitung von Feedback, Reklamationen und Wünschen\n• Markt- und Trendbeobachtung\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotels\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise, Lido Locarno und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
+      "descriptionByLocale": {
+        "it": "Descrizione\n\nL'Hotel Eden Roc si trova direttamente sulla sponda del Lago Maggiore e, come hotel di lusso 5 stelle superior, appartiene alle \"Swiss Deluxe Hotels\" e alle \"Leading Hotels of the World\". Insieme a una delle quattro strutture della \"The Tschuggen Collection\" è stato più volte premiato come miglior hotel per vacanze della Svizzera. L'hotel dispone di 95 lussuose camere per ospiti e suite, quattro ristoranti, tra cui il gourmet La Brezza con 19 punti Gault Millau e due stelle Michelin, nonché lo Eden Roc Spa di 2'000 m². Il vasto giardino con spiaggia privata, pontile panoramico e porto per icti viene integrato da un'offerta versatile di sport acquatici, una scuola di sci acquatico e di vela e un noleggio barche.\n\nLA NOSTRA VISIONE\n\n- Restituiamo al Suo tempo il suo valore.\n\nCerchiamo Lei a partire dal 1° febbraio 2027 o secondo accordo\n\nLei è un professionista dell'ospitalità appassionato ed empatico, riconoscente e rispettoso?\n\nAllora è il posto giusto per Lei.\n\nIL SUO PROFILO\n\n- Esperienza nella stessa posizione o in una posizione comparabile\n- Tedesco e inglese obbligatori, qualsiasi altra lingua è un vantaggio\n- Spiccato spirito di servizio, talento organizzativo\n- Approach amichevole, cortesia verso gli ospiti\n- Aspetto curato\n\nI SUOI COMPITI\n\n- Guida del reparto Riservazioni\n- Vendita attiva di tutti i servizi e prodotti\n- Upselling e cross-selling di camere, outlet F&B, spa e servizi extra\n- Ricezione ed elaborazione di richieste, offerte e prenotazioni\n- Garanzia del termine di elaborazione di 24 ore, inclusa la garanzia di una dotazione di personale del reparto 7 giorni su 7\n- Responsabilità dell'area Revenue\n- Gestione dei contingenti camera su tutti i canali di vendita\n- Funzione di centralino tra Riservazioni e i reparti Front Office, Housekeeping, Concierge, Food & Beverage, Spa e Marketing\n- Creazione di report, statistiche e analisi\n- Controllo dei costi nonché misure per l'aumento del fatturato e l'ottimizzazione dei costi\n- Garanzia del flusso di informazioni interno ed esterno\n- Formazione, sviluppo e motivazione dei collaboratori\n- Collaborazione al reclutamento in cooperazione con le Risorse Umane\n- Monitoraggio e ottimizzazione dei processi operativi secondo gli standard di qualità e sicurezza\n- Ricezione ed elaborazione di feedback, reclami e desideri\n- Osservazione del mercato e delle tendenze\n\nI NOSTRI VANTAGGI\n\nQuesto può aspettarsi da noi:\n\n- Alloggi per collaboratori attrattivi nelle vicinanze dell'hotel\n- Offerta di menù equilibrata nella nostra trattoria per collaboratori con opzioni vegetariane e vegane\n- Prezzi speciali per trattamenti nella spa dell'hotel nonché al Lido Locarno - piscina e fitness\n- Prezzi speciali per pernottamenti nelle nostre strutture della \"The Tschuggen Collection\" nonché nelle Swiss Deluxe Hotels\n- Sconti speciali presso AMAG, Sunrise, Lido Locarno e numerose altre aziende\n\nContatto\n\nSi sente interpellato? Candidi ora!\n\nNon vediamo l'ora di ricevere la Sua candidatura - volentieri in digitale:\n\n- Lettera di candidatura\n- CV completo con foto\n- Certificati e diplomi",
+        "en": "Description\n\nHotel Eden Roc is located directly on the shores of Lake Maggiore and, as a 5-star superior luxury hotel, is a member of the \"Swiss Deluxe Hotels\" and the \"Leading Hotels of the World\". Together with one of the four houses of \"The Tschuggen Collection\", it has been awarded several times as the best holiday hotel in Switzerland. The hotel offers 95 luxurious guest rooms and suites, four restaurants, including the gourmet highlight La Brezza with 19 Gault Millau points and two Michelin stars, as well as the 2,000 m² Eden Roc Spa. The extensive garden with private bathing beach, panoramic boat pier and marina is complemented by a versatile water sports offer, a waterski and sailing school and boat rental.\n\nOUR VISION\n\n- We give back the value of your time.\n\nWe are looking for you starting 1 February 2027 or by agreement\n\nAre you a passionate and empathetic host, appreciative and respectful?\n\nThen you are in the right place with us.\n\nYOUR PROFILE\n\n- Experience in the same or a comparable position\n- German and English required, any additional language is an advantage\n- Strong service mindset, organisational talent\n- Friendly manner, courtesy towards guests\n- Polished appearance\n\nYOUR TASKS\n\n- Leading the Reservations department\n- Active sales of all services and products\n- Upselling and cross-selling of rooms, F&B outlets, spa and extra services\n- Receiving and processing enquiries, offers and reservations\n- Ensuring the 24-hour processing deadline, including ensuring departmental staffing 7 days a week\n- Responsibility for the Revenue area\n- Management of room allotments across all sales channels\n- Hub function between Reservations and the Front Office, Housekeeping, Concierge, Food & Beverage, Spa and Marketing departments\n- Preparation of reports, statistics and analyses\n- Cost control as well as measures to increase revenue and optimise costs\n- Ensuring the internal and external flow of information\n- Training, development and motivation of employees\n- Participation in recruitment in cooperation with Human Resources\n- Monitoring and optimisation of operational processes in accordance with quality and safety standards\n- Receiving and processing feedback, complaints and requests\n- Market and trend observation\n\nOUR BENEFITS\n\nThis is what you can expect from us:\n\n- Attractive staff accommodation close to the hotel\n- Balanced menu offer in our staff trattoria with vegetarian and vegan options\n- Special prices for treatments in the hotel's own spa as well as Lido Locarno – swimming pool and fitness\n- Special prices for overnight stays in our houses of \"The Tschuggen Collection\" as well as the Swiss Deluxe Hotels\n- Special discounts at AMAG, Sunrise, Lido Locarno and numerous other companies\n\nContact\n\nDo you feel addressed? Apply now!\n\nWe look forward to your application documents – gladly digital:\n\n- Cover letter\n- Complete CV incl. photo\n- Certificates and diplomas",
+        "de": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nWir suchen Sie ab dem 1. Februar 2027 oder nach Vereinbarung\nSie sind ein leidenschaftlicher und empathischer Gastgeber, wertschätzend & respektvoll?\nDann sind Sie bei uns richtig.\n\nIHR PROFIL\n• Erfahrung in derselben oder einer vergleichbaren Position\n• Deutsch und Englisch Bedingung, jede weitere Sprache von Vorteil\n• Ausgeprägtes Servicedenken, Organisationstalent\n• Freundliches Auftreten, Höflichkeit gegenüber Gästen\n• Gepflegtes Erscheinungsbild\n\nIHRE AUFGABEN\n• Führung der Reservations Abteilung\n• Aktiver Verkauf aller Dienstleistungen und Produkte\n• Upselling und Crossselling von Zimmern, F&B Outlets, Spa und Extra Leistungen\n• Entgegennahme und Bearbeitung von Anfragen, Offerten und Reservationen\n• Sicherstellung der 24-Stunden-Bearbeitungsfrist inklusive der Sicherstellung einer Abteilungsbesetzung an 7 Tagen die Woche\n• Verantwortung Bereich Revenue\n• Verwaltung von Zimmerkontingenten auf sämtlichen Verkaufskanälen\n• Drehscheibenfunktion zwischen Reservation und den Abteilungen Front Office, Housekeeping, Concierge, Food & Beverage, Spa und Marketing\n• Erstellung von Rapporten, Statistiken und Analysen\n• Kostenkontrolle sowie Massnahmen zur Umsatzsteigerung und Kostenoptimierung\n• Sicherstellung des internen und externen Informationsflusses\n• Training, Förderung und Motivation der Mitarbeitenden\n• Mitarbeit bei der Rekrutierung in Zusammenarbeit mit Human Resources\n• Überwachung und Optimierung der Betriebsabläufe gemäss Qualitäts- und Sicherheitsstandards\n• Entgegennahme und Bearbeitung von Feedback, Reklamationen und Wünschen\n• Markt- und Trendbeobachtung\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotels\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise, Lido Locarno und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
+        "fr": "Description\n\nL'Hotel Eden Roc est situé directement au bord du Lago Maggiore et, en tant qu'hôtel de luxe 5 étoiles superior, il appartient aux \"Swiss Deluxe Hotels\" et aux \"Leading Hotels of the World\". Avec l'une des quatre maisons de la \"The Tschuggen Collection\", il a été distingué à plusieurs reprises comme meilleur hôtel de vacances de Suisse. L'hôtel dispose de 95 chambres et suites luxueuses, de quatre restaurants, dont le gourmet La Brezza avec 19 points au Gault Millau et deux étoiles Michelin, ainsi que de l'Eden Roc Spa de 2'000 m². Le vaste jardin avec plage privée, ponton panoramique et port de plaisance est complété par une offre polyvalente de sports nautiques, une école de ski nautique et de voile ainsi qu'une location de bateaux.\n\nNOTRE VISION\n\n- Nous vous rendons la valeur de votre temps.\n\nNous vous recherchons dès le 1er février 2027 ou selon entente\n\nVous êtes un hôte passionné et empathique, bienveillant et respectueux ?\n\nAlors vous êtes au bon endroit chez nous.\n\nVOTRE PROFIL\n\n- Expérience dans la même fonction ou une fonction comparable\n- Allemand et anglais obligatoire, toute autre langue est un atout\n- Grand sens du service, talent organisationnel\n- Attitude sympathique, courtoisie envers les clients\n- Apparence soignée\n\nVOS TÂCHES\n\n- Direction du département Réservations\n- Vente active de tous les services et produits\n- Upselling et cross-selling des chambres, des outlets F&B, du spa et des prestations supplémentaires\n- Réception et traitement des demandes, offres et réservations\n- Garantie du délai de traitement de 24 heures, incluant la garantie d'un effectif du département 7 jours par semaine\n- Responsabilité sur le domaine Revenue\n- Gestion des contingents de chambres sur tous les canaux de vente\n- Fonction de carrefour entre les Réservations et les départements Front Office, Housekeeping, Concierge, Food & Beverage, Spa et Marketing\n- Établissement de rapports, statistiques et analyses\n- Contrôle des coûts ainsi que mesures pour augmenter le chiffre d'affaires et optimiser les coûts\n- Garantie du flux d'information interne et externe\n- Formation, développement et motivation des collaborateurs\n- Participation au recrutement en collaboration avec les Ressources Humaines\n- Surveillance et optimisation des processus opérationnels selon les normes de qualité et de sécurité\n- Réception et traitement des feedbacks, réclamations et souhaits\n- Observation du marché et des tendances\n\nNOS AVANTAGES\n\nVoici ce que vous pouvez attendre de nous :\n\n- Logements pour collaborateurs attrayants à proximité de l'hôtel\n- Offre de menu équilibrée dans notre trattoria des collaborateurs avec des options végétariennes et vegan\n- Prix spéciaux pour les soins dans le spa de l'hôtel ainsi qu'au Lido Locarno – piscine et fitness\n- Prix spéciaux pour les séjours dans nos maisons de la \"The Tschuggen Collection\" ainsi que dans les Swiss Deluxe Hotels\n- Réductions spéciales chez AMAG, Sunrise, Lido Locarno et de nombreuses autres entreprises\n\nContact\n\nVous vous sentez concerné ? Postulez maintenant !\n\nNous nous réjouissons de votre dossier de candidature – volontiers sous format numérique :\n\n- Lettre de motivation\n- CV complet avec photo\n- Certificats et diplômes"
+      },
+      "location": "Ascona",
+      "canton": "TI",
+      "url": "https://recruitingapp-2904.umantis.com/Vacancies/1428/Description/1",
+      "source": "Tschuggen Collection Dedicated Parser (Umantis)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T11:02:07.780Z",
+      "addressLocality": "Ascona",
+      "postalCode": "6612",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ospitalità",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Ospitalità / Hotellerie",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2904.umantis.com/Vacancies/1428/Description/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Esperienza nella stessa posizione o in posizione comparabile",
+          "Tedesco e inglese richiesti, qualsiasi altra lingua costituisce titolo preferenziale",
+          "Esperienza nella stessa posizione o in una posizione comparabile",
+          "Tedesco e inglese obbligatori, qualsiasi altra lingua è un vantaggio",
+          "Spiccato spirito di servizio, talento organizzativo",
+          "Approccio amichevole, cortesia verso gli ospiti",
+          "Aspetto curato"
+        ],
+        "en": [
+          "Experience in the same or a comparable position",
+          "German and English required, any other language an advantage",
+          "German and English required, any additional language is an advantage",
+          "Strong service mindset, organisational talent",
+          "Friendly manner, courtesy towards guests",
+          "Polished appearance"
+        ],
+        "fr": [
+          "Expérience dans la même fonction ou une fonction comparable",
+          "Allemand et anglais obligatoire, toute autre langue est un atout",
+          "Grand sens du service, talent organisationnel",
+          "Attitude sympathique, courtoisie envers les clients",
+          "Apparence soignée"
+        ]
+      },
+      "department": "Rooms Division",
+      "hotelName": "Hotel Eden Roc",
+      "previousSlugs": [
+        "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch",
+        "booking-revenue-manager-m-f-d-in-posizione-annuale-a-tempo-indeterminato-tschuggen-collection-ascona"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch",
+          "booking-revenue-manager-m-f-d-in-posizione-annuale-a-tempo-indeterminato-tschuggen-collection-ascona"
+        ],
+        "en": [
+          "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch"
+        ],
+        "fr": [
+          "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T09:12:49.311Z",
+      "salaryMin": 55000,
+      "salaryMax": 68500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 55000,
+          "maxValue": 68500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "TI",
+      "streetAddress": "Ascona",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T11:02:07.780Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "tschuggen-c0bc0e9f4069",
+      "slug": "cacciatore-in-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
+      "slugByLocale": {
+        "it": "cacciatore-in-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
+        "en": "chasseur-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
+        "de": "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
+        "fr": "chasseur-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
+      },
+      "company": "Tschuggen Collection",
+      "companyKey": "tschuggen",
+      "companyDomain": "tschuggencollection.ch",
+      "title": "Chasseur in Saisonanstellung (m/w/d)",
+      "titleByLocale": {
+        "it": "Cacciatore in impiego stagionale (m/f/d)",
+        "en": "Chasseur in seasonal employment (m/f/d)",
+        "de": "Chasseur in Saisonanstellung (m/w/d)",
+        "fr": "Chasseur en emploi saisonnier (h/f/d)"
+      },
+      "description": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nZur Verstärkung unsere Chasseurs Team suchen wir ab Mai 2027 eine engagierte und motivierte Persönlichkeit.\n\nIHR PROFIL\nErfahrung in einer vergleichbaren Position von Vorteil\nGute Kenntnisse in Deutsch und Italienisch, Englisch von Vorteil\nGepflegtes Erscheinungsbild, Körperliche Belastbarkeit sowie Flexibilität\nAusgeprägtes Servicedenken\nFreundliches Auftreten, Höflichkeit gegenüber Gästen\n\nIHRE AUFGABEN\nZuständig für alle Transportfahrten gemäss Anweisung des Head Concierge und dessen Stellvertretung\nGäste- und Gepäcktransfer von und zum Bahnhof Locarno und innerhalb Ascona\nErledigen diverser Reinigungsarbeiten\nSchaffung einer sicheren, sauberen und freundlichen Umgebung für alle Gäste\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
+      "descriptionByLocale": {
+        "it": "L'Hotel Eden Roc si trova direttamente sulla riva del Lago Maggiore e, come hotel di lusso superiore a 5 stelle, è uno dei \"Hotel Deluxe svizzeri\" e dei \"Principali Hotel del Mondo.\" Come uno dei quattro stabilimenti della \"Collezione Tschuggen\", è stato ripetutamente nominato il miglior hotel vacanze della Svizzera. L'hotel dispone di 95 camere e suite di lusso, quattro ristoranti, tra cui il gastronomico La Brezza con 19 Gault Millau e due stelle Michelin, oltre alla Spa Eden Roc di 2000 m². L'ampio giardino con spiaggia balneatrice privata, molo panoramico per barche e marina, è affiancato da una vasta gamma di sport acquatici, una scuola di sci nautico e vela, e il noleggio di barche.\nLA NOSTRA VISIONE - Restituiamo valore al tempo.\nPer rafforzare il nostro team Chasseurs, a partire da maggio 2027 cerchiamo una personalità dedicata e motivata.\n\nIL TUO PROFILO\nCostituisce titolo preferenziale l'esperienza in posizione comparabile\nBuona conoscenza della lingua tedesca e italiana, costituisce titolo preferenziale l'inglese\nAspetto ben curato, resistenza fisica e flessibilità\nForte mentalità di servizio\nAtteggiamento amichevole, gentilezza verso gli ospiti\n\nI TUOI COMPITI\nResponsabile di tutti i viaggi di trasporto secondo le istruzioni del capo concierge e del suo vice\nTrasferimento ospiti e bagagli da e per la stazione ferroviaria di Locarno e nel territorio di Ascona\nSvolgere varie attività di pulizia\nFornire un ambiente sicuro, pulito e amichevole per tutti gli ospiti\n\nI NOSTRI VANTAGGI - Questo è quello che puoi aspettarti da noi:\n• Alloggi per il personale attraenti vicino all'hotel\n• Selezione equilibrata del menu nella nostra trattoria per lo staff con opzioni vegetariane e vegane\n• Prezzi speciali per i trattamenti nella Spa dell'hotel e al Lido Locarno - piscina e fitness\n• Prezzi speciali per pernottamenti nei nostri hotel della “The Tschuggen Collection” e degli Swiss Deluxe Hotels\n• Sconti speciali presso AMAG, Sunrise e numerose altre aziende\n\nTi senti indirizzato? Candidati ora!\nSaremo lieti di ricevere il vostro dossier di candidatura, preferibilmente in formato digitale:\nLettera di candidatura\nCV completo comprensivo di foto\nCertificati e diplomi",
+        "en": "Hotel Eden Roc is located directly on the shore of Lake Maggiore and, as a 5-star superior luxury hotel, is one of the \"Swiss Deluxe Hotels\" and the \"Leading Hotels of the World.\" As one of the four establishments in \"The Tschuggen Collection,\" it has been repeatedly named the best holiday hotel in Switzerland. The hotel has 95 luxurious guest rooms and suites, four restaurants, including the gourmet highlight La Brezza with 19 Gault Millau and two Michelin stars, as well as the 2000 m² Eden Roc Spa. The expansive garden with private bathing beach, panoramic boat dock, and marina is complemented by a diverse range of water sports, a water skiing and sailing school, and boat rentals.\nOUR VISION - We give time back its value.\nTo strengthen our Chasseurs team, we are looking for a dedicated and motivated personality starting May 2027.\n\nYOUR PROFILE\nExperience in a comparable position is an advantage\nGood knowledge of German and Italian, English an advantage\nWell-groomed appearance, physical endurance, and flexibility\nStrong service mentality\nFriendly demeanor, politeness towards guests\n\nYOUR TASKS\nResponsible for all transport trips according to the instructions of the Head Concierge and his deputy\nGuest and luggage transfer to and from Locarno train station and within Ascona\nCarrying out various cleaning tasks\nCreating a safe, clean, and friendly environment for all guests\n\nOUR BENEFITS - This is what you can expect from us:\n• Attractive staff accommodations near the hotel\n• Balanced menu selection in our staff trattoria with vegetarian & vegan options\n• Special rates on treatments at the hotel's own spa as well as Lido Locarno - swimming pool and fitness\n• Special rates for overnight stays in our establishments of \"The Tschuggen Collection\" as well as the Swiss Deluxe Hotels\n• Special discounts at AMAG, Sunrise and numerous other companies\n\nDo you feel addressed? Apply now!\nWe look forward to receiving your application dossier - preferably digitally:\nApplication letter\nComplete CV including photo\nCertificates & Diplomas",
+        "de": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nZur Verstärkung unsere Chasseurs Team suchen wir ab Mai 2027 eine engagierte und motivierte Persönlichkeit.\n\nIHR PROFIL\nErfahrung in einer vergleichbaren Position von Vorteil\nGute Kenntnisse in Deutsch und Italienisch, Englisch von Vorteil\nGepflegtes Erscheinungsbild, Körperliche Belastbarkeit sowie Flexibilität\nAusgeprägtes Servicedenken\nFreundliches Auftreten, Höflichkeit gegenüber Gästen\n\nIHRE AUFGABEN\nZuständig für alle Transportfahrten gemäss Anweisung des Head Concierge und dessen Stellvertretung\nGäste- und Gepäcktransfer von und zum Bahnhof Locarno und innerhalb Ascona\nErledigen diverser Reinigungsarbeiten\nSchaffung einer sicheren, sauberen und freundlichen Umgebung für alle Gäste\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
+        "fr": "L'Hôtel Eden Roc est situé directement sur la rive du lac Majeur et, en tant qu'hôtel de luxe supérieur 5 étoiles, fait partie des « Hôtels Swiss Deluxe » et des « Hôtels de premier plan du monde ». En tant que l'un des quatre établissements de la « Collection Tschuggen », il a été à plusieurs reprises désigné meilleur hôtel de vacances de Suisse. L'hôtel dispose de 95 chambres et suites luxueuses, quatre restaurants, dont le spécial gastronomique La Brezza avec 19 Gault Millau et deux étoiles Michelin, ainsi que le spa Eden Roc de 2000 m². Le vaste jardin avec plage de baignade privée, quai panoramique pour bateaux et marina est complété par une large gamme de sports nautiques, une école de ski nautique et de voile, ainsi que des locations de bateaux.\nNOTRE VISION – Nous lui rendons la valeur au temps.\nPour renforcer notre équipe Chasseurs, nous recherchons une personnalité dévouée et motivée à partir de mai 2027.\n\nVOTRE PROFIL\nUne expérience dans un poste comparable est un avantage\nBonne connaissance de l'allemand et de l'italien, l'anglais un avantage\nApparence soignée, résilience physique et flexibilité\nForte mentalité de service\nAttitude amicale, politesse envers les invités\n\nVOS TÂCHES\nResponsable de tous les déplacements en transport selon les instructions du Chef Concierge et de son adjoint\nTransfert des invités et des bagages depuis et vers la gare de Locarno et au sein d'Ascona\nEffectuer diverses tâches de nettoyage\nOffrir un environnement sûr, propre et convivial à tous les clients\n\nNOS AVANTAGES - Voici ce à quoi vous pouvez vous attendre de nous :\n• Des logements de salariés attractifs à proximité de l'hôtel\n• Offre de menu équilibré dans notre trattoria d'employés avec des options végétariennes et végétaliennes\n• Prix ​​spéciaux pour les soins au spa de l'hôtel et au Lido Locarno - piscine et fitness\n• Prix ​​spéciaux pour les nuitées dans nos hôtels de « The Tschuggen Collection » et des Swiss Deluxe Hotels\n• Remises spéciales chez AMAG, Sunrise et de nombreuses autres entreprises\n\nVous sentez-vous interpellé ? Postulez maintenant !\nNous attendons avec impatience de recevoir votre dossier de candidature - de préférence sous forme numérique :\nLettre de candidature\nCV complet incluant photo\nCertificats et diplômes"
+      },
+      "location": "Ascona",
+      "canton": "TI",
+      "url": "https://recruitingapp-2904.umantis.com/Vacancies/1431/Description/1",
+      "source": "Tschuggen Collection Dedicated Parser (Umantis)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T11:02:07.075Z",
+      "addressLocality": "Ascona",
+      "postalCode": "6612",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ospitalità",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Ospitalità / Hotellerie",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2904.umantis.com/Vacancies/1431/Description/1",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Loge",
+      "hotelName": "Hotel Eden Roc",
+      "previousSlugs": [
+        "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "en": [
+          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "de": [
+          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "fr": [
+          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T09:12:48.837Z",
+      "salaryMin": 55000,
+      "salaryMax": 68500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 55000,
+          "maxValue": 68500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "TI",
+      "streetAddress": "Ascona",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T11:02:07.075Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "tschuggen-3bcb99abea3b",
+      "slug": "bagarino-m-f-d-tschuggen-collection-ascona",
+      "slugByLocale": {
+        "it": "bagarino-m-f-d-tschuggen-collection-ascona",
+        "en": "lifeguard-m-f-d-tschuggen-collection-ascona",
+        "de": "bademeister-m-w-d-tschuggen-collection-ascona",
+        "fr": "maitre-nageur-m-f-d-tschuggen-collection-ascona"
+      },
+      "company": "Tschuggen Collection",
+      "companyKey": "tschuggen",
+      "companyDomain": "tschuggencollection.ch",
+      "title": "Bademeister (m/w/d)",
+      "titleByLocale": {
+        "it": "Bagarino (m/f/d)",
+        "en": "Lifeguard (m/f/d)",
+        "de": "Bademeister (m/w/d)",
+        "fr": "Maître nageur (m/f/d)"
+      },
+      "description": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nWir suchen Sie ab Mai 2027\nMit Ihrem kompromisslosen Engagement unterstützen Sie das Spa Team und begeistern unsere Gäste.\n\nIHR PROFIL\n• Inhaber des Plus Pool Brevets\n• Freude am Arbeiten mit Menschen, Authentizität und Flexibilität\n• Sie nehmen Ihre Verantwortung kompromisslos engagiert, mit körperlichem Einsatz und Leidenschaft wahr\n• Gute Kommunikationsfähigkeit in Deutsch und Italienisch\n\nIHRE AUFGABEN\n• Verantwortung für einen reibungslosen Betrieb in Pool und Sauna\n• Tägliche Inbetrieb- und Ausserbetriebnahme der Anlage\n• Regelmässige Durchführung von Wasserkontrollen, stetige Kontrolle des Chemikalieneinsatzes\n• Auffüllen der Badetücher und Rücktransport der Schmutzwäsche\n• Bereitstellen und Nachfüllen der Getränke- und Früchtebuffets\n• Durchführen regelmässiger Saunaaufgüsse\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
+      "descriptionByLocale": {
+        "it": "Descrizione\n\nL'Hotel Eden Roc si trova direttamente sulla sponda del Lago Maggiore e, come hotel di lusso 5 stelle superior, appartiene alle \"Swiss Deluxe Hotels\" e alle \"Leading Hotels of the World\". In quanto una delle quattro case della \"The Tschuggen Collection\", è stato più volte premiato come miglior hotel per vacanze della Svizzera. L'hotel dispone di 95 lussuose camere per ospiti e suite, quattro ristoranti, tra cui il gourmet La Brezza con 19 punti Gault Millau e due stelle Michelin, nonché lo Eden Roc Spa di 2'000 m². Il vasto giardino con spiaggia privata, pontile panoramico e porto per yacht è integrato da un'offerta versatile di sport acquatici, una scuola di sci acquatico e vela, oltre a un noleggio di barche.\n\nLA NOSTRA VISIONE - Restituiamo al suo tempo il suo valore.\n\nCerchiamo la sua figura a partire da maggio 2027\n\nCon il suo impegno incondizionato sostiene il team Spa ed entusiasma i nostri ospiti.\n\nIL SUO PROFILO\n\n- In possesso del brevetto Plus Pool (assistente bagnanti)\n- Piacere di lavorare con le persone, autenticità e flessibilità\n- Svolge la sua responsabilità con impegno incondizionato, con investimento fisico e passione\n- Buone capacità comunicative in tedesco e italiano\n\nI SUOI COMPITI\n\n- Responsabilità per un funzionamento senza interruzioni di piscina e sauna\n- Avviamento e spegnimento quotidiano dell'impianto\n- Esecuzione regolare dei controlli dell'acqua, controllo costante dell'impiego dei prodotti chimici\n- Rifornimento degli asciugamani da bagno e trasporto del biancheria sporca\n- Mise en place e rifornimento dei buffet di bevande e frutta\n- Esecuzione regolare degli Saunaaufguss (aromatomassaggi in sauna)\n\nI NOSTRI VANTAGGI - Ecco cosa può aspettarsi da noi:\n\n- Alloggi per il personale attrattivi nelle vicinanze dell'hotel\n- Offerta di menù equilibrata nella nostra trattoria per il personale con opzioni vegetariane e vegane\n- Prezzi speciali per i trattamenti nello Spa dell'hotel nonché al Lido Locarno - piscina e fitness\n- Prezzi speciali per pernottamenti nelle nostre case della \"The Tschuggen Collection\" e negli Swiss Deluxe Hotels\n- Sconti speciali presso AMAG, Sunrise e numerose altre aziende\n\nContatto\n\nSi sente interpellato? Candidi ora!\n\nCi fa piacere ricevere la sua candidatura - volentieri in formato digitale:\n\n- Lettera di candidatura\n- CV completo con foto\n- Certificati e diplomi",
+        "en": "Description\n\nHotel Eden Roc lies directly on the shores of Lake Maggiore and, as a 5-star superior luxury hotel, belongs to the \"Swiss Deluxe Hotels\" and the \"Leading Hotels of the World\". As one of the four houses of \"The Tschuggen Collection\", it has been awarded several times as the best holiday hotel in Switzerland. The hotel offers 95 luxurious guest rooms and suites, four restaurants, including the gourmet highlight La Brezza with 19 Gault Millau points and two Michelin stars, as well as the 2,000 m² Eden Roc Spa. The extensive garden with private bathing beach, panoramic boat pier and marina is complemented by a versatile water sports programme, a waterski and sailing school and a boat rental service.\n\nOUR VISION - We give your time back its value.\n\nWe are looking for you from May 2027\n\nWith your uncompromising commitment, you support the Spa team and delight our guests.\n\nYOUR PROFILE\n\n- Holder of the Plus Pool brevet (lifeguard qualification)\n- Joy in working with people, authenticity and flexibility\n- You fulfil your responsibility with uncompromising dedication, physical effort and passion\n- Good communication skills in German and Italian\n\nYOUR TASKS\n\n- Responsibility for smooth operation of the pool and sauna area\n- Daily start-up and shut-down of the facility\n- Regular water quality checks, constant monitoring of chemical usage\n- Restocking bath towels and transporting soiled laundry back\n- Setting up and refilling the beverage and fruit buffets\n- Carrying out regular sauna steam rituals (Aufguss)\n\nOUR BENEFITS - This is what you can expect from us:\n\n- Attractive staff accommodation close to the hotel\n- Balanced menu offering in our staff trattoria with vegetarian & vegan options\n- Special prices for treatments in the hotel's own spa as well as at Lido Locarno - swimming pool and fitness\n- Special prices for overnight stays in our houses of \"The Tschuggen Collection\" and the Swiss Deluxe Hotels\n- Special discounts at AMAG, Sunrise and numerous other companies\n\nContact\n\nDo you feel addressed? Apply now!\n\nWe look forward to your application documents - gladly in digital form:\n\n- Cover letter\n- Complete CV incl. photo\n- Certificates & diplomas",
+        "de": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nWir suchen Sie ab Mai 2027\nMit Ihrem kompromisslosen Engagement unterstützen Sie das Spa Team und begeistern unsere Gäste.\n\nIHR PROFIL\n• Inhaber des Plus Pool Brevets\n• Freude am Arbeiten mit Menschen, Authentizität und Flexibilität\n• Sie nehmen Ihre Verantwortung kompromisslos engagiert, mit körperlichem Einsatz und Leidenschaft wahr\n• Gute Kommunikationsfähigkeit in Deutsch und Italienisch\n\nIHRE AUFGABEN\n• Verantwortung für einen reibungslosen Betrieb in Pool und Sauna\n• Tägliche Inbetrieb- und Ausserbetriebnahme der Anlage\n• Regelmässige Durchführung von Wasserkontrollen, stetige Kontrolle des Chemikalieneinsatzes\n• Auffüllen der Badetücher und Rücktransport der Schmutzwäsche\n• Bereitstellen und Nachfüllen der Getränke- und Früchtebuffets\n• Durchführen regelmässiger Saunaaufgüsse\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
+        "fr": "Description\n\nL'Hôtel Eden Roc est situé directement au bord du Lago Maggiore et, en tant qu'hôtel de luxe 5 étoiles superior, il appartient aux \"Swiss Deluxe Hotels\" et aux \"Leading Hotels of the World\". En tant que l'une des quatre maisons de la \"The Tschuggen Collection\", il a été distingué à plusieurs reprises comme meilleur hôtel de vacances de Suisse. L'hôtel dispose de 95 chambres et suites luxueuses, de quatre restaurants, dont le gourmet La Brezza avec 19 points au Gault Millau et deux étoiles Michelin, ainsi que de l'Eden Roc Spa de 2'000 m². Le vaste jardin avec plage privée, ponton panoramique et port de yachts est complété par une offre polyvalente de sports nautiques, une école de ski nautique et de voile ainsi qu'une location de bateaux.\n\nNOTRE VISION - Nous rendons à votre temps sa valeur.\n\nNous vous recherchons dès mai 2027\n\nAvec votre engagement sans compromis, vous soutenez l'équipe Spa et vous enchantez nos hôtes.\n\nVOTRE PROFIL\n\n- Titulaire du brevet Plus Pool (maître nageur)\n- Le plaisir de travailler avec des personnes, authenticité et flexibilité\n- Vous assumez vos responsabilités avec un engagement sans compromis, un investissement physique et de la passion\n- Bonnes compétences en communication en allemand et en italien\n\nVOS TÂCHES\n\n- Responsabilité du fonctionnement fluide de la piscine et du sauna\n- Mise en service et arrêt quotidiens de l'installation\n- Réalisation régulière de contrôles de l'eau, surveillance constante de l'utilisation des produits chimiques\n- Réapprovisionnement des serviettes de bain et retour du linge sale\n- Mise à disposition et remplissage des buffets de boissons et de fruits\n- Réalisation régulière des saunaufguss (aromatisation du sauna)\n\nNOS AVANTAGES - Voici ce que vous pouvez attendre de nous :\n\n- Logements attractifs pour le personnel à proximité de l'hôtel\n- Offre de menus équilibrée dans notre trattoria du personnel avec des options végétariennes & veganes\n- Prix spéciaux pour les soins dans le spa de l'hôtel ainsi qu'au Lido Locarno - piscine et fitness\n- Prix spéciaux pour les séjours dans nos maisons de la \"The Tschuggen Collection\" et les Swiss Deluxe Hotels\n- Réductions spéciales chez AMAG, Sunrise et de nombreuses autres entreprises\n\nContact\n\nVous sentez-vous concerné ? Envoyez dès maintenant votre candidature !\n\nNous nous réjouissons de votre dossier de candidature - volontiers au format numérique :\n\n- Lettre de candidature\n- CV complet avec photo\n- Certificats & diplômes"
+      },
+      "location": "Ascona",
+      "canton": "TI",
+      "url": "https://recruitingapp-2904.umantis.com/Vacancies/1430/Description/1",
+      "source": "Tschuggen Collection Dedicated Parser (Umantis)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T11:02:06.368Z",
+      "addressLocality": "Ascona",
+      "postalCode": "6612",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ospitalità",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Ospitalità / Hotellerie",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2904.umantis.com/Vacancies/1430/Description/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Buone capacità comunicative in tedesco e italiano I TUOI COMPITI",
+          "In possesso del brevetto Plus Pool (assistente bagnanti)",
+          "Piacere di lavorare con le persone, autenticità e flessibilità",
+          "Impegno incondizionato, investimento fisico e passione nel proprio ruolo",
+          "Buone capacità comunicative in tedesco e italiano"
+        ],
+        "en": [
+          "Good communication skills in German and Italian YOUR TASKS",
+          "Holder of the Plus Pool brevet (lifeguard qualification)",
+          "Joy in working with people, authenticity and flexibility",
+          "Uncompromising dedication, physical effort and passion in your role",
+          "Good communication skills in German and Italian"
+        ],
+        "fr": [
+          "Bonnes compétences en communication en allemand et en italien VOS TÂCHES",
+          "Titulaire du brevet Plus Pool (maître nageur)",
+          "Le plaisir de travailler avec des personnes, authenticité et flexibilité",
+          "Engagement sans compromis, investissement physique et passion dans votre rôle",
+          "Bonnes compétences en communication en allemand et en italien"
+        ]
+      },
+      "department": "Rooms Division",
+      "hotelName": "Hotel Eden Roc",
+      "previousSlugs": [
+        "bademeister-m-w-d-tschuggen-ch",
+        "bagnino-m-f-d-tschuggen-collection-ascona",
+        "sauveteur-h-f-d-tschuggen-collection-ascona"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "bademeister-m-w-d-tschuggen-ch",
+          "bagnino-m-f-d-tschuggen-collection-ascona"
+        ],
+        "en": [
+          "bademeister-m-w-d-tschuggen-ch"
+        ],
+        "de": [
+          "bademeister-m-w-d-tschuggen-ch"
+        ],
+        "fr": [
+          "sauveteur-h-f-d-tschuggen-collection-ascona",
+          "bademeister-m-w-d-tschuggen-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T09:12:48.127Z",
+      "salaryMin": 55000,
+      "salaryMax": 68500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 55000,
+          "maxValue": 68500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "TI",
+      "streetAddress": "Ascona",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T11:02:06.368Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1541,7 +1855,9 @@
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-09T11:12:56.057Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T11:02:19.839Z"
     },
     {
       "id": "tschuggen-ceebdebdd7f7",
@@ -1671,321 +1987,9 @@
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-15T11:12:55.358Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "tschuggen-23ff48fe719b",
-      "slug": "responsabile-riservazioni-e-revenue-m-f-assunzione-annuale-a-tempo-indeterminato-tschuggen-collection-ascona",
-      "slugByLocale": {
-        "it": "responsabile-riservazioni-e-revenue-m-f-assunzione-annuale-a-tempo-indeterminato-tschuggen-collection-ascona",
-        "en": "reservation-revenue-manager-m-f-d-on-a-permanent-annual-contract-tschuggen-collection-ascona",
-        "de": "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch",
-        "fr": "gestionnaire-des-reservations-et-des-revenus-h-f-d-sous-contrat-annuel-permanent-tschuggen-collection-ascona"
-      },
-      "company": "Tschuggen Collection",
-      "companyKey": "tschuggen",
-      "companyDomain": "tschuggencollection.ch",
-      "title": "Reservation & Revenue Manager (m/w/d) in unbefristeter Jahresanstellung",
-      "titleByLocale": {
-        "it": "Responsabile Riservazioni e Revenue (m/f) – assunzione annuale a tempo indeterminato",
-        "en": "Reservation & Revenue Manager (m/f) – Permanent Annual Employment",
-        "de": "Reservation & Revenue Manager (m/w/d) in unbefristeter Jahresanstellung",
-        "fr": "Responsable Réservations et Revenue (m/f) – emploi annuel à durée indéterminée"
-      },
-      "description": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nWir suchen Sie ab dem 1. Februar 2027 oder nach Vereinbarung\nSie sind ein leidenschaftlicher und empathischer Gastgeber, wertschätzend & respektvoll?\nDann sind Sie bei uns richtig.\n\nIHR PROFIL\n• Erfahrung in derselben oder einer vergleichbaren Position\n• Deutsch und Englisch Bedingung, jede weitere Sprache von Vorteil\n• Ausgeprägtes Servicedenken, Organisationstalent\n• Freundliches Auftreten, Höflichkeit gegenüber Gästen\n• Gepflegtes Erscheinungsbild\n\nIHRE AUFGABEN\n• Führung der Reservations Abteilung\n• Aktiver Verkauf aller Dienstleistungen und Produkte\n• Upselling und Crossselling von Zimmern, F&B Outlets, Spa und Extra Leistungen\n• Entgegennahme und Bearbeitung von Anfragen, Offerten und Reservationen\n• Sicherstellung der 24-Stunden-Bearbeitungsfrist inklusive der Sicherstellung einer Abteilungsbesetzung an 7 Tagen die Woche\n• Verantwortung Bereich Revenue\n• Verwaltung von Zimmerkontingenten auf sämtlichen Verkaufskanälen\n• Drehscheibenfunktion zwischen Reservation und den Abteilungen Front Office, Housekeeping, Concierge, Food & Beverage, Spa und Marketing\n• Erstellung von Rapporten, Statistiken und Analysen\n• Kostenkontrolle sowie Massnahmen zur Umsatzsteigerung und Kostenoptimierung\n• Sicherstellung des internen und externen Informationsflusses\n• Training, Förderung und Motivation der Mitarbeitenden\n• Mitarbeit bei der Rekrutierung in Zusammenarbeit mit Human Resources\n• Überwachung und Optimierung der Betriebsabläufe gemäss Qualitäts- und Sicherheitsstandards\n• Entgegennahme und Bearbeitung von Feedback, Reklamationen und Wünschen\n• Markt- und Trendbeobachtung\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotels\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise, Lido Locarno und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nL'Hotel Eden Roc si trova direttamente sulla sponda del Lago Maggiore e, come hotel di lusso 5 stelle superior, appartiene alle \"Swiss Deluxe Hotels\" e alle \"Leading Hotels of the World\". Insieme a una delle quattro strutture della \"The Tschuggen Collection\" è stato più volte premiato come miglior hotel per vacanze della Svizzera. L'hotel dispone di 95 lussuose camere per ospiti e suite, quattro ristoranti, tra cui il gourmet La Brezza con 19 punti Gault Millau e due stelle Michelin, nonché lo Eden Roc Spa di 2'000 m². Il vasto giardino con spiaggia privata, pontile panoramico e porto per icti viene integrato da un'offerta versatile di sport acquatici, una scuola di sci acquatico e di vela e un noleggio barche.\n\nLA NOSTRA VISIONE\n\n- Restituiamo al Suo tempo il suo valore.\n\nCerchiamo Lei a partire dal 1° febbraio 2027 o secondo accordo\n\nLei è un professionista dell'ospitalità appassionato ed empatico, riconoscente e rispettoso?\n\nAllora è il posto giusto per Lei.\n\nIL SUO PROFILO\n\n- Esperienza nella stessa posizione o in una posizione comparabile\n- Tedesco e inglese obbligatori, qualsiasi altra lingua è un vantaggio\n- Spiccato spirito di servizio, talento organizzativo\n- Approach amichevole, cortesia verso gli ospiti\n- Aspetto curato\n\nI SUOI COMPITI\n\n- Guida del reparto Riservazioni\n- Vendita attiva di tutti i servizi e prodotti\n- Upselling e cross-selling di camere, outlet F&B, spa e servizi extra\n- Ricezione ed elaborazione di richieste, offerte e prenotazioni\n- Garanzia del termine di elaborazione di 24 ore, inclusa la garanzia di una dotazione di personale del reparto 7 giorni su 7\n- Responsabilità dell'area Revenue\n- Gestione dei contingenti camera su tutti i canali di vendita\n- Funzione di centralino tra Riservazioni e i reparti Front Office, Housekeeping, Concierge, Food & Beverage, Spa e Marketing\n- Creazione di report, statistiche e analisi\n- Controllo dei costi nonché misure per l'aumento del fatturato e l'ottimizzazione dei costi\n- Garanzia del flusso di informazioni interno ed esterno\n- Formazione, sviluppo e motivazione dei collaboratori\n- Collaborazione al reclutamento in cooperazione con le Risorse Umane\n- Monitoraggio e ottimizzazione dei processi operativi secondo gli standard di qualità e sicurezza\n- Ricezione ed elaborazione di feedback, reclami e desideri\n- Osservazione del mercato e delle tendenze\n\nI NOSTRI VANTAGGI\n\nQuesto può aspettarsi da noi:\n\n- Alloggi per collaboratori attrattivi nelle vicinanze dell'hotel\n- Offerta di menù equilibrata nella nostra trattoria per collaboratori con opzioni vegetariane e vegane\n- Prezzi speciali per trattamenti nella spa dell'hotel nonché al Lido Locarno - piscina e fitness\n- Prezzi speciali per pernottamenti nelle nostre strutture della \"The Tschuggen Collection\" nonché nelle Swiss Deluxe Hotels\n- Sconti speciali presso AMAG, Sunrise, Lido Locarno e numerose altre aziende\n\nContatto\n\nSi sente interpellato? Candidi ora!\n\nNon vediamo l'ora di ricevere la Sua candidatura - volentieri in digitale:\n\n- Lettera di candidatura\n- CV completo con foto\n- Certificati e diplomi",
-        "en": "Description\n\nHotel Eden Roc is located directly on the shores of Lake Maggiore and, as a 5-star superior luxury hotel, is a member of the \"Swiss Deluxe Hotels\" and the \"Leading Hotels of the World\". Together with one of the four houses of \"The Tschuggen Collection\", it has been awarded several times as the best holiday hotel in Switzerland. The hotel offers 95 luxurious guest rooms and suites, four restaurants, including the gourmet highlight La Brezza with 19 Gault Millau points and two Michelin stars, as well as the 2,000 m² Eden Roc Spa. The extensive garden with private bathing beach, panoramic boat pier and marina is complemented by a versatile water sports offer, a waterski and sailing school and boat rental.\n\nOUR VISION\n\n- We give back the value of your time.\n\nWe are looking for you starting 1 February 2027 or by agreement\n\nAre you a passionate and empathetic host, appreciative and respectful?\n\nThen you are in the right place with us.\n\nYOUR PROFILE\n\n- Experience in the same or a comparable position\n- German and English required, any additional language is an advantage\n- Strong service mindset, organisational talent\n- Friendly manner, courtesy towards guests\n- Polished appearance\n\nYOUR TASKS\n\n- Leading the Reservations department\n- Active sales of all services and products\n- Upselling and cross-selling of rooms, F&B outlets, spa and extra services\n- Receiving and processing enquiries, offers and reservations\n- Ensuring the 24-hour processing deadline, including ensuring departmental staffing 7 days a week\n- Responsibility for the Revenue area\n- Management of room allotments across all sales channels\n- Hub function between Reservations and the Front Office, Housekeeping, Concierge, Food & Beverage, Spa and Marketing departments\n- Preparation of reports, statistics and analyses\n- Cost control as well as measures to increase revenue and optimise costs\n- Ensuring the internal and external flow of information\n- Training, development and motivation of employees\n- Participation in recruitment in cooperation with Human Resources\n- Monitoring and optimisation of operational processes in accordance with quality and safety standards\n- Receiving and processing feedback, complaints and requests\n- Market and trend observation\n\nOUR BENEFITS\n\nThis is what you can expect from us:\n\n- Attractive staff accommodation close to the hotel\n- Balanced menu offer in our staff trattoria with vegetarian and vegan options\n- Special prices for treatments in the hotel's own spa as well as Lido Locarno – swimming pool and fitness\n- Special prices for overnight stays in our houses of \"The Tschuggen Collection\" as well as the Swiss Deluxe Hotels\n- Special discounts at AMAG, Sunrise, Lido Locarno and numerous other companies\n\nContact\n\nDo you feel addressed? Apply now!\n\nWe look forward to your application documents – gladly digital:\n\n- Cover letter\n- Complete CV incl. photo\n- Certificates and diplomas",
-        "de": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nWir suchen Sie ab dem 1. Februar 2027 oder nach Vereinbarung\nSie sind ein leidenschaftlicher und empathischer Gastgeber, wertschätzend & respektvoll?\nDann sind Sie bei uns richtig.\n\nIHR PROFIL\n• Erfahrung in derselben oder einer vergleichbaren Position\n• Deutsch und Englisch Bedingung, jede weitere Sprache von Vorteil\n• Ausgeprägtes Servicedenken, Organisationstalent\n• Freundliches Auftreten, Höflichkeit gegenüber Gästen\n• Gepflegtes Erscheinungsbild\n\nIHRE AUFGABEN\n• Führung der Reservations Abteilung\n• Aktiver Verkauf aller Dienstleistungen und Produkte\n• Upselling und Crossselling von Zimmern, F&B Outlets, Spa und Extra Leistungen\n• Entgegennahme und Bearbeitung von Anfragen, Offerten und Reservationen\n• Sicherstellung der 24-Stunden-Bearbeitungsfrist inklusive der Sicherstellung einer Abteilungsbesetzung an 7 Tagen die Woche\n• Verantwortung Bereich Revenue\n• Verwaltung von Zimmerkontingenten auf sämtlichen Verkaufskanälen\n• Drehscheibenfunktion zwischen Reservation und den Abteilungen Front Office, Housekeeping, Concierge, Food & Beverage, Spa und Marketing\n• Erstellung von Rapporten, Statistiken und Analysen\n• Kostenkontrolle sowie Massnahmen zur Umsatzsteigerung und Kostenoptimierung\n• Sicherstellung des internen und externen Informationsflusses\n• Training, Förderung und Motivation der Mitarbeitenden\n• Mitarbeit bei der Rekrutierung in Zusammenarbeit mit Human Resources\n• Überwachung und Optimierung der Betriebsabläufe gemäss Qualitäts- und Sicherheitsstandards\n• Entgegennahme und Bearbeitung von Feedback, Reklamationen und Wünschen\n• Markt- und Trendbeobachtung\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotels\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise, Lido Locarno und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
-        "fr": "Description\n\nL'Hotel Eden Roc est situé directement au bord du Lago Maggiore et, en tant qu'hôtel de luxe 5 étoiles superior, il appartient aux \"Swiss Deluxe Hotels\" et aux \"Leading Hotels of the World\". Avec l'une des quatre maisons de la \"The Tschuggen Collection\", il a été distingué à plusieurs reprises comme meilleur hôtel de vacances de Suisse. L'hôtel dispose de 95 chambres et suites luxueuses, de quatre restaurants, dont le gourmet La Brezza avec 19 points au Gault Millau et deux étoiles Michelin, ainsi que de l'Eden Roc Spa de 2'000 m². Le vaste jardin avec plage privée, ponton panoramique et port de plaisance est complété par une offre polyvalente de sports nautiques, une école de ski nautique et de voile ainsi qu'une location de bateaux.\n\nNOTRE VISION\n\n- Nous vous rendons la valeur de votre temps.\n\nNous vous recherchons dès le 1er février 2027 ou selon entente\n\nVous êtes un hôte passionné et empathique, bienveillant et respectueux ?\n\nAlors vous êtes au bon endroit chez nous.\n\nVOTRE PROFIL\n\n- Expérience dans la même fonction ou une fonction comparable\n- Allemand et anglais obligatoire, toute autre langue est un atout\n- Grand sens du service, talent organisationnel\n- Attitude sympathique, courtoisie envers les clients\n- Apparence soignée\n\nVOS TÂCHES\n\n- Direction du département Réservations\n- Vente active de tous les services et produits\n- Upselling et cross-selling des chambres, des outlets F&B, du spa et des prestations supplémentaires\n- Réception et traitement des demandes, offres et réservations\n- Garantie du délai de traitement de 24 heures, incluant la garantie d'un effectif du département 7 jours par semaine\n- Responsabilité sur le domaine Revenue\n- Gestion des contingents de chambres sur tous les canaux de vente\n- Fonction de carrefour entre les Réservations et les départements Front Office, Housekeeping, Concierge, Food & Beverage, Spa et Marketing\n- Établissement de rapports, statistiques et analyses\n- Contrôle des coûts ainsi que mesures pour augmenter le chiffre d'affaires et optimiser les coûts\n- Garantie du flux d'information interne et externe\n- Formation, développement et motivation des collaborateurs\n- Participation au recrutement en collaboration avec les Ressources Humaines\n- Surveillance et optimisation des processus opérationnels selon les normes de qualité et de sécurité\n- Réception et traitement des feedbacks, réclamations et souhaits\n- Observation du marché et des tendances\n\nNOS AVANTAGES\n\nVoici ce que vous pouvez attendre de nous :\n\n- Logements pour collaborateurs attrayants à proximité de l'hôtel\n- Offre de menu équilibrée dans notre trattoria des collaborateurs avec des options végétariennes et vegan\n- Prix spéciaux pour les soins dans le spa de l'hôtel ainsi qu'au Lido Locarno – piscine et fitness\n- Prix spéciaux pour les séjours dans nos maisons de la \"The Tschuggen Collection\" ainsi que dans les Swiss Deluxe Hotels\n- Réductions spéciales chez AMAG, Sunrise, Lido Locarno et de nombreuses autres entreprises\n\nContact\n\nVous vous sentez concerné ? Postulez maintenant !\n\nNous nous réjouissons de votre dossier de candidature – volontiers sous format numérique :\n\n- Lettre de motivation\n- CV complet avec photo\n- Certificats et diplômes"
-      },
-      "location": "Ascona",
-      "canton": "TI",
-      "url": "https://recruitingapp-2904.umantis.com/Vacancies/1428/Description/1",
-      "source": "Tschuggen Collection Dedicated Parser (Umantis)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:12:54.638Z",
-      "addressLocality": "Ascona",
-      "postalCode": "6612",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Ospitalità / Hotellerie",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2904.umantis.com/Vacancies/1428/Description/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Esperienza nella stessa posizione o in posizione comparabile",
-          "Tedesco e inglese richiesti, qualsiasi altra lingua costituisce titolo preferenziale",
-          "Esperienza nella stessa posizione o in una posizione comparabile",
-          "Tedesco e inglese obbligatori, qualsiasi altra lingua è un vantaggio",
-          "Spiccato spirito di servizio, talento organizzativo",
-          "Approccio amichevole, cortesia verso gli ospiti",
-          "Aspetto curato"
-        ],
-        "en": [
-          "Experience in the same or a comparable position",
-          "German and English required, any other language an advantage",
-          "German and English required, any additional language is an advantage",
-          "Strong service mindset, organisational talent",
-          "Friendly manner, courtesy towards guests",
-          "Polished appearance"
-        ],
-        "fr": [
-          "Expérience dans la même fonction ou une fonction comparable",
-          "Allemand et anglais obligatoire, toute autre langue est un atout",
-          "Grand sens du service, talent organisationnel",
-          "Attitude sympathique, courtoisie envers les clients",
-          "Apparence soignée"
-        ]
-      },
-      "department": "Rooms Division",
-      "hotelName": "Hotel Eden Roc",
-      "previousSlugs": [
-        "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch",
-        "booking-revenue-manager-m-f-d-in-posizione-annuale-a-tempo-indeterminato-tschuggen-collection-ascona"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch",
-          "booking-revenue-manager-m-f-d-in-posizione-annuale-a-tempo-indeterminato-tschuggen-collection-ascona"
-        ],
-        "en": [
-          "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch"
-        ],
-        "fr": [
-          "reservation-revenue-manager-m-w-d-in-unbefristeter-jahresanstellung-tschuggen-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T09:12:49.311Z",
-      "salaryMin": 55000,
-      "salaryMax": 68500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 55000,
-          "maxValue": 68500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "TI",
-      "streetAddress": "Ascona",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:12:54.638Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "tschuggen-c0bc0e9f4069",
-      "slug": "cacciatore-in-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
-      "slugByLocale": {
-        "it": "cacciatore-in-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
-        "en": "chasseur-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
-        "fr": "chasseur-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
-      },
-      "company": "Tschuggen Collection",
-      "companyKey": "tschuggen",
-      "companyDomain": "tschuggencollection.ch",
-      "title": "Chasseur in Saisonanstellung (m/w/d)",
-      "titleByLocale": {
-        "it": "Cacciatore in impiego stagionale (m/f/d)",
-        "en": "Chasseur in seasonal employment (m/f/d)",
-        "de": "Chasseur in Saisonanstellung (m/w/d)",
-        "fr": "Chasseur en emploi saisonnier (h/f/d)"
-      },
-      "description": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nZur Verstärkung unsere Chasseurs Team suchen wir ab Mai 2027 eine engagierte und motivierte Persönlichkeit.\n\nIHR PROFIL\nErfahrung in einer vergleichbaren Position von Vorteil\nGute Kenntnisse in Deutsch und Italienisch, Englisch von Vorteil\nGepflegtes Erscheinungsbild, Körperliche Belastbarkeit sowie Flexibilität\nAusgeprägtes Servicedenken\nFreundliches Auftreten, Höflichkeit gegenüber Gästen\n\nIHRE AUFGABEN\nZuständig für alle Transportfahrten gemäss Anweisung des Head Concierge und dessen Stellvertretung\nGäste- und Gepäcktransfer von und zum Bahnhof Locarno und innerhalb Ascona\nErledigen diverser Reinigungsarbeiten\nSchaffung einer sicheren, sauberen und freundlichen Umgebung für alle Gäste\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
-      "descriptionByLocale": {
-        "it": "L'Hotel Eden Roc si trova direttamente sulla riva del Lago Maggiore e, come hotel di lusso superiore a 5 stelle, è uno dei \"Hotel Deluxe svizzeri\" e dei \"Principali Hotel del Mondo.\" Come uno dei quattro stabilimenti della \"Collezione Tschuggen\", è stato ripetutamente nominato il miglior hotel vacanze della Svizzera. L'hotel dispone di 95 camere e suite di lusso, quattro ristoranti, tra cui il gastronomico La Brezza con 19 Gault Millau e due stelle Michelin, oltre alla Spa Eden Roc di 2000 m². L'ampio giardino con spiaggia balneatrice privata, molo panoramico per barche e marina, è affiancato da una vasta gamma di sport acquatici, una scuola di sci nautico e vela, e il noleggio di barche.\nLA NOSTRA VISIONE - Restituiamo valore al tempo.\nPer rafforzare il nostro team Chasseurs, a partire da maggio 2027 cerchiamo una personalità dedicata e motivata.\n\nIL TUO PROFILO\nCostituisce titolo preferenziale l'esperienza in posizione comparabile\nBuona conoscenza della lingua tedesca e italiana, costituisce titolo preferenziale l'inglese\nAspetto ben curato, resistenza fisica e flessibilità\nForte mentalità di servizio\nAtteggiamento amichevole, gentilezza verso gli ospiti\n\nI TUOI COMPITI\nResponsabile di tutti i viaggi di trasporto secondo le istruzioni del capo concierge e del suo vice\nTrasferimento ospiti e bagagli da e per la stazione ferroviaria di Locarno e nel territorio di Ascona\nSvolgere varie attività di pulizia\nFornire un ambiente sicuro, pulito e amichevole per tutti gli ospiti\n\nI NOSTRI VANTAGGI - Questo è quello che puoi aspettarti da noi:\n• Alloggi per il personale attraenti vicino all'hotel\n• Selezione equilibrata del menu nella nostra trattoria per lo staff con opzioni vegetariane e vegane\n• Prezzi speciali per i trattamenti nella Spa dell'hotel e al Lido Locarno - piscina e fitness\n• Prezzi speciali per pernottamenti nei nostri hotel della “The Tschuggen Collection” e degli Swiss Deluxe Hotels\n• Sconti speciali presso AMAG, Sunrise e numerose altre aziende\n\nTi senti indirizzato? Candidati ora!\nSaremo lieti di ricevere il vostro dossier di candidatura, preferibilmente in formato digitale:\nLettera di candidatura\nCV completo comprensivo di foto\nCertificati e diplomi",
-        "en": "Hotel Eden Roc is located directly on the shore of Lake Maggiore and, as a 5-star superior luxury hotel, is one of the \"Swiss Deluxe Hotels\" and the \"Leading Hotels of the World.\" As one of the four establishments in \"The Tschuggen Collection,\" it has been repeatedly named the best holiday hotel in Switzerland. The hotel has 95 luxurious guest rooms and suites, four restaurants, including the gourmet highlight La Brezza with 19 Gault Millau and two Michelin stars, as well as the 2000 m² Eden Roc Spa. The expansive garden with private bathing beach, panoramic boat dock, and marina is complemented by a diverse range of water sports, a water skiing and sailing school, and boat rentals.\nOUR VISION - We give time back its value.\nTo strengthen our Chasseurs team, we are looking for a dedicated and motivated personality starting May 2027.\n\nYOUR PROFILE\nExperience in a comparable position is an advantage\nGood knowledge of German and Italian, English an advantage\nWell-groomed appearance, physical endurance, and flexibility\nStrong service mentality\nFriendly demeanor, politeness towards guests\n\nYOUR TASKS\nResponsible for all transport trips according to the instructions of the Head Concierge and his deputy\nGuest and luggage transfer to and from Locarno train station and within Ascona\nCarrying out various cleaning tasks\nCreating a safe, clean, and friendly environment for all guests\n\nOUR BENEFITS - This is what you can expect from us:\n• Attractive staff accommodations near the hotel\n• Balanced menu selection in our staff trattoria with vegetarian & vegan options\n• Special rates on treatments at the hotel's own spa as well as Lido Locarno - swimming pool and fitness\n• Special rates for overnight stays in our establishments of \"The Tschuggen Collection\" as well as the Swiss Deluxe Hotels\n• Special discounts at AMAG, Sunrise and numerous other companies\n\nDo you feel addressed? Apply now!\nWe look forward to receiving your application dossier - preferably digitally:\nApplication letter\nComplete CV including photo\nCertificates & Diplomas",
-        "de": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nZur Verstärkung unsere Chasseurs Team suchen wir ab Mai 2027 eine engagierte und motivierte Persönlichkeit.\n\nIHR PROFIL\nErfahrung in einer vergleichbaren Position von Vorteil\nGute Kenntnisse in Deutsch und Italienisch, Englisch von Vorteil\nGepflegtes Erscheinungsbild, Körperliche Belastbarkeit sowie Flexibilität\nAusgeprägtes Servicedenken\nFreundliches Auftreten, Höflichkeit gegenüber Gästen\n\nIHRE AUFGABEN\nZuständig für alle Transportfahrten gemäss Anweisung des Head Concierge und dessen Stellvertretung\nGäste- und Gepäcktransfer von und zum Bahnhof Locarno und innerhalb Ascona\nErledigen diverser Reinigungsarbeiten\nSchaffung einer sicheren, sauberen und freundlichen Umgebung für alle Gäste\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
-        "fr": "L'Hôtel Eden Roc est situé directement sur la rive du lac Majeur et, en tant qu'hôtel de luxe supérieur 5 étoiles, fait partie des « Hôtels Swiss Deluxe » et des « Hôtels de premier plan du monde ». En tant que l'un des quatre établissements de la « Collection Tschuggen », il a été à plusieurs reprises désigné meilleur hôtel de vacances de Suisse. L'hôtel dispose de 95 chambres et suites luxueuses, quatre restaurants, dont le spécial gastronomique La Brezza avec 19 Gault Millau et deux étoiles Michelin, ainsi que le spa Eden Roc de 2000 m². Le vaste jardin avec plage de baignade privée, quai panoramique pour bateaux et marina est complété par une large gamme de sports nautiques, une école de ski nautique et de voile, ainsi que des locations de bateaux.\nNOTRE VISION – Nous lui rendons la valeur au temps.\nPour renforcer notre équipe Chasseurs, nous recherchons une personnalité dévouée et motivée à partir de mai 2027.\n\nVOTRE PROFIL\nUne expérience dans un poste comparable est un avantage\nBonne connaissance de l'allemand et de l'italien, l'anglais un avantage\nApparence soignée, résilience physique et flexibilité\nForte mentalité de service\nAttitude amicale, politesse envers les invités\n\nVOS TÂCHES\nResponsable de tous les déplacements en transport selon les instructions du Chef Concierge et de son adjoint\nTransfert des invités et des bagages depuis et vers la gare de Locarno et au sein d'Ascona\nEffectuer diverses tâches de nettoyage\nOffrir un environnement sûr, propre et convivial à tous les clients\n\nNOS AVANTAGES - Voici ce à quoi vous pouvez vous attendre de nous :\n• Des logements de salariés attractifs à proximité de l'hôtel\n• Offre de menu équilibré dans notre trattoria d'employés avec des options végétariennes et végétaliennes\n• Prix ​​spéciaux pour les soins au spa de l'hôtel et au Lido Locarno - piscine et fitness\n• Prix ​​spéciaux pour les nuitées dans nos hôtels de « The Tschuggen Collection » et des Swiss Deluxe Hotels\n• Remises spéciales chez AMAG, Sunrise et de nombreuses autres entreprises\n\nVous sentez-vous interpellé ? Postulez maintenant !\nNous attendons avec impatience de recevoir votre dossier de candidature - de préférence sous forme numérique :\nLettre de candidature\nCV complet incluant photo\nCertificats et diplômes"
-      },
-      "location": "Ascona",
-      "canton": "TI",
-      "url": "https://recruitingapp-2904.umantis.com/Vacancies/1431/Description/1",
-      "source": "Tschuggen Collection Dedicated Parser (Umantis)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:12:53.874Z",
-      "addressLocality": "Ascona",
-      "postalCode": "6612",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Ospitalità / Hotellerie",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2904.umantis.com/Vacancies/1431/Description/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Loge",
-      "hotelName": "Hotel Eden Roc",
-      "previousSlugsByLocale": {
-        "de": [
-          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
-        ],
-        "it": [
-          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
-        ],
-        "en": [
-          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
-        ],
-        "fr": [
-          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
-        ]
-      },
-      "previousSlugs": [
-        "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
-      ],
-      "firstSeenAt": "2026-12-15T09:12:48.837Z",
-      "salaryMin": 55000,
-      "salaryMax": 68500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 55000,
-          "maxValue": 68500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "TI",
-      "streetAddress": "Ascona",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:12:53.874Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "tschuggen-3bcb99abea3b",
-      "slug": "bagarino-m-f-d-tschuggen-collection-ascona",
-      "slugByLocale": {
-        "it": "bagarino-m-f-d-tschuggen-collection-ascona",
-        "en": "lifeguard-m-f-d-tschuggen-collection-ascona",
-        "de": "bademeister-m-w-d-tschuggen-collection-ascona",
-        "fr": "maitre-nageur-m-f-d-tschuggen-collection-ascona"
-      },
-      "company": "Tschuggen Collection",
-      "companyKey": "tschuggen",
-      "companyDomain": "tschuggencollection.ch",
-      "title": "Bademeister (m/w/d)",
-      "titleByLocale": {
-        "it": "Bagarino (m/f/d)",
-        "en": "Lifeguard (m/f/d)",
-        "de": "Bademeister (m/w/d)",
-        "fr": "Maître nageur (m/f/d)"
-      },
-      "description": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nWir suchen Sie ab Mai 2027\nMit Ihrem kompromisslosen Engagement unterstützen Sie das Spa Team und begeistern unsere Gäste.\n\nIHR PROFIL\n• Inhaber des Plus Pool Brevets\n• Freude am Arbeiten mit Menschen, Authentizität und Flexibilität\n• Sie nehmen Ihre Verantwortung kompromisslos engagiert, mit körperlichem Einsatz und Leidenschaft wahr\n• Gute Kommunikationsfähigkeit in Deutsch und Italienisch\n\nIHRE AUFGABEN\n• Verantwortung für einen reibungslosen Betrieb in Pool und Sauna\n• Tägliche Inbetrieb- und Ausserbetriebnahme der Anlage\n• Regelmässige Durchführung von Wasserkontrollen, stetige Kontrolle des Chemikalieneinsatzes\n• Auffüllen der Badetücher und Rücktransport der Schmutzwäsche\n• Bereitstellen und Nachfüllen der Getränke- und Früchtebuffets\n• Durchführen regelmässiger Saunaaufgüsse\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nL'Hotel Eden Roc si trova direttamente sulla sponda del Lago Maggiore e, come hotel di lusso 5 stelle superior, appartiene alle \"Swiss Deluxe Hotels\" e alle \"Leading Hotels of the World\". In quanto una delle quattro case della \"The Tschuggen Collection\", è stato più volte premiato come miglior hotel per vacanze della Svizzera. L'hotel dispone di 95 lussuose camere per ospiti e suite, quattro ristoranti, tra cui il gourmet La Brezza con 19 punti Gault Millau e due stelle Michelin, nonché lo Eden Roc Spa di 2'000 m². Il vasto giardino con spiaggia privata, pontile panoramico e porto per yacht è integrato da un'offerta versatile di sport acquatici, una scuola di sci acquatico e vela, oltre a un noleggio di barche.\n\nLA NOSTRA VISIONE - Restituiamo al suo tempo il suo valore.\n\nCerchiamo la sua figura a partire da maggio 2027\n\nCon il suo impegno incondizionato sostiene il team Spa ed entusiasma i nostri ospiti.\n\nIL SUO PROFILO\n\n- In possesso del brevetto Plus Pool (assistente bagnanti)\n- Piacere di lavorare con le persone, autenticità e flessibilità\n- Svolge la sua responsabilità con impegno incondizionato, con investimento fisico e passione\n- Buone capacità comunicative in tedesco e italiano\n\nI SUOI COMPITI\n\n- Responsabilità per un funzionamento senza interruzioni di piscina e sauna\n- Avviamento e spegnimento quotidiano dell'impianto\n- Esecuzione regolare dei controlli dell'acqua, controllo costante dell'impiego dei prodotti chimici\n- Rifornimento degli asciugamani da bagno e trasporto del biancheria sporca\n- Mise en place e rifornimento dei buffet di bevande e frutta\n- Esecuzione regolare degli Saunaaufguss (aromatomassaggi in sauna)\n\nI NOSTRI VANTAGGI - Ecco cosa può aspettarsi da noi:\n\n- Alloggi per il personale attrattivi nelle vicinanze dell'hotel\n- Offerta di menù equilibrata nella nostra trattoria per il personale con opzioni vegetariane e vegane\n- Prezzi speciali per i trattamenti nello Spa dell'hotel nonché al Lido Locarno - piscina e fitness\n- Prezzi speciali per pernottamenti nelle nostre case della \"The Tschuggen Collection\" e negli Swiss Deluxe Hotels\n- Sconti speciali presso AMAG, Sunrise e numerose altre aziende\n\nContatto\n\nSi sente interpellato? Candidi ora!\n\nCi fa piacere ricevere la sua candidatura - volentieri in formato digitale:\n\n- Lettera di candidatura\n- CV completo con foto\n- Certificati e diplomi",
-        "en": "Description\n\nHotel Eden Roc lies directly on the shores of Lake Maggiore and, as a 5-star superior luxury hotel, belongs to the \"Swiss Deluxe Hotels\" and the \"Leading Hotels of the World\". As one of the four houses of \"The Tschuggen Collection\", it has been awarded several times as the best holiday hotel in Switzerland. The hotel offers 95 luxurious guest rooms and suites, four restaurants, including the gourmet highlight La Brezza with 19 Gault Millau points and two Michelin stars, as well as the 2,000 m² Eden Roc Spa. The extensive garden with private bathing beach, panoramic boat pier and marina is complemented by a versatile water sports programme, a waterski and sailing school and a boat rental service.\n\nOUR VISION - We give your time back its value.\n\nWe are looking for you from May 2027\n\nWith your uncompromising commitment, you support the Spa team and delight our guests.\n\nYOUR PROFILE\n\n- Holder of the Plus Pool brevet (lifeguard qualification)\n- Joy in working with people, authenticity and flexibility\n- You fulfil your responsibility with uncompromising dedication, physical effort and passion\n- Good communication skills in German and Italian\n\nYOUR TASKS\n\n- Responsibility for smooth operation of the pool and sauna area\n- Daily start-up and shut-down of the facility\n- Regular water quality checks, constant monitoring of chemical usage\n- Restocking bath towels and transporting soiled laundry back\n- Setting up and refilling the beverage and fruit buffets\n- Carrying out regular sauna steam rituals (Aufguss)\n\nOUR BENEFITS - This is what you can expect from us:\n\n- Attractive staff accommodation close to the hotel\n- Balanced menu offering in our staff trattoria with vegetarian & vegan options\n- Special prices for treatments in the hotel's own spa as well as at Lido Locarno - swimming pool and fitness\n- Special prices for overnight stays in our houses of \"The Tschuggen Collection\" and the Swiss Deluxe Hotels\n- Special discounts at AMAG, Sunrise and numerous other companies\n\nContact\n\nDo you feel addressed? Apply now!\n\nWe look forward to your application documents - gladly in digital form:\n\n- Cover letter\n- Complete CV incl. photo\n- Certificates & diplomas",
-        "de": "Das Hotel Eden Roc liegt direkt am Ufer des Lago Maggiore und gehört als 5-Sterne-Superior‑Luxushotel zu den \"Swiss Deluxe Hotels\" und den \"Leading Hotels of the World\". Als eines der vier Häuser der \"The Tschuggen Collection\" wurde es mehrfach als bestes Ferienhotel der Schweiz ausgezeichnet. Das Hotel verfügt über 95 luxuriöse Gästezimmer und Suiten, vier Restaurants, darunter das Gourmet‑Highlight La Brezza mit 19 Punkten Gault Millau & zwei Michelin‑Sternen sowie den 2000 m² umfassenden Eden Roc Spa. Der weitläufige Garten mit privatem Badestrand, Panorama-Bootssteg und Jachthafen wird durch ein vielseitiges Wassersportangebot, eine Wasserski- und Segelschule sowie Bootsverleih ergänzt.\nUNSERE VISION - Wir geben der Zeit Ihren Wert zurück.\nWir suchen Sie ab Mai 2027\nMit Ihrem kompromisslosen Engagement unterstützen Sie das Spa Team und begeistern unsere Gäste.\n\nIHR PROFIL\n• Inhaber des Plus Pool Brevets\n• Freude am Arbeiten mit Menschen, Authentizität und Flexibilität\n• Sie nehmen Ihre Verantwortung kompromisslos engagiert, mit körperlichem Einsatz und Leidenschaft wahr\n• Gute Kommunikationsfähigkeit in Deutsch und Italienisch\n\nIHRE AUFGABEN\n• Verantwortung für einen reibungslosen Betrieb in Pool und Sauna\n• Tägliche Inbetrieb- und Ausserbetriebnahme der Anlage\n• Regelmässige Durchführung von Wasserkontrollen, stetige Kontrolle des Chemikalieneinsatzes\n• Auffüllen der Badetücher und Rücktransport der Schmutzwäsche\n• Bereitstellen und Nachfüllen der Getränke- und Früchtebuffets\n• Durchführen regelmässiger Saunaaufgüsse\n\nUNSERE BENEFITS - Das dürfen Sie von uns erwarten:\n• Attraktive Mitarbeiterunterkünfte in der Nähe des Hotel\n• Ausgewogenes Menü-Angebot in unserer Mitarbeitertrattoria mit vegetarischen & veganen Optionen\n• Spezialpreise bei Anwendungen im Hoteleigenen Spa sowie Lido Locarno - Schwimmbad und Fitness\n• Spezialpreise für Übernachtungen in unseren Häusern der \"The Tschuggen Collection\" sowie den Swiss Deluxe Hotels\n• Sonderrabatte bei AMAG, Sunrise und zahlreichen weiteren Firmen\n\nFühlen Sie sich angesprochen? Bewerben Sie sich jetzt!\nWir freuen uns über Ihr Bewerbungsdossier - gerne digital:\nBewerbungsschreiben\nVollständiger Lebenslauf inkl. Foto\nZeugnisse & Diplome",
-        "fr": "Description\n\nL'Hôtel Eden Roc est situé directement au bord du Lago Maggiore et, en tant qu'hôtel de luxe 5 étoiles superior, il appartient aux \"Swiss Deluxe Hotels\" et aux \"Leading Hotels of the World\". En tant que l'une des quatre maisons de la \"The Tschuggen Collection\", il a été distingué à plusieurs reprises comme meilleur hôtel de vacances de Suisse. L'hôtel dispose de 95 chambres et suites luxueuses, de quatre restaurants, dont le gourmet La Brezza avec 19 points au Gault Millau et deux étoiles Michelin, ainsi que de l'Eden Roc Spa de 2'000 m². Le vaste jardin avec plage privée, ponton panoramique et port de yachts est complété par une offre polyvalente de sports nautiques, une école de ski nautique et de voile ainsi qu'une location de bateaux.\n\nNOTRE VISION - Nous rendons à votre temps sa valeur.\n\nNous vous recherchons dès mai 2027\n\nAvec votre engagement sans compromis, vous soutenez l'équipe Spa et vous enchantez nos hôtes.\n\nVOTRE PROFIL\n\n- Titulaire du brevet Plus Pool (maître nageur)\n- Le plaisir de travailler avec des personnes, authenticité et flexibilité\n- Vous assumez vos responsabilités avec un engagement sans compromis, un investissement physique et de la passion\n- Bonnes compétences en communication en allemand et en italien\n\nVOS TÂCHES\n\n- Responsabilité du fonctionnement fluide de la piscine et du sauna\n- Mise en service et arrêt quotidiens de l'installation\n- Réalisation régulière de contrôles de l'eau, surveillance constante de l'utilisation des produits chimiques\n- Réapprovisionnement des serviettes de bain et retour du linge sale\n- Mise à disposition et remplissage des buffets de boissons et de fruits\n- Réalisation régulière des saunaufguss (aromatisation du sauna)\n\nNOS AVANTAGES - Voici ce que vous pouvez attendre de nous :\n\n- Logements attractifs pour le personnel à proximité de l'hôtel\n- Offre de menus équilibrée dans notre trattoria du personnel avec des options végétariennes & veganes\n- Prix spéciaux pour les soins dans le spa de l'hôtel ainsi qu'au Lido Locarno - piscine et fitness\n- Prix spéciaux pour les séjours dans nos maisons de la \"The Tschuggen Collection\" et les Swiss Deluxe Hotels\n- Réductions spéciales chez AMAG, Sunrise et de nombreuses autres entreprises\n\nContact\n\nVous sentez-vous concerné ? Envoyez dès maintenant votre candidature !\n\nNous nous réjouissons de votre dossier de candidature - volontiers au format numérique :\n\n- Lettre de candidature\n- CV complet avec photo\n- Certificats & diplômes"
-      },
-      "location": "Ascona",
-      "canton": "TI",
-      "url": "https://recruitingapp-2904.umantis.com/Vacancies/1430/Description/1",
-      "source": "Tschuggen Collection Dedicated Parser (Umantis)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:12:53.129Z",
-      "addressLocality": "Ascona",
-      "postalCode": "6612",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Ospitalità / Hotellerie",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2904.umantis.com/Vacancies/1430/Description/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Buone capacità comunicative in tedesco e italiano I TUOI COMPITI",
-          "In possesso del brevetto Plus Pool (assistente bagnanti)",
-          "Piacere di lavorare con le persone, autenticità e flessibilità",
-          "Impegno incondizionato, investimento fisico e passione nel proprio ruolo",
-          "Buone capacità comunicative in tedesco e italiano"
-        ],
-        "en": [
-          "Good communication skills in German and Italian YOUR TASKS",
-          "Holder of the Plus Pool brevet (lifeguard qualification)",
-          "Joy in working with people, authenticity and flexibility",
-          "Uncompromising dedication, physical effort and passion in your role",
-          "Good communication skills in German and Italian"
-        ],
-        "fr": [
-          "Bonnes compétences en communication en allemand et en italien VOS TÂCHES",
-          "Titulaire du brevet Plus Pool (maître nageur)",
-          "Le plaisir de travailler avec des personnes, authenticité et flexibilité",
-          "Engagement sans compromis, investissement physique et passion dans votre rôle",
-          "Bonnes compétences en communication en allemand et en italien"
-        ]
-      },
-      "department": "Rooms Division",
-      "hotelName": "Hotel Eden Roc",
-      "previousSlugsByLocale": {
-        "de": [
-          "bademeister-m-w-d-tschuggen-ch"
-        ],
-        "it": [
-          "bademeister-m-w-d-tschuggen-ch",
-          "bagnino-m-f-d-tschuggen-collection-ascona"
-        ],
-        "en": [
-          "bademeister-m-w-d-tschuggen-ch"
-        ],
-        "fr": [
-          "sauveteur-h-f-d-tschuggen-collection-ascona",
-          "bademeister-m-w-d-tschuggen-ch"
-        ]
-      },
-      "previousSlugs": [
-        "bademeister-m-w-d-tschuggen-ch",
-        "bagnino-m-f-d-tschuggen-collection-ascona",
-        "sauveteur-h-f-d-tschuggen-collection-ascona"
-      ],
-      "firstSeenAt": "2026-12-15T09:12:48.127Z",
-      "salaryMin": 55000,
-      "salaryMax": 68500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 55000,
-          "maxValue": 68500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "TI",
-      "streetAddress": "Ascona",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:12:53.129Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-25T11:02:19.839Z"
     }
   ]
 }
