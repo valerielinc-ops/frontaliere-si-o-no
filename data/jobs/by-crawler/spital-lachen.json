@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-lachen",
-  "assembledAt": "2026-12-24T10:35:56.512Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T10:46:25.713Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "spital-lachen-e67e62f5c59f",
@@ -35,7 +35,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/studierende-n-expertin-experte-notfallpflege-nds-hf/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:52.186Z",
+      "crawledAt": "2026-12-25T10:46:15.422Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -115,7 +115,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:52.186Z",
+      "validThrough": "2027-01-24T10:46:15.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -150,7 +150,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/dipl-pflegefachfrau-mann-hf-80-100-station-3/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:51.014Z",
+      "crawledAt": "2026-12-25T10:46:14.294Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -200,10 +200,12 @@
           "Disposition à s'impliquer activement dans les processus de développement"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-mann-hf-80-100-station-3-spital-lachen-lachen",
+        "dipl-pflegefachfrau-mann-hf-50-100-station-3-spital-lachen-lachen",
+        "dipl-pflegefachfrau-mann-hf-50-100-chirurgische-bettenstation-spital-lachen-lachen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachfrau-mann-hf-50-100-chirurgische-bettenstation-spital-lachen-lachen"
-        ],
         "it": [
           "dipl-pflegefachfrau-mann-hf-80-100-station-3-spital-lachen-lachen",
           "dipl-pflegefachfrau-mann-hf-50-100-station-3-spital-lachen-lachen",
@@ -213,15 +215,13 @@
           "dipl-pflegefachfrau-mann-hf-80-100-station-3-spital-lachen-lachen",
           "dipl-pflegefachfrau-mann-hf-50-100-chirurgische-bettenstation-spital-lachen-lachen"
         ],
+        "de": [
+          "dipl-pflegefachfrau-mann-hf-50-100-chirurgische-bettenstation-spital-lachen-lachen"
+        ],
         "fr": [
           "dipl-pflegefachfrau-mann-hf-50-100-chirurgische-bettenstation-spital-lachen-lachen"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-80-100-station-3-spital-lachen-lachen",
-        "dipl-pflegefachfrau-mann-hf-50-100-station-3-spital-lachen-lachen",
-        "dipl-pflegefachfrau-mann-hf-50-100-chirurgische-bettenstation-spital-lachen-lachen"
-      ],
       "firstSeenAt": "2026-05-19T13:04:01.567Z",
       "salaryMin": 85500,
       "salaryMax": 121500,
@@ -238,7 +238,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:51.014Z",
+      "validThrough": "2027-01-24T10:46:14.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -273,7 +273,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/lehrstelle-als-fachfrau-fachmann-hotellerie-hauswirtschaft-efz/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:49.095Z",
+      "crawledAt": "2026-12-25T10:46:13.019Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -368,7 +368,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:49.095Z",
+      "validThrough": "2027-01-24T10:46:13.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -403,7 +403,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/dipl-expertin-notfallpflege-nds-fh-hf-40-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:47.268Z",
+      "crawledAt": "2026-12-25T10:46:11.859Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -453,10 +453,11 @@
           "Engagement envers le travail d'équipe"
         ]
       },
+      "previousSlugs": [
+        "dipl-expertin-experte-notfallpflege-nds-fh-hf-40-100-spital-lachen-lachen",
+        "dipl-pflegefachperson-notfall-30-100-spital-lachen-lachen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-notfall-30-100-spital-lachen-lachen"
-        ],
         "it": [
           "dipl-expertin-experte-notfallpflege-nds-fh-hf-40-100-spital-lachen-lachen",
           "dipl-pflegefachperson-notfall-30-100-spital-lachen-lachen"
@@ -465,14 +466,13 @@
           "dipl-expertin-experte-notfallpflege-nds-fh-hf-40-100-spital-lachen-lachen",
           "dipl-pflegefachperson-notfall-30-100-spital-lachen-lachen"
         ],
+        "de": [
+          "dipl-pflegefachperson-notfall-30-100-spital-lachen-lachen"
+        ],
         "fr": [
           "dipl-pflegefachperson-notfall-30-100-spital-lachen-lachen"
         ]
       },
-      "previousSlugs": [
-        "dipl-expertin-experte-notfallpflege-nds-fh-hf-40-100-spital-lachen-lachen",
-        "dipl-pflegefachperson-notfall-30-100-spital-lachen-lachen"
-      ],
       "firstSeenAt": "2026-05-19T13:03:54.741Z",
       "salaryMin": 85500,
       "salaryMax": 121500,
@@ -489,7 +489,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:47.268Z",
+      "validThrough": "2027-01-24T10:46:11.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -524,7 +524,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/studierende-studierenden-hf-pflege-in-direktanstellung/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:45.110Z",
+      "crawledAt": "2026-12-25T10:46:10.683Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -604,7 +604,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:45.110Z",
+      "validThrough": "2027-01-24T10:46:10.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +639,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/pflegefachperson-hf-fh-pflegepool/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:43.829Z",
+      "crawledAt": "2026-12-25T10:46:09.513Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -688,7 +688,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:43.829Z",
+      "validThrough": "2027-01-24T10:46:09.513Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -723,7 +723,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/dipl-expertin-experte-anaesthesiepflege-nds-hf/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:42.113Z",
+      "crawledAt": "2026-12-25T10:46:08.165Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -803,7 +803,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:42.113Z",
+      "validThrough": "2027-01-24T10:46:08.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -838,7 +838,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/dipl-ergotherapeutin-80/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:40.792Z",
+      "crawledAt": "2026-12-25T10:46:06.395Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -915,7 +915,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:40.792Z",
+      "validThrough": "2027-01-24T10:46:06.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -950,7 +950,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/fuer-die-klinik-innere-medizin-suchen-wir-eine-engagierte-persoenlichkeit-mit-einem-waehlbaren-pensum-zwischen-40-100-als-oberaerztin-oberarzt-innere-medizin/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:38.533Z",
+      "crawledAt": "2026-12-25T10:46:04.389Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1029,7 +1029,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:38.533Z",
+      "validThrough": "2027-01-24T10:46:04.389Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1064,7 +1064,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/oberaerztin-mbf-oberarzt-mfb-fuer-innere-medizin-adipositaszentrum-40-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:37.337Z",
+      "crawledAt": "2026-12-25T10:46:03.227Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1140,7 +1140,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:37.337Z",
+      "validThrough": "2027-01-24T10:46:03.227Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1175,7 +1175,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-40-100-innere-medizin/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:36.076Z",
+      "crawledAt": "2026-12-25T10:46:01.642Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1268,7 +1268,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:36.076Z",
+      "validThrough": "2027-01-24T10:46:01.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1303,7 +1303,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/kein-titel-im-xml-gesetzt/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:34.809Z",
+      "crawledAt": "2026-12-25T10:46:00.494Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1322,11 +1322,12 @@
       "applyUrl": "https://spital-lachen.ch/jobs-karriere/offene-stellen/kein-titel-im-xml-gesetzt/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "kein-titel-im-xml-gesetzt-spital-lachen-lachen",
+        "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-spital-lachen-lachen",
+        "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-ab-01-01-2027-spital-lachen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-spital-lachen-lachen",
-          "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-ab-01-01-2027-spital-lachen"
-        ],
         "it": [
           "kein-titel-im-xml-gesetzt-spital-lachen-lachen",
           "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-spital-lachen-lachen",
@@ -1336,16 +1337,15 @@
           "kein-titel-im-xml-gesetzt-spital-lachen-lachen",
           "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-ab-01-01-2027-spital-lachen"
         ],
+        "de": [
+          "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-spital-lachen-lachen",
+          "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-ab-01-01-2027-spital-lachen"
+        ],
         "fr": [
           "kein-titel-im-xml-gesetzt-spital-lachen-lachen",
           "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-ab-01-01-2027-spital-lachen"
         ]
       },
-      "previousSlugs": [
-        "kein-titel-im-xml-gesetzt-spital-lachen-lachen",
-        "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-spital-lachen-lachen",
-        "fachperson-gesundheit-efz-70-100-fur-akutgeriatrie-und-medizin-ab-01-01-2027-spital-lachen"
-      ],
       "firstSeenAt": "2026-07-07T12:13:06.399Z",
       "salaryMin": 85500,
       "salaryMax": 121500,
@@ -1362,7 +1362,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:34.809Z",
+      "validThrough": "2027-01-24T10:46:00.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1397,7 +1397,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/dipl-pflegefachperson-hf-fh-70-100-fuer-akutgeriatrie-und-medizin/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:33.581Z",
+      "crawledAt": "2026-12-25T10:45:59.286Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1471,7 +1471,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:33.581Z",
+      "validThrough": "2027-01-24T10:45:59.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1506,7 +1506,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/mitarbeitende-room-service-50-80/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:32.367Z",
+      "crawledAt": "2026-12-25T10:45:58.067Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1562,7 +1562,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:32.367Z",
+      "validThrough": "2027-01-24T10:45:58.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1597,7 +1597,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/oa-oa-mbf-chirurgie-80-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:31.057Z",
+      "crawledAt": "2026-12-25T10:45:56.971Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1686,7 +1686,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:31.057Z",
+      "validThrough": "2027-01-24T10:45:56.971Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1721,7 +1721,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/ausbildung-zur-dipl-fachperson-operationstechnik-hf-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:29.088Z",
+      "crawledAt": "2026-12-25T10:45:55.825Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1772,7 +1772,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:29.088Z",
+      "validThrough": "2027-01-24T10:45:55.825Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1807,7 +1807,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-40-100-station-2-allgemeine-chirurgie/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:26.863Z",
+      "crawledAt": "2026-12-25T10:45:54.747Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1878,7 +1878,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:26.863Z",
+      "validThrough": "2027-01-24T10:45:54.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1913,7 +1913,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/fachfrau-mann-gesundheit-80-100-station-2-allgemeine-chirurgie/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:25.496Z",
+      "crawledAt": "2026-12-25T10:45:53.635Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1975,7 +1975,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:25.496Z",
+      "validThrough": "2027-01-24T10:45:53.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2010,7 +2010,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/mpa-oder-fachperson-arztsekretariat-mit-zusatzausbildung-fuer-injektionen-adipositaszentrum-onkologie-70/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:24.300Z",
+      "crawledAt": "2026-12-25T10:45:52.542Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2089,7 +2089,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:24.300Z",
+      "validThrough": "2027-01-24T10:45:52.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2124,7 +2124,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/physician-associate-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:23.022Z",
+      "crawledAt": "2026-12-25T10:45:51.391Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2170,7 +2170,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:23.022Z",
+      "validThrough": "2027-01-24T10:45:51.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2205,7 +2205,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/oberaerztin-oberarzt-notfallstation-innere-medizin-40-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:21.703Z",
+      "crawledAt": "2026-12-25T10:45:50.251Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2254,7 +2254,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:21.703Z",
+      "validThrough": "2027-01-24T10:45:50.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2289,7 +2289,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/ernaehrungsberater-in-40-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:19.644Z",
+      "crawledAt": "2026-12-25T10:45:49.053Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2338,7 +2338,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:19.644Z",
+      "validThrough": "2027-01-24T10:45:49.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2373,7 +2373,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/dipl-radiologiefachperson-hf-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:17.840Z",
+      "crawledAt": "2026-12-25T10:45:47.936Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2422,7 +2422,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:35:17.840Z",
+      "validThrough": "2027-01-24T10:45:47.936Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2457,7 +2457,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/fachaerztin-facharzt-fuer-gynaekologie-und-geburtshilfe-frauenarztzentrum-am-see-pfaeffikon-sz-40-60/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:15.313Z",
+      "crawledAt": "2026-12-25T10:45:46.735Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2537,7 +2537,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:15.313Z",
+      "validThrough": "2027-01-26T10:45:46.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2572,7 +2572,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/fachexpertin-fachexperte-pflege-fuer-unsere-chirurgische-abteilung-80-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:14.010Z",
+      "crawledAt": "2026-12-25T10:45:45.609Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2629,7 +2629,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T10:35:14.010Z",
+      "validThrough": "2027-02-02T10:45:45.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2664,7 +2664,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/fachexpertin-fachexperte-pflege-fuer-unsere-medizinische-abteilung-80-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:11.612Z",
+      "crawledAt": "2026-12-25T10:45:43.299Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2715,7 +2715,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T10:35:11.612Z",
+      "validThrough": "2027-02-02T10:45:43.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2750,7 +2750,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/fachfrau-mann-gesundheit-80-100-station-3-chirurgie/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:09.530Z",
+      "crawledAt": "2026-12-25T10:45:42.073Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2801,7 +2801,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:35:09.530Z",
+      "validThrough": "2027-02-03T10:45:42.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2836,7 +2836,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/sachbearbeitung-ambulante-ertragssicherung-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:08.319Z",
+      "crawledAt": "2026-12-25T10:45:40.833Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2885,7 +2885,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T10:35:08.319Z",
+      "validThrough": "2027-02-09T10:45:40.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2920,7 +2920,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/arztsekretaerin-mpa-frauenklinik-60-80-arbeitstage-montag-mittwoch-und-freitag/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:06.891Z",
+      "crawledAt": "2026-12-25T10:45:39.698Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2971,7 +2971,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:35:06.891Z",
+      "validThrough": "2027-02-23T10:45:39.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3006,7 +3006,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/teamleitung-spitalpharmazie-90/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:05.573Z",
+      "crawledAt": "2026-12-25T10:45:38.597Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -3055,7 +3055,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:35:05.573Z",
+      "validThrough": "2027-03-09T10:45:38.597Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3090,7 +3090,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/mpa-arztsekretaerin-frauenarzt-zentrum-am-see-40-60-gewuenschte-arbeitstage-montag-donnerstag-und-freitag/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:01.456Z",
+      "crawledAt": "2026-12-25T10:45:37.428Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -3139,7 +3139,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:35:01.456Z",
+      "validThrough": "2027-03-09T10:45:37.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3174,7 +3174,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/mitarbeiter-in-first-level-support-erp-systeme-80-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:35:00.157Z",
+      "crawledAt": "2026-12-25T10:45:36.070Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -3223,7 +3223,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:35:00.157Z",
+      "validThrough": "2027-03-11T10:45:36.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3258,7 +3258,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/dipl-pflegefachfrau-80-90-fuer-die-tagesklinik-onkologie/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:34:58.809Z",
+      "crawledAt": "2026-12-25T10:45:35.851Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -3309,7 +3309,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:34:58.809Z",
+      "validThrough": "2027-03-12T10:45:35.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3344,7 +3344,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/leitung-mpa-gefaessmedizin-rapperswil-100/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:34:57.656Z",
+      "crawledAt": "2026-12-25T10:45:34.275Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -3393,7 +3393,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T10:34:57.656Z",
+      "validThrough": "2027-03-14T10:45:34.275Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3428,7 +3428,7 @@
       "url": "https://spital-lachen.ch/jobs-karriere/offene-stellen/oberaerztin-oberarzt-gefaesschirurgie/",
       "source": "Spital Lachen Dedicated Parser (WordPress dcwi_jobs CPT)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:34:56.364Z",
+      "crawledAt": "2026-12-25T10:45:32.625Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -3477,7 +3477,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:34:56.364Z",
+      "validThrough": "2027-03-15T10:45:32.625Z",
       "validThroughSource": "last-observed-window"
     }
   ]
