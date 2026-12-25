@@ -7,10 +7,10 @@
     "https://www.ofct.ch/biasca-e-valli/",
     "https://www.farmacielocarnese.ch/"
   ],
-  "_fetchedAt": "2026-12-25T09:26:56.602Z",
-  "_attemptedAt": "2026-12-25T09:26:56.602Z",
-  "_lastSuccessfulFetchAt": "2026-12-25T09:26:56.602Z",
-  "_lastStaticRefreshAt": "2026-12-25T09:26:56.602Z",
+  "_fetchedAt": "2026-12-25T11:43:13.049Z",
+  "_attemptedAt": "2026-12-25T11:43:13.049Z",
+  "_lastSuccessfulFetchAt": "2026-12-25T11:43:13.049Z",
+  "_lastStaticRefreshAt": "2026-12-25T11:43:13.049Z",
   "_successfulRegions": [
     "mendrisiotto",
     "luganese",
@@ -49,13 +49,13 @@
     "snapshots": {
       "catalogue": {
         "path": "data/pharmacies-ticino-complete.json",
-        "sha256": "d732e669beb1592d82e0442cdf2d2a91c6dc078d3d391a33f9ae858d582b622d",
-        "fetchedAt": "2026-12-25T09:27:47.425Z"
+        "sha256": "e2c8e1905629cbcc0d2b336cb50822b67afb6972796a83a20198c0640bba3955",
+        "fetchedAt": "2026-12-25T11:44:05.684Z"
       },
       "duties": {
         "path": "data/pharmacy-duties-ticino.json",
-        "sha256": "82508a59584c9a649f4197b5d72a214cefacc66acd76df30f4d4325aa58ee38e",
-        "fetchedAt": "2026-12-25T09:26:56.602Z"
+        "sha256": "48f1a2c2949cd4a1eca88f6a681a827de76bc78006681a3227cf0d7045b335b1",
+        "fetchedAt": "2026-12-25T11:43:13.049Z"
       }
     },
     "regions": {
@@ -63,7 +63,7 @@
         "name": "Mendrisiotto",
         "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
         "dutyCount": 14,
-        "fetchedAt": "2026-12-25T09:26:56.602Z",
+        "fetchedAt": "2026-12-25T11:43:13.049Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -73,7 +73,7 @@
         "name": "Luganese",
         "sourceUrl": "https://www.ofct.ch/luganese/",
         "dutyCount": 11,
-        "fetchedAt": "2026-12-25T09:26:56.602Z",
+        "fetchedAt": "2026-12-25T11:43:13.049Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -83,7 +83,7 @@
         "name": "Bellinzonese",
         "sourceUrl": "https://www.ofct.ch/bellinzonese/",
         "dutyCount": 14,
-        "fetchedAt": "2026-12-25T09:26:56.602Z",
+        "fetchedAt": "2026-12-25T11:43:13.049Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -93,7 +93,7 @@
         "name": "Biasca e Valli",
         "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
         "dutyCount": 11,
-        "fetchedAt": "2026-12-25T09:26:56.602Z",
+        "fetchedAt": "2026-12-25T11:43:13.049Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -110,6 +110,6 @@
         "preserved": true
       }
     },
-    "releaseId": "pharmacy-v1-c844b4dd87e691341667262efbc4e9b8f985daea91f7d40b5be49e80bd6cf056"
+    "releaseId": "pharmacy-v1-31f5cde7cfe6c212cf57db0bdb002346b1f49b2604d84a1a77cd3d3703d6ba2a"
   }
 }
