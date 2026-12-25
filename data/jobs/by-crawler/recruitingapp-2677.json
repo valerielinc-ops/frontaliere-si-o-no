@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-2677",
-  "assembledAt": "2026-12-24T10:29:53.128Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T10:32:15.938Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "recruitingapp-2677-b1e84cb2af91",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:29:50.108Z",
+      "crawledAt": "2026-12-25T10:32:06.812Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -52,6 +52,10 @@
       "applyUrl": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "immobilienbewerter-in-recruitingapp-2677-ch",
+        "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "immobilienbewerter-in-recruitingapp-2677-ch",
@@ -67,10 +71,6 @@
           "immobilienbewerter-in-recruitingapp-2677-ch"
         ]
       },
-      "previousSlugs": [
-        "immobilienbewerter-in-recruitingapp-2677-ch",
-        "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
-      ],
       "firstSeenAt": "2026-11-25T21:21:34.826Z",
       "salaryMin": 80500,
       "salaryMax": 171500,
@@ -88,7 +88,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:29:50.108Z",
+      "validThrough": "2027-02-24T10:32:06.812Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:29:49.805Z",
+      "crawledAt": "2026-12-25T10:32:06.509Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -164,6 +164,11 @@
           "Connaissances d'Avalok : un atout"
         ]
       },
+      "previousSlugs": [
+        "plattform-engineer-banking-operations-recruitingapp-2677-ch",
+        "plattform-ingegnere-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich",
+        "plattform-ingenieur-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "plattform-engineer-banking-operations-recruitingapp-2677-ch",
@@ -180,11 +185,6 @@
           "plattform-ingenieur-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich"
         ]
       },
-      "previousSlugs": [
-        "plattform-engineer-banking-operations-recruitingapp-2677-ch",
-        "plattform-ingegnere-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich",
-        "plattform-ingenieur-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-27T09:20:03.061Z",
       "salaryMin": 79000,
@@ -203,7 +203,7 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:29:49.805Z",
+      "validThrough": "2027-02-25T10:32:06.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -237,7 +237,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2034/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:29:49.503Z",
+      "crawledAt": "2026-12-25T10:32:06.205Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -255,6 +255,10 @@
       "applyUrl": "https://recruitingapp-2677.umantis.com/Vacancies/2034/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "kundenberater-in-firmenkunden-sargans-recruitingapp-2677-ch",
+        "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "kundenberater-in-firmenkunden-sargans-recruitingapp-2677-ch",
@@ -270,10 +274,6 @@
           "kundenberater-in-firmenkunden-sargans-recruitingapp-2677-ch"
         ]
       },
-      "previousSlugs": [
-        "kundenberater-in-firmenkunden-sargans-recruitingapp-2677-ch",
-        "kundenberater-in-firmenkunden-sargans-e-recruiting-llb-gruppe-stellen-sargans"
-      ],
       "firstSeenAt": "2026-12-19T01:04:36.607Z",
       "salaryMin": 80500,
       "salaryMax": 171500,
@@ -291,7 +291,7 @@
       "postalCode": "7320",
       "streetAddress": "Sargans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:29:49.503Z",
+      "validThrough": "2027-03-19T10:32:06.205Z",
       "validThroughSource": "last-observed-window"
     }
   ]
