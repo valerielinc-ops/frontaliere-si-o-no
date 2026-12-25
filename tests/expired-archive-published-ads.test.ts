@@ -34,9 +34,12 @@ const job = (suffix: string) => ({
 describe('expired archive and ads that are still published', () => {
   it('gives a record without an id the one of the posting it stands for', () => {
     const closed = job('a1');
-    const { id: _id, url: _url, ...legacy } = closed;
-    const dir = archiveWith([{ ...legacy, expiredAt: '2020-01-01T00:00:00.000Z' }]);
+    const dir = archiveWith([]);
     archiveRemovedJobsToSlice([closed], 'beispiel', { dir });
+    // The same posting as an older run left it: another address, no id.
+    const [{ id: _id, ...legacy }] = readExpiredSlice('beispiel', { dir });
+    const before = { de: 'alt-verkauf-a1', it: 'alt-vendita-a1', en: 'alt-sales-a1', fr: 'alt-vente-a1' };
+    fs.writeFileSync(path.join(dir, 'beispiel.json'), JSON.stringify([{ ...legacy, slug: before.it, slugByLocale: before }]));
     archiveRemovedJobsToSlice([closed], 'beispiel', { dir });
     expect(readExpiredSlice('beispiel', { dir }).map((row: { id?: string }) => row.id)).toEqual(['company-a1']);
   });
