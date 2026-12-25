@@ -70,6 +70,12 @@ export const ALLOWED_ENV_KEYS = Object.freeze([
   // Sections whose expired zero-traffic pages leave dist for the edge dataset,
   // separated by semicolons. Measures the rollout before Remote Config turns it on.
   'EXPIRED_JOB_EDGE_SECTIONS',
+  // Shadow ledger of the expired sweep (expiredArchiveLedger.ts): written to
+  // .cache/expired-ledger/<locale>.jsonl and uploaded, no page changes.
+  'EXPIRED_ARCHIVE_LEDGER',
+  // `<run id>:<variant>` (or `self:<variant>` for an earlier leg of the same
+  // run) whose ledger this leg compares with its own decisions.
+  'EXPIRED_ARCHIVE_LEDGER_FROM',
 ]);
 
 const ALLOWED_ENV_KEY_SET = new Set(ALLOWED_ENV_KEYS);
@@ -112,6 +118,12 @@ function parseVariantLine(line, lineNumber) {
       fail(
         `variant ${JSON.stringify(name)} uses invalid JOBS_SEO_HTML_GC_INTERVAL_MB ${JSON.stringify(value)}; `
           + 'expected 512 or 1024',
+      );
+    }
+    if (key === 'EXPIRED_ARCHIVE_LEDGER_FROM' && !/^(?:self|\d+):[a-z0-9-]+$/u.test(value)) {
+      fail(
+        `variant ${JSON.stringify(name)} uses invalid EXPIRED_ARCHIVE_LEDGER_FROM ${JSON.stringify(value)}; `
+          + 'expected <run id>:<variant> or self:<variant>',
       );
     }
     if (Object.hasOwn(env, key)) {

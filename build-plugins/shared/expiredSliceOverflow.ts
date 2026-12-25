@@ -18,7 +18,7 @@ import { identityUrlKey } from '../../scripts/lib/job-url-key.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 
 /** `aliases`: how many keys still point at the record. */
-type Entry = { offset: number; length: number; recency: number; aliases: number };
+type Entry = { offset: number; length: number; recency: number; aliases: number; digest?: string };
 
 /** A record averages 16 KB, but one with a long history reaches megabytes. */
 const READ_AHEAD_MAX_BYTES = 32 * 1024 * 1024;
@@ -42,7 +42,8 @@ export class ExpiredSliceOverflow<T> {
   // Bytes read by readAhead() and not yet asked for by get().
   private ahead = new Map<Entry, Buffer>();
 
-  constructor(private readonly tempRoot = os.tmpdir()) {}
+  /** `digestOf`: also keep a digest of each record's JSON; see recordDigest(). */
+  constructor(private readonly tempRoot = os.tmpdir(), private readonly digestOf?: (json: Buffer) => string) {}
 
   get size(): number { return this.entries.size; }
   get cacheMissCount(): number { return this.cacheMisses; }
@@ -108,6 +109,9 @@ export class ExpiredSliceOverflow<T> {
    */
   recordKey(slug: string): object | undefined { return this.entries.get(slug); }
 
+  /** Digest of the record's JSON, taken when it was written: no disk read. */
+  recordDigest(slug: string): string | undefined { return this.entries.get(slug)?.digest; }
+
   /** A second consumer can refer to an existing disk record without loading it. */
   retain(slug: string, key: string): boolean {
     const entry = this.entries.get(slug);
@@ -128,7 +132,8 @@ export class ExpiredSliceOverflow<T> {
       this.fd = fs.openSync(path.join(this.dir, 'records.jsonl'), 'wx+', 0o600);
     }
     const bytes = Buffer.from(JSON.stringify(job) + '\n');
-    const entry = { offset: this.end, length: bytes.length, recency, aliases: missing.length };
+    const entry: Entry = { offset: this.end, length: bytes.length, recency, aliases: missing.length };
+    if (this.digestOf) entry.digest = this.digestOf(bytes.subarray(0, -1));
     let written = 0;
     while (written < bytes.length) {
       const count = fs.writeSync(this.fd, bytes, written, bytes.length - written, this.end + written);

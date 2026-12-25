@@ -29,6 +29,8 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       'BUILD_PROFILE',
       'BUILD_STOP_AFTER',
       'CPU_PROFILE',
+      'EXPIRED_ARCHIVE_LEDGER',
+      'EXPIRED_ARCHIVE_LEDGER_FROM',
       'EXPIRED_JOB_EDGE_SECTIONS',
       'FAST_BUILD',
       'INCREMENTAL_MANIFEST',
@@ -350,6 +352,18 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       variants: `gcfreed-jobsbytoken=${JOBS_SEO_GCFREED_PROBE_ENV}=jobsByToken`,
     });
     expect(JSON.parse(row.env_json)).toEqual({ [JOBS_SEO_GCFREED_PROBE_ENV]: 'jobsByToken' });
+  });
+
+  it('compares a leg with the expired ledger of an earlier leg', () => {
+    const rows = buildMatrix({
+      locales: 'it',
+      variants: 'one=EXPIRED_ARCHIVE_LEDGER=1\ntwo=EXPIRED_ARCHIVE_LEDGER=1,EXPIRED_ARCHIVE_LEDGER_FROM=self:one',
+    });
+    expect(JSON.parse(rows[1].env_json).EXPIRED_ARCHIVE_LEDGER_FROM).toBe('self:one');
+    expect(() => buildMatrix({ variants: 'two=EXPIRED_ARCHIVE_LEDGER_FROM=../one' })).toThrow(/invalid EXPIRED_ARCHIVE_LEDGER_FROM/);
+    // The name one leg uploads is the name the other downloads.
+    expect(WORKFLOW_TEXT).toContain('name: expired-ledger-${{ matrix.locale }}-${{ matrix.variant }}');
+    expect(WORKFLOW_TEXT).toContain('name: expired-ledger-${{ matrix.locale }}-${{ steps.expired-ledger-source.outputs.variant }}');
   });
 
   it('accepts CPU profiling as a variant-local flag', () => {

@@ -449,6 +449,10 @@ jobs:
     name: build-locale (${{ matrix.locale }}, ${{ matrix.variant }})
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    # `actions: read`: a leg may read the expired ledger of an earlier run.
+    permissions:
+      contents: read
+      actions: read
     strategy:
       fail-fast: false
       # UNA gamba per volta, non due. Il tetto dichiarato in testa al file —
@@ -663,6 +667,29 @@ jobs:
           set -euo pipefail
           printf '%s' "$VARIANT_ENV_JSON" | jq -r 'to_entries[] | "\(.key)=\(.value)"' >> "$GITHUB_ENV"
           echo "Applied variant ${{ matrix.variant }} environment (${#VARIANT_ENV_JSON} bytes of JSON)"
+
+      # EXPIRED_ARCHIVE_LEDGER_FROM=<run id|self>:<variant>: the ledger this leg
+      # compares with its own decisions. A missing artifact fails the leg: the
+      # comparison is the measurement.
+      - name: Resolve the previous expired ledger
+        if: env.EXPIRED_ARCHIVE_LEDGER_FROM != ''
+        id: expired-ledger-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          run="${EXPIRED_ARCHIVE_LEDGER_FROM%%:*}"
+          if [ "$run" = 'self' ]; then run="$GITHUB_RUN_ID"; fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "variant=${EXPIRED_ARCHIVE_LEDGER_FROM#*:}" >> "$GITHUB_OUTPUT"
+          echo "EXPIRED_ARCHIVE_LEDGER_PREVIOUS=$RUNNER_TEMP/expired-ledger/${{ matrix.locale }}.jsonl" >> "$GITHUB_ENV"
+      - name: Download the previous expired ledger
+        if: env.EXPIRED_ARCHIVE_LEDGER_FROM != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: expired-ledger-${{ matrix.locale }}-${{ steps.expired-ledger-source.outputs.variant }}
+          path: ${{ runner.temp }}/expired-ledger
+          run-id: ${{ steps.expired-ledger-source.outputs.run }}
+          github-token: ${{ github.token }}
 
       - name: Enforce stop-after jobs SEO control
         if: inputs.stop_after_jobs_seo == true
@@ -1073,6 +1100,17 @@ jobs:
         # plain variant benches it cost ~5.5 min of sha256 over 1.5M files.
         if: inputs.compare_monolith == true || inputs.compare_variants == true
         run: node scripts/ci/dist-hash-manifest.mjs dist "/tmp/manifest-${{ matrix.locale }}.txt"
+
+      - name: Upload expired ledger
+        if: env.EXPIRED_ARCHIVE_LEDGER == '1'
+        uses: actions/upload-artifact@v7
+        with:
+          name: expired-ledger-${{ matrix.locale }}-${{ matrix.variant }}
+          path: .cache/expired-ledger/${{ matrix.locale }}.jsonl
+          # The path starts with a dot: hidden files are skipped by default.
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
 
       # Persist validated chain inputs before optional diagnostic artifact
       # uploads. A failed artifact upload must not force the next benchmark in
