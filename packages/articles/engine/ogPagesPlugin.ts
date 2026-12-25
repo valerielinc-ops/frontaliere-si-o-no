@@ -23,6 +23,7 @@ import { isFaqQuestionHeading } from './shared/faqQuestionPrefixes';
 import { renderArticleSiteNav } from './shared/articleSiteNav';
 import { boostDescriptionForCtr } from './shared/ctrBoostDescription';
 import { composeArticleMetaDescription } from './shared/articleMetaDescription';
+import { articleDescriptionBudget, isHumanTragedy } from './shared/humanTragedy.mjs';
 import { ARTICLE_SECTION_DESCRIPTORS, SITE_RENDERED_ARTICLE_SECTION_DESCRIPTORS, extractBlogEntryPositions, blogKeyToArticleId, type OgSection as OgSectionDescriptor } from './shared/articleSectionDescriptors';
 import { ARTICLE_ROBOTS_INDEX_ENHANCED } from './shared/robotsDirective';
 import { hasArticleBodyPromptPlaceholder } from './shared/articleBodyQuality';
@@ -1478,6 +1479,14 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  return htmlBody.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(/\s+/).length;
  };
 
+ // Una volta per articolo, sul testo italiano: sotto un lutto o un incidente
+ // con feriti la descrizione non riceve la coda generica sulle guide.
+ const tragic = isHumanTragedy(
+ blogMetaByLocale.it[en.articleId]?.title ?? en.ogT,
+ blogMetaByLocale.it[en.articleId]?.excerpt ?? en.ogD,
+ en.articleId,
+ );
+
  const html = (locale: string, urlPath: string) => {
  const articleLocale: 'it' | 'en' | 'de' | 'fr' = (locale === 'en' || locale === 'de' || locale === 'fr') ? locale : 'it';
  const localeForMeta: 'en' | 'de' | 'fr' | null =
@@ -1550,11 +1559,14 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // clamp performs the word-aware truncation and locale-aware minimum enrichment
  // (rather than allowing the separate head and JSON-LD source branches to
  // drift); JSON-LD below intentionally keeps the full source description.
- const metaDescription = clampMetaDescription(metaDescRaw, shell.metaDescriptionMaxChars, articleLocale);
+ const metaDescription = clampMetaDescription(metaDescRaw, articleDescriptionBudget(metaDescRaw, shell.metaDescriptionMaxChars, tragic), articleLocale);
  // Keep Open Graph on the repaired source description. The CTR freshness
  // marker belongs to the SERP meta description and must not rewrite the
  // article's separate social-description contract.
- const ogDescription = clampMetaDescription(localizedDesc, shell.metaDescriptionMaxChars, articleLocale);
+ // Su un lutto la descrizione social si completa dal corpo, come quella SERP:
+ // senza la coda generica un estratto breve resterebbe monco.
+ const ogSource = tragic ? metaDescPadded : localizedDesc;
+ const ogDescription = clampMetaDescription(ogSource, articleDescriptionBudget(ogSource, shell.metaDescriptionMaxChars, tragic), articleLocale);
  // <title>: a dated news article keeps its source headline verbatim so
  // <title>, H1 and NewsArticle.headline remain one identity. Bing's crawler
  // has an explicit exemption for that exact invariant. Evergreen articles
@@ -1647,6 +1659,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  const twitterCardMeta = buildTwitterCardMetaTags({
    title: socialTitle,
    description: ogDescription,
+ descriptionMaxChars: articleDescriptionBudget(ogDescription, shell.metaDescriptionMaxChars, tragic),
    image: imgU,
    locale: articleLocale,
  });
