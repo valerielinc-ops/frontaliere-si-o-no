@@ -1,16 +1,16 @@
 {
   "key": "banca-cler",
   "label": "Cler",
-  "generatedAt": "2026-12-24T22:24:33.305Z",
+  "generatedAt": "2026-12-25T10:19:30.261Z",
   "total": 3,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 55928,
-  "avgDurationMs": 55928,
+  "durationMs": 58255,
+  "avgDurationMs": 58255,
   "durationHistory": [
-    55928
+    58255
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,10 +40,10 @@
       "datePosted": "2026-12-16",
       "postedDate": "2026-12-16",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-16T22:24:21.512Z",
+      "validThrough": "2027-03-16T10:19:19.746Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-24T22:24:21.512Z",
+      "crawledAt": "2026-12-25T10:19:19.746Z",
       "id": "company-uxeser",
       "contract": "part-time",
       "currency": "CHF",
@@ -91,10 +91,10 @@
       "datePosted": "2026-11-09",
       "postedDate": "2026-11-09",
       "postingDateSource": "reported",
-      "validThrough": "2027-02-07T22:24:21.512Z",
+      "validThrough": "2027-02-07T10:19:19.746Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-24T22:24:21.512Z",
+      "crawledAt": "2026-12-25T10:19:19.746Z",
       "id": "company-4w98tr",
       "contract": "part-time",
       "currency": "CHF",
@@ -139,10 +139,10 @@
       "datePosted": "2026-10-19",
       "postedDate": "2026-10-19",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-23T22:24:21.512Z",
+      "validThrough": "2027-01-24T10:19:19.746Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-24T22:24:21.512Z",
+      "crawledAt": "2026-12-25T10:19:19.746Z",
       "id": "company-bjh1s",
       "contract": "full-time",
       "currency": "CHF",
@@ -164,5 +164,5 @@
       }
     }
   ],
-  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
+  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
 }

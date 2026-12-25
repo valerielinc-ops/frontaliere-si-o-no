@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sonova",
-  "assembledAt": "2026-12-24T10:02:08.396Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-25T10:15:31.539Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "sonova-58b3214ea420",
@@ -34,7 +34,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Senior-Manager%2C-Group-Portfolio-Packaging-%28mfd%29/1463866333/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:01:57.313Z",
+      "crawledAt": "2026-12-25T10:15:18.587Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:01:57.313Z",
+      "validThrough": "2027-03-07T10:15:18.587Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Director-Audiological-Development/1455453633/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:01:57.309Z",
+      "crawledAt": "2026-12-25T10:15:18.582Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -164,7 +164,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T10:01:57.309Z",
+      "validThrough": "2027-02-07T10:15:18.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +198,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Product-Cybersecurity-Expert/1416109733/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:01:57.306Z",
+      "crawledAt": "2026-12-25T10:15:18.579Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -219,14 +219,14 @@
         "en": [
           "product-cybersecurity-expert-sonova-ch"
         ],
+        "it": [
+          "product-cybersecurity-expert-sonova-ch"
+        ],
         "de": [
           "product-cybersecurity-expert-sonova-ch"
         ],
         "fr": [
           "product-cybersecurity-expert-sonova-staefa",
-          "product-cybersecurity-expert-sonova-ch"
-        ],
-        "it": [
           "product-cybersecurity-expert-sonova-ch"
         ]
       },
@@ -251,7 +251,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:01:57.306Z",
+      "validThrough": "2027-01-24T10:15:18.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +285,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Automation-Engineer-%28mfd%29/1455876333/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:01:57.303Z",
+      "crawledAt": "2026-12-25T10:15:18.575Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -336,7 +336,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T10:01:57.303Z",
+      "validThrough": "2027-02-08T10:15:18.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -370,7 +370,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-EPFL-2026-Talent-Community-Future-Opportunities/1446996733/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:01:57.301Z",
+      "crawledAt": "2026-12-25T10:15:18.571Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -421,7 +421,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:01:57.301Z",
+      "validThrough": "2027-01-24T10:15:18.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +455,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Geb%C3%A4udetechniker-HLK-%28mwd%29/1447168233/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:01:57.298Z",
+      "crawledAt": "2026-12-25T10:15:18.569Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -472,10 +472,11 @@
       "applyUrl": "https://jobs.sonova.com/talentcommunity/apply/1447168233/?locale=en_US",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "gebaudetechniker-hlk-m-w-d-sonova-ch",
+        "gebaudetechniker-hlk-m-w-d-sonova-staefa"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "gebaudetechniker-hlk-m-w-d-sonova-ch"
-        ],
         "it": [
           "gebaudetechniker-hlk-m-w-d-sonova-ch",
           "gebaudetechniker-hlk-m-w-d-sonova-staefa"
@@ -484,15 +485,14 @@
           "gebaudetechniker-hlk-m-w-d-sonova-staefa",
           "gebaudetechniker-hlk-m-w-d-sonova-ch"
         ],
+        "de": [
+          "gebaudetechniker-hlk-m-w-d-sonova-ch"
+        ],
         "fr": [
           "gebaudetechniker-hlk-m-w-d-sonova-staefa",
           "gebaudetechniker-hlk-m-w-d-sonova-ch"
         ]
       },
-      "previousSlugs": [
-        "gebaudetechniker-hlk-m-w-d-sonova-ch",
-        "gebaudetechniker-hlk-m-w-d-sonova-staefa"
-      ],
       "firstSeenAt": "2026-10-14T09:17:55.755Z",
       "salaryMin": 79000,
       "salaryMax": 116000,
@@ -510,7 +510,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:01:57.298Z",
+      "validThrough": "2027-01-24T10:15:18.569Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -544,7 +544,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Patent-Counsel-%28mfd%29-%2880-100%29/1467440133/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:01:57.296Z",
+      "crawledAt": "2026-12-25T10:15:18.567Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -592,7 +592,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:01:57.296Z",
+      "validThrough": "2027-03-17T10:15:18.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -626,7 +626,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Audiology-Innovation-Manager-%28mfd%29/1440786833/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:01:57.293Z",
+      "crawledAt": "2026-12-25T10:15:18.564Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -674,7 +674,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:01:57.293Z",
+      "validThrough": "2027-01-24T10:15:18.564Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -708,7 +708,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Geb%C3%A4udetechniker-Elektro-Betriebselektriker-%28mwd%29/1468306633/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:01:57.290Z",
+      "crawledAt": "2026-12-25T10:15:18.561Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -756,7 +756,170 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:01:57.290Z",
+      "validThrough": "2027-03-21T10:15:18.561Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sonova-f451f41c85db",
+      "slug": "innovation-direttore-m-f-d-sonova-staefa-switzerland",
+      "slugByLocale": {
+        "it": "innovation-direttore-m-f-d-sonova-staefa-switzerland",
+        "en": "innovation-director-m-f-d-sonova-ch",
+        "de": "innovation-direktor-m-f-d-sonova-staefa-switzerland",
+        "fr": "innovation-directeur-m-f-d-sonova-staefa-switzerland"
+      },
+      "company": "Sonova",
+      "companyKey": "sonova",
+      "companyDomain": "sonova.com",
+      "title": "Innovation Director (m/f/d)",
+      "titleByLocale": {
+        "it": "Innovation Direttore (m/f/d)",
+        "en": "Innovation Director (m/f/d)",
+        "de": "Innovation Direktor (m/f/d)",
+        "fr": "Innovation Directeur (m/f/d)"
+      },
+      "description": "Are you ready to take full ownership of a global product line and turn customer insights and technological innovation into sustainable commercial success?\n\nAs Innovation Director, you will lead a product line within Phonak and take full commercial and strategic ownership across its entire lifecycle—from initial concept and launch through in-market optimization and phase-out. You will lead decisions across product, price, placement, and promotion while driving sustainable revenue, margin, and portfolio performance.\n\nMore about the role\n\n• Own the product line strategy, roadmap, launch readiness, in-market performance, and phase-out decisions.\n\n• Lead the 4Ps—product, price, placement, and promotion—in line with the brand and business strategy.\n\n• Drive revenue, margin, and overall commercial performance through robust business cases, strategic plans, and growth initiatives.\n\n• Translate customer needs, market trends, competitive activity, and technological developments into business opportunities and product priorities.\n\n• Lead cross-functional alignment and execution across R&D, regions, Marcom, Portfolio Integration, Operations, and other key stakeholders.\n\n• Manage lifecycle economics, including cost of goods, gross margin, portfolio complexity, and phase-in and phase-out planning.\n\n• Prioritize relevant engineering and portfolio changes and ensure disciplined execution from concept through post-launch improvement.\n\n• Lead, coach, and develop Senior Product Managers and Product Managers, creating a high-performing and inclusive team culture.\n\nMore about you\n\n• A university degree in Business Administration, Engineering, or a related field, combined with a strong understanding of both marketing and engineering environments.\n\n• At least 10 years of experience in B2B or B2B2C Marketing or Business Management, preferably within a technical and innovation-driven organization.\n\n• Proven experience managing a product group or business segment with global P&L, revenue, and margin responsibility.\n\n• Broad expertise across product strategy, definition, positioning, development, launch, in-market steering, and lifecycle management.\n\n• Strong experience in cost optimization, portfolio management, project management, and cross-functional leadership across Marketing, Sales, and R&D.\n\n• A successful track record in people leadership, coaching, and team development.\n\n• Excellent communication, negotiation, and stakeholder-management skills, including the ability to influence stakeholders at Management Board and CEO level.\n\n• Fluent English skills; German-language skills are advantageous.\n\n• Knowledge of the hearing-care or broader medical-device industry would be considered an advantage.\n\nMore about what we offer\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we are committed to building an inclusive culture where you can balance a successful career with your life outside of work through our flexible hybrid working model. We offer a wide range of training opportunities for both professional and personal development, with strong growth opportunities supported by individual development plans.\n\nApplication process\n\nMagdalena Suszek, Talent Acquisition Partner, is looking forward to receiving your application via our online job application platform, including your CV and cover letter. For this vacancy, only direct applications will be considered.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+      "descriptionByLocale": {
+        "it": "Sei pronto a prendere la piena proprietà di una linea di prodotti globale e trasformare le intuizioni dei clienti e l'innovazione tecnologica in un successo commerciale sostenibile?\n\nIn qualità di Direttore dell'Innovazione, guiderai una linea di prodotti all'interno di Phonak e acquisirai la piena proprietà commerciale e strategica in tutto il suo ciclo di vita, dal concetto iniziale e dal lancio attraverso l'ottimizzazione del mercato e il phase-out. Potrai condurre le decisioni tra prodotto, prezzo, posizionamento e promozione, mentre guida le prestazioni sostenibili di ricavi, margini e portafoglio.\n\nUlteriori informazioni sul ruolo\n\n• Proprio la strategia di linea di prodotto, roadmap, la disponibilità di lancio, le prestazioni del mercato e le decisioni di phase-out.\n\n• Guidare i 4P - prodotto, prezzo, posizionamento e promozione - in linea con il marchio e la strategia aziendale.\n\n• Incremento delle entrate, dei margini e delle prestazioni commerciali globali attraverso robusti casi di business, piani strategici e iniziative di crescita.\n\n• Traduci le esigenze dei clienti, le tendenze del mercato, l'attività competitiva e gli sviluppi tecnologici nelle opportunità di business e le priorità dei prodotti.\n\n• Condurre l'allineamento e l'esecuzione trasversali tra R&D, regioni, Marcom, Integrazione Portfolio, Operazioni e altri stakeholder chiave.\n\n• Gestisci l'economia del ciclo di vita, compresi i costi delle merci, il margine lordo, la complessità del portafoglio e la pianificazione phase-in e phase-out.\n\n• Priorizzare i cambiamenti di ingegneria e portafoglio rilevanti e garantire l'esecuzione disciplinata dal concetto attraverso il miglioramento post-lancio.\n\n• Leader, coach e sviluppare Senior Product Manager e Product Manager, creando una cultura di team altamente performante e inclusiva.\n\nPiù di te\n\n• Una laurea in Business Administration, Ingegneria, o un campo correlato, combinato con una forte comprensione sia degli ambienti di marketing che di ingegneria.\n\n• Almeno 10 anni di esperienza in B2B o B2B2C Marketing o Business Management, preferibilmente all'interno di un'organizzazione tecnica e innovativa.\n\n• Provata esperienza di gestione di un gruppo di prodotti o segmenti di business con P&L globale, responsabilità dei ricavi e dei margini.\n\n• Ampia competenza in materia di strategia, definizione, posizionamento, sviluppo, lancio, sterzo nel mercato e gestione del ciclo di vita.\n\n• Forte esperienza nell'ottimizzazione dei costi, nella gestione del portafoglio, nella gestione dei progetti e nella leadership interfunzionale in Marketing, Vendite e R&D.\n\n• Un record di successo nella leadership delle persone, coaching e sviluppo del team.\n\n• Ottima capacità di comunicazione, negoziazione e gestione degli stakeholder, compresa la capacità di influenzare gli stakeholder a livello di Management Board e CEO.\n\n• Le competenze linguistiche fluenti sono vantaggiose.\n\n• La conoscenza della cura dell'udito o dell'industria medico-dispositiva più ampia sarebbe considerata un vantaggio.\n\nMaggiori informazioni su ciò che offriamo\n\nCome uno dei principali fornitori di servizi di assistenza acustica al mondo con sede in Svizzera, siamo impegnati a costruire una cultura inclusiva in cui è possibile bilanciare una carriera di successo con la vostra vita al di fuori del lavoro attraverso il nostro modello di lavoro ibrido flessibile. Offriamo una vasta gamma di opportunità di formazione sia per lo sviluppo professionale che per quello personale, con forti opportunità di crescita sostenute dai piani di sviluppo individuali.\n\nProcesso di applicazione\n\nMagdalena Suszek, Talent Acquisition Partner, non vede l'ora di ricevere la vostra applicazione tramite la nostra piattaforma di applicazione del lavoro online, compreso il vostro CV e lettera di copertura. Per questa vacanza, saranno considerate solo applicazioni dirette.\n\n<div dir=\"auto\" style=\" larghezza:calc(100% - 16px)",
+        "en": "Are you ready to take full ownership of a global product line and turn customer insights and technological innovation into sustainable commercial success?\n\nAs Innovation Director, you will lead a product line within Phonak and take full commercial and strategic ownership across its entire lifecycle—from initial concept and launch through in-market optimization and phase-out. You will lead decisions across product, price, placement, and promotion while driving sustainable revenue, margin, and portfolio performance.\n\nMore about the role\n\n• Own the product line strategy, roadmap, launch readiness, in-market performance, and phase-out decisions.\n\n• Lead the 4Ps—product, price, placement, and promotion—in line with the brand and business strategy.\n\n• Drive revenue, margin, and overall commercial performance through robust business cases, strategic plans, and growth initiatives.\n\n• Translate customer needs, market trends, competitive activity, and technological developments into business opportunities and product priorities.\n\n• Lead cross-functional alignment and execution across R&D, regions, Marcom, Portfolio Integration, Operations, and other key stakeholders.\n\n• Manage lifecycle economics, including cost of goods, gross margin, portfolio complexity, and phase-in and phase-out planning.\n\n• Prioritize relevant engineering and portfolio changes and ensure disciplined execution from concept through post-launch improvement.\n\n• Lead, coach, and develop Senior Product Managers and Product Managers, creating a high-performing and inclusive team culture.\n\nMore about you\n\n• A university degree in Business Administration, Engineering, or a related field, combined with a strong understanding of both marketing and engineering environments.\n\n• At least 10 years of experience in B2B or B2B2C Marketing or Business Management, preferably within a technical and innovation-driven organization.\n\n• Proven experience managing a product group or business segment with global P&L, revenue, and margin responsibility.\n\n• Broad expertise across product strategy, definition, positioning, development, launch, in-market steering, and lifecycle management.\n\n• Strong experience in cost optimization, portfolio management, project management, and cross-functional leadership across Marketing, Sales, and R&D.\n\n• A successful track record in people leadership, coaching, and team development.\n\n• Excellent communication, negotiation, and stakeholder-management skills, including the ability to influence stakeholders at Management Board and CEO level.\n\n• Fluent English skills; German-language skills are advantageous.\n\n• Knowledge of the hearing-care or broader medical-device industry would be considered an advantage.\n\nMore about what we offer\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we are committed to building an inclusive culture where you can balance a successful career with your life outside of work through our flexible hybrid working model. We offer a wide range of training opportunities for both professional and personal development, with strong growth opportunities supported by individual development plans.\n\nApplication process\n\nMagdalena Suszek, Talent Acquisition Partner, is looking forward to receiving your application via our online job application platform, including your CV and cover letter. For this vacancy, only direct applications will be considered.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+        "de": "Sind Sie bereit, die volle Verantwortung für eine globale Produktlinie zu übernehmen und Kundeneinblicke und technologische Innovationen in nachhaltigen kommerziellen Erfolg zu verwandeln?\n\nAls Innovationsdirektor leiten Sie eine Produktlinie innerhalb von Phonak und übernehmen die volle kommerzielle und strategische Verantwortung über den gesamten Lebenszyklus hinweg – vom ersten Konzept und der Einführung bis hin zur Marktoptimierung und dem Auslaufen. Sie werden Entscheidungen über Produkt, Preis, Platzierung und Promotion führen und gleichzeitig eine nachhaltige Umsatz-, Margen- und Portfolioleistung erzielen.\n\nMehr über die Rolle\n\n• Eigene Produktlinienstrategie, Roadmap, Startbereitschaft, Marktleistung und Auslaufentscheidungen.\n\n• Führen Sie die 4Ps - Produkt, Preis, Platzierung und Promotion - im Einklang mit der Marken- und Geschäftsstrategie.\n\n• Steigern Sie Umsatz, Marge und allgemeine kommerzielle Leistung durch robuste Business Cases, strategische Pläne und Wachstumsinitiativen.\n\n• Übersetzen Sie Kundenbedürfnisse, Markttrends, Wettbewerbsaktivitäten und technologische Entwicklungen in Geschäftsmöglichkeiten und Produktprioritäten.\n\n• Führen Sie die funktionsübergreifende Ausrichtung und Ausführung in Forschung und Entwicklung, Regionen, Marcom, Portfoliointegration, Betrieb und anderen wichtigen Interessengruppen.\n\n• Management der Lebenszyklusökonomie, einschließlich Warenkosten, Bruttomarge, Portfoliokomplexität und Phase-in- und Phase-out-Planung.\n\n• Priorisieren Sie relevante Engineering- und Portfolioänderungen und gewährleisten Sie eine disziplinierte Ausführung vom Konzept bis zur Verbesserung nach dem Start.\n\n• Führen, coachen und entwickeln Sie Senior Product Manager und Produktmanager, um eine leistungsstarke und integrative Teamkultur zu schaffen.\n\nMehr über dich\n\n• Ein Universitätsabschluss in Business Administration, Engineering oder einem verwandten Bereich, kombiniert mit einem starken Verständnis von Marketing- und Engineering-Umgebungen.\n\n• Mindestens 10 Jahre Erfahrung im B2B- oder B2B2C-Marketing oder Business Management, vorzugsweise in einer technischen und innovationsgetriebenen Organisation.\n\n• Nachgewiesene Erfahrung in der Verwaltung einer Produktgruppe oder eines Geschäftssegments mit globaler P&L-, Umsatz- und Margenverantwortung.\n\n• Breites Fachwissen über Produktstrategie, Definition, Positionierung, Entwicklung, Einführung, In-Market-Lenkung und Lifecycle-Management.\n\n• Starke Erfahrung in den Bereichen Kostenoptimierung, Portfoliomanagement, Projektmanagement und funktionsübergreifende Führung in den Bereichen Marketing, Vertrieb und R&D.\n\n• Eine erfolgreiche Erfolgsbilanz in den Bereichen People Leadership, Coaching und Teamentwicklung.\n\n• Hervorragende Kommunikation, Verhandlung und Stakeholder-Management-Fähigkeiten, einschließlich der Fähigkeit, Stakeholder auf Vorstands- und CEO-Ebene zu beeinflussen.\n\n• Fließende Englischkenntnisse; Deutschkenntnisse sind vorteilhaft.\n\n• Die Kenntnis der Hörgeräte- oder breiteren Medizingeräteindustrie würde als Vorteil angesehen werden.\n\nMehr über das, was wir anbieten\n\nAls einer der weltweit führenden Hörgeräteanbieter mit Hauptsitz in der Schweiz setzen wir uns für den Aufbau einer integrativen Kultur ein, in der Sie durch unser flexibles hybrides Arbeitsmodell eine erfolgreiche Karriere mit Ihrem Leben außerhalb der Arbeit in Einklang bringen können. Wir bieten eine breite Palette von Ausbildungsmöglichkeiten für die berufliche und persönliche Entwicklung, mit starken Wachstumschancen durch individuelle Entwicklungspläne unterstützt.\n\nAnwendungsprozess\n\nMagdalena Suszek, Talent Acquisition Partner, freut sich auf Ihre Bewerbung über unsere Online-Bewerbungsplattform, einschließlich Ihres Lebenslaufs und Anschreibens. Für diese Vakanz werden nur direkte Bewerbungen berücksichtigt.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !wichtig;\"",
+        "fr": "Êtes-vous prêt à prendre pleinement en charge une gamme de produits mondiale et transformer les perspectives client et l'innovation technologique en succès commercial durable?\n\nEn tant que directeur de l'innovation, vous dirigerez une gamme de produits au sein de Phonak et assumerez la pleine propriété commerciale et stratégique tout au long de son cycle de vie, depuis le concept initial jusqu'au lancement jusqu'à l'optimisation du marché et à l'élimination progressive. Vous dirigerez les décisions concernant les produits, les prix, le placement et la promotion tout en favorisant des revenus, une marge et des performances de portefeuille durables.\n\nEn savoir plus sur le rôle\n\n• Posséder la stratégie de la gamme de produits, la feuille de route, lancer la préparation, la performance sur le marché et les décisions d'élimination progressive.\n\n• Diriger les 4Ps – produit, prix, placement et promotion – conformément à la stratégie de marque et d'entreprise.\n\n• Favoriser les revenus, la marge et la performance commerciale globale au moyen de solides analyses de rentabilisation, de plans stratégiques et d'initiatives de croissance.\n\n• Traduire les besoins des clients, les tendances du marché, l'activité concurrentielle et les développements technologiques en opportunités d'affaires et en priorités de produits.\n\n• Diriger l'alignement et l'exécution interfonctionnels dans les régions de R-D, Marcom, l'intégration du portefeuille, les opérations et d'autres intervenants clés.\n\n• Gérer l'économie du cycle de vie, y compris le coût des biens, la marge brute, la complexité du portefeuille et la planification de l'entrée en vigueur et de l'élimination progressive.\n\n• Privilégier les changements d'ingénierie et de portefeuille pertinents et assurer une exécution disciplinée depuis le concept jusqu'à l'amélioration après le lancement.\n\n• Diriger, coacher et développer des gestionnaires de produits et des gestionnaires de produits, créant ainsi une culture d'équipe très performante et inclusive.\n\nPlus sur vous\n\n• Diplôme universitaire en administration des affaires, en génie ou dans un domaine connexe, combiné à une bonne compréhension des environnements de marketing et d'ingénierie.\n\n• Au moins 10 ans d'expérience en B2B ou B2B2C Marketing ou Business Management, de préférence au sein d'une organisation technique et axée sur l'innovation.\n\n• Expérience éprouvée de gestion d'un groupe de produits ou d'un segment d'affaires avec responsabilité globale en matière de P&L, de revenus et de marge.\n\n• Grande expertise dans la stratégie de produit, la définition, le positionnement, le développement, le lancement, la direction sur le marché et la gestion du cycle de vie.\n\n• Forte expérience en matière d'optimisation des coûts, de gestion de portefeuille, de gestion de projets et de leadership interfonctionnel dans les domaines du marketing, des ventes et de la R-D.\n\n• Une expérience réussie en leadership, en coaching et en développement d'équipe.\n\n• Excellente capacité de communication, de négociation et de gestion des intervenants, y compris la capacité d'influencer les intervenants au niveau du conseil de gestion et du chef de la direction.\n\n• Compétences en anglais; compétences en langue allemande sont avantageuses.\n\n• La connaissance des soins auditifs ou de l'ensemble de l'industrie des appareils médicaux serait considérée comme un avantage.\n\nPlus sur ce que nous offrons\n\nEn tant qu'un des principaux fournisseurs de soins auditifs basés en Suisse, nous nous engageons à bâtir une culture inclusive où vous pourrez concilier une carrière réussie avec votre vie en dehors du travail grâce à notre modèle de travail hybride flexible. Nous offrons un large éventail de possibilités de formation pour le perfectionnement professionnel et personnel, avec de fortes possibilités de croissance soutenues par des plans de perfectionnement individuels.\n\nProcessus de demande\n\nMagdalena Suszek, Talent Acquisition Partner, est impatiente de recevoir votre candidature via notre plateforme d'emploi en ligne, y compris votre CV et votre lettre de motivation. Pour cette vacance, seules les candidatures directes seront examinées.\n\n<div dir=\"auto\" style=\" largeur:calc(100% - 16px) !important;\""
+      },
+      "location": "Staefa, Switzerland",
+      "canton": "ZH",
+      "url": "https://jobs.sonova.com/job/Staefa-Innovation-Director-%28mfd%29/1417369133/",
+      "source": "Sonova Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-25T10:15:18.556Z",
+      "addressLocality": "Staefa",
+      "addressRegion": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "sales",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "MedTech / Hearing care (hearing aids, cochlear implants, consumer hearing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-24T02:00:00Z",
+      "postedDate": "2026-10-24T02:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.sonova.com/talentcommunity/apply/1417369133/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "innovation-director-m-f-d-sonova-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "innovation-director-m-f-d-sonova-ch"
+        ],
+        "de": [
+          "innovation-director-m-f-d-sonova-ch"
+        ],
+        "fr": [
+          "innovation-director-m-f-d-sonova-ch"
+        ]
+      },
+      "salaryMin": 119000,
+      "salaryMax": 185500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 119000,
+          "maxValue": 185500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Staefa",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T10:15:18.556Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sonova-786be3ecd5d4",
+      "slug": "solutions-direttore-global-key-accounts-sonova-staefa",
+      "slugByLocale": {
+        "it": "solutions-direttore-global-key-accounts-sonova-staefa",
+        "en": "solutions-director-global-key-accounts-sonova-ch",
+        "de": "solutions-direktor-global-key-accounts-sonova-staefa",
+        "fr": "solutions-directeur-global-key-accounts-sonova-staefa"
+      },
+      "company": "Sonova",
+      "companyKey": "sonova",
+      "companyDomain": "sonova.com",
+      "title": "Solutions Director Global Key Accounts",
+      "titleByLocale": {
+        "it": "Solutions Direttore Global Key Accounts",
+        "en": "Solutions Director Global Key Accounts",
+        "de": "Solutions Direktor Global Key Accounts",
+        "fr": "Solutions Directeur Global Key Accounts"
+      },
+      "description": "As Director, Global Key Account Solutions, you will play a pivotal role in shaping how Sonova partners with some of its most important global customers. Working at the intersection of Marketing, Commercial, Product Management, and Innovation, you will translate portfolio strategy and customer insights into scalable, customer-centric solutions that create value for key accounts around the world.\n\nIn return for your strategic mindset, commercial acumen, and ability to lead through influence, you will have the opportunity to drive global initiatives, collaborate with senior stakeholders across the business, and make a meaningful impact on how Sonova delivers innovative hearing care solutions to customers worldwide.\n\nMore about the role\n\n• Define and develop integrated solution concepts and value propositions that support Sonova’s global key account strategy.\n\n• Translate portfolio and product strategies into scalable customer solutions, roadmaps, and go-to-market approaches.\n\n• Lead the commercialization and rollout of key account solutions, ensuring successful execution across regions and markets.\n\n• Leverage customer insights, market trends, and competitive intelligence to identify opportunities and continuously enhance solution offerings.\n\n• Partner closely with Marketing, Product Management, R&D, Digital, Audiology, and Commercial teams to align strategy and execution.\n\n• Support Global and Regional Key Account teams with solution frameworks that address customer needs and drive business growth.\n\n• Establish performance measures and governance processes to monitor adoption, effectiveness, and business impact.\n\nMore about you\n\n• University degree in Business, Marketing, Engineering, or a related discipline; an MBA or equivalent qualification is advantageous.\n\n• 7+ years of experience in solution management, solution marketing, business development, or related leadership roles within MedTech or the medical device industry.\n\n• Demonstrated success in developing customer-centric value propositions, solution frameworks, and go-to-market strategies.\n\n• Experience working with complex customer organizations and global key account environments.\n\n• Strong commercial, strategic, and analytical capabilities, with the ability to translate customer needs into business opportunities.\n\n• Proven ability to influence and collaborate across functions, regions, and cultures within a matrix organization.\n\n• Fluent in English, with additional language skills considered an advantage.\n\nMore about what we offer\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we’re committed to building an inclusive culture. We want to create an environment where you can balance a successful career with your commitments and interests outside of work, through our flexible hybrid working model. We offer a wide range of training opportunities for both your professional and personal development, and there are exceptional growth opportunities with individual development plans.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+      "descriptionByLocale": {
+        "it": "In qualità di Direttore, Global Key Account Solutions, si svolgerà un ruolo fondamentale nella definizione di come Sonova partner con alcuni dei suoi clienti globali più importanti. Lavorando all'incrocio tra Marketing, Commerciale, Product Management e Innovazione, tradurrete strategia di portafoglio e insight dei clienti in soluzioni scalabili e orientate al cliente che creano valore per i conti chiave in tutto il mondo.\n\nIn cambio della tua mentalità strategica, dell'acume commerciale e della capacità di condurre attraverso l'influenza, avrai l'opportunità di guidare iniziative globali, collaborare con gli stakeholder senior in tutto il mondo e di avere un impatto significativo su come Sonova offre soluzioni di assistenza all'udito innovative ai clienti in tutto il mondo.\n\nUlteriori informazioni sul ruolo\n\n• Definire e sviluppare soluzioni integrate e proposizioni di valore che supportano la strategia globale di account chiave di Sonova.\n\n• Traduci le strategie di portafoglio e di prodotto in soluzioni di cliente scalabili, roadmap e approcci di go-to-market.\n\n• Condurre la commercializzazione e l'implementazione di soluzioni di account chiave, assicurando l'esecuzione di successo in regioni e mercati.\n\n• Sfrutta le conoscenze dei clienti, le tendenze del mercato e l'intelligenza competitiva per identificare le opportunità e migliorare continuamente le offerte di soluzioni.\n\n• Collabora a stretto contatto con i team Marketing, Product Management, R&D, Digital, Audiology e Commercial per allineare la strategia e l'esecuzione.\n\n• Supporta i team di Key Account Global e Regionali con strutture di soluzione che rispondono alle esigenze del cliente e spingono la crescita del business.\n\n• Stabilire misure di performance e processi di governance per monitorare l'adozione, l'efficacia e l'impatto aziendale.\n\nPiù di te\n\n• Laurea in Business, Marketing, Ingegneria, o una disciplina relativa; un MBA o qualifica equivalente è vantaggioso.\n\n• 7+ anni di esperienza nella gestione delle soluzioni, nel marketing delle soluzioni, nello sviluppo aziendale o nei ruoli di leadership correlati all'interno di MedTech o nell'industria dei dispositivi medici.\n\n• Il successo dimostrato nello sviluppo di proposizioni di valore incentrate sul cliente, framework di soluzione e strategie di go-to-market.\n\n• Esperienza di lavoro con complesse organizzazioni dei clienti e ambienti di account chiave globali.\n\n• Forte capacità commerciali, strategiche e analitiche, con la capacità di tradurre le esigenze dei clienti in opportunità di business.\n\n• Prove capacità di influenzare e collaborare attraverso funzioni, regioni e culture all'interno di un'organizzazione di matrice.\n\n• Fluente in inglese, con competenze linguistiche aggiuntive considerate un vantaggio.\n\nMaggiori informazioni su ciò che offriamo\n\nCome uno dei principali fornitori di servizi per l’udito con sede in Svizzera, ci impegniamo a costruire una cultura inclusiva. Vogliamo creare un ambiente in cui è possibile bilanciare una carriera di successo con i vostri impegni e interessi al di fuori del lavoro, attraverso il nostro modello di lavoro ibrido flessibile. Offriamo una vasta gamma di opportunità di formazione sia per il vostro sviluppo professionale che personale, e ci sono eccezionali opportunità di crescita con i piani di sviluppo individuali.\n\n<div dir=\"auto\" style=\" larghezza:calc(100% - 16px)",
+        "en": "As Director, Global Key Account Solutions, you will play a pivotal role in shaping how Sonova partners with some of its most important global customers. Working at the intersection of Marketing, Commercial, Product Management, and Innovation, you will translate portfolio strategy and customer insights into scalable, customer-centric solutions that create value for key accounts around the world.\n\nIn return for your strategic mindset, commercial acumen, and ability to lead through influence, you will have the opportunity to drive global initiatives, collaborate with senior stakeholders across the business, and make a meaningful impact on how Sonova delivers innovative hearing care solutions to customers worldwide.\n\nMore about the role\n\n• Define and develop integrated solution concepts and value propositions that support Sonova’s global key account strategy.\n\n• Translate portfolio and product strategies into scalable customer solutions, roadmaps, and go-to-market approaches.\n\n• Lead the commercialization and rollout of key account solutions, ensuring successful execution across regions and markets.\n\n• Leverage customer insights, market trends, and competitive intelligence to identify opportunities and continuously enhance solution offerings.\n\n• Partner closely with Marketing, Product Management, R&D, Digital, Audiology, and Commercial teams to align strategy and execution.\n\n• Support Global and Regional Key Account teams with solution frameworks that address customer needs and drive business growth.\n\n• Establish performance measures and governance processes to monitor adoption, effectiveness, and business impact.\n\nMore about you\n\n• University degree in Business, Marketing, Engineering, or a related discipline; an MBA or equivalent qualification is advantageous.\n\n• 7+ years of experience in solution management, solution marketing, business development, or related leadership roles within MedTech or the medical device industry.\n\n• Demonstrated success in developing customer-centric value propositions, solution frameworks, and go-to-market strategies.\n\n• Experience working with complex customer organizations and global key account environments.\n\n• Strong commercial, strategic, and analytical capabilities, with the ability to translate customer needs into business opportunities.\n\n• Proven ability to influence and collaborate across functions, regions, and cultures within a matrix organization.\n\n• Fluent in English, with additional language skills considered an advantage.\n\nMore about what we offer\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we’re committed to building an inclusive culture. We want to create an environment where you can balance a successful career with your commitments and interests outside of work, through our flexible hybrid working model. We offer a wide range of training opportunities for both your professional and personal development, and there are exceptional growth opportunities with individual development plans.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+        "de": "Als Director, Global Key Account Solutions, werden Sie eine entscheidende Rolle dabei spielen, wie Sonova mit einigen seiner wichtigsten globalen Kunden zusammenarbeitet. An der Schnittstelle von Marketing, Commercial, Produktmanagement und Innovation übersetzen Sie Portfoliostrategie und Kundeninformationen in skalierbare, kundenorientierte Lösungen, die Wert für Key Accounts auf der ganzen Welt schaffen.\n\nAls Gegenleistung für Ihre strategische Denkweise, Ihren kommerziellen Scharfsinn und Ihre Fähigkeit, Einfluss zu nehmen, haben Sie die Möglichkeit, globale Initiativen voranzutreiben, mit hochrangigen Stakeholdern im gesamten Unternehmen zusammenzuarbeiten und einen bedeutenden Einfluss darauf zu haben, wie Sonova seinen Kunden weltweit innovative Hörgerätelösungen bietet.\n\nMehr über die Rolle\n\n• Definieren und entwickeln Sie integrierte Lösungskonzepte und Value Propositions, die die globale Key Account Strategie von Sonova unterstützen.\n\n• Übersetzen Sie Portfolio- und Produktstrategien in skalierbare Kundenlösungen, Roadmaps und Go-to-Market-Ansätze.\n\n• Führen Sie die Kommerzialisierung und Einführung von Key-Account-Lösungen an und gewährleisten Sie eine erfolgreiche Ausführung in allen Regionen und Märkten.\n\n• Nutzen Sie Customer Insights, Markttrends und Competitive Intelligence, um Chancen zu erkennen und das Lösungsangebot kontinuierlich zu verbessern.\n\n• Enge Zusammenarbeit mit Marketing-, Produktmanagement-, R&D-, Digital-, Audiologie- und kaufmännischen Teams zur Ausrichtung von Strategie und Umsetzung.\n\n• Unterstützen Sie globale und regionale Key Account-Teams mit Lösungs-Frameworks, die den Kundenbedürfnissen gerecht werden und das Geschäftswachstum vorantreiben.\n\n• Festlegung von Performance-Maßnahmen und Governance-Prozessen zur Überwachung von Adoption, Effektivität und Geschäftsauswirkungen.\n\nMehr über dich\n\n• Universitätsabschluss in Business, Marketing, Engineering oder einer verwandten Disziplin; ein MBA oder eine gleichwertige Qualifikation ist vorteilhaft.\n\n• 7+ Jahre Erfahrung in den Bereichen Lösungsmanagement, Lösungsmarketing, Geschäftsentwicklung oder verwandte Führungspositionen innerhalb von MedTech oder der Medizinprodukteindustrie.\n\n• Nachgewiesener Erfolg bei der Entwicklung kundenorientierter Wertversprechen, Lösungsrahmen und Markteinführungsstrategien.\n\n• Erfahrung in der Arbeit mit komplexen Kundenorganisationen und globalen Key Account-Umgebungen.\n\n• Starke kommerzielle, strategische und analytische Fähigkeiten mit der Fähigkeit, Kundenbedürfnisse in Geschäftsmöglichkeiten zu übersetzen.\n\n• Bewährte Fähigkeit, Funktionen, Regionen und Kulturen innerhalb einer Matrixorganisation zu beeinflussen und zusammenzuarbeiten.\n\n• fließend Englisch, mit zusätzlichen Sprachkenntnissen als Vorteil.\n\nMehr über das, was wir anbieten\n\nAls einer der weltweit führenden Hörgeräteanbieter mit Hauptsitz in der Schweiz setzen wir uns für den Aufbau einer inklusiven Kultur ein. Wir möchten ein Umfeld schaffen, in dem Sie eine erfolgreiche Karriere mit Ihren Verpflichtungen und Interessen außerhalb der Arbeit durch unser flexibles hybrides Arbeitsmodell in Einklang bringen können. Wir bieten eine breite Palette von Ausbildungsmöglichkeiten für Ihre berufliche und persönliche Entwicklung, und es gibt außergewöhnliche Wachstumsmöglichkeiten mit individuellen Entwicklungsplänen.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !wichtig;\"",
+        "fr": "En tant que Directeur, Global Key Account Solutions, vous jouerez un rôle central dans la façon dont Sonova s'associe avec certains de ses clients mondiaux les plus importants. En travaillant à l'intersection du marketing, du commerce, de la gestion des produits et de l'innovation, vous transformerez la stratégie de portefeuille et les perspectives client en solutions évolutives et centrées sur le client qui créent de la valeur pour les comptes clés partout dans le monde.\n\nEn échange de votre état d'esprit stratégique, de votre acuité commerciale et de votre capacité de diriger par l'influence, vous aurez l'occasion de piloter des initiatives mondiales, de collaborer avec des intervenants de haut niveau dans l'ensemble de l'entreprise et d'avoir un impact significatif sur la façon dont Sonova fournit des solutions de soins auditifs innovants aux clients du monde entier.\n\nEn savoir plus sur le rôle\n\n• Définir et développer des concepts de solutions intégrées et des propositions de valeur qui soutiennent la stratégie globale de compte clé de Sonova.\n\n• Traduire les stratégies de portefeuille et de produit en solutions client évolutives, en feuilles de route et en approches d'accès au marché.\n\n• Diriger la commercialisation et le déploiement de solutions de compte clés, en assurant une exécution réussie dans les régions et les marchés.\n\n• Tirer parti des points de vue des clients, des tendances du marché et de l'intelligence concurrentielle pour identifier les possibilités et améliorer continuellement les offres de solutions.\n\n• Partenaire en étroite collaboration avec des équipes de marketing, de gestion de produits, de R-D, de Digital, d'audiologie et de Commercial pour harmoniser la stratégie et l'exécution.\n\n• Soutenir les équipes de comptes clés mondiaux et régionaux avec des cadres de solutions qui répondent aux besoins des clients et stimulent la croissance des entreprises.\n\n• Établir des mesures du rendement et des processus de gouvernance pour surveiller l'adoption, l'efficacité et l'impact opérationnel.\n\nPlus sur vous\n\n• Diplôme universitaire en affaires, marketing, génie ou une discipline connexe; un MBA ou une qualification équivalente est avantageux.\n\n• 7+ ans d'expérience dans la gestion de solutions, le marketing de solutions, le développement d'entreprises ou des rôles de leadership connexes au sein de MedTech ou de l'industrie des appareils médicaux.\n\n• Le succès démontré dans l'élaboration de propositions de valeur centrées sur le client, de cadres de solutions et de stratégies de mise en marché.\n\n• Expérience de travail avec des organisations clientes complexes et des environnements de compte clés mondiaux.\n\n• Fortes capacités commerciales, stratégiques et analytiques, avec la capacité de traduire les besoins des clients en opportunités d'affaires.\n\n• Capacité éprouvée d'influencer et de collaborer entre les fonctions, les régions et les cultures au sein d'une organisation matricielle.\n\n• En anglais, avec des compétences linguistiques supplémentaires considérées comme un avantage.\n\nPlus sur ce que nous offrons\n\nEn tant que l'un des principaux fournisseurs de soins auditifs au monde ayant son siège en Suisse, nous sommes engagés à bâtir une culture inclusive. Nous voulons créer un environnement où vous pouvez équilibrer une carrière réussie avec vos engagements et vos intérêts en dehors du travail, grâce à notre modèle de travail hybride flexible. Nous offrons un large éventail de possibilités de formation pour votre développement professionnel et personnel, et il existe des possibilités de croissance exceptionnelles avec des plans de développement individuels.\n\n<div dir=\"auto\" style=\" largeur:calc(100% - 16px) !important;\""
+      },
+      "location": "Staefa, Switzerland",
+      "canton": "ZH",
+      "url": "https://jobs.sonova.com/job/Staefa-Solutions-Director-Global-Key-Accounts/1440132133/",
+      "source": "Sonova Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-25T10:15:18.552Z",
+      "addressLocality": "Staefa",
+      "addressRegion": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "MedTech / Hearing care (hearing aids, cochlear implants, consumer hearing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-22T00:00:00Z",
+      "postedDate": "2026-09-22T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.sonova.com/talentcommunity/apply/1440132133/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "solutions-director-global-key-accounts-sonova-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "solutions-director-global-key-accounts-sonova-ch"
+        ],
+        "de": [
+          "solutions-director-global-key-accounts-sonova-ch"
+        ],
+        "fr": [
+          "solutions-director-global-key-accounts-sonova-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-23T23:34:37.088Z",
+      "salaryMin": 101500,
+      "salaryMax": 152000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 101500,
+          "maxValue": 152000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Staefa",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T10:15:18.552Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -790,7 +953,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Lehrstelle-Fachmann-frau-Betriebsunterhalt-EFZ-%28mfd%29/1421326833/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:01:57.285Z",
+      "crawledAt": "2026-12-25T10:15:18.527Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -840,170 +1003,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:01:57.285Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sonova-f451f41c85db",
-      "slug": "innovation-direttore-m-f-d-sonova-staefa-switzerland",
-      "slugByLocale": {
-        "it": "innovation-direttore-m-f-d-sonova-staefa-switzerland",
-        "en": "innovation-director-m-f-d-sonova-ch",
-        "de": "innovation-direktor-m-f-d-sonova-staefa-switzerland",
-        "fr": "innovation-directeur-m-f-d-sonova-staefa-switzerland"
-      },
-      "company": "Sonova",
-      "companyKey": "sonova",
-      "companyDomain": "sonova.com",
-      "title": "Innovation Director (m/f/d)",
-      "titleByLocale": {
-        "it": "Innovation Direttore (m/f/d)",
-        "en": "Innovation Director (m/f/d)",
-        "de": "Innovation Direktor (m/f/d)",
-        "fr": "Innovation Directeur (m/f/d)"
-      },
-      "description": "Are you ready to take full ownership of a global product line and turn customer insights and technological innovation into sustainable commercial success?\n\nAs Innovation Director, you will lead a product line within Phonak and take full commercial and strategic ownership across its entire lifecycle—from initial concept and launch through in-market optimization and phase-out. You will lead decisions across product, price, placement, and promotion while driving sustainable revenue, margin, and portfolio performance.\n\nMore about the role\n\n• Own the product line strategy, roadmap, launch readiness, in-market performance, and phase-out decisions.\n\n• Lead the 4Ps—product, price, placement, and promotion—in line with the brand and business strategy.\n\n• Drive revenue, margin, and overall commercial performance through robust business cases, strategic plans, and growth initiatives.\n\n• Translate customer needs, market trends, competitive activity, and technological developments into business opportunities and product priorities.\n\n• Lead cross-functional alignment and execution across R&D, regions, Marcom, Portfolio Integration, Operations, and other key stakeholders.\n\n• Manage lifecycle economics, including cost of goods, gross margin, portfolio complexity, and phase-in and phase-out planning.\n\n• Prioritize relevant engineering and portfolio changes and ensure disciplined execution from concept through post-launch improvement.\n\n• Lead, coach, and develop Senior Product Managers and Product Managers, creating a high-performing and inclusive team culture.\n\nMore about you\n\n• A university degree in Business Administration, Engineering, or a related field, combined with a strong understanding of both marketing and engineering environments.\n\n• At least 10 years of experience in B2B or B2B2C Marketing or Business Management, preferably within a technical and innovation-driven organization.\n\n• Proven experience managing a product group or business segment with global P&L, revenue, and margin responsibility.\n\n• Broad expertise across product strategy, definition, positioning, development, launch, in-market steering, and lifecycle management.\n\n• Strong experience in cost optimization, portfolio management, project management, and cross-functional leadership across Marketing, Sales, and R&D.\n\n• A successful track record in people leadership, coaching, and team development.\n\n• Excellent communication, negotiation, and stakeholder-management skills, including the ability to influence stakeholders at Management Board and CEO level.\n\n• Fluent English skills; German-language skills are advantageous.\n\n• Knowledge of the hearing-care or broader medical-device industry would be considered an advantage.\n\nMore about what we offer\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we are committed to building an inclusive culture where you can balance a successful career with your life outside of work through our flexible hybrid working model. We offer a wide range of training opportunities for both professional and personal development, with strong growth opportunities supported by individual development plans.\n\nApplication process\n\nMagdalena Suszek, Talent Acquisition Partner, is looking forward to receiving your application via our online job application platform, including your CV and cover letter. For this vacancy, only direct applications will be considered.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-      "descriptionByLocale": {
-        "it": "Sei pronto a prendere la piena proprietà di una linea di prodotti globale e trasformare le intuizioni dei clienti e l'innovazione tecnologica in un successo commerciale sostenibile?\n\nIn qualità di Direttore dell'Innovazione, guiderai una linea di prodotti all'interno di Phonak e acquisirai la piena proprietà commerciale e strategica in tutto il suo ciclo di vita, dal concetto iniziale e dal lancio attraverso l'ottimizzazione del mercato e il phase-out. Potrai condurre le decisioni tra prodotto, prezzo, posizionamento e promozione, mentre guida le prestazioni sostenibili di ricavi, margini e portafoglio.\n\nUlteriori informazioni sul ruolo\n\n• Proprio la strategia di linea di prodotto, roadmap, la disponibilità di lancio, le prestazioni del mercato e le decisioni di phase-out.\n\n• Guidare i 4P - prodotto, prezzo, posizionamento e promozione - in linea con il marchio e la strategia aziendale.\n\n• Incremento delle entrate, dei margini e delle prestazioni commerciali globali attraverso robusti casi di business, piani strategici e iniziative di crescita.\n\n• Traduci le esigenze dei clienti, le tendenze del mercato, l'attività competitiva e gli sviluppi tecnologici nelle opportunità di business e le priorità dei prodotti.\n\n• Condurre l'allineamento e l'esecuzione trasversali tra R&D, regioni, Marcom, Integrazione Portfolio, Operazioni e altri stakeholder chiave.\n\n• Gestisci l'economia del ciclo di vita, compresi i costi delle merci, il margine lordo, la complessità del portafoglio e la pianificazione phase-in e phase-out.\n\n• Priorizzare i cambiamenti di ingegneria e portafoglio rilevanti e garantire l'esecuzione disciplinata dal concetto attraverso il miglioramento post-lancio.\n\n• Leader, coach e sviluppare Senior Product Manager e Product Manager, creando una cultura di team altamente performante e inclusiva.\n\nPiù di te\n\n• Una laurea in Business Administration, Ingegneria, o un campo correlato, combinato con una forte comprensione sia degli ambienti di marketing che di ingegneria.\n\n• Almeno 10 anni di esperienza in B2B o B2B2C Marketing o Business Management, preferibilmente all'interno di un'organizzazione tecnica e innovativa.\n\n• Provata esperienza di gestione di un gruppo di prodotti o segmenti di business con P&L globale, responsabilità dei ricavi e dei margini.\n\n• Ampia competenza in materia di strategia, definizione, posizionamento, sviluppo, lancio, sterzo nel mercato e gestione del ciclo di vita.\n\n• Forte esperienza nell'ottimizzazione dei costi, nella gestione del portafoglio, nella gestione dei progetti e nella leadership interfunzionale in Marketing, Vendite e R&D.\n\n• Un record di successo nella leadership delle persone, coaching e sviluppo del team.\n\n• Ottima capacità di comunicazione, negoziazione e gestione degli stakeholder, compresa la capacità di influenzare gli stakeholder a livello di Management Board e CEO.\n\n• Le competenze linguistiche fluenti sono vantaggiose.\n\n• La conoscenza della cura dell'udito o dell'industria medico-dispositiva più ampia sarebbe considerata un vantaggio.\n\nMaggiori informazioni su ciò che offriamo\n\nCome uno dei principali fornitori di servizi di assistenza acustica al mondo con sede in Svizzera, siamo impegnati a costruire una cultura inclusiva in cui è possibile bilanciare una carriera di successo con la vostra vita al di fuori del lavoro attraverso il nostro modello di lavoro ibrido flessibile. Offriamo una vasta gamma di opportunità di formazione sia per lo sviluppo professionale che per quello personale, con forti opportunità di crescita sostenute dai piani di sviluppo individuali.\n\nProcesso di applicazione\n\nMagdalena Suszek, Talent Acquisition Partner, non vede l'ora di ricevere la vostra applicazione tramite la nostra piattaforma di applicazione del lavoro online, compreso il vostro CV e lettera di copertura. Per questa vacanza, saranno considerate solo applicazioni dirette.\n\n<div dir=\"auto\" style=\" larghezza:calc(100% - 16px)",
-        "en": "Are you ready to take full ownership of a global product line and turn customer insights and technological innovation into sustainable commercial success?\n\nAs Innovation Director, you will lead a product line within Phonak and take full commercial and strategic ownership across its entire lifecycle—from initial concept and launch through in-market optimization and phase-out. You will lead decisions across product, price, placement, and promotion while driving sustainable revenue, margin, and portfolio performance.\n\nMore about the role\n\n• Own the product line strategy, roadmap, launch readiness, in-market performance, and phase-out decisions.\n\n• Lead the 4Ps—product, price, placement, and promotion—in line with the brand and business strategy.\n\n• Drive revenue, margin, and overall commercial performance through robust business cases, strategic plans, and growth initiatives.\n\n• Translate customer needs, market trends, competitive activity, and technological developments into business opportunities and product priorities.\n\n• Lead cross-functional alignment and execution across R&D, regions, Marcom, Portfolio Integration, Operations, and other key stakeholders.\n\n• Manage lifecycle economics, including cost of goods, gross margin, portfolio complexity, and phase-in and phase-out planning.\n\n• Prioritize relevant engineering and portfolio changes and ensure disciplined execution from concept through post-launch improvement.\n\n• Lead, coach, and develop Senior Product Managers and Product Managers, creating a high-performing and inclusive team culture.\n\nMore about you\n\n• A university degree in Business Administration, Engineering, or a related field, combined with a strong understanding of both marketing and engineering environments.\n\n• At least 10 years of experience in B2B or B2B2C Marketing or Business Management, preferably within a technical and innovation-driven organization.\n\n• Proven experience managing a product group or business segment with global P&L, revenue, and margin responsibility.\n\n• Broad expertise across product strategy, definition, positioning, development, launch, in-market steering, and lifecycle management.\n\n• Strong experience in cost optimization, portfolio management, project management, and cross-functional leadership across Marketing, Sales, and R&D.\n\n• A successful track record in people leadership, coaching, and team development.\n\n• Excellent communication, negotiation, and stakeholder-management skills, including the ability to influence stakeholders at Management Board and CEO level.\n\n• Fluent English skills; German-language skills are advantageous.\n\n• Knowledge of the hearing-care or broader medical-device industry would be considered an advantage.\n\nMore about what we offer\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we are committed to building an inclusive culture where you can balance a successful career with your life outside of work through our flexible hybrid working model. We offer a wide range of training opportunities for both professional and personal development, with strong growth opportunities supported by individual development plans.\n\nApplication process\n\nMagdalena Suszek, Talent Acquisition Partner, is looking forward to receiving your application via our online job application platform, including your CV and cover letter. For this vacancy, only direct applications will be considered.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-        "de": "Sind Sie bereit, die volle Verantwortung für eine globale Produktlinie zu übernehmen und Kundeneinblicke und technologische Innovationen in nachhaltigen kommerziellen Erfolg zu verwandeln?\n\nAls Innovationsdirektor leiten Sie eine Produktlinie innerhalb von Phonak und übernehmen die volle kommerzielle und strategische Verantwortung über den gesamten Lebenszyklus hinweg – vom ersten Konzept und der Einführung bis hin zur Marktoptimierung und dem Auslaufen. Sie werden Entscheidungen über Produkt, Preis, Platzierung und Promotion führen und gleichzeitig eine nachhaltige Umsatz-, Margen- und Portfolioleistung erzielen.\n\nMehr über die Rolle\n\n• Eigene Produktlinienstrategie, Roadmap, Startbereitschaft, Marktleistung und Auslaufentscheidungen.\n\n• Führen Sie die 4Ps - Produkt, Preis, Platzierung und Promotion - im Einklang mit der Marken- und Geschäftsstrategie.\n\n• Steigern Sie Umsatz, Marge und allgemeine kommerzielle Leistung durch robuste Business Cases, strategische Pläne und Wachstumsinitiativen.\n\n• Übersetzen Sie Kundenbedürfnisse, Markttrends, Wettbewerbsaktivitäten und technologische Entwicklungen in Geschäftsmöglichkeiten und Produktprioritäten.\n\n• Führen Sie die funktionsübergreifende Ausrichtung und Ausführung in Forschung und Entwicklung, Regionen, Marcom, Portfoliointegration, Betrieb und anderen wichtigen Interessengruppen.\n\n• Management der Lebenszyklusökonomie, einschließlich Warenkosten, Bruttomarge, Portfoliokomplexität und Phase-in- und Phase-out-Planung.\n\n• Priorisieren Sie relevante Engineering- und Portfolioänderungen und gewährleisten Sie eine disziplinierte Ausführung vom Konzept bis zur Verbesserung nach dem Start.\n\n• Führen, coachen und entwickeln Sie Senior Product Manager und Produktmanager, um eine leistungsstarke und integrative Teamkultur zu schaffen.\n\nMehr über dich\n\n• Ein Universitätsabschluss in Business Administration, Engineering oder einem verwandten Bereich, kombiniert mit einem starken Verständnis von Marketing- und Engineering-Umgebungen.\n\n• Mindestens 10 Jahre Erfahrung im B2B- oder B2B2C-Marketing oder Business Management, vorzugsweise in einer technischen und innovationsgetriebenen Organisation.\n\n• Nachgewiesene Erfahrung in der Verwaltung einer Produktgruppe oder eines Geschäftssegments mit globaler P&L-, Umsatz- und Margenverantwortung.\n\n• Breites Fachwissen über Produktstrategie, Definition, Positionierung, Entwicklung, Einführung, In-Market-Lenkung und Lifecycle-Management.\n\n• Starke Erfahrung in den Bereichen Kostenoptimierung, Portfoliomanagement, Projektmanagement und funktionsübergreifende Führung in den Bereichen Marketing, Vertrieb und R&D.\n\n• Eine erfolgreiche Erfolgsbilanz in den Bereichen People Leadership, Coaching und Teamentwicklung.\n\n• Hervorragende Kommunikation, Verhandlung und Stakeholder-Management-Fähigkeiten, einschließlich der Fähigkeit, Stakeholder auf Vorstands- und CEO-Ebene zu beeinflussen.\n\n• Fließende Englischkenntnisse; Deutschkenntnisse sind vorteilhaft.\n\n• Die Kenntnis der Hörgeräte- oder breiteren Medizingeräteindustrie würde als Vorteil angesehen werden.\n\nMehr über das, was wir anbieten\n\nAls einer der weltweit führenden Hörgeräteanbieter mit Hauptsitz in der Schweiz setzen wir uns für den Aufbau einer integrativen Kultur ein, in der Sie durch unser flexibles hybrides Arbeitsmodell eine erfolgreiche Karriere mit Ihrem Leben außerhalb der Arbeit in Einklang bringen können. Wir bieten eine breite Palette von Ausbildungsmöglichkeiten für die berufliche und persönliche Entwicklung, mit starken Wachstumschancen durch individuelle Entwicklungspläne unterstützt.\n\nAnwendungsprozess\n\nMagdalena Suszek, Talent Acquisition Partner, freut sich auf Ihre Bewerbung über unsere Online-Bewerbungsplattform, einschließlich Ihres Lebenslaufs und Anschreibens. Für diese Vakanz werden nur direkte Bewerbungen berücksichtigt.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !wichtig;\"",
-        "fr": "Êtes-vous prêt à prendre pleinement en charge une gamme de produits mondiale et transformer les perspectives client et l'innovation technologique en succès commercial durable?\n\nEn tant que directeur de l'innovation, vous dirigerez une gamme de produits au sein de Phonak et assumerez la pleine propriété commerciale et stratégique tout au long de son cycle de vie, depuis le concept initial jusqu'au lancement jusqu'à l'optimisation du marché et à l'élimination progressive. Vous dirigerez les décisions concernant les produits, les prix, le placement et la promotion tout en favorisant des revenus, une marge et des performances de portefeuille durables.\n\nEn savoir plus sur le rôle\n\n• Posséder la stratégie de la gamme de produits, la feuille de route, lancer la préparation, la performance sur le marché et les décisions d'élimination progressive.\n\n• Diriger les 4Ps – produit, prix, placement et promotion – conformément à la stratégie de marque et d'entreprise.\n\n• Favoriser les revenus, la marge et la performance commerciale globale au moyen de solides analyses de rentabilisation, de plans stratégiques et d'initiatives de croissance.\n\n• Traduire les besoins des clients, les tendances du marché, l'activité concurrentielle et les développements technologiques en opportunités d'affaires et en priorités de produits.\n\n• Diriger l'alignement et l'exécution interfonctionnels dans les régions de R-D, Marcom, l'intégration du portefeuille, les opérations et d'autres intervenants clés.\n\n• Gérer l'économie du cycle de vie, y compris le coût des biens, la marge brute, la complexité du portefeuille et la planification de l'entrée en vigueur et de l'élimination progressive.\n\n• Privilégier les changements d'ingénierie et de portefeuille pertinents et assurer une exécution disciplinée depuis le concept jusqu'à l'amélioration après le lancement.\n\n• Diriger, coacher et développer des gestionnaires de produits et des gestionnaires de produits, créant ainsi une culture d'équipe très performante et inclusive.\n\nPlus sur vous\n\n• Diplôme universitaire en administration des affaires, en génie ou dans un domaine connexe, combiné à une bonne compréhension des environnements de marketing et d'ingénierie.\n\n• Au moins 10 ans d'expérience en B2B ou B2B2C Marketing ou Business Management, de préférence au sein d'une organisation technique et axée sur l'innovation.\n\n• Expérience éprouvée de gestion d'un groupe de produits ou d'un segment d'affaires avec responsabilité globale en matière de P&L, de revenus et de marge.\n\n• Grande expertise dans la stratégie de produit, la définition, le positionnement, le développement, le lancement, la direction sur le marché et la gestion du cycle de vie.\n\n• Forte expérience en matière d'optimisation des coûts, de gestion de portefeuille, de gestion de projets et de leadership interfonctionnel dans les domaines du marketing, des ventes et de la R-D.\n\n• Une expérience réussie en leadership, en coaching et en développement d'équipe.\n\n• Excellente capacité de communication, de négociation et de gestion des intervenants, y compris la capacité d'influencer les intervenants au niveau du conseil de gestion et du chef de la direction.\n\n• Compétences en anglais; compétences en langue allemande sont avantageuses.\n\n• La connaissance des soins auditifs ou de l'ensemble de l'industrie des appareils médicaux serait considérée comme un avantage.\n\nPlus sur ce que nous offrons\n\nEn tant qu'un des principaux fournisseurs de soins auditifs basés en Suisse, nous nous engageons à bâtir une culture inclusive où vous pourrez concilier une carrière réussie avec votre vie en dehors du travail grâce à notre modèle de travail hybride flexible. Nous offrons un large éventail de possibilités de formation pour le perfectionnement professionnel et personnel, avec de fortes possibilités de croissance soutenues par des plans de perfectionnement individuels.\n\nProcessus de demande\n\nMagdalena Suszek, Talent Acquisition Partner, est impatiente de recevoir votre candidature via notre plateforme d'emploi en ligne, y compris votre CV et votre lettre de motivation. Pour cette vacance, seules les candidatures directes seront examinées.\n\n<div dir=\"auto\" style=\" largeur:calc(100% - 16px) !important;\""
-      },
-      "location": "Staefa, Switzerland",
-      "canton": "ZH",
-      "url": "https://jobs.sonova.com/job/Staefa-Innovation-Director-%28mfd%29/1417369133/",
-      "source": "Sonova Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:01:57.281Z",
-      "addressLocality": "Staefa",
-      "addressRegion": "Zürich",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "sales",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "MedTech / Hearing care (hearing aids, cochlear implants, consumer hearing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-24T02:00:00Z",
-      "postedDate": "2026-10-24T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.sonova.com/talentcommunity/apply/1417369133/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "innovation-director-m-f-d-sonova-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "innovation-director-m-f-d-sonova-ch"
-        ],
-        "de": [
-          "innovation-director-m-f-d-sonova-ch"
-        ],
-        "fr": [
-          "innovation-director-m-f-d-sonova-ch"
-        ]
-      },
-      "salaryMin": 119000,
-      "salaryMax": 185500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 185500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Staefa",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:01:57.281Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sonova-786be3ecd5d4",
-      "slug": "solutions-direttore-global-key-accounts-sonova-staefa",
-      "slugByLocale": {
-        "it": "solutions-direttore-global-key-accounts-sonova-staefa",
-        "en": "solutions-director-global-key-accounts-sonova-ch",
-        "de": "solutions-direktor-global-key-accounts-sonova-staefa",
-        "fr": "solutions-directeur-global-key-accounts-sonova-staefa"
-      },
-      "company": "Sonova",
-      "companyKey": "sonova",
-      "companyDomain": "sonova.com",
-      "title": "Solutions Director Global Key Accounts",
-      "titleByLocale": {
-        "it": "Solutions Direttore Global Key Accounts",
-        "en": "Solutions Director Global Key Accounts",
-        "de": "Solutions Direktor Global Key Accounts",
-        "fr": "Solutions Directeur Global Key Accounts"
-      },
-      "description": "As Director, Global Key Account Solutions, you will play a pivotal role in shaping how Sonova partners with some of its most important global customers. Working at the intersection of Marketing, Commercial, Product Management, and Innovation, you will translate portfolio strategy and customer insights into scalable, customer-centric solutions that create value for key accounts around the world.\n\nIn return for your strategic mindset, commercial acumen, and ability to lead through influence, you will have the opportunity to drive global initiatives, collaborate with senior stakeholders across the business, and make a meaningful impact on how Sonova delivers innovative hearing care solutions to customers worldwide.\n\nMore about the role\n\n• Define and develop integrated solution concepts and value propositions that support Sonova’s global key account strategy.\n\n• Translate portfolio and product strategies into scalable customer solutions, roadmaps, and go-to-market approaches.\n\n• Lead the commercialization and rollout of key account solutions, ensuring successful execution across regions and markets.\n\n• Leverage customer insights, market trends, and competitive intelligence to identify opportunities and continuously enhance solution offerings.\n\n• Partner closely with Marketing, Product Management, R&D, Digital, Audiology, and Commercial teams to align strategy and execution.\n\n• Support Global and Regional Key Account teams with solution frameworks that address customer needs and drive business growth.\n\n• Establish performance measures and governance processes to monitor adoption, effectiveness, and business impact.\n\nMore about you\n\n• University degree in Business, Marketing, Engineering, or a related discipline; an MBA or equivalent qualification is advantageous.\n\n• 7+ years of experience in solution management, solution marketing, business development, or related leadership roles within MedTech or the medical device industry.\n\n• Demonstrated success in developing customer-centric value propositions, solution frameworks, and go-to-market strategies.\n\n• Experience working with complex customer organizations and global key account environments.\n\n• Strong commercial, strategic, and analytical capabilities, with the ability to translate customer needs into business opportunities.\n\n• Proven ability to influence and collaborate across functions, regions, and cultures within a matrix organization.\n\n• Fluent in English, with additional language skills considered an advantage.\n\nMore about what we offer\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we’re committed to building an inclusive culture. We want to create an environment where you can balance a successful career with your commitments and interests outside of work, through our flexible hybrid working model. We offer a wide range of training opportunities for both your professional and personal development, and there are exceptional growth opportunities with individual development plans.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-      "descriptionByLocale": {
-        "it": "In qualità di Direttore, Global Key Account Solutions, si svolgerà un ruolo fondamentale nella definizione di come Sonova partner con alcuni dei suoi clienti globali più importanti. Lavorando all'incrocio tra Marketing, Commerciale, Product Management e Innovazione, tradurrete strategia di portafoglio e insight dei clienti in soluzioni scalabili e orientate al cliente che creano valore per i conti chiave in tutto il mondo.\n\nIn cambio della tua mentalità strategica, dell'acume commerciale e della capacità di condurre attraverso l'influenza, avrai l'opportunità di guidare iniziative globali, collaborare con gli stakeholder senior in tutto il mondo e di avere un impatto significativo su come Sonova offre soluzioni di assistenza all'udito innovative ai clienti in tutto il mondo.\n\nUlteriori informazioni sul ruolo\n\n• Definire e sviluppare soluzioni integrate e proposizioni di valore che supportano la strategia globale di account chiave di Sonova.\n\n• Traduci le strategie di portafoglio e di prodotto in soluzioni di cliente scalabili, roadmap e approcci di go-to-market.\n\n• Condurre la commercializzazione e l'implementazione di soluzioni di account chiave, assicurando l'esecuzione di successo in regioni e mercati.\n\n• Sfrutta le conoscenze dei clienti, le tendenze del mercato e l'intelligenza competitiva per identificare le opportunità e migliorare continuamente le offerte di soluzioni.\n\n• Collabora a stretto contatto con i team Marketing, Product Management, R&D, Digital, Audiology e Commercial per allineare la strategia e l'esecuzione.\n\n• Supporta i team di Key Account Global e Regionali con strutture di soluzione che rispondono alle esigenze del cliente e spingono la crescita del business.\n\n• Stabilire misure di performance e processi di governance per monitorare l'adozione, l'efficacia e l'impatto aziendale.\n\nPiù di te\n\n• Laurea in Business, Marketing, Ingegneria, o una disciplina relativa; un MBA o qualifica equivalente è vantaggioso.\n\n• 7+ anni di esperienza nella gestione delle soluzioni, nel marketing delle soluzioni, nello sviluppo aziendale o nei ruoli di leadership correlati all'interno di MedTech o nell'industria dei dispositivi medici.\n\n• Il successo dimostrato nello sviluppo di proposizioni di valore incentrate sul cliente, framework di soluzione e strategie di go-to-market.\n\n• Esperienza di lavoro con complesse organizzazioni dei clienti e ambienti di account chiave globali.\n\n• Forte capacità commerciali, strategiche e analitiche, con la capacità di tradurre le esigenze dei clienti in opportunità di business.\n\n• Prove capacità di influenzare e collaborare attraverso funzioni, regioni e culture all'interno di un'organizzazione di matrice.\n\n• Fluente in inglese, con competenze linguistiche aggiuntive considerate un vantaggio.\n\nMaggiori informazioni su ciò che offriamo\n\nCome uno dei principali fornitori di servizi per l’udito con sede in Svizzera, ci impegniamo a costruire una cultura inclusiva. Vogliamo creare un ambiente in cui è possibile bilanciare una carriera di successo con i vostri impegni e interessi al di fuori del lavoro, attraverso il nostro modello di lavoro ibrido flessibile. Offriamo una vasta gamma di opportunità di formazione sia per il vostro sviluppo professionale che personale, e ci sono eccezionali opportunità di crescita con i piani di sviluppo individuali.\n\n<div dir=\"auto\" style=\" larghezza:calc(100% - 16px)",
-        "en": "As Director, Global Key Account Solutions, you will play a pivotal role in shaping how Sonova partners with some of its most important global customers. Working at the intersection of Marketing, Commercial, Product Management, and Innovation, you will translate portfolio strategy and customer insights into scalable, customer-centric solutions that create value for key accounts around the world.\n\nIn return for your strategic mindset, commercial acumen, and ability to lead through influence, you will have the opportunity to drive global initiatives, collaborate with senior stakeholders across the business, and make a meaningful impact on how Sonova delivers innovative hearing care solutions to customers worldwide.\n\nMore about the role\n\n• Define and develop integrated solution concepts and value propositions that support Sonova’s global key account strategy.\n\n• Translate portfolio and product strategies into scalable customer solutions, roadmaps, and go-to-market approaches.\n\n• Lead the commercialization and rollout of key account solutions, ensuring successful execution across regions and markets.\n\n• Leverage customer insights, market trends, and competitive intelligence to identify opportunities and continuously enhance solution offerings.\n\n• Partner closely with Marketing, Product Management, R&D, Digital, Audiology, and Commercial teams to align strategy and execution.\n\n• Support Global and Regional Key Account teams with solution frameworks that address customer needs and drive business growth.\n\n• Establish performance measures and governance processes to monitor adoption, effectiveness, and business impact.\n\nMore about you\n\n• University degree in Business, Marketing, Engineering, or a related discipline; an MBA or equivalent qualification is advantageous.\n\n• 7+ years of experience in solution management, solution marketing, business development, or related leadership roles within MedTech or the medical device industry.\n\n• Demonstrated success in developing customer-centric value propositions, solution frameworks, and go-to-market strategies.\n\n• Experience working with complex customer organizations and global key account environments.\n\n• Strong commercial, strategic, and analytical capabilities, with the ability to translate customer needs into business opportunities.\n\n• Proven ability to influence and collaborate across functions, regions, and cultures within a matrix organization.\n\n• Fluent in English, with additional language skills considered an advantage.\n\nMore about what we offer\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we’re committed to building an inclusive culture. We want to create an environment where you can balance a successful career with your commitments and interests outside of work, through our flexible hybrid working model. We offer a wide range of training opportunities for both your professional and personal development, and there are exceptional growth opportunities with individual development plans.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-        "de": "Als Director, Global Key Account Solutions, werden Sie eine entscheidende Rolle dabei spielen, wie Sonova mit einigen seiner wichtigsten globalen Kunden zusammenarbeitet. An der Schnittstelle von Marketing, Commercial, Produktmanagement und Innovation übersetzen Sie Portfoliostrategie und Kundeninformationen in skalierbare, kundenorientierte Lösungen, die Wert für Key Accounts auf der ganzen Welt schaffen.\n\nAls Gegenleistung für Ihre strategische Denkweise, Ihren kommerziellen Scharfsinn und Ihre Fähigkeit, Einfluss zu nehmen, haben Sie die Möglichkeit, globale Initiativen voranzutreiben, mit hochrangigen Stakeholdern im gesamten Unternehmen zusammenzuarbeiten und einen bedeutenden Einfluss darauf zu haben, wie Sonova seinen Kunden weltweit innovative Hörgerätelösungen bietet.\n\nMehr über die Rolle\n\n• Definieren und entwickeln Sie integrierte Lösungskonzepte und Value Propositions, die die globale Key Account Strategie von Sonova unterstützen.\n\n• Übersetzen Sie Portfolio- und Produktstrategien in skalierbare Kundenlösungen, Roadmaps und Go-to-Market-Ansätze.\n\n• Führen Sie die Kommerzialisierung und Einführung von Key-Account-Lösungen an und gewährleisten Sie eine erfolgreiche Ausführung in allen Regionen und Märkten.\n\n• Nutzen Sie Customer Insights, Markttrends und Competitive Intelligence, um Chancen zu erkennen und das Lösungsangebot kontinuierlich zu verbessern.\n\n• Enge Zusammenarbeit mit Marketing-, Produktmanagement-, R&D-, Digital-, Audiologie- und kaufmännischen Teams zur Ausrichtung von Strategie und Umsetzung.\n\n• Unterstützen Sie globale und regionale Key Account-Teams mit Lösungs-Frameworks, die den Kundenbedürfnissen gerecht werden und das Geschäftswachstum vorantreiben.\n\n• Festlegung von Performance-Maßnahmen und Governance-Prozessen zur Überwachung von Adoption, Effektivität und Geschäftsauswirkungen.\n\nMehr über dich\n\n• Universitätsabschluss in Business, Marketing, Engineering oder einer verwandten Disziplin; ein MBA oder eine gleichwertige Qualifikation ist vorteilhaft.\n\n• 7+ Jahre Erfahrung in den Bereichen Lösungsmanagement, Lösungsmarketing, Geschäftsentwicklung oder verwandte Führungspositionen innerhalb von MedTech oder der Medizinprodukteindustrie.\n\n• Nachgewiesener Erfolg bei der Entwicklung kundenorientierter Wertversprechen, Lösungsrahmen und Markteinführungsstrategien.\n\n• Erfahrung in der Arbeit mit komplexen Kundenorganisationen und globalen Key Account-Umgebungen.\n\n• Starke kommerzielle, strategische und analytische Fähigkeiten mit der Fähigkeit, Kundenbedürfnisse in Geschäftsmöglichkeiten zu übersetzen.\n\n• Bewährte Fähigkeit, Funktionen, Regionen und Kulturen innerhalb einer Matrixorganisation zu beeinflussen und zusammenzuarbeiten.\n\n• fließend Englisch, mit zusätzlichen Sprachkenntnissen als Vorteil.\n\nMehr über das, was wir anbieten\n\nAls einer der weltweit führenden Hörgeräteanbieter mit Hauptsitz in der Schweiz setzen wir uns für den Aufbau einer inklusiven Kultur ein. Wir möchten ein Umfeld schaffen, in dem Sie eine erfolgreiche Karriere mit Ihren Verpflichtungen und Interessen außerhalb der Arbeit durch unser flexibles hybrides Arbeitsmodell in Einklang bringen können. Wir bieten eine breite Palette von Ausbildungsmöglichkeiten für Ihre berufliche und persönliche Entwicklung, und es gibt außergewöhnliche Wachstumsmöglichkeiten mit individuellen Entwicklungsplänen.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !wichtig;\"",
-        "fr": "En tant que Directeur, Global Key Account Solutions, vous jouerez un rôle central dans la façon dont Sonova s'associe avec certains de ses clients mondiaux les plus importants. En travaillant à l'intersection du marketing, du commerce, de la gestion des produits et de l'innovation, vous transformerez la stratégie de portefeuille et les perspectives client en solutions évolutives et centrées sur le client qui créent de la valeur pour les comptes clés partout dans le monde.\n\nEn échange de votre état d'esprit stratégique, de votre acuité commerciale et de votre capacité de diriger par l'influence, vous aurez l'occasion de piloter des initiatives mondiales, de collaborer avec des intervenants de haut niveau dans l'ensemble de l'entreprise et d'avoir un impact significatif sur la façon dont Sonova fournit des solutions de soins auditifs innovants aux clients du monde entier.\n\nEn savoir plus sur le rôle\n\n• Définir et développer des concepts de solutions intégrées et des propositions de valeur qui soutiennent la stratégie globale de compte clé de Sonova.\n\n• Traduire les stratégies de portefeuille et de produit en solutions client évolutives, en feuilles de route et en approches d'accès au marché.\n\n• Diriger la commercialisation et le déploiement de solutions de compte clés, en assurant une exécution réussie dans les régions et les marchés.\n\n• Tirer parti des points de vue des clients, des tendances du marché et de l'intelligence concurrentielle pour identifier les possibilités et améliorer continuellement les offres de solutions.\n\n• Partenaire en étroite collaboration avec des équipes de marketing, de gestion de produits, de R-D, de Digital, d'audiologie et de Commercial pour harmoniser la stratégie et l'exécution.\n\n• Soutenir les équipes de comptes clés mondiaux et régionaux avec des cadres de solutions qui répondent aux besoins des clients et stimulent la croissance des entreprises.\n\n• Établir des mesures du rendement et des processus de gouvernance pour surveiller l'adoption, l'efficacité et l'impact opérationnel.\n\nPlus sur vous\n\n• Diplôme universitaire en affaires, marketing, génie ou une discipline connexe; un MBA ou une qualification équivalente est avantageux.\n\n• 7+ ans d'expérience dans la gestion de solutions, le marketing de solutions, le développement d'entreprises ou des rôles de leadership connexes au sein de MedTech ou de l'industrie des appareils médicaux.\n\n• Le succès démontré dans l'élaboration de propositions de valeur centrées sur le client, de cadres de solutions et de stratégies de mise en marché.\n\n• Expérience de travail avec des organisations clientes complexes et des environnements de compte clés mondiaux.\n\n• Fortes capacités commerciales, stratégiques et analytiques, avec la capacité de traduire les besoins des clients en opportunités d'affaires.\n\n• Capacité éprouvée d'influencer et de collaborer entre les fonctions, les régions et les cultures au sein d'une organisation matricielle.\n\n• En anglais, avec des compétences linguistiques supplémentaires considérées comme un avantage.\n\nPlus sur ce que nous offrons\n\nEn tant que l'un des principaux fournisseurs de soins auditifs au monde ayant son siège en Suisse, nous sommes engagés à bâtir une culture inclusive. Nous voulons créer un environnement où vous pouvez équilibrer une carrière réussie avec vos engagements et vos intérêts en dehors du travail, grâce à notre modèle de travail hybride flexible. Nous offrons un large éventail de possibilités de formation pour votre développement professionnel et personnel, et il existe des possibilités de croissance exceptionnelles avec des plans de développement individuels.\n\n<div dir=\"auto\" style=\" largeur:calc(100% - 16px) !important;\""
-      },
-      "location": "Staefa, Switzerland",
-      "canton": "ZH",
-      "url": "https://jobs.sonova.com/job/Staefa-Solutions-Director-Global-Key-Accounts/1440132133/",
-      "source": "Sonova Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:01:57.253Z",
-      "addressLocality": "Staefa",
-      "addressRegion": "Zürich",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "MedTech / Hearing care (hearing aids, cochlear implants, consumer hearing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-22T00:00:00Z",
-      "postedDate": "2026-09-22T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.sonova.com/talentcommunity/apply/1440132133/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "solutions-director-global-key-accounts-sonova-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "solutions-director-global-key-accounts-sonova-ch"
-        ],
-        "de": [
-          "solutions-director-global-key-accounts-sonova-ch"
-        ],
-        "fr": [
-          "solutions-director-global-key-accounts-sonova-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:34:37.088Z",
-      "salaryMin": 101500,
-      "salaryMax": 152000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 152000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Staefa",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:01:57.253Z",
+      "validThrough": "2027-01-24T10:15:18.527Z",
       "validThroughSource": "last-observed-window"
     }
   ]
