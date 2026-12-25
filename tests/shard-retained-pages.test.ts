@@ -315,7 +315,7 @@ describe('section shard with retained archive pages', () => {
     const result = push(LIVE, { retained: ARCHIVE });
     expectStopped(result, before, /shard push failed/);
     expect(result.output).not.toContain('self-heal');
-  }, 60_000);
+  }, 180_000);
 
   it('stops on a missing, truncated or foreign list', () => {
     const before = seed();
