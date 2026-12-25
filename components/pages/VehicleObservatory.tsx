@@ -83,6 +83,17 @@ function FuelMix({
   metrics: VehicleMetrics;
   t: (key: string) => string;
 }) {
+  // The hybrid labels follow how the source file marks plug-ins, never the
+  // counts: a row that can hold plug-ins must say so.
+  const fuelLabel = (key: VehicleFuelKey) => {
+    const source = metrics.plugInSource ?? "none";
+    if (source === "none" && (key === "hybrid" || key === "plugInHybrid"))
+      return t("stats.vehicleFuel.anyHybrid");
+    if (source === "code" && key === "hybrid")
+      return t("stats.vehicleFuel.otherHybrid");
+    return t(`stats.vehicleFuel.${key}`);
+  };
+
   return (
     <div className="space-y-3">
       {metrics.fuelMix
@@ -91,7 +102,7 @@ function FuelMix({
           <div key={item.key}>
             <div className="mb-1 flex items-center justify-between gap-3 text-xs">
               <span className="font-semibold text-body">
-                {t(`stats.vehicleFuel.${item.key}`)}
+                {fuelLabel(item.key)}
               </span>
               <span className="tabular-nums text-muted">
                 {formatNumber(item.count, "it-IT")} · {formatShare(item.share)}
