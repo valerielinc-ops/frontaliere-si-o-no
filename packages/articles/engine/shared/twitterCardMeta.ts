@@ -5,6 +5,8 @@ export interface TwitterCardMetaOptions {
   description: string;
   image: string;
   locale: ArticleLocale;
+  /** Tetto ridotto quando la descrizione non va allungata (cronaca tragica). */
+  descriptionMaxChars?: number;
 }
 
 /**
@@ -17,7 +19,7 @@ export function buildTwitterCardMetaTags(opts: TwitterCardMetaOptions): string {
   const shell = getSiteShell();
   const description = shell.clampMetaDescription(
     opts.description,
-    shell.metaDescriptionMaxChars,
+    opts.descriptionMaxChars ?? shell.metaDescriptionMaxChars,
     opts.locale,
   );
   const image = /^https?:\/\//i.test(opts.image)
