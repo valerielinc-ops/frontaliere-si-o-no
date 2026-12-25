@@ -268,7 +268,8 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     } finally {
       vi.unstubAllGlobals();
     }
-  });
+    // First import of the checkout module: over 15s when CI runs hundreds of files at once.
+  }, 60_000);
 
   it('blocks a certain CV mismatch the fit check already recorded, before creating a payment checkout', async () => {
     useMismatchedCv();
