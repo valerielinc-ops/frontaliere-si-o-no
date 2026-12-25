@@ -828,6 +828,29 @@ export function listEligibleChCantons(
   return out;
 }
 
+/**
+ * Employer key of every snapshot row plus their distinct set, computed once per
+ * snapshot object. `buildCityWeeklyStats` runs ~840 times per build (29 archive
+ * weeks x 4 locales x 7 cities) and re-normalised every row of every older
+ * snapshot on each call: ~145 s per leg (run 51710809723). Snapshots are
+ * read-only once loaded, so identity is a safe cache key.
+ */
+interface SnapshotEmployerKeys {
+  readonly byRow: readonly string[];
+  readonly distinct: ReadonlySet<string>;
+}
+const snapshotEmployerKeysCache = new WeakMap<object, SnapshotEmployerKeys>();
+
+function snapshotEmployerKeys(rows: JobsSnapshot['jobs']): SnapshotEmployerKeys {
+  let keys = snapshotEmployerKeysCache.get(rows);
+  if (!keys) {
+    const byRow = rows.map((row) => normEmployerKey(row.employer || '', row.employerKey, row.companyLogoKey));
+    keys = { byRow, distinct: new Set(byRow.filter(Boolean)) };
+    snapshotEmployerKeysCache.set(rows, keys);
+  }
+  return keys;
+}
+
 /** Build a per-city aggregation from current jobs + optional previous snapshot. */
 export function buildCityWeeklyStats(opts: {
   city: WeeklyEmployersCity;
@@ -844,6 +867,11 @@ export function buildCityWeeklyStats(opts: {
    * when omitted.
    */
   partition?: WeeklyEmployersJobPartition;
+  /**
+   * Optional result of `uniqueActiveJobsForLocale(jobs, locale)`, shared by the
+   * callers that ask for every city of the same (jobs, locale).
+   */
+  activeLocaleJobs?: readonly WeeklyCountableJob[];
 }): CityWeeklyStats {
   const {
     city,
@@ -853,13 +881,14 @@ export function buildCityWeeklyStats(opts: {
     historicalSnapshots = [],
     limitCompanies = 20,
     partition,
+    activeLocaleJobs,
   } = opts;
 
   // Active jobs matching this city in this locale
   const partitionedCityJobs = partition?.byLocaleCity.get(locale)?.get(city);
   const cityJobs = partitionedCityJobs
     ? (partitionedCityJobs as readonly WeeklyCountableJob[])
-    : uniqueActiveJobsForLocale(jobs, locale).filter((job) => jobMatchesCity(job, city));
+    : (activeLocaleJobs ?? uniqueActiveJobsForLocale(jobs, locale)).filter((job) => jobMatchesCity(job, city));
 
   // Count per employer (active)
   const activeCounts = new Map<
@@ -886,7 +915,8 @@ export function buildCityWeeklyStats(opts: {
   // Previous-week count per employer
   const prevCounts = new Map<string, number>();
   if (previousSnapshot?.jobs) {
-    for (const row of previousSnapshot.jobs) {
+    const { byRow } = snapshotEmployerKeys(previousSnapshot.jobs);
+    for (const [index, row] of previousSnapshot.jobs.entries()) {
       // Use same city match semantics on snapshot row
       if (city !== 'ticino') {
         if (
@@ -897,26 +927,16 @@ export function buildCityWeeklyStats(opts: {
           continue;
         }
       }
-      const key = normEmployerKey(row.employer || '', row.employerKey, row.companyLogoKey);
+      const key = byRow[index];
       prevCounts.set(key, (prevCounts.get(key) || 0) + 1);
     }
   }
 
   // Historical employer set — any employer observed in prior snapshots (except the
   // most recent / previous one) — used for "first-time" detection.
-  const historicallyKnown = new Set<string>();
-  for (const snap of historicalSnapshots) {
-    for (const row of snap.jobs || []) {
-      const key = normEmployerKey(row.employer || '', row.employerKey, row.companyLogoKey);
-      if (key) historicallyKnown.add(key);
-    }
-  }
-  if (previousSnapshot?.jobs) {
-    for (const row of previousSnapshot.jobs) {
-      const key = normEmployerKey(row.employer || '', row.employerKey, row.companyLogoKey);
-      if (key) historicallyKnown.add(key);
-    }
-  }
+  const historicalKeySets = [...historicalSnapshots, previousSnapshot]
+    .flatMap((snap) => (snap?.jobs ? [snapshotEmployerKeys(snap.jobs).distinct] : []));
+  const historicallyKnown = (key: string): boolean => historicalKeySets.some((keys) => keys.has(key));
 
   const topCompanies = Array.from(activeCounts.entries())
     .map(([key, rec]) => {
@@ -936,7 +956,7 @@ export function buildCityWeeklyStats(opts: {
     .slice(0, limitCompanies);
 
   const newcomers = Array.from(activeCounts.entries())
-    .filter(([key]) => !historicallyKnown.has(key))
+    .filter(([key]) => !historicallyKnown(key))
     .map(([key, rec]) => ({
       employer: rec.employer,
       employerKey: rec.employerKey ?? key,
@@ -1272,10 +1292,10 @@ export function buildCompanyCityStats(opts: {
   // Previous snapshot count for this (company, city).
   let previousCount = 0;
   if (previousSnapshot?.jobs) {
-    for (const row of previousSnapshot.jobs) {
+    const { byRow } = snapshotEmployerKeys(previousSnapshot.jobs);
+    for (const [index, row] of previousSnapshot.jobs.entries()) {
       if (!row.employer) continue;
-      const rowKey = normEmployerKey(row.employer, row.employerKey, row.companyLogoKey);
-      if (rowKey !== employerKey) continue;
+      if (byRow[index] !== employerKey) continue;
       if (
         !String(row.city || '')
           .toLowerCase()
@@ -4524,6 +4544,7 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
       for (const locale of WEEKLY_EMPLOYERS_LOCALES) {
         // Same pre-pass as the current week: the archived week is a cohort too,
         // and its ranking is the one that week had (#7595).
+        const activeLocaleJobs = uniqueActiveJobsForLocale(virtualJobs, locale);
         const statsByCity = new Map<WeeklyEmployersCity, CityWeeklyStats>(
           WEEKLY_EMPLOYERS_CITIES.map((c) => [
             c,
@@ -4531,6 +4552,7 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
               city: c,
               locale,
               jobs: virtualJobs,
+              activeLocaleJobs,
               previousSnapshot: prevForArchive,
               historicalSnapshots: sortedDesc.slice(i + 2),
             }),

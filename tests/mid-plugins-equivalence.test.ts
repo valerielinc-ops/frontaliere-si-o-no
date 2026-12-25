@@ -152,6 +152,58 @@ describe('seo-hubs hasEmittedJobDetailPage: fast == legacy, memo only inside its
   });
 });
 
+describe('seo-hubs archive page counts: parallel stat == synchronous existsSync', () => {
+  it('same counts for every leg, one async stat per own page and no existsSync afterwards', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'jobdetail-prime-'));
+    const dist = path.join(root, 'dist');
+    const { writeAllKnownJobSlugs } = await import('../scripts/lib/all-known-job-slugs-store.mjs');
+    const registry: Record<string, Record<string, string>> = {};
+    const rand = rng(11);
+    for (let i = 0; i < 900; i++) {
+      const slug = `job-${i}`;
+      const paths: Record<string, string> = { it: `/cerca-lavoro-ticino/${slug}/` };
+      if (rand() < 0.7) paths.en = `/en/find-jobs-ticino/${slug}/`;
+      if (rand() < 0.1) paths.de = `/de/jobs-im-tessin/caf%C3%A9-${i}/`;
+      registry[slug] = paths;
+      for (const href of Object.values(paths)) {
+        if (rand() < 0.4) continue;
+        const dir = path.join(dist, decodeURIComponent(href));
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, 'index.html'), 'x');
+      }
+    }
+    writeAllKnownJobSlugs(registry, root);
+    try {
+      for (const buildLocale of [undefined, 'it', 'en']) {
+        if (buildLocale === undefined) delete process.env.BUILD_LOCALE; else process.env.BUILD_LOCALE = buildLocale;
+        const fast = await loadWithFlag('1', () => import('../build-plugins/seoHubsPlugin'));
+        const legacy = await loadWithFlag('0', () => import('../build-plugins/seoHubsPlugin'));
+        const expected = await legacy.countEmittedJobArchivePagesByLocale(fs, path, root, dist);
+        fast.beginJobDetailExistenceMemo();
+        const asked = vi.spyOn(fs, 'access');
+        const sync = vi.spyOn(fs, 'existsSync');
+        try {
+          expect(await fast.countEmittedJobArchivePagesByLocale(fs, path, root, dist), String(buildLocale)).toEqual(expected);
+          const own = buildLocale === 'en' ? /\/dist\/en\// : buildLocale === 'it' ? /\/dist\/cerca/ : /\/dist\//;
+          const statted = asked.mock.calls.map(([file]) => String(file));
+          expect(statted.length).toBeGreaterThan(500);
+          expect(new Set(statted).size).toBe(statted.length);
+          expect(statted.filter((file) => !own.test(file))).toEqual([]);
+          const plainSync = sync.mock.calls.map(([file]) => String(file)).filter((file) => /\/job-\d+\/index\.html$/.test(file));
+          expect(plainSync).toEqual([]);
+        } finally {
+          asked.mockRestore();
+          sync.mockRestore();
+          fast.endJobDetailExistenceMemo();
+        }
+      }
+    } finally {
+      delete process.env.BUILD_LOCALE;
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('dropUrlBlocksByLoc: fast normalisation + cached drop set == legacy', () => {
   it('drops exactly the same blocks for fuzzed loc shapes', async () => {
     const fast = await loadWithFlag('1', () => import('../build-plugins/relatedSearchClustersPlugin'));

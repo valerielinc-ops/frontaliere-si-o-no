@@ -102,7 +102,9 @@ describe('profileGcMinGrowthMb', () => {
 });
 
 describe('shouldForceGcAfterPlugin', () => {
-  const last = { heapUsed: 6400 * MB, rss: 8400 * MB };
+  // The heap before jobs-seo-pages: under 256 / 0.15 = 1,707 MB the fixed
+  // threshold decides. The larger heaps have their own cases below.
+  const last = { heapUsed: 900 * MB, rss: 1800 * MB };
 
   it('always collects without a threshold', () => {
     expect(shouldForceGcAfterPlugin(last, last, 0)).toBe(true);
@@ -123,6 +125,30 @@ describe('shouldForceGcAfterPlugin', () => {
 
   it('collects when RSS alone grew by the threshold (collected-but-unreturned pages)', () => {
     expect(shouldForceGcAfterPlugin({ heapUsed: last.heapUsed, rss: last.rss + 300 * MB }, last, 256)).toBe(true);
+  });
+
+  it('asks 15% of the heap, not the fixed threshold, on the heap left after jobs-seo-pages', () => {
+    const large = { heapUsed: 6400 * MB, rss: 8400 * MB };
+    const grown = (heap: number, rss: number) => ({ heapUsed: large.heapUsed + heap * MB, rss: large.rss + rss * MB });
+    // The fixed threshold alone would collect here.
+    expect(shouldForceGcAfterPlugin(grown(256, 0), large, 256)).toBe(false);
+    expect(shouldForceGcAfterPlugin(grown(0, 300), large, 256)).toBe(false);
+    expect(shouldForceGcAfterPlugin(grown(959, 959), large, 256)).toBe(false);
+    expect(shouldForceGcAfterPlugin(grown(960, 0), large, 256)).toBe(true);
+    expect(shouldForceGcAfterPlugin(grown(0, 960), large, 256)).toBe(true);
+  });
+
+  it('switches from the fixed threshold to the share at 1,707 MB of heap', () => {
+    const at = (heapMb: number, growthMb: number) => shouldForceGcAfterPlugin(
+      { heapUsed: (heapMb + growthMb) * MB, rss: 0 }, { heapUsed: heapMb * MB, rss: 0 }, 256);
+    expect(at(1700, 256)).toBe(true);
+    expect(at(1720, 256)).toBe(false);
+    expect(at(1720, 258)).toBe(true);
+  });
+
+  it('collects after the growth jobs-seo-pages leaves behind', () => {
+    const before = { heapUsed: 911 * MB, rss: 4082 * MB };
+    expect(shouldForceGcAfterPlugin({ heapUsed: 8178 * MB, rss: 8768 * MB }, before, 256)).toBe(true);
   });
 });
 

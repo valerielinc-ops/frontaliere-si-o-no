@@ -2532,7 +2532,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // inventory for that locale. The historical slug registry is monotonic and
  // locale routes can be absent from this dist, so reusing the Italian count
  // can advertise page-index tails a localized archive did not emit.
- const jobsTotalPagesByLocale = countEmittedJobArchivePagesByLocale(fs, np, rootDir, distDir);
+ const jobsTotalPagesByLocale = await countEmittedJobArchivePagesByLocale(fs, np, rootDir, distDir);
 
  /* ── BFS-depth closure (May 2026) — TI hub deep navigators ──
   *

@@ -109,6 +109,9 @@ const timings = new Map<string, number>();
  * accumula: alla somma di soglia la GC torna a girare. La prima GC (dopo il
  * bundle Rollup) gira sempre, perche' non c'e' ancora un valore di partenza.
  *
+ * Il limite effettivo e' il maggiore fra questa soglia e una quota dell'heap
+ * rimasto (`GC_MIN_GROWTH_HEAP_SHARE` piu' sotto).
+ *
  * `PROFILE_GC_MIN_GROWTH_MB` non impostato o 0 = comportamento precedente
  * (GC dopo ogni plugin). Letto a ogni chiamata, non al caricamento del
  * modulo, cosi' un test puo' impostarlo.
@@ -117,6 +120,16 @@ export function profileGcMinGrowthMb(env: NodeJS.ProcessEnv = process.env): numb
   const raw = Number(env.PROFILE_GC_MIN_GROWTH_MB);
   return Number.isFinite(raw) && raw > 0 ? raw : 0;
 }
+
+/**
+ * Quota dell'heap rimasto dopo l'ultima GC forzata che la crescita deve
+ * raggiungere, oltre alla soglia fissa. Serve perche' il costo cresce con
+ * l'heap vivo. Gamba en della run 51710809723: prima di jobs-seo-pages l'heap
+ * sta fra 386 e 954 MB (0,1-0,9 s a GC) e, sotto 256 / 0,15 = 1.707 MB, decide
+ * ancora la soglia fissa; dopo, restano 5,8-7,6 GB (3-4,5 s a GC) e il limite
+ * sale a 0,9-1,1 GB, con un RSS massimo misurato di 8,4 GB.
+ */
+const GC_MIN_GROWTH_HEAP_SHARE = 0.15;
 
 export type GcBaseline = { heapUsed: number; rss: number };
 
@@ -131,7 +144,7 @@ export function shouldForceGcAfterPlugin(
   thresholdMb: number,
 ): boolean {
   if (!(thresholdMb > 0) || last === null) return true;
-  const limit = thresholdMb * 1048576;
+  const limit = Math.max(thresholdMb * 1048576, last.heapUsed * GC_MIN_GROWTH_HEAP_SHARE);
   return before.heapUsed - last.heapUsed >= limit || before.rss - last.rss >= limit;
 }
 
