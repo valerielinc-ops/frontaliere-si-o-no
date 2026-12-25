@@ -10060,10 +10060,10 @@
       "id": "richemont-03b674406e67",
       "slug": "workshop-di-manager-ruota-jaeger-lecoultre-le-sentier",
       "slugByLocale": {
+        "fr": "manager-ateliers-rouage-jaeger-lecoultre-le-sentier",
         "it": "workshop-di-manager-ruota-jaeger-lecoultre-le-sentier",
         "en": "manager-workshops-wheel-jaeger-lecoultre-le-sentier",
-        "de": "managerworkshops-rad-jaeger-lecoultre-le-sentier",
-        "fr": "manager-ateliers-rouage-richemont-le-sentier"
+        "de": "managerworkshops-rad-jaeger-lecoultre-le-sentier"
       },
       "company": "Jaeger-LeCoultre",
       "companyKey": "richemont",
@@ -10106,21 +10106,6 @@
       "jobReqId": "jr136312",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "manager-ateliers-rouage-richemont-le-sentier"
-        ],
-        "en": [
-          "manager-ateliers-rouage-richemont-le-sentier"
-        ],
-        "de": [
-          "manager-ateliers-rouage-richemont-le-sentier"
-        ]
-      },
-      "previousSlugs": [
-        "manager-ateliers-rouage-richemont-le-sentier"
-      ],
-      "firstSeenAt": "2026-11-24T09:27:58.002Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -10138,7 +10123,25 @@
       "streetAddress": "Le Sentier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:09:55.459Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-24T09:27:58.002Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manager-ateliers-rouage-richemont-le-sentier"
+        ],
+        "en": [
+          "manager-ateliers-rouage-richemont-le-sentier"
+        ],
+        "de": [
+          "manager-ateliers-rouage-richemont-le-sentier"
+        ],
+        "fr": [
+          "manager-ateliers-rouage-richemont-le-sentier"
+        ]
+      },
+      "previousSlugs": [
+        "manager-ateliers-rouage-richemont-le-sentier"
+      ]
     },
     {
       "id": "richemont-2f69d7691445",

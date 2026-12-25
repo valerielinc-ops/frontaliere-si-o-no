@@ -360,10 +360,10 @@
       "id": "medimeo-de9c1885b085",
       "slug": "specialista-in-ginecologia-e-ostetricia-60-100-dall-ospedale-allo-studio-medimeo-ag-region-zurich",
       "slugByLocale": {
-        "it": "specialista-in-ginecologia-e-ostetricia-60-100-dall-ospedale-allo-studio-medimeo-ag-region-zurich",
-        "en": "specialist-gynecology-and-obstetrics-60-100-from-hospital-to-practice-medimeo-ag-region-zurich",
         "de": "facharztin-gynakologie-und-geburtshilfe-60-100-vom-spital-in-die-praxis-region-zurich",
-        "fr": "gynecologie-et-obstetrique-specialisees-60-a-100-de-l-hopital-a-la-pratique-medimeo-ag-region-zurich"
+        "it": "specialista-in-ginecologia-e-ostetricia-60-100-dall-ospedale-allo-studio-medimeo-ag-region-zurich",
+        "en": "specialist-gynecology-and-obstetrics-60-100-from-hospital-to-practice-medimeo-ag-zurich",
+        "fr": "gynecologie-et-obstetrique-specialisees-60-a-100-de-l-hopital-a-la-pratique-medimeo-ag-zurich"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -405,10 +405,6 @@
       "applyUrl": "https://medimeo.ch/job/fachaerztin-gynaekologie-und-geburtshilfe-60-100-vom-spital-in-die-praxis-3818/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "facharztin-gynakologie-e-geburtshilfe-60-100-vom-spital-in-la-praxis-medimeo-ag-zurich",
-        "facharztin-gynakologie-und-geburtshilfe-60-100-vom-spital-in-die-praxis-region-zurich"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "facharztin-gynakologie-und-geburtshilfe-60-100-vom-spital-in-die-praxis-region-zurich",
@@ -416,17 +412,24 @@
         ],
         "en": [
           "facharztin-gynakologie-e-geburtshilfe-60-100-vom-spital-in-la-praxis-medimeo-ag-zurich",
-          "facharztin-gynakologie-und-geburtshilfe-60-100-vom-spital-in-die-praxis-region-zurich"
-        ],
-        "de": [
-          "facharztin-gynakologie-e-geburtshilfe-60-100-vom-spital-in-la-praxis-medimeo-ag-zurich"
+          "facharztin-gynakologie-und-geburtshilfe-60-100-vom-spital-in-die-praxis-region-zurich",
+          "specialist-gynecology-and-obstetrics-60-100-from-hospital-to-practice-medimeo-ag-region-zurich"
         ],
         "fr": [
           "facharztin-gynakologie-e-geburtshilfe-60-100-vom-spital-in-la-praxis-medimeo-ag-zurich",
-          "facharztin-gynakologie-und-geburtshilfe-60-100-vom-spital-in-die-praxis-region-zurich"
+          "facharztin-gynakologie-und-geburtshilfe-60-100-vom-spital-in-die-praxis-region-zurich",
+          "gynecologie-et-obstetrique-specialisees-60-a-100-de-l-hopital-a-la-pratique-medimeo-ag-region-zurich"
+        ],
+        "de": [
+          "facharztin-gynakologie-e-geburtshilfe-60-100-vom-spital-in-la-praxis-medimeo-ag-zurich"
         ]
       },
-      "firstSeenAt": "2026-11-24T09:24:31.698Z",
+      "previousSlugs": [
+        "facharztin-gynakologie-e-geburtshilfe-60-100-vom-spital-in-la-praxis-medimeo-ag-zurich",
+        "facharztin-gynakologie-und-geburtshilfe-60-100-vom-spital-in-die-praxis-region-zurich",
+        "specialist-gynecology-and-obstetrics-60-100-from-hospital-to-practice-medimeo-ag-region-zurich",
+        "gynecologie-et-obstetrique-specialisees-60-a-100-de-l-hopital-a-la-pratique-medimeo-ag-region-zurich"
+      ],
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -444,7 +447,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T09:50:55.897Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-24T09:24:31.698Z"
     },
     {
       "id": "medimeo-55c574510141",
@@ -1831,9 +1835,9 @@
       "id": "medimeo-85e9e165ce63",
       "slug": "medico-familiare-moderno-centro-di-assistenza-primaria-regionale-vicino-al-confine-con-la-germania-medimeo-ag-winterthur",
       "slugByLocale": {
-        "it": "medico-familiare-moderno-centro-di-assistenza-primaria-regionale-vicino-al-confine-con-la-germania-medimeo-ag-winterthur",
-        "en": "family-doctor-modern-regional-primary-care-centre-close-to-the-border-with-germany-medimeo-ag-winterthur-schaffhausen",
         "de": "hausarztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznahe-zu",
+        "it": "medico-familiare-moderno-centro-di-assistenza-primaria-regionale-vicino-al-confine-con-la-germania-medimeo-ag-winterthur",
+        "en": "family-doctor-modern-regional-primary-care-centre-close-to-the-border-with-germany-medimeo-ag-winterthur",
         "fr": "medecin-de-famille-moderne-centre-regional-de-soins-primaires-a-proximite-de-la-frontiere-avec-l-allemagne-medimeo-ag"
       },
       "company": "Medimeo AG",
@@ -1876,21 +1880,6 @@
       "applyUrl": "https://medimeo.ch/job/hausaerztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznaehe-zu-deutschland-3849/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "hausarztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznahe-zu"
-        ],
-        "en": [
-          "hausarztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznahe-zu"
-        ],
-        "fr": [
-          "hausarztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznahe-zu"
-        ]
-      },
-      "previousSlugs": [
-        "hausarztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznahe-zu"
-      ],
-      "firstSeenAt": "2026-11-27T21:20:16.102Z",
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -1908,7 +1897,24 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T09:50:55.886Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-27T21:20:16.102Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznahe-zu"
+        ],
+        "en": [
+          "hausarztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznahe-zu",
+          "family-doctor-modern-regional-primary-care-centre-close-to-the-border-with-germany-medimeo-ag-winterthur-schaffhausen"
+        ],
+        "fr": [
+          "hausarztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznahe-zu"
+        ]
+      },
+      "previousSlugs": [
+        "hausarztin-hausarzt-modernes-regionales-grundversorgungszentrum-in-grenznahe-zu",
+        "family-doctor-modern-regional-primary-care-centre-close-to-the-border-with-germany-medimeo-ag-winterthur-schaffhausen"
+      ]
     },
     {
       "id": "medimeo-d82e0b717076",
@@ -6873,9 +6879,9 @@
       "id": "medimeo-0b52116228b6",
       "slug": "medico-senior-ginecologia-e-ostetricia-il-tuo-percorso-verso-la-senologia-60-100-medimeo-ag-biel-solothurn-mittelland",
       "slugByLocale": {
+        "de": "oberarztin-oberarzt-gynakologie-und-geburtshilfe-ihr-weg-in-die-senologie-60-100-medimeo-ag-solothurn",
         "it": "medico-senior-ginecologia-e-ostetricia-il-tuo-percorso-verso-la-senologia-60-100-medimeo-ag-biel-solothurn-mittelland",
         "en": "senior-physician-gynecology-and-obstetrics-your-path-to-senology-60-100-medimeo-ag-biel-solothurn-mittelland",
-        "de": "oberarztin-oberarzt-gynakologie-und-geburtshilfe-ihr-weg-in-die-senologie-60-100-biel",
         "fr": "gynecologie-et-obstetrique-votre-chemin-vers-la-senologie-60-100-medimeo-ag-biel-solothurn-mittelland"
       },
       "company": "Medimeo AG",
@@ -6918,10 +6924,6 @@
       "applyUrl": "https://medimeo.ch/job/oberaerztin-oberarzt-gynaekologie-und-geburtshilfe-ihr-weg-in-die-senologie-60-100-3899/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "oberarztin-oberarzt-gynakologie-e-geburtshilfe-ihr-weg-in-la-senologie-60-100-medimeo-ag-solothurn",
-        "oberarztin-oberarzt-gynakologie-und-geburtshilfe-ihr-weg-in-die-senologie-60-100-biel"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-gynakologie-und-geburtshilfe-ihr-weg-in-die-senologie-60-100-biel",
@@ -6931,15 +6933,19 @@
           "oberarztin-oberarzt-gynakologie-e-geburtshilfe-ihr-weg-in-la-senologie-60-100-medimeo-ag-solothurn",
           "oberarztin-oberarzt-gynakologie-und-geburtshilfe-ihr-weg-in-die-senologie-60-100-biel"
         ],
-        "de": [
-          "oberarztin-oberarzt-gynakologie-e-geburtshilfe-ihr-weg-in-la-senologie-60-100-medimeo-ag-solothurn"
-        ],
         "fr": [
+          "oberarztin-oberarzt-gynakologie-e-geburtshilfe-ihr-weg-in-la-senologie-60-100-medimeo-ag-solothurn",
+          "oberarztin-oberarzt-gynakologie-und-geburtshilfe-ihr-weg-in-die-senologie-60-100-biel"
+        ],
+        "de": [
           "oberarztin-oberarzt-gynakologie-e-geburtshilfe-ihr-weg-in-la-senologie-60-100-medimeo-ag-solothurn",
           "oberarztin-oberarzt-gynakologie-und-geburtshilfe-ihr-weg-in-die-senologie-60-100-biel"
         ]
       },
-      "firstSeenAt": "2026-12-24T21:19:26.903Z",
+      "previousSlugs": [
+        "oberarztin-oberarzt-gynakologie-e-geburtshilfe-ihr-weg-in-la-senologie-60-100-medimeo-ag-solothurn",
+        "oberarztin-oberarzt-gynakologie-und-geburtshilfe-ihr-weg-in-die-senologie-60-100-biel"
+      ],
       "salaryMin": 114000,
       "salaryMax": 161500,
       "salarySource": "estimated",
@@ -6957,7 +6963,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T09:50:55.847Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T21:19:26.903Z"
     },
     {
       "id": "medimeo-7d326ec0ff8e",
@@ -8933,9 +8940,9 @@
       "id": "medimeo-7f1b103274c9",
       "slug": "medico-specialista-in-oftalmologia-60-100-regione-rurale-di-basilea-medimeo-ag-basel",
       "slugByLocale": {
-        "it": "medico-specialista-in-oftalmologia-60-100-regione-rurale-di-basilea-medimeo-ag-basel",
-        "en": "specialist-in-ophthalmology-60-100-rural-region-in-basel-medimeo-ag-region-basel",
         "de": "facharztin-facharzt-fur-ophthalmologie-60-100-landliche-region-in-basel-region-basel",
+        "it": "medico-specialista-in-oftalmologia-60-100-regione-rurale-di-basilea-medimeo-ag-basel",
+        "en": "specialist-in-ophthalmology-60-100-rural-region-in-basel-medimeo-ag-basel",
         "fr": "specialiste-en-ophtalmologie-60-100-region-rurale-a-bale-medimeo-ag-region-basel"
       },
       "company": "Medimeo AG",
@@ -8978,10 +8985,6 @@
       "applyUrl": "https://medimeo.ch/job/fachaerztin-facharzt-fuer-ophthalmologie-60-100-laendliche-region-in-basel-3945/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "facharztin-facharzt-per-ophthalmologie-60-100-landliche-region-in-basel-medimeo-ag-basel",
-        "facharztin-facharzt-fur-ophthalmologie-60-100-landliche-region-in-basel-region-basel"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-fur-ophthalmologie-60-100-landliche-region-in-basel-region-basel",
@@ -8989,17 +8992,22 @@
         ],
         "en": [
           "facharztin-facharzt-per-ophthalmologie-60-100-landliche-region-in-basel-medimeo-ag-basel",
-          "facharztin-facharzt-fur-ophthalmologie-60-100-landliche-region-in-basel-region-basel"
-        ],
-        "de": [
-          "facharztin-facharzt-per-ophthalmologie-60-100-landliche-region-in-basel-medimeo-ag-basel"
+          "facharztin-facharzt-fur-ophthalmologie-60-100-landliche-region-in-basel-region-basel",
+          "specialist-in-ophthalmology-60-100-rural-region-in-basel-medimeo-ag-region-basel"
         ],
         "fr": [
           "facharztin-facharzt-per-ophthalmologie-60-100-landliche-region-in-basel-medimeo-ag-basel",
           "facharztin-facharzt-fur-ophthalmologie-60-100-landliche-region-in-basel-region-basel"
+        ],
+        "de": [
+          "facharztin-facharzt-per-ophthalmologie-60-100-landliche-region-in-basel-medimeo-ag-basel"
         ]
       },
-      "firstSeenAt": "2026-12-15T16:52:41.135Z",
+      "previousSlugs": [
+        "facharztin-facharzt-per-ophthalmologie-60-100-landliche-region-in-basel-medimeo-ag-basel",
+        "facharztin-facharzt-fur-ophthalmologie-60-100-landliche-region-in-basel-region-basel",
+        "specialist-in-ophthalmology-60-100-rural-region-in-basel-medimeo-ag-region-basel"
+      ],
       "salaryMin": 87500,
       "salaryMax": 124000,
       "salarySource": "estimated",
@@ -9017,7 +9025,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T09:50:55.832Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T16:52:41.135Z"
     },
     {
       "id": "medimeo-62fa742cf7f0",
@@ -11434,9 +11443,9 @@
       "id": "medimeo-0b18b83e4ae5",
       "slug": "medico-di-famiglia-medico-di-famiglia-part-time-50-medicina-generale-a-thurgau-vicino-al-lago-di-costanza-medimeo-ag",
       "slugByLocale": {
+        "de": "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-medimeo-ag-frauenfeld",
         "it": "medico-di-famiglia-medico-di-famiglia-part-time-50-medicina-generale-a-thurgau-vicino-al-lago-di-costanza-medimeo-ag",
         "en": "family-doctor-family-doctor-part-time-50-general-medicine-in-thurgau-near-lake-constance-medimeo-ag-region-frauenfeld",
-        "de": "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-region",
         "fr": "medecin-de-famille-medecin-de-famille-a-temps-partiel-50-medecine-generale-a-thurgau-pres-du-lac-de-constance-medimeo-ag"
       },
       "company": "Medimeo AG",
@@ -11479,10 +11488,6 @@
       "applyUrl": "https://medimeo.ch/job/hausaerztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-3982/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-medimeo-ag-frauenfeld",
-        "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-region"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-region",
@@ -11492,15 +11497,18 @@
           "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-region",
           "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-medimeo-ag-frauenfeld"
         ],
-        "de": [
-          "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-medimeo-ag-frauenfeld"
-        ],
         "fr": [
           "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-region",
           "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-medimeo-ag-frauenfeld"
+        ],
+        "de": [
+          "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-region"
         ]
       },
-      "firstSeenAt": "2026-12-24T21:19:26.868Z",
+      "previousSlugs": [
+        "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-medimeo-ag-frauenfeld",
+        "hausarztin-hausarzt-in-teilzeit-50-allgemeinmedizin-im-thurgau-nahe-bodensee-region"
+      ],
       "salaryMin": 40500,
       "salaryMax": 57300,
       "salarySource": "estimated",
@@ -11518,7 +11526,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:50:55.813Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T21:19:26.868Z"
     },
     {
       "id": "medimeo-338a6bfe7ef3",

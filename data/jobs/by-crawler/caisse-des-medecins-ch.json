@@ -88,10 +88,10 @@
     },
     {
       "id": "caisse-des-medecins-ch-3bc662d15643",
-      "slug": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins",
+      "slug": "servizio-di-assistenza-agente-scrivania-1-livello-m-f-100-cdd-10-mesi-caisse-des-medecins-thonex-ge",
       "slugByLocale": {
         "fr": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins",
-        "it": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins",
+        "it": "servizio-di-assistenza-agente-scrivania-1-livello-m-f-100-cdd-10-mesi-caisse-des-medecins-thonex-ge",
         "en": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins",
         "de": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins"
       },
@@ -155,7 +155,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:39:53.581Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:39:53.581Z"
+      "firstSeenAt": "2026-12-24T22:39:53.581Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins"
+        ]
+      }
     }
   ]
 }

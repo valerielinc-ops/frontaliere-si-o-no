@@ -1413,12 +1413,12 @@
         "de": "IKT-Unterstützer",
         "fr": "Soutien aux TIC"
       },
-      "slug": "ict-supporter-swisscom-geneva-geneve-drws3j",
+      "slug": "supporto-ict-swisscom-geneva-geneve",
       "slugByLocale": {
-        "it": "ict-supporter-swisscom-geneva-geneve-drws3j",
+        "it": "supporto-ict-swisscom-geneva-geneve",
         "en": "ict-supporter-swisscom-geneva-geneve-drws3j",
-        "de": "ict-supporter-swisscom-geneva-geneve-drws3j",
-        "fr": "ict-supporter-swisscom-geneva-geneve-drws3j"
+        "de": "ikt-unterstutzer-swisscom-geneva-geneve",
+        "fr": "soutien-aux-tic-swisscom-geneva-geneve"
       },
       "category": "tech",
       "datePosted": "2026-12-24",
@@ -1456,7 +1456,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:51:05.487Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:51:05.487Z"
+      "firstSeenAt": "2026-12-24T22:51:05.487Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-supporter-swisscom-geneva-geneve-drws3j"
+        ],
+        "de": [
+          "ict-supporter-swisscom-geneva-geneve-drws3j"
+        ],
+        "fr": [
+          "ict-supporter-swisscom-geneva-geneve-drws3j"
+        ]
+      }
     }
   ]
 }

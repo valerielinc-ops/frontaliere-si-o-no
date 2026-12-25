@@ -2574,12 +2574,12 @@
     },
     {
       "id": "kispi-sg-60ab6f81f00b",
-      "slug": "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen",
+      "slug": "assistente-al-centro-di-protezione-dei-minori-50-ostschweizer-kinderspital-st-gallen",
       "slugByLocale": {
         "de": "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen",
-        "it": "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen",
-        "en": "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen",
-        "fr": "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen"
+        "it": "assistente-al-centro-di-protezione-dei-minori-50-ostschweizer-kinderspital-st-gallen",
+        "en": "child-protection-center-assistant-50-ostschweizer-kinderspital-st-gallen",
+        "fr": "assistant-au-centre-de-protection-de-l-enfance-50-ostschweizer-kinderspital-st-gallen"
       },
       "company": "Ostschweizer Kinderspital",
       "companyKey": "kispi-sg",
@@ -2626,16 +2626,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen"
+          "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen",
+          "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen"
         ],
         "en": [
-          "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen"
+          "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen",
+          "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen"
         ],
         "fr": [
-          "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen"
+          "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen",
+          "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen"
+        ],
+        "de": [
+          "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen"
         ]
       },
       "previousSlugs": [
+        "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen",
         "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen"
       ],
       "salaryMin": 40500,

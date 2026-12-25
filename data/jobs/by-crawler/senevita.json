@@ -12568,11 +12568,11 @@
     },
     {
       "id": "senevita-282ebb62cda6",
-      "slug": "leitung-gastronomie-100-senevita-hagglingen",
+      "slug": "testa-di-gastronomia-100-senevita-hagglingen",
       "slugByLocale": {
         "de": "leitung-gastronomie-100-senevita-hagglingen",
-        "it": "leitung-gastronomie-100-senevita-hagglingen",
-        "en": "leitung-gastronomie-100-senevita-hagglingen",
+        "it": "testa-di-gastronomia-100-senevita-hagglingen",
+        "en": "head-of-gastronomy-100-senevita-hagglingen",
         "fr": "leitung-gastronomie-100-senevita-hagglingen"
       },
       "company": "Senevita",
@@ -12635,7 +12635,15 @@
       "streetAddress": "Hägglingen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:50:44.722Z"
+      "firstSeenAt": "2026-12-24T22:50:44.722Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-gastronomie-100-senevita-hagglingen"
+        ],
+        "en": [
+          "leitung-gastronomie-100-senevita-hagglingen"
+        ]
+      }
     },
     {
       "id": "senevita-9063a78c96ce",

@@ -4066,10 +4066,10 @@
       "id": "fachkraft-874c596cd0a3",
       "slug": "falegname-per-costruzioni-in-legno-e-finiture-interne-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
-        "it": "falegname-per-costruzioni-in-legno-e-finiture-interne-fachkraft-ch-gmbh-toggenburg",
-        "en": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-toggenburg-fachkraft-ch",
         "de": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-toggenburg-fachkraft-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-toggenburg-fachkraft-ch"
+        "it": "falegname-per-costruzioni-in-legno-e-finiture-interne-fachkraft-ch-gmbh-toggenburg",
+        "en": "carpenter-for-timber-construction-and-interior-finishing-fachkraft-ch-gmbh-toggenburg",
+        "fr": "charpentier-pour-la-construction-en-bois-et-la-finition-interieure-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -4117,13 +4117,15 @@
           "zimmermann-zimmerin-per-holzbau-e-innenausbau-fachkraft-ch-gmbh-toggenburg"
         ],
         "en": [
-          "zimmermann-zimmerin-per-holzbau-e-innenausbau-fachkraft-ch-gmbh-toggenburg"
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-fachkraft-ch-gmbh-toggenburg",
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-toggenburg-fachkraft-ch"
         ],
         "de": [
           "zimmermann-zimmerin-per-holzbau-e-innenausbau-fachkraft-ch-gmbh-toggenburg"
         ],
         "fr": [
-          "zimmermann-zimmerin-per-holzbau-e-innenausbau-fachkraft-ch-gmbh-toggenburg"
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-fachkraft-ch-gmbh-toggenburg",
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-toggenburg-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -4149,7 +4151,7 @@
       "validThrough": "2027-03-07T10:06:40.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.393Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-9697a768afab",
@@ -7740,11 +7742,11 @@
     },
     {
       "id": "fachkraft-361e105eb4be",
-      "slug": "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-67112e53ef",
+      "slug": "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
-        "it": "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-67112e53ef",
-        "en": "carpenter-permanent-position-with-an-exciting-future-outlook-fachkraft-ch-gmbh-toggenburg",
         "de": "zimmermann-zimmerin-festanstellung-mit-spannender-zukunftsaussicht-toggenburg-fachkraft-ch",
+        "it": "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg",
+        "en": "carpenter-permanent-position-with-an-exciting-future-outlook-fachkraft-ch-gmbh-toggenburg",
         "fr": "carpenter-poste-permanent-avec-une-perspective-d-avenir-enthousiasmante-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -7809,7 +7811,8 @@
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-zimmerin-festanstellung-mit-spannender-zukunftsaussicht-toggenburg-fachkraft-ch",
-          "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg"
+          "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg",
+          "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-67112e53ef"
         ],
         "en": [
           "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg",
@@ -7825,9 +7828,10 @@
       },
       "previousSlugs": [
         "zimmermann-zimmerin-festanstellung-mit-spannender-zukunftsaussicht-toggenburg-fachkraft-ch",
-        "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg"
+        "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg",
+        "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-67112e53ef"
       ],
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-9cc3c1c88130",
@@ -8204,9 +8208,9 @@
       "id": "fachkraft-dd6740dd51a1",
       "slug": "operaio-delle-costruzioni-stradali-con-possibilita-di-occupazione-permanente-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "strassenbauer-in-mit-chance-auf-festanstellung-toggenburg-fachkraft-ch",
         "it": "operaio-delle-costruzioni-stradali-con-possibilita-di-occupazione-permanente-fachkraft-ch-gmbh-toggenburg",
         "en": "road-construction-worker-with-a-chance-of-permanent-employment-fachkraft-ch-gmbh-toggenburg",
-        "de": "strassenbauer-in-mit-chance-auf-festanstellung-toggenburg-fachkraft-ch",
         "fr": "ouvrier-de-la-construction-routiere-avec-une-chance-d-emploi-permanent-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -8282,7 +8286,7 @@
       "previousSlugs": [
         "strassenbauer-in-mit-chance-auf-festanstellung-toggenburg-fachkraft-ch"
       ],
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-ad85bd3ec198",
@@ -8572,10 +8576,10 @@
       "id": "fachkraft-2a0208e6c38d",
       "slug": "lattaio-per-facciate-e-tetti-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
-        "it": "lattaio-per-facciate-e-tetti-fachkraft-ch-gmbh-toggenburg",
-        "en": "spengler-in-fur-fassaden-und-dacher-toggenburg-fachkraft-ch",
         "de": "spengler-in-fur-fassaden-und-dacher-toggenburg-fachkraft-ch",
-        "fr": "spengler-in-fur-fassaden-und-dacher-toggenburg-fachkraft-ch"
+        "it": "lattaio-per-facciate-e-tetti-fachkraft-ch-gmbh-toggenburg",
+        "en": "tinsmith-for-facades-and-roofs-fachkraft-ch-gmbh-toggenburg",
+        "fr": "ferronnier-pour-facades-et-toitures-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -8623,13 +8627,15 @@
           "spengler-in-per-fassaden-e-dacher-fachkraft-ch-gmbh-toggenburg"
         ],
         "en": [
-          "spengler-in-per-fassaden-e-dacher-fachkraft-ch-gmbh-toggenburg"
+          "spengler-in-per-fassaden-e-dacher-fachkraft-ch-gmbh-toggenburg",
+          "spengler-in-fur-fassaden-und-dacher-toggenburg-fachkraft-ch"
         ],
         "de": [
           "spengler-in-per-fassaden-e-dacher-fachkraft-ch-gmbh-toggenburg"
         ],
         "fr": [
-          "spengler-in-per-fassaden-e-dacher-fachkraft-ch-gmbh-toggenburg"
+          "spengler-in-per-fassaden-e-dacher-fachkraft-ch-gmbh-toggenburg",
+          "spengler-in-fur-fassaden-und-dacher-toggenburg-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -8655,7 +8661,7 @@
       "validThrough": "2027-03-09T10:06:40.768Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.383Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-0d62811aab4a",
@@ -25113,10 +25119,10 @@
       "id": "fachkraft-4900d6fe5647",
       "slug": "falegname-per-finiture-interne-e-facciate-in-legno-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
-        "it": "falegname-per-finiture-interne-e-facciate-in-legno-fachkraft-ch-gmbh-toggenburg",
-        "en": "schreiner-in-fur-innenausbau-und-holzfassaden-toggenburg-fachkraft-ch",
         "de": "schreiner-in-fur-innenausbau-und-holzfassaden-toggenburg-fachkraft-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-holzfassaden-toggenburg-fachkraft-ch"
+        "it": "falegname-per-finiture-interne-e-facciate-in-legno-fachkraft-ch-gmbh-toggenburg",
+        "en": "carpenter-for-interior-finishing-and-wooden-facades-fachkraft-ch-gmbh-toggenburg",
+        "fr": "charpentier-pour-la-finition-interieure-et-les-facades-en-bois-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -25164,13 +25170,15 @@
           "schreiner-in-per-innenausbau-e-holzfassaden-fachkraft-ch-gmbh-toggenburg"
         ],
         "en": [
-          "schreiner-in-per-innenausbau-e-holzfassaden-fachkraft-ch-gmbh-toggenburg"
+          "schreiner-in-per-innenausbau-e-holzfassaden-fachkraft-ch-gmbh-toggenburg",
+          "schreiner-in-fur-innenausbau-und-holzfassaden-toggenburg-fachkraft-ch"
         ],
         "de": [
           "schreiner-in-per-innenausbau-e-holzfassaden-fachkraft-ch-gmbh-toggenburg"
         ],
         "fr": [
-          "schreiner-in-per-innenausbau-e-holzfassaden-fachkraft-ch-gmbh-toggenburg"
+          "schreiner-in-per-innenausbau-e-holzfassaden-fachkraft-ch-gmbh-toggenburg",
+          "schreiner-in-fur-innenausbau-und-holzfassaden-toggenburg-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -25196,7 +25204,7 @@
       "validThrough": "2027-03-07T10:06:40.727Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.344Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-b768ddb621d3",
@@ -36868,12 +36876,12 @@
     },
     {
       "id": "fachkraft-ac4da7489d60",
-      "slug": "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-32a8434079",
+      "slug": "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-4d3291",
       "slugByLocale": {
-        "it": "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-32a8434079",
-        "en": "carpenter-permanent-position-with-an-exciting-future-outlook-fachkraft-ch-gmbh-toggenburg",
         "de": "schreiner-in-festanstellung-mit-spannender-zukunftsaussicht-toggenburg-fachkraft-ch",
-        "fr": "carpenter-poste-permanent-avec-une-perspective-d-avenir-enthousiasmante-fachkraft-ch-gmbh-toggenburg"
+        "it": "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-4d3291",
+        "en": "carpenter-permanent-position-with-an-exciting-future-outlook-fachkraft-ch-gmbh-toggenburg-4d3291",
+        "fr": "carpenter-poste-permanent-avec-une-perspective-d-avenir-enthousiasmante-fachkraft-ch-gmbh-toggenburg-4d3291"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -36937,25 +36945,20 @@
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-festanstellung-mit-spannender-zukunftsaussicht-toggenburg-fachkraft-ch",
-          "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg"
+          "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-32a8434079"
         ],
         "en": [
-          "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg",
           "schreiner-in-festanstellung-mit-spannender-zukunftsaussicht-toggenburg-fachkraft-ch"
         ],
         "fr": [
-          "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg",
           "schreiner-in-festanstellung-mit-spannender-zukunftsaussicht-toggenburg-fachkraft-ch"
-        ],
-        "de": [
-          "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg"
         ]
       },
       "previousSlugs": [
         "schreiner-in-festanstellung-mit-spannender-zukunftsaussicht-toggenburg-fachkraft-ch",
-        "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg"
+        "carpenter-posizione-permanente-con-prospettive-future-entusiasmanti-fachkraft-ch-gmbh-toggenburg-32a8434079"
       ],
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-5048590811f9",
@@ -44595,9 +44598,9 @@
       "id": "fachkraft-bb1ef0d33bd9",
       "slug": "meccanico-di-produzione-per-tornatura-cnc-fachkraft-ch-gmbh-sarganserland",
       "slugByLocale": {
+        "de": "produktionsmechaniker-in-fur-cnc-drehen-sarganserland-fachkraft-ch",
         "it": "meccanico-di-produzione-per-tornatura-cnc-fachkraft-ch-gmbh-sarganserland",
         "en": "production-mechanic-for-cnc-turning-fachkraft-ch-gmbh-sarganserland",
-        "de": "produktionsmechaniker-in-fur-cnc-drehen-sarganserland-fachkraft-ch",
         "fr": "mecanicien-de-production-pour-le-tournage-cnc-fachkraft-ch-gmbh-sarganserland"
       },
       "company": "fachkraft.ch GmbH",
@@ -44649,12 +44652,12 @@
           "produktionsmechaniker-in-per-cnc-drehen-fachkraft-ch-gmbh-sarganserland",
           "produktionsmechaniker-in-fur-cnc-drehen-sarganserland-fachkraft-ch"
         ],
-        "de": [
-          "produktionsmechaniker-in-per-cnc-drehen-fachkraft-ch-gmbh-sarganserland"
-        ],
         "fr": [
           "produktionsmechaniker-in-per-cnc-drehen-fachkraft-ch-gmbh-sarganserland",
           "produktionsmechaniker-in-fur-cnc-drehen-sarganserland-fachkraft-ch"
+        ],
+        "de": [
+          "produktionsmechaniker-in-per-cnc-drehen-fachkraft-ch-gmbh-sarganserland"
         ]
       },
       "previousSlugs": [
@@ -44680,7 +44683,7 @@
       "validThrough": "2027-02-22T10:06:40.678Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.298Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-d530b70a7951",
@@ -48770,9 +48773,9 @@
       "id": "fachkraft-01d8f361251e",
       "slug": "meccanico-di-produzione-produzione-cnc-per-torni-cnc-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "produktionsmechaniker-in-cnc-fertigung-fur-cnc-drehmaschinen-toggenburg-fachkraft-ch",
         "it": "meccanico-di-produzione-produzione-cnc-per-torni-cnc-fachkraft-ch-gmbh-toggenburg",
         "en": "production-mechanic-cnc-manufacturing-for-cnc-lathes-fachkraft-ch-gmbh-toggenburg",
-        "de": "produktionsmechaniker-in-cnc-fertigung-fur-cnc-drehmaschinen-toggenburg-fachkraft-ch",
         "fr": "mecanicien-de-production-fabrication-cnc-pour-tours-cnc-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -48824,12 +48827,12 @@
           "produktionsmechaniker-in-cnc-fertigung-per-cnc-drehmaschinen-fachkraft-ch-gmbh-toggenburg",
           "produktionsmechaniker-in-cnc-fertigung-fur-cnc-drehmaschinen-toggenburg-fachkraft-ch"
         ],
-        "de": [
-          "produktionsmechaniker-in-cnc-fertigung-per-cnc-drehmaschinen-fachkraft-ch-gmbh-toggenburg"
-        ],
         "fr": [
           "produktionsmechaniker-in-cnc-fertigung-per-cnc-drehmaschinen-fachkraft-ch-gmbh-toggenburg",
           "produktionsmechaniker-in-cnc-fertigung-fur-cnc-drehmaschinen-toggenburg-fachkraft-ch"
+        ],
+        "de": [
+          "produktionsmechaniker-in-cnc-fertigung-per-cnc-drehmaschinen-fachkraft-ch-gmbh-toggenburg"
         ]
       },
       "previousSlugs": [
@@ -48855,7 +48858,7 @@
       "validThrough": "2027-02-02T10:06:40.665Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.288Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-dbd6d6302cd1",
@@ -59385,9 +59388,9 @@
       "id": "fachkraft-5d8cfacb3632",
       "slug": "tornatura-polimeccanica-configurazione-operazione-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "polymechaniker-in-drehen-einrichten-bedienen-toggenburg-fachkraft-ch",
         "it": "tornatura-polimeccanica-configurazione-operazione-fachkraft-ch-gmbh-toggenburg",
         "en": "polymechanic-turning-setup-operation-fachkraft-ch-gmbh-toggenburg",
-        "de": "polymechaniker-in-drehen-einrichten-bedienen-toggenburg-fachkraft-ch",
         "fr": "tournage-polymecanique-installation-operation-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -59463,7 +59466,7 @@
       "previousSlugs": [
         "polymechaniker-in-drehen-einrichten-bedienen-toggenburg-fachkraft-ch"
       ],
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-34c692f92723",
@@ -74094,9 +74097,9 @@
       "id": "fachkraft-3ccb385d956f",
       "slug": "polimeccanica-produzione-cnc-con-lavorazione-di-precisione-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "polymechaniker-in-cnc-fertigung-mit-prazisionsbearbeitung-toggenburg-fachkraft-ch",
         "it": "polimeccanica-produzione-cnc-con-lavorazione-di-precisione-fachkraft-ch-gmbh-toggenburg",
         "en": "polymechanic-cnc-manufacturing-with-precision-machining-fachkraft-ch-gmbh-toggenburg",
-        "de": "polymechaniker-in-cnc-fertigung-mit-prazisionsbearbeitung-toggenburg-fachkraft-ch",
         "fr": "polymecanique-fabrication-cnc-avec-usinage-de-precision-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -74172,7 +74175,7 @@
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-mit-prazisionsbearbeitung-toggenburg-fachkraft-ch"
       ],
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-294da5fb86d5",
@@ -74624,9 +74627,9 @@
       "id": "fachkraft-61223dd238de",
       "slug": "polimeccanica-produzione-cnc-con-tecnologia-moderna-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "polymechaniker-in-cnc-fertigung-mit-moderner-technologie-toggenburg-fachkraft-ch",
         "it": "polimeccanica-produzione-cnc-con-tecnologia-moderna-fachkraft-ch-gmbh-toggenburg",
         "en": "polymechanic-cnc-manufacturing-with-modern-technology-fachkraft-ch-gmbh-toggenburg",
-        "de": "polymechaniker-in-cnc-fertigung-mit-moderner-technologie-toggenburg-fachkraft-ch",
         "fr": "polymecanique-fabrication-cnc-avec-technologie-moderne-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -74702,7 +74705,7 @@
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-mit-moderner-technologie-toggenburg-fachkraft-ch"
       ],
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-e7e440bffb4a",
@@ -76306,10 +76309,10 @@
       "id": "fachkraft-d9143fd7cabb",
       "slug": "polimeccanica-produzione-cnc-con-controller-fanuc-o-siemens-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
-        "it": "polimeccanica-produzione-cnc-con-controller-fanuc-o-siemens-fachkraft-ch-gmbh-toggenburg",
-        "en": "polymechaniker-in-cnc-fertigung-mit-fanuc-oder-siemens-steuerungen-toggenburg-fachkraft-ch",
         "de": "polymechaniker-in-cnc-fertigung-mit-fanuc-oder-siemens-steuerungen-toggenburg-fachkraft-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-mit-fanuc-oder-siemens-steuerungen-toggenburg-fachkraft-ch"
+        "it": "polimeccanica-produzione-cnc-con-controller-fanuc-o-siemens-fachkraft-ch-gmbh-toggenburg",
+        "en": "polymechanic-cnc-manufacturing-with-fanuc-or-siemens-controllers-fachkraft-ch-gmbh-toggenburg",
+        "fr": "polymecanique-fabrication-cnc-avec-controleurs-fanuc-ou-siemens-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -76357,13 +76360,15 @@
           "polymechaniker-in-cnc-fertigung-con-fanuc-o-siemens-steuerungen-fachkraft-ch-gmbh-toggenburg"
         ],
         "en": [
-          "polymechaniker-in-cnc-fertigung-con-fanuc-o-siemens-steuerungen-fachkraft-ch-gmbh-toggenburg"
+          "polymechaniker-in-cnc-fertigung-con-fanuc-o-siemens-steuerungen-fachkraft-ch-gmbh-toggenburg",
+          "polymechaniker-in-cnc-fertigung-mit-fanuc-oder-siemens-steuerungen-toggenburg-fachkraft-ch"
         ],
         "de": [
           "polymechaniker-in-cnc-fertigung-con-fanuc-o-siemens-steuerungen-fachkraft-ch-gmbh-toggenburg"
         ],
         "fr": [
-          "polymechaniker-in-cnc-fertigung-con-fanuc-o-siemens-steuerungen-fachkraft-ch-gmbh-toggenburg"
+          "polymechaniker-in-cnc-fertigung-con-fanuc-o-siemens-steuerungen-fachkraft-ch-gmbh-toggenburg",
+          "polymechaniker-in-cnc-fertigung-mit-fanuc-oder-siemens-steuerungen-toggenburg-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -76389,7 +76394,7 @@
       "validThrough": "2027-01-27T10:06:40.590Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.218Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-56b087cf4367",
@@ -78604,9 +78609,9 @@
       "id": "fachkraft-03ba649659fe",
       "slug": "polimeccanica-produzione-cnc-in-operazione-a-turni-fachkraft-ch-gmbh-sarganserland",
       "slugByLocale": {
+        "de": "polymechaniker-in-cnc-fertigung-im-schichtbetrieb-sarganserland-fachkraft-ch",
         "it": "polimeccanica-produzione-cnc-in-operazione-a-turni-fachkraft-ch-gmbh-sarganserland",
         "en": "polymechanic-cnc-manufacturing-in-shift-operation-fachkraft-ch-gmbh-sarganserland",
-        "de": "polymechaniker-in-cnc-fertigung-im-schichtbetrieb-sarganserland-fachkraft-ch",
         "fr": "polymecanique-fabrication-cnc-en-operation-en-quart-de-travail-fachkraft-ch-gmbh-sarganserland"
       },
       "company": "fachkraft.ch GmbH",
@@ -78682,7 +78687,7 @@
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-im-schichtbetrieb-sarganserland-fachkraft-ch"
       ],
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-30a82bb73338",
@@ -84580,9 +84585,9 @@
       "id": "fachkraft-9628d0195a98",
       "slug": "polimeccanica-produzione-cnc-per-la-tornatura-fachkraft-ch-gmbh-sarganserland",
       "slugByLocale": {
+        "de": "polymechaniker-in-cnc-fertigung-fur-drehbearbeitung-sarganserland-fachkraft-ch",
         "it": "polimeccanica-produzione-cnc-per-la-tornatura-fachkraft-ch-gmbh-sarganserland",
         "en": "polymechanic-cnc-manufacturing-for-turning-fachkraft-ch-gmbh-sarganserland",
-        "de": "polymechaniker-in-cnc-fertigung-fur-drehbearbeitung-sarganserland-fachkraft-ch",
         "fr": "polymecanique-fabrication-cnc-pour-le-tournage-fachkraft-ch-gmbh-sarganserland"
       },
       "company": "fachkraft.ch GmbH",
@@ -84634,12 +84639,12 @@
           "polymechaniker-in-cnc-fertigung-per-drehbearbeitung-fachkraft-ch-gmbh-sarganserland",
           "polymechaniker-in-cnc-fertigung-fur-drehbearbeitung-sarganserland-fachkraft-ch"
         ],
-        "de": [
-          "polymechaniker-in-cnc-fertigung-per-drehbearbeitung-fachkraft-ch-gmbh-sarganserland"
-        ],
         "fr": [
           "polymechaniker-in-cnc-fertigung-per-drehbearbeitung-fachkraft-ch-gmbh-sarganserland",
           "polymechaniker-in-cnc-fertigung-fur-drehbearbeitung-sarganserland-fachkraft-ch"
+        ],
+        "de": [
+          "polymechaniker-in-cnc-fertigung-per-drehbearbeitung-fachkraft-ch-gmbh-sarganserland"
         ]
       },
       "previousSlugs": [
@@ -84665,7 +84670,7 @@
       "validThrough": "2027-02-22T10:06:40.569Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.198Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-f345ad7cc7b5",
@@ -85570,7 +85575,7 @@
       "slugByLocale": {
         "it": "polimeccanica-produzione-cnc-per-tornitura-cnc-fachkraft-ch-gmbh-andelfingen-zurich",
         "en": "polymechanic-cnc-manufacturing-for-cnc-turning-fachkraft-ch-gmbh-andelfingen-zurich",
-        "de": "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-andelfingen-zurich-fachkraft-ch",
+        "de": "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-fachkraft-ch-gmbh-andelfingen",
         "fr": "polymecanique-fabrication-cnc-pour-le-tournage-cnc-fachkraft-ch-gmbh-andelfingen-zurich"
       },
       "company": "fachkraft.ch GmbH",
@@ -85615,12 +85620,11 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=22273-STAZH",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-per-cnc-drehen-fachkraft-ch-gmbh-andelfingen",
-        "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-andelfingen-zurich-fachkraft-ch",
-        "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-fachkraft-ch-gmbh-andelfingen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "polymechaniker-in-cnc-fertigung-per-cnc-drehen-fachkraft-ch-gmbh-andelfingen",
+          "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-andelfingen-zurich-fachkraft-ch"
+        ],
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-andelfingen-zurich-fachkraft-ch",
           "polymechaniker-in-cnc-fertigung-per-cnc-drehen-fachkraft-ch-gmbh-andelfingen"
@@ -85629,15 +85633,15 @@
           "polymechaniker-in-cnc-fertigung-per-cnc-drehen-fachkraft-ch-gmbh-andelfingen",
           "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-andelfingen-zurich-fachkraft-ch"
         ],
-        "de": [
-          "polymechaniker-in-cnc-fertigung-per-cnc-drehen-fachkraft-ch-gmbh-andelfingen",
-          "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-fachkraft-ch-gmbh-andelfingen"
-        ],
         "fr": [
           "polymechaniker-in-cnc-fertigung-per-cnc-drehen-fachkraft-ch-gmbh-andelfingen",
           "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-andelfingen-zurich-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-per-cnc-drehen-fachkraft-ch-gmbh-andelfingen",
+        "polymechaniker-in-cnc-fertigung-fur-cnc-drehen-andelfingen-zurich-fachkraft-ch"
+      ],
       "firstSeenAt": "2026-12-24T10:43:16.865Z",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -93317,9 +93321,9 @@
       "id": "fachkraft-402973f59ebd",
       "slug": "elettricista-installatore-per-incarichi-di-assistenza-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "montage-elektriker-in-fur-serviceeinsatze-toggenburg-fachkraft-ch",
         "it": "elettricista-installatore-per-incarichi-di-assistenza-fachkraft-ch-gmbh-toggenburg",
         "en": "installation-electrician-for-service-assignments-fachkraft-ch-gmbh-toggenburg",
-        "de": "montage-elektriker-in-fur-serviceeinsatze-toggenburg-fachkraft-ch",
         "fr": "electricien-d-installation-pour-les-missions-de-service-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -93371,12 +93375,12 @@
           "montage-elektriker-in-per-serviceeinsatze-fachkraft-ch-gmbh-toggenburg",
           "montage-elektriker-in-fur-serviceeinsatze-toggenburg-fachkraft-ch"
         ],
-        "de": [
-          "montage-elektriker-in-per-serviceeinsatze-fachkraft-ch-gmbh-toggenburg"
-        ],
         "fr": [
           "montage-elektriker-in-per-serviceeinsatze-fachkraft-ch-gmbh-toggenburg",
           "montage-elektriker-in-fur-serviceeinsatze-toggenburg-fachkraft-ch"
+        ],
+        "de": [
+          "montage-elektriker-in-per-serviceeinsatze-fachkraft-ch-gmbh-toggenburg"
         ]
       },
       "previousSlugs": [
@@ -93402,7 +93406,7 @@
       "validThrough": "2027-03-01T10:06:40.545Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.177Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-d5f93fb36669",
@@ -107086,9 +107090,9 @@
       "id": "fachkraft-d532932ac12f",
       "slug": "metallamerico-per-la-pianificazione-della-produzione-e-l-elaborazione-degli-ordini-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "metallbauer-in-fur-produktionsplanung-und-auftragsbearbeitung-toggenburg-fachkraft-ch",
         "it": "metallamerico-per-la-pianificazione-della-produzione-e-l-elaborazione-degli-ordini-fachkraft-ch-gmbh-toggenburg",
         "en": "metalworker-for-production-planning-and-order-processing-fachkraft-ch-gmbh-toggenburg",
-        "de": "metallbauer-in-fur-produktionsplanung-und-auftragsbearbeitung-toggenburg-fachkraft-ch",
         "fr": "metallurgiste-pour-la-planification-de-la-production-et-le-traitement-des-commandes-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -107140,12 +107144,12 @@
           "metallbauer-in-per-produktionsplanung-e-auftragsbearbeitung-fachkraft-ch-gmbh-toggenburg",
           "metallbauer-in-fur-produktionsplanung-und-auftragsbearbeitung-toggenburg-fachkraft-ch"
         ],
-        "de": [
-          "metallbauer-in-per-produktionsplanung-e-auftragsbearbeitung-fachkraft-ch-gmbh-toggenburg"
-        ],
         "fr": [
           "metallbauer-in-per-produktionsplanung-e-auftragsbearbeitung-fachkraft-ch-gmbh-toggenburg",
           "metallbauer-in-fur-produktionsplanung-und-auftragsbearbeitung-toggenburg-fachkraft-ch"
+        ],
+        "de": [
+          "metallbauer-in-per-produktionsplanung-e-auftragsbearbeitung-fachkraft-ch-gmbh-toggenburg"
         ]
       },
       "previousSlugs": [
@@ -107171,7 +107175,7 @@
       "validThrough": "2027-02-01T10:06:40.511Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.144Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-2a2f963756b4",
@@ -108652,7 +108656,7 @@
       "slugByLocale": {
         "it": "metalmeccanista-per-incarichi-di-assemblaggio-e-assistenza-fachkraft-ch-gmbh-sursee-luzern",
         "en": "metalworker-for-assembly-and-service-assignments-fachkraft-ch-gmbh-sursee-luzern",
-        "de": "metallbauer-in-fur-montage-und-serviceeinsatze-sursee-luzern-fachkraft-ch",
+        "de": "metallbauer-in-fur-montage-und-serviceeinsatze-fachkraft-ch-gmbh-sursee",
         "fr": "metallurgiste-pour-les-missions-d-assemblage-et-de-service-fachkraft-ch-gmbh-sursee-luzern"
       },
       "company": "fachkraft.ch GmbH",
@@ -108697,12 +108701,11 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=46219-STALU",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "metallbauer-in-per-montage-e-serviceeinsatze-fachkraft-ch-gmbh-sursee",
-        "metallbauer-in-fur-montage-und-serviceeinsatze-sursee-luzern-fachkraft-ch",
-        "metallbauer-in-fur-montage-und-serviceeinsatze-fachkraft-ch-gmbh-sursee"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "metallbauer-in-per-montage-e-serviceeinsatze-fachkraft-ch-gmbh-sursee",
+          "metallbauer-in-fur-montage-und-serviceeinsatze-sursee-luzern-fachkraft-ch"
+        ],
         "it": [
           "metallbauer-in-fur-montage-und-serviceeinsatze-sursee-luzern-fachkraft-ch",
           "metallbauer-in-per-montage-e-serviceeinsatze-fachkraft-ch-gmbh-sursee"
@@ -108712,16 +108715,17 @@
           "metallbauer-in-fur-montage-und-serviceeinsatze-sursee-luzern-fachkraft-ch",
           "metallbauer-in-fur-montage-und-serviceeinsatze-fachkraft-ch-gmbh-sursee"
         ],
-        "de": [
-          "metallbauer-in-per-montage-e-serviceeinsatze-fachkraft-ch-gmbh-sursee",
-          "metallbauer-in-fur-montage-und-serviceeinsatze-fachkraft-ch-gmbh-sursee"
-        ],
         "fr": [
           "metallbauer-in-per-montage-e-serviceeinsatze-fachkraft-ch-gmbh-sursee",
           "metallbauer-in-fur-montage-und-serviceeinsatze-sursee-luzern-fachkraft-ch",
           "metallbauer-in-fur-montage-und-serviceeinsatze-fachkraft-ch-gmbh-sursee"
         ]
       },
+      "previousSlugs": [
+        "metallbauer-in-per-montage-e-serviceeinsatze-fachkraft-ch-gmbh-sursee",
+        "metallbauer-in-fur-montage-und-serviceeinsatze-sursee-luzern-fachkraft-ch",
+        "metallbauer-in-fur-montage-und-serviceeinsatze-fachkraft-ch-gmbh-sursee"
+      ],
       "firstSeenAt": "2026-12-24T10:43:16.773Z",
       "salaryMin": 72000,
       "salaryMax": 107500,
@@ -118306,10 +118310,10 @@
       "id": "fachkraft-4782516f5afe",
       "slug": "muratori-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
-        "it": "muratori-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-toggenburg",
-        "en": "maurer-in-fur-neu-und-umbauten-toggenburg-fachkraft-ch",
         "de": "maurer-in-fur-neu-und-umbauten-toggenburg-fachkraft-ch",
-        "fr": "maurer-in-fur-neu-und-umbauten-toggenburg-fachkraft-ch"
+        "it": "muratori-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-toggenburg",
+        "en": "mason-for-new-builds-and-renovations-fachkraft-ch-gmbh-toggenburg",
+        "fr": "macon-pour-les-constructions-neuves-et-les-renovations-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -118357,13 +118361,15 @@
           "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-toggenburg"
         ],
         "en": [
-          "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-toggenburg"
+          "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-toggenburg",
+          "maurer-in-fur-neu-und-umbauten-toggenburg-fachkraft-ch"
         ],
         "de": [
           "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-toggenburg"
         ],
         "fr": [
-          "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-toggenburg"
+          "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-toggenburg",
+          "maurer-in-fur-neu-und-umbauten-toggenburg-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -118389,7 +118395,7 @@
       "validThrough": "2027-03-01T10:06:40.480Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.117Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-29a8fb173b14",
@@ -119814,9 +119820,9 @@
       "id": "fachkraft-a0ccb4edca1f",
       "slug": "pittore-che-guida-i-cantieri-edili-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "maler-in-mit-fuhrung-von-baustellen-toggenburg-fachkraft-ch",
         "it": "pittore-che-guida-i-cantieri-edili-fachkraft-ch-gmbh-toggenburg",
         "en": "painter-leading-construction-sites-fachkraft-ch-gmbh-toggenburg",
-        "de": "maler-in-mit-fuhrung-von-baustellen-toggenburg-fachkraft-ch",
         "fr": "peintre-dirigeant-des-chantiers-de-construction-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -119892,7 +119898,7 @@
       "previousSlugs": [
         "maler-in-mit-fuhrung-von-baustellen-toggenburg-fachkraft-ch"
       ],
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-d4528a2af8de",
@@ -121700,9 +121706,9 @@
       "id": "fachkraft-00e324b066bb",
       "slug": "pittore-per-lavori-pittori-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "maler-in-fur-lackierarbeiten-toggenburg-fachkraft-ch",
         "it": "pittore-per-lavori-pittori-fachkraft-ch-gmbh-toggenburg",
         "en": "painter-for-painting-work-fachkraft-ch-gmbh-toggenburg",
-        "de": "maler-in-fur-lackierarbeiten-toggenburg-fachkraft-ch",
         "fr": "peintre-pour-uvres-de-peinture-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -121754,12 +121760,12 @@
           "maler-in-per-lackierarbeiten-fachkraft-ch-gmbh-toggenburg",
           "maler-in-fur-lackierarbeiten-toggenburg-fachkraft-ch"
         ],
-        "de": [
-          "maler-in-per-lackierarbeiten-fachkraft-ch-gmbh-toggenburg"
-        ],
         "fr": [
           "maler-in-per-lackierarbeiten-fachkraft-ch-gmbh-toggenburg",
           "maler-in-fur-lackierarbeiten-toggenburg-fachkraft-ch"
+        ],
+        "de": [
+          "maler-in-per-lackierarbeiten-fachkraft-ch-gmbh-toggenburg"
         ]
       },
       "previousSlugs": [
@@ -121785,7 +121791,7 @@
       "validThrough": "2027-02-25T10:06:40.472Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-24T23:27:47.110Z",
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-74df9ff0a96f",
@@ -121886,7 +121892,7 @@
       "slugByLocale": {
         "it": "pittore-per-lavori-interni-ed-esterni-fachkraft-ch-gmbh-bremgarten-aargau",
         "en": "painter-for-interior-and-exterior-work-fachkraft-ch-gmbh-bremgarten-aargau",
-        "de": "maler-in-fur-innen-und-aussenarbeiten-bremgarten-aargau-fachkraft-ch",
+        "de": "maler-in-fur-innen-und-aussenarbeiten-fachkraft-ch-gmbh-bremgarten",
         "fr": "peintre-pour-les-travaux-interieurs-et-exterieurs-fachkraft-ch-gmbh-bremgarten-aargau"
       },
       "company": "fachkraft.ch GmbH",
@@ -121931,12 +121937,11 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=22197-STAZH",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-bremgarten",
-        "maler-in-fur-innen-und-aussenarbeiten-bremgarten-aargau-fachkraft-ch",
-        "maler-in-fur-innen-und-aussenarbeiten-fachkraft-ch-gmbh-bremgarten"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-bremgarten",
+          "maler-in-fur-innen-und-aussenarbeiten-bremgarten-aargau-fachkraft-ch"
+        ],
         "it": [
           "maler-in-fur-innen-und-aussenarbeiten-bremgarten-aargau-fachkraft-ch",
           "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-bremgarten"
@@ -121945,15 +121950,15 @@
           "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-bremgarten",
           "maler-in-fur-innen-und-aussenarbeiten-bremgarten-aargau-fachkraft-ch"
         ],
-        "de": [
-          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-bremgarten",
-          "maler-in-fur-innen-und-aussenarbeiten-fachkraft-ch-gmbh-bremgarten"
-        ],
         "fr": [
           "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-bremgarten",
           "maler-in-fur-innen-und-aussenarbeiten-bremgarten-aargau-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-bremgarten",
+        "maler-in-fur-innen-und-aussenarbeiten-bremgarten-aargau-fachkraft-ch"
+      ],
       "firstSeenAt": "2026-12-24T10:43:16.720Z",
       "salaryMin": 62500,
       "salaryMax": 93500,
@@ -162111,11 +162116,11 @@
     },
     {
       "id": "fachkraft-167a4db19459",
-      "slug": "installatore-trice-elettrico-a-in-con-kundenkontakt-fachkraft-ch-gmbh-toggenburg",
+      "slug": "elettricista-con-contatto-con-il-cliente-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-con-kundenkontakt-fachkraft-ch-gmbh-toggenburg",
-        "en": "electrician-with-customer-contact-fachkraft-ch-gmbh-toggenburg",
         "de": "elektroinstallateur-in-mit-kundenkontakt-toggenburg-fachkraft-ch",
+        "it": "elettricista-con-contatto-con-il-cliente-fachkraft-ch-gmbh-toggenburg",
+        "en": "electrician-with-customer-contact-fachkraft-ch-gmbh-toggenburg",
         "fr": "electricien-avec-contact-client-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -162160,16 +162165,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-mit-kundenkontakt-toggenburg-fachkraft-ch"
+          "elektroinstallateur-in-mit-kundenkontakt-toggenburg-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-con-kundenkontakt-fachkraft-ch-gmbh-toggenburg"
         ],
         "en": [
-          "elektroinstallateur-in-mit-kundenkontakt-toggenburg-fachkraft-ch"
+          "elektroinstallateur-in-mit-kundenkontakt-toggenburg-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-con-kundenkontakt-fachkraft-ch-gmbh-toggenburg"
         ],
         "fr": [
-          "elektroinstallateur-in-mit-kundenkontakt-toggenburg-fachkraft-ch"
+          "elektroinstallateur-in-mit-kundenkontakt-toggenburg-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-con-kundenkontakt-fachkraft-ch-gmbh-toggenburg"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-in-con-kundenkontakt-fachkraft-ch-gmbh-toggenburg"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-con-kundenkontakt-fachkraft-ch-gmbh-toggenburg",
         "elektroinstallateur-in-mit-kundenkontakt-toggenburg-fachkraft-ch"
       ],
       "salaryMin": 65000,
@@ -171912,11 +171924,11 @@
     },
     {
       "id": "fachkraft-39d68cd6dccb",
-      "slug": "installatore-trice-elettrico-a-in-per-servicearbeiten-fachkraft-ch-gmbh-toggenburg",
+      "slug": "elettricista-per-lavori-di-assistenza-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-servicearbeiten-fachkraft-ch-gmbh-toggenburg",
-        "en": "electrician-for-service-work-fachkraft-ch-gmbh-toggenburg",
         "de": "elektroinstallateur-in-fur-servicearbeiten-toggenburg-fachkraft-ch",
+        "it": "elettricista-per-lavori-di-assistenza-fachkraft-ch-gmbh-toggenburg",
+        "en": "electrician-for-service-work-fachkraft-ch-gmbh-toggenburg",
         "fr": "electricien-pour-les-travaux-de-service-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -171961,16 +171973,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-servicearbeiten-toggenburg-fachkraft-ch"
+          "elektroinstallateur-in-fur-servicearbeiten-toggenburg-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-per-servicearbeiten-fachkraft-ch-gmbh-toggenburg"
         ],
         "en": [
-          "elektroinstallateur-in-fur-servicearbeiten-toggenburg-fachkraft-ch"
+          "elektroinstallateur-in-fur-servicearbeiten-toggenburg-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-per-servicearbeiten-fachkraft-ch-gmbh-toggenburg"
         ],
         "fr": [
-          "elektroinstallateur-in-fur-servicearbeiten-toggenburg-fachkraft-ch"
+          "elektroinstallateur-in-fur-servicearbeiten-toggenburg-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-per-servicearbeiten-fachkraft-ch-gmbh-toggenburg"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-in-per-servicearbeiten-fachkraft-ch-gmbh-toggenburg"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-per-servicearbeiten-fachkraft-ch-gmbh-toggenburg",
         "elektroinstallateur-in-fur-servicearbeiten-toggenburg-fachkraft-ch"
       ],
       "salaryMin": 65000,
@@ -173360,11 +173379,11 @@
     },
     {
       "id": "fachkraft-f977228e8075",
-      "slug": "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-toggenburg",
+      "slug": "elettricista-per-assistenza-e-manutenzione-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-toggenburg",
-        "en": "electrician-for-service-and-maintenance-fachkraft-ch-gmbh-toggenburg",
         "de": "elektroinstallateur-in-fur-service-und-wartung-toggenburg-fachkraft-ch",
+        "it": "elettricista-per-assistenza-e-manutenzione-fachkraft-ch-gmbh-toggenburg",
+        "en": "electrician-for-service-and-maintenance-fachkraft-ch-gmbh-toggenburg",
         "fr": "electricien-pour-la-maintenance-et-la-maintenance-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -173409,16 +173428,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-service-und-wartung-toggenburg-fachkraft-ch"
+          "elektroinstallateur-in-fur-service-und-wartung-toggenburg-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-toggenburg"
         ],
         "en": [
-          "elektroinstallateur-in-fur-service-und-wartung-toggenburg-fachkraft-ch"
+          "elektroinstallateur-in-fur-service-und-wartung-toggenburg-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-toggenburg"
         ],
         "fr": [
-          "elektroinstallateur-in-fur-service-und-wartung-toggenburg-fachkraft-ch"
+          "elektroinstallateur-in-fur-service-und-wartung-toggenburg-fachkraft-ch",
+          "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-toggenburg"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-toggenburg"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-per-service-e-wartung-fachkraft-ch-gmbh-toggenburg",
         "elektroinstallateur-in-fur-service-und-wartung-toggenburg-fachkraft-ch"
       ],
       "salaryMin": 65000,
@@ -174815,9 +174841,9 @@
       "id": "fachkraft-aa400bf6c1e0",
       "slug": "installatore-trice-elettrico-a-in-per-service-e-kleinere-umbauten-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "elektroinstallateur-in-fur-service-und-kleinere-umbauten-toggenburg-fachkraft-ch",
         "it": "installatore-trice-elettrico-a-in-per-service-e-kleinere-umbauten-fachkraft-ch-gmbh-toggenburg",
         "en": "electrician-for-service-and-minor-modifications-fachkraft-ch-gmbh-toggenburg",
-        "de": "elektroinstallateur-in-fur-service-und-kleinere-umbauten-toggenburg-fachkraft-ch",
         "fr": "electricien-pour-service-et-modifications-mineures-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -199061,9 +199087,9 @@
       "id": "fachkraft-8add8b8109aa",
       "slug": "tecnico-di-automazione-con-responsabilita-nell-ingegneria-degli-impianti-fachkraft-ch-gmbh-toggenburg",
       "slugByLocale": {
+        "de": "automatiker-in-mit-verantwortung-im-anlagenbau-toggenburg-fachkraft-ch",
         "it": "tecnico-di-automazione-con-responsabilita-nell-ingegneria-degli-impianti-fachkraft-ch-gmbh-toggenburg",
         "en": "automation-technician-with-responsibility-in-plant-engineering-fachkraft-ch-gmbh-toggenburg",
-        "de": "automatiker-in-mit-verantwortung-im-anlagenbau-toggenburg-fachkraft-ch",
         "fr": "technicien-en-automatisation-responsable-de-l-ingenierie-des-installations-fachkraft-ch-gmbh-toggenburg"
       },
       "company": "fachkraft.ch GmbH",
@@ -199139,7 +199165,7 @@
       "previousSlugs": [
         "automatiker-in-mit-verantwortung-im-anlagenbau-toggenburg-fachkraft-ch"
       ],
-      "translationHoldReleasedAt": "2026-12-25T10:07:46.729Z"
+      "translationHoldReleasedAt": "2026-12-25T10:26:16.736Z"
     },
     {
       "id": "fachkraft-b72808aa1d27",
@@ -231541,7 +231567,7 @@
       "slugByLocale": {
         "it": "falegname-per-assemblaggio-e-finitura-interna-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden",
         "en": "carpenter-for-assembly-and-interior-finishing-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden",
-        "de": "schreiner-in-fur-montage-und-innenausbau-appenzell-appenzell-innerrhoden-fachkraft-ch",
+        "de": "schreiner-in-fur-montage-und-innenausbau-fachkraft-ch-gmbh-appenzell",
         "fr": "charpentier-pour-l-assemblage-et-la-finition-interieure-fachkraft-ch-gmbh-appenzell-appenzell-innerrhoden"
       },
       "company": "fachkraft.ch GmbH",
@@ -231586,12 +231612,11 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=38683-STWWI",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-appenzell",
-        "schreiner-in-fur-montage-und-innenausbau-appenzell-appenzell-innerrhoden-fachkraft-ch",
-        "schreiner-in-fur-montage-und-innenausbau-fachkraft-ch-gmbh-appenzell"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-appenzell",
+          "schreiner-in-fur-montage-und-innenausbau-appenzell-appenzell-innerrhoden-fachkraft-ch"
+        ],
         "it": [
           "schreiner-in-fur-montage-und-innenausbau-appenzell-appenzell-innerrhoden-fachkraft-ch",
           "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-appenzell"
@@ -231600,15 +231625,15 @@
           "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-appenzell",
           "schreiner-in-fur-montage-und-innenausbau-appenzell-appenzell-innerrhoden-fachkraft-ch"
         ],
-        "de": [
-          "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-appenzell",
-          "schreiner-in-fur-montage-und-innenausbau-fachkraft-ch-gmbh-appenzell"
-        ],
         "fr": [
           "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-appenzell",
           "schreiner-in-fur-montage-und-innenausbau-appenzell-appenzell-innerrhoden-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-appenzell",
+        "schreiner-in-fur-montage-und-innenausbau-appenzell-appenzell-innerrhoden-fachkraft-ch"
+      ],
       "firstSeenAt": "2026-12-24T10:43:16.254Z",
       "salaryMin": 67000,
       "salaryMax": 100500,
@@ -232542,7 +232567,7 @@
       "slugByLocale": {
         "it": "pittore-assistente-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-willisau-luzern",
         "en": "painter-assistant-for-new-constructions-and-renovations-fachkraft-ch-gmbh-willisau-luzern",
-        "de": "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-fachkraft-ch",
+        "de": "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-willisau",
         "fr": "peintre-assistant-pour-les-nouvelles-constructions-et-renovations-fachkraft-ch-gmbh-willisau-luzern"
       },
       "company": "fachkraft.ch GmbH",
@@ -232587,12 +232612,11 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=40646-STSSU",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-fachkraft-ch-gmbh-willisau",
-        "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-fachkraft-ch",
-        "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-willisau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-fachkraft-ch-gmbh-willisau",
+          "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-fachkraft-ch"
+        ],
         "it": [
           "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-fachkraft-ch",
           "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-fachkraft-ch-gmbh-willisau"
@@ -232601,15 +232625,15 @@
           "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-fachkraft-ch-gmbh-willisau",
           "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-fachkraft-ch"
         ],
-        "de": [
-          "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-fachkraft-ch-gmbh-willisau",
-          "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-willisau"
-        ],
         "fr": [
           "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-fachkraft-ch-gmbh-willisau",
           "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "maler-in-hilfsarbeiter-in-per-neu-e-umbauten-fachkraft-ch-gmbh-willisau",
+        "maler-in-hilfsarbeiter-in-fur-neu-und-umbauten-willisau-luzern-fachkraft-ch"
+      ],
       "firstSeenAt": "2026-12-24T10:43:16.250Z",
       "salaryMin": 72000,
       "salaryMax": 107500,
@@ -233453,7 +233477,7 @@
       "slugByLocale": {
         "it": "falegname-per-l-installazione-di-cucine-e-la-finitura-interna-fachkraft-ch-gmbh-dietikon-zurich",
         "en": "carpenter-for-kitchen-installation-and-interior-finishing-fachkraft-ch-gmbh-dietikon-zurich",
-        "de": "schreiner-in-fur-kuchenmontage-und-innenausbau-dietikon-zurich-fachkraft-ch",
+        "de": "schreiner-in-fur-kuchenmontage-und-innenausbau-fachkraft-ch-gmbh-dietikon",
         "fr": "charpentier-pour-l-installation-de-cuisine-et-la-finition-interieure-fachkraft-ch-gmbh-dietikon-zurich"
       },
       "company": "fachkraft.ch GmbH",
@@ -233498,12 +233522,11 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=38682-STWWI",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-in-per-kuchenmontage-e-innenausbau-fachkraft-ch-gmbh-dietikon",
-        "schreiner-in-fur-kuchenmontage-und-innenausbau-dietikon-zurich-fachkraft-ch",
-        "schreiner-in-fur-kuchenmontage-und-innenausbau-fachkraft-ch-gmbh-dietikon"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "schreiner-in-per-kuchenmontage-e-innenausbau-fachkraft-ch-gmbh-dietikon",
+          "schreiner-in-fur-kuchenmontage-und-innenausbau-dietikon-zurich-fachkraft-ch"
+        ],
         "it": [
           "schreiner-in-fur-kuchenmontage-und-innenausbau-dietikon-zurich-fachkraft-ch",
           "schreiner-in-per-kuchenmontage-e-innenausbau-fachkraft-ch-gmbh-dietikon"
@@ -233512,15 +233535,15 @@
           "schreiner-in-per-kuchenmontage-e-innenausbau-fachkraft-ch-gmbh-dietikon",
           "schreiner-in-fur-kuchenmontage-und-innenausbau-dietikon-zurich-fachkraft-ch"
         ],
-        "de": [
-          "schreiner-in-per-kuchenmontage-e-innenausbau-fachkraft-ch-gmbh-dietikon",
-          "schreiner-in-fur-kuchenmontage-und-innenausbau-fachkraft-ch-gmbh-dietikon"
-        ],
         "fr": [
           "schreiner-in-per-kuchenmontage-e-innenausbau-fachkraft-ch-gmbh-dietikon",
           "schreiner-in-fur-kuchenmontage-und-innenausbau-dietikon-zurich-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "schreiner-in-per-kuchenmontage-e-innenausbau-fachkraft-ch-gmbh-dietikon",
+        "schreiner-in-fur-kuchenmontage-und-innenausbau-dietikon-zurich-fachkraft-ch"
+      ],
       "firstSeenAt": "2026-12-24T10:43:16.247Z",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -244076,7 +244099,7 @@
       "slugByLocale": {
         "it": "falegname-assistente-per-l-installazione-delle-porte-fachkraft-ch-gmbh-zofingen-aargau",
         "en": "carpenter-assistant-for-door-installation-fachkraft-ch-gmbh-zofingen-aargau",
-        "de": "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-fachkraft-ch",
+        "de": "schreiner-in-hilfsarbeiter-in-fur-turmontage-fachkraft-ch-gmbh-zofingen",
         "fr": "menuisier-assistant-pour-l-installation-de-portes-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
@@ -244121,12 +244144,11 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=40632-STSSU",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-in-hilfsarbeiter-in-per-turmontage-fachkraft-ch-gmbh-zofingen",
-        "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-fachkraft-ch",
-        "schreiner-in-hilfsarbeiter-in-fur-turmontage-fachkraft-ch-gmbh-zofingen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "schreiner-in-hilfsarbeiter-in-per-turmontage-fachkraft-ch-gmbh-zofingen",
+          "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-fachkraft-ch"
+        ],
         "it": [
           "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-fachkraft-ch",
           "schreiner-in-hilfsarbeiter-in-per-turmontage-fachkraft-ch-gmbh-zofingen"
@@ -244135,15 +244157,15 @@
           "schreiner-in-hilfsarbeiter-in-per-turmontage-fachkraft-ch-gmbh-zofingen",
           "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-fachkraft-ch"
         ],
-        "de": [
-          "schreiner-in-hilfsarbeiter-in-per-turmontage-fachkraft-ch-gmbh-zofingen",
-          "schreiner-in-hilfsarbeiter-in-fur-turmontage-fachkraft-ch-gmbh-zofingen"
-        ],
         "fr": [
           "schreiner-in-hilfsarbeiter-in-per-turmontage-fachkraft-ch-gmbh-zofingen",
           "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "schreiner-in-hilfsarbeiter-in-per-turmontage-fachkraft-ch-gmbh-zofingen",
+        "schreiner-in-hilfsarbeiter-in-fur-turmontage-zofingen-aargau-fachkraft-ch"
+      ],
       "firstSeenAt": "2026-12-24T10:43:16.205Z",
       "salaryMin": 62500,
       "salaryMax": 93500,
@@ -250187,7 +250209,7 @@
       "slugByLocale": {
         "it": "pittore-per-opere-di-grande-qualita-sia-al-chiuso-che-all-esterno-fachkraft-ch-gmbh-kulm-aargau",
         "en": "painter-for-great-work-both-indoors-and-outdoors-fachkraft-ch-gmbh-kulm-aargau",
-        "de": "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch",
+        "de": "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-fachkraft-ch-gmbh-kulm",
         "fr": "peintre-pour-un-travail-remarquable-aussi-bien-en-interieur-qu-en-exterieur-fachkraft-ch-gmbh-kulm-aargau"
       },
       "company": "fachkraft.ch GmbH",
@@ -250230,12 +250252,11 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=44236-STAOF",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
-        "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch",
-        "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-fachkraft-ch-gmbh-kulm"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
+          "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch"
+        ],
         "it": [
           "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch",
           "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm"
@@ -250244,15 +250265,15 @@
           "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
           "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch"
         ],
-        "de": [
-          "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
-          "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-fachkraft-ch-gmbh-kulm"
-        ],
         "fr": [
           "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
           "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch"
         ]
       },
+      "previousSlugs": [
+        "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
+        "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch"
+      ],
       "firstSeenAt": "2026-12-24T10:43:16.179Z",
       "salaryMin": 62500,
       "salaryMax": 93500,

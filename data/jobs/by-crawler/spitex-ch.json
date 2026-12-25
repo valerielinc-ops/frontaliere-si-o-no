@@ -1951,12 +1951,12 @@
     },
     {
       "id": "spitex-ch-25539d154dc6",
-      "slug": "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel",
+      "slug": "dipl-infermieristica-specialista-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-spitex-ch-winkel",
         "en": "qualified-nurse-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel",
         "fr": "infirmier-ere-diplome-e-es-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel",
-        "it": "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel"
+        "it": "dipl-infermieristica-specialista-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel"
       },
       "company": "Kompetenzzentrum für Pflege und Gesundheit",
       "companyKey": "spitex-ch",
@@ -2004,16 +2004,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-spitex-ch-winkel"
+          "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-spitex-ch-winkel",
+          "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel"
         ],
         "en": [
+          "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel",
           "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-spitex-ch-winkel"
         ],
         "fr": [
+          "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel",
           "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-spitex-ch-winkel"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-kompetenzzentrum-fur-pflege-und-gesundheit-winkel",
         "dipl-pflegefachfrau-mann-hf-40-60-spitex-winkel-spitex-ch-winkel"
       ],
       "salaryMin": 54300,
@@ -2036,12 +2043,12 @@
     },
     {
       "id": "spitex-ch-ce4cd5422672",
-      "slug": "ausbildungsplatz-come-pflegefachperson-hf-vollzeit-o-berufsbegleitend-spitex-heitersberg-mellingen",
+      "slug": "posizione-di-formazione-come-professionista-infermieristica-hf-tempo-pieno-o-part-time-spitex-heitersberg-mellingen",
       "slugByLocale": {
         "de": "ausbildungsplatz-als-pflegefachperson-hf-vollzeit-oder-berufsbegleitend-spitex-ch",
-        "it": "ausbildungsplatz-come-pflegefachperson-hf-vollzeit-o-berufsbegleitend-spitex-heitersberg-mellingen",
-        "en": "ausbildungsplatz-als-pflegefachperson-hf-vollzeit-oder-berufsbegleitend-spitex-ch",
-        "fr": "ausbildungsplatz-als-pflegefachperson-hf-vollzeit-oder-berufsbegleitend-spitex-ch"
+        "it": "posizione-di-formazione-come-professionista-infermieristica-hf-tempo-pieno-o-part-time-spitex-heitersberg-mellingen",
+        "en": "training-place-as-nurse-hf-full-time-or-part-time-spitex-heitersberg-mellingen",
+        "fr": "lieu-de-formation-comme-infirmiere-hf-a-temps-plein-ou-a-temps-partiel-spitex-heitersberg-mellingen"
       },
       "company": "Spitex Heitersberg",
       "companyKey": "spitex-ch",
@@ -2089,10 +2096,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "ausbildungsplatz-als-pflegefachperson-hf-vollzeit-oder-berufsbegleitend-spitex-ch",
+          "ausbildungsplatz-come-pflegefachperson-hf-vollzeit-o-berufsbegleitend-spitex-heitersberg-mellingen"
+        ],
+        "en": [
+          "ausbildungsplatz-come-pflegefachperson-hf-vollzeit-o-berufsbegleitend-spitex-heitersberg-mellingen",
           "ausbildungsplatz-als-pflegefachperson-hf-vollzeit-oder-berufsbegleitend-spitex-ch"
+        ],
+        "fr": [
+          "ausbildungsplatz-come-pflegefachperson-hf-vollzeit-o-berufsbegleitend-spitex-heitersberg-mellingen",
+          "ausbildungsplatz-als-pflegefachperson-hf-vollzeit-oder-berufsbegleitend-spitex-ch"
+        ],
+        "de": [
+          "ausbildungsplatz-come-pflegefachperson-hf-vollzeit-o-berufsbegleitend-spitex-heitersberg-mellingen"
         ]
       },
       "previousSlugs": [
+        "ausbildungsplatz-come-pflegefachperson-hf-vollzeit-o-berufsbegleitend-spitex-heitersberg-mellingen",
         "ausbildungsplatz-als-pflegefachperson-hf-vollzeit-oder-berufsbegleitend-spitex-ch"
       ],
       "salaryMin": 87500,
@@ -4285,12 +4305,12 @@
     },
     {
       "id": "spitex-ch-bc3f9e6cf02e",
-      "slug": "fachfrau-mann-gesundheit-50-70-spitex-stadt-winterthur",
+      "slug": "specialista-sanitario-50-70-spitex-spitex-stadt-winterthur-winterthur",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-70-spitex-spitex-ch-winterthur",
         "en": "healthcare-professional-70-spitex-spitex-stadt-winterthur-winterthur",
         "fr": "assistant-e-en-soins-et-sante-communautaire-70-spitex-spitex-stadt-winterthur-winterthur",
-        "it": "fachfrau-mann-gesundheit-50-70-spitex-stadt-winterthur"
+        "it": "specialista-sanitario-50-70-spitex-spitex-stadt-winterthur-winterthur"
       },
       "company": "Spitex Stadt Winterthur",
       "companyKey": "spitex-ch",
@@ -4338,19 +4358,24 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "fachfrau-mann-gesundheit-50-70-spitex-stadt-winterthur",
           "fachfrau-mann-gesundheit-50-70-spitex-spitex-ch-winterthur"
         ],
         "it": [
-          "fachfrau-mann-gesundheit-50-70-spitex-spitex-ch-winterthur"
+          "fachfrau-mann-gesundheit-50-70-spitex-spitex-ch-winterthur",
+          "fachfrau-mann-gesundheit-50-70-spitex-stadt-winterthur"
         ],
         "en": [
+          "fachfrau-mann-gesundheit-50-70-spitex-stadt-winterthur",
           "fachfrau-mann-gesundheit-50-70-spitex-spitex-ch-winterthur"
         ],
         "fr": [
+          "fachfrau-mann-gesundheit-50-70-spitex-stadt-winterthur",
           "fachfrau-mann-gesundheit-50-70-spitex-spitex-ch-winterthur"
         ]
       },
       "previousSlugs": [
+        "fachfrau-mann-gesundheit-50-70-spitex-stadt-winterthur",
         "fachfrau-mann-gesundheit-50-70-spitex-spitex-ch-winterthur"
       ],
       "salaryMin": 63300,
@@ -5387,8 +5412,8 @@
       "slugByLocale": {
         "de": "lehrstelle-als-fachfrau-fachmann-gesundheit-efz-fage-spitex-ch-ehrendingen",
         "it": "posto-di-apprendistato-come-specialista-in-cure-sociosanitarie-afc-fage-spitex-nord-ost-aargau-noa-ag-ehrendingen",
-        "en": "posto-di-apprendistato-come-specialista-in-cure-sociosanitarie-afc-fage-spitex-nord-ost-aargau-noa-ag-ehrendingen",
-        "fr": "posto-di-apprendistato-come-specialista-in-cure-sociosanitarie-afc-fage-spitex-nord-ost-aargau-noa-ag-ehrendingen"
+        "en": "apprenticeship-as-a-specialist-health-professional-efz-fage-m-f-d-spitex-nord-ost-aargau-noa-ag-ehrendingen",
+        "fr": "apprentissage-en-tant-que-specialiste-professionnel-de-la-sante-efz-fage-h-f-d-spitex-nord-ost-aargau-noa-ag-ehrendingen"
       },
       "company": "Spitex Nord Ost Aargau (NOA) AG",
       "companyKey": "spitex-ch",
@@ -5439,13 +5464,15 @@
           "lehrstelle-als-fachfrau-fachmann-gesundheit-efz-fage-m-w-d-spitex-ch-ehrendingen"
         ],
         "en": [
-          "lehrstelle-als-fachfrau-fachmann-gesundheit-efz-fage-m-w-d-spitex-ch-ehrendingen"
+          "lehrstelle-als-fachfrau-fachmann-gesundheit-efz-fage-m-w-d-spitex-ch-ehrendingen",
+          "posto-di-apprendistato-come-specialista-in-cure-sociosanitarie-afc-fage-spitex-nord-ost-aargau-noa-ag-ehrendingen"
         ],
         "de": [
           "lehrstelle-als-fachfrau-fachmann-gesundheit-efz-fage-m-w-d-spitex-ch-ehrendingen"
         ],
         "fr": [
-          "lehrstelle-als-fachfrau-fachmann-gesundheit-efz-fage-m-w-d-spitex-ch-ehrendingen"
+          "lehrstelle-als-fachfrau-fachmann-gesundheit-efz-fage-m-w-d-spitex-ch-ehrendingen",
+          "posto-di-apprendistato-come-specialista-in-cure-sociosanitarie-afc-fage-spitex-nord-ost-aargau-noa-ag-ehrendingen"
         ]
       },
       "previousSlugs": [
@@ -6900,8 +6927,8 @@
       "slugByLocale": {
         "de": "pflegefachfrau-mann-hf-fur-den-stutzpunkt-wetzikon-spitex-ch-wetzikon-zh",
         "it": "pflegefachfrau-mann-hf-per-den-stutzpunkt-wetzikon-spitex-bachtel-ag-wetzikon-zh",
-        "en": "pflegefachfrau-mann-hf-per-den-stutzpunkt-wetzikon-spitex-bachtel-ag-wetzikon-zh",
-        "fr": "pflegefachfrau-mann-hf-per-den-stutzpunkt-wetzikon-spitex-bachtel-ag-wetzikon-zh"
+        "en": "nursing-specialist-hf-for-the-wetzikon-center-spitex-bachtel-ag-wetzikon-zh",
+        "fr": "specialiste-infirmier-en-hf-pour-le-centre-wetzikon-spitex-bachtel-ag-wetzikon-zh"
       },
       "company": "Spitex Bachtel AG",
       "companyKey": "spitex-ch",
@@ -6952,13 +6979,15 @@
           "pflegefachfrau-mann-hf-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh"
         ],
         "en": [
-          "pflegefachfrau-mann-hf-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh"
+          "pflegefachfrau-mann-hf-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh",
+          "pflegefachfrau-mann-hf-per-den-stutzpunkt-wetzikon-spitex-bachtel-ag-wetzikon-zh"
         ],
         "de": [
           "pflegefachfrau-mann-hf-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh"
         ],
         "fr": [
-          "pflegefachfrau-mann-hf-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh"
+          "pflegefachfrau-mann-hf-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh",
+          "pflegefachfrau-mann-hf-per-den-stutzpunkt-wetzikon-spitex-bachtel-ag-wetzikon-zh"
         ]
       },
       "previousSlugs": [
@@ -7182,11 +7211,11 @@
     },
     {
       "id": "spitex-ch-99c3586138bc",
-      "slug": "dipl-pflegefachperson-hf-psychiatrie-60-100-spitex-ch-windisch",
+      "slug": "infermiera-hf-psichiatria-60-100-spitex-region-brugg-ag-windisch",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-psychiatrie-60-100-spitex-ch-windisch",
-        "it": "dipl-pflegefachperson-hf-psychiatrie-60-100-spitex-ch-windisch",
-        "en": "dipl-pflegefachperson-hf-psychiatrie-60-100-spitex-ch-windisch",
+        "it": "infermiera-hf-psichiatria-60-100-spitex-region-brugg-ag-windisch",
+        "en": "dipl-nurse-hf-psychiatry-60-100-spitex-region-brugg-ag-windisch",
         "fr": "dipl-pflegefachperson-hf-psychiatrie-60-100-spitex-ch-windisch"
       },
       "company": "Spitex Region Brugg AG",
@@ -7250,16 +7279,24 @@
       "streetAddress": "Windisch",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:31.733Z"
+      "firstSeenAt": "2026-12-24T22:51:31.733Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-psychiatrie-60-100-spitex-ch-windisch"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-psychiatrie-60-100-spitex-ch-windisch"
+        ]
+      }
     },
     {
       "id": "spitex-ch-9eb8bbbb7f92",
-      "slug": "fachperson-gesundheit-efz-psychiatrie-50-90-spitex-ch-windisch",
+      "slug": "specialista-sanitario-efz-psichiatria-50-90-spitex-region-brugg-ag-windisch",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-psychiatrie-50-90-spitex-ch-windisch",
-        "it": "fachperson-gesundheit-efz-psychiatrie-50-90-spitex-ch-windisch",
-        "en": "fachperson-gesundheit-efz-psychiatrie-50-90-spitex-ch-windisch",
-        "fr": "fachperson-gesundheit-efz-psychiatrie-50-90-spitex-ch-windisch"
+        "it": "specialista-sanitario-efz-psichiatria-50-90-spitex-region-brugg-ag-windisch",
+        "en": "health-professional-efz-psychiatry-50-90-spitex-region-brugg-ag-windisch",
+        "fr": "professionnels-de-la-sante-efz-psychiatrie-50-90-spitex-region-brugg-ag-windisch"
       },
       "company": "Spitex Region Brugg AG",
       "companyKey": "spitex-ch",
@@ -7322,16 +7359,27 @@
       "streetAddress": "Windisch",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:31.417Z"
+      "firstSeenAt": "2026-12-24T22:51:31.417Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-psychiatrie-50-90-spitex-ch-windisch"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-psychiatrie-50-90-spitex-ch-windisch"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-psychiatrie-50-90-spitex-ch-windisch"
+        ]
+      }
     },
     {
       "id": "spitex-ch-b9c44d8706e9",
-      "slug": "fachperson-gesundheit-efz-50-100-spitex-ch-munchwilen-ag",
+      "slug": "specialista-sanitario-efz-50-100-spitex-fricktal-ag-munchwilen-ag",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-50-100-spitex-ch-munchwilen-ag",
-        "it": "fachperson-gesundheit-efz-50-100-spitex-ch-munchwilen-ag",
-        "en": "fachperson-gesundheit-efz-50-100-spitex-ch-munchwilen-ag",
-        "fr": "fachperson-gesundheit-efz-50-100-spitex-ch-munchwilen-ag"
+        "it": "specialista-sanitario-efz-50-100-spitex-fricktal-ag-munchwilen-ag",
+        "en": "health-professional-efz-50-100-spitex-fricktal-ag-munchwilen-ag",
+        "fr": "professionnels-de-la-sante-efz-50-100-spitex-fricktal-ag-munchwilen-ag"
       },
       "company": "Spitex Fricktal AG",
       "companyKey": "spitex-ch",
@@ -7393,16 +7441,27 @@
       "streetAddress": "Münchwilen AG",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:30.902Z"
+      "firstSeenAt": "2026-12-24T22:51:30.902Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-50-100-spitex-ch-munchwilen-ag"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-50-100-spitex-ch-munchwilen-ag"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-50-100-spitex-ch-munchwilen-ag"
+        ]
+      }
     },
     {
       "id": "spitex-ch-35f55c15e8ec",
-      "slug": "dipl-pflegefachpersonen-hf-fh-80-bis-100-spitex-ch-munchwilen-ag",
+      "slug": "dipl-infermieri-hf-fh-80-al-100-spitex-fricktal-ag-munchwilen-ag",
       "slugByLocale": {
         "de": "dipl-pflegefachpersonen-hf-fh-80-bis-100-spitex-ch-munchwilen-ag",
-        "it": "dipl-pflegefachpersonen-hf-fh-80-bis-100-spitex-ch-munchwilen-ag",
-        "en": "dipl-pflegefachpersonen-hf-fh-80-bis-100-spitex-ch-munchwilen-ag",
-        "fr": "dipl-pflegefachpersonen-hf-fh-80-bis-100-spitex-ch-munchwilen-ag"
+        "it": "dipl-infermieri-hf-fh-80-al-100-spitex-fricktal-ag-munchwilen-ag",
+        "en": "dipl-nurses-hf-fh-80-to-100-spitex-fricktal-ag-munchwilen-ag",
+        "fr": "infirmieres-diplomees-hf-fh-80-a-100-spitex-fricktal-ag-munchwilen-ag"
       },
       "company": "Spitex Fricktal AG",
       "companyKey": "spitex-ch",
@@ -7464,16 +7523,27 @@
       "streetAddress": "Münchwilen AG",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:30.276Z"
+      "firstSeenAt": "2026-12-24T22:51:30.276Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachpersonen-hf-fh-80-bis-100-spitex-ch-munchwilen-ag"
+        ],
+        "en": [
+          "dipl-pflegefachpersonen-hf-fh-80-bis-100-spitex-ch-munchwilen-ag"
+        ],
+        "fr": [
+          "dipl-pflegefachpersonen-hf-fh-80-bis-100-spitex-ch-munchwilen-ag"
+        ]
+      }
     },
     {
       "id": "spitex-ch-30a4e05be042",
-      "slug": "dipl-pflegefachperson-hf-spitex-ch-schupfheim",
+      "slug": "dipl-professionista-hf-spitex-region-entlebuch-schupfheim",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-spitex-ch-schupfheim",
-        "it": "dipl-pflegefachperson-hf-spitex-ch-schupfheim",
-        "en": "dipl-pflegefachperson-hf-spitex-ch-schupfheim",
-        "fr": "dipl-pflegefachperson-hf-spitex-ch-schupfheim"
+        "it": "dipl-professionista-hf-spitex-region-entlebuch-schupfheim",
+        "en": "dipl-care-professional-hf-spitex-region-entlebuch-schupfheim",
+        "fr": "dipl-soins-professionnels-hf-spitex-region-entlebuch-schupfheim"
       },
       "company": "Spitex Region Entlebuch",
       "companyKey": "spitex-ch",
@@ -7535,14 +7605,25 @@
       "streetAddress": "Schüpfheim",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:29.521Z"
+      "firstSeenAt": "2026-12-24T22:51:29.521Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-spitex-ch-schupfheim"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-spitex-ch-schupfheim"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-spitex-ch-schupfheim"
+        ]
+      }
     },
     {
       "id": "spitex-ch-e89cfbf641a7",
-      "slug": "fachfrau-fachmann-gesundheit-cfc-50-80-per-das-zentrum-wetzikon-spitex-bachtel-ag-wetzikon-zh",
+      "slug": "specialista-sanitario-efz-50-80-per-il-centro-wetzikon-spitex-bachtel-ag-wetzikon-zh",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-50-80-fur-den-stutzpunkt-wetzikon-spitex-ch-wetzikon-zh",
-        "it": "fachfrau-fachmann-gesundheit-cfc-50-80-per-das-zentrum-wetzikon-spitex-bachtel-ag-wetzikon-zh",
+        "it": "specialista-sanitario-efz-50-80-per-il-centro-wetzikon-spitex-bachtel-ag-wetzikon-zh",
         "en": "fachfrau-fachmann-gesundheit-efz-50-80-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh",
         "fr": "fachfrau-fachmann-gesundheit-efz-50-80-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh"
       },
@@ -7592,13 +7673,22 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "fachfrau-fachmann-gesundheit-cfc-50-80-per-das-zentrum-wetzikon-spitex-bachtel-ag-wetzikon-zh",
           "fachfrau-fachmann-gesundheit-efz-50-80-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh"
         ],
         "it": [
-          "fachfrau-fachmann-gesundheit-efz-50-80-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh"
+          "fachfrau-fachmann-gesundheit-efz-50-80-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh",
+          "fachfrau-fachmann-gesundheit-cfc-50-80-per-das-zentrum-wetzikon-spitex-bachtel-ag-wetzikon-zh"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-cfc-50-80-per-das-zentrum-wetzikon-spitex-bachtel-ag-wetzikon-zh"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-cfc-50-80-per-das-zentrum-wetzikon-spitex-bachtel-ag-wetzikon-zh"
         ]
       },
       "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-cfc-50-80-per-das-zentrum-wetzikon-spitex-bachtel-ag-wetzikon-zh",
         "fachfrau-fachmann-gesundheit-efz-50-80-fur-das-zentrum-wetzikon-spitex-ch-wetzikon-zh"
       ],
       "salaryMin": 75200,
@@ -7790,12 +7880,12 @@
     },
     {
       "id": "spitex-ch-8705b947babd",
-      "slug": "fachperson-gesundheit-spitex-ch-zurich",
+      "slug": "salute-professionale-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "fachperson-gesundheit-spitex-ch-zurich",
-        "it": "fachperson-gesundheit-spitex-ch-zurich",
-        "en": "fachperson-gesundheit-spitex-ch-zurich",
-        "fr": "fachperson-gesundheit-spitex-ch-zurich"
+        "it": "salute-professionale-stadt-zurich-zurich",
+        "en": "health-professional-stadt-zurich-zurich",
+        "fr": "professionnels-de-la-sante-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "spitex-ch",
@@ -7857,16 +7947,27 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:27.135Z"
+      "firstSeenAt": "2026-12-24T22:51:27.135Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-spitex-ch-zurich"
+        ],
+        "en": [
+          "fachperson-gesundheit-spitex-ch-zurich"
+        ],
+        "fr": [
+          "fachperson-gesundheit-spitex-ch-zurich"
+        ]
+      }
     },
     {
       "id": "spitex-ch-0c56dbe037de",
-      "slug": "spitexerfahrung-e-freude-an-der-ambulanten-pflegeversorgung-spitex-sattel-rothenthurm-sattel",
+      "slug": "esperienza-ospedaliera-e-gioia-nell-assistenza-infermieristica-ambulatoriale-spitex-sattel-rothenthurm-sattel",
       "slugByLocale": {
         "de": "spitexerfahrung-und-freude-an-der-ambulanten-pflegeversorgung-spitex-ch-sattel",
-        "it": "spitexerfahrung-e-freude-an-der-ambulanten-pflegeversorgung-spitex-sattel-rothenthurm-sattel",
-        "en": "spitexerfahrung-und-freude-an-der-ambulanten-pflegeversorgung-spitex-ch-sattel",
-        "fr": "spitexerfahrung-und-freude-an-der-ambulanten-pflegeversorgung-spitex-ch-sattel"
+        "it": "esperienza-ospedaliera-e-gioia-nell-assistenza-infermieristica-ambulatoriale-spitex-sattel-rothenthurm-sattel",
+        "en": "spitex-experience-and-pleasure-in-ambulatory-care-spitex-sattel-rothenthurm-sattel",
+        "fr": "experience-spitex-et-plaisir-dans-les-soins-ambulatoires-spitex-sattel-rothenthurm-sattel"
       },
       "company": "Spitex Sattel Rothenthurm",
       "companyKey": "spitex-ch",
@@ -7914,10 +8015,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "spitexerfahrung-und-freude-an-der-ambulanten-pflegeversorgung-spitex-ch-sattel",
+          "spitexerfahrung-e-freude-an-der-ambulanten-pflegeversorgung-spitex-sattel-rothenthurm-sattel"
+        ],
+        "en": [
+          "spitexerfahrung-e-freude-an-der-ambulanten-pflegeversorgung-spitex-sattel-rothenthurm-sattel",
           "spitexerfahrung-und-freude-an-der-ambulanten-pflegeversorgung-spitex-ch-sattel"
+        ],
+        "fr": [
+          "spitexerfahrung-e-freude-an-der-ambulanten-pflegeversorgung-spitex-sattel-rothenthurm-sattel",
+          "spitexerfahrung-und-freude-an-der-ambulanten-pflegeversorgung-spitex-ch-sattel"
+        ],
+        "de": [
+          "spitexerfahrung-e-freude-an-der-ambulanten-pflegeversorgung-spitex-sattel-rothenthurm-sattel"
         ]
       },
       "previousSlugs": [
+        "spitexerfahrung-e-freude-an-der-ambulanten-pflegeversorgung-spitex-sattel-rothenthurm-sattel",
         "spitexerfahrung-und-freude-an-der-ambulanten-pflegeversorgung-spitex-ch-sattel"
       ],
       "salaryMin": 85500,
@@ -7940,10 +8054,10 @@
     },
     {
       "id": "spitex-ch-ec5d8ef284fe",
-      "slug": "fachperson-gesundheit-efz-spitex-ch-affoltern-am-albis",
+      "slug": "specialista-sanitario-efz-spitex-knonaueramt-affoltern-am-albis",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-spitex-ch-affoltern-am-albis",
-        "it": "fachperson-gesundheit-efz-spitex-ch-affoltern-am-albis",
+        "it": "specialista-sanitario-efz-spitex-knonaueramt-affoltern-am-albis",
         "en": "fachperson-gesundheit-efz-spitex-ch-affoltern-am-albis",
         "fr": "fachperson-gesundheit-efz-spitex-ch-affoltern-am-albis"
       },
@@ -8007,16 +8121,21 @@
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-10T09:14:42.145Z"
+      "firstSeenAt": "2026-11-10T09:14:42.145Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-spitex-ch-affoltern-am-albis"
+        ]
+      }
     },
     {
       "id": "spitex-ch-dc64523e3ff2",
-      "slug": "fachperson-betreuung-efz-mia-mmb-spitex-ch-affoltern-am-albis",
+      "slug": "specialista-nella-cura-efz-mia-mmb-spitex-knonaueramt-affoltern-am-albis",
       "slugByLocale": {
         "de": "fachperson-betreuung-efz-mia-mmb-spitex-ch-affoltern-am-albis",
-        "it": "fachperson-betreuung-efz-mia-mmb-spitex-ch-affoltern-am-albis",
-        "en": "fachperson-betreuung-efz-mia-mmb-spitex-ch-affoltern-am-albis",
-        "fr": "fachperson-betreuung-efz-mia-mmb-spitex-ch-affoltern-am-albis"
+        "it": "specialista-nella-cura-efz-mia-mmb-spitex-knonaueramt-affoltern-am-albis",
+        "en": "professional-support-efz-mia-mmb-spitex-knonaueramt-affoltern-am-albis",
+        "fr": "soutien-professionnel-efz-mia-mmb-spitex-knonaueramt-affoltern-am-albis"
       },
       "company": "Spitex Knonaueramt",
       "companyKey": "spitex-ch",
@@ -8078,7 +8197,18 @@
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:25.798Z"
+      "firstSeenAt": "2026-12-24T22:51:25.798Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-betreuung-efz-mia-mmb-spitex-ch-affoltern-am-albis"
+        ],
+        "en": [
+          "fachperson-betreuung-efz-mia-mmb-spitex-ch-affoltern-am-albis"
+        ],
+        "fr": [
+          "fachperson-betreuung-efz-mia-mmb-spitex-ch-affoltern-am-albis"
+        ]
+      }
     },
     {
       "id": "spitex-ch-7a3cb26bf5ed",
@@ -8428,12 +8558,12 @@
     },
     {
       "id": "spitex-ch-1429e40e6db5",
-      "slug": "fachfrau-mann-gesundheit-cfc-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
+      "slug": "specialista-sanitario-efz-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-efz-fasrk-spitex-ch-einsiedeln",
-        "it": "fachfrau-mann-gesundheit-cfc-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
-        "en": "fachfrau-mann-gesundheit-efz-fasrk-spitex-ch-einsiedeln",
-        "fr": "fachfrau-mann-gesundheit-efz-fasrk-spitex-ch-einsiedeln"
+        "it": "specialista-sanitario-efz-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
+        "en": "health-specialist-efz-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
+        "fr": "specialiste-de-la-sante-efz-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln"
       },
       "company": "Spitex Region Einsiedeln Ybrig Alpthal",
       "companyKey": "spitex-ch",
@@ -8481,10 +8611,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-efz-fasrk-spitex-ch-einsiedeln",
+          "fachfrau-mann-gesundheit-cfc-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-cfc-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
           "fachfrau-mann-gesundheit-efz-fasrk-spitex-ch-einsiedeln"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-cfc-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
+          "fachfrau-mann-gesundheit-efz-fasrk-spitex-ch-einsiedeln"
+        ],
+        "de": [
+          "fachfrau-mann-gesundheit-cfc-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln"
         ]
       },
       "previousSlugs": [
+        "fachfrau-mann-gesundheit-cfc-fasrk-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
         "fachfrau-mann-gesundheit-efz-fasrk-spitex-ch-einsiedeln"
       ],
       "salaryMin": 89000,
@@ -8507,12 +8650,12 @@
     },
     {
       "id": "spitex-ch-23f034a62ea7",
-      "slug": "flexible-teilzeitstelle-gesucht-spitex-ch-wetzikon-zh",
+      "slug": "cerchi-un-lavoro-part-time-flessibile-spitex-bachtel-ag-wetzikon-zh",
       "slugByLocale": {
         "de": "flexible-teilzeitstelle-gesucht-spitex-ch-wetzikon-zh",
-        "it": "flexible-teilzeitstelle-gesucht-spitex-ch-wetzikon-zh",
-        "en": "flexible-teilzeitstelle-gesucht-spitex-ch-wetzikon-zh",
-        "fr": "flexible-teilzeitstelle-gesucht-spitex-ch-wetzikon-zh"
+        "it": "cerchi-un-lavoro-part-time-flessibile-spitex-bachtel-ag-wetzikon-zh",
+        "en": "looking-for-a-flexible-part-time-job-spitex-bachtel-ag-wetzikon-zh",
+        "fr": "vous-cherchez-un-emploi-flexible-a-temps-partiel-spitex-bachtel-ag-wetzikon-zh"
       },
       "company": "Spitex Bachtel AG",
       "companyKey": "spitex-ch",
@@ -8574,7 +8717,18 @@
       "streetAddress": "Wetzikon ZH",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:23.416Z"
+      "firstSeenAt": "2026-12-24T22:51:23.416Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "flexible-teilzeitstelle-gesucht-spitex-ch-wetzikon-zh"
+        ],
+        "en": [
+          "flexible-teilzeitstelle-gesucht-spitex-ch-wetzikon-zh"
+        ],
+        "fr": [
+          "flexible-teilzeitstelle-gesucht-spitex-ch-wetzikon-zh"
+        ]
+      }
     },
     {
       "id": "spitex-ch-149c420d7684",
@@ -8677,12 +8831,12 @@
     },
     {
       "id": "spitex-ch-07304ded02a5",
-      "slug": "fachfrau-fachmann-gesundheit-efz-60-80-psychiatrie-spitex-ch-bulach",
+      "slug": "specialista-sanitario-efz-60-80-psichiatria-spitex-region-bulach-bulach",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-60-80-psychiatrie-spitex-ch-bulach",
-        "it": "fachfrau-fachmann-gesundheit-efz-60-80-psychiatrie-spitex-ch-bulach",
-        "en": "fachfrau-fachmann-gesundheit-efz-60-80-psychiatrie-spitex-ch-bulach",
-        "fr": "fachfrau-fachmann-gesundheit-efz-60-80-psychiatrie-spitex-ch-bulach"
+        "it": "specialista-sanitario-efz-60-80-psichiatria-spitex-region-bulach-bulach",
+        "en": "professional-health-efz-60-80-psychiatry-spitex-region-bulach-bulach",
+        "fr": "sante-professionnelle-efz-60-80-psychiatrie-spitex-region-bulach-bulach"
       },
       "company": "Spitex Region Bülach",
       "companyKey": "spitex-ch",
@@ -8744,16 +8898,27 @@
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:21.836Z"
+      "firstSeenAt": "2026-12-24T22:51:21.836Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-60-80-psychiatrie-spitex-ch-bulach"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-60-80-psychiatrie-spitex-ch-bulach"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-60-80-psychiatrie-spitex-ch-bulach"
+        ]
+      }
     },
     {
       "id": "spitex-ch-af4898e12f2e",
-      "slug": "fachfrau-fachmann-gesundheit-per-den-fachbereich-psychiatrie-50-80-regiospitex-limmattal-schlieren",
+      "slug": "specialista-sanitario-per-il-campo-della-psichiatria-50-80-regiospitex-limmattal-schlieren",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-fur-den-fachbereich-psychiatrie-50-80-spitex-ch-schlieren",
-        "it": "fachfrau-fachmann-gesundheit-per-den-fachbereich-psychiatrie-50-80-regiospitex-limmattal-schlieren",
-        "en": "fachfrau-fachmann-gesundheit-fur-den-fachbereich-psychiatrie-50-80-spitex-ch-schlieren",
-        "fr": "fachfrau-fachmann-gesundheit-fur-den-fachbereich-psychiatrie-50-80-spitex-ch-schlieren"
+        "it": "specialista-sanitario-per-il-campo-della-psichiatria-50-80-regiospitex-limmattal-schlieren",
+        "en": "health-specialist-for-psychiatry-50-80-regiospitex-limmattal-schlieren",
+        "fr": "specialiste-de-la-psychiatrie-50-80-regiospitex-limmattal-schlieren"
       },
       "company": "RegioSpitex Limmattal",
       "companyKey": "spitex-ch",
@@ -8801,10 +8966,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-fachmann-gesundheit-fur-den-fachbereich-psychiatrie-50-80-spitex-ch-schlieren",
+          "fachfrau-fachmann-gesundheit-per-den-fachbereich-psychiatrie-50-80-regiospitex-limmattal-schlieren"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-per-den-fachbereich-psychiatrie-50-80-regiospitex-limmattal-schlieren",
           "fachfrau-fachmann-gesundheit-fur-den-fachbereich-psychiatrie-50-80-spitex-ch-schlieren"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-per-den-fachbereich-psychiatrie-50-80-regiospitex-limmattal-schlieren",
+          "fachfrau-fachmann-gesundheit-fur-den-fachbereich-psychiatrie-50-80-spitex-ch-schlieren"
+        ],
+        "de": [
+          "fachfrau-fachmann-gesundheit-per-den-fachbereich-psychiatrie-50-80-regiospitex-limmattal-schlieren"
         ]
       },
       "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-per-den-fachbereich-psychiatrie-50-80-regiospitex-limmattal-schlieren",
         "fachfrau-fachmann-gesundheit-fur-den-fachbereich-psychiatrie-50-80-spitex-ch-schlieren"
       ],
       "salaryMin": 75200,
@@ -8926,12 +9104,12 @@
     },
     {
       "id": "spitex-ch-a54dee5fd1d1",
-      "slug": "fallfuhrung-psychiatrie-spitex-60-80-dipl-pflegefachperson-hf-spitex-ch-pfaffikon-zh",
+      "slug": "cause-spitex-60-80-dipl-personale-sophie-guyer-alterszentrum-pfaffikon-zh",
       "slugByLocale": {
         "de": "fallfuhrung-psychiatrie-spitex-60-80-dipl-pflegefachperson-hf-spitex-ch-pfaffikon-zh",
-        "it": "fallfuhrung-psychiatrie-spitex-60-80-dipl-pflegefachperson-hf-spitex-ch-pfaffikon-zh",
-        "en": "fallfuhrung-psychiatrie-spitex-60-80-dipl-pflegefachperson-hf-spitex-ch-pfaffikon-zh",
-        "fr": "fallfuhrung-psychiatrie-spitex-60-80-dipl-pflegefachperson-hf-spitex-ch-pfaffikon-zh"
+        "it": "cause-spitex-60-80-dipl-personale-sophie-guyer-alterszentrum-pfaffikon-zh",
+        "en": "cause-psychiatry-spitex-60-80-dipl-flow-person-hf-sophie-guyer-alterszentrum-pfaffikon-zh",
+        "fr": "cause-psychiatery-spitex-60-80-dipl-personnes-de-fleurs-hf-sophie-guyer-alterszentrum-pfaffikon-zh"
       },
       "company": "Sophie Guyer Alterszentrum",
       "companyKey": "spitex-ch",
@@ -8993,16 +9171,27 @@
       "streetAddress": "Pfäffikon ZH",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:20.363Z"
+      "firstSeenAt": "2026-12-24T22:51:20.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fallfuhrung-psychiatrie-spitex-60-80-dipl-pflegefachperson-hf-spitex-ch-pfaffikon-zh"
+        ],
+        "en": [
+          "fallfuhrung-psychiatrie-spitex-60-80-dipl-pflegefachperson-hf-spitex-ch-pfaffikon-zh"
+        ],
+        "fr": [
+          "fallfuhrung-psychiatrie-spitex-60-80-dipl-pflegefachperson-hf-spitex-ch-pfaffikon-zh"
+        ]
+      }
     },
     {
       "id": "spitex-ch-b1ff4ad6c6c9",
-      "slug": "fallfuhrung-spitex-60-80-dipl-pflegefachperson-hf-fh-spitex-ch-pfaffikon-zh",
+      "slug": "case-control-spitex-60-80-dipl-personale-hf-fh-sophie-guyer-alterszentrum-pfaffikon-zh",
       "slugByLocale": {
         "de": "fallfuhrung-spitex-60-80-dipl-pflegefachperson-hf-fh-spitex-ch-pfaffikon-zh",
-        "it": "fallfuhrung-spitex-60-80-dipl-pflegefachperson-hf-fh-spitex-ch-pfaffikon-zh",
-        "en": "fallfuhrung-spitex-60-80-dipl-pflegefachperson-hf-fh-spitex-ch-pfaffikon-zh",
-        "fr": "fallfuhrung-spitex-60-80-dipl-pflegefachperson-hf-fh-spitex-ch-pfaffikon-zh"
+        "it": "case-control-spitex-60-80-dipl-personale-hf-fh-sophie-guyer-alterszentrum-pfaffikon-zh",
+        "en": "case-control-spitex-60-80-dipl-flow-person-hf-fh-sophie-guyer-alterszentrum-pfaffikon-zh",
+        "fr": "spitex-de-controle-des-cas-60-80-dipl-personnes-fleurs-hf-fh-sophie-guyer-alterszentrum-pfaffikon-zh"
       },
       "company": "Sophie Guyer Alterszentrum",
       "companyKey": "spitex-ch",
@@ -9064,16 +9253,27 @@
       "streetAddress": "Pfäffikon ZH",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:19.703Z"
+      "firstSeenAt": "2026-12-24T22:51:19.703Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fallfuhrung-spitex-60-80-dipl-pflegefachperson-hf-fh-spitex-ch-pfaffikon-zh"
+        ],
+        "en": [
+          "fallfuhrung-spitex-60-80-dipl-pflegefachperson-hf-fh-spitex-ch-pfaffikon-zh"
+        ],
+        "fr": [
+          "fallfuhrung-spitex-60-80-dipl-pflegefachperson-hf-fh-spitex-ch-pfaffikon-zh"
+        ]
+      }
     },
     {
       "id": "spitex-ch-a0af3b4dd404",
-      "slug": "pflegeexperte-pflegeexpertin-60-80-spitex-ch-frauenfeld",
+      "slug": "specialista-60-80-spitex-region-frauenfeld-frauenfeld",
       "slugByLocale": {
         "de": "pflegeexperte-pflegeexpertin-60-80-spitex-ch-frauenfeld",
-        "it": "pflegeexperte-pflegeexpertin-60-80-spitex-ch-frauenfeld",
-        "en": "pflegeexperte-pflegeexpertin-60-80-spitex-ch-frauenfeld",
-        "fr": "pflegeexperte-pflegeexpertin-60-80-spitex-ch-frauenfeld"
+        "it": "specialista-60-80-spitex-region-frauenfeld-frauenfeld",
+        "en": "care-expert-60-80-spitex-region-frauenfeld-frauenfeld",
+        "fr": "expert-en-soins-60-80-spitex-region-frauenfeld-frauenfeld"
       },
       "company": "Spitex Region Frauenfeld",
       "companyKey": "spitex-ch",
@@ -9149,7 +9349,18 @@
       "streetAddress": "Breitenstrasse 16b",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:19.167Z"
+      "firstSeenAt": "2026-12-24T22:51:19.167Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegeexperte-pflegeexpertin-60-80-spitex-ch-frauenfeld"
+        ],
+        "en": [
+          "pflegeexperte-pflegeexpertin-60-80-spitex-ch-frauenfeld"
+        ],
+        "fr": [
+          "pflegeexperte-pflegeexpertin-60-80-spitex-ch-frauenfeld"
+        ]
+      }
     },
     {
       "id": "spitex-ch-d935c10d2c98",
@@ -9237,12 +9448,12 @@
     },
     {
       "id": "spitex-ch-e7f0ef582cb4",
-      "slug": "per-unseren-springer-pool-fachperson-gesundheit-cfc-con-pensum-e-diensten-nach-wunsch-spitex-limmat-aare-reuss-ag-untersiggenthal",
+      "slug": "per-la-nostra-piscina-springer-specialista-sanitario-efz-con-carico-di-lavoro-e-servizi-a-desiderio-spitex-limmat-aare",
       "slugByLocale": {
         "de": "fur-unseren-springer-pool-fachperson-gesundheit-efz-mit-pensum-und-diensten-nach-wunsch",
-        "it": "per-unseren-springer-pool-fachperson-gesundheit-cfc-con-pensum-e-diensten-nach-wunsch-spitex-limmat-aare-reuss-ag-untersiggenthal",
-        "en": "fur-unseren-springer-pool-fachperson-gesundheit-efz-mit-pensum-und-diensten-nach-wunsch",
-        "fr": "fur-unseren-springer-pool-fachperson-gesundheit-efz-mit-pensum-und-diensten-nach-wunsch"
+        "it": "per-la-nostra-piscina-springer-specialista-sanitario-efz-con-carico-di-lavoro-e-servizi-a-desiderio-spitex-limmat-aare",
+        "en": "for-our-springer-pool-specialist-health-efz-with-workload-and-services-as-desired-spitex-limmat-aare-reuss-ag",
+        "fr": "pour-notre-pool-de-springer-efz-sante-specialisee-avec-charge-de-travail-et-services-comme-desire-spitex-limmat-aare"
       },
       "company": "Spitex Limmat Aare Reuss AG",
       "companyKey": "spitex-ch",
@@ -9290,10 +9501,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fur-unseren-springer-pool-fachperson-gesundheit-efz-mit-pensum-und-diensten-nach-wunsch",
+          "per-unseren-springer-pool-fachperson-gesundheit-cfc-con-pensum-e-diensten-nach-wunsch-spitex-limmat-aare-reuss-ag-untersiggenthal"
+        ],
+        "en": [
+          "per-unseren-springer-pool-fachperson-gesundheit-cfc-con-pensum-e-diensten-nach-wunsch-spitex-limmat-aare-reuss-ag-untersiggenthal",
           "fur-unseren-springer-pool-fachperson-gesundheit-efz-mit-pensum-und-diensten-nach-wunsch"
+        ],
+        "fr": [
+          "per-unseren-springer-pool-fachperson-gesundheit-cfc-con-pensum-e-diensten-nach-wunsch-spitex-limmat-aare-reuss-ag-untersiggenthal",
+          "fur-unseren-springer-pool-fachperson-gesundheit-efz-mit-pensum-und-diensten-nach-wunsch"
+        ],
+        "de": [
+          "per-unseren-springer-pool-fachperson-gesundheit-cfc-con-pensum-e-diensten-nach-wunsch-spitex-limmat-aare-reuss-ag-untersiggenthal"
         ]
       },
       "previousSlugs": [
+        "per-unseren-springer-pool-fachperson-gesundheit-cfc-con-pensum-e-diensten-nach-wunsch-spitex-limmat-aare-reuss-ag-untersiggenthal",
         "fur-unseren-springer-pool-fachperson-gesundheit-efz-mit-pensum-und-diensten-nach-wunsch"
       ],
       "salaryMin": 77500,
@@ -9415,12 +9639,12 @@
     },
     {
       "id": "spitex-ch-e6b5b0b61806",
-      "slug": "dipl-pflegefachperson-hf-mit-schwerpunkt-psychiatrie-40-60-spitex-ch-hallwil",
+      "slug": "dipl-infermieristica-professionale-hf-con-un-focus-sulla-psichiatria-40-60-spitex-unteres-seetal-hallwil",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-mit-schwerpunkt-psychiatrie-40-60-spitex-ch-hallwil",
-        "it": "dipl-pflegefachperson-hf-mit-schwerpunkt-psychiatrie-40-60-spitex-ch-hallwil",
-        "en": "dipl-pflegefachperson-hf-mit-schwerpunkt-psychiatrie-40-60-spitex-ch-hallwil",
-        "fr": "dipl-pflegefachperson-hf-mit-schwerpunkt-psychiatrie-40-60-spitex-ch-hallwil"
+        "it": "dipl-infermieristica-professionale-hf-con-un-focus-sulla-psichiatria-40-60-spitex-unteres-seetal-hallwil",
+        "en": "dipl-nurse-hf-with-focus-on-psychiatry-40-60-spitex-unteres-seetal-hallwil",
+        "fr": "dipl-infirmiere-hf-axee-sur-la-psychiatrie-40-60-spitex-unteres-seetal-hallwil"
       },
       "company": "Spitex Unteres Seetal",
       "companyKey": "spitex-ch",
@@ -9482,16 +9706,27 @@
       "streetAddress": "Hallwil",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:16.290Z"
+      "firstSeenAt": "2026-12-24T22:51:16.290Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-mit-schwerpunkt-psychiatrie-40-60-spitex-ch-hallwil"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-mit-schwerpunkt-psychiatrie-40-60-spitex-ch-hallwil"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-mit-schwerpunkt-psychiatrie-40-60-spitex-ch-hallwil"
+        ]
+      }
     },
     {
       "id": "spitex-ch-8a9f499a73f3",
-      "slug": "fachperson-gesundheit-efz-40-90-spitex-ch-grabs",
+      "slug": "specialista-sanitario-efz-40-90-spitex-grabs-gams-grabs",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-40-90-spitex-ch-grabs",
-        "it": "fachperson-gesundheit-efz-40-90-spitex-ch-grabs",
-        "en": "fachperson-gesundheit-efz-40-90-spitex-ch-grabs",
-        "fr": "fachperson-gesundheit-efz-40-90-spitex-ch-grabs"
+        "it": "specialista-sanitario-efz-40-90-spitex-grabs-gams-grabs",
+        "en": "health-professional-efz-40-90-spitex-grabs-gams-grabs",
+        "fr": "professionnels-de-la-sante-efz-40-90-spitex-grabs-gams-grabs"
       },
       "company": "Spitex Grabs - Gams",
       "companyKey": "spitex-ch",
@@ -9553,16 +9788,27 @@
       "streetAddress": "Grabs",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:15.627Z"
+      "firstSeenAt": "2026-12-24T22:51:15.627Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-40-90-spitex-ch-grabs"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-40-90-spitex-ch-grabs"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-40-90-spitex-ch-grabs"
+        ]
+      }
     },
     {
       "id": "spitex-ch-a3d3d703446a",
-      "slug": "pflegehilfsperson-srk-50-80-per-sofort-o-nach-vereinbarung-spitex-unteres-seetal-hallwil",
+      "slug": "assistente-infermieristico-srk-50-80-immediatamente-o-su-accordo-spitex-unteres-seetal-hallwil",
       "slugByLocale": {
         "de": "pflegehilfsperson-srk-50-80-per-sofort-oder-nach-vereinbarung-spitex-ch-hallwil",
-        "it": "pflegehilfsperson-srk-50-80-per-sofort-o-nach-vereinbarung-spitex-unteres-seetal-hallwil",
-        "en": "pflegehilfsperson-srk-50-80-per-sofort-oder-nach-vereinbarung-spitex-ch-hallwil",
-        "fr": "pflegehilfsperson-srk-50-80-per-sofort-oder-nach-vereinbarung-spitex-ch-hallwil"
+        "it": "assistente-infermieristico-srk-50-80-immediatamente-o-su-accordo-spitex-unteres-seetal-hallwil",
+        "en": "nursing-assistant-srk-50-80-immediately-or-by-agreement-spitex-unteres-seetal-hallwil",
+        "fr": "assistant-infirmier-srk-50-80-immediatement-ou-d-un-commun-accord-spitex-unteres-seetal-hallwil"
       },
       "company": "Spitex Unteres Seetal",
       "companyKey": "spitex-ch",
@@ -9610,10 +9856,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegehilfsperson-srk-50-80-per-sofort-oder-nach-vereinbarung-spitex-ch-hallwil",
+          "pflegehilfsperson-srk-50-80-per-sofort-o-nach-vereinbarung-spitex-unteres-seetal-hallwil"
+        ],
+        "en": [
+          "pflegehilfsperson-srk-50-80-per-sofort-o-nach-vereinbarung-spitex-unteres-seetal-hallwil",
           "pflegehilfsperson-srk-50-80-per-sofort-oder-nach-vereinbarung-spitex-ch-hallwil"
+        ],
+        "fr": [
+          "pflegehilfsperson-srk-50-80-per-sofort-o-nach-vereinbarung-spitex-unteres-seetal-hallwil",
+          "pflegehilfsperson-srk-50-80-per-sofort-oder-nach-vereinbarung-spitex-ch-hallwil"
+        ],
+        "de": [
+          "pflegehilfsperson-srk-50-80-per-sofort-o-nach-vereinbarung-spitex-unteres-seetal-hallwil"
         ]
       },
       "previousSlugs": [
+        "pflegehilfsperson-srk-50-80-per-sofort-o-nach-vereinbarung-spitex-unteres-seetal-hallwil",
         "pflegehilfsperson-srk-50-80-per-sofort-oder-nach-vereinbarung-spitex-ch-hallwil"
       ],
       "salaryMin": 70000,
@@ -9721,12 +9980,12 @@
     },
     {
       "id": "spitex-ch-def595cd59d0",
-      "slug": "sachbearbeiterin-sachbearbeiter-a-finanz-e-rechnungswesen-administration-50-spitex-nord-ost-aargau-noa-ag-ehrendingen",
+      "slug": "impiegato-a-finanza-e-contabilita-amministrazione-50-spitex-nord-ost-aargau-noa-ag-ehrendingen",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-a-finanz-und-rechnungswesen-administration-50-spitex-ch",
-        "it": "sachbearbeiterin-sachbearbeiter-a-finanz-e-rechnungswesen-administration-50-spitex-nord-ost-aargau-noa-ag-ehrendingen",
-        "en": "sachbearbeiterin-sachbearbeiter-a-finanz-und-rechnungswesen-administration-50-spitex-ch",
-        "fr": "sachbearbeiterin-sachbearbeiter-a-finanz-und-rechnungswesen-administration-50-spitex-ch"
+        "it": "impiegato-a-finanza-e-contabilita-amministrazione-50-spitex-nord-ost-aargau-noa-ag-ehrendingen",
+        "en": "personnel-personnel-a-finance-and-accounting-administration-50-spitex-nord-ost-aargau-noa-ag-ehrendingen",
+        "fr": "personnel-a-finances-et-comptabilite-administration-50-spitex-nord-ost-aargau-noa-ag-ehrendingen"
       },
       "company": "Spitex Nord Ost Aargau (NOA) AG",
       "companyKey": "spitex-ch",
@@ -9774,10 +10033,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiterin-sachbearbeiter-a-finanz-und-rechnungswesen-administration-50-spitex-ch",
+          "sachbearbeiterin-sachbearbeiter-a-finanz-e-rechnungswesen-administration-50-spitex-nord-ost-aargau-noa-ag-ehrendingen"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-a-finanz-e-rechnungswesen-administration-50-spitex-nord-ost-aargau-noa-ag-ehrendingen",
           "sachbearbeiterin-sachbearbeiter-a-finanz-und-rechnungswesen-administration-50-spitex-ch"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-a-finanz-e-rechnungswesen-administration-50-spitex-nord-ost-aargau-noa-ag-ehrendingen",
+          "sachbearbeiterin-sachbearbeiter-a-finanz-und-rechnungswesen-administration-50-spitex-ch"
+        ],
+        "de": [
+          "sachbearbeiterin-sachbearbeiter-a-finanz-e-rechnungswesen-administration-50-spitex-nord-ost-aargau-noa-ag-ehrendingen"
         ]
       },
       "previousSlugs": [
+        "sachbearbeiterin-sachbearbeiter-a-finanz-e-rechnungswesen-administration-50-spitex-nord-ost-aargau-noa-ag-ehrendingen",
         "sachbearbeiterin-sachbearbeiter-a-finanz-und-rechnungswesen-administration-50-spitex-ch"
       ],
       "salaryMin": 31300,
@@ -9800,12 +10072,12 @@
     },
     {
       "id": "spitex-ch-9fbf09dc92a2",
-      "slug": "fachperson-gesundheit-efz-psychiatrie-40-80-spitex-ch-olten",
+      "slug": "specialista-sanitario-efz-psichiatria-40-80-spitex-region-olten-olten",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-psychiatrie-40-80-spitex-ch-olten",
-        "it": "fachperson-gesundheit-efz-psychiatrie-40-80-spitex-ch-olten",
-        "en": "fachperson-gesundheit-efz-psychiatrie-40-80-spitex-ch-olten",
-        "fr": "fachperson-gesundheit-efz-psychiatrie-40-80-spitex-ch-olten"
+        "it": "specialista-sanitario-efz-psichiatria-40-80-spitex-region-olten-olten",
+        "en": "health-professional-efz-psychiatry-40-80-spitex-region-olten-olten",
+        "fr": "professionnels-de-la-sante-efz-psychiatrie-40-80-spitex-region-olten-olten"
       },
       "company": "Spitex Region Olten",
       "companyKey": "spitex-ch",
@@ -9867,16 +10139,27 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:13.633Z"
+      "firstSeenAt": "2026-12-24T22:51:13.633Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-psychiatrie-40-80-spitex-ch-olten"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-psychiatrie-40-80-spitex-ch-olten"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-psychiatrie-40-80-spitex-ch-olten"
+        ]
+      }
     },
     {
       "id": "spitex-ch-d96c58ad5f4e",
-      "slug": "dipl-pflegefachperson-hf-mehr-verantwortung-mehr-moglichkeiten-60-100-spitex-ch",
+      "slug": "dipl-cura-professionale-hf-piu-responsabilita-piu-opportunita-60-100-spitex-thierstein-dorneckberg-breitenbach",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-mehr-verantwortung-mehr-moglichkeiten-60-100-spitex-ch",
-        "it": "dipl-pflegefachperson-hf-mehr-verantwortung-mehr-moglichkeiten-60-100-spitex-ch",
-        "en": "dipl-pflegefachperson-hf-mehr-verantwortung-mehr-moglichkeiten-60-100-spitex-ch",
-        "fr": "dipl-pflegefachperson-hf-mehr-verantwortung-mehr-moglichkeiten-60-100-spitex-ch"
+        "it": "dipl-cura-professionale-hf-piu-responsabilita-piu-opportunita-60-100-spitex-thierstein-dorneckberg-breitenbach",
+        "en": "dipl-care-professional-hf-more-responsibility-more-opportunities-60-100-spitex-thierstein-dorneckberg-breitenbach",
+        "fr": "dipl-soins-professionnels-hf-plus-de-responsabilite-plus-de-possibilites-60-100-spitex-thierstein-dorneckberg"
       },
       "company": "SPITEX Thierstein/Dorneckberg",
       "companyKey": "spitex-ch",
@@ -9939,16 +10222,27 @@
       "streetAddress": "Breitenbach",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:12.958Z"
+      "firstSeenAt": "2026-12-24T22:51:12.958Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-mehr-verantwortung-mehr-moglichkeiten-60-100-spitex-ch"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-mehr-verantwortung-mehr-moglichkeiten-60-100-spitex-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-mehr-verantwortung-mehr-moglichkeiten-60-100-spitex-ch"
+        ]
+      }
     },
     {
       "id": "spitex-ch-3ef9971abe83",
-      "slug": "fachperson-gesundheit-efz-40-70-spitex-ch-buren-so",
+      "slug": "efz-specialista-sanitario-40-70-spitex-thierstein-dorneckberg-buren-so",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-40-70-spitex-ch-buren-so",
-        "it": "fachperson-gesundheit-efz-40-70-spitex-ch-buren-so",
-        "en": "fachperson-gesundheit-efz-40-70-spitex-ch-buren-so",
-        "fr": "fachperson-gesundheit-efz-40-70-spitex-ch-buren-so"
+        "it": "efz-specialista-sanitario-40-70-spitex-thierstein-dorneckberg-buren-so",
+        "en": "health-professional-efz-40-70-spitex-thierstein-dorneckberg-buren-so",
+        "fr": "professionnels-de-la-sante-efz-40-70-spitex-thierstein-dorneckberg-buren-so"
       },
       "company": "SPITEX Thierstein/Dorneckberg",
       "companyKey": "spitex-ch",
@@ -10011,7 +10305,18 @@
       "streetAddress": "Büren SO",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T22:51:12.622Z"
+      "firstSeenAt": "2026-12-24T22:51:12.622Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-40-70-spitex-ch-buren-so"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-40-70-spitex-ch-buren-so"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-40-70-spitex-ch-buren-so"
+        ]
+      }
     },
     {
       "id": "spitex-ch-d5057905f8ad",
@@ -11055,8 +11360,8 @@
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-40-80-spitex-ch-liestal",
         "it": "assistente-sanitario-a-crs-40-80-spitex-regio-liestal-liestal",
-        "en": "assistente-sanitario-a-crs-40-80-spitex-regio-liestal-liestal",
-        "fr": "assistente-sanitario-a-crs-40-80-spitex-regio-liestal-liestal"
+        "en": "nursing-assistant-srk-40-80-spitex-regio-liestal-liestal",
+        "fr": "assistant-infirmier-srk-40-80-spitex-regio-liestal-liestal"
       },
       "company": "Spitex Regio Liestal",
       "companyKey": "spitex-ch",
@@ -11108,10 +11413,12 @@
           "pflegehelfer-in-srk-40-80-spitex-ch-liestal"
         ],
         "en": [
-          "pflegehelfer-in-srk-40-80-spitex-ch-liestal"
+          "pflegehelfer-in-srk-40-80-spitex-ch-liestal",
+          "assistente-sanitario-a-crs-40-80-spitex-regio-liestal-liestal"
         ],
         "fr": [
-          "pflegehelfer-in-srk-40-80-spitex-ch-liestal"
+          "pflegehelfer-in-srk-40-80-spitex-ch-liestal",
+          "assistente-sanitario-a-crs-40-80-spitex-regio-liestal-liestal"
         ]
       },
       "previousSlugs": [

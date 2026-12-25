@@ -798,10 +798,10 @@
     },
     {
       "id": "skan-com-28a85d05bf7a",
-      "slug": "service-qualification-technician-based-around-zurich-allschwil-skan-com-ch",
+      "slug": "tecnico-con-sede-a-zurigo-skan-ag-allschwil",
       "slugByLocale": {
         "en": "service-qualification-technician-based-around-zurich-allschwil-skan-com-ch",
-        "it": "service-qualification-technician-based-around-zurich-allschwil-skan-com-ch",
+        "it": "tecnico-con-sede-a-zurigo-skan-ag-allschwil",
         "de": "service-qualification-technician-based-around-zurich-allschwil-skan-com-ch",
         "fr": "service-qualification-technician-based-around-zurich-allschwil-skan-com-ch"
       },
@@ -879,7 +879,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T22:39:16.981Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:39:16.981Z"
+      "firstSeenAt": "2026-12-24T22:39:16.981Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-qualification-technician-based-around-zurich-allschwil-skan-com-ch"
+        ]
+      }
     },
     {
       "id": "skan-com-0e92cb1d966d",

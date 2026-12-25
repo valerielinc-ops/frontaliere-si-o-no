@@ -12261,12 +12261,12 @@
     },
     {
       "id": "ottos-e0273806ff05",
-      "slug": "aushilfe-verkaufer-in-food-non-food-ottos-oberburg",
+      "slug": "venditore-supplente-alimenti-non-alimentari-otto-s-ag-oberburg",
       "slugByLocale": {
         "de": "aushilfe-verkaufer-in-food-non-food-ottos-oberburg",
-        "it": "aushilfe-verkaufer-in-food-non-food-ottos-oberburg",
-        "en": "aushilfe-verkaufer-in-food-non-food-ottos-oberburg",
-        "fr": "aushilfe-verkaufer-in-food-non-food-ottos-oberburg"
+        "it": "venditore-supplente-alimenti-non-alimentari-otto-s-ag-oberburg",
+        "en": "substitute-salesperson-food-non-food-otto-s-ag-oberburg",
+        "fr": "vendeur-suppleant-aliment-non-alimentaire-otto-s-ag-oberburg"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -12333,7 +12333,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T22:49:55.238Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:49:55.238Z"
+      "firstSeenAt": "2026-12-24T22:49:55.238Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-verkaufer-in-food-non-food-ottos-oberburg"
+        ],
+        "en": [
+          "aushilfe-verkaufer-in-food-non-food-ottos-oberburg"
+        ],
+        "fr": [
+          "aushilfe-verkaufer-in-food-non-food-ottos-oberburg"
+        ]
+      }
     },
     {
       "id": "ottos-4acc34ec6de3",

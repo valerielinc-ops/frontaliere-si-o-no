@@ -2533,7 +2533,7 @@
       "id": "coople-com-b61d43074866",
       "slug": "carriera-coople-ag-magenwil",
       "slugByLocale": {
-        "de": "pflegehilfe-magenwil-coople-com-ch",
+        "de": "pflegehilfe-coople-ag-magenwil",
         "it": "carriera-coople-ag-magenwil",
         "en": "caregivers-coople-ag-magenwil",
         "fr": "les-soignants-coople-ag-magenwil"
@@ -2608,10 +2608,16 @@
         ],
         "fr": [
           "pflegehilfe-magenwil-coople-com-ch"
+        ],
+        "de": [
+          "pflegehilfe-magenwil-coople-com-ch"
         ]
       },
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-25T09:19:55.776Z"
+      "crawlerMissAt": "2026-12-25T09:19:55.776Z",
+      "previousSlugs": [
+        "pflegehilfe-magenwil-coople-com-ch"
+      ]
     },
     {
       "id": "coople-com-667d4e01fce4",

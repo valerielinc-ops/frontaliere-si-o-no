@@ -12211,10 +12211,10 @@
       "id": "medbase-fd735b1b8458",
       "slug": "assistente-medico-medbase-bulle",
       "slugByLocale": {
+        "fr": "assistante-medicale-medbase-bulle",
         "it": "assistente-medico-medbase-bulle",
         "en": "medical-assistant-medbase-bulle",
-        "de": "arzthelferin-medbase-bulle",
-        "fr": "assistante-medicale-medbase-ch"
+        "de": "arzthelferin-medbase-bulle"
       },
       "company": "Medbase",
       "companyKey": "medbase",
@@ -12257,21 +12257,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "JR08259",
-      "previousSlugsByLocale": {
-        "it": [
-          "assistante-medicale-medbase-ch"
-        ],
-        "en": [
-          "assistante-medicale-medbase-ch"
-        ],
-        "de": [
-          "assistante-medicale-medbase-ch"
-        ]
-      },
-      "previousSlugs": [
-        "assistante-medicale-medbase-ch"
-      ],
-      "firstSeenAt": "2026-12-24T21:05:25.923Z",
       "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -12289,7 +12274,25 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:05:54.539Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T21:05:25.923Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistante-medicale-medbase-ch"
+        ],
+        "en": [
+          "assistante-medicale-medbase-ch"
+        ],
+        "de": [
+          "assistante-medicale-medbase-ch"
+        ],
+        "fr": [
+          "assistante-medicale-medbase-ch"
+        ]
+      },
+      "previousSlugs": [
+        "assistante-medicale-medbase-ch"
+      ]
     },
     {
       "id": "medbase-a368f0bec482",

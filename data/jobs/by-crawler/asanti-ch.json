@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "asanti-ch-3842cc787b9c",
-      "slug": "fachperson-facility-management-100-8000-zurich-asanti-ch-ch",
+      "slug": "gestione-professionale-della-struttura-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "fachperson-facility-management-100-8000-zurich-asanti-ch-ch",
-        "it": "fachperson-facility-management-100-8000-zurich-asanti-ch-ch",
-        "en": "fachperson-facility-management-100-8000-zurich-asanti-ch-ch",
-        "fr": "fachperson-facility-management-100-8000-zurich-asanti-ch-ch"
+        "it": "gestione-professionale-della-struttura-100-asanti-ag-zurich",
+        "en": "professional-facility-management-100-asanti-ag-zurich",
+        "fr": "gestion-professionnelle-des-installations-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -72,7 +72,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.334Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-25T21:41:33.494Z"
+      "firstSeenAt": "2026-11-25T21:41:33.494Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-facility-management-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "fachperson-facility-management-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "fachperson-facility-management-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-2028be208e3f",
@@ -331,12 +342,12 @@
     },
     {
       "id": "asanti-ch-198079ffc4df",
-      "slug": "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "hr-generalista-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch",
+        "it": "hr-generalista-80-100-asanti-ag-8000-zurich",
         "en": "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch"
+        "fr": "rh-generaliste-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -398,16 +409,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.326Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T21:44:26.517Z"
+      "firstSeenAt": "2026-11-17T21:44:26.517Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "hr-generalist-in-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-da147e5c41c8",
-      "slug": "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "impiegato-clienti-fornitori-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch"
+        "it": "impiegato-clienti-fornitori-80-100-asanti-ag-8000-zurich",
+        "en": "accounts-payable-clerk-80-100-asanti-ag-8000-zurich",
+        "fr": "commis-aux-comptes-fournisseurs-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -469,7 +488,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.326Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.326Z"
+      "firstSeenAt": "2026-12-24T22:38:07.326Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kreditoren-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-086ade4e0cea",
@@ -478,7 +508,7 @@
         "de": "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch",
         "it": "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch",
         "en": "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch"
+        "fr": "recruteur-rh-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -540,7 +570,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.325Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:34:04.109Z"
+      "firstSeenAt": "2026-12-08T21:34:04.109Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "hr-recruiter-in-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-ec4a1aad2617",
@@ -629,10 +664,10 @@
     },
     {
       "id": "asanti-ch-92cac6dac2b3",
-      "slug": "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch",
+      "slug": "assistente-esecutivo-100-m-f-d-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch",
-        "it": "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch",
+        "it": "assistente-esecutivo-100-m-f-d-asanti-ag-8000-zurich",
         "en": "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch",
         "fr": "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch"
       },
@@ -696,16 +731,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.324Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:34:04.108Z"
+      "firstSeenAt": "2026-12-08T21:34:04.108Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "executive-assistant-100-w-m-d-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-77e18d64cde2",
-      "slug": "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
+      "slug": "executive-assistant-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "it": "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "en": "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "fr": "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        "it": "executive-assistant-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
+        "en": "executive-assistant-100-mandatory-banking-experience-asanti-ag-zurich",
+        "fr": "assistant-executif-100-experience-bancaire-obligatoire-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -767,16 +807,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.324Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-25T09:39:46.523Z"
+      "firstSeenAt": "2026-11-25T09:39:46.523Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "executive-assistant-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-8c1ff133623d",
-      "slug": "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch",
+      "slug": "addetto-contabile-80-100-asanti-ag-4600-olten",
       "slugByLocale": {
         "de": "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch",
-        "it": "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch",
-        "en": "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch"
+        "it": "addetto-contabile-80-100-asanti-ag-4600-olten",
+        "en": "accounting-clerk-80-100-asanti-ag-4600-olten",
+        "fr": "commis-comptable-80-100-asanti-ag-4600-olten"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -838,7 +889,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.323Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.323Z"
+      "firstSeenAt": "2026-12-24T22:38:07.323Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-buchhaltung-80-100-4600-olten-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-d6d3e517662f",
@@ -931,12 +993,12 @@
     },
     {
       "id": "asanti-ch-b7bc3581eaad",
-      "slug": "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "assistente-esecutivo-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch",
-        "it": "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch",
-        "en": "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch"
+        "it": "assistente-esecutivo-80-100-asanti-ag-8000-zurich",
+        "en": "executive-assistant-80-100-asanti-ag-8000-zurich",
+        "fr": "assistant-executif-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -998,14 +1060,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.323Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.323Z"
+      "firstSeenAt": "2026-12-24T22:38:07.323Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "assistent-in-geschaftsleitung-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-86ff63bfa630",
-      "slug": "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-contabile-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch",
+        "it": "addetto-contabile-80-100-asanti-ag-8000-zurich",
         "en": "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch",
         "fr": "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch"
       },
@@ -1069,16 +1142,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.322Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T21:57:25.556Z"
+      "firstSeenAt": "2026-12-19T21:57:25.556Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-rechnungswesen-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-00ab1e326c2c",
-      "slug": "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
+      "slug": "senior-assistente-80-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "it": "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "en": "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch",
-        "fr": "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        "it": "senior-assistente-80-100-esperienza-bancaria-obbligatoria-asanti-ag-8000-zurich",
+        "en": "senior-assistant-80-100-mandatory-banking-experience-asanti-ag-8000-zurich",
+        "fr": "senior-assistant-80-100-d-experience-bancaire-obligatoire-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1140,7 +1218,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.322Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.322Z"
+      "firstSeenAt": "2026-12-24T22:38:07.322Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "senior-assistent-in-80-100-zwingend-bankerfahrung-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-4d37eab08705",
@@ -1240,8 +1329,8 @@
       "slugByLocale": {
         "de": "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich",
         "it": "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz",
-        "en": "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich",
-        "fr": "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich"
+        "en": "field-sales-employee-fastening-technology-100-sales-region-german-speaking-switzerland-asanti-ag-8000-zurich",
+        "fr": "technologie-de-fixation-des-employes-de-vente-sur-le-terrain-100-region-de-vente-suisse-germanophone-asanti-ag-8000"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1290,13 +1379,15 @@
           "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz"
         ],
         "en": [
-          "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz"
+          "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz",
+          "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich"
         ],
         "de": [
           "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz"
         ],
         "fr": [
-          "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz"
+          "aussendienstmitarbeiter-in-befestigungstechnik-100-amp-8211-vertriebsregion-deutschschweiz",
+          "aussendienstmitarbeiter-in-befestigungstechnik-100-vertriebsregion-deutschschweiz-asanti-ag-zurich"
         ]
       },
       "previousSlugs": [
@@ -1324,12 +1415,12 @@
     },
     {
       "id": "asanti-ch-9f2687bf8f03",
-      "slug": "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-ai-conti-da-pagare-60-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch"
+        "it": "addetto-ai-conti-da-pagare-60-100-asanti-ag-8000-zurich",
+        "en": "accounts-payable-clerk-60-100-asanti-ag-8000-zurich",
+        "fr": "commis-aux-comptes-fournisseurs-60-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1391,16 +1482,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.320Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.320Z"
+      "firstSeenAt": "2026-12-24T22:38:07.320Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kreditoren-debitoren-60-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-6d829209a16e",
-      "slug": "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "gestore-immobiliare-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch",
-        "en": "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch"
+        "it": "gestore-immobiliare-80-100-asanti-ag-8000-zurich",
+        "en": "property-manager-80-100-asanti-ag-8000-zurich",
+        "fr": "gestionnaire-immobilier-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1462,7 +1564,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.320Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.320Z"
+      "firstSeenAt": "2026-12-24T22:38:07.320Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "immobilienbewirtschafter-in-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-cf5b17cd8360",
@@ -1549,12 +1662,12 @@
     },
     {
       "id": "asanti-ch-27619bc42d5b",
-      "slug": "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch",
+      "slug": "consulente-di-vendita-shoe-fashion-100-citta-di-zurigo-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch",
-        "it": "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch",
-        "en": "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch",
-        "fr": "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch"
+        "it": "consulente-di-vendita-shoe-fashion-100-citta-di-zurigo-asanti-ag-8000-zurich",
+        "en": "sales-consultant-shoe-fashion-100-city-of-zurich-asanti-ag-8000-zurich",
+        "fr": "consultant-en-vente-shoe-fashion-100-ville-de-zurich-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1616,7 +1729,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.319Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.319Z"
+      "firstSeenAt": "2026-12-24T22:38:07.319Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "verkaufsberater-in-schuhmode-100-stadt-zurich-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-7d9e720a889a",
@@ -2048,7 +2172,7 @@
         "de": "controller-in-80-100-8000-zurich-asanti-ch-ch",
         "it": "controller-in-80-100-8000-zurich-asanti-ch-ch",
         "en": "controller-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "controller-in-80-100-8000-zurich-asanti-ch-ch"
+        "fr": "controleur-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2110,7 +2234,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.317Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-16T21:36:33.999Z"
+      "firstSeenAt": "2026-11-16T21:36:33.999Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "controller-in-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-c2d20b2d79bf",
@@ -2118,8 +2247,8 @@
       "slugByLocale": {
         "de": "operative-r-und-strategische-r-einkaufer-in-80-100-8000-zurich-asanti-ch-ch",
         "it": "operative-r-e-strategische-r-einkaufer-in-80-100-asanti-ag-zurich",
-        "en": "operative-r-und-strategische-r-einkaufer-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "operative-r-und-strategische-r-einkaufer-in-80-100-8000-zurich-asanti-ch-ch"
+        "en": "operational-and-strategic-buyer-80-100-asanti-ag-8000-zurich",
+        "fr": "acheteur-operationnel-et-strategique-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2166,6 +2295,12 @@
       "previousSlugsByLocale": {
         "it": [
           "operative-r-und-strategische-r-einkaufer-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "operative-r-und-strategische-r-einkaufer-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "operative-r-und-strategische-r-einkaufer-in-80-100-8000-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -2193,12 +2328,12 @@
     },
     {
       "id": "asanti-ch-992baedbc28e",
-      "slug": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "funzionario-amministrativo-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+        "it": "funzionario-amministrativo-80-100-asanti-ag-zurich",
+        "en": "administrative-officer-80-100-asanti-ag-zurich",
+        "fr": "responsable-administratif-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2260,7 +2395,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.316Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-14T09:45:31.033Z"
+      "firstSeenAt": "2026-11-14T09:45:31.033Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-29e7885e5505",
@@ -2441,12 +2587,12 @@
     },
     {
       "id": "asanti-ch-493cf068efc2",
-      "slug": "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "stipendio-specialistico-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch",
-        "it": "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch",
+        "it": "stipendio-specialistico-80-100-asanti-ag-8000-zurich",
         "en": "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch"
+        "fr": "paie-specialisee-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2508,7 +2654,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.315Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.315Z"
+      "firstSeenAt": "2026-12-24T22:38:07.315Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "spezialist-in-payroll-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-fefe22f001b3",
@@ -2678,12 +2832,12 @@
     },
     {
       "id": "asanti-ch-6e3c4be8dffa",
-      "slug": "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "impiegato-2-3-pilastro-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch"
+        "it": "impiegato-2-3-pilastro-80-100-asanti-ag-8000-zurich",
+        "en": "clerk-2nd-3rd-pillar-80-100-asanti-ag-8000-zurich",
+        "fr": "greffier-2e-3e-pilier-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2746,7 +2900,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.313Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:49:36.492Z"
+      "firstSeenAt": "2026-11-13T21:49:36.492Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-2-3-saule-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-957dc7134eb3",
@@ -2837,8 +3002,8 @@
       "slugByLocale": {
         "de": "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch",
         "it": "leiter-in-administration-con-guten-italienischkenntnissen-100-asanti-ag-zurich",
-        "en": "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch",
-        "fr": "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch"
+        "en": "head-of-administration-with-good-italian-skills-100-asanti-ag-8000-zurich",
+        "fr": "chef-de-l-administration-avec-de-bonnes-competences-en-italien-a-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2885,6 +3050,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "leiter-in-administration-mit-guten-italienischkenntnissen-100-8000-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -2916,8 +3087,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch",
         "it": "sachbearbeiter-in-vendita-servizio-interno-de-fr-80-100-asanti-ag-zurich",
-        "en": "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch"
+        "en": "internal-sales-administrator-de-fr-80-100-asanti-ag-8000-zurich",
+        "fr": "gestionnaire-administratif-administrative-des-ventes-internes-de-fr-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -2964,6 +3135,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-verkauf-innendienst-de-fr-80-100-8000-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -2991,12 +3168,12 @@
     },
     {
       "id": "asanti-ch-fdf150972dfb",
-      "slug": "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-a-al-servizio-vendite-interno-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch"
+        "it": "addetto-a-al-servizio-vendite-interno-80-100-asanti-ag-8000-zurich",
+        "en": "internal-sales-administrator-80-100-asanti-ag-8000-zurich",
+        "fr": "gestionnaire-du-service-commercial-interne-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3058,16 +3235,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.312Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.312Z"
+      "firstSeenAt": "2026-12-24T22:38:07.312Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-verkaufsinnendienst-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-eaf902866aee",
-      "slug": "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "stagista-di-vendita-impiegata-con-esperienza-esportativa-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch"
+        "it": "stagista-di-vendita-impiegata-con-esperienza-esportativa-80-100-asanti-ag-8000-zurich",
+        "en": "clerk-sales-intern-with-80-100-export-experience-asanti-ag-8000-zurich",
+        "fr": "stagiaire-commercial-commercial-avec-80-a-100-d-experience-a-l-export-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3129,7 +3317,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.312Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-07T21:41:12.628Z"
+      "firstSeenAt": "2026-12-07T21:41:12.628Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-verkaufsinnendienst-mit-exporterfahrung-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-d91793d0dcc6",
@@ -3137,8 +3336,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch",
         "it": "collaboratore-trice-in-datenerfassung-inkl-logistik-kommissionierung-100-asanti-ag-lenzburg",
-        "en": "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch",
-        "fr": "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch"
+        "en": "data-collection-employee-incl-logistics-order-picking-100-asanti-ag-5600-lenzburg",
+        "fr": "employe-e-charge-e-de-la-saisie-des-donnees-y-compris-la-logistique-la-preparation-des-commandes-100-asanti-ag-5600"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3185,6 +3384,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-datenerfassung-inkl-logistik-kommissionierung-100-5600-lenzburg-asanti-ch"
         ]
       },
       "previousSlugs": [
@@ -3216,8 +3421,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch",
         "it": "collaboratore-trice-in-logistik-kommissionierung-100-asanti-ag-lenzburg",
-        "en": "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch",
-        "fr": "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch"
+        "en": "logistics-order-picking-employee-100-asanti-ag-5600-lenzburg",
+        "fr": "employe-e-logistique-preparation-des-commandes-100-asanti-ag-5600-lenzburg"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3264,6 +3469,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-logistik-kommissionierung-100-5600-lenzburg-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -3291,10 +3502,10 @@
     },
     {
       "id": "asanti-ch-86cf5e363e2f",
-      "slug": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
+      "slug": "autista-notturno-ce-m-f-100-asanti-ag-8105-regensdorf",
       "slugByLocale": {
         "de": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
-        "it": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
+        "it": "autista-notturno-ce-m-f-100-asanti-ag-8105-regensdorf",
         "en": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
         "fr": "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
       },
@@ -3361,14 +3572,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:38:07.310Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:59.320Z"
+      "firstSeenAt": "2026-12-03T09:33:59.320Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-d0946d085598",
-      "slug": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
+      "slug": "coordinatore-della-logistica-della-catena-di-approvvigionamento-al-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
-        "it": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
+        "it": "coordinatore-della-logistica-della-catena-di-approvvigionamento-al-100-asanti-ag-8000-zurich",
         "en": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch",
         "fr": "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch"
       },
@@ -3432,7 +3648,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-23T22:38:07.310Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:11:04.056Z"
+      "firstSeenAt": "2026-12-19T01:11:04.056Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koordinator-in-logistik-supply-chain-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-277331741374",
@@ -3440,8 +3661,8 @@
       "slugByLocale": {
         "de": "kaufmannische-immobilienbewirtschafter-in-80-100-alle-8000-raum-zurich-und-aargau-asanti",
         "it": "kaufmannische-immobilienbewirtschafter-in-80-100-alle-asanti-ag-8000-raum-zurich-und-aargau",
-        "en": "kaufmannische-immobilienbewirtschafter-in-80-100-alle-8000-raum-zurich-und-aargau-asanti",
-        "fr": "kaufmannische-immobilienbewirtschafter-in-80-100-alle-8000-raum-zurich-und-aargau-asanti"
+        "en": "commercial-property-manager-80-100-all-asanti-ag-8000-raum-zurich-und-aargau",
+        "fr": "gestionnaire-commercial-e-de-biens-immobiliers-80-100-tous-asanti-ag-8000-raum-zurich-und-aargau"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3491,6 +3712,12 @@
       "previousSlugsByLocale": {
         "it": [
           "kaufmannische-immobilienbewirtschafter-in-80-100-alle-8000-raum-zurich-und-aargau-asanti"
+        ],
+        "en": [
+          "kaufmannische-immobilienbewirtschafter-in-80-100-alle-8000-raum-zurich-und-aargau-asanti"
+        ],
+        "fr": [
+          "kaufmannische-immobilienbewirtschafter-in-80-100-alle-8000-raum-zurich-und-aargau-asanti"
         ]
       },
       "previousSlugs": [
@@ -3522,8 +3749,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-in-der-immobilienbewirtschaftung-100-alle-8000-raum-zurich-und-aargau",
         "it": "collaboratore-trice-in-der-immobilienbewirtschaftung-100-alle-asanti-ag-8000-raum-zurich-und-aargau",
-        "en": "mitarbeiter-in-in-der-immobilienbewirtschaftung-100-alle-8000-raum-zurich-und-aargau",
-        "fr": "mitarbeiter-in-in-der-immobilienbewirtschaftung-100-alle-8000-raum-zurich-und-aargau"
+        "en": "property-management-employee-100-all-asanti-ag-8000-raum-zurich-und-aargau",
+        "fr": "collaborateur-collaboratrice-dans-la-gestion-immobiliere-100-tous-asanti-ag-8000-raum-zurich-und-aargau"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3569,6 +3796,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-in-der-immobilienbewirtschaftung-100-alle-8000-raum-zurich-und-aargau"
+        ],
+        "en": [
+          "mitarbeiter-in-in-der-immobilienbewirtschaftung-100-alle-8000-raum-zurich-und-aargau"
+        ],
+        "fr": [
           "mitarbeiter-in-in-der-immobilienbewirtschaftung-100-alle-8000-raum-zurich-und-aargau"
         ]
       },
@@ -3679,12 +3912,12 @@
     },
     {
       "id": "asanti-ch-1f1a43fa1e1c",
-      "slug": "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch",
+      "slug": "specialista-payroll-80-100-tutti-asanti-ag-8000-raum-zurich",
       "slugByLocale": {
         "de": "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch",
-        "it": "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch",
-        "en": "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch",
-        "fr": "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch"
+        "it": "specialista-payroll-80-100-tutti-asanti-ag-8000-raum-zurich",
+        "en": "specialist-payroll-80-100-all-asanti-ag-8000-raum-zurich",
+        "fr": "remuneration-des-specialistes-80-100-tous-asanti-ag-8000-raum-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3733,16 +3966,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch"
+          "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch",
+          "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch"
         ],
         "en": [
-          "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch"
+          "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch",
+          "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch"
         ],
         "de": [
           "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch"
         ],
         "fr": [
-          "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch"
+          "spezialist-payroll-80-amp-8211-100-alle-8000-raum-zurich-asanti-ch-ch",
+          "spezialist-payroll-80-100-alle-8000-raum-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -3871,10 +4107,10 @@
     },
     {
       "id": "asanti-ch-9bd3f3212b77",
-      "slug": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
+      "slug": "polivalente-d-ufficio-assistente-commerciale-tecnico-al-100-tutti-asanti-ag-8953-bezirk-dietikon",
       "slugByLocale": {
         "de": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
-        "it": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
+        "it": "polivalente-d-ufficio-assistente-commerciale-tecnico-al-100-tutti-asanti-ag-8953-bezirk-dietikon",
         "en": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch",
         "fr": "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch"
       },
@@ -3938,7 +4174,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:38:07.305Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:11:04.053Z"
+      "firstSeenAt": "2026-12-19T01:11:04.053Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "buro-allrounder-in-techn-verkaufsinnendienst-100-alle-8953-bezirk-dietikon-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-8e673da7466f",
@@ -3946,8 +4187,8 @@
       "slugByLocale": {
         "de": "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
         "it": "immobilienbewirtschafter-in-80-100-alle-asanti-ag-zurich",
-        "en": "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
-        "fr": "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+        "en": "property-manager-80-100-all-asanti-ag-8000-zurich-und-umgebung",
+        "fr": "gestionnaire-immobilier-80-100-tout-asanti-ag-8000-zurich-und-umgebung"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -3996,6 +4237,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+        ],
+        "en": [
+          "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+        ],
+        "fr": [
           "immobilienbewirtschafter-in-80-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
         ]
       },
@@ -4111,8 +4358,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
         "it": "sachbearbeiter-in-administration-100-alle-asanti-ag-zurich",
-        "en": "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+        "en": "administrative-officer-100-all-asanti-ag-8000-zurich-und-umgebung",
+        "fr": "responsable-administratif-a-100-tout-asanti-ag-8000-zurich-und-umgebung"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4162,6 +4409,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-administration-100-alle-8000-zurich-und-umgebung-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -4189,12 +4442,12 @@
     },
     {
       "id": "asanti-ch-c9484f7f316d",
-      "slug": "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch",
+      "slug": "affitto-di-impiegato-100-banca-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch",
+        "it": "affitto-di-impiegato-100-banca-asanti-ag-8000-zurich",
         "en": "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch"
+        "fr": "clerk-leasing-100-banque-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4256,7 +4509,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:38:07.302Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.302Z"
+      "firstSeenAt": "2026-12-24T22:38:07.302Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-leasing-100-bank-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-226792fba9ce",
@@ -4264,8 +4525,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch",
         "it": "sachbearbeiter-in-administration-100-befristet-bank-asanti-ag-zurich",
-        "en": "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch"
+        "en": "administration-clerk-100-fixed-term-bank-asanti-ag-8000-zurich",
+        "fr": "gestionnaire-administratif-administrative-100-cdd-banque-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4311,6 +4572,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
           "sachbearbeiter-in-administration-100-befristet-bank-8000-zurich-asanti-ch-ch"
         ]
       },
@@ -4515,8 +4782,8 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch",
         "it": "sachbearbeiter-in-mutationen-100-befristet-bank-asanti-ag-zurich",
-        "en": "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch"
+        "en": "amendments-clerk-100-fixed-term-bank-asanti-ag-8000-zurich",
+        "fr": "gestionnaire-des-mutations-100-cdd-banque-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4563,6 +4830,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-mutationen-100-befristet-bank-8000-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -4590,12 +4863,12 @@
     },
     {
       "id": "asanti-ch-51e5d5bf46cd",
-      "slug": "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-a-amministrativo-a-per-gli-uffici-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch"
+        "it": "addetto-a-amministrativo-a-per-gli-uffici-80-100-asanti-ag-8000-zurich",
+        "en": "administrative-clerk-for-public-authorities-80-100-asanti-ag-8000-zurich",
+        "fr": "gestionnaire-administratif-administrative-pour-les-administrations-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4657,16 +4930,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:38:07.299Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.299Z"
+      "firstSeenAt": "2026-12-24T22:38:07.299Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-amter-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-2e8107f33815",
-      "slug": "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-a-alle-operazioni-al-traffico-di-pagamento-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch"
+        "it": "addetto-a-alle-operazioni-al-traffico-di-pagamento-80-100-asanti-ag-8000-zurich",
+        "en": "payment-transactions-traffic-administrator-80-100-asanti-ag-8000-zurich",
+        "fr": "gestionnaire-des-operations-mouvements-de-paiement-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4728,16 +5012,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:38:07.298Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.298Z"
+      "firstSeenAt": "2026-12-24T22:38:07.298Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-zahlungstransaktionen-verkehr-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-fb663d70df67",
-      "slug": "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-a-alle-aperture-di-conti-80-100-banca-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch"
+        "it": "addetto-a-alle-aperture-di-conti-80-100-banca-asanti-ag-8000-zurich",
+        "en": "account-opening-administrator-80-100-bank-asanti-ag-8000-zurich",
+        "fr": "gestionnaire-des-ouvertures-de-compte-80-100-banque-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4799,7 +5094,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:38:07.298Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.298Z"
+      "firstSeenAt": "2026-12-24T22:38:07.298Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kontoeroffnungen-80-100-bank-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-457ef73b88da",
@@ -4807,8 +5113,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch",
         "it": "collaboratore-trice-in-front-kundenzone-100-bankenbereich-asanti-ag-zurich",
-        "en": "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch",
-        "fr": "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch"
+        "en": "front-of-house-customer-area-employee-100-banking-sector-asanti-ag-8000-zurich",
+        "fr": "employe-e-front-office-zone-clientele-100-secteur-bancaire-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4855,6 +5161,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-front-kundenzone-100-bankenbereich-8000-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -4882,12 +5194,12 @@
     },
     {
       "id": "asanti-ch-1be687c2bc59",
-      "slug": "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-a-amministrativo-a-80-100-nel-settore-finanziario-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+        "it": "addetto-a-amministrativo-a-80-100-nel-settore-finanziario-asanti-ag-8000-zurich",
+        "en": "administrative-clerk-80-100-in-the-financial-sector-asanti-ag-8000-zurich",
+        "fr": "collaborateur-collaboratrice-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -4949,7 +5261,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:38:07.297Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.297Z"
+      "firstSeenAt": "2026-12-24T22:38:07.297Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-2e9a0e49c000",
@@ -5043,10 +5366,10 @@
     },
     {
       "id": "asanti-ch-37fae8f86a5d",
-      "slug": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-a-risk-compliance-100-banca-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
+        "it": "addetto-a-risk-compliance-100-banca-asanti-ag-8000-zurich",
         "en": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch",
         "fr": "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
       },
@@ -5110,7 +5433,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:38:07.296Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.296Z"
+      "firstSeenAt": "2026-12-24T22:38:07.296Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-risk-amp-038-compliance-100-bank-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-beba9368acac",
@@ -5118,8 +5446,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch",
         "it": "collaboratore-trice-in-it-service-100-asanti-ag-zurich",
-        "en": "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch",
-        "fr": "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch"
+        "en": "it-service-employee-100-asanti-ag-zurich",
+        "fr": "employe-du-service-informatique-a-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5166,6 +5494,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-it-service-100-8000-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -5193,12 +5527,12 @@
     },
     {
       "id": "asanti-ch-7cc7febc5bb3",
-      "slug": "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch",
+      "slug": "consulente-senior-per-la-clientela-privata-80-100-settore-bancario-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch",
-        "it": "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch",
-        "en": "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch",
-        "fr": "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch"
+        "it": "consulente-senior-per-la-clientela-privata-80-100-settore-bancario-asanti-ag-8000-zurich",
+        "en": "senior-private-client-adviser-80-100-banking-sector-asanti-ag-8000-zurich",
+        "fr": "conseiller-conseillere-clientele-privee-senior-80-100-secteur-bancaire-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5260,7 +5594,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:38:07.295Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.295Z"
+      "firstSeenAt": "2026-12-24T22:38:07.295Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "senior-privatkundenberater-in-80-100-bankenbereich-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-53ce39cf25e0",
@@ -5351,8 +5696,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
         "it": "collaboratore-trice-in-administration-80-100-im-finanzsektor-asanti-ag-zurich",
-        "en": "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch",
-        "fr": "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+        "en": "administration-employee-80-100-in-the-financial-sector-asanti-ag-8000-zurich",
+        "fr": "employe-e-administratif-administrative-80-100-dans-le-secteur-financier-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5398,6 +5743,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-administration-80-100-im-finanzsektor-8000-zurich-asanti-ch-ch"
         ]
       },
@@ -5497,12 +5848,12 @@
     },
     {
       "id": "asanti-ch-27a8d444661b",
-      "slug": "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-a-consumer-finance-100-banca-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch",
+        "it": "addetto-a-consumer-finance-100-banca-asanti-ag-8000-zurich",
         "en": "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch"
+        "fr": "gestionnaire-consumer-finance-100-banque-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5564,7 +5915,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:38:07.291Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.291Z"
+      "firstSeenAt": "2026-12-24T22:38:07.291Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-consumer-finance-100-bank-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-4e2798143e88",
@@ -5572,8 +5931,8 @@
       "slugByLocale": {
         "de": "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch",
         "it": "lehrabganger-innen-per-kaufmannische-tatigkeiten-80-100-asanti-ag-zurich",
-        "en": "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch"
+        "en": "apprentices-completing-their-training-in-commercial-activities-80-100-asanti-ag-8000-zurich",
+        "fr": "apprenti-e-s-en-fin-de-formation-pour-des-activites-commerciales-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -5620,6 +5979,12 @@
       "previousSlugsByLocale": {
         "it": [
           "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-zurich-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -5647,10 +6012,10 @@
     },
     {
       "id": "asanti-ch-0654d69949f7",
-      "slug": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch",
+      "slug": "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg",
       "slugByLocale": {
         "de": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch",
-        "it": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch",
+        "it": "consulente-per-clienti-privati-80-100-settore-bancario-asanti-ag-brugg",
         "en": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch",
         "fr": "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch"
       },
@@ -5714,7 +6079,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T22:38:07.290Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:38:07.290Z"
+      "firstSeenAt": "2026-12-24T22:38:07.290Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berater-in-privatkunden-80-100-bankenbereich-5200-brugg-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-eb3dfd7e43d5",
@@ -5989,8 +6359,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch",
         "it": "installatore-trice-elettrico-a-cfc-m-w-d-asanti-ag-adliswil",
-        "en": "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch",
-        "fr": "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch"
+        "en": "electrical-installer-efz-m-f-d-asanti-ag-8134-adliswil",
+        "fr": "installateur-electrique-efz-h-f-d-asanti-ag-8134-adliswil"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -6036,6 +6406,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch"
+        ],
+        "en": [
+          "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch"
+        ],
+        "fr": [
           "elektroinstallateur-efz-m-w-d-8134-adliswil-asanti-ch-ch"
         ]
       },
