@@ -1,7 +1,7 @@
 {
   "key": "cordenpharma",
   "label": "CordenPharma",
-  "generatedAt": "2026-12-25T10:19:22.323Z",
+  "generatedAt": "2026-12-25T21:43:00.227Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -15,64 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 11764,
-  "avgDurationMs": 11764,
+  "durationMs": 11445,
+  "avgDurationMs": 11445,
   "durationHistory": [
-    11764
+    11445
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "cordenpharma-609cc48c7668",
-      "slug": "hr-generalist-50-60-a-tempo-determinato-cordenpharma-ettingen",
-      "company": "CordenPharma",
-      "companyKey": "cordenpharma",
-      "companyDomain": "cordenpharma.com",
-      "title": "HR Generalist 50-60% befristet",
-      "location": "Ettingen",
-      "canton": "BL",
-      "url": "https://career.cordenpharma.com/de/p/ettingen/jobs/21062/hr-generalist-50-60-befristet-mutterschaftsvertretung-befristet-auf-7-monate-befristung-0102202731082027",
-      "source": "CordenPharma Dedicated Parser (d.vinci)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:05:39.915Z",
-      "addressLocality": "Ettingen",
-      "addressRegion": "BL",
-      "streetAddress": "Brühlstrasse 50",
-      "postalCode": "4107",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Farmaceutico / CDMO",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://career.cordenpharma.com/de/p/ettingen/jobs/21062/hr-generalist-50-60-befristet-mutterschaftsvertretung-befristet-auf-7-monate-befristung-0102202731082027",
-      "firstSeenAt": "2026-12-15T05:39:49.966Z",
-      "salaryMin": 37500,
-      "salaryMax": 56100,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:05:39.915Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T10:05:43.442Z",
-      "_qualityScore": 91,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "cordenpharma-0e7425db2cb0",
@@ -86,7 +38,7 @@
       "url": "https://career.cordenpharma.com/de/p/ettingen/jobs/21043/reinigungsfachkraft-90-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:19:12.216Z",
+      "crawledAt": "2026-12-25T21:42:50.468Z",
       "addressLocality": "Ettingen",
       "addressRegion": "BL",
       "streetAddress": "Brühlstrasse 50",
@@ -109,7 +61,7 @@
       "salaryMax": 87800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T10:19:12.216Z",
+      "validThrough": "2027-02-24T21:42:50.468Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -131,7 +83,7 @@
       "url": "https://career.cordenpharma.com/de/p/ettingen/jobs/21024/anlagenfuhrer-mwd-3-schicht-ettingen-schweiz",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:19:11.834Z",
+      "crawledAt": "2026-12-25T21:42:50.079Z",
       "addressLocality": "Ettingen",
       "addressRegion": "BL",
       "streetAddress": "Brühlstrasse 50",
@@ -154,7 +106,7 @@
       "salaryMax": 97500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T10:19:11.834Z",
+      "validThrough": "2027-02-08T21:42:50.079Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -176,7 +128,7 @@
       "url": "https://career.cordenpharma.com/de/p/liestal/jobs/21050/senior-expert-analytical-development-team-leader-analytical-support-process-development-100-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:19:11.483Z",
+      "crawledAt": "2026-12-25T21:42:49.687Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "streetAddress": "Eichenweg 1 A",
@@ -200,7 +152,7 @@
       "salaryMax": 174000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T10:19:11.483Z",
+      "validThrough": "2027-02-25T21:42:49.687Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -222,7 +174,7 @@
       "url": "https://career.cordenpharma.com/de/p/liestal/jobs/20999/lernender-chemie-und-pharmatechnologe-efz-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:19:11.125Z",
+      "crawledAt": "2026-12-25T21:42:49.334Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "streetAddress": "Eichenweg 1 A",
@@ -245,7 +197,7 @@
       "salaryMax": 16800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T10:19:11.125Z",
+      "validThrough": "2027-01-24T21:42:49.334Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -267,7 +219,7 @@
       "url": "https://career.cordenpharma.com/de/p/liestal/jobs/20922/analytical-project-leader-apl-100-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:19:10.691Z",
+      "crawledAt": "2026-12-25T21:42:48.930Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "streetAddress": "Eichenweg 1 A",
@@ -290,7 +242,7 @@
       "salaryMax": 135500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T10:19:10.691Z",
+      "validThrough": "2027-01-24T21:42:48.930Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -301,5 +253,5 @@
       }
     }
   ],
-  "codeCommit": "c4ad3e2f95fa3f2d17a8c0d55c9b577ec62380e5"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }
