@@ -1,16 +1,16 @@
 {
   "key": "banca-cler",
   "label": "Cler",
-  "generatedAt": "2026-12-25T21:42:46.981Z",
+  "generatedAt": "2026-12-26T10:19:11.589Z",
   "total": 3,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 64771,
-  "avgDurationMs": 64771,
+  "durationMs": 54890,
+  "avgDurationMs": 54890,
   "durationHistory": [
-    64771
+    54890
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,10 +40,10 @@
       "datePosted": "2026-12-16",
       "postedDate": "2026-12-16",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-16T21:42:37.242Z",
+      "validThrough": "2027-03-16T10:19:00.780Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-25T21:42:37.242Z",
+      "crawledAt": "2026-12-26T10:19:00.780Z",
       "id": "company-uxeser",
       "contract": "part-time",
       "currency": "CHF",
@@ -91,10 +91,10 @@
       "datePosted": "2026-11-09",
       "postedDate": "2026-11-09",
       "postingDateSource": "reported",
-      "validThrough": "2027-02-07T21:42:37.242Z",
+      "validThrough": "2027-02-07T10:19:00.780Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-25T21:42:37.242Z",
+      "crawledAt": "2026-12-26T10:19:00.780Z",
       "id": "company-4w98tr",
       "contract": "part-time",
       "currency": "CHF",
@@ -139,10 +139,10 @@
       "datePosted": "2026-10-19",
       "postedDate": "2026-10-19",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-24T21:42:37.242Z",
+      "validThrough": "2027-01-25T10:19:00.780Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-25T21:42:37.242Z",
+      "crawledAt": "2026-12-26T10:19:00.780Z",
       "id": "company-bjh1s",
       "contract": "full-time",
       "currency": "CHF",
@@ -164,5 +164,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }

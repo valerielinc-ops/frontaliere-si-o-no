@@ -1,7 +1,7 @@
 {
   "key": "fnz",
   "label": "FNZ",
-  "generatedAt": "2026-12-25T22:39:17.316Z",
+  "generatedAt": "2026-12-26T10:30:42.877Z",
   "total": 2,
   "discovered": 63,
   "parsed": 2,
@@ -11,10 +11,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 13903,
-  "avgDurationMs": 13903,
+  "durationMs": 11595,
+  "avgDurationMs": 11595,
   "durationHistory": [
-    13903
+    11595
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -49,7 +49,7 @@
       "jobReqId": "REQ-17841",
       "id": "fnz-e99d6f67208e",
       "firstSeenAt": "2026-12-19T00:05:39.531Z",
-      "crawledAt": "2026-12-25T22:39:16.807Z",
+      "crawledAt": "2026-12-26T10:30:42.475Z",
       "salaryMin": 75000,
       "salaryMax": 120500,
       "currency": "CHF",
@@ -57,7 +57,7 @@
       "postalCode": "6830",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:39:16.807Z",
+      "validThrough": "2027-03-02T10:30:42.475Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -96,7 +96,7 @@
       "jobReqId": "REQ-16005",
       "id": "fnz-addd1ea2604e",
       "firstSeenAt": "2026-09-04T13:28:24.249Z",
-      "crawledAt": "2026-12-25T22:39:16.807Z",
+      "crawledAt": "2026-12-26T10:30:42.475Z",
       "salaryMin": 63000,
       "salaryMax": 100000,
       "currency": "CHF",
@@ -104,7 +104,7 @@
       "postalCode": "6830",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:39:16.807Z",
+      "validThrough": "2027-01-25T10:30:42.475Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -115,5 +115,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }

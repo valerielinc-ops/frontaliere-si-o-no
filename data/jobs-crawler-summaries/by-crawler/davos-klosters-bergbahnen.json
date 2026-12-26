@@ -1,16 +1,16 @@
 {
   "key": "davos-klosters-bergbahnen",
   "label": "Davos Klosters Bergbahnen",
-  "generatedAt": "2026-12-25T22:35:54.820Z",
+  "generatedAt": "2026-12-26T10:49:00.935Z",
   "total": 5,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 10777,
-  "avgDurationMs": 10777,
+  "durationMs": 10205,
+  "avgDurationMs": 10205,
   "durationHistory": [
-    10777
+    10205
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Service-Restaurant-Bolgen-Plaza-100_j_3958627",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:35:44.441Z",
+      "crawledAt": "2026-12-26T10:48:51.112Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-02T15:04:03.244Z",
       "salaryMin": 63500,
@@ -49,7 +49,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:35:44.441Z",
+      "validThrough": "2027-01-25T10:48:51.112Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -81,7 +81,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Seilbahnmechatroniker-in-Parsenn-100_j_3958639",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:35:44.354Z",
+      "crawledAt": "2026-12-26T10:48:51.019Z",
       "firstSeenAt": "2026-11-04T09:27:08.619Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -91,7 +91,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:35:44.354Z",
+      "validThrough": "2027-01-25T10:48:51.019Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -123,7 +123,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Paechter-in-Bergrestaurant-Hubelhuette-Rinerhorn_j_4066125",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:35:44.263Z",
+      "crawledAt": "2026-12-26T10:48:50.928Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T11:49:14.792Z",
       "salaryMin": 63500,
@@ -134,7 +134,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T22:35:44.263Z",
+      "validThrough": "2027-02-06T10:48:50.928Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -166,7 +166,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebselektriker-in-Immobilienunterhalt-100_j_3958640",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:35:44.165Z",
+      "crawledAt": "2026-12-26T10:48:50.836Z",
       "firstSeenAt": "2026-11-04T09:27:07.823Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -176,7 +176,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:35:44.165Z",
+      "validThrough": "2027-01-25T10:48:50.836Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -208,7 +208,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebs-Mechaniker-in-Parsenn-100_j_3958638",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:35:44.066Z",
+      "crawledAt": "2026-12-26T10:48:50.738Z",
       "firstSeenAt": "2026-11-03T21:58:55.152Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -218,7 +218,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:35:44.066Z",
+      "validThrough": "2027-01-25T10:48:50.738Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -229,5 +229,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }

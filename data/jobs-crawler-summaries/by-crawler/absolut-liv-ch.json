@@ -1,7 +1,7 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-25T22:53:10.464Z",
+  "generatedAt": "2026-12-26T10:46:29.552Z",
   "total": 1,
   "discovered": 99,
   "parsed": 92,
@@ -236,10 +236,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 126454,
-  "avgDurationMs": 126454,
+  "durationMs": 122765,
+  "avgDurationMs": 122765,
   "durationHistory": [
-    126454
+    122765
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -255,7 +255,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100054-11-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:52:57.157Z",
+      "crawledAt": "2026-12-26T10:46:19.974Z",
       "addressLocality": "Region Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -278,7 +278,7 @@
       "salaryMax": 82000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:52:57.157Z",
+      "validThrough": "2027-02-16T10:46:19.974Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-25T11:08:00.682Z",
       "_qualityScore": 84,
@@ -292,5 +292,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }

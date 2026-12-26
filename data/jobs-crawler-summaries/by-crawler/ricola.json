@@ -1,7 +1,7 @@
 {
   "key": "ricola",
   "label": "Ricola",
-  "generatedAt": "2026-12-25T21:16:54.738Z",
+  "generatedAt": "2026-12-26T09:48:30.339Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 10273,
-  "avgDurationMs": 10273,
+  "durationMs": 11218,
+  "avgDurationMs": 11218,
   "durationHistory": [
-    10273
+    11218
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://career.ricola.com/Vacancies/1070/Description/2",
       "source": "Ricola Dedicated Parser (Umantis listing tenant 2747)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T21:16:45.656Z",
+      "crawledAt": "2026-12-26T09:48:20.172Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "streetAddress": "Baselstrasse 31",
@@ -62,7 +62,7 @@
       "salaryMax": 124500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:16:45.656Z",
+      "validThrough": "2027-03-05T09:48:20.172Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://career.ricola.com/Vacancies/1073/Description/2",
       "source": "Ricola Dedicated Parser (Umantis listing tenant 2747)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T21:16:45.348Z",
+      "crawledAt": "2026-12-26T09:48:19.875Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "streetAddress": "Baselstrasse 31",
@@ -108,7 +108,7 @@
       "salaryMax": 124500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T21:16:45.348Z",
+      "validThrough": "2027-03-24T09:48:19.875Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -119,5 +119,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-du-valais",
-  "assembledAt": "2026-12-25T10:16:41.283Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-26T09:56:57.891Z",
+  "runId": "179827561829971260",
   "jobs": [
     {
       "id": "hopital-du-valais-58323e4bcee1",
@@ -47,7 +47,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4efe0cbb87918f54dbd6ebd30cbb35be/ATSANN0004722/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:29.415Z",
+      "crawledAt": "2026-12-26T09:56:45.949Z",
       "_hvsMeta": {
         "number": "ATSANN0004722",
         "sysId": "4efe0cbb87918f54dbd6ebd30cbb35be",
@@ -88,7 +88,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:29.415Z",
+      "validThrough": "2027-01-25T09:56:45.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/022404fb83d9c39417a39d20ceaad393/ATSANN0004721/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:29.174Z",
+      "crawledAt": "2026-12-26T09:56:45.701Z",
       "_hvsMeta": {
         "number": "ATSANN0004721",
         "sysId": "022404fb83d9c39417a39d20ceaad393",
@@ -176,7 +176,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:29.174Z",
+      "validThrough": "2027-01-25T09:56:45.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/470810f387d58f54dbd6ebd30cbb3533/ATSANN0004731/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:28.924Z",
+      "crawledAt": "2026-12-26T09:56:45.452Z",
       "_hvsMeta": {
         "number": "ATSANN0004731",
         "sysId": "470810f387d58f54dbd6ebd30cbb3533",
@@ -271,7 +271,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:28.924Z",
+      "validThrough": "2027-01-25T09:56:45.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -318,7 +318,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3706103387958f54dbd6ebd30cbb35f5/ATSANN0004728/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:28.680Z",
+      "crawledAt": "2026-12-26T09:56:45.176Z",
       "_hvsMeta": {
         "number": "ATSANN0004728",
         "sysId": "3706103387958f54dbd6ebd30cbb35f5",
@@ -364,7 +364,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:28.680Z",
+      "validThrough": "2027-01-25T09:56:45.176Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -411,7 +411,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7659a0d287f20f50dbd6ebd30cbb35ab/ATSANN0004855/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:28.433Z",
+      "crawledAt": "2026-12-26T09:56:44.930Z",
       "_hvsMeta": {
         "number": "ATSANN0004855",
         "sysId": "7659a0d287f20f50dbd6ebd30cbb35ab",
@@ -451,7 +451,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:28.433Z",
+      "validThrough": "2027-01-25T09:56:44.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -498,7 +498,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fb1bef51470f8310296bd1eb736d4347/ATSANN0004869/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:28.189Z",
+      "crawledAt": "2026-12-26T09:56:44.688Z",
       "_hvsMeta": {
         "number": "ATSANN0004869",
         "sysId": "fb1bef51470f8310296bd1eb736d4347",
@@ -539,7 +539,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:28.189Z",
+      "validThrough": "2027-01-25T09:56:44.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -586,7 +586,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dfdd86de976626501b87322f2153af9d/ATSANN0004228/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:27.943Z",
+      "crawledAt": "2026-12-26T09:56:44.445Z",
       "_hvsMeta": {
         "number": "ATSANN0004228",
         "sysId": "dfdd86de976626501b87322f2153af9d",
@@ -627,7 +627,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:27.943Z",
+      "validThrough": "2027-01-25T09:56:44.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -674,7 +674,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3925254147538354ff8065f8736d4338/ATSANN0004899/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:27.699Z",
+      "crawledAt": "2026-12-26T09:56:44.201Z",
       "_hvsMeta": {
         "number": "ATSANN0004899",
         "sysId": "3925254147538354ff8065f8736d4338",
@@ -719,7 +719,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:27.699Z",
+      "validThrough": "2027-01-25T09:56:44.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -766,7 +766,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/17bdd6924757cb14296bd1eb736d4385/ATSANN0004919/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:27.444Z",
+      "crawledAt": "2026-12-26T09:56:43.952Z",
       "_hvsMeta": {
         "number": "ATSANN0004919",
         "sysId": "17bdd6924757cb14296bd1eb736d4385",
@@ -806,7 +806,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:27.444Z",
+      "validThrough": "2027-01-25T09:56:43.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -853,7 +853,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6886e7be47570354296bd1eb736d43b3/ATSANN0004921/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:27.197Z",
+      "crawledAt": "2026-12-26T09:56:43.708Z",
       "_hvsMeta": {
         "number": "ATSANN0004921",
         "sysId": "6886e7be47570354296bd1eb736d43b3",
@@ -894,7 +894,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:27.197Z",
+      "validThrough": "2027-01-25T09:56:43.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -941,7 +941,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8f38b372974e0390316bb0b71153afa1/ATSANN0004805/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:26.953Z",
+      "crawledAt": "2026-12-26T09:56:43.425Z",
       "_hvsMeta": {
         "number": "ATSANN0004805",
         "sysId": "8f38b372974e0390316bb0b71153afa1",
@@ -982,7 +982,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:26.953Z",
+      "validThrough": "2027-01-25T09:56:43.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1029,7 +1029,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dd66a35bc3ab0f18a043be4c05013142/ATSANN0004943/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:26.707Z",
+      "crawledAt": "2026-12-26T09:56:43.182Z",
       "_hvsMeta": {
         "number": "ATSANN0004943",
         "sysId": "dd66a35bc3ab0f18a043be4c05013142",
@@ -1070,7 +1070,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:26.707Z",
+      "validThrough": "2027-01-25T09:56:43.182Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1117,7 +1117,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/cf1d6c8a477f8350ff8065f8736d4390/ATSANN0004961/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:26.456Z",
+      "crawledAt": "2026-12-26T09:56:42.937Z",
       "_hvsMeta": {
         "number": "ATSANN0004961",
         "sysId": "cf1d6c8a477f8350ff8065f8736d4390",
@@ -1165,7 +1165,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:26.456Z",
+      "validThrough": "2027-01-25T09:56:42.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1212,7 +1212,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4cd23cbe4747cb90ff8065f8736d43a7/ATSANN0004885/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:26.210Z",
+      "crawledAt": "2026-12-26T09:56:42.662Z",
       "_hvsMeta": {
         "number": "ATSANN0004885",
         "sysId": "4cd23cbe4747cb90ff8065f8736d43a7",
@@ -1255,7 +1255,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:26.210Z",
+      "validThrough": "2027-01-25T09:56:42.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1302,7 +1302,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/984d5d11470853d0ff8065f8736d4347/ATSANN0004973/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:25.960Z",
+      "crawledAt": "2026-12-26T09:56:42.414Z",
       "_hvsMeta": {
         "number": "ATSANN0004973",
         "sysId": "984d5d11470853d0ff8065f8736d4347",
@@ -1343,7 +1343,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:16:25.960Z",
+      "validThrough": "2027-01-25T09:56:42.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1390,7 +1390,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e771404b8301cb9017a39d20ceaad319/ATSANN0004696/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:25.715Z",
+      "crawledAt": "2026-12-26T09:56:42.170Z",
       "_hvsMeta": {
         "number": "ATSANN0004696",
         "sysId": "e771404b8301cb9017a39d20ceaad319",
@@ -1431,7 +1431,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T10:16:25.715Z",
+      "validThrough": "2027-02-14T09:56:42.170Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1478,7 +1478,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9e8ded2a97a0df10e7ce346e2153af72/ATSANN0005038/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:25.473Z",
+      "crawledAt": "2026-12-26T09:56:41.921Z",
       "_hvsMeta": {
         "number": "ATSANN0005038",
         "sysId": "9e8ded2a97a0df10e7ce346e2153af72",
@@ -1519,7 +1519,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T10:16:25.473Z",
+      "validThrough": "2027-02-15T09:56:41.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1566,7 +1566,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bc1392ab97a09b90316bb0b71153affe/ATSANN0005047/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:25.227Z",
+      "crawledAt": "2026-12-26T09:56:41.648Z",
       "_hvsMeta": {
         "number": "ATSANN0005047",
         "sysId": "bc1392ab97a09b90316bb0b71153affe",
@@ -1607,7 +1607,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T10:16:25.227Z",
+      "validThrough": "2027-02-18T09:56:41.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1654,7 +1654,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e65dc27497fc5310e7ce346e2153af30/ATSANN0005059/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:24.981Z",
+      "crawledAt": "2026-12-26T09:56:41.399Z",
       "_hvsMeta": {
         "number": "ATSANN0005059",
         "sysId": "e65dc27497fc5310e7ce346e2153af30",
@@ -1692,7 +1692,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:16:24.981Z",
+      "validThrough": "2027-02-22T09:56:41.399Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1739,7 +1739,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8ebf06b097309310e7ce346e2153af81/ATSANN0005068/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:24.736Z",
+      "crawledAt": "2026-12-26T09:56:41.152Z",
       "_hvsMeta": {
         "number": "ATSANN0005068",
         "sysId": "8ebf06b097309310e7ce346e2153af81",
@@ -1773,7 +1773,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:16:24.736Z",
+      "validThrough": "2027-02-22T09:56:41.152Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1820,7 +1820,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7f41da34833c931017a39d20ceaad366/ATSANN0005071/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:24.480Z",
+      "crawledAt": "2026-12-26T09:56:40.808Z",
       "_hvsMeta": {
         "number": "ATSANN0005071",
         "sysId": "7f41da34833c931017a39d20ceaad366",
@@ -1858,7 +1858,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:16:24.480Z",
+      "validThrough": "2027-02-22T09:56:40.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1905,7 +1905,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/94afc23883f8931017a39d20ceaad3dc/ATSANN0005065/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:24.234Z",
+      "crawledAt": "2026-12-26T09:56:40.566Z",
       "_hvsMeta": {
         "number": "ATSANN0005065",
         "sysId": "94afc23883f8931017a39d20ceaad3dc",
@@ -1946,7 +1946,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:16:24.234Z",
+      "validThrough": "2027-02-22T09:56:40.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1993,7 +1993,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/18ece4478350575017a39d20ceaad370/ATSANN0004996/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:23.985Z",
+      "crawledAt": "2026-12-26T09:56:40.298Z",
       "_hvsMeta": {
         "number": "ATSANN0004996",
         "sysId": "18ece4478350575017a39d20ceaad370",
@@ -2033,7 +2033,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:16:23.985Z",
+      "validThrough": "2027-02-03T09:56:40.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2080,7 +2080,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/848d1bbe87e98b90dbd6ebd30cbb3527/ATSANN0004749/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:23.741Z",
+      "crawledAt": "2026-12-26T09:56:40.056Z",
       "_hvsMeta": {
         "number": "ATSANN0004749",
         "sysId": "848d1bbe87e98b90dbd6ebd30cbb3527",
@@ -2121,7 +2121,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T10:16:23.741Z",
+      "validThrough": "2027-03-01T09:56:40.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2168,7 +2168,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1d524df747f89310339c9146736d4303/ATSANN0005092/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:23.494Z",
+      "crawledAt": "2026-12-26T09:56:39.797Z",
       "_hvsMeta": {
         "number": "ATSANN0005092",
         "sysId": "1d524df747f89310339c9146736d4303",
@@ -2208,7 +2208,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:16:23.494Z",
+      "validThrough": "2027-03-03T09:56:39.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2255,7 +2255,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1eb0817b47b89310339c9146736d434d/ATSANN0005089/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:23.241Z",
+      "crawledAt": "2026-12-26T09:56:39.549Z",
       "_hvsMeta": {
         "number": "ATSANN0005089",
         "sysId": "1eb0817b47b89310339c9146736d434d",
@@ -2295,7 +2295,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:16:23.241Z",
+      "validThrough": "2027-03-03T09:56:39.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2342,7 +2342,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/29dbf22587c11350dbd6ebd30cbb3565/ATSANN0005107/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:22.993Z",
+      "crawledAt": "2026-12-26T09:56:39.293Z",
       "_hvsMeta": {
         "number": "ATSANN0005107",
         "sysId": "29dbf22587c11350dbd6ebd30cbb3565",
@@ -2415,7 +2415,7 @@
       "addressRegion": "VS",
       "streetAddress": "St-maurice",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:16:22.993Z",
+      "validThrough": "2027-03-09T09:56:39.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2462,7 +2462,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/23c310068389131417a39d20ceaad330/ATSANN0005110/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:22.709Z",
+      "crawledAt": "2026-12-26T09:56:39.015Z",
       "_hvsMeta": {
         "number": "ATSANN0005110",
         "sysId": "23c310068389131417a39d20ceaad330",
@@ -2529,7 +2529,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:16:22.709Z",
+      "validThrough": "2027-03-10T09:56:39.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2576,7 +2576,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3a78580e87051750dbd6ebd30cbb3530/ATSANN0005113/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:22.462Z",
+      "crawledAt": "2026-12-26T09:56:38.768Z",
       "_hvsMeta": {
         "number": "ATSANN0005113",
         "sysId": "3a78580e87051750dbd6ebd30cbb3530",
@@ -2636,7 +2636,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:16:22.462Z",
+      "validThrough": "2027-03-10T09:56:38.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2683,7 +2683,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fd24f61e4749df50339c9146736d435b/ATSANN0005119/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:22.206Z",
+      "crawledAt": "2026-12-26T09:56:38.496Z",
       "_hvsMeta": {
         "number": "ATSANN0005119",
         "sysId": "fd24f61e4749df50339c9146736d435b",
@@ -2725,7 +2725,7 @@
       "addressRegion": "VS",
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:16:22.206Z",
+      "validThrough": "2027-03-11T09:56:38.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2772,7 +2772,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bfd574538381135417a39d20ceaad375/ATSANN0005122/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:21.959Z",
+      "crawledAt": "2026-12-26T09:56:38.249Z",
       "_hvsMeta": {
         "number": "ATSANN0005122",
         "sysId": "bfd574538381135417a39d20ceaad375",
@@ -2823,7 +2823,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T10:16:21.959Z",
+      "validThrough": "2027-03-14T09:56:38.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2870,7 +2870,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/cbbf536f878dd790dbd6ebd30cbb35b8/ATSANN0005125/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:21.711Z",
+      "crawledAt": "2026-12-26T09:56:38.003Z",
       "_hvsMeta": {
         "number": "ATSANN0005125",
         "sysId": "cbbf536f878dd790dbd6ebd30cbb35b8",
@@ -2911,7 +2911,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:16:21.711Z",
+      "validThrough": "2027-03-15T09:56:38.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2958,7 +2958,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/56597bad97b387941b87322f2153affa/ATSANN0004959/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:21.464Z",
+      "crawledAt": "2026-12-26T09:56:37.759Z",
       "_hvsMeta": {
         "number": "ATSANN0004959",
         "sysId": "56597bad97b387941b87322f2153affa",
@@ -2999,7 +2999,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:16:21.464Z",
+      "validThrough": "2027-03-16T09:56:37.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3046,7 +3046,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/046e09dc83dddb5417a39d20ceaad32b/ATSANN0005134/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:21.182Z",
+      "crawledAt": "2026-12-26T09:56:37.506Z",
       "_hvsMeta": {
         "number": "ATSANN0005134",
         "sysId": "046e09dc83dddb5417a39d20ceaad32b",
@@ -3087,7 +3087,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:16:21.182Z",
+      "validThrough": "2027-03-17T09:56:37.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3134,7 +3134,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/ed0b891083dddb5417a39d20ceaad348/ATSANN0005131/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:20.928Z",
+      "crawledAt": "2026-12-26T09:56:37.252Z",
       "_hvsMeta": {
         "number": "ATSANN0005131",
         "sysId": "ed0b891083dddb5417a39d20ceaad348",
@@ -3175,7 +3175,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:16:20.928Z",
+      "validThrough": "2027-03-17T09:56:37.252Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3222,7 +3222,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fef958dc97155f90e7ce346e2153af16/ATSANN0005128/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:20.677Z",
+      "crawledAt": "2026-12-26T09:56:37.006Z",
       "_hvsMeta": {
         "number": "ATSANN0005128",
         "sysId": "fef958dc97155f90e7ce346e2153af16",
@@ -3263,7 +3263,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:16:20.677Z",
+      "validThrough": "2027-03-17T09:56:37.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3310,7 +3310,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c5600de1979d1310e7ce346e2153af1c/ATSANN0005137/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:20.426Z",
+      "crawledAt": "2026-12-26T09:56:36.758Z",
       "_hvsMeta": {
         "number": "ATSANN0005137",
         "sysId": "c5600de1979d1310e7ce346e2153af1c",
@@ -3351,7 +3351,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:16:20.426Z",
+      "validThrough": "2027-03-21T09:56:36.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3398,7 +3398,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/ac7125e147d15310339c9146736d435f/ATSANN0005143/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:20.171Z",
+      "crawledAt": "2026-12-26T09:56:36.470Z",
       "_hvsMeta": {
         "number": "ATSANN0005143",
         "sysId": "ac7125e147d15310339c9146736d435f",
@@ -3439,7 +3439,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion piscine",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:16:20.171Z",
+      "validThrough": "2027-03-21T09:56:36.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3486,7 +3486,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/221f752187519310dbd6ebd30cbb35d7/ATSANN0005171/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:19.924Z",
+      "crawledAt": "2026-12-26T09:56:36.200Z",
       "_hvsMeta": {
         "number": "ATSANN0005171",
         "sysId": "221f752187519310dbd6ebd30cbb35d7",
@@ -3533,7 +3533,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:16:19.924Z",
+      "validThrough": "2027-03-21T09:56:36.200Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3580,7 +3580,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/13e6b53947111710339c9146736d4300/ATSANN0005149/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:19.679Z",
+      "crawledAt": "2026-12-26T09:56:35.931Z",
       "_hvsMeta": {
         "number": "ATSANN0005149",
         "sysId": "13e6b53947111710339c9146736d4300",
@@ -3621,7 +3621,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:16:19.679Z",
+      "validThrough": "2027-03-21T09:56:35.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3668,7 +3668,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/71a185e9979d1310e7ce346e2153af0e/ATSANN0005140/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:19.434Z",
+      "crawledAt": "2026-12-26T09:56:35.652Z",
       "_hvsMeta": {
         "number": "ATSANN0005140",
         "sysId": "71a185e9979d1310e7ce346e2153af0e",
@@ -3709,7 +3709,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:16:19.434Z",
+      "validThrough": "2027-03-21T09:56:35.652Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3756,7 +3756,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/be9793b9879d9710dbd6ebd30cbb3584/ATSANN0005158/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:19.186Z",
+      "crawledAt": "2026-12-26T09:56:35.372Z",
       "_hvsMeta": {
         "number": "ATSANN0005158",
         "sysId": "be9793b9879d9710dbd6ebd30cbb3584",
@@ -3797,7 +3797,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:16:19.186Z",
+      "validThrough": "2027-03-22T09:56:35.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3844,7 +3844,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c8e732c69719d710316bb0b71153af57/ATSANN0005164/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:18.941Z",
+      "crawledAt": "2026-12-26T09:56:35.126Z",
       "_hvsMeta": {
         "number": "ATSANN0005164",
         "sysId": "c8e732c69719d710316bb0b71153af57",
@@ -3885,7 +3885,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:16:18.941Z",
+      "validThrough": "2027-03-22T09:56:35.126Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3932,7 +3932,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/87007bf5831d5b1017a39d20ceaad3f9/ATSANN0005161/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:18.685Z",
+      "crawledAt": "2026-12-26T09:56:34.846Z",
       "_hvsMeta": {
         "number": "ATSANN0005161",
         "sysId": "87007bf5831d5b1017a39d20ceaad3f9",
@@ -3980,7 +3980,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:16:18.685Z",
+      "validThrough": "2027-03-22T09:56:34.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4027,7 +4027,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/21461731871d9710dbd6ebd30cbb3565/ATSANN0005155/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:18.400Z",
+      "crawledAt": "2026-12-26T09:56:34.598Z",
       "_hvsMeta": {
         "number": "ATSANN0005155",
         "sysId": "21461731871d9710dbd6ebd30cbb3565",
@@ -4068,7 +4068,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:16:18.400Z",
+      "validThrough": "2027-03-22T09:56:34.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4115,7 +4115,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/665c809a97dd1b10e7ce346e2153af15/ATSANN0005170/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:18.147Z",
+      "crawledAt": "2026-12-26T09:56:34.347Z",
       "_hvsMeta": {
         "number": "ATSANN0005170",
         "sysId": "665c809a97dd1b10e7ce346e2153af15",
@@ -4156,7 +4156,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:16:18.147Z",
+      "validThrough": "2027-03-23T09:56:34.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4203,7 +4203,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/ce09170697111b10316bb0b71153af64/ATSANN0005167/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:16:17.887Z",
+      "crawledAt": "2026-12-26T09:56:34.081Z",
       "_hvsMeta": {
         "number": "ATSANN0005167",
         "sysId": "ce09170697111b10316bb0b71153af64",
@@ -4244,7 +4244,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:16:17.887Z",
+      "validThrough": "2027-03-23T09:56:34.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4291,7 +4291,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3d2d9ce687115f10dbd6ebd30cbb358d/ATSANN0005173/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:16:17.637Z",
+      "crawledAt": "2026-12-26T09:56:33.825Z",
       "_hvsMeta": {
         "number": "ATSANN0005173",
         "sysId": "3d2d9ce687115f10dbd6ebd30cbb358d",
@@ -4331,99 +4331,8 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:16:17.637Z",
+      "validThrough": "2027-03-24T09:56:33.825Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hopital-du-valais-c0a1258a51e5",
-      "slug": "infermiere-a-o-pedagogista-sociale-80-100-pzo-hopital-du-valais-brig",
-      "slugByLocale": {
-        "it": "infermiere-a-o-pedagogista-sociale-80-100-pzo-hopital-du-valais-brig",
-        "en": "nursing-professional-or-social-worker-80-100-pzo-hopital-du-valais-brig",
-        "de": "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig",
-        "fr": "infirmier-iere-ou-educateur-educatrice-social-e-80-100-pzo-hopital-du-valais-brig"
-      },
-      "company": "Hôpital du Valais",
-      "companyKey": "hopital-du-valais",
-      "companyDomain": "hopitalvs.ch",
-      "title": "Pflegefachperson oder Sozialpädagoge/in 80-100% PZO",
-      "titleByLocale": {
-        "it": "Infermiere/a o pedagogista sociale 80-100% PZO",
-        "en": "Nursing Professional or Social Worker 80-100% PZO",
-        "de": "Pflegefachperson oder Sozialpädagoge/in 80-100% PZO",
-        "fr": "Infirmier/ière ou éducateur/éducatrice social(e) 80-100% PZO"
-      },
-      "description": "Das Spital Wallis sucht für sein Spitalzentrum Oberwallis in der Tagesklinik Kinder- und Jugendpsychiatrie eine/n:\n\nPflegefachperson oder Sozialpädagoge/in 80-100%\n\nIhre Aufgaben:\n• Sicherstellung einer fachgerechten und kundenorientierten Pflege/sozialpädagogische Betreuung\n\n• Durchführung aller Pflege- und Therapiemassnahmen unter Berücksichtigung medizinischer, personeller, wirtschaftlicher sowie betrieblicher Vorgaben und Rahmenbedingungen\n\n• Unterstützung der Lernenden während der Ausbildung\n\n• Kooperative, loyale interdisziplinäre Zusammenarbeit\n\nIhr Profil:\n• Sie verfügen idealerweise über Berufserfahrung in der Kinder-/Jugendpsychiatrie\n\n• Sie besitzen ein Diplom in Pflege oder Sozialpädagogik (FH, HF)\n\n• Engagierte, belastbare und flexible Persönlichkeit\n\n• Verfügen über gute organisatorische und kommunikative Fähigkeiten\n\n• Gute EDV-Kenntnisse\n\nWir bieten:\n• Vielseitiges und interessantes Aufgabengebiet\n\n• Möglichkeit zur persönlichen Fort- und Weiterbildung\n\n• Attraktive Anstellungsbedingungen",
-      "descriptionByLocale": {
-        "it": "L'ospedale Wallis sta cercando per il suo centro ospedaliero Oberwallis nella clinica diurna bambini e la psichiatria adolescente a /n:\n\nInfermiera o assistente sociale 80-100 %\n\nI loro compiti:\n• Garantire assistenza professionale e orientata al cliente/assistenza pedagogica sociale\n\n• Attuazione di tutte le misure di assistenza e terapia tenendo conto delle condizioni mediche, del personale, dei requisiti economici e operativi e delle condizioni quadro\n\n• Supporto per gli studenti durante la formazione\n\n• Cooperazione cooperativa e leale interdisciplinare\n\nIl tuo profilo:\n• Idealmente avete esperienza professionale in psichiatria infantile/adolescenza\n\n• Hai un diploma in allattamento o educazione sociale (FH, HF)\n\n• Personalità attiva, resiliente e flessibile\n\n• Avere buone capacità organizzative e di comunicazione\n\n• Buone competenze informatiche\n\nOffriamo:\n• Area di lavoro versatile e interessante\n\n• Opportunità di formazione personale\n\n• Condizioni di lavoro attraenti",
-        "en": "The hospital Wallis is looking for for its hospital center Oberwallis in the day clinic children and adolescent psychiatry a /n:\n\nNurse or social worker 80-100 %\n\nTheir tasks:\n• Ensuring professional and customer-oriented care/social pedagogical care\n\n• Implementation of all care and therapy measures taking into account medical, personnel, economic and operational requirements and framework conditions\n\n• Support for learners during training\n\n• Cooperative, loyal interdisciplinary cooperation\n\nYour profile:\n• You ideally have professional experience in child/adolescent psychiatry\n\n• You have a diploma in nursing or social education (FH, HF)\n\n• Engaged, resilient and flexible personality\n\n• Have good organizational and communication skills\n\n• Good computer skills\n\nWe offer:\n• Versatile and interesting task area\n\n• Opportunity for personal training\n\n• Attractive employment conditions",
-        "de": "Das Spital Wallis sucht für sein Spitalzentrum Oberwallis in der Tagesklinik Kinder- und Jugendpsychiatrie eine/n:\n\nPflegefachperson oder Sozialpädagoge/in 80-100%\n\nIhre Aufgaben:\n• Sicherstellung einer fachgerechten und kundenorientierten Pflege/sozialpädagogische Betreuung\n\n• Durchführung aller Pflege- und Therapiemassnahmen unter Berücksichtigung medizinischer, personeller, wirtschaftlicher sowie betrieblicher Vorgaben und Rahmenbedingungen\n\n• Unterstützung der Lernenden während der Ausbildung\n\n• Kooperative, loyale interdisziplinäre Zusammenarbeit\n\nIhr Profil:\n• Sie verfügen idealerweise über Berufserfahrung in der Kinder-/Jugendpsychiatrie\n\n• Sie besitzen ein Diplom in Pflege oder Sozialpädagogik (FH, HF)\n\n• Engagierte, belastbare und flexible Persönlichkeit\n\n• Verfügen über gute organisatorische und kommunikative Fähigkeiten\n\n• Gute EDV-Kenntnisse\n\nWir bieten:\n• Vielseitiges und interessantes Aufgabengebiet\n\n• Möglichkeit zur persönlichen Fort- und Weiterbildung\n\n• Attraktive Anstellungsbedingungen",
-        "fr": "L'hôpital Wallis recherche son centre hospitalier Oberwallis dans la clinique de jour enfants et adolescents psychiatrie a /n:\n\nInfirmière ou travailleur social 80-100 %\n\nLeurs tâches :\n• Assurer des soins professionnels et axés sur le client / soins pédagogiques sociaux\n\n• Mise en œuvre de toutes les mesures de soins et de thérapie tenant compte des besoins médicaux, du personnel, économiques et opérationnels et des conditions-cadres\n\n• Soutien aux apprenants pendant la formation\n\n• Coopération coopérative, loyale et interdisciplinaire\n\nVotre profil:\n• Vous avez idéalement une expérience professionnelle en psychiatrie enfant/adolescente\n\n• Vous avez un diplôme en sciences infirmières ou en éducation sociale (FH, HF)\n\n• Personnalité engagée, résistante et flexible\n\n• Avoir de bonnes compétences en organisation et en communication\n\n• Bonnes compétences en informatique\n\nNous offrons:\n• Zone de travail polyvalente et intéressante\n\n• Possibilité de formation personnelle\n\n• Conditions d'emploi attrayantes"
-      },
-      "location": "Brig",
-      "canton": "VS",
-      "addressLocality": "Brig",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3900",
-      "category": "healthcare-nursing",
-      "sector": "Santé / Hôpital",
-      "contract": "full-time",
-      "employmentType": "80 - 100%",
-      "featured": false,
-      "datePosted": "2026-12-04",
-      "postedDate": "2026-12-04",
-      "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/5fe8ca048309db9017a39d20ceaad322/ATSANN0005104/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/5fe8ca048309db9017a39d20ceaad322/ATSANN0005104/params/language/fr",
-      "source": "HVS Dedicated Parser (ServiceNow API)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T22:01:38.312Z",
-      "_hvsMeta": {
-        "number": "ATSANN0005104",
-        "sysId": "5fe8ca048309db9017a39d20ceaad322",
-        "societe": "Spitalzentrum Oberwallis",
-        "famille": "Soins",
-        "site": "BRIG"
-      },
-      "previousSlugs": [
-        "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig",
-        "pflegefachperson-o-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig",
-          "pflegefachperson-o-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
-        ],
-        "en": [
-          "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
-        ],
-        "fr": [
-          "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T21:18:07.507Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "VS",
-      "streetAddress": "Brig",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:01:38.312Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-25T10:16:29.628Z"
     }
   ]
 }

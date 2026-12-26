@@ -69865,7 +69865,7 @@
       "slugByLocale": {
         "it": "imbianchino-a-per-lavori-di-imbiancatura-per-clienti-sta-personal-ag-wil-sg-st-gallen",
         "en": "painter-for-customer-painting-work-sta-personal-ag-wil-sg-st-gallen",
-        "de": "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch",
+        "de": "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg",
         "fr": "peintre-pour-travaux-de-peinture-chez-les-clients-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
@@ -69908,12 +69908,11 @@
       "applyUrl": "https://www.sta.jobs/stellen/maler-in-wil-sg-dauerstelle-120718/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
-        "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch",
-        "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
+          "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch"
+        ],
         "it": [
           "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch",
           "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg"
@@ -69923,16 +69922,17 @@
           "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch",
           "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg"
         ],
-        "de": [
-          "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
-          "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg"
-        ],
         "fr": [
           "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
           "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch",
           "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg"
         ]
       },
+      "previousSlugs": [
+        "maler-in-per-kundenmalerarbeiten-sta-personal-ag-wil-sg",
+        "maler-in-fur-kundenmalerarbeiten-wil-sg-st-gallen-sta-ch",
+        "maler-in-fur-kundenmalerarbeiten-sta-personal-ag-wil-sg"
+      ],
       "firstSeenAt": "2026-12-25T09:36:59.796Z",
       "salaryMin": 58000,
       "salaryMax": 86500,

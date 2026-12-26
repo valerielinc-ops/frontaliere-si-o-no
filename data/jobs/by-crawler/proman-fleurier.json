@@ -1,7 +1,7 @@
 {
   "crawlerKey": "proman-fleurier",
-  "assembledAt": "2026-12-25T22:51:26.195Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-26T10:44:48.281Z",
+  "runId": "179827561829971260",
   "jobs": [
     {
       "id": "proman-fleurier-93884a65d909",
@@ -35,7 +35,7 @@
       "url": "https://www.proman-group.ch/job/26549/Technicien-qualite-HFX",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.104Z",
+      "crawledAt": "2026-12-26T10:44:37.964Z",
       "addressLocality": "Val de Travers",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "postalCode": "2105",
       "streetAddress": "Val de Travers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.104Z",
+      "validThrough": "2027-03-11T10:44:37.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -143,7 +143,7 @@
       "url": "https://www.proman-group.ch/job/26548/Acheteur-confirme-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.104Z",
+      "crawledAt": "2026-12-26T10:44:37.964Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -221,7 +221,7 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.104Z",
+      "validThrough": "2027-03-11T10:44:37.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -256,7 +256,7 @@
       "url": "https://www.proman-group.ch/job/26570/Regleur-CNC-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.103Z",
+      "crawledAt": "2026-12-26T10:44:37.963Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -331,7 +331,7 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.103Z",
+      "validThrough": "2027-03-11T10:44:37.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://www.proman-group.ch/job/26566/Operatrice-en-Salle-Blanche-HFX",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.103Z",
+      "crawledAt": "2026-12-26T10:44:37.963Z",
       "addressLocality": "Le Locle",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -439,7 +439,7 @@
       "postalCode": "2400",
       "streetAddress": "Le Locle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.103Z",
+      "validThrough": "2027-03-11T10:44:37.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -474,7 +474,7 @@
       "url": "https://www.proman-group.ch/job/26558/Regleur-CNC-HFX",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.103Z",
+      "crawledAt": "2026-12-26T10:44:37.963Z",
       "addressLocality": "Val de Travers",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -538,191 +538,7 @@
       "postalCode": "2105",
       "streetAddress": "Val de Travers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.103Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "proman-fleurier-d2250aee2fe4",
-      "slug": "operatori-su-torni-automatici-cnc-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-d2250aee",
-      "slugByLocale": {
-        "it": "operatori-su-torni-automatici-cnc-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-d2250aee",
-        "en": "cnc-turning-operators-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-d2250aee",
-        "de": "cnc-dreher-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-d2250aee",
-        "fr": "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
-      },
-      "slugDisambiguator": "d2250aee",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Décolleteurs CNC (H/F)",
-      "titleByLocale": {
-        "it": "Operatori su torni automatici CNC (H/F)",
-        "en": "CNC Turning Operators (H/F)",
-        "de": "CNC-Dreher (H/F)",
-        "fr": "Décolleteurs CNC (H/F)"
-      },
-      "description": "Décolleteurs CNC (H/F)\nDécolleteurs CNC (H/F)\nPublié le 11.12.2026\n- lieu\nLa Chaux-de-Fonds\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- CFC de Mécanicien de production, Polymécanicien ou titre jugé équivalent\n- Vous avez une expérience confirmée dans le domaine du décolletage CNC\n- Personne dynamique, rigoureuse et flexible\n- Autonome et bon esprit d'équipe\nVos tâches\n- Réglage, mise en train et suivi des décolleteuses CNC\n- Modification du programme si nécessaire\n- Réaliser la maintenance de 1er niveau du parc machines\n- Respecter la qualité, quantité et les délais conformément aux exigences de l'entreprise\n- Réaliser le contrôle visuel et dimensionnel en cours de production et en fin de série avec les instruments usuels de mesure\n- Participer à l'amélioration des processus de l'atelier\nDate de début\nDe suite\nRéférence\n5120-102181-115-2\nPersonne de contact\nLaetitia Dengler\nPartager sur",
-      "descriptionByLocale": {
-        "it": "Torni CNC (M/F)\n\nPubblicato il 11.12.2026\n\nDescrizione\n\n- posto\n- La Chaux-de-Fonds\n- Tipo di posizione\n- Temporaneo - Risolto\n- Tasso di attività\n- 100 %\n\nIl tuo profilo\n\n- Meccanico di produzione CFC, Polimeccanico o titolo ritenuto equivalente\n- Hai comprovata esperienza nel campo della tornitura CNC\n- Persona dinamica, rigorosa e flessibile\n- Autonomia e buon spirito di squadra\n\nI tuoi compiti\n\n- Regolazione, setup e monitoraggio di torni CNC\n- Modifica del programma se necessario\n- Effettuare la manutenzione di 1° livello del parco macchine\n- Rispettare qualità, quantità e scadenze in conformità con i requisiti aziendali\n- Effettuare controlli visivi e dimensionali durante la produzione ed a fine serie con i consueti strumenti di misura\n- Partecipare al miglioramento dei processi del workshop\n\nDettagli\n\n- Data di inizio\n- Immediatamente\n- Riferimento\n- 5120-102181-115-2\n\nContatto\n\n- Referente\n- Letitia Dengler\n\nCondividi",
-        "en": "CNC turning machines (M/F)\n\nPublished on 11.12.2026\n\nDescription\n\n- place\n- La Chaux-de-Fonds\n- Position type\n- Temporary - Fixed\n- Activity rate\n- 100 %\n\nYour profile\n\n- CFC Production Mechanic, Polymechanic or title deemed equivalent\n- You have proven experience in the field of CNC turning\n- Dynamic, rigorous and flexible person\n- Autonomous and good team spirit\n\nYour tasks\n\n- Adjustment, setup and monitoring of CNC turning machines\n- Modification of the program if necessary\n- Carry out 1st level maintenance of the machine park\n- Respect quality, quantity and deadlines in accordance with company requirements\n- Carry out visual and dimensional checks during production and at the end of the series with the usual measuring instruments\n- Participate in improving workshop processes\n\nDetails\n\n- Start date\n- Immediately\n- Reference\n- 5120-102181-115-2\n\nContact\n\n- Contact person\n- Letitia Dengler\n\nShare on",
-        "de": "CNC-Drehmaschinen (M/W)\n\nVeröffentlicht am 11.12.2026\n\nBeschreibung\n\n- Ort\n- La Chaux-de-Fonds\n- Positionstyp\n- Vorübergehend – Behoben\n- Aktivitätsrate\n- 100 %\n\nIhr Profil\n\n- CFC-Produktionsmechaniker, Polymechaniker oder gleichwertiger Titel\n- Sie verfügen über nachweisbare Erfahrung im Bereich CNC-Drehen\n- Dynamische, rigorose und flexible Person\n- Eigenverantwortung und guter Teamgeist\n\nIhre Aufgaben\n\n- Einstellung, Einrichtung und Überwachung von CNC-Drehmaschinen\n- Gegebenenfalls Änderung des Programms\n- Führen Sie die Wartung des Maschinenparks der 1. Ebene durch\n- Respektieren Sie Qualität, Quantität und Termine gemäß den Unternehmensanforderungen\n- Führen Sie während der Produktion und am Ende der Serie Sicht- und Maßkontrollen mit den üblichen Messgeräten durch\n- Beteiligen Sie sich an der Verbesserung der Werkstattprozesse\n\nDetails\n\n- Startdatum\n- Sofort\n- Referenz\n- 5120-102181-115-2\n\nKontakt\n\n- Ansprechpartner\n- Laetitia Dengler\n\nTeilen auf",
-        "fr": "Décolleteurs CNC (H/F)\nDécolleteurs CNC (H/F)\nPublié le 11.12.2026\n- lieu\nLa Chaux-de-Fonds\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- CFC de Mécanicien de production, Polymécanicien ou titre jugé équivalent\n- Vous avez une expérience confirmée dans le domaine du décolletage CNC\n- Personne dynamique, rigoureuse et flexible\n- Autonome et bon esprit d'équipe\nVos tâches\n- Réglage, mise en train et suivi des décolleteuses CNC\n- Modification du programme si nécessaire\n- Réaliser la maintenance de 1er niveau du parc machines\n- Respecter la qualité, quantité et les délais conformément aux exigences de l'entreprise\n- Réaliser le contrôle visuel et dimensionnel en cours de production et en fin de série avec les instruments usuels de mesure\n- Participer à l'amélioration des processus de l'atelier\nDate de début\nDe suite\nRéférence\n5120-102181-115-2\nPersonne de contact\nLaetitia Dengler\nPartager sur"
-      },
-      "location": "La Chaux-de-Fonds",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26576/Decolleteurs-CNC-HF",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.102Z",
-      "addressLocality": "La Chaux-de-Fonds",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Temporaire - Fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26576/Decolleteurs-CNC-HF",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "CFC di meccanico di produzione, polimeccanico o titolo equivalente",
-          "Esperanza confermata nella lavorazione su tornio automatico CNC (décolletage)",
-          "Persona dinamica, rigorosa e flessibile",
-          "Autonoma e con buon spirito di squadra"
-        ],
-        "en": [
-          "CFC as Production Machinist, Polymechanic or equivalent qualification",
-          "Confirmed experience in CNC Swiss-type turning (décolletage)",
-          "Dynamic, rigorous and flexible person",
-          "Autonomous and with good team spirit"
-        ],
-        "de": [
-          "EFZ als Produktionsmechaniker, Polymechaniker oder gleichwertiger Abschluss",
-          "Bestätigte Erfahrung im Bereich CNC-Zugdrehen (Décolletage)",
-          "Dynamische, gewissenhafte und flexible Person",
-          "Selbstständig und mit gutem Teamgeist"
-        ]
-      },
-      "previousSlugs": [
-        "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
-        ],
-        "en": [
-          "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
-        ],
-        "de": [
-          "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:01:12.134Z",
-      "category": "engineering",
-      "salaryMin": 68500,
-      "salaryMax": 100000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 100000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2300",
-      "streetAddress": "La Chaux-de-Fonds",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.102Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "proman-fleurier-641bc5b81103",
-      "slug": "lucidatrice-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
-      "slugByLocale": {
-        "it": "lucidatrice-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
-        "en": "polisher-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
-        "de": "polierer-m-w-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
-        "fr": "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
-      },
-      "slugDisambiguator": "641bc5b8",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Polisseur (H/F/X)",
-      "titleByLocale": {
-        "it": "Lucidatrice (M/F/X)",
-        "en": "Polisher (M/F/X)",
-        "de": "Polierer (M/W/X)",
-        "fr": "Polisseur (H/F/X)"
-      },
-      "description": "Polisseur (H/F/X)\nPolisseur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice de plusieurs années d'expériences dans le polissage\n- Vous êtes rigoureux et soigneux, rapide et précis\n- Vous avez un bon état d'esprit pour travailler en équipe\n- Vous êtes autonome et avez le sens des responsabilités\nIl ne sera répondu qu'aux dossiers correspondant au profil recherché.\nVos tâches\n- Vous réalisez diverses opérations de polissage et de terminaison sur composants horlogers\n- Vous effectuer les étapes de préparation avant polissage\n- Vous assurez l'autocontrôle de votre production ( esthétique et dimensionnel )\n- Vous contribuez à l'amélioration continue de votre environnement de travail\nDate de début\nDe suite\nRéférence\n5120-100717-112-1\nPersonne de contact\nLaetitia Dengler\nPartager sur",
-      "descriptionByLocale": {
-        "it": "Lucidatrice (M/F/X)\nLucidatrice (M/F/X)\nPubblicato il 11.12.2026\n\n- posto\nVal di Travers\n- Tipo di posizione\nTemporaneo - Risolto\n- Tasso di attività\n100 %\n\nIl tuo profilo\n\n- Approfittate di diversi anni di esperienza nella lucidatura\n- Sei rigoroso e attento, veloce e preciso\n- Hai una buona mentalità per lavorare in squadra\n- Sei autonomo e hai senso di responsabilità\n\nVerrà data risposta solo ai file corrispondenti al profilo ricercato.\n\nI tuoi compiti\n\n- Eseguite varie operazioni di lucidatura e finitura sui componenti degli orologi\n- Si eseguono le fasi di preparazione prima della lucidatura\n- Ti assicuri l'autocontrollo della tua produzione (estetica e dimensionale)\n- Contribuisci al miglioramento continuo del tuo ambiente di lavoro\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-112-1\n\nReferente\n\nLetitia Dengler\n\nCondividi",
-        "en": "Polisher (M/F/X)\nPolisher (M/F/X)\nPublished on 11.12.2026\n\n- place\nVal de Travers\n- Position type\nTemporary - Fixed\n- Activity rate\n100 %\n\nYour profile\n\n- You benefit from several years of experience in polishing\n- You are rigorous and careful, fast and precise\n- You have a good mindset for working in a team\n- You are autonomous and have a sense of responsibility\n\nOnly files corresponding to the profile sought will be responded to.\n\nYour tasks\n\n- You carry out various polishing and finishing operations on watch components\n- You carry out the preparation steps before polishing\n- You ensure self-control of your production (aesthetic and dimensional)\n- You contribute to the continuous improvement of your work environment\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-112-1\n\nContact person\n\nLetitia Dengler\n\nShare on",
-        "de": "Polierer (M/W/X)\nPolierer (M/W/X)\nVeröffentlicht am 11.12.2026\n\n- Standort\nVal de Travers\n- Positionstyp\nVorübergehend – Behoben\n- Aktivitätsrate\n100 %\n\nIhr Profil\n\n- Sie profitieren von mehrjähriger Erfahrung im Polieren\n- Sie sind streng und sorgfältig, schnell und präzise\n- Du verfügst über eine gute Einstellung zur Teamarbeit\n- Du bist autonom und verfügst über Verantwortungsbewusstsein\n\nEs werden nur Dateien beantwortet, die dem gesuchten Profil entsprechen.\n\nIhre Aufgaben\n\n- Du führst verschiedene Polier- und Endbearbeitungsarbeiten an Uhrenkomponenten durch\n- Sie führen die Vorbereitungsschritte vor dem Polieren durch\n- Sie sorgen für die Selbstkontrolle Ihrer Produktion (ästhetisch und dimensional)\n- Sie tragen zur kontinuierlichen Verbesserung Ihres Arbeitsumfelds bei\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-112-1\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
-        "fr": "Polisseur (H/F/X)\nPolisseur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice de plusieurs années d'expériences dans le polissage\n- Vous êtes rigoureux et soigneux, rapide et précis\n- Vous avez un bon état d'esprit pour travailler en équipe\n- Vous êtes autonome et avez le sens des responsabilités\nIl ne sera répondu qu'aux dossiers correspondant au profil recherché.\nVos tâches\n- Vous réalisez diverses opérations de polissage et de terminaison sur composants horlogers\n- Vous effectuer les étapes de préparation avant polissage\n- Vous assurez l'autocontrôle de votre production ( esthétique et dimensionnel )\n- Vous contribuez à l'amélioration continue de votre environnement de travail\nDate de début\nDe suite\nRéférence\n5120-100717-112-1\nPersonne de contact\nLaetitia Dengler\nPartager sur"
-      },
-      "location": "Val de Travers",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26574/Polisseur-HFX",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.102Z",
-      "addressLocality": "Val de Travers",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Temporaire - Fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26574/Polisseur-HFX",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
-        ],
-        "en": [
-          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
-        ],
-        "de": [
-          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:01:12.135Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2105",
-      "streetAddress": "Val de Travers",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.102Z",
+      "validThrough": "2027-03-11T10:44:37.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -757,7 +573,7 @@
       "url": "https://www.proman-group.ch/job/26579/Decolleteur-HFX",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.101Z",
+      "crawledAt": "2026-12-26T10:44:37.962Z",
       "addressLocality": "Val de Travers",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -827,7 +643,191 @@
       "postalCode": "2105",
       "streetAddress": "Val de Travers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.101Z",
+      "validThrough": "2027-03-11T10:44:37.962Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "proman-fleurier-d2250aee2fe4",
+      "slug": "operatori-su-torni-automatici-cnc-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-d2250aee",
+      "slugByLocale": {
+        "it": "operatori-su-torni-automatici-cnc-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-d2250aee",
+        "en": "cnc-turning-operators-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-d2250aee",
+        "de": "cnc-dreher-h-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-d2250aee",
+        "fr": "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
+      },
+      "slugDisambiguator": "d2250aee",
+      "company": "PROMAN BM-EMPLOI SA — Fleurier",
+      "companyKey": "proman-fleurier",
+      "companyDomain": "proman.ch",
+      "title": "Décolleteurs CNC (H/F)",
+      "titleByLocale": {
+        "it": "Operatori su torni automatici CNC (H/F)",
+        "en": "CNC Turning Operators (H/F)",
+        "de": "CNC-Dreher (H/F)",
+        "fr": "Décolleteurs CNC (H/F)"
+      },
+      "description": "Décolleteurs CNC (H/F)\nDécolleteurs CNC (H/F)\nPublié le 11.12.2026\n- lieu\nLa Chaux-de-Fonds\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- CFC de Mécanicien de production, Polymécanicien ou titre jugé équivalent\n- Vous avez une expérience confirmée dans le domaine du décolletage CNC\n- Personne dynamique, rigoureuse et flexible\n- Autonome et bon esprit d'équipe\nVos tâches\n- Réglage, mise en train et suivi des décolleteuses CNC\n- Modification du programme si nécessaire\n- Réaliser la maintenance de 1er niveau du parc machines\n- Respecter la qualité, quantité et les délais conformément aux exigences de l'entreprise\n- Réaliser le contrôle visuel et dimensionnel en cours de production et en fin de série avec les instruments usuels de mesure\n- Participer à l'amélioration des processus de l'atelier\nDate de début\nDe suite\nRéférence\n5120-102181-115-2\nPersonne de contact\nLaetitia Dengler\nPartager sur",
+      "descriptionByLocale": {
+        "it": "Torni CNC (M/F)\n\nPubblicato il 11.12.2026\n\nDescrizione\n\n- posto\n- La Chaux-de-Fonds\n- Tipo di posizione\n- Temporaneo - Risolto\n- Tasso di attività\n- 100 %\n\nIl tuo profilo\n\n- Meccanico di produzione CFC, Polimeccanico o titolo ritenuto equivalente\n- Hai comprovata esperienza nel campo della tornitura CNC\n- Persona dinamica, rigorosa e flessibile\n- Autonomia e buon spirito di squadra\n\nI tuoi compiti\n\n- Regolazione, setup e monitoraggio di torni CNC\n- Modifica del programma se necessario\n- Effettuare la manutenzione di 1° livello del parco macchine\n- Rispettare qualità, quantità e scadenze in conformità con i requisiti aziendali\n- Effettuare controlli visivi e dimensionali durante la produzione ed a fine serie con i consueti strumenti di misura\n- Partecipare al miglioramento dei processi del workshop\n\nDettagli\n\n- Data di inizio\n- Immediatamente\n- Riferimento\n- 5120-102181-115-2\n\nContatto\n\n- Referente\n- Letitia Dengler\n\nCondividi",
+        "en": "CNC turning machines (M/F)\n\nPublished on 11.12.2026\n\nDescription\n\n- place\n- La Chaux-de-Fonds\n- Position type\n- Temporary - Fixed\n- Activity rate\n- 100 %\n\nYour profile\n\n- CFC Production Mechanic, Polymechanic or title deemed equivalent\n- You have proven experience in the field of CNC turning\n- Dynamic, rigorous and flexible person\n- Autonomous and good team spirit\n\nYour tasks\n\n- Adjustment, setup and monitoring of CNC turning machines\n- Modification of the program if necessary\n- Carry out 1st level maintenance of the machine park\n- Respect quality, quantity and deadlines in accordance with company requirements\n- Carry out visual and dimensional checks during production and at the end of the series with the usual measuring instruments\n- Participate in improving workshop processes\n\nDetails\n\n- Start date\n- Immediately\n- Reference\n- 5120-102181-115-2\n\nContact\n\n- Contact person\n- Letitia Dengler\n\nShare on",
+        "de": "CNC-Drehmaschinen (M/W)\n\nVeröffentlicht am 11.12.2026\n\nBeschreibung\n\n- Ort\n- La Chaux-de-Fonds\n- Positionstyp\n- Vorübergehend – Behoben\n- Aktivitätsrate\n- 100 %\n\nIhr Profil\n\n- CFC-Produktionsmechaniker, Polymechaniker oder gleichwertiger Titel\n- Sie verfügen über nachweisbare Erfahrung im Bereich CNC-Drehen\n- Dynamische, rigorose und flexible Person\n- Eigenverantwortung und guter Teamgeist\n\nIhre Aufgaben\n\n- Einstellung, Einrichtung und Überwachung von CNC-Drehmaschinen\n- Gegebenenfalls Änderung des Programms\n- Führen Sie die Wartung des Maschinenparks der 1. Ebene durch\n- Respektieren Sie Qualität, Quantität und Termine gemäß den Unternehmensanforderungen\n- Führen Sie während der Produktion und am Ende der Serie Sicht- und Maßkontrollen mit den üblichen Messgeräten durch\n- Beteiligen Sie sich an der Verbesserung der Werkstattprozesse\n\nDetails\n\n- Startdatum\n- Sofort\n- Referenz\n- 5120-102181-115-2\n\nKontakt\n\n- Ansprechpartner\n- Laetitia Dengler\n\nTeilen auf",
+        "fr": "Décolleteurs CNC (H/F)\nDécolleteurs CNC (H/F)\nPublié le 11.12.2026\n- lieu\nLa Chaux-de-Fonds\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- CFC de Mécanicien de production, Polymécanicien ou titre jugé équivalent\n- Vous avez une expérience confirmée dans le domaine du décolletage CNC\n- Personne dynamique, rigoureuse et flexible\n- Autonome et bon esprit d'équipe\nVos tâches\n- Réglage, mise en train et suivi des décolleteuses CNC\n- Modification du programme si nécessaire\n- Réaliser la maintenance de 1er niveau du parc machines\n- Respecter la qualité, quantité et les délais conformément aux exigences de l'entreprise\n- Réaliser le contrôle visuel et dimensionnel en cours de production et en fin de série avec les instruments usuels de mesure\n- Participer à l'amélioration des processus de l'atelier\nDate de début\nDe suite\nRéférence\n5120-102181-115-2\nPersonne de contact\nLaetitia Dengler\nPartager sur"
+      },
+      "location": "La Chaux-de-Fonds",
+      "canton": "NE",
+      "url": "https://www.proman-group.ch/job/26576/Decolleteurs-CNC-HF",
+      "source": "PROMAN Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-26T10:44:37.962Z",
+      "addressLocality": "La Chaux-de-Fonds",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "employmentType": "Temporaire - Fixe",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.proman-group.ch/job/26576/Decolleteurs-CNC-HF",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "CFC di meccanico di produzione, polimeccanico o titolo equivalente",
+          "Esperanza confermata nella lavorazione su tornio automatico CNC (décolletage)",
+          "Persona dinamica, rigorosa e flessibile",
+          "Autonoma e con buon spirito di squadra"
+        ],
+        "en": [
+          "CFC as Production Machinist, Polymechanic or equivalent qualification",
+          "Confirmed experience in CNC Swiss-type turning (décolletage)",
+          "Dynamic, rigorous and flexible person",
+          "Autonomous and with good team spirit"
+        ],
+        "de": [
+          "EFZ als Produktionsmechaniker, Polymechaniker oder gleichwertiger Abschluss",
+          "Bestätigte Erfahrung im Bereich CNC-Zugdrehen (Décolletage)",
+          "Dynamische, gewissenhafte und flexible Person",
+          "Selbstständig und mit gutem Teamgeist"
+        ]
+      },
+      "previousSlugs": [
+        "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
+        ],
+        "en": [
+          "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
+        ],
+        "de": [
+          "decolleteurs-cnc-h-f-la-chaux-de-fonds-proman-d2250aee"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T13:01:12.134Z",
+      "category": "engineering",
+      "salaryMin": 68500,
+      "salaryMax": 100000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 100000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "2300",
+      "streetAddress": "La Chaux-de-Fonds",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-11T10:44:37.962Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "proman-fleurier-641bc5b81103",
+      "slug": "lucidatrice-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
+      "slugByLocale": {
+        "it": "lucidatrice-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
+        "en": "polisher-m-f-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
+        "de": "polierer-m-w-x-proman-bm-emploi-sa-fleurier-val-de-travers-641bc5b8",
+        "fr": "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
+      },
+      "slugDisambiguator": "641bc5b8",
+      "company": "PROMAN BM-EMPLOI SA — Fleurier",
+      "companyKey": "proman-fleurier",
+      "companyDomain": "proman.ch",
+      "title": "Polisseur (H/F/X)",
+      "titleByLocale": {
+        "it": "Lucidatrice (M/F/X)",
+        "en": "Polisher (M/F/X)",
+        "de": "Polierer (M/W/X)",
+        "fr": "Polisseur (H/F/X)"
+      },
+      "description": "Polisseur (H/F/X)\nPolisseur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice de plusieurs années d'expériences dans le polissage\n- Vous êtes rigoureux et soigneux, rapide et précis\n- Vous avez un bon état d'esprit pour travailler en équipe\n- Vous êtes autonome et avez le sens des responsabilités\nIl ne sera répondu qu'aux dossiers correspondant au profil recherché.\nVos tâches\n- Vous réalisez diverses opérations de polissage et de terminaison sur composants horlogers\n- Vous effectuer les étapes de préparation avant polissage\n- Vous assurez l'autocontrôle de votre production ( esthétique et dimensionnel )\n- Vous contribuez à l'amélioration continue de votre environnement de travail\nDate de début\nDe suite\nRéférence\n5120-100717-112-1\nPersonne de contact\nLaetitia Dengler\nPartager sur",
+      "descriptionByLocale": {
+        "it": "Lucidatrice (M/F/X)\nLucidatrice (M/F/X)\nPubblicato il 11.12.2026\n\n- posto\nVal di Travers\n- Tipo di posizione\nTemporaneo - Risolto\n- Tasso di attività\n100 %\n\nIl tuo profilo\n\n- Approfittate di diversi anni di esperienza nella lucidatura\n- Sei rigoroso e attento, veloce e preciso\n- Hai una buona mentalità per lavorare in squadra\n- Sei autonomo e hai senso di responsabilità\n\nVerrà data risposta solo ai file corrispondenti al profilo ricercato.\n\nI tuoi compiti\n\n- Eseguite varie operazioni di lucidatura e finitura sui componenti degli orologi\n- Si eseguono le fasi di preparazione prima della lucidatura\n- Ti assicuri l'autocontrollo della tua produzione (estetica e dimensionale)\n- Contribuisci al miglioramento continuo del tuo ambiente di lavoro\n\nData di inizio\n\nImmediatamente\n\nRiferimento\n\n5120-100717-112-1\n\nReferente\n\nLetitia Dengler\n\nCondividi",
+        "en": "Polisher (M/F/X)\nPolisher (M/F/X)\nPublished on 11.12.2026\n\n- place\nVal de Travers\n- Position type\nTemporary - Fixed\n- Activity rate\n100 %\n\nYour profile\n\n- You benefit from several years of experience in polishing\n- You are rigorous and careful, fast and precise\n- You have a good mindset for working in a team\n- You are autonomous and have a sense of responsibility\n\nOnly files corresponding to the profile sought will be responded to.\n\nYour tasks\n\n- You carry out various polishing and finishing operations on watch components\n- You carry out the preparation steps before polishing\n- You ensure self-control of your production (aesthetic and dimensional)\n- You contribute to the continuous improvement of your work environment\n\nStart date\n\nImmediately\n\nReference\n\n5120-100717-112-1\n\nContact person\n\nLetitia Dengler\n\nShare on",
+        "de": "Polierer (M/W/X)\nPolierer (M/W/X)\nVeröffentlicht am 11.12.2026\n\n- Standort\nVal de Travers\n- Positionstyp\nVorübergehend – Behoben\n- Aktivitätsrate\n100 %\n\nIhr Profil\n\n- Sie profitieren von mehrjähriger Erfahrung im Polieren\n- Sie sind streng und sorgfältig, schnell und präzise\n- Du verfügst über eine gute Einstellung zur Teamarbeit\n- Du bist autonom und verfügst über Verantwortungsbewusstsein\n\nEs werden nur Dateien beantwortet, die dem gesuchten Profil entsprechen.\n\nIhre Aufgaben\n\n- Du führst verschiedene Polier- und Endbearbeitungsarbeiten an Uhrenkomponenten durch\n- Sie führen die Vorbereitungsschritte vor dem Polieren durch\n- Sie sorgen für die Selbstkontrolle Ihrer Produktion (ästhetisch und dimensional)\n- Sie tragen zur kontinuierlichen Verbesserung Ihres Arbeitsumfelds bei\n\nStartdatum\n\nSofort\n\nReferenz\n\n5120-100717-112-1\n\nAnsprechpartner\n\nLaetitia Dengler\n\nTeilen auf",
+        "fr": "Polisseur (H/F/X)\nPolisseur (H/F/X)\nPublié le 11.12.2026\n- lieu\nVal de Travers\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Vous êtes au bénéfice de plusieurs années d'expériences dans le polissage\n- Vous êtes rigoureux et soigneux, rapide et précis\n- Vous avez un bon état d'esprit pour travailler en équipe\n- Vous êtes autonome et avez le sens des responsabilités\nIl ne sera répondu qu'aux dossiers correspondant au profil recherché.\nVos tâches\n- Vous réalisez diverses opérations de polissage et de terminaison sur composants horlogers\n- Vous effectuer les étapes de préparation avant polissage\n- Vous assurez l'autocontrôle de votre production ( esthétique et dimensionnel )\n- Vous contribuez à l'amélioration continue de votre environnement de travail\nDate de début\nDe suite\nRéférence\n5120-100717-112-1\nPersonne de contact\nLaetitia Dengler\nPartager sur"
+      },
+      "location": "Val de Travers",
+      "canton": "NE",
+      "url": "https://www.proman-group.ch/job/26574/Polisseur-HFX",
+      "source": "PROMAN Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-26T10:44:37.962Z",
+      "addressLocality": "Val de Travers",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "employmentType": "Temporaire - Fixe",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.proman-group.ch/job/26574/Polisseur-HFX",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
+        ],
+        "en": [
+          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
+        ],
+        "de": [
+          "polisseur-h-f-x-val-de-travers-proman-641bc5b8"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T13:01:12.135Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "2105",
+      "streetAddress": "Val de Travers",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-11T10:44:37.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -862,7 +862,7 @@
       "url": "https://www.proman-group.ch/job/26582/Regleur-machines-automatique-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.100Z",
+      "crawledAt": "2026-12-26T10:44:37.961Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -932,7 +932,7 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.100Z",
+      "validThrough": "2027-03-11T10:44:37.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -967,7 +967,7 @@
       "url": "https://www.proman-group.ch/job/26581/Polisseur-HFX",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.100Z",
+      "crawledAt": "2026-12-26T10:44:37.961Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1036,90 +1036,7 @@
       "postalCode": "2300",
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:51:13.100Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "proman-fleurier-51b84f970f38",
-      "slug": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
-      "slugByLocale": {
-        "it": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
-        "en": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
-        "de": "zimmermann-m-w-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
-        "fr": "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
-      },
-      "slugDisambiguator": "51b84f97",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Menuisier (H/F)",
-      "titleByLocale": {
-        "it": "Carpenter (M/F)",
-        "en": "Carpenter (M/F)",
-        "de": "Zimmermann (M/W)",
-        "fr": "Menuisier (H/F)"
-      },
-      "description": "Menuisier (H/F)\nMenuisier (H/F)\nPublié le 14.12.2026\n- lieu\nLA CHAUX-DE-FONDS\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Être titulaire du CFC en menuiserie ou titre jugé équivalent.\n- Avoir si possible quelque année d'expérience dans une fonction similaire.\n- Apte à travailler de manière soignée et autonome.\n- Posséder une bonne condition physique et faire preuve d'initiative.\n- De nature ambitieux, votre polyvalence et votre sens des priorités sont vos atouts\n- Posséder le permis de conduire.\n- De bonne présentation et aimant le contact humain.\nVos tâches\n- Pose de diverses menuiseries intérieures et extérieures sur chantiers.\n- Pose d'éléments de cuisine.\n- Lecture de plans.\n- Respect des consignes et des normes de qualité et de sécurité.\n- Contribution au bon développement de l'entreprise.\nNous avons suscité votre intérêt et vous êtes prêt à relever un nouveau défi? C'est avec plaisir que nous attendons avec impatience votre dossier complet de candidature!\nDiscrétion assurée.\nDate de début\nDe suite\nRéférence\n5120-100505-1-95\nPersonne de contact\nDavid Mitté\nPartager sur",
-      "descriptionByLocale": {
-        "it": "Carpenter (M/F)\nCarpenter (M/F)\nPubblicato il 19.10.2026\n- posizione\nDISPOSIZIONI\n- Tipo di post\nTemporaneo - Fisso\n- Tasso di attività\n100 %\nIl tuo profilo\n- Titolare del CFC in carpenteria o equivalente.\n- Avere se possibile qualche anno di esperienza in una funzione simile.\n- Capacità di lavorare in modo ordinato e autonomo.\n- Avere una buona condizione fisica e l'iniziativa di esercizio.\n- Ambiziosi in natura, la vostra versatilità e il vostro senso di priorità sono i vostri beni\n- Prendi la patente.\n- Buona presentazione e amorevole contatto umano.\nI tuoi compiti\n- Posizionare vari carpenteria interna ed esterna in loco.\n- Imposta elementi cucina.\n- I piani di lettura.\n- Rispetto alle linee guida e agli standard di qualità e sicurezza.\n- Contributo al buon sviluppo dell'azienda.\nAbbiamo sollevato il vostro interesse e siete pronti ad affrontare una nuova sfida? Attendiamo con ansia la vostra applicazione completa!\nCerto.\nData di inizio\nImmediatamente\nRiferimento\n5120-100505-1-91\nPersona di contatto\nDavid Mitté\nCondividi su",
-        "en": "Carpenter (M/F)\nCarpenter (M/F)\nPublished on 19.10.2026\n- location\nFUND CHALS\n- Type of post\nTemporary - Fixed\n- Activity rate\n100 %\nYour profile\n- Holder of the CFC in carpentry or equivalent.\n- Have if possible some year of experience in a similar function.\n- Ability to work neatly and autonomously.\n- Have good physical condition and exercise initiative.\n- Ambitious in nature, your versatility and your sense of priority are your assets\n- Have the driver's license.\n- Good presentation and loving human contact.\nYour tasks\n- Place various interior and exterior carpentry on site.\n- Sets up kitchen elements.\n- Reading plans.\n- Compliance with quality and safety guidelines and standards.\n- Contribution to the good development of the company.\nWe have raised your interest and are you ready to take on a new challenge? We look forward to your full application!\nSure.\nStart date\nImmediately\nReference\n5120-100505-1-91\nContact person\nDavid Mitté\nShare on",
-        "de": "Zimmermann (M/W)\nZimmermann (M/W)\nVeröffentlicht am 19.10.2026\n- Standort\nFONDSÄTZE\n- Art der Post\nVorübergehend - Fix\n- Aktivitätsrate\n100 %\nDein Profil\n- Halter des FCKW in Tischlerei oder einem gleichwertigen Gerät.\n- Haben Sie, wenn möglich, einige Jahre Erfahrung in einer ähnlichen Funktion.\n- Fähigkeit, sauber und autonom zu arbeiten.\n- Haben Sie eine gute körperliche Verfassung und Übung Initiative.\n- Ehrgeizig in der Natur, Ihre Vielseitigkeit und Ihr Sinn für Priorität sind Ihr Vermögen\n- Haben Sie den Führerschein.\n- Gute Präsentation und liebevoller menschlicher Kontakt.\nIhre Aufgaben\n- Platzieren Sie verschiedene innere und äußere Schreinerei vor Ort.\n- Richtet Küchenelemente ein.\n- Lesepläne.\n- Einhaltung von Qualitäts- und Sicherheitsrichtlinien und -normen.\n- Beitrag zur guten Entwicklung des Unternehmens.\nWir haben Ihr Interesse geweckt und sind Sie bereit, eine neue Herausforderung anzunehmen? Wir freuen uns auf Ihre vollständige Bewerbung!\nKlar.\nStartdatum\nSofort\nReferenznummer\n5120-100505-1-91\nKontaktperson\nDavid Mitté\nAnteil am",
-        "fr": "Menuisier (H/F)\nMenuisier (H/F)\nPublié le 14.12.2026\n- lieu\nLA CHAUX-DE-FONDS\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Être titulaire du CFC en menuiserie ou titre jugé équivalent.\n- Avoir si possible quelque année d'expérience dans une fonction similaire.\n- Apte à travailler de manière soignée et autonome.\n- Posséder une bonne condition physique et faire preuve d'initiative.\n- De nature ambitieux, votre polyvalence et votre sens des priorités sont vos atouts\n- Posséder le permis de conduire.\n- De bonne présentation et aimant le contact humain.\nVos tâches\n- Pose de diverses menuiseries intérieures et extérieures sur chantiers.\n- Pose d'éléments de cuisine.\n- Lecture de plans.\n- Respect des consignes et des normes de qualité et de sécurité.\n- Contribution au bon développement de l'entreprise.\nNous avons suscité votre intérêt et vous êtes prêt à relever un nouveau défi? C'est avec plaisir que nous attendons avec impatience votre dossier complet de candidature!\nDiscrétion assurée.\nDate de début\nDe suite\nRéférence\n5120-100505-1-95\nPersonne de contact\nDavid Mitté\nPartager sur"
-      },
-      "location": "LA CHAUX-DE-FONDS",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26603/Menuisier-HF",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.099Z",
-      "addressLocality": "LA CHAUX-DE-FONDS",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Temporaire - Fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-14",
-      "postedDate": "2026-12-14",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26603/Menuisier-HF",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
-        ],
-        "en": [
-          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
-        ],
-        "de": [
-          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:01:12.131Z",
-      "category": "engineering",
-      "salaryMin": 68500,
-      "salaryMax": 100000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 100000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2300",
-      "streetAddress": "LA CHAUX-DE-FONDS",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:51:13.099Z",
+      "validThrough": "2027-03-11T10:44:37.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1154,7 +1071,7 @@
       "url": "https://www.proman-group.ch/job/26606/Charpentiers-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.098Z",
+      "crawledAt": "2026-12-26T10:44:37.960Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1202,7 +1119,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:51:13.098Z",
+      "validThrough": "2027-03-14T10:44:37.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1237,7 +1154,7 @@
       "url": "https://www.proman-group.ch/job/26605/Installateur-sanitaire-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.098Z",
+      "crawledAt": "2026-12-26T10:44:37.960Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1285,7 +1202,90 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:51:13.098Z",
+      "validThrough": "2027-03-14T10:44:37.960Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "proman-fleurier-51b84f970f38",
+      "slug": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
+      "slugByLocale": {
+        "it": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
+        "en": "carpenter-m-f-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
+        "de": "zimmermann-m-w-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-51b84f97",
+        "fr": "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+      },
+      "slugDisambiguator": "51b84f97",
+      "company": "PROMAN BM-EMPLOI SA — Fleurier",
+      "companyKey": "proman-fleurier",
+      "companyDomain": "proman.ch",
+      "title": "Menuisier (H/F)",
+      "titleByLocale": {
+        "it": "Carpenter (M/F)",
+        "en": "Carpenter (M/F)",
+        "de": "Zimmermann (M/W)",
+        "fr": "Menuisier (H/F)"
+      },
+      "description": "Menuisier (H/F)\nMenuisier (H/F)\nPublié le 14.12.2026\n- lieu\nLA CHAUX-DE-FONDS\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Être titulaire du CFC en menuiserie ou titre jugé équivalent.\n- Avoir si possible quelque année d'expérience dans une fonction similaire.\n- Apte à travailler de manière soignée et autonome.\n- Posséder une bonne condition physique et faire preuve d'initiative.\n- De nature ambitieux, votre polyvalence et votre sens des priorités sont vos atouts\n- Posséder le permis de conduire.\n- De bonne présentation et aimant le contact humain.\nVos tâches\n- Pose de diverses menuiseries intérieures et extérieures sur chantiers.\n- Pose d'éléments de cuisine.\n- Lecture de plans.\n- Respect des consignes et des normes de qualité et de sécurité.\n- Contribution au bon développement de l'entreprise.\nNous avons suscité votre intérêt et vous êtes prêt à relever un nouveau défi? C'est avec plaisir que nous attendons avec impatience votre dossier complet de candidature!\nDiscrétion assurée.\nDate de début\nDe suite\nRéférence\n5120-100505-1-95\nPersonne de contact\nDavid Mitté\nPartager sur",
+      "descriptionByLocale": {
+        "it": "Carpenter (M/F)\nCarpenter (M/F)\nPubblicato il 19.10.2026\n- posizione\nDISPOSIZIONI\n- Tipo di post\nTemporaneo - Fisso\n- Tasso di attività\n100 %\nIl tuo profilo\n- Titolare del CFC in carpenteria o equivalente.\n- Avere se possibile qualche anno di esperienza in una funzione simile.\n- Capacità di lavorare in modo ordinato e autonomo.\n- Avere una buona condizione fisica e l'iniziativa di esercizio.\n- Ambiziosi in natura, la vostra versatilità e il vostro senso di priorità sono i vostri beni\n- Prendi la patente.\n- Buona presentazione e amorevole contatto umano.\nI tuoi compiti\n- Posizionare vari carpenteria interna ed esterna in loco.\n- Imposta elementi cucina.\n- I piani di lettura.\n- Rispetto alle linee guida e agli standard di qualità e sicurezza.\n- Contributo al buon sviluppo dell'azienda.\nAbbiamo sollevato il vostro interesse e siete pronti ad affrontare una nuova sfida? Attendiamo con ansia la vostra applicazione completa!\nCerto.\nData di inizio\nImmediatamente\nRiferimento\n5120-100505-1-91\nPersona di contatto\nDavid Mitté\nCondividi su",
+        "en": "Carpenter (M/F)\nCarpenter (M/F)\nPublished on 19.10.2026\n- location\nFUND CHALS\n- Type of post\nTemporary - Fixed\n- Activity rate\n100 %\nYour profile\n- Holder of the CFC in carpentry or equivalent.\n- Have if possible some year of experience in a similar function.\n- Ability to work neatly and autonomously.\n- Have good physical condition and exercise initiative.\n- Ambitious in nature, your versatility and your sense of priority are your assets\n- Have the driver's license.\n- Good presentation and loving human contact.\nYour tasks\n- Place various interior and exterior carpentry on site.\n- Sets up kitchen elements.\n- Reading plans.\n- Compliance with quality and safety guidelines and standards.\n- Contribution to the good development of the company.\nWe have raised your interest and are you ready to take on a new challenge? We look forward to your full application!\nSure.\nStart date\nImmediately\nReference\n5120-100505-1-91\nContact person\nDavid Mitté\nShare on",
+        "de": "Zimmermann (M/W)\nZimmermann (M/W)\nVeröffentlicht am 19.10.2026\n- Standort\nFONDSÄTZE\n- Art der Post\nVorübergehend - Fix\n- Aktivitätsrate\n100 %\nDein Profil\n- Halter des FCKW in Tischlerei oder einem gleichwertigen Gerät.\n- Haben Sie, wenn möglich, einige Jahre Erfahrung in einer ähnlichen Funktion.\n- Fähigkeit, sauber und autonom zu arbeiten.\n- Haben Sie eine gute körperliche Verfassung und Übung Initiative.\n- Ehrgeizig in der Natur, Ihre Vielseitigkeit und Ihr Sinn für Priorität sind Ihr Vermögen\n- Haben Sie den Führerschein.\n- Gute Präsentation und liebevoller menschlicher Kontakt.\nIhre Aufgaben\n- Platzieren Sie verschiedene innere und äußere Schreinerei vor Ort.\n- Richtet Küchenelemente ein.\n- Lesepläne.\n- Einhaltung von Qualitäts- und Sicherheitsrichtlinien und -normen.\n- Beitrag zur guten Entwicklung des Unternehmens.\nWir haben Ihr Interesse geweckt und sind Sie bereit, eine neue Herausforderung anzunehmen? Wir freuen uns auf Ihre vollständige Bewerbung!\nKlar.\nStartdatum\nSofort\nReferenznummer\n5120-100505-1-91\nKontaktperson\nDavid Mitté\nAnteil am",
+        "fr": "Menuisier (H/F)\nMenuisier (H/F)\nPublié le 14.12.2026\n- lieu\nLA CHAUX-DE-FONDS\n- Type de poste\nTemporaire - Fixe\n- Taux d'activité\n100 %\nVotre profil\n- Être titulaire du CFC en menuiserie ou titre jugé équivalent.\n- Avoir si possible quelque année d'expérience dans une fonction similaire.\n- Apte à travailler de manière soignée et autonome.\n- Posséder une bonne condition physique et faire preuve d'initiative.\n- De nature ambitieux, votre polyvalence et votre sens des priorités sont vos atouts\n- Posséder le permis de conduire.\n- De bonne présentation et aimant le contact humain.\nVos tâches\n- Pose de diverses menuiseries intérieures et extérieures sur chantiers.\n- Pose d'éléments de cuisine.\n- Lecture de plans.\n- Respect des consignes et des normes de qualité et de sécurité.\n- Contribution au bon développement de l'entreprise.\nNous avons suscité votre intérêt et vous êtes prêt à relever un nouveau défi? C'est avec plaisir que nous attendons avec impatience votre dossier complet de candidature!\nDiscrétion assurée.\nDate de début\nDe suite\nRéférence\n5120-100505-1-95\nPersonne de contact\nDavid Mitté\nPartager sur"
+      },
+      "location": "LA CHAUX-DE-FONDS",
+      "canton": "NE",
+      "url": "https://www.proman-group.ch/job/26603/Menuisier-HF",
+      "source": "PROMAN Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-26T10:44:37.960Z",
+      "addressLocality": "LA CHAUX-DE-FONDS",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "employmentType": "Temporaire - Fixe",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14",
+      "postedDate": "2026-12-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.proman-group.ch/job/26603/Menuisier-HF",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+        ],
+        "en": [
+          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+        ],
+        "de": [
+          "menuisier-h-f-la-chaux-de-fonds-proman-51b84f97"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T13:01:12.131Z",
+      "category": "engineering",
+      "salaryMin": 68500,
+      "salaryMax": 100000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 100000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "2300",
+      "streetAddress": "LA CHAUX-DE-FONDS",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-14T10:44:37.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1320,7 +1320,7 @@
       "url": "https://www.proman-group.ch/job/26611/Macon-coffreur-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.097Z",
+      "crawledAt": "2026-12-26T10:44:37.959Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1368,7 +1368,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:51:13.097Z",
+      "validThrough": "2027-03-14T10:44:37.959Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1403,7 +1403,7 @@
       "url": "https://www.proman-group.ch/job/26615/Macons-HF",
       "source": "PROMAN Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:51:13.095Z",
+      "crawledAt": "2026-12-26T10:44:37.958Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1451,7 +1451,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:51:13.095Z",
+      "validThrough": "2027-03-14T10:44:37.958Z",
       "validThroughSource": "last-observed-window"
     }
   ]
