@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T03:25:55.488Z",
+  "generatedAt": "2026-12-26T04:23:06.098Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -241632,6 +241632,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-19T18:16:53.721Z"
     },
+    "tio-agenda:65443::6269ef6d2b45bd2e5bd9a703d8dd3e6e8ae98d48724ca06b3a76f372e12129e4": {
+      "id": "tio-agenda:65443",
+      "sourceDescriptionHash": "6269ef6d2b45bd2e5bd9a703d8dd3e6e8ae98d48724ca06b3a76f372e12129e4",
+      "description": "Il film segue Wilhelm, aspirante scrittore, che parte verso la Germania meridionale dopo il consiglio della madre. Nel corso del viaggio guarda soprattutto alle persone come possibili spunti per la scrittura, e la proiezione è prevista al GranRex di Locarno.",
+      "descriptionByLocale": {
+        "it": "Il film segue Wilhelm, aspirante scrittore, che parte verso la Germania meridionale dopo il consiglio della madre. Nel corso del viaggio guarda soprattutto alle persone come possibili spunti per la scrittura, e la proiezione è prevista al GranRex di Locarno.",
+        "en": "The film follows Wilhelm, a would-be writer who sets out through southern Germany after his mother advises him to travel. He treats encounters along the way chiefly as material for his writing, and the screening is at GranRex in Locarno.",
+        "de": "Wilhelm möchte als Schriftsteller arbeiten und macht sich auf Rat seiner Mutter auf den Weg durch Süddeutschland. Auf der Reise betrachtet er andere Menschen vor allem als Anregungen für seine Texte; gezeigt wird der Film im GranRex in Locarno.",
+        "fr": "Wilhelm aspire à écrire et se rend dans le sud de l’Allemagne après que sa mère lui a conseillé de voyager. En chemin, il voit les personnes rencontrées surtout comme une matière pour ses textes; le film est projeté au GranRex, à Locarno."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T04:17:20.452Z"
+    },
     "tio-agenda:65447::a6dd75fb53aaf2605db95880dd01de38a716f61d742505477d9298a76ad75a0f": {
       "id": "tio-agenda:65447",
       "sourceDescriptionHash": "a6dd75fb53aaf2605db95880dd01de38a716f61d742505477d9298a76ad75a0f",
@@ -243199,9 +243213,9 @@
     "guidle:A5rpfVV::947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468": {
       "id": "guidle:A5rpfVV",
       "sourceDescriptionHash": "947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468",
-      "code": "sentence-count",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T01:30:16.493Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T04:16:52.398Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244019,8 +244033,8 @@
       "id": "guidle:AeVVV1T",
       "sourceDescriptionHash": "e1f885bd82410dea4a80e9ce712151e098c491c1da62a92e6eb2221fc31bdff2",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T02:20:51.927Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T04:19:32.780Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251950,15 +251964,6 @@
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-26T09:47:41.496Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65443::6269ef6d2b45bd2e5bd9a703d8dd3e6e8ae98d48724ca06b3a76f372e12129e4": {
-      "id": "tio-agenda:65443",
-      "sourceDescriptionHash": "6269ef6d2b45bd2e5bd9a703d8dd3e6e8ae98d48724ca06b3a76f372e12129e4",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T01:29:19.384Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },

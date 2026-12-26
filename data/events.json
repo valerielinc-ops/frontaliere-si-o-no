@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T03:27:25.455Z",
+  "generatedAt": "2026-12-26T04:24:17.554Z",
   "totalEvents": 21790,
   "events": [
     {
@@ -739764,7 +739764,16 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il film segue Wilhelm, aspirante scrittore, che parte verso la Germania meridionale dopo il consiglio della madre. Nel corso del viaggio guarda soprattutto alle persone come possibili spunti per la scrittura, e la proiezione è prevista al GranRex di Locarno.",
+      "descriptionByLocale": {
+        "it": "Il film segue Wilhelm, aspirante scrittore, che parte verso la Germania meridionale dopo il consiglio della madre. Nel corso del viaggio guarda soprattutto alle persone come possibili spunti per la scrittura, e la proiezione è prevista al GranRex di Locarno.",
+        "en": "The film follows Wilhelm, a would-be writer who sets out through southern Germany after his mother advises him to travel. He treats encounters along the way chiefly as material for his writing, and the screening is at GranRex in Locarno.",
+        "de": "Wilhelm möchte als Schriftsteller arbeiten und macht sich auf Rat seiner Mutter auf den Weg durch Süddeutschland. Auf der Reise betrachtet er andere Menschen vor allem als Anregungen für seine Texte; gezeigt wird der Film im GranRex in Locarno.",
+        "fr": "Wilhelm aspire à écrire et se rend dans le sud de l’Allemagne après que sa mère lui a conseillé de voyager. En chemin, il voit les personnes rencontrées surtout comme une matière pour ses textes; le film est projeté au GranRex, à Locarno."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:310f73c0115545d184750e091b9c4d5e",
