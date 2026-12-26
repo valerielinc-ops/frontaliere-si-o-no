@@ -40,6 +40,11 @@ import {
   RITTMEYER_LEGACY_PLACEHOLDER_TITLES,
   RITTMEYER_LEGACY_SYNTHETIC_HEADINGS,
 } from './lib/rittmeyer-job-parser.mjs';
+import {
+  isExplicitlyForeign,
+  resolveSourceBackedSwissGeography,
+  sourceBackedSwissGeographyFields,
+} from './lib/prospector/location-evidence.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
 import { evaluateAuthoritativeSnapshot, exitCrawlerOnError, fetchHtml } from './lib/crawler-template.mjs';
@@ -105,33 +110,30 @@ export const RITTMEYER_SITES = [
 ];
 
 /**
- * Resolve a Rittmeyer office address from the `Schweiz` value the parser
- * extracts from the detail page. A known site (Camorino/Romanshorn/Baar)
- * returns its verified street + postal. For any other Swiss site the
- * nationwide crawl surfaces, infer the canton from the source location text
- * and keep that text as the locality — never forge the Baar HQ
- * street/postal/canton onto a posting that isn't in Baar (drop > forge for
- * structured-data correctness). Street/postal stay empty so the downstream
- * safe-default applies instead of an attributed-but-wrong address. Falls back
- * to the HQ only when the location is empty or its canton can't be inferred.
+ * A posting can attest a workplace in its own structured address or by naming
+ * a known site. An unresolved or foreign workplace must never inherit the HQ.
  */
-export function resolveRittmeyerSiteAddress(rawLocation = '') {
-  const text = String(rawLocation || '').toLowerCase();
-  for (const site of RITTMEYER_SITES) {
-    if (site.aliases.some((a) => text.includes(a))) return site;
-  }
+export function resolveRittmeyerSiteAddress(rawLocation = '', workplace = {}) {
   const locality = String(rawLocation || '').trim();
-  const inferred = inferAnyCanton(locality);
-  if (locality && inferred) {
+  if (isExplicitlyForeign(locality, workplace.addressCountry)) return null;
+  const text = locality.toLowerCase();
+  const knownSite = RITTMEYER_SITES.find((site) => site.aliases.includes(text));
+  const hasStructuredWorkplace = Object.values(workplace).some(Boolean);
+  if (knownSite && !hasStructuredWorkplace) return knownSite;
+  const evidence = { ...workplace, location: locality };
+  const resolved = resolveSourceBackedSwissGeography(evidence);
+  const fields = resolved && sourceBackedSwissGeographyFields(evidence, resolved);
+  if (fields) {
+    const matchingSite = knownSite?.addressLocality === fields.addressLocality
+      && knownSite?.canton === fields.canton ? knownSite : null;
     return {
-      key: 'inferred',
-      aliases: [],
-      location: locality, addressLocality: locality,
-      canton: inferred, addressRegion: inferred, addressCountry: 'CH',
-      postalCode: '', streetAddress: '',
+      ...(matchingSite || {}),
+      ...fields,
+      postalCode: fields.postalCode || matchingSite?.postalCode || '',
+      streetAddress: fields.streetAddress || matchingSite?.streetAddress || '',
     };
   }
-  return RITTMEYER_SITES[RITTMEYER_SITES.length - 1];
+  return null;
 }
 
 function readJson(filePath, fallback) {
@@ -428,6 +430,7 @@ export async function buildRittmeyerJob(listing) {
   const detailUrl = absoluteUrl(listing.href, listing.sourceBase || DETAIL_BASE);
   const shellHtml = await fetchText(detailUrl);
   const shellDetail = parseRittmeyerJobDetailWithUrl(shellHtml, detailUrl);
+  if (isExplicitlyForeign(shellDetail.location, shellDetail.workplace.addressCountry)) return null;
   const fullAdUrl = onlyfyFullAdUrl(detailUrl);
   let detail = shellDetail;
   let fullAdError;
@@ -443,6 +446,8 @@ export async function buildRittmeyerJob(listing) {
         ...fullAdDetail,
         ...Object.fromEntries(Object.entries(shellDetail).filter(([, value]) => value)),
         summary: fullAdText,
+        workplace: Object.values(shellDetail.workplace).some(Boolean)
+          ? shellDetail.workplace : fullAdDetail.workplace,
       };
     } catch (err) {
       fullAdError = err;
@@ -463,11 +468,16 @@ export async function buildRittmeyerJob(listing) {
       ...shellDetail,
       ...printDetail,
       title: printDetail.title || shellDetail.title || listing.title,
-      location: printDetail.location || shellDetail.location || listing.location || '',
+      location: shellDetail.location || printDetail.location || listing.location || '',
       workload: printDetail.workload || shellDetail.workload || '',
       applyUrl: shellDetail.applyUrl || '',
     };
   }
+  const declaredLocation = detail.location || listing.location || '';
+  if (isExplicitlyForeign(declaredLocation, detail.workplace.addressCountry)) return null;
+  const site = resolveRittmeyerSiteAddress(declaredLocation, detail.workplace);
+  if (!site) throw new Error(`Rittmeyer: no verified workplace for ${detailUrl}`);
+  detail.location = site.location;
   // Postings are German, French or Italian; the source slot must carry the
   // posting's own language so the translation step fills the other three.
   const sourceLang = detectLang(
@@ -475,9 +485,6 @@ export async function buildRittmeyerJob(listing) {
     'it',
   );
   const localized = buildRittmeyerLocalizedContent(detail, sourceLang);
-  // Trust the parsed `Schweiz` field (and fall back to the listing title
-  // when missing) so off-Camorino postings get the right canton + postal.
-  const site = resolveRittmeyerSiteAddress(detail.location || listing.title || '');
   const workload = detail.workload || String(listing.snippet || listing.title || '').match(/\b\d{2,3}\s*[-–]\s*\d{2,3}\s*%(?=\s|$)/)?.[0] || '';
   return {
     title: detail.title,
@@ -581,11 +588,13 @@ function mergeJobs(discoveredJobs) {
   const targetExisting = existing.filter(isTargetJob);
   const beforeSnapshot = snapshotJobSlugs(targetExisting);
   const existingByKey = new Map(targetExisting.map((job) => [jobMatchKey(job), job]));
+  const existingByUrl = new Map(targetExisting.filter((job) => job.url)
+    .map((job) => [extractStableJobId(job.url), job]));
 
   let added = 0;
   let updated = 0;
   const mergedTarget = discoveredJobs.map((job) => {
-    const prev = existingByKey.get(jobMatchKey(job));
+    const prev = existingByUrl.get(extractStableJobId(job.url)) || existingByKey.get(jobMatchKey(job));
     if (!prev) {
       added += 1;
       return job;
@@ -666,7 +675,8 @@ async function main() {
   const listings = await fetchListings();
   const jobs = [];
   for (const listing of listings) {
-    jobs.push(await buildRittmeyerJob(listing));
+    const job = await buildRittmeyerJob(listing);
+    if (job) jobs.push(job);
   }
   copyRittmeyerSourceEvidence(jobs, listings);
   const {
