@@ -79,7 +79,7 @@ describe('publication-safety-vitest.yml', () => {
     expect(String(failure.if)).toContain("steps.publication-tests.outcome == 'failure'");
     expect(String(failure.run)).toContain('scripts/lib/github-issue-creator.mjs');
     expect(String(failure.run)).toContain('--require-persisted');
-    expect(failure['continue-on-error']).toBe(true);
+    expect(failure['continue-on-error']).toBeUndefined();
     expect(String(recovery.run)).toContain('--resolve');
     expect(String(recovery.if)).toContain("steps.publication-tests.outcome == 'success'");
   });

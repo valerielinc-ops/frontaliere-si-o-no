@@ -151,7 +151,7 @@ jobs:
             and .noAutomaticPriceChange == true
           )' "$REPORT_DIR/l7-outcome.json" >/dev/null
       - name: Record canonical L7 evidence
-        if: always() && github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request' && steps.validate_l7_outcome.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}

@@ -168,7 +168,6 @@ jobs:
 
       - name: Open or update an issue when safety tests fail
         if: always() && (steps.install.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
