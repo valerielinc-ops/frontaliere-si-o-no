@@ -5,7 +5,11 @@ import { getFirestoreDb } from "./firestore-admin.mjs";
 
 const COLLECTION = "ciShardWriterLeases";
 const LEASE_MS = 120_000;
-const POLL_MS = 3_000;
+// Every poll re-reads every requested lease document, and a busy scope stays busy for
+// minutes. The jitter keeps waiters released together from polling together; the TTL
+// and the heartbeat do not depend on this value.
+const POLL_MS = 10_000;
+const POLL_JITTER = 0.2;
 const HEARTBEAT_MS = 30_000;
 const SECTION_SLUGS = Object.freeze(
   Object.keys(
@@ -53,6 +57,12 @@ function asLease(snapshot) {
     );
   }
   return lease;
+}
+
+/** `pollMs` ± 20%, never past the deadline (so the last attempt happens on time). */
+export function shardLeasePollDelayMs(pollMs, remainingMs, random = Math.random) {
+  const jittered = Math.round(pollMs * (1 + POLL_JITTER * (2 * random() - 1)));
+  return Math.max(1, Math.min(jittered, remainingMs));
 }
 
 /** Acquire a sorted set of section/locale leases atomically. */
@@ -171,7 +181,7 @@ export async function acquireShardWriterLeases(scopes, options = {}) {
         `[shard-writer] timed out waiting for scopes=${result.busy.join(",")}`,
       );
     }
-    await sleep(Math.min(pollMs, Math.max(1, deadline - now())));
+    await sleep(shardLeasePollDelayMs(pollMs, deadline - now()));
   }
 }
 

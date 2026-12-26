@@ -4,6 +4,8 @@ import {
   readHeldShardWriterScopes,
   releaseShardWriterLeases,
   renewShardWriterLeases,
+  SHARD_WRITER_LOCK_DEFAULTS,
+  shardLeasePollDelayMs,
 } from "../scripts/lib/shard-writer-lease.mjs";
 
 type Document = Record<string, unknown>;
@@ -157,5 +159,42 @@ describe("cancelled shard lease acquisition", () => {
     await expect(acquisition).rejects.toMatchObject({ name: "AbortError" });
     expect(calls).toBe(2);
     expect(db.documents.size).toBe(0);
+  });
+});
+
+describe("busy shard lease polling", () => {
+  it("polls every 10 s with a 20% jitter, well inside the lease TTL", () => {
+    const { pollMs, leaseMs, heartbeatMs } = SHARD_WRITER_LOCK_DEFAULTS;
+    expect(pollMs).toBe(10_000);
+    expect(shardLeasePollDelayMs(pollMs, 900_000, () => 0)).toBe(8_000);
+    expect(shardLeasePollDelayMs(pollMs, 900_000, () => 0.5)).toBe(10_000);
+    expect(shardLeasePollDelayMs(pollMs, 900_000, () => 1)).toBe(12_000);
+    expect(12_000).toBeLessThan(heartbeatMs);
+    expect(heartbeatMs).toBeLessThan(leaseMs);
+  });
+
+  it("never sleeps past the deadline and never returns a zero delay", () => {
+    expect(shardLeasePollDelayMs(10_000, 2_500, () => 1)).toBe(2_500);
+    expect(shardLeasePollDelayMs(10_000, 0, () => 1)).toBe(1);
+  });
+
+  it("still takes a released scope, and still tries at the deadline before giving up", async () => {
+    const db = new FakeFirestore();
+    const scope = { section: "ticino", locale: "it" };
+    let clock = 1_000;
+    const now = () => clock;
+    const held = await acquireShardWriterLeases([scope], { db, owner: "holder", now, leaseMs: 60_000 });
+    const sleeps: number[] = [];
+    const sleep = async (ms: number) => { sleeps.push(ms); clock += ms; };
+    await expect(acquireShardWriterLeases([scope], { db, owner: "late", now, sleep, timeoutMs: 25_000 }))
+      .rejects.toThrow(/timed out waiting/);
+    expect(sleeps.reduce((sum, ms) => sum + ms, 0)).toBe(25_000);
+    expect(sleeps.length).toBeLessThanOrEqual(4);
+
+    const waiting = acquireShardWriterLeases([scope], {
+      db, owner: "next", now, timeoutMs: 25_000,
+      sleep: async (ms: number) => { await sleep(ms); if (db.documents.size > 0) await releaseShardWriterLeases(held); },
+    });
+    await expect(waiting).resolves.toMatchObject({ acquired: true, owner: "next" });
   });
 });

@@ -59,7 +59,10 @@ async function main() {
   // exactly the person this whole mechanism exists to leave alone.
   let allAlertsDecayed = null; // null = unknown → treat everybody as decayed
   try {
-    const alertsSnap = await db.collectionGroup('alerts').where('active', '==', true).get();
+    // Solo ciò che legge recipientsWithAllAlertsDecayed: il resto del documento è
+    // quasi tutto `ranking_stats` (vedi scripts/lib/job-alert-send-fields.mjs).
+    const alertsSnap = await db.collectionGroup('alerts').where('active', '==', true)
+      .select('email', 'cadence_state', 'cadenceState').get();
     allAlertsDecayed = recipientsWithAllAlertsDecayed(
       alertsSnap.docs
         .filter((doc) => doc.ref.parent.parent?.parent?.id === 'job_alert_subscribers')

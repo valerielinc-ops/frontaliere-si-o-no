@@ -15,6 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { buildJobPagesManifest } from '../build-plugins/shared/jobPagesManifest.mjs';
+import { projectSnapshot } from './helpers/projectSnapshot';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.now();
@@ -64,11 +65,14 @@ const db: any = {
   }),
   collectionGroup: (name: string) => ({
     where: () => ({
-      get: async () => {
-        const docs = [...store.keys()].filter((p) => p.split('/').slice(-2, -1)[0] === name && p.startsWith('job_alert_subscribers/'))
-          .map((p) => { countRead(p); return snapshotOf(p); });
-        return { docs, size: docs.length, empty: docs.length === 0 };
-      },
+      // Come Firestore: i campi non chiesti non tornano, senza alcun errore.
+      select: (...fields: string[]) => ({
+        get: async () => {
+          const docs = [...store.keys()].filter((p) => p.split('/').slice(-2, -1)[0] === name && p.startsWith('job_alert_subscribers/'))
+            .map((p) => { countRead(p); return projectSnapshot(snapshotOf(p), fields); });
+          return { docs, size: docs.length, empty: docs.length === 0 };
+        },
+      }),
     }),
   }),
   getAll: async (...refs: any[]) => refs.map((ref) => { countRead(ref.path); return snapshotOf(ref.path); }),

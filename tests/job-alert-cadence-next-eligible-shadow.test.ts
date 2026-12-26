@@ -106,7 +106,7 @@ describe('lettura del limite sul documento', () => {
 
 describe('il sender: solo shadow, nessuna scrittura extra, nessun cambio di query', () => {
   it('la query di caricamento e invariata: nessun filtro sul campo', () => {
-    expect(source).toContain("db.collectionGroup('alerts').where('active', '==', true).get()");
+    expect(source).toContain("db.collectionGroup('alerts').where('active', '==', true).select(...JOB_ALERT_SEND_FIELDS).get()");
     const queryRegion = source.slice(source.indexOf("db.collectionGroup('alerts')"), source.indexOf("db.collectionGroup('alerts')") + 400);
     expect(queryRegion).not.toContain(JOB_ALERT_NEXT_ELIGIBLE_FIELD);
     expect(source).not.toMatch(/where\(\s*JOB_ALERT_NEXT_ELIGIBLE_FIELD/);
