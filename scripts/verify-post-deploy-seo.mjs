@@ -26,7 +26,7 @@
 import { readFileSync, existsSync, appendFileSync, realpathSync } from 'node:fs';
 import { createSign } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { XMLValidator } from 'fast-xml-parser';
+import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { utcDaysBefore } from './lib/analytics-settled-window.mjs';
 import { validateMandatoryJobPostingFields } from './lib/jobposting-mandatory-fields.mjs';
 import { extractRobots, isJobDetailPath } from './lib/seo-health-contract.mjs';
@@ -270,19 +270,22 @@ async function getLiveBuildMarker() {
 export function parseLiveJobSitemapSignals(xml) {
   const signals = new Map();
   const source = String(xml ?? '').trim();
-  if (!/^(?:<\?xml[^?]*\?>\s*)?<urlset(?:\s[^>]*)?>[\s\S]*<\/urlset>$/.test(source)
-    || XMLValidator.validate(source) !== true) return signals;
-  for (const match of source.matchAll(/<url>([\s\S]*?)<\/url>/gi)) {
-    const entry = match[1];
-    const loc = entry.match(/<loc>\s*([^<]+?)\s*<\/loc>/i)?.[1];
-    const normalized = normalizedPublicUrl(loc);
+  if (!source || /<!DOCTYPE/i.test(source) || XMLValidator.validate(source) !== true) return signals;
+  const parsed = new XMLParser({
+    parseTagValue: false,
+    ignoreDeclaration: true,
+    ignorePiTags: true,
+    processEntities: false,
+  }).parse(source);
+  const entries = parsed.urlset?.url;
+  for (const entry of Array.isArray(entries) ? entries : entries ? [entries] : []) {
+    const normalized = typeof entry.loc === 'string' && normalizedPublicUrl(entry.loc);
     if (!normalized) continue;
-    const priority = entry.match(/<priority>\s*([^<]+?)\s*<\/priority>/i)?.[1]?.trim();
-    const hasLastmod = /<lastmod>\s*[^<]+?\s*<\/lastmod>/i.test(entry);
-    // jobsSeoPagesPlugin emits active detail URLs at priority 0.6 with a
-    // listing date; landing/search/company entries use other priorities or
-    // omit lastmod. Both signals are required to avoid a landing false positive.
-    signals.set(normalized, hasLastmod && priority === '0.6');
+    // Active detail URLs have the listing date and priority 0.6. The URL set
+    // can also carry listing/search/company entries with different priority.
+    const isDetail = typeof entry.lastmod === 'string' && entry.lastmod.trim() !== ''
+      && entry.priority === '0.6';
+    signals.set(normalized, isDetail);
   }
   return signals;
 }
@@ -331,10 +334,12 @@ export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
   const normalizedUrl = live?.expiredStaticPath ? normalizedPublicUrl(pageUrl) : null;
   const isSameExpiredRoute = normalizedUrl !== null
     && new URL(normalizedUrl).pathname === live.expiredStaticPath;
-  // An expired marker proves which layout was served. Keep the failure
-  // observable when the active inventory cannot corroborate expiration.
+  // The expired marker identifies the layout. Only corroborate it with a
+  // jobs sitemap that actually supplied active-detail inventory.
+  const hasJobInventory = isSameExpiredRoute && sitemapAvailable
+    && [...sitemapSignals.values()].includes(true);
   if (
-    (live?.isJobOrphanNoindexBridge === true || (isSameExpiredRoute && sitemapAvailable))
+    (live?.isJobOrphanNoindexBridge === true || hasJobInventory)
     && live?.noindex === true
     && !authoritativeSitemapDetailSignal
   ) {

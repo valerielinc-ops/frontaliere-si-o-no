@@ -108,6 +108,8 @@ describe('post-deploy SEO verification', () => {
     expect(classifyLiveJobCandidate(pageUrl, live, new Map()).issue).toBe('missing-jobposting');
     const truncated = parseLiveJobSitemapSignals('<urlset><url><loc>https://frontaliereticino.ch/other/</loc></url>');
     expect(classifyLiveJobCandidate(pageUrl, live, truncated).issue).toBe('missing-jobposting');
+    const genericUrlset = parseLiveJobSitemapSignals('<urlset><url><loc>https://frontaliereticino.ch/other/</loc></url></urlset>');
+    expect(classifyLiveJobCandidate(pageUrl, live, genericUrlset).issue).toBe('missing-jobposting');
     expect(classifyLiveJobCandidate(pageUrl, live, new Map([[pageUrl, true]])).issue)
       .toBe('missing-jobposting');
     expect(classifyLiveJobCandidate(pageUrl, { ...live, expiredStaticPath: '/wrong/' }, inventory).issue)
