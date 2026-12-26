@@ -4,6 +4,7 @@ import {
  calculateTransitionalFrontierNet,
  type TicinoWithholdingEstimateInput,
 } from '@/services/calculationService';
+import { withOtherParentDefault } from '@/services/calculatorHousehold';
 import { TI_TARIFF_MAX_CHILDREN } from '@/services/withholdingTariffTi';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { useTranslation } from '@/services/i18n';
@@ -109,7 +110,7 @@ export default function TicinoWithholdingPanel({ comparisonInputs }: { compariso
   : undefined;
  const showTransitionalNet = comparisonInputs && estimate?.status === 'estimated' && estimate.regime === 'OLD_FRONTIER';
  const projection = showTransitionalNet
-  ? calculateTransitionalFrontierNet(comparisonInputs, estimate, annualTaxableIncomeCHF, confirmsCoveredEmployment)
+  ? calculateTransitionalFrontierNet(withOtherParentDefault(comparisonInputs), estimate, annualTaxableIncomeCHF, confirmsCoveredEmployment)
   : undefined;
  const outsideScope = subject === 'no' || stableYear === 'no' || noChurchTax === 'no' || residence === 'other';
  const showPersonalData = inScope && profileComplete;
