@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T18:31:12.323Z",
+  "generatedAt": "2026-12-26T20:05:26.049Z",
   "totalEvents": 21874,
   "events": [
     {
@@ -1011971,6 +1011971,14 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
+      "description": "A Ginevra l’esame ICDL verifica capacità digitali pratiche nell’uso del computer, della comunicazione online e dei programmi per l’ufficio. I moduli comprendono percorsi di livello Base, Profile e Advanced, con argomenti quali testi, fogli di calcolo, presentazioni e abilità di digitazione.",
+      "descriptionByLocale": {
+        "it": "A Ginevra l’esame ICDL verifica capacità digitali pratiche nell’uso del computer, della comunicazione online e dei programmi per l’ufficio. I moduli comprendono percorsi di livello Base, Profile e Advanced, con argomenti quali testi, fogli di calcolo, presentazioni e abilità di digitazione.",
+        "en": "The ICDL assessment in Geneva covers practical digital skills, including computer use, online communication, and office software. Module options span Base, Profile, and Advanced levels, with subjects such as word processing, spreadsheets, presentations, and keyboard skills.",
+        "de": "Die ICDL-Prüfung in Genf bezieht sich auf praktische digitale Fertigkeiten, etwa den Umgang mit Computern, Internetkommunikation und Büroprogrammen. Die Module umfassen Basis-, Profil- und fortgeschrittene Stufen sowie Themen wie Textverarbeitung, Tabellen, Präsentationen und Tastaturtraining.",
+        "fr": "À Genève, cet examen porte sur des compétences numériques pratiques liées à l’ordinateur, aux échanges en ligne et aux logiciels de bureau. Les modules couvrent plusieurs niveaux et comprennent notamment le traitement de documents, les tableurs, les présentations et la saisie au clavier."
+      },
+      "descriptionRewriteValidated": true,
       "contentChangedAt": "2026-12-26"
     },
     {

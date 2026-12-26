@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T18:26:55.222Z",
+  "generatedAt": "2026-12-26T20:03:17.501Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -48291,6 +48291,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T08:21:17.899Z"
+    },
+    "guidle:AcYne3F::b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52": {
+      "id": "guidle:AcYne3F",
+      "sourceDescriptionHash": "b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52",
+      "description": "La presentazione al Zentrum Paul Klee è incentrata sull’artista afro-cubano Guido Llinás. Dopo il trasferimento da Cuba a Parigi, l’artista sviluppò per molti anni una ricerca sul nero nel proprio lavoro.",
+      "descriptionByLocale": {
+        "it": "La presentazione al Zentrum Paul Klee è incentrata sull’artista afro-cubano Guido Llinás. Dopo il trasferimento da Cuba a Parigi, l’artista sviluppò per molti anni una ricerca sul nero nel proprio lavoro.",
+        "en": "The presentation at Zentrum Paul Klee focuses on Afro-Cuban artist Guido Llinás. After moving from Cuba to Paris, he spent many years exploring the use of black in his work.",
+        "de": "Im Zentrum Paul Klee wird der afro-kubanische Künstler Guido Llinás in einer thematischen Präsentation vorgestellt. Nach seinem Umzug von Kuba nach Paris setzte er sich über lange Zeit mit Schwarz als Element seiner Arbeit auseinander.",
+        "fr": "La présentation au Zentrum Paul Klee met l’accent sur l’artiste afro-cubain Guido Llinás. Après avoir quitté Cuba pour Paris, il a exploré pendant de nombreuses années la place du noir dans sa pratique artistique."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T19:23:59.374Z"
     },
     "guidle:AcyQgGx::5c0f18ce22acdab0efd11fab5987a805644fc7914638b029be22f49e015548e6": {
       "id": "guidle:AcyQgGx",
@@ -101113,6 +101127,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-19T17:23:53.741Z"
+    },
+    "guidle:AYwiTtU::9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483": {
+      "id": "guidle:AYwiTtU",
+      "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483",
+      "description": "A Ginevra l’esame ICDL verifica capacità digitali pratiche nell’uso del computer, della comunicazione online e dei programmi per l’ufficio. I moduli comprendono percorsi di livello Base, Profile e Advanced, con argomenti quali testi, fogli di calcolo, presentazioni e abilità di digitazione.",
+      "descriptionByLocale": {
+        "it": "A Ginevra l’esame ICDL verifica capacità digitali pratiche nell’uso del computer, della comunicazione online e dei programmi per l’ufficio. I moduli comprendono percorsi di livello Base, Profile e Advanced, con argomenti quali testi, fogli di calcolo, presentazioni e abilità di digitazione.",
+        "en": "The ICDL assessment in Geneva covers practical digital skills, including computer use, online communication, and office software. Module options span Base, Profile, and Advanced levels, with subjects such as word processing, spreadsheets, presentations, and keyboard skills.",
+        "de": "Die ICDL-Prüfung in Genf bezieht sich auf praktische digitale Fertigkeiten, etwa den Umgang mit Computern, Internetkommunikation und Büroprogrammen. Die Module umfassen Basis-, Profil- und fortgeschrittene Stufen sowie Themen wie Textverarbeitung, Tabellen, Präsentationen und Tastaturtraining.",
+        "fr": "À Genève, cet examen porte sur des compétences numériques pratiques liées à l’ordinateur, aux échanges en ligne et aux logiciels de bureau. Les modules couvrent plusieurs niveaux et comprennent notamment le traitement de documents, les tableurs, les présentations et la saisie au clavier."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T19:22:42.331Z"
     },
     "guidle:AyWJghH::9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf": {
       "id": "guidle:AyWJghH",
@@ -245439,15 +245467,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AcYne3F::b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52": {
-      "id": "guidle:AcYne3F",
-      "sourceDescriptionHash": "b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T16:22:53.105Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ADA2mKp::71522944761c26e8e028e41cd9beb504bb19ee4bd1f1af656e5aa2aebda4d60e": {
       "id": "guidle:ADA2mKp",
       "sourceDescriptionHash": "71522944761c26e8e028e41cd9beb504bb19ee4bd1f1af656e5aa2aebda4d60e",
@@ -245992,8 +246011,8 @@
       "id": "guidle:AHX58Hn",
       "sourceDescriptionHash": "beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T16:20:01.475Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T19:25:50.121Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246721,8 +246740,8 @@
       "id": "guidle:AnSVUZB",
       "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T16:19:20.556Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T19:25:12.818Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247413,9 +247432,9 @@
     "guidle:AUfJwyg::9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf": {
       "id": "guidle:AUfJwyg",
       "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T16:21:10.547Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T19:27:23.476Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248136,15 +248155,6 @@
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-16T03:23:37.089Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AYwiTtU::9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483": {
-      "id": "guidle:AYwiTtU",
-      "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T16:17:41.391Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
