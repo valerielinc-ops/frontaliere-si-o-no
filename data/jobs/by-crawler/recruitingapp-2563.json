@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-2563",
-  "assembledAt": "2026-12-25T21:03:50.911Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-26T21:03:35.189Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "recruitingapp-2563-153e731c4d63",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2563.umantis.com/Vacancies/560/Description/1",
       "source": "Switch Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:03:40.836Z",
+      "crawledAt": "2026-12-26T21:03:25.693Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -92,7 +92,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:03:40.836Z",
+      "validThrough": "2027-01-25T21:03:25.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://recruitingapp-2563.umantis.com/Vacancies/562/Description/1",
       "source": "Switch Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:03:40.534Z",
+      "crawledAt": "2026-12-26T21:03:25.390Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -174,7 +174,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:03:40.534Z",
+      "validThrough": "2027-03-23T21:03:25.390Z",
       "validThroughSource": "last-observed-window"
     }
   ]
