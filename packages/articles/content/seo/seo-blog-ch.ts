@@ -11827,17 +11827,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-caissiere-migros': {
-    title: 'Migros Vaud e casse automatiche: cosa sapere',
-    description: 'Migros Vaud automatizza alcune casse. Il cambiamento riguarda l\'organizzazione del lavoro, non le imposte dei frontalieri.',
-    keywords: 'frontalieri, ticino, svizzera, italia, nuova, caissière, migros, vaud',
-    ogTitle: 'Migros Vaud e casse automatiche: cosa sapere',
-    ogDescription: 'Migros Vaud automatizza alcune casse. Il cambiamento riguarda l\'organizzazione del lavoro, non le imposte dei frontalieri.',
+    title: 'Migros e Coop: come le casse automatiche cambiano il lavoro di cassa',
+    description: 'Casse automatiche in Migros e Coop: i racconti di chi lavora in cassa, le critiche di Unia e le risposte delle aziende, con date e fonti.',
+    keywords: 'migros, coop, casse automatiche, self-checkout, cassiere, unia, svizzera',
+    ogTitle: 'Migros e Coop: come le casse automatiche cambiano il lavoro di cassa',
+    ogDescription: 'Casse automatiche in Migros e Coop: i racconti di chi lavora in cassa, le critiche di Unia e le risposte delle aziende, con date e fonti.',
     canonicalPath: '/articoli-svizzera/caissiere-migros/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Migros Vaud e casse automatiche: cosa sapere",
-      "description": "Migros Vaud automatizza alcune casse. Il cambiamento riguarda l'organizzazione del lavoro, non le imposte dei frontalieri.",
+      "headline": "Migros e Coop: come le casse automatiche cambiano il lavoro di cassa",
+      "description": "Casse automatiche in Migros e Coop: i racconti di chi lavora in cassa, le critiche di Unia e le risposte delle aziende, con date e fonti.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",

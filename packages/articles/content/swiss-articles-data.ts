@@ -3243,7 +3243,7 @@ const RAW_SWISS_ARTICLES_CHUNK_02: Article[] = [
     id: 'caissiere-migros',
     category: 'pratico',
     date: '2026-07-07T01:01:38.213Z',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-26',
     image: '/images/blog/caissiere-migros.webp',
     hasCalculator: true,
     canton: ['VD'],
