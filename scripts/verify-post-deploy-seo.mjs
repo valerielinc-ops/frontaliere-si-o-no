@@ -195,6 +195,10 @@ export function inspectLiveJobPostingHtml(html) {
   const robots = extractRobots(html);
   const expiredMain = [...scanMarkupStartTags(html, 'main')]
     .filter(({ raw }) => readAttr(raw, 'data-expired-static-body') === 'true');
+  const archiveArticles = [...scanMarkupStartTags(html, 'article')]
+    .filter(({ raw }) => readAttr(raw, 'class').split(/\s+/).includes('ft-expired-page'));
+  const canonicalLinks = [...scanMarkupStartTags(html, 'link')]
+    .filter(({ raw }) => readAttr(raw, 'rel').toLowerCase() === 'canonical');
   return {
     isJobPage: records.length > 0 || malformedJobPosting,
     isListingPage,
@@ -202,6 +206,10 @@ export function inspectLiveJobPostingHtml(html) {
     isJobOrphanNoindexBridge: hasJobOrphanNoindexBridgeMarker(html),
     expiredStaticPath: expiredMain.length === 1
       ? readAttr(expiredMain[0].raw, 'data-expired-static-path')
+      : null,
+    isArchiveTemplate: archiveArticles.length === 1,
+    liveCanonical: canonicalLinks.length === 1
+      ? normalizedPublicUrl(readAttr(canonicalLinks[0].raw, 'href'))
       : null,
     records,
     errors,
@@ -285,7 +293,7 @@ export function parseLiveJobSitemapSignals(xml) {
     // can also carry listing/search/company entries with different priority.
     const isDetail = typeof entry.lastmod === 'string' && entry.lastmod.trim() !== ''
       && entry.priority === '0.6';
-    signals.set(normalized, isDetail);
+    signals.set(normalized, isDetail || signals.get(normalized) === true);
   }
   return signals;
 }
@@ -333,13 +341,15 @@ export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
   }
   const normalizedUrl = live?.expiredStaticPath ? normalizedPublicUrl(pageUrl) : null;
   const isSameExpiredRoute = normalizedUrl !== null
-    && new URL(normalizedUrl).pathname === live.expiredStaticPath;
-  // The expired marker identifies the layout. Only corroborate it with a
-  // jobs sitemap that actually supplied active-detail inventory.
-  const hasJobInventory = isSameExpiredRoute && sitemapAvailable
+    && new URL(normalizedUrl).pathname === live.expiredStaticPath
+    && live.liveCanonical === normalizedUrl
+    && live.isArchiveTemplate === true;
+  // The matching canonical and archive template positively identify an expired
+  // page. Absence from a sitemap shard by itself never establishes expiration.
+  const hasArchiveEvidence = isSameExpiredRoute && sitemapAvailable
     && [...sitemapSignals.values()].includes(true);
   if (
-    (live?.isJobOrphanNoindexBridge === true || hasJobInventory)
+    (live?.isJobOrphanNoindexBridge === true || hasArchiveEvidence)
     && live?.noindex === true
     && !authoritativeSitemapDetailSignal
   ) {

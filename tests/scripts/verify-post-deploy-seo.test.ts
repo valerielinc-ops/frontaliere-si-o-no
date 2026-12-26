@@ -99,12 +99,15 @@ describe('post-deploy SEO verification', () => {
   it('recognizes only the matching expired page and keeps an active sitemap contradiction visible', () => {
     const path = '/cerca-lavoro-ticino/project-manager-delle-comunicazione-ail-lugano/';
     const pageUrl = `https://frontaliereticino.ch${path}`;
-    const body = `<main data-expired-static-body=true data-expired-static-path="${path}"></main>`;
     const noindex = '<meta name=robots content=noindex,follow>';
+    const marker = `<main data-expired-static-body=true data-expired-static-path="${path}"></main>`;
+    const body = `<link rel=canonical href="${pageUrl}">${marker.replace('</main>', '<article class="ft-expired-page"></article></main>')}`;
     const live = inspectLiveJobPostingHtml(`${noindex}${body}`);
     const inventory = new Map([['https://frontaliereticino.ch/cerca-lavoro-ticino/other-vacancy/', true]]);
 
     expect(classifyLiveJobCandidate(pageUrl, live, inventory).skipped).toBe(true);
+    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(noindex + marker), inventory).issue)
+      .toBe('missing-jobposting');
     expect(classifyLiveJobCandidate(pageUrl, live, new Map()).issue).toBe('missing-jobposting');
     const truncated = parseLiveJobSitemapSignals('<urlset><url><loc>https://frontaliereticino.ch/other/</loc></url>');
     expect(classifyLiveJobCandidate(pageUrl, live, truncated).issue).toBe('missing-jobposting');
