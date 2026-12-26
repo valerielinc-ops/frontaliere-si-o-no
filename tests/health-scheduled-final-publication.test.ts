@@ -78,7 +78,8 @@ describe('Stadtspital shared official ad evidence', () => {
       expect(job.description.split(/\s+/).length).toBeGreaterThan(50);
       expect(job.applyUrl).toMatch(/^https:\/\//);
     }
-    expect(fetcher).toHaveBeenCalledTimes(4);
+    // listing, the city's current JSON index (not served here), the legacy index and its two ad pages
+    expect(fetcher).toHaveBeenCalledTimes(5);
   });
   it.each([
     ['foreign URL', [{ '@type': 'JobPosting', url: 'https://example.org/another-job', datePosted: '2026-09-01' }]],
