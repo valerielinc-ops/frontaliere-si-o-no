@@ -55,6 +55,7 @@ describe('section shard push timeout cleanup', () => {
       `shard-push-verify-stage-${section}-${locale}`,
       `shard-push-verify-plan-${section}-${locale}`,
       `shard-delta-${section}-${locale}`,
+      `shard-tip-${section}-${locale}`,
       `shard_${section}_${locale}_key`,
       `shard-srcn-${section}-${locale}`,
       `shard-ok-${section}-${locale}`,

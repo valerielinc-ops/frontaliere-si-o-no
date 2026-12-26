@@ -1014,7 +1014,17 @@ export class IncrementalManifest {
     this.entriesByPath = new Map();
     this.kindMetadata = new Map();
     this.jobsSeoEmitterFingerprint = null;
+    this.publication = null;
     this.estimatedEntryBytes = 0;
+  }
+
+  /**
+   * What the shard publisher must know besides the entries, for the footer
+   * (scripts/ci/shard-retained.mjs). Kept across the writes of later plugins.
+   */
+  setPublicationNotes(notes) {
+    this.publication = notes;
+    return this;
   }
 
   setJobsSeoEmitterFingerprint(fingerprint) {
@@ -1169,7 +1179,7 @@ export class IncrementalManifest {
           for (const reader of readers) reader.close();
         }
       }
-      const footer = { type: 'footer', counts: summary.counts };
+      const footer = { type: 'footer', counts: summary.counts, ...this.publication };
       if (this.jobsSeoEmitterFingerprint) {
         footer.jobsSeoEmitterFingerprint = this.jobsSeoEmitterFingerprint;
       }
@@ -1520,7 +1530,8 @@ export async function streamIncrementalManifest(file, onEntry, options = {}) {
       kind: currentKind,
       ...(record.reuseHash !== undefined ? { reuseHash: record.reuseHash } : {}),
       // Shard snapshots only: published by an earlier build, not rendered since.
-      ...(record.carried === true ? { carried: true } : {}),
+      // The value is the start of the blob id it had online.
+      ...(typeof record.carried === 'string' && record.carried ? { carried: record.carried } : {}),
     };
     // POST_WALK_INCREMENTAL (#8942) adds a compact identity/reference index
     // per entry; consumers decide which projection to retain.

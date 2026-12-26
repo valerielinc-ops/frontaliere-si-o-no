@@ -275,10 +275,21 @@ shard_delta_clone_and_prepare() {
     return 1
   fi
 
+  # Pages the fast lane wrote since a build last rendered them: their snapshot
+  # entry describes other bytes. Only shards with kept pages have the file.
+  rm -f "$out_dir/fast-pages.txt" "$out_dir/fast-kept.txt"
+  if [ -n "$(git -C "$stage" ls-tree HEAD -- .shard-fast-pages)" ] \
+     && ! git -C "$stage" show HEAD:.shard-fast-pages > "$out_dir/fast-pages.txt"; then
+    SHARD_DELTA_REASON='list of the fast lane pages unreadable'
+    return 1
+  fi
+
   if [ -n "$full_rewrite_threshold" ] && [ "$full_rewrite_threshold" != 0 ]; then
     if ! node "$tool" \
         --current="$current" \
         --previous="$previous_manifest" \
+        --stage="$stage" \
+        --fast-pages="$out_dir/fast-pages.txt" \
         --scope="$scope" \
         --source-root="$source_root" \
         --out="$out_dir" \
@@ -312,6 +323,8 @@ shard_delta_clone_and_prepare() {
     if ! node "$tool" \
         --current="$current" \
         --previous="$previous_manifest" \
+        --stage="$stage" \
+        --fast-pages="$out_dir/fast-pages.txt" \
         --scope="$scope" \
         --source-root="$source_root" \
         --out="$out_dir"; then
@@ -1536,6 +1549,38 @@ shard_push_token_for_repo() {
   printf '%s' "${GITHUB_PAT:-}"
 }
 
+# shard_git_read <shard_repo> <git arguments…>
+# Run a git command that reads <shard_repo> the way a push reaches it: as given,
+# then over HTTPS with the PAT, three rounds. A shard that can still be published
+# with a revoked deploy key, or with SSH down, can be read as well. The first
+# success over HTTPS is remembered (SHARD_READ_OVER_HTTPS): an unreachable port
+# costs minutes per command. Lazy fetches of a partial clone follow the same way.
+shard_git_read() {
+  local repo="$1" url='' token='' try arg
+  local -a https=()
+  shift
+  if ! shard_uses_editorial_server_auth "$repo"; then
+    token="$(shard_push_token_for_repo "$repo")"
+    if [ -n "$token" ]; then url="$(shard_https_push_url "$repo")" || url=''; fi
+  fi
+  for arg in "$@"; do
+    if [ -n "$url" ] && [ "$arg" = "$repo" ]; then arg="$url"; fi
+    https+=("$arg")
+  done
+  for try in 1 2 3; do
+    if [ -z "$url" ] || [ "${SHARD_READ_OVER_HTTPS:-}" != 1 ]; then
+      if git "$@"; then return 0; fi
+    fi
+    if [ -n "$url" ] && SHARD_PUSH_TOKEN="$token" GIT_TERMINAL_PROMPT=0 git \
+        -c "url.$url.insteadOf=$repo" -c credential.helper= -c "credential.helper=$_SHARD_CRED_HELPER" "${https[@]}"; then
+      SHARD_READ_OVER_HTTPS=1
+      return 0
+    fi
+    if [ "$try" -lt 3 ]; then sleep "$(awk -v d="${SHARD_PUSH_RETRY_DELAY:-5}" -v n="$try" 'BEGIN { print d * n }')"; fi
+  done
+  return 1
+}
+
 # shard_push_error_is_auth <logfile>
 # True when <logfile> holds a git-push failure that authentication/authorization
 # caused — i.e. one that is NOT transient and that retrying the SAME credential
@@ -1899,7 +1944,7 @@ shard_push_with_retry() {
   shard_pat_push "$dir" "$repo" "$refspec" "$label" 1 "$fallback_reason" "$expected_tip"
 }
 
-# shard_orphan_flatten_and_push <stage_dir> <shard_repo> <commit_message> [label]
+# shard_orphan_flatten_and_push <stage_dir> <shard_repo> <commit_message> [label] [expected_main_tip]
 # Flattens <stage_dir> to a single fresh orphan commit and force-pushes it.
 # ASSUMES <stage_dir>'s working tree ALREADY holds the exact desired final
 # content — this function does not copy or build anything, it only resets
@@ -1910,7 +1955,7 @@ shard_push_with_retry() {
 # compact-article-shard-history.sh's periodic history compaction — same
 # mechanism, not a second implementation (AGENTS.md #6).
 shard_orphan_flatten_and_push() {
-  local dir="$1" repo="$2" msg="$3" label="${4:-shard}" tree_rc
+  local dir="$1" repo="$2" msg="$3" label="${4:-shard}" expected_tip="${5:-}" refspec=main tree_rc
   rm -rf "${dir:?}/.git"
   shard_orphan_init "$dir"
   git -C "$dir" config user.email "valerielinc@gmail.com"
@@ -1921,7 +1966,8 @@ shard_orphan_flatten_and_push() {
   tree_rc=0
   shard_report_largest_tree "$dir" HEAD "$label" || tree_rc=$?
   [ "$tree_rc" -eq 0 ] || return "$tree_rc"
-  shard_push_with_retry "$dir" "$repo" "main" "$label"
+  if [ -n "$expected_tip" ]; then refspec="$(git -C "$dir" rev-parse HEAD):refs/heads/main"; fi
+  shard_push_with_retry "$dir" "$repo" "$refspec" "$label" "$expected_tip"
 }
 
 # shard_history_needs_compaction <clone_dir> <cap>

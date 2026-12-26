@@ -62,13 +62,19 @@ type Push = {
   list?: string | null;
   /** What the build manifest says about the list; `false` = nothing. */
   declared?: false | { sha256: string; retained: number };
+  /** Archive pages the build says it rendered: `true` = the right number. */
+  rendered?: boolean | number;
+  /** Shell snippet run in place of matching git calls; `real` is the real git. */
+  gitShim?: (real: string, run: string) => string;
+  /** The shard as on GitHub, over HTTPS with a PAT; SSH fails with this text. */
+  sshError?: string;
   mode?: string;
   render?: string;
   env?: Record<string, string>;
 };
 
 /** One build and its push. Without `retained` & co. the option is off. */
-function push(pages: Pages, { retained, written, dropped, list, declared, mode = 'delta', render = 'v1', env = {} }: Push = {}) {
+function push(pages: Pages, { retained, written, dropped, list, declared, rendered, gitShim, sshError, mode = 'delta', render = 'v1', env = {} }: Push = {}) {
   const run = fs.mkdtempSync(path.join(root, 'run-'));
   const dist = path.join(run, 'dist');
   const file = (name: string) => `${scope}/${name ? `${name}/` : ''}index.html`;
@@ -105,6 +111,9 @@ function push(pages: Pages, { retained, written, dropped, list, declared, mode =
     type: 'footer',
     counts: { total: Object.values(byKind).reduce((sum: number, count) => sum + Number(count), 0), byKind },
     ...(declared ? { retained: declared } : {}),
+    ...(rendered === undefined ? {} : {
+      archive: rendered === false ? { rendered } : { rendered: true, pages: { [scope]: rendered === true ? byKind['expired-soft-landing'] : rendered } },
+    }),
     jobsSeoEmitterFingerprint: { 'active-job': `active-${render}`, 'expired-soft-landing': `expired-${render}` },
   }));
   fs.mkdirSync(path.join(run, 'manifest'));
@@ -115,14 +124,14 @@ function push(pages: Pages, { retained, written, dropped, list, declared, mode =
   const bin = path.join(run, 'bin');
   fs.mkdirSync(bin);
   fs.writeFileSync(path.join(bin, 'curl'), '#!/bin/sh\nprintf "HTTP/2 204\\nx-frontaliere-section-tree-layout: hash-v1\\nx-frontaliere-section: zurigo\\n"\n', { mode: 0o755 });
-  if (env.TEST_BEFORE_PUSH) {
-    // Runs once, after the publisher has cloned and checked, before it pushes.
+  if (gitShim) {
     const real = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim();
-    fs.writeFileSync(path.join(bin, 'git'), `#!/bin/sh
-case " $* " in *" commit-tree "*) if [ ! -e '${run}/raced' ]; then : > '${run}/raced'; ${env.TEST_BEFORE_PUSH.replace(/^git/, real)} >/dev/null 2>&1; fi;; esac
-exec ${real} "$@"
-`, { mode: 0o755 });
+    fs.writeFileSync(path.join(bin, 'git'), `#!/bin/sh\n${gitShim(real, run)}\nexec ${real} "$@"\n`, { mode: 0o755 });
   }
+  const github = `github.com/valerielinc-ops/frontaliere-${section}-en.git`;
+  const gitConfig = path.join(run, 'gitconfig');
+  fs.writeFileSync(gitConfig, sshError ? `[url "file://${remote}"]\n\tinsteadOf = https://${github}\n` : '');
+  if (sshError) fs.writeFileSync(path.join(bin, 'ssh'), `#!/bin/sh\necho '${sshError}' >&2\nexit 255\n`, { mode: 0o755 });
   const fanned = ['ticino', 'zurigo', 'berna'];
   const registry = path.join(run, 'registry.mjs');
   fs.writeFileSync(registry, `console.log(${JSON.stringify(JSON.stringify(fanned))});\n`);
@@ -146,12 +155,14 @@ console.log(JSON.stringify({ decision: fanned ? 'already' : 'keep', moved: Numbe
       ...process.env,
       PATH: `${bin}:${process.env.PATH}`,
       [`SHARD_${section.toUpperCase()}_EN_DEPLOY_KEY`]: 'test-deploy-key',
-      SHARD_REPO_OVERRIDE: `file://${remote}`,
+      SHARD_REPO_OVERRIDE: sshError ? `git@${github.replace('/', ':')}` : `file://${remote}`,
+      GIT_CONFIG_GLOBAL: gitConfig,
       SHARD_INCREMENTAL_MANIFEST_DIR: path.join(run, 'manifest'),
       RUNNER_TEMP: temp,
       SHARD_PUSH_MODE: mode,
       SHARD_PUSH_RETRY_DELAY: '0',
-      GITHUB_PAT: '',
+      GITHUB_SHA: 'abcdef0123456789',
+      GITHUB_PAT: sshError ? 'test-pat' : '',
       SHARD_PUSH_PAT: '',
       GIT_TERMINAL_PROMPT: '0',
       SECTION_TREE_LAYOUT_REGISTRY_TOOL: registry,
@@ -200,6 +211,14 @@ function expectStopped2(result: ReturnType<typeof push>, before: string, message
   expect(head()).toBe(before);
 }
 
+/** The gate could not read something, and no page is known to be kept there. */
+function expectUnreadable(result: ReturnType<typeof push>, before: string, what: string): void {
+  expect(result.output).toContain(`${what} cannot be read, and this build does not say it rendered every archive page`);
+  expect([result.status, result.pushed]).toEqual([1, false]);
+  expect(result.reason).toBe(`${what} cannot be read, and the build does not say it rendered every archive page`);
+  expect(head()).toBe(before);
+}
+
 /** A valid list whose only line belongs to another shard. */
 const foreignList = () => [
   JSON.stringify({ type: 'header', version: 1, locale: 'en' }), 'R\ten/another-section/x/index.html',
@@ -213,7 +232,7 @@ describe('section shard with retained archive pages', () => {
     seed();
     const second = push(LIVE, { retained: ARCHIVE });
     expect(second.status, second.output).toBe(0);
-    expect(second.output).toContain('retained=3 overridden=0 written=0 removed-declared=0 removed-undeclared=0 removed-ordinary=0 losses=0');
+    expect(second.output).toContain('retained=3 (fast-lane=0) overridden=0 written=0 removed-declared=0 removed-undeclared=0 removed-ordinary=0 losses=0');
     expect(published()).toEqual({
       '': 'section root', job: 'open job, edited', other: 'other job',
       old1: 'closed 1', old2: 'closed 2', old3: 'closed 3', nude: 'old address without a record',
@@ -237,7 +256,7 @@ describe('section shard with retained archive pages', () => {
     seed();
     const result = push({ ...LIVE, old1: active('open again') }, { retained: ARCHIVE });
     expect(result.status, result.output).toBe(0);
-    expect(result.output).toContain('retained=2 overridden=1');
+    expect(result.output).toContain('retained=2 (fast-lane=0) overridden=1');
     expect(published()).toMatchObject({ old1: 'open again', old2: 'closed 2' });
   }, 60_000);
 
@@ -368,8 +387,8 @@ describe('section shard with retained archive pages', () => {
     expect(() => service('.shard-carried')).toThrow();
   }, 60_000);
 
-  it('stops when another writer publishes between the clone and the push, and keeps its commit', () => {
-    seed();
+  /** A clone with one more commit, ready to land while the publisher works. */
+  function otherWriter(): { theirs: string; lands: (when: string) => NonNullable<Push['gitShim']> } {
     const other = path.join(root, 'other');
     git('clone', '-q', `file://${remote}`, other);
     git('-C', other, 'config', 'user.email', 'other@example.com');
@@ -378,12 +397,223 @@ describe('section shard with retained archive pages', () => {
     git('-C', other, 'add', '-A');
     git('-C', other, 'commit', '-qm', 'other writer');
     const theirs = git('-C', other, 'rev-parse', 'HEAD');
-    const result = push(LIVE, { retained: ARCHIVE, env: { TEST_BEFORE_PUSH: `git -C '${other}' push -q origin HEAD:main` } });
-    expect(result.output).toMatch(/stale info|shard push failed/);
-    expect(result.status).not.toBe(0);
+    return {
+      theirs,
+      lands: (when) => (real, run) => `case " $* " in *" ${when} "*)
+  if [ ! -e '${run}/raced' ]; then : > '${run}/raced'; ${real} -C '${other}' push -q origin HEAD:main >/dev/null 2>&1; fi;; esac`,
+    };
+  }
+
+  it.each(['commit-tree', 'push'])('stops when another writer publishes before %s, and keeps its commit', (when) => {
+    seed();
+    const { theirs, lands } = otherWriter();
+    const result = push(LIVE, { retained: ARCHIVE, gitShim: lands(when) });
+    expect(result.output).toMatch(/another publication arrived|stale info/);
+    expect(result.output).not.toContain('self-heal');
+    expect([result.status === 0, result.pushed]).toEqual([false, false]);
     expect(head()).toBe(theirs);
     expect(published()).toMatchObject({ job: 'open job', old1: 'closed 1' });
   }, 60_000);
+
+  it.each([{}, { SHARD_HISTORY_CAP: '1' }])('replaces only the commit it checked when it sends everything (%o)', (env) => {
+    seed();
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    const { theirs, lands } = otherWriter();
+    const result = push(FIRST, { mode: 'full', gitShim: lands('push'), env: { ...env, SHARD_PUSH_VERIFY: '0' } });
+    expect(result.output).toContain('stale info');
+    expect([result.status === 0, result.pushed]).toEqual([false, false]);
+    expect(head()).toBe(theirs);
+  }, 60_000);
+
+  it('tells an unreadable remote from an empty one', () => {
+    const noClone = (real: string) => `case " $1 $* " in " clone "*" --no-checkout "*) echo 'early EOF' >&2; exit 128;; esac; : ${real}`;
+    const offline = () => 'case "$1" in clone|ls-remote) echo "early EOF" >&2; exit 128;; esac';
+    // Nothing kept there: a failed clone ends in an orphan push, as ever.
+    seed();
+    const orphan = push({ ...FIRST, job: active('b') }, { gitShim: noClone });
+    expect(orphan.output).toContain('full orphan push');
+    expect(orphan.status, orphan.output).toBe(0);
+    expect([commits(), published().job]).toEqual(['1', 'b']);
+    // Unless not even the branch can be read, by a build that does not say it
+    // rendered everything: some page may exist only there.
+    let before = head();
+    expectUnreadable(push(FIRST, { gitShim: offline }), before, 'the published branch');
+    const all = push({ ...FIRST, job: active('c') }, { gitShim: offline, rendered: true });
+    expect(all.status, all.output).toBe(0);
+    expect(all.output).toContain('::warning::uri-en shard: the published branch cannot be read — publishing all the same');
+    expect(published().job).toBe('c');
+
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    before = head();
+    expectStopped2(push(LIVE, { gitShim: noClone }), before, /conservata finora, non rifatta e non dichiarata/);
+    expectUnreadable(push(LIVE, { gitShim: offline }), before, 'the published branch');
+    // Three pages counted, two in the manifest: not a build of everything.
+    expectUnreadable(push({ ...LIVE, old1: FIRST.old1, old2: FIRST.old2 }, { gitShim: offline, rendered: 3 }), before, 'the published branch');
+    // The marks were read after all, and nothing is missing.
+    const back = push(FIRST, { gitShim: noClone });
+    expect(back.status, back.output).toBe(0);
+    expect(() => service('.shard-carried')).toThrow();
+  }, 180_000);
+
+  /** Shell for a git call that matches `calls`: fail the first `times` ones. */
+  const failing = (calls: string, times: number) => (_real: string, run: string) => `case " $* " in ${calls})
+  echo x >> '${run}/failed'; if [ "$(wc -l < '${run}/failed')" -le ${times} ]; then echo 'fatal: early EOF' >&2; exit 128; fi;; esac`;
+
+  it.each([
+    'git@github.com: Permission denied (publickey).',
+    'ssh: connect to host github.com port 22: Connection timed out',
+  ])('reads the shard over HTTPS when the push has to go that way (%s)', (sshError) => {
+    seed();
+    const next = push({ ...FIRST, job: active('b') }, { sshError });
+    expect(next.status, next.output).toBe(0);
+    expect(next.output).toContain('pushed via the PAT fallback');
+    expect(next.output).not.toContain('test-pat ');
+    expect(published()).toMatchObject({ job: 'b', old1: 'closed 1' });
+
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    const before = head();
+    // What was kept there is known over this road too.
+    expectStopped2(push(LIVE, { sshError }), before, /conservata finora, non rifatta e non dichiarata/);
+    expectStopped(push(LIVE, { retained: ARCHIVE, sshError }), before, /delta not possible/);
+    const back = push(FIRST, { sshError, rendered: true });
+    expect(back.status, back.output).toBe(0);
+    expect(() => service('.shard-carried')).toThrow();
+  }, 180_000);
+
+  it('survives a failed read before the push', () => {
+    seed();
+    const cap = { SHARD_HISTORY_CAP: '1' };
+    // At the cap the published commit is no longer in the stage: one more clone.
+    const flat = push({ ...FIRST, job: active('b') }, { env: cap, gitShim: failing('*" --bare "*', 2) });
+    expect(flat.status, flat.output).toBe(0);
+    expect([commits(), published().job]).toEqual(['1', 'b']);
+    // The commit read at the start stands in for the branch.
+    const blind = push({ ...FIRST, job: active('c') }, { gitShim: failing('*" ls-remote "*', 99) });
+    expect(blind.status, blind.output).toBe(0);
+    expect(published().job).toBe('c');
+    const kept = push(LIVE, { retained: ARCHIVE, gitShim: failing('*" ls-remote "*', 99) });
+    expect(kept.status, kept.output).toBe(0);
+    let before = head();
+    expectStopped2(push(LIVE, { gitShim: failing('*" ls-remote "*', 99) }), before, /conservata finora, non rifatta/);
+
+    // The branch answers, no clone does.
+    const noClones = failing('" clone "*', 99);
+    expectUnreadable(push(FIRST, { gitShim: noClones }), before, 'the published commit');
+    const all = push(FIRST, { gitShim: noClones, rendered: true });
+    expect(all.status, all.output).toBe(0);
+    expect(all.output).toContain('the published commit cannot be read — publishing all the same');
+    expect(all.reason).toBe('');
+    before = head();
+    expectStopped2(push(LIVE, { retained: ARCHIVE, gitShim: noClones }), before, /delta not possible/);
+  }, 180_000);
+
+  it.each(['delta', 'full'])('gets out of a published manifest of another version with a build of everything (%s)', (mode) => {
+    seed();
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    const other = path.join(root, 'other');
+    git('clone', '-q', `file://${remote}`, other);
+    const sidecar = path.join(other, '.deploy-manifest/v1/en.jsonl');
+    fs.writeFileSync(sidecar, fs.readFileSync(sidecar, 'utf8').replace(`"manifestVersion":${MANIFEST_VERSION}`, '"manifestVersion":999'));
+    git('-C', other, '-c', 'user.email=o@example.com', '-c', 'user.name=o', 'commit', '-qam', 'other version');
+    git('-C', other, 'push', '-q', 'origin', 'HEAD:main');
+    const before = head();
+    const env = { SHARD_PUSH_VERIFY: '0' };
+    expectUnreadable(push(FIRST, { mode, env }), before, 'the published manifest');
+    const back = push(FIRST, { mode, env, rendered: true });
+    expect(back.status, back.output).toBe(0);
+    expect(back.output).toContain('the published manifest cannot be read — publishing all the same, because this build rendered every archive page (kept so far: 3)');
+    expect(() => service('.shard-carried')).toThrow();
+  }, 120_000);
+
+  const FAST = { mode: 'fast-overlay', env: { SHARD_FAST_OVERLAY_ONLY: '1' } };
+
+  it.each(['uri', 'zurigo'] as const)('knows which kept addresses the fast lane took in the meantime (%s)', (name) => {
+    useSection(name);
+    seed();
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    const fast = push({ old1: active('open again') }, FAST);
+    expect(fast.status, fast.output).toBe(0);
+    expect(published()).toMatchObject({ old1: 'open again', old2: 'closed 2' });
+    expect(service('.shard-fast-pages').split('\n')).toEqual(['index.html', 'old1/index.html']);
+
+    // A build that did not know leaves the open page alone and says so.
+    const next = push(LIVE, { retained: ARCHIVE });
+    expect(next.status, next.output).toBe(0);
+    expect(next.output).toContain('retained=3 (fast-lane=1)');
+    expect(published()).toMatchObject({ old1: 'open again' });
+    expect(service('.shard-fast-pages')).toBe('old1/index.html');
+
+    // Rendered with the input it had when it was archived: the entry alone
+    // would call it unchanged and leave the fast lane's page there.
+    const closed = push({ ...LIVE, old1: FIRST.old1 }, { retained: ['old2', 'old3'], written: ['old1'] });
+    expect(closed.status, closed.output).toBe(0);
+    expect(published()).toMatchObject({ old1: 'closed 1' });
+    expect(() => service('.shard-fast-pages')).toThrow();
+  }, 180_000);
+
+  it('never lets the fast lane replace a publication it did not see', () => {
+    seed();
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    const { theirs, lands } = otherWriter();
+    const fast = push({ novel: active('new job') }, { ...FAST, gitShim: lands('commit-tree') });
+    expectStopped2(fast, theirs, /another publication arrived in the meantime/);
+    // Nor when it cannot see: the push itself refuses.
+    const noBranch = failing('*" ls-remote "*', 99);
+    const alone = push({ novel: active('new job') }, { ...FAST, gitShim: noBranch });
+    expect(alone.status, alone.output).toBe(0);
+    expect(published()).toMatchObject({ novel: 'new job', old1: 'closed 1' });
+  }, 120_000);
+
+  it('goes back to the option off after the fast lane took a kept address', () => {
+    seed();
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    expect(push({ old1: active('open again') }, FAST).status).toBe(0);
+    const back = push(FIRST, { rendered: true });
+    expect(back.status, back.output).toBe(0);
+    expect(published()).toMatchObject({ old1: 'closed 1', old2: 'closed 2', old3: 'closed 3' });
+    for (const file of ['.shard-carried', '.shard-fast-pages']) expect(() => service(file)).toThrow();
+  }, 60_000);
+
+  it('stops when a kept page changed online and nobody listed it', () => {
+    seed();
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    const other = path.join(root, 'other');
+    git('clone', '-q', `file://${remote}`, other);
+    fs.writeFileSync(path.join(other, scope, 'old2/index.html'), 'edited by hand');
+    git('-C', other, '-c', 'user.email=o@example.com', '-c', 'user.name=o', 'commit', '-qam', 'other');
+    git('-C', other, 'push', '-q', 'origin', 'HEAD:main');
+    expectStopped2(push(LIVE, { retained: ARCHIVE }), head(), /old2\/index\.html: conservata ma cambiata online/);
+  }, 60_000);
+
+  it.each(['delta', 'full'])('lets a kept page go with the option off, when the build says it rendered the whole archive (%s)', (mode) => {
+    seed();
+    expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
+    // old2 is gone on purpose: open again elsewhere, or moved to another canton.
+    const pages = { ...LIVE, old1: FIRST.old1, old3: FIRST.old3 };
+    const env = { SHARD_PUSH_VERIFY: '0' };
+    const before = head();
+    expectStopped2(push(pages, { mode, env }), before, /conservata finora, non rifatta/);
+    expectStopped2(push(pages, { mode, env, rendered: false }), before, /conservata finora, non rifatta/);
+    // Two pages in the manifest, three written: one got lost on the way.
+    expectStopped2(push(pages, { mode, env, rendered: 3 }), before, /dichiara 3 pagine d'archivio rifatte in .*, il suo manifest ne ha 2/);
+    const result = push(pages, { mode, env, rendered: true });
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toMatch(/1 pages kept so far are gone, by a build that rendered the whole archive, first 1: .*old2/);
+    expect(Object.keys(published()).sort()).toEqual(['', 'job', 'nude', 'old1', 'old3', 'other']);
+    expect(() => service('.shard-carried')).toThrow();
+  }, 120_000);
+
+  it('warns when a build of everything lets many kept pages go', () => {
+    const many = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`a${i}`, archived(`c${i}`)]));
+    expect(push({ ...LIVE, ...many }).status).toBe(0);
+    for (const [left, warns] of [[24, true], [30, false]] as const) {
+      expect(push(LIVE, { retained: Object.keys(many) }).status).toBe(0);
+      const back = push({ ...LIVE, ...Object.fromEntries(Object.entries(many).slice(0, left)) }, { rendered: true });
+      expect(back.status, back.output).toBe(0);
+      expect(back.output.includes(`::warning::${scope}: ${40 - left} archive pages kept so far were not rendered`), back.output).toBe(warns);
+      expect(push({ ...LIVE, ...many }).status).toBe(0);
+    }
+  }, 180_000);
 
   it('stops rather than shrink past the guard, and publishes a full rewrite', () => {
     const jobs = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`job${i}`, active(`job ${i}`)]));
@@ -425,7 +655,7 @@ describe('section shard with retained archive pages', () => {
       entries: [{ path: 's/a', kind: 'expired-soft-landing' }], scope: 's',
     });
     expect(flat.losses).toEqual([['a.html', expect.stringContaining('altro file')]]);
-    expect([undeclaredLimit(100), undeclaredLimit(275_846)]).toEqual([20, 689]);
+    expect([undeclaredLimit(100), undeclaredLimit(275_846)]).toEqual([10, 689]);
   }, 60_000);
 
   it('stops when a page declared written was not', () => {
@@ -465,6 +695,17 @@ describe('section shard with retained archive pages', () => {
     const result = push(LIVE, { retained: ARCHIVE });
     expectStopped(result, before, /shard push failed/);
     expect(result.output).not.toContain('self-heal');
+  }, 180_000);
+
+  it('uploads nothing when a directory is too large for the remote', () => {
+    const before = seed();
+    for (const mode of ['delta', 'full']) {
+      const result = push(LIVE, { mode, env: { SHARD_REMOTE_TREE_REJECT_BYTES: '1' } });
+      expect(result.status).toBe(3);
+      expect(result.output).toMatch(/refusing push before upload/);
+      expect(result.output).not.toMatch(/self-heal/);
+      expect(head()).toBe(before);
+    }
   }, 180_000);
 
   it('stops on a missing, truncated or foreign list', () => {
