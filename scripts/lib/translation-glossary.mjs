@@ -37,6 +37,7 @@
  * them.
  */
 
+import { readFileSync } from 'node:fs';
 import { BORDER_GUARD_SOURCE_ANCHOR } from './article-locale-lexicon.mjs';
 
 // Mirror the leading-letter case of `sample` onto `replacement` so a corrected
@@ -489,6 +490,7 @@ export function normalizeProtectedTokenSentinels(text = '') {
  */
 export function normalizeGermanGenderForms(text = '') {
   return String(text ?? '')
+    .replace(/\b(\p{L}+ant)[*:·](?:innen|in)\b/giu, '$1')
     .replace(/\bfrau\s*:\s*mann\b/giu, 'mann')
     .replace(/\b(\p{L}[\p{L}-]*)frau\s*:\s*mann\b/giu, '$1mann');
 }
@@ -570,7 +572,15 @@ export function localizeGenderTrigraphs(text = '', locale = '') {
  *   nothing to protect — the overwhelmingly common case, so the cascade sends
  *   unmodified text unless a trigraph is actually present.
  */
-export function maskProtectedTokens(text = '') {
+let municipalityNames;
+function swissMunicipalityNames() {
+  municipalityNames ??= new Set(JSON.parse(readFileSync(
+    new URL('../../data/swiss-municipality-map.json', import.meta.url), 'utf8',
+  )).municipalities.map(({ name }) => name));
+  return municipalityNames;
+}
+
+export function maskProtectedTokens(text = '', { protectTitleLocation = false } = {}) {
   const input = String(text ?? '');
   if (!input) return { text: input, tokens: [] };
   const tokens = [];
@@ -581,12 +591,24 @@ export function maskProtectedTokens(text = '') {
   };
   // Bracketed first — the sentinel contains no "/", so the bare pass cannot
   // re-match what the bracketed pass already replaced.
-  const masked = input
+  let masked = input
     .replace(bracketedTrigraphRe(), (m) => capture(m, true))
     .replace(bareTrigraphRe(), (m, boundary = '') => {
       const raw = m.slice(boundary.length);
       return `${boundary}${capture(raw, false)}`;
     });
+  if (protectTitleLocation) {
+    // Only a terminal place following a gender marker or a location separator
+    // qualifies. A municipality can also be an ordinary word in a job title.
+    const location = masked.match(/(?:ZQX\d+XQZ|[–—|]| -)\s+([^|]+?)\s*$/u);
+    const name = location?.[1];
+    if (name && swissMunicipalityNames().has(name)) {
+      const placeholder = `ZQX${tokens.length}XQZ`;
+      tokens.push({ placeholder, raw: name, municipality: true });
+      const start = location.index + location[0].indexOf(name);
+      masked = masked.slice(0, start) + placeholder + masked.slice(start + name.length);
+    }
+  }
   return { text: masked, tokens };
 }
 
@@ -623,7 +645,7 @@ export function restoreProtectedTokens(text = '', tokens = [], targetLang = '', 
       const token = list[i];
       if (!token) return ''; // sentinel index the translator invented
       seen.add(i);
-      return genderTrigraphForLocale(targetLang, token);
+      return token.municipality ? token.raw : genderTrigraphForLocale(targetLang, token);
     });
     out = out.replace(protectedTokenScrubRe(), '');
     out = out.replace(mangledProtectedTokenScrubRe(), '');
@@ -637,8 +659,10 @@ export function restoreProtectedTokens(text = '', tokens = [], targetLang = '', 
 
   if (list.length) {
     const dropped = list.filter((_t, i) => !seen.has(i));
-    if (dropped.length && fieldType === 'title' && out && !hasGenderTrigraph(out)) {
-      out = `${out} ${genderTrigraphForLocale(targetLang, { ...dropped[0], bracketed: true })}`.trim();
+    if (dropped.some((token) => token.municipality && !out.includes(token.raw))) return '';
+    const droppedGender = dropped.find((token) => !token.municipality);
+    if (droppedGender && fieldType === 'title' && out && !hasGenderTrigraph(out)) {
+      out = `${out} ${genderTrigraphForLocale(targetLang, { ...droppedGender, bracketed: true })}`.trim();
     }
   }
   return out;
@@ -1470,6 +1494,21 @@ function hasMeaningfulText(value = '') {
  * @param {Array} [args.protectedTokens=[]]  From `maskProtectedTokens`.
  * @returns {string} Corrected text, or '' when nothing meaningful survives.
  */
+const sectionLabels = [
+  [/^(?:Aufgaben|Mansioni|Responsibilities|Missions):?$/i, {
+    it: 'Mansioni', en: 'Responsibilities', de: 'Aufgaben', fr: 'Missions',
+  }],
+  [/^(?:Lohnband|Gehaltsband|Salary band|Fascia salariale|Fourchette salariale):?$/i, {
+    it: 'Fascia salariale', en: 'Salary range', de: 'Lohnband', fr: 'Fourchette salariale',
+  }],
+];
+
+export function translateJobSectionLabel(text, locale) {
+  const match = sectionLabels.find(([pattern]) => pattern.test(text));
+  const label = match?.[1][locale];
+  return label && (text.endsWith(':') ? `${label}:` : label);
+}
+
 export function finalizeTranslatedText({
   sourceText,
   translatedText,

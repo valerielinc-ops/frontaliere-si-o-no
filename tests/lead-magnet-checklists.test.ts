@@ -100,3 +100,10 @@ describe('niente numeri di iscritti o di download senza una fonte', () => {
     ]) expect(old).toMatch(INVENTED);
   });
 });
+
+it.each(['it', 'en', 'de', 'fr'] as const)('includes official start-date deadlines in %s', (locale) => {
+  const checklist = buildChecklist('salary_guide', locale, NOW);
+  const items = checklist.sections.flatMap((section) => section.items);
+  expect(items).toContain('https://www.sem.admin.ch/it/procedura-di-notifica/');
+  expect(items).toContain('https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera/');
+});

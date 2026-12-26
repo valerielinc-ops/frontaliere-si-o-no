@@ -2,6 +2,8 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 // @ts-expect-error — plain .mjs helper, no type declarations
 import {
   applyGlossaryCorrections,
+  maskProtectedTokens,
+  translateJobSectionLabel,
   finalizeTranslatedText,
   getGlossaryVetoStats,
   normalizeGermanGenderForms,
@@ -1175,4 +1177,21 @@ describe('translation glossary — a placeholder used as link text', () => {
     const input = `${prose}[offerta {COMPANY}](https://e.ch/x) ${prose}[COMPANY](https://e.ch/y)`;
     expect(stripPlaceholderTokens(input)).toBe(`${prose}[offerta](https://e.ch/x) ${prose}[](https://e.ch/y)`);
   });
+});
+
+it('protects a Swiss municipality in the location slot of new titles', () => {
+  const { text, tokens } = maskProtectedTokens('Mechanische Wartung (m/w/d) Meilen', { protectTitleLocation: true });
+  expect(text).toBe('Mechanische Wartung ZQX0XQZ ZQX1XQZ');
+  expect(restoreProtectedTokens('Manutenzione meccanica ZQX0XQZ ZQX1XQZ', tokens, 'it'))
+    .toBe('Manutenzione meccanica (m/f/d) Meilen');
+  expect(restoreProtectedTokens('Manutenzione meccanica ZQX0XQZ', tokens, 'it')).toBe('');
+  expect(maskProtectedTokens('Mechanische Wartung und Meilen', { protectTitleLocation: true }).tokens).toEqual([]);
+});
+
+it('translates exact section labels and normalizes German inclusive intern titles', () => {
+  expect(translateJobSectionLabel('Aufgaben:', 'de')).toBe('Aufgaben:');
+  expect(translateJobSectionLabel('Responsibilities', 'de')).toBe('Aufgaben');
+  expect(translateJobSectionLabel('Lohnband', 'it')).toBe('Fascia salariale');
+  expect(translateJobSectionLabel('Weitere Aufgaben erledigen', 'it')).toBeUndefined();
+  expect(normalizeGermanGenderForms('Rechtspraktikant*innen – Austria')).toBe('Rechtspraktikant – Austria');
 });
