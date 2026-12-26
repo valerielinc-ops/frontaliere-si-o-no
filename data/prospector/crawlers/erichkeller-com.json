@@ -1,0 +1,24 @@
+{
+  "companyKey": "erichkeller-com",
+  "companyName": "Erich Keller AG",
+  "companyHost": "erichkeller.com",
+  "verifiedEmployerDomain": "erichkeller.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://erichkeller.com/de/erich-keller/karriere"
+  ],
+  "detailTemplate": "/de/erich-keller/karriere/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Schreiner-Monteur Innenausbau (a) 100 %",
+    "Schreiner Projektleiter (a) 100 %"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-26T13:49:43.471Z",
+  "candidateKey": "erich-keller@sulgen"
+}

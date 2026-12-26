@@ -1,0 +1,26 @@
+{
+  "companyKey": "ridgeline-discovery-gmbh",
+  "companyName": "RIDGELINE Discovery GmbH",
+  "companyHost": "ridgelinediscovery.jobs.personio.com",
+  "verifiedEmployerDomain": "ridgelinediscovery.com",
+  "platform": "personio.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://ridgelinediscovery.jobs.personio.com/?language=en"
+  ],
+  "detailTemplate": "/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Research Informatics & Automation Specialist <path d=\"M10.0005 3.5752C12.7755",
+    "Associate Director / Director, Biology – Targeted Protein Degradation <path d=\"M1",
+    "Associate Director/ Director DMPK Project Leader <path d=\"M10.0005 3.5752C12.7755",
+    "Principal Scientist/ (Associate) Director, Medicinal Chemistry <path d=\"M10.0005"
+  ],
+  "canton": "BS",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-26T13:48:07.801Z",
+  "candidateKey": "ridgeline-discovery@basel"
+}

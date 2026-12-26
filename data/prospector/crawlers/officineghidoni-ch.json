@@ -1,0 +1,39 @@
+{
+  "companyKey": "officineghidoni-ch",
+  "companyName": "Officine Ghidoni SA",
+  "companyHost": "officineghidoni.ch",
+  "verifiedEmployerDomain": "officineghidoni.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://www.officineghidoni.ch/dettaglio-offerte-di-lavoro?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=128&cHash=54c2dc07a14b5deae5a177bff27d03dc"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "TECNICO - SETTORE TECNICA STRADALE"
+  ],
+  "canton": "TI",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Riazzino",
+    "addressLocality": "Riazzino",
+    "addressRegion": "TI",
+    "addressCountry": "CH",
+    "postalCode": "6595"
+  },
+  "permanentApplications": [
+    {
+      "label": "Apprendisti",
+      "description": "Officine Ghidoni SA cerca apprendisti per la formazione professionale nel settore del metallo. L'azienda, specializzata in costruzioni metalliche e certificata EN1090-1, offre opportunità di formazione a giovani interessati a una carriera nel settore delle metalcostruzioni. Il programma di apprendistato include attività pratiche di produzione, saldatura e montaggio di strutture in acciaio, con supporto di personale qualificato. L'azienda promuove la formazione continua e l'impiego di materiali riciclati, come l'EcoAcciaio, per ridurre l'impatto ambientale. La posizione è ideale per giovani che desiderano acquisire competenze professionali nel settore del metallo e contribuire a progetti di alta qualità in Svizzera.",
+      "sourceText": "Se sei un giovane alla ricerca di una formazione professionale, allora perché non scegliere il settore del metallo? Pensaci, potrebbe essere la scelta giusta per te!",
+      "applyUrl": "",
+      "via": "free-text"
+    }
+  ],
+  "sourceLang": "it",
+  "learnedAt": "2026-12-26T13:27:49.653Z",
+  "candidateKey": "officine-ghidoni@riazzino"
+}

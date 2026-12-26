@@ -1,0 +1,27 @@
+{
+  "companyKey": "candrian-catering-ag",
+  "companyName": "Candrian Catering AG",
+  "companyHost": "company.jobcloud.ch",
+  "verifiedEmployerDomain": "candrian.com",
+  "platform": "jobcloud.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://company.jobcloud.ch/de/job-list/candrian-hospitality?embedded=yes"
+  ],
+  "detailTemplate": "/de/jobs/candrian-hospitality/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 6,
+  "sampleTitles": [
+    "Chef de Service 100% (m/w) - BRASSERIE LIPP Brasserie Lipp Zürich 100% Festanstellung",
+    "Chef de Partie 100% (m/w) - CLOUDS KITCHEN, BISTRO & BAR CLOUDS Kitchen, Bistro & Bar Zürich 100% Festanstellung",
+    "Sous Chef 100% (m/w) - RESTAURANT KUNSTHALLE BASEL Restaurant Kunsthalle Basel Basel 100% Festanstellung",
+    "Servicemitarbeitende/r (ca.60%) im Stundenlohn (m/w) - HOTEL WALHALLA ST. GALLEN Hotel Walhalla St. Gallen St. Gallen 60% Nebenerwerb",
+    "Assistant Front Office Manager 100% (m/w) - HOTEL WARTMANN WINTERTHUR Hotel Wartmann Winterthur Winterthur 100% Festanstellung"
+  ],
+  "canton": "BS",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-26T13:31:17.165Z",
+  "candidateKey": "candrian-catering@zurich"
+}

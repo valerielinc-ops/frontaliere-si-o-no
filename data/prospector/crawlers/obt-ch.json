@@ -1,0 +1,27 @@
+{
+  "companyKey": "obt-ch",
+  "companyName": "OBT AG",
+  "companyHost": "obt.ch",
+  "verifiedEmployerDomain": "obt.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.obt.ch/de/karriere/offene-stellen/"
+  ],
+  "detailTemplate": "/de/karriere/offene-stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "Mehr erfahren",
+    "Mehr erfahren",
+    "Mehr erfahren",
+    "Mehr erfahren",
+    "Mehr erfahren"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-26T13:47:52.368Z",
+  "candidateKey": "obt@st-gallen"
+}
