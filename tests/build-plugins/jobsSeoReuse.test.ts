@@ -1555,6 +1555,8 @@ describe('jobs SEO disk HTML reuse', () => {
     expect(Object.keys(JOBS_SEO_FINGERPRINT_INERT_MODULES).sort()).toEqual([
       'build-plugins/batchWrite.ts',
       'build-plugins/shared/buildMemLog.ts',
+      'build-plugins/shared/expiredArchiveLedger.ts',
+      'build-plugins/shared/expiredArchiveReuse.ts',
       'build-plugins/shared/forceGc.ts',
       'build-plugins/shared/incrementalHtmlReuse.mjs',
       'build-plugins/shared/incrementalManifest.mjs',

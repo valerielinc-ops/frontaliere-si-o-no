@@ -336,6 +336,9 @@ jobs:
       job_canon_active_owner_sha256: ${{ steps.job_canon_active_owners.outputs.sha256 }}
       article_mirror_mode: ${{ steps.article_mirror_mode.outputs.mode }}
       article_mirror_artifact_id: ${{ steps.retry_upload_article_mirror.outputs.artifact-id || steps.upload_article_mirror.outputs.artifact-id }}
+      archive_mode: ${{ steps.archive_lane.outputs.mode }}
+      archive_run: ${{ steps.archive_lane.outputs.run }}
+      archive_ledger: ${{ steps.archive_lane.outputs.ledger }}
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
@@ -591,6 +594,46 @@ jobs:
             public/images/blog/thumbnails public/images/places/thumbnails 2>/dev/null || \
             tar -I "$GZ" -cf /tmp/prepared-snapshot.tgz data public/data
           ls -lh /tmp/prepared-snapshot.tgz
+      # Archive lane (scripts/lib/expired-archive-lane.mjs). `on`: one build a
+      # day renders every expired-job page and leaves a ledger, the others keep
+      # the unchanged ones as published. The choice is one for the four
+      # languages. Anything else: every build renders everything, and the next
+      # publication clears what the lane left in the shards.
+      - name: Choose how to build the expired-job pages
+        id: archive_lane
+        env:
+          EXPIRED_ARCHIVE_LANE: 'off'
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$EXPIRED_ARCHIVE_LANE" != on ] || [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo '[expired-archive] off: every page is rendered'
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/expired-archive-plan"
+          node scripts/ci/expired-archive-plan.mjs --out="$RUNNER_TEMP/expired-archive-plan/plan.json"
+      # Without it the legs could not agree: a failed upload fails the build.
+      - name: Upload the expired-job page plan
+        id: upload-archive-plan
+        if: steps.archive_lane.outputs.mode == 'reuse'
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: expired-archive-plan
+          path: ${{ runner.temp }}/expired-archive-plan/plan.json
+          retention-days: 2
+          if-no-files-found: error
+      - name: Retry upload the expired-job page plan
+        id: upload-archive-plan-retry
+        if: ( steps.archive_lane.outputs.mode == 'reuse' ) && steps.upload-archive-plan.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: expired-archive-plan
+          path: ${{ runner.temp }}/expired-archive-plan/plan.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: true
+
       - name: Upload prepared snapshot
         id: upload-prepared-snapshot
         uses: actions/upload-artifact@v7
@@ -1330,6 +1373,23 @@ jobs:
             "$RUNNER_TEMP/article-mirror-input/mirror.tar" \
             "$RUNNER_TEMP/article-mirror-input/approval.json" "$RUNNER_TEMP/article-link-mirror"
 
+      - name: Download the expired-job page plan
+        if: needs.prep.outputs.archive_mode == 'reuse'
+        uses: actions/download-artifact@v8
+        with:
+          name: expired-archive-plan
+          path: ${{ runner.temp }}/expired-archive-plan
+      # A language without its ledger renders every page and says so.
+      - name: Download the ledger of the last complete build
+        if: needs.prep.outputs.archive_mode == 'reuse'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.prep.outputs.archive_ledger }}${{ matrix.locale }}
+          path: ${{ runner.temp }}/expired-archive-ledger
+          run-id: ${{ needs.prep.outputs.archive_run }}
+          github-token: ${{ github.token }}
+
       - name: Build (BUILD_LOCALE=${{ matrix.locale }})
         id: build_step
         shell: bash
@@ -1362,6 +1422,12 @@ jobs:
           # the build byte-identical and writes no manifest; set
           # INCREMENTAL_MANIFEST=1 in repository variables for a canary.
           INCREMENTAL_MANIFEST: ${{ vars.INCREMENTAL_MANIFEST == '1' && '1' || '' }}
+          # Archive lane, chosen in prep: a complete build writes the ledger and
+          # signs with its run id; a short one reads the last ledger online.
+          EXPIRED_ARCHIVE_LEDGER: ${{ needs.prep.outputs.archive_mode == 'complete' && '1' || '' }}
+          EXPIRED_ARCHIVE_RUN: ${{ needs.prep.outputs.archive_mode == 'complete' && github.run_id || '' }}
+          EXPIRED_ARCHIVE_PLAN: ${{ needs.prep.outputs.archive_mode == 'reuse' && format('{0}/expired-archive-plan/plan.json', runner.temp) || '' }}
+          EXPIRED_ARCHIVE_LEDGER_PREVIOUS: ${{ needs.prep.outputs.archive_mode == 'reuse' && format('{0}/expired-archive-ledger/{1}.jsonl', runner.temp, matrix.locale) || '' }}
           # Lower the bounded collection cadence during the large expired-page sweep.
           JOBS_SEO_HTML_GC_INTERVAL_MB: '512'
           # The jobs SEO plugin lists every active job detail it writes here;
@@ -1453,6 +1519,33 @@ jobs:
       # `breach` vuoto = il build e' fallito per altro (o non e' fallito): in
       # quel caso lo step di report qui sotto NON parte, altrimenti qualunque
       # rosso aprirebbe una issue di memoria e il titolo perderebbe significato.
+      # Usable by a later build only where the pages of this run are online: the
+      # shards say so (expired-archive-plan.mjs). A failure costs time, not pages.
+      - name: Upload the expired-job page ledger
+        id: upload-archive-ledger
+        if: needs.prep.outputs.archive_mode == 'complete'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ needs.prep.outputs.archive_ledger }}${{ matrix.locale }}
+          path: .cache/expired-ledger/${{ matrix.locale }}.jsonl
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+      - name: Retry upload the expired-job page ledger
+        id: upload-archive-ledger-retry
+        if: ( needs.prep.outputs.archive_mode == 'complete' ) && steps.upload-archive-ledger.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ needs.prep.outputs.archive_ledger }}${{ matrix.locale }}
+          path: .cache/expired-ledger/${{ matrix.locale }}.jsonl
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
       - name: Read build memory report
         id: memguard
         if: always()
@@ -2253,6 +2346,11 @@ jobs:
             printf '%s\n' required > "$manifest_handoff"
           else
             printf '%s\n' disabled > "$manifest_handoff"
+          fi
+          # Pages this build left to their published copy: the manifest declares
+          # the list, so the publisher stops if it does not arrive.
+          if [ -d .cache/expired-archive-lists ]; then
+            cp -R .cache/expired-archive-lists "$out/expired-archive-lists"
           fi
           # Non-IT source tarballs stay raw until deploy-publish has all four
           # same-run manifests. Keep this sidecar outside the tar so it cannot

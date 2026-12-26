@@ -157,13 +157,15 @@ esac
 unset SHARD_RETAINED_LIST
 retained_list=0
 retained_n=0
+# The complete build this one relies on for them or, without a list, is.
+archive_run=-
 if [ "${SHARD_FAST_OVERLAY_ONLY:-}" != 1 ]; then
   if ! retained_plan="$(node "$retained_tool" --manifest="$manifest_dir/$loc.jsonl" --dir="${SHARD_RETAINED_DIR:-}" --locale="$loc" --scope="$sub")"; then
     echo "::error::$section-$loc shard: unusable retained list — refusing to publish" >&2
     printf 'retained pages: unusable list' > "${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc" 2>/dev/null || true
     exit 1
   fi
-  read -r retained_list retained_n <<< "$retained_plan"
+  read -r retained_list retained_n archive_run <<< "$retained_plan"
   if [ "$retained_list" = 1 ]; then export SHARD_RETAINED_LIST="$SHARD_RETAINED_DIR/$loc.txt"; fi
   if [ "$retained_n" -gt 0 ] && [ "$SHARD_PUSH_MODE" != delta ]; then
     echo "::error::$section-$loc shard: $retained_n retained pages need SHARD_PUSH_MODE=delta, not $SHARD_PUSH_MODE — refusing to publish" >&2
@@ -307,6 +309,39 @@ published_file() {
   shard_git_read "$clone_repo" -C "$1" show "$2:$3"
 }
 
+# archive_next_signature <published signature>
+# `.shard-archive-run` once this complete build is online: itself and the one
+# before, on which a build already running may rely.
+archive_next_signature() {
+  local earlier next="$archive_run"
+  for earlier in $1; do
+    if [ "$earlier" != "$archive_run" ]; then next="$next $earlier"; break; fi
+  done
+  printf '%s' "$next"
+}
+
+# archive_mark_delta <clone>
+# Bookkeeping of the archive lane (scripts/lib/expired-archive-lane.mjs). A
+# complete build signs the shard and starts a new list of changed pages; one
+# that relies on the signature adds to that list. Any other build renders the
+# archive without saying what it changed: the signature goes.
+archive_mark_delta() {
+  local clone="$1" signature
+  signature="$(published_file "$clone" HEAD .shard-archive-run)" || return 1
+  if [ "$retained_list" = 1 ] && [[ " $signature " = *" $archive_run "* ]]; then
+    if [ -s "$delta_output/archive-changed.txt" ]; then
+      shard_delta_add_file "$clone" "$delta_output/archive-changed.txt" .shard-archive-changed || return 1
+    fi
+    return 0
+  fi
+  if [ "$retained_list" = 0 ] && [ "$archive_run" != - ]; then
+    shard_delta_add_text "$clone" .shard-archive-run "$(archive_next_signature "$signature")" || return 1
+  elif [ -n "$signature" ]; then
+    shard_delta_remove_file "$clone" .shard-archive-run || return 1
+  fi
+  shard_delta_remove_file "$clone" .shard-archive-changed
+}
+
 # main_push_gate <dir> <tree>
 # The one check before anything reaches main, whichever way the tree was built.
 # It reads the commit online now (`main_tip`), not the one this publication
@@ -315,7 +350,7 @@ published_file() {
 # `main_lease` holds it. Otherwise `main_lease` is empty and the push is the
 # ordinary one.
 main_push_gate() {
-  local dir="$1" tree="$2" tip='' reader="$1" base="${delta_base_sha:-$remote_base_sha}" assumed=0 carried previous fast rc=0
+  local dir="$1" tree="$2" tip='' reader="$1" base="${delta_base_sha:-$remote_base_sha}" assumed=0 carried previous fast archive_signature rc=0
   local tip_file="$RUNNER_TEMP/shard-tip-$section-$loc.txt"
   local -a check
   if shard_git_read "$clone_repo" ls-remote "$clone_repo" refs/heads/main > "$tip_file"; then
@@ -373,7 +408,11 @@ main_push_gate() {
   check=(--manifest="$manifest_dir/$loc.jsonl" --dir="${SHARD_RETAINED_DIR:-}" --locale="$loc" --scope="$sub"
     --previous="$previous" --stage="$dir" --tree="$tree")
   if [ "$delta_applied" = 1 ]; then
-    check+=(--payload="$delta_output/payload-files.txt" --base="$tip")
+    if ! archive_signature="$(published_file "$reader" "$tip" .shard-archive-run)"; then
+      published_unreadable 'the signature of the published complete build' "$carried"
+      return
+    fi
+    check+=(--payload="$delta_output/payload-files.txt" --base="$tip" --signature="$archive_signature" --changed="$delta_output/archive-changed-before.txt")
     fast="$delta_output/fast-pages.txt"
     if [ -f "$fast" ]; then check+=(--fast="$fast"); fi
   fi
@@ -579,6 +618,7 @@ push_section_shard() {
     main_lease=''
     main_tip=''
     clone_repo="$SHARD_REPO"
+    archive_published=''
     remote_layout_fanned=0
     delta_path_layout=canonical
     layout_migration=0
@@ -764,6 +804,7 @@ push_section_shard() {
             elif [ -f "$delta_output/fast-pages.txt" ]; then
               if ! shard_delta_remove_file "$stage" .shard-fast-pages; then delta_apply_ok=0; fi
             fi
+            if ! archive_mark_delta "$stage"; then delta_apply_ok=0; fi
           fi
         fi
         if [ "$delta_apply_ok" != 1 ] && [ -z "$delta_fallback_reason" ]; then
@@ -838,6 +879,7 @@ push_section_shard() {
          && [ -d "$stage/.git" ]; then
         if git -C "$stage" rev-parse -q --verify HEAD >/dev/null 2>&1; then
           remote_base_sha="$(git -C "$stage" rev-parse HEAD)"
+          archive_published="$(published_file "$stage" HEAD .shard-archive-run || true)"
           remote_layout_probe_rc=0
           shard_probe_remote_layout "$stage" "$sub" || remote_layout_probe_rc=$?
           case "$remote_layout_probe_rc" in
@@ -1019,6 +1061,10 @@ push_section_shard() {
     printf '%s' "$n" > "$stage/.shard-filecount"
     printf '%s' "$((dcount + 1))" > "$stage/.shard-deploys"
     shard_source_stamp > "$stage/.shard-source"
+    # A whole tree carries only what is written here: without this the shard is unsigned.
+    if [ "$retained_list" = 0 ] && [ "$archive_run" != - ]; then
+      archive_next_signature "$archive_published" > "$stage/.shard-archive-run"
+    fi
     shard_phase count-and-guards
     echo "$section-$loc shard: $(du -sh "$stage" 2>/dev/null | cut -f1), $n files (src $src_n, prev $prev_n, incremental=$incremental, deploys-since-flatten=$((dcount + 1)))"
     shard_phase disk-usage

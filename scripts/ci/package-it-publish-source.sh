@@ -36,6 +36,10 @@ mkdir -p "$plan_dir/incremental-manifest" "$plan_dir/og-jobs"
 if [ -d .cache/incremental-manifest ]; then
   cp -a .cache/incremental-manifest/. "$plan_dir/incremental-manifest/"
 fi
+# Pages this build left to their published copy, declared by the manifest.
+if [ -d .cache/expired-archive-lists ]; then
+  cp -R .cache/expired-archive-lists "$plan_dir/expired-archive-lists"
+fi
 if [ -f .cache/og-jobs/.deferred-fallbacks.json ]; then
   cp .cache/og-jobs/.deferred-fallbacks.json "$plan_dir/og-jobs/.deferred-fallbacks.json"
 fi

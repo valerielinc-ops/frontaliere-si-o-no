@@ -291,6 +291,10 @@ const jobAliasRedirectOutputPaths = new Set<string>();
 const retainedJobBridgeOutputPaths = new Set<string>();
 const retainedJobBridgeOutputClaims = new Set<string>();
 const retainedJobBridgeOutputPermits = new Set<string>();
+// Archive pages this build left to the copy already published: absent from
+// dist, but their address is taken. A later writer that filled one would
+// replace the page online with a poorer one.
+const archivedPageOutputPaths = new Set<string>();
 /** Deterministic post-process fingerprint applied to claimed HTML in deploy manifests. */
 let finalOutputManifestFingerprint: string | null = null;
 /**
@@ -600,6 +604,17 @@ export function reserveRetainedJobBridgeDir(directoryPath: string): void {
   retainedJobBridgeOutputPaths.add(`${directory}.html`);
 }
 
+/** Hold the `<dir>/index.html` of an archive page that stays published as it is. */
+export function reserveArchivedPageOutput(indexPath: string): void {
+  if (pathHistory.has(indexPath)) throw new Error(`archive page already written by this build: ${indexPath}`);
+  archivedPageOutputPaths.add(indexPath);
+}
+
+/** True for the index file of an archive page this build left out of dist. */
+export function isArchivedPageOutput(filePath: string): boolean {
+  return archivedPageOutputPaths.size > 0 && archivedPageOutputPaths.has(filePath);
+}
+
 function isReservedJobAliasOutputPath(filePath: string): boolean {
   if (jobAliasRedirectOutputPaths.has(filePath) || jobAliasRedirectDirs.has(filePath)) return true;
   if (filePath.endsWith(DIRECTORY_INDEX_SUFFIX)) {
@@ -788,6 +803,7 @@ export function reset(): void {
   retainedJobBridgeOutputPaths.clear();
   retainedJobBridgeOutputClaims.clear();
   retainedJobBridgeOutputPermits.clear();
+  archivedPageOutputPaths.clear();
   finalOutputManifestFingerprint = null;
   claimedOutputDescendants.clear();
   claimedOutputPathAliases.clear();
@@ -830,6 +846,7 @@ export function getClaimingPlugin(filePath: string): string | undefined {
 /** Check whether a path is claimed or reserved against a future write. */
 export function hasClaimedOrReservedPath(filePath: string): boolean {
   return pathHistory.has(filePath)
+    || isArchivedPageOutput(filePath)
     || isJobAliasRedirectPath(filePath)
     || retainedJobBridgeOutputPaths.has(resolveRetainedPath(filePath));
 }

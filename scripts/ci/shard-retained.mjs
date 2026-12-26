@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+import { ARCHIVE_KIND, describeRetainedList, isRunId, parseArchiveSignature, RETAINED_LIST_VERSION, undeclaredLimit } from '../lib/expired-archive-lane.mjs';
 
 /**
  * Archive pages a build deliberately did not render, declared one file per line
@@ -38,11 +39,15 @@ import { pathToFileURL } from 'node:url';
  * Such a page stays as the fast lane wrote it until a build renders that
  * address; a kept page that changed without being listed stops the shard.
  *
+ * Pages are kept on the word of a complete build, `archive.run`: the shard must
+ * carry its signature (`.shard-archive-run`). One of those pages may be offline
+ * only if a publication since then removed it: `.shard-archive-changed` names
+ * it, or a newer complete build signed the shard. The next build renders it.
+ *
  * A shard that must shrink past the guards, or change layout, while it keeps
  * pages is stopped too. The way out is a build that renders everything.
  */
-export const RETAINED_LIST_VERSION = 1;
-export const ARCHIVE_KIND = 'expired-soft-landing';
+export { ARCHIVE_KIND, describeRetainedList, undeclaredLimit };
 const STATES = ['R', 'W', 'D'];
 
 function assertSafePath(file) {
@@ -84,15 +89,6 @@ export function loadRetainedList(file, { locale, scope }) {
     if (target.startsWith(prefix)) list[state].add(target.slice(prefix.length));
   }
   return list;
-}
-
-/** What the build declares in its manifest footer about the list it wrote. */
-export function describeRetainedList(file) {
-  const data = fs.readFileSync(file);
-  return {
-    sha256: createHash('sha256').update(data).digest('hex'),
-    retained: data.toString('utf8').split('\n').filter((line) => line.startsWith('R\t')).length,
-  };
 }
 
 /**
@@ -152,7 +148,8 @@ export function resolveRetainedList({ manifest, dir, locale, scope }) {
   if (actual.sha256 !== footer.retained.sha256 || actual.retained !== footer.retained.retained) {
     throw new Error('retained list: non è quella dichiarata dal manifest della build');
   }
-  return { file, list: loadRetainedList(file, { locale, scope }) };
+  if (!isRunId(footer.archive?.run)) throw new Error('retained list: la build non dice da quale build completa dipende');
+  return { file, list: loadRetainedList(file, { locale, scope }), run: footer.archive.run };
 }
 
 /** Files a manifest entry can be published as, relative to the shard scope. */
@@ -198,11 +195,6 @@ function otherForms(file) {
   return entryFiles(file.replace(/(?:^|\/)index\.html$|\.html$/, '')).filter((form) => form !== file);
 }
 
-/** Undeclared removals a shard accepts, over its published archive pages. */
-export function undeclaredLimit(archivePages) {
-  return Math.max(10, Math.floor(archivePages * 0.0025));
-}
-
 /** Undeclared removals of pages never kept before: ordinary only if few. */
 function judgeUndeclared(undeclared, archivePages, list) {
   if (list.R.size + list.W.size + list.D.size > 0 && undeclared.length <= undeclaredLimit(archivePages)) return [];
@@ -235,10 +227,11 @@ export function findLostEntries({ entries, scope, payload, list, rendered = fals
  * Compare the published tree with the one about to replace it. Independent of
  * how the index was built: whatever step dropped a page, it shows here.
  */
-export function findLosses({ head, next, list, payload, entries, scope, fast = new Set() }) {
+export function findLosses({ head, next, list, payload, entries, scope, fast = new Set(), removedSince = () => false }) {
   const losses = [];
   const undeclared = [];
-  const counts = { retained: 0, fast: 0, overridden: 0, declared: 0, undeclared: 0, ordinary: 0 };
+  const gone = [];
+  const counts = { retained: 0, fast: 0, gone: 0, overridden: 0, declared: 0, undeclared: 0, ordinary: 0 };
   const archiveFiles = new Map();
   let archivePages = 0;
   for (const entry of entries) {
@@ -250,7 +243,7 @@ export function findLosses({ head, next, list, payload, entries, scope, fast = n
     if (payload.has(file)) { counts.overridden++; continue; }
     counts.retained++;
     if (otherForms(file).some((form) => payload.has(form))) losses.push([file, 'conservata, ma la build ha scritto lo stesso indirizzo in un altro file']);
-    else if (!head.has(file)) losses.push([file, 'conservata ma assente dal pubblicato']);
+    else if (!head.has(file)) (removedSince(file) ? gone : losses).push([file, 'conservata ma assente dal pubblicato']);
     else if (!next.has(file)) losses.push([file, 'conservata ma assente dal nuovo albero']);
     else if (next.get(file) !== head.get(file)) losses.push([file, 'conservata ma con byte diversi']);
     else if (!archiveFiles.has(file)) losses.push([file, 'conservata ma senza una voce d\'archivio nel pubblicato']);
@@ -268,15 +261,17 @@ export function findLosses({ head, next, list, payload, entries, scope, fast = n
     else counts.ordinary++;
   }
   counts.undeclared = undeclared.length;
+  counts.gone = gone.length;
+  if (gone.length > undeclaredLimit(archivePages)) losses.push(...gone);
   losses.push(...judgeUndeclared(undeclared, archivePages, list));
-  return { losses, counts, undeclared };
+  return { losses, counts, undeclared, gone: gone.map(([file]) => file) };
 }
 
 /**
- * --manifest --dir --locale --scope      print "<list in use 0|1> <retained pages>"
+ * --manifest --dir --locale --scope      print "<list in use 0|1> <retained pages> <run or ->"
  *   … --rendered                         succeed only after a build of the whole archive
  *   … --previous --stage --tree          check a tree that replaces the published one
- *     … --base --payload [--fast]        … built as changes to that commit
+ *     … --base --payload --signature [--fast --changed]   … built as changes to that commit
  * Exit code 3: the published manifest is missing, or of another version.
  */
 async function main() {
@@ -286,17 +281,26 @@ async function main() {
     return [key, value];
   }));
   if (!args.manifest || !args.locale || !args.scope) throw new Error('servono --manifest, --locale e --scope');
+  const { loadManifest } = await import('./incremental-manifest-report.mjs');
   if (args.rendered) {
-    const { loadManifest } = await import('./incremental-manifest-report.mjs');
     if (!renderedArchive(await loadManifest(args.manifest), args.scope)) throw new Error('nessuna dichiarazione nel manifest della build');
     return;
   }
-  const list = resolveRetainedList(args)?.list ?? null;
+  const { list = null, run: reliesOn } = resolveRetainedList(args) ?? {};
   if (!args.previous) {
-    console.log(`${list ? 1 : 0} ${list?.R.size ?? 0}`);
+    // A complete build signs the shard only if its manifest has every page it
+    // counted. If not, it publishes unsigned, unless pages were kept there.
+    const own = list ? null : manifestFooter(args.manifest)?.archive;
+    let signs = own?.rendered === true && isRunId(own.run);
+    try {
+      signs &&= renderedArchive(await loadManifest(args.manifest), args.scope);
+    } catch (error) {
+      signs = false;
+      console.error(`::warning::[shard-retained] ${args.scope}: ${error.message}`);
+    }
+    console.log(`${list ? 1 : 0} ${list?.R.size ?? 0} ${reliesOn ?? (signs ? own.run : '-')}`);
     return;
   }
-  const { loadManifest } = await import('./incremental-manifest-report.mjs');
   const rendered = !list && renderedArchive(await loadManifest(args.manifest), args.scope);
   const previous = await loadManifest(args.previous).catch((error) => ({ error }));
   if (!previous?.entries) {
@@ -309,6 +313,9 @@ async function main() {
   const next = treeFiles(args.stage, args.tree, args.scope);
   let result;
   if (list && args.base) {
+    const signature = parseArchiveSignature(args.signature);
+    if (list.R.size > 0 && !signature.includes(reliesOn)) throw new Error(`l'elenco dipende dalla build ${reliesOn}, lo shard è firmato da ${signature.join(' ') || 'nessuna'}`);
+    const changed = readFastPages(args.changed);
     result = findLosses({
       head: treeFiles(args.stage, args.base, args.scope),
       next,
@@ -317,19 +324,21 @@ async function main() {
       entries,
       scope: args.scope,
       fast: readFastPages(args.fast),
+      removedSince: (file) => signature[0] !== reliesOn || changed.has(file),
     });
     const { counts, losses } = result;
     console.log(`[shard-retained] ${args.scope}: retained=${counts.retained} (fast-lane=${counts.fast}) overridden=${counts.overridden} written=${list.W.size}`
-      + ` removed-declared=${counts.declared} removed-undeclared=${counts.undeclared} removed-ordinary=${counts.ordinary} losses=${losses.length}`);
+      + ` removed-declared=${counts.declared} removed-undeclared=${counts.undeclared} removed-ordinary=${counts.ordinary} losses=${losses.length} already-gone=${counts.gone}`);
   } else {
     result = findLostEntries({ entries, scope: args.scope, payload: next, list, rendered });
     console.log(`[shard-retained] ${args.scope}: ${list ? 'list without kept pages' : 'no list'}, archive rendered=${rendered ? 'yes' : 'not declared'}, losses=${result.losses.length}`);
   }
-  const { losses, undeclared, dropped = [] } = result;
+  const { losses, undeclared, dropped = [], gone = [] } = result;
   const report = (pages, text) => {
     if (pages.length > 0) console.log(`[shard-retained] ${args.scope}: ${pages.length} ${text}, first ${Math.min(20, pages.length)}: ${pages.slice(0, 20).join(' ')}`);
   };
   if (list) report(undeclared, 'archive pages newer than the list are gone');
+  report(gone, 'pages to keep had already left the shard; the next build renders them');
   report(dropped, 'pages kept so far are gone, by a build that rendered the whole archive');
   // Not a refusal: jobs that opened again move that many in one night on a small
   // shard, and nothing else could ever publish it. But someone should look.

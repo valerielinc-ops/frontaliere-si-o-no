@@ -208,6 +208,13 @@ export const JOBS_SEO_FINGERPRINT_INERT_MODULES = Object.freeze({
   // Clock counters and the timing summaries; the renderer imports no
   // pass-through wrapper (`timed`) from it, only start/enter/record/print.
   'build-plugins/shared/jobsSeoProfiler.ts': Object.freeze(['build-plugins/jobsSeoPagesPlugin.ts']),
+  // Archive lane: which expired-job pages stay as published, and the file that
+  // proves it. Both decide WHETHER a page is rendered, never its HTML.
+  'build-plugins/shared/expiredArchiveReuse.ts': Object.freeze(['build-plugins/jobsSeoPagesPlugin.ts']),
+  'build-plugins/shared/expiredArchiveLedger.ts': Object.freeze([
+    'build-plugins/jobsSeoPagesPlugin.ts',
+    'build-plugins/shared/expiredArchiveReuse.ts',
+  ]),
   // Incremental manifest I/O and the reuse digest (buildMinimalJobInput,
   // computeInputHash). The renderer uses it to build the manifest input next
   // to each page, never to build the page. The only render-time helper it
@@ -217,6 +224,7 @@ export const JOBS_SEO_FINGERPRINT_INERT_MODULES = Object.freeze({
   // fingerprint: pages whose input hash moves are simply not reused.
   'build-plugins/shared/incrementalManifest.mjs': Object.freeze([
     'build-plugins/jobsSeoPagesPlugin.ts',
+    'build-plugins/shared/expiredArchiveReuse.ts',
     'build-plugins/shared/incrementalHtmlReuse.mjs',
   ]),
 });

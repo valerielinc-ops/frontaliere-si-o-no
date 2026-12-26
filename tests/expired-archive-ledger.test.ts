@@ -6,7 +6,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import {
   EXPIRED_LEDGER_STATUS as STATUS,
   ExpiredArchiveLedger,
@@ -15,17 +14,14 @@ import {
   type ExpiredLedgerComparison,
   type ExpiredLedgerLocale,
 } from '../build-plugins/shared/expiredArchiveLedger';
-import { GSC_DEMAND_MIN_IMPRESSED_PATHS } from '../build-plugins/shared/trafficEvidenceFilter';
-import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
+import { sweep } from './helpers/expiredSweepSite';
 
-const LOCALES = ['it', 'en', 'de', 'fr'] as const;
-const NOW = Date.UTC(2026, 11, 1, 12);
 let root: string;
 beforeEach(() => { root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-ledger-')); });
 afterEach(() => { fs.rmSync(root, { recursive: true, force: true }); });
 
 type Task = {
-  slug: string; record?: string; route?: string; orphan?: unknown; status?: number[]; paths?: Partial<Record<ExpiredLedgerLocale, string>>;
+  slug: string; record?: string; route?: string; owners?: string | null; orphan?: unknown; status?: number[]; paths?: Partial<Record<ExpiredLedgerLocale, string>>;
   noindex?: boolean; hreflang?: boolean; titled?: boolean; expiredAt?: string; redirect?: string; sitemap?: number; archive?: number;
 };
 type Build = { previous?: string; taken?: string[]; active?: string[]; locales?: ExpiredLedgerLocale[]; builtAt?: number; minMatch?: number };
@@ -38,10 +34,10 @@ function build(name: string, tasks: Task[], { previous, taken = [], active = [],
   const ledger = ExpiredArchiveLedger.open({
     file, previousFile: previous, minMatch, ownedLocales: locales, builtAt, log: (line) => lines.push(line), warn: (line) => warnings.push(line),
   })!;
-  for (const { slug, record = 'a'.repeat(16), route, orphan, status = [0, STATUS.won, 0, 0], paths, ...rest } of tasks) {
+  for (const { slug, record = 'a'.repeat(16), route, owners = '', orphan, status = [0, STATUS.won, 0, 0], paths, ...rest } of tasks) {
     const named = { en: route ?? `/en/x/${slug}/` };
     const task = ledger.begin({
-      slug, pathScoped: false, named, record, orphan,
+      slug, pathScoped: false, named, owners, record, orphan,
       isActiveSlug: () => active.includes(slug),
       isTaken: (candidate) => taken.includes(candidate),
     });
@@ -92,6 +88,18 @@ describe('expired archive ledger', () => {
     expect(second.log).toContain('recomputed: new=1 duplicate=0 record=1 routes=1 orphan=1 indexable=1 contested=2 freed=2');
     expect(second.log).toContain('matched=10 gone=1');
     expect(second.comparison).toMatchObject({ status: 'compared', checked: 2, wrong: 0 });
+  });
+
+  it('computes again an address whose owner changed, or that was restored', () => {
+    // A refused address says nothing about why: another posting owned it.
+    const refused = (owners: string | null): Task => ({ slug: 'a', owners, status: [0, STATUS.refused, 0, 0], paths: {} });
+    const first = build('one', [refused('111')]);
+    expect(build('two', [refused('111')], { previous: first.file }).comparison).toMatchObject({ checked: 1, wrong: 0 });
+    for (const owners of ['222', '111?', '', null]) {
+      expect(build('two', [refused(owners)], { previous: first.file }).log).toContain('routes=1');
+    }
+    const restored = build('one', [refused(null)]);
+    expect(build('two', [refused(null)], { previous: restored.file }).log).toContain('routes=1');
   });
 
   it('sees a contest on a path the registry does not name', () => {
@@ -170,7 +178,7 @@ describe('expired archive ledger', () => {
       [[header, first, second], {}, /missing footer/],
       [[header, first, footer], {}, /1 rows, footer says 2/],
       [[header, first, second.replace('/b/', '/c/').replace('"b"', '"c"'), footer], {}, /digest mismatch/],
-      [[header.replace('"version":2', '"version":1'), first, second, footer], {}, /version 1, expected 2/],
+      [[header.replace('"version":4', '"version":1'), first, second, footer], {}, /version 1, expected 4/],
       [[header, first, second, footer.replace('"rows":2', '"rows":2000000000')], {}, /cannot fit/],
       [[header, first, second, footer], { locales: ['de'] }, /written for en, expected de/],
       [[header, first, second, footer], { builtAt: 999 }, /invalid date/],
@@ -206,90 +214,23 @@ describe('expired archive ledger', () => {
   });
 });
 
-function readTree(dir: string, base = dir, tree: Record<string, string> = {}): Record<string, string> {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const file = path.join(dir, entry.name);
-    if (entry.isDirectory()) readTree(file, base, tree);
-    else tree[path.relative(base, file)] = fs.readFileSync(file, 'utf8');
-  }
-  return tree;
-}
-
-/** The real jobs SEO plugin over archive records: `aged` closed long ago, `fresh` last week. */
-async function sweep({ ledger, previous, locale = 'de', names = ['alfa', 'bravo'], cap = '0' }: { ledger?: boolean; previous?: string; locale?: string; names?: string[]; cap?: string }) {
-  const site = fs.mkdtempSync(path.join(root, 'site-'));
-  const data = path.join(site, 'data');
-  const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
-  const daysAgo = (days: number) => new Date(NOW - days * 86_400_000).toISOString();
-  const log = vi.spyOn(console, 'log');
-  vi.useFakeTimers({ toFake: ['Date'], now: NOW });
-  try {
-    fs.mkdirSync(slices, { recursive: true });
-    fs.mkdirSync(path.join(site, 'dist'));
-    fs.symlinkSync(path.resolve('scripts'), path.join(site, 'scripts'), 'dir');
-    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
-    fs.writeFileSync(path.join(site, 'dist', 'index.html'),
-      '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
-    fs.writeFileSync(path.join(data, 'evidence-index.json'), JSON.stringify({
-      windowDays: 90,
-      gsc: { pages: Object.fromEntries(Array.from({ length: GSC_DEMAND_MIN_IMPRESSED_PATHS }, (_, i) => [`/impressed-${i}/`, 1])) },
-    }));
-    const byLocale = <T>(value: (loc: string) => T) => Object.fromEntries(LOCALES.map((loc) => [loc, value(loc)]));
-    const rows = [...names, 'fresh'].map((name) => ({
-      id: `${name}-posting`, url: `https://example.invalid/jobs/${name}`, slug: `it-sachbearbeitung-${name}-bern`,
-      title: `Sachbearbeitung ${name}`, slugByLocale: byLocale((loc) => `${loc}-sachbearbeitung-${name}-bern`),
-      previousSlugsByLocale: byLocale((loc) => [`${loc}-stelle-${name}-bern`]),
-      company: 'Beispiel Verwaltung AG', companyKey: 'beispiel-verwaltung', location: 'Bern', canton: 'BE',
-      description: `Die Verwaltung sucht eine erfahrene Fachperson für die Sachbearbeitung im Team ${name}.`,
-      sourceIdentity: `url:https://example.invalid/jobs/${name}`, expiredAt: daysAgo(name === 'fresh' ? 5 : 120),
-    }));
-    fs.writeFileSync(path.join(data, 'jobs.json'), '[]');
-    fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
-    fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(rows));
-    writeAllKnownJobSlugs(Object.fromEntries(rows.flatMap((row) => LOCALES.flatMap((loc) => (
-      [row.slugByLocale[loc], ...row.previousSlugsByLocale[loc]].map((slug) => [slug, { [loc]: buildCanonicalJobDetailPath(loc, 'BE', slug) }])
-    )))), site);
-    vi.resetModules();
-    vi.stubEnv('BUILD_LOCALE', locale);
-    vi.stubEnv('EXPIRED_SLICE_AUGMENT_CAP', cap);
-    if (ledger) vi.stubEnv('EXPIRED_ARCHIVE_LEDGER', '1');
-    if (previous) vi.stubEnv('EXPIRED_ARCHIVE_LEDGER_PREVIOUS', previous);
-    // The jobs plugin waits for these two.
-    const { employerProfilePagesPlugin } = await import('../build-plugins/employerProfilePagesPlugin');
-    const { localeJobsSplitPlugin } = await import('../build-plugins/localeJobsSplitPlugin');
-    const { jobsSeoPagesPlugin } = await import('../build-plugins/jobsSeoPagesPlugin');
-    await (employerProfilePagesPlugin(site).closeBundle as () => Promise<void>)();
-    (localeJobsSplitPlugin(site).closeBundle as () => void)();
-    await (jobsSeoPagesPlugin(site).closeBundle as () => Promise<void>)();
-    const file = path.join(site, '.cache', 'expired-ledger', `${locale}.jsonl`);
-    const comparisonFile = expiredLedgerComparisonFile(file);
-    const comparison = fs.existsSync(comparisonFile) ? JSON.parse(fs.readFileSync(comparisonFile, 'utf8')) as ExpiredLedgerComparison : null;
-    const lines = log.mock.calls.map(([line]) => String(line)).filter((line) => line.startsWith('[expired-ledger]'));
-    return { tree: readTree(path.join(site, 'dist')), file, comparison, lines: lines.join('\n') };
-  } finally {
-    vi.useRealTimers();
-    vi.restoreAllMocks();
-    vi.unstubAllEnvs();
-  }
-}
-
 describe('expired sweep with the shadow ledger', () => {
   it('writes the same pages, agrees across legs and reads back its own results', async () => {
-    const off = await sweep({});
+    const off = await sweep(root, {});
     expect(fs.existsSync(off.file)).toBe(false);
     expect(off.lines).toBe('');
 
-    const on = await sweep({ ledger: true });
+    const on = await sweep(root, { ledger: true });
     expect(Object.keys(on.tree)).toEqual(Object.keys(off.tree));
     for (const [file, bytes] of Object.entries(off.tree)) expect(on.tree[file] === bytes, file).toBe(true);
 
     const common = (text: string) => text.match(/ common=([0-9a-f]{64})/)?.[1];
     // Rows held in memory instead of on disk give the same digests.
-    const italian = await sweep({ ledger: true, locale: 'it', cap: '1000' });
+    const italian = await sweep(root, { ledger: true, locale: 'it', cap: '1000' });
     expect(common(on.lines)).toBeTruthy();
     expect(common(italian.lines)).toBe(common(on.lines));
 
-    const again = await sweep({ ledger: true, previous: on.file });
+    const again = await sweep(root, { ledger: true, previous: on.file });
     expect(again.comparison).toMatchObject({ status: 'compared', previousRows: 24, matched: 24, checked: 16, wrong: 0 });
     // Reading an earlier ledger changes no page either.
     expect(Object.keys(again.tree)).toEqual(Object.keys(off.tree));
@@ -301,7 +242,7 @@ describe('expired sweep with the shadow ledger', () => {
     expect(again.lines).toContain(`reusable=16 own_pages=${aged.length}`);
     expect(again.lines).toContain('indexable=8');
 
-    const grown = await sweep({ ledger: true, previous: on.file, names: ['alfa', 'bravo', 'delta'] });
+    const grown = await sweep(root, { ledger: true, previous: on.file, names: ['alfa', 'bravo', 'delta'] });
     expect(grown.lines).toContain(`reusable=16 own_pages=${aged.length}`);
     expect(grown.lines).toContain('new=8');
     // 24 rows of 32: a ledger of too different a build is no proof.
