@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vaxcyte",
-  "assembledAt": "2026-12-25T10:49:55.947Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-24T10:50:17.819Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "vaxcyte-ccfce226d684",
@@ -34,7 +34,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5493892008?gh_jid=5493892008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:49:45.759Z",
+      "crawledAt": "2026-12-24T10:50:06.236Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:49:45.759Z",
+      "validThrough": "2027-03-04T10:50:06.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5440646008?gh_jid=5440646008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:49:45.749Z",
+      "crawledAt": "2026-12-24T10:50:06.227Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -176,7 +176,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:49:45.749Z",
+      "validThrough": "2027-01-23T10:50:06.227Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +210,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5481965008?gh_jid=5481965008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:49:45.721Z",
+      "crawledAt": "2026-12-24T10:50:06.205Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -264,7 +264,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T10:49:45.721Z",
+      "validThrough": "2027-02-18T10:50:06.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -298,7 +298,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5518802008?gh_jid=5518802008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:49:45.679Z",
+      "crawledAt": "2026-12-24T10:50:06.166Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -322,9 +322,6 @@
         "canton": "VS",
         "location": "Visp"
       },
-      "previousSlugs": [
-        "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch"
@@ -336,6 +333,9 @@
           "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch"
         ]
       },
+      "previousSlugs": [
+        "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch"
+      ],
       "salaryMin": 69000,
       "salaryMax": 95000,
       "salarySource": "estimated",
@@ -351,7 +351,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:49:45.679Z",
+      "validThrough": "2027-03-24T10:50:06.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -385,7 +385,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5518957008?gh_jid=5518957008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:49:45.674Z",
+      "crawledAt": "2026-12-24T10:50:06.161Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -409,20 +409,20 @@
         "canton": "VS",
         "location": "Visp"
       },
-      "previousSlugs": [
-        "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch"
-        ],
         "de": [
           "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch"
         ],
         "fr": [
           "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch"
+        ],
+        "it": [
+          "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch"
         ]
       },
+      "previousSlugs": [
+        "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch"
+      ],
       "firstSeenAt": "2026-12-23T23:01:36.348Z",
       "salaryMin": 69000,
       "salaryMax": 95000,
@@ -439,7 +439,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:49:45.674Z",
+      "validThrough": "2027-03-24T10:50:06.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -473,7 +473,7 @@
       "url": "https://boards.greenhouse.io/vaxcyte/jobs/5464246008?gh_jid=5464246008",
       "source": "Vaxcyte Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:49:45.650Z",
+      "crawledAt": "2026-12-24T10:50:06.133Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -527,7 +527,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:49:45.650Z",
+      "validThrough": "2027-01-27T10:50:06.133Z",
       "validThroughSource": "last-observed-window"
     }
   ]

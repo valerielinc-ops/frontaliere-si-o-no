@@ -1,7 +1,7 @@
 {
   "crawlerKey": "christinavassalli",
-  "assembledAt": "2026-12-26T09:04:27.484Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T09:05:16.350Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "christinavassalli-071b4a3c9bc3",
@@ -34,7 +34,7 @@
       "url": "https://christinavassalli.ch/job/telefonistin-40-wollerau/",
       "source": "CHRISTINA VASSALLI Services, Inhaberin Denise Tschäppät Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:16.552Z",
+      "crawledAt": "2026-12-24T09:05:12.792Z",
       "addressLocality": "Wollerau",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -67,11 +67,10 @@
       "salaryMin": 28800,
       "salaryMax": 43000,
       "salarySource": "estimated",
-      "previousSlugs": [
-        "telefonassistentin-20-40-plus-ferienvertretung-wollerau-christinavassalli-ch",
-        "telefonassistentin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-wollerau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "telefonassistentin-20-40-plus-ferienvertretung-wollerau-christinavassalli-ch"
+        ],
         "it": [
           "telefonassistentin-20-40-plus-ferienvertretung-wollerau-christinavassalli-ch",
           "telefonassistentin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-wollerau"
@@ -80,17 +79,18 @@
           "telefonassistentin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-wollerau",
           "telefonassistentin-20-40-plus-ferienvertretung-wollerau-christinavassalli-ch"
         ],
-        "de": [
-          "telefonassistentin-20-40-plus-ferienvertretung-wollerau-christinavassalli-ch"
-        ],
         "fr": [
           "telefonassistentin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-wollerau",
           "telefonassistentin-20-40-plus-ferienvertretung-wollerau-christinavassalli-ch"
         ]
       },
+      "previousSlugs": [
+        "telefonassistentin-20-40-plus-ferienvertretung-wollerau-christinavassalli-ch",
+        "telefonassistentin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-wollerau"
+      ],
       "firstSeenAt": "2026-11-19T21:45:13.248Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:04:16.552Z",
+      "validThrough": "2027-01-23T09:05:12.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://christinavassalli.ch/job/telefonistin-20-40-zuerich/",
       "source": "CHRISTINA VASSALLI Services, Inhaberin Denise Tschäppät Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:16.550Z",
+      "crawledAt": "2026-12-24T09:05:12.790Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -157,11 +157,10 @@
       "salaryMin": 30400,
       "salaryMax": 45400,
       "salarySource": "estimated",
-      "previousSlugs": [
-        "telefonistin-20-40-plus-ferienvertretung-zurich-christinavassalli-ch",
-        "telefonistin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "telefonistin-20-40-plus-ferienvertretung-zurich-christinavassalli-ch"
+        ],
         "it": [
           "telefonistin-20-40-plus-ferienvertretung-zurich-christinavassalli-ch",
           "telefonistin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-zurich"
@@ -170,17 +169,18 @@
           "telefonistin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-zurich",
           "telefonistin-20-40-plus-ferienvertretung-zurich-christinavassalli-ch"
         ],
-        "de": [
-          "telefonistin-20-40-plus-ferienvertretung-zurich-christinavassalli-ch"
-        ],
         "fr": [
           "telefonistin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-zurich",
           "telefonistin-20-40-plus-ferienvertretung-zurich-christinavassalli-ch"
         ]
       },
+      "previousSlugs": [
+        "telefonistin-20-40-plus-ferienvertretung-zurich-christinavassalli-ch",
+        "telefonistin-20-40-plus-ferienvertretung-christina-vassalli-services-inhaberin-denise-tschappat-zurich"
+      ],
       "firstSeenAt": "2026-09-26T14:25:57.444Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:04:16.550Z",
+      "validThrough": "2027-01-23T09:05:12.790Z",
       "validThroughSource": "last-observed-window"
     }
   ]

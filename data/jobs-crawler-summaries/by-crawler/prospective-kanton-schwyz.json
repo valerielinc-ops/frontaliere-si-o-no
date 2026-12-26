@@ -1,15 +1,21 @@
 {
   "key": "prospective-kanton-schwyz",
   "label": "Kanton Schwyz",
-  "generatedAt": "2026-12-25T22:52:58.302Z",
+  "generatedAt": "2026-12-24T22:53:58.443Z",
   "total": 8,
   "discovered": 8,
-  "parsed": 8,
+  "parsed": 7,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 8,
+  "locationExclusions": {
+    "count": 1,
+    "reasons": {
+      "location-unverifiable": 1
+    }
+  },
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
@@ -17,10 +23,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 8,
-  "durationMs": 86004,
-  "avgDurationMs": 86004,
+  "durationMs": 67913,
+  "avgDurationMs": 67913,
   "durationHistory": [
-    86004
+    67913
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -35,7 +41,7 @@
       "source": "Kanton Schwyz",
       "title": "Heilpädagogin / Heilpädagoge / Lehrperson verstärkte Massnahmen im integrativen Setting (vMis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:44.286Z",
+      "crawledAt": "2026-12-24T22:53:02.841Z",
       "url": "https://jobs.sz.ch/offene-stellen/heilpaedagogin-heilpaedagoge-lehrperson-verstaerkte-massnahmen-im-integrativen-setting-vmis/4d01f09b-0abd-456d-b8e4-536861a4b67b",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/heilpaedagogin-heilpaedagoge-lehrperson-verstaerkte-massnahmen-im-integrativen-setting-vmis/4d01f09b-0abd-456d-b8e4-536861a4b67b",
       "location": "Unteriberg",
@@ -56,7 +62,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:51:44.286Z",
+      "validThrough": "2027-03-22T22:53:02.841Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -75,7 +81,7 @@
       "source": "Kanton Schwyz",
       "title": "Stv. Chefin / Stv. Chef Dienst Innenfahndung - 80-100% | Schwyz | ab sofort oder nach Vereinbarung",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:44.286Z",
+      "crawledAt": "2026-12-24T22:53:02.841Z",
       "url": "https://jobs.sz.ch/offene-stellen/stv-chefin-stv-chef-dienst-innenfahndung/d6cf5070-ea8f-46da-b4b7-5bb916f98ac8",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/stv-chefin-stv-chef-dienst-innenfahndung/d6cf5070-ea8f-46da-b4b7-5bb916f98ac8",
       "location": "Schwyz, Schwyz",
@@ -96,7 +102,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:51:44.286Z",
+      "validThrough": "2027-03-22T22:53:02.841Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -115,7 +121,7 @@
       "source": "Kanton Schwyz",
       "title": "Revisorin / Revisor AG-Aktionäre - 80-100 % | Schwyz | nach Vereinbarung",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:44.286Z",
+      "crawledAt": "2026-12-24T22:53:02.841Z",
       "url": "https://jobs.sz.ch/offene-stellen/revisorin-revisor-ag-aktionaere/d8cc7407-4234-4ac4-918f-21c91bf70812",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/revisorin-revisor-ag-aktionaere/d8cc7407-4234-4ac4-918f-21c91bf70812",
       "location": "Schwyz, Schwyz",
@@ -137,7 +143,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:51:44.286Z",
+      "validThrough": "2027-03-22T22:53:02.841Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -156,7 +162,7 @@
       "source": "Kanton Schwyz",
       "title": "Schulpsychologin / Schulpsychologe (Stellvertretung) - 35% | Pfäffikon SZ | befristet vom 1. Februar 2027 bis 31. Juli 2027 oder nach Vereinbarung mit Option einer Verlängerung",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:44.286Z",
+      "crawledAt": "2026-12-24T22:53:02.841Z",
       "url": "https://jobs.sz.ch/offene-stellen/schulpsychologin-schulpsychologe-stellvertretung/595f75dd-87dd-4ff5-87fd-025e841a5240",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/schulpsychologin-schulpsychologe-stellvertretung/595f75dd-87dd-4ff5-87fd-025e841a5240",
       "location": "Freienbach, Schwyz",
@@ -177,7 +183,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:51:44.286Z",
+      "validThrough": "2027-03-21T22:53:02.841Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -196,7 +202,7 @@
       "source": "Kanton Schwyz",
       "title": "Kauffrau / Kaufmann Sekretariat Amt für Mittel- und Hochschulen (Aushilfe) - 50% | Schwyz | ab 1. Februar 2027 oder nach Vereinbarung befristet bis 31. Juli 2027",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:44.286Z",
+      "crawledAt": "2026-12-24T22:53:02.841Z",
       "url": "https://jobs.sz.ch/offene-stellen/kauffrau-kaufmann-sekretariat-amt-fuer-mittel-und-hochschulen-aushilfe/5f61d8a8-13ef-42ad-b380-6fbd449d58a9",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/kauffrau-kaufmann-sekretariat-amt-fuer-mittel-und-hochschulen-aushilfe/5f61d8a8-13ef-42ad-b380-6fbd449d58a9",
       "location": "Schwyz, Schwyz",
@@ -218,7 +224,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:51:44.286Z",
+      "validThrough": "2027-03-17T22:53:02.841Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -237,7 +243,7 @@
       "source": "Kanton Schwyz",
       "title": "Sachbearbeiterin / Sachbearbeiter - 50% | Schwyz | ab 1. Februar 2027 oder nach Vereinbarung",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:44.286Z",
+      "crawledAt": "2026-12-24T22:53:02.841Z",
       "url": "https://jobs.sz.ch/offene-stellen/sachbearbeiterin-sachbearbeiter/6bee042d-2455-4ce2-b021-b4a9263c8181",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/sachbearbeiterin-sachbearbeiter/6bee042d-2455-4ce2-b021-b4a9263c8181",
       "location": "Schwyz, Schwyz",
@@ -259,7 +265,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:51:44.286Z",
+      "validThrough": "2027-03-17T22:53:02.841Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -278,7 +284,7 @@
       "source": "Kanton Schwyz",
       "title": "Projektleiterin / Projektleiter Wirtschaftsförderung - 100% | Schwyz | nach Vereinbarung",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:44.286Z",
+      "crawledAt": "2026-12-24T22:53:02.841Z",
       "url": "https://jobs.sz.ch/offene-stellen/projektleiterin-projektleiter-wirtschaftsfoerderung/b22e66f8-98c4-49de-b3c3-67cb8c7dae35",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/projektleiterin-projektleiter-wirtschaftsfoerderung/b22e66f8-98c4-49de-b3c3-67cb8c7dae35",
       "location": "Schwyz, Schwyz",
@@ -299,7 +305,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:51:44.286Z",
+      "validThrough": "2027-03-17T22:53:02.841Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -318,7 +324,7 @@
       "source": "Kanton Schwyz",
       "title": "Schulleiterin / Schulleiter Tagessonderschule",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:44.286Z",
+      "crawledAt": "2026-12-24T11:11:29.822Z",
       "url": "https://jobs.sz.ch/offene-stellen/schulleiterin-schulleiter-tagessonderschule/1acab115-b9af-4273-82ec-931881b9d88c",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/schulleiterin-schulleiter-tagessonderschule/1acab115-b9af-4273-82ec-931881b9d88c",
       "location": "Freienbach",
@@ -339,8 +345,10 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:51:44.286Z",
+      "validThrough": "2027-03-16T11:11:29.822Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T22:53:48.434Z",
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -350,5 +358,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

@@ -1,7 +1,7 @@
 {
   "key": "citta-di-locarno",
   "label": "Locarno",
-  "generatedAt": "2026-12-25T22:40:00.346Z",
+  "generatedAt": "2026-12-24T22:14:36.523Z",
   "total": 1,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4350,
-  "avgDurationMs": 4350,
+  "durationMs": 2916,
+  "avgDurationMs": 2916,
   "durationHistory": [
-    4350
+    2916
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -45,10 +45,10 @@
       "applyUrl": "https://locarno.pi-asp.de/bewerber-web/?company=100-FIRMA-ID&tenant=&lang=I#position,id=869095e2-21d8-4a95-8fc7-925bbf0afc30,popup=y",
       "source": "Locarno Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-25T22:39:56.102Z",
+      "crawledAt": "2026-12-24T22:14:33.624Z",
       "firstSeenAt": "2026-12-15T05:40:38.629Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:39:56.102Z",
+      "validThrough": "2027-03-11T22:14:33.624Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 21800,
       "salaryMax": 35000,
@@ -62,5 +62,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

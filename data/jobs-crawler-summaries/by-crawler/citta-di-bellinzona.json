@@ -1,7 +1,7 @@
 {
   "key": "citta-di-bellinzona",
   "label": "Bellinzona",
-  "generatedAt": "2026-12-25T22:43:21.591Z",
+  "generatedAt": "2026-12-24T22:40:00.761Z",
   "total": 1,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 3928,
-  "avgDurationMs": 3928,
+  "durationMs": 6616,
+  "avgDurationMs": 6616,
   "durationHistory": [
-    3928
+    6616
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -45,10 +45,10 @@
       "applyUrl": "https://bellinz.pi-asp.de/bewerber-web/?company=*-FIRMA-ID&tenant=&lang=IS#position,id=d977eb76-6a2c-4871-85e0-12a34215abe2,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Bellinzona Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-25T22:43:17.789Z",
+      "crawledAt": "2026-12-24T22:39:57.265Z",
       "firstSeenAt": "2026-12-07T21:15:56.840Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:43:17.789Z",
+      "validThrough": "2027-03-07T22:39:57.265Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 54500,
       "salaryMax": 87500,
@@ -62,5 +62,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

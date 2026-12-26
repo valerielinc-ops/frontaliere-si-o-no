@@ -1486,22 +1486,14 @@
     "expiredAt": "2026-12-19T00:02:03.955Z",
     "previousSlugsByLocale": {
       "it": [
-        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3",
-        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3"
       ],
       "en": [
         "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3",
-        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       ],
       "fr": [
         "mpa-arztsekretarin-m-w-d-svar-spitalverbund-ar-herisau-20fe8fe3",
-        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
-      ],
-      "de": [
-        "mpa-medical-secretary-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "mpa-secretaire-medical-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       ]
     },
@@ -5222,6 +5214,7 @@
         "fachverantwortliche-r-fur-intensivpflege-bsc-in-pflege-m-w-d-svar-spitalverbund-ar-herisau-b5a3d8df",
         "specialist-responsible-for-intensive-care-bsc-in-nursing-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "professionnel-responsable-des-soins-intensifs-bsc-en-soins-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "professional-responsible-for-intensive-care-bsc-in-care-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-48a38103",
         "professional-responsible-for-intensive-care-bsc-in-care-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "fachverantwortliche-r-per-intensivpflege-bsc-in-pflege-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "fachverantwortliche-r-fur-intensivpflege-bsc-in-pflege-m-w-d-svar-spitalverbund-ar-herisau"
@@ -5230,6 +5223,7 @@
         "fachverantwortliche-r-fur-intensivpflege-bsc-in-pflege-m-w-d-svar-spitalverbund-ar-herisau-b5a3d8df",
         "specialiste-en-soins-intensifs-b-sc-en-soins-infirmiers-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "professional-responsible-for-intensive-care-bsc-in-care-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "professionnel-responsable-des-soins-intensifs-bsc-en-soins-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-e810e251",
         "professionnel-responsable-des-soins-intensifs-bsc-en-soins-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "fachverantwortliche-r-per-intensivpflege-bsc-in-pflege-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "fachverantwortliche-r-fur-intensivpflege-bsc-in-pflege-m-w-d-svar-spitalverbund-ar-herisau"
@@ -11551,13 +11545,13 @@
     "previousSlugs": [
       "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau-0a812c4c",
       "la-cura-della-piscina-dei-dipendenti-lavorando-come-si-adatta-alla-tua-vita-spitalverbund-appenzell-ausserrhoden-svar",
+      "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau",
       "employee-pool-care-working-as-it-fits-your-life-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "soins-de-piscine-pour-les-employes-travailler-comme-il-convient-a-votre-vie-spitalverbund-appenzell-ausserrhoden-svar",
-      "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau"
+      "soins-de-piscine-pour-les-employes-travailler-comme-il-convient-a-votre-vie-spitalverbund-appenzell-ausserrhoden-svar"
     ],
     "previousSlugCantonByLocale": {
       "de": {
-        "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau-0a812c4c": "AR"
+        "mitarbeiterpool-pflege-arbeiten-wie-es-zu-deinem-leben-passt-svar-spitalverbund-ar-herisau": "AR"
       },
       "fr": {
         "soins-de-piscine-pour-les-employes-travailler-comme-il-convient-a-votre-vie-spitalverbund-appenzell-ausserrhoden-svar": "AR"

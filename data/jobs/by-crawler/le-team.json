@@ -1,7 +1,7 @@
 {
   "crawlerKey": "le-team",
-  "assembledAt": "2026-12-26T09:20:24.971Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T21:19:18.287Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "le-team-f000b65627c8",
@@ -35,7 +35,7 @@
       "url": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-cfc-specialise-e-en-genie-civil-(h-f-d)/GJWfuSR7jxgHx3aQsitI9Q",
       "source": "le team sa Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:20:15.086Z",
+      "crawledAt": "2026-12-24T21:19:08.744Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -52,9 +52,6 @@
       "applyUrl": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-cfc-specialise-e-en-genie-civil-(h-f-d)/GJWfuSR7jxgHx3aQsitI9Q",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656"
@@ -66,6 +63,9 @@
           "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656"
         ]
       },
+      "previousSlugs": [
+        "macon-ne-cfc-specialise-e-en-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-f000b656"
+      ],
       "firstSeenAt": "2026-12-24T09:57:15.042Z",
       "category": "engineering",
       "salaryMin": 69000,
@@ -84,7 +84,7 @@
       "postalCode": "1400",
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:20:15.086Z",
+      "validThrough": "2027-03-24T21:19:08.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://team.jobs/fr/offres-demplois/haustechnikplaner/chef-fe-d-equipe-macon-ne-batiment-(h-f-d)/GxqjZmTtVbqcD1Q7Gclmbf",
       "source": "le team sa Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:20:15.086Z",
+      "crawledAt": "2026-12-24T21:19:08.744Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -136,9 +136,6 @@
       "applyUrl": "https://team.jobs/fr/offres-demplois/haustechnikplaner/chef-fe-d-equipe-macon-ne-batiment-(h-f-d)/GxqjZmTtVbqcD1Q7Gclmbf",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c"
@@ -150,6 +147,9 @@
           "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c"
         ]
       },
+      "previousSlugs": [
+        "chef-fe-d-equipe-macon-ne-batiment-h-f-d-yverdon-les-bains-le-team-sa-83215e2c"
+      ],
       "firstSeenAt": "2026-12-24T09:57:15.042Z",
       "category": "engineering",
       "salaryMin": 119500,
@@ -168,7 +168,7 @@
       "postalCode": "1400",
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:20:15.086Z",
+      "validThrough": "2027-03-24T21:19:08.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://team.jobs/fr/offres-demplois/betonwerker-betonbauer/macon-b-h-f-d/Hagz1kmEzkUfZnEz9JwcJO",
       "source": "le team sa Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:20:15.086Z",
+      "crawledAt": "2026-12-24T21:19:08.744Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -250,250 +250,7 @@
       "postalCode": "2900",
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:20:15.086Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "le-team-8a63f36d10bb",
-      "slug": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d",
-      "slugByLocale": {
-        "it": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d",
-        "en": "mason-ne-cfc-building-m-f-d-le-team-sa-yverdon-les-bains-8a63f36d",
-        "de": "freimaurer-ne-cfc-building-m-w-d-le-team-sa-yverdon-les-bains-8a63f36d",
-        "fr": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
-      },
-      "slugDisambiguator": "8a63f36d",
-      "company": "le team sa",
-      "companyKey": "le-team",
-      "companyDomain": "team.jobs",
-      "title": "Maçon/ne CFC Bâtiment (H/F/D)",
-      "titleByLocale": {
-        "it": "Maçon/ne CFC Bâtiment (f/m/d)",
-        "en": "Mason/ne CFC Building (M/F/D)",
-        "de": "Freimaurer/ne CFC Building (M/W/D)",
-        "fr": "Maçon/ne CFC Bâtiment (H/F/D)"
-      },
-      "description": "- Offres d'emplois\n- Maçon/ne CFC Bâtiment (H/F/D)\nEmploi temporaire\nMaçon/ne CFC Bâtiment (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 39 ans sur le marché. Nos domaines de compétences incluent le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche un profil maçon/maçonne CFC bâtiment pour un client à Yverdon-les-Bains.\nDescription du poste\n- Vous serez chargé de préparer le chantier, ce qui inclut l'aménagement de l'espace et la préparation des matériaux nécessaires aux travaux.\n- Vous aurez pour mission de construire des structures en fabriquant, assemblant et maintenant les ouvrages. Cela comprend l'utilisation de coffrages métalliques et traditionnels, ainsi que la pose de briques.\n- Vous serez impliqué dans les finitions, la capacité à lire des plans et à travailler de manière autonome est essentielle pour ce poste.\nNous attendons\n- Vous êtes titulaire d'un CFC en maçonnerie\n- Vous disposez d'une expérience significative dans le domaine, ainsi qu'une bonne connaissance des techniques de construction modernes.\n- Vous êtes capable de travailler en équipe tout en étant autonome, et avoir un sens aigu du détail. La ponctualité et le respect des délais sont également des qualités essentielles que nous recherchons.\n- Formation travaux hauteur un atout\n- Autonomie sur le poste\nNous offrons\n- Nous proposons une mission de longue durée avec un salaire compétitif\n- Vous aurez accès à un conseiller dédié qui sera à votre écoute pour le suivi de votre dossier\n- Nous croyons en l'importance du développement professionnel et vous aurez l'opportunité de suivre des formations pour améliorer vos compétences et votre expertise dans le domaine\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce 15mz3v en ligne depuis 24.12.2026",
-      "descriptionByLocale": {
-        "it": "- Possibilità di lavoro\n- Mason/ne CFC Building (M/F/D)\nOccupazione temporanea\nMason/ne CFC Building (M/F/D)\nApplicare ora\nDescrizione della Società\nleteam sa è una società di lavoro temporanea leader con 28 agenzie e una presenza di oltre 39 anni sul mercato. Le nostre aree di abilità includono costruzione, artigianato, industria e tecnologia.\nLa nostra agenzia sta cercando un edificio CFC profilo Mason per un cliente a Yverdon-les-Bains.\nDescrizione del post\n- Sarete responsabili per la preparazione del cantiere, che comprende la pianificazione dello spazio e la preparazione dei materiali necessari per il lavoro.\n- La vostra missione sarà quella di costruire strutture mediante la produzione, l'assemblaggio e il mantenimento delle opere. Questo include l'uso di metallo e forme tradizionali, così come la posa di mattoni.\n- Sarete coinvolti nella finitura, la capacità di leggere piani e lavorare in modo indipendente è essenziale per questa posizione.\nStiamo aspettando\n- Hai un CFC in muratura\n- Avete esperienza significativa nel campo, così come una buona conoscenza delle tecniche di costruzione moderne.\n- Siete in grado di lavorare come squadra mentre siete autonomi, e hanno un forte senso di dettaglio. La puntualità e la tempestività sono anche qualità essenziali che cerchiamo.\n- Altezza del lavoro di formazione\n- Autonomia sul post\nOffriamo\n- Offriamo una missione a lungo termine con uno stipendio competitivo\n- Avrete accesso a un consulente dedicato che sarà a vostra disposizione per monitorare il vostro file\n- Crediamo nell'importanza dello sviluppo professionale e avrai l'opportunità di prendere formazione per migliorare le tue competenze e competenze nel campo\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nLa persona di contatto\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnnuncio numero 15mz3v online dal 24.12.2026",
-        "en": "- Job opportunities\n- Mason/ne CFC Building (M/F/D)\nTemporary employment\nMason/ne CFC Building (M/F/D)\nApply Now\nCompany description\nleteam sa is a leading temporary work company with 28 agencies and a presence of more than 39 years on the market. Our skill areas include building, crafts, industry and technology.\nOur agency is looking for a Mason profile CFC building for a customer in Yverdon-les-Bains.\nDescription of post\n- You will be responsible for preparing the construction site, which includes the planning of the space and the preparation of the materials necessary for the work.\n- Your mission will be to build structures by manufacturing, assembling and maintaining the works. This includes the use of metal and traditional forms, as well as the laying of bricks.\n- You will be involved in finishing, the ability to read plans and work independently is essential for this position.\nWe are waiting\n- You have a CFC in masonry\n- You have significant experience in the field, as well as a good knowledge of modern construction techniques.\n- You are able to work as a team while being autonomous, and have a keen sense of detail. Punctuality and timeliness are also essential qualities we seek.\n- Training work height an asset\n- Autonomy on the post\nWe offer\n- We offer a long-term mission with a competitive salary\n- You will have access to a dedicated advisor who will be at your disposal to track your file\n- We believe in the importance of professional development and you will have the opportunity to take training to improve your skills and expertise in the field\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nYour contact person\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnnouncement number 15mz3v online since 24.12.2026",
-        "de": "- Beschäftigungsmöglichkeiten\n- Freimaurer/ne CFC Building (M/W/D)\nZeitarbeit\nMason/ne CFC Building (M/W/D)\nJetzt bewerben\nBeschreibung des Unternehmens\nleteam sa ist ein führendes Zeitarbeitsunternehmen mit 28 Agenturen und einer Präsenz von mehr als 39 Jahren auf dem Markt. Unsere Kompetenzbereiche umfassen Bauen, Handwerk, Industrie und Technologie.\nUnsere Agentur sucht ein Mason Profil CFC Gebäude für einen Kunden in Yverdon-les-Bains.\nBeschreibung der Post\n- Sie sind für die Vorbereitung der Baustelle verantwortlich, die die Planung des Raumes und die Vorbereitung der für die Arbeit erforderlichen Materialien umfasst.\n- Ihre Mission wird es sein, Strukturen durch Herstellung, Montage und Wartung der Werke zu bauen. Dies umfasst die Verwendung von Metall und traditionellen Formen sowie die Verlegung von Ziegeln.\n- Sie werden in die Endbearbeitung einbezogen, die Fähigkeit, Pläne zu lesen und unabhängig zu arbeiten, ist für diese Position unerlässlich.\nWir warten\n- Sie haben einen CFC im Mauerwerk\n- Sie verfügen über umfangreiche Erfahrung auf diesem Gebiet sowie über gute Kenntnisse moderner Bautechniken.\n- Sie sind in der Lage, als Team zu arbeiten, während Sie autonom sind, und haben einen scharfen Sinn für Details. Pünktlichkeit und Aktualität sind auch wesentliche Qualitäten, die wir suchen.\n- Ausbildungsarbeit Höhe eines Assets\n- Autonomie auf der Post\nWir bieten\n- Wir bieten eine langfristige Mission mit einem wettbewerbsfähigen Gehalt\n- Sie haben Zugang zu einem engagierten Berater, der Ihnen zur Verfügung steht, um Ihre Datei zu verfolgen\n- Wir glauben an die Bedeutung der beruflichen Entwicklung und Sie haben die Möglichkeit, eine Ausbildung zu absolvieren, um Ihre Fähigkeiten und Ihr Fachwissen in diesem Bereich zu verbessern.\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nIhre Kontaktperson\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnkündigungsnummer 15mz3v online seit 24.12.2026",
-        "fr": "- Offres d'emplois\n- Maçon/ne CFC Bâtiment (H/F/D)\nEmploi temporaire\nMaçon/ne CFC Bâtiment (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 39 ans sur le marché. Nos domaines de compétences incluent le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche un profil maçon/maçonne CFC bâtiment pour un client à Yverdon-les-Bains.\nDescription du poste\n- Vous serez chargé de préparer le chantier, ce qui inclut l'aménagement de l'espace et la préparation des matériaux nécessaires aux travaux.\n- Vous aurez pour mission de construire des structures en fabriquant, assemblant et maintenant les ouvrages. Cela comprend l'utilisation de coffrages métalliques et traditionnels, ainsi que la pose de briques.\n- Vous serez impliqué dans les finitions, la capacité à lire des plans et à travailler de manière autonome est essentielle pour ce poste.\nNous attendons\n- Vous êtes titulaire d'un CFC en maçonnerie\n- Vous disposez d'une expérience significative dans le domaine, ainsi qu'une bonne connaissance des techniques de construction modernes.\n- Vous êtes capable de travailler en équipe tout en étant autonome, et avoir un sens aigu du détail. La ponctualité et le respect des délais sont également des qualités essentielles que nous recherchons.\n- Formation travaux hauteur un atout\n- Autonomie sur le poste\nNous offrons\n- Nous proposons une mission de longue durée avec un salaire compétitif\n- Vous aurez accès à un conseiller dédié qui sera à votre écoute pour le suivi de votre dossier\n- Nous croyons en l'importance du développement professionnel et vous aurez l'opportunité de suivre des formations pour améliorer vos compétences et votre expertise dans le domaine\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce 15mz3v en ligne depuis 24.12.2026"
-      },
-      "location": "Yverdon-les-Bains",
-      "canton": "VD",
-      "url": "https://team.jobs/fr/offres-demplois/maschinist/macon-ne-cfc-batiment-(h-f-d)/GxKpr2HVXPnuuBEwd1Mdm",
-      "source": "le team sa Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:20:15.085Z",
-      "addressLocality": "Yverdon-les-Bains",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://team.jobs/fr/offres-demplois/maschinist/macon-ne-cfc-batiment-(h-f-d)/GxKpr2HVXPnuuBEwd1Mdm",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
-      ],
-      "previousSlugsByLocale": {
-        "en": [
-          "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
-        ],
-        "de": [
-          "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
-        ]
-      },
-      "firstSeenAt": "2026-12-24T09:57:15.041Z",
-      "category": "engineering",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1400",
-      "streetAddress": "Yverdon-les-Bains",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:20:15.085Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "le-team-d97be7d37731",
-      "slug": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3",
-      "slugByLocale": {
-        "it": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3",
-        "en": "mason-a-building-m-f-d-le-team-sa-yverdon-les-bains-d97be7d3",
-        "de": "mason-a-building-m-w-d-le-team-sa-yverdon-les-bains-d97be7d3",
-        "fr": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
-      },
-      "slugDisambiguator": "d97be7d3",
-      "company": "le team sa",
-      "companyKey": "le-team",
-      "companyDomain": "team.jobs",
-      "title": "Maçon/ne A Bâtiment (H/F/D)",
-      "titleByLocale": {
-        "it": "Maçon/ne A Bâtiment (f/m/d)",
-        "en": "Mason A Building (M/F/D)",
-        "de": "Mason A Building (M/W/D)",
-        "fr": "Maçon/ne A Bâtiment (H/F/D)"
-      },
-      "description": "- Offres d'emplois\n- Maçon/ne A Bâtiment (H/F/D)\nEmploi temporaire\nMaçon/ne A Bâtiment (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 38 ans sur le marché. Nos domaines de compétences sont le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche constamment des profils de maçons/maçonnes spécialisés/ées dans le bâtiment pour plusieurs de nos clients dans la région d'Yverdon.\nDescription du poste\n- Réaliser des travaux de maçonnerie générale en bâtiment\n- Lecture et interprétation des plans\n- Montage de murs (parpaings, briques, pierres)\n- Réalisation de fondations, dalles et chapes\n- Coffrage et coulage de béton\n- Finitions et contrôle de la qualité des ouvrages\n- Encadrement ponctuel des aides ou maçons B\nNous attendons\n- Expérience confirmée en maçonnerie bâtiment\n- Maîtrise des techniques traditionnelles\n- Autonomie, précision et sens de l’organisation\n- Respect des règles de sécurité\n- Esprit d’équipe\n- Permis B apprécié\n- Formation travaux hauteur\n- Autonomie sur le poste\nNous offrons\n- Salaire attractif\n- Un conseiller à l'écoute dans le suivi de votre dossier\n- Une mission de longue durée\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce rfa4e9 en ligne depuis 24.12.2026",
-      "descriptionByLocale": {
-        "it": "- Possibilità di lavoro\n- Mason A Building (M/F/D)\nOccupazione temporanea\nMason A Building (M/F/D)\nApplicare ora\nDescrizione della Società\nleteam sa è una società di lavoro temporanea leader con 28 agenzie e una presenza di oltre 38 anni sul mercato. Le nostre competenze sono la costruzione, l'artigianato, l'industria e la tecnologia.\nLa nostra agenzia è costantemente alla ricerca di profili di muratori specializzati nella costruzione di molti dei nostri clienti nella regione di Yverdon.\nDescrizione del post\n- Lavori di muratura generale nella costruzione\n- Leggere e interpretare i piani\n- Montaggio di pareti (pavimenti, mattoni, pietre)\n- Creazione di fondazioni, lastre e chapes\n- Formatura e colata di cemento\n- Finitura e controllo qualità delle opere\n- Controllo ad hoc degli aiuti o dei massoni B\nStiamo aspettando\n- Esperienza confermata nella muratura della costruzione\n- Mastery delle tecniche tradizionali\n- Autonomia, precisione e senso organizzativo\n- Rispetto delle regole di sicurezza\n- Spirito di squadra\n- Licenza B apprezzata\n- Altezza del lavoro di formazione\n- Autonomia sul post\nOffriamo\n- Retribuzioni interessanti\n- Un consulente di ascolto nel seguire il file\n- Una missione a lungo termine\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nLa persona di contatto\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nNumero di annuncio rfa4e9 online dal 24.12.2026",
-        "en": "- Job opportunities\n- Mason A Building (M/F/D)\nTemporary employment\nMason A Building (M/F/D)\nApply Now\nCompany description\nleteam sa is a leading temporary work company with 28 agencies and a presence of more than 38 years on the market. Our areas of expertise are construction, crafts, industry and technology.\nOur agency is constantly looking for profiles of masons specialized in building for many of our clients in the Yverdon region.\nDescription of post\n- General masonry work in building\n- Reading and interpreting plans\n- Mounting of walls (parpaings, bricks, stones)\n- Creation of foundations, slabs and chapes\n- Forming and casting of concrete\n- Finishing and quality control of works\n- Ad hoc supervision of aids or masons B\nWe are waiting\n- Experience confirmed in building masonry\n- Mastery of traditional techniques\n- Autonomy, precision and organizational sense\n- Compliance with safety rules\n- Team spirit\n- License B appreciated\n- Training work height\n- Autonomy on the post\nWe offer\n- Attractive earnings\n- A listening advisor in following up your file\n- A long-term mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nYour contact person\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnnouncement number rfa4e9 online since 24.12.2026",
-        "de": "- Beschäftigungsmöglichkeiten\n- Mason A Building (M/W/D)\nZeitarbeit\nMason A Building (M/W/D)\nJetzt bewerben\nBeschreibung des Unternehmens\nleteam sa ist ein führendes Zeitarbeitsunternehmen mit 28 Agenturen und einer Präsenz von mehr als 38 Jahren auf dem Markt. Unsere Fachgebiete sind Bau, Handwerk, Industrie und Technologie.\nUnsere Agentur ist ständig auf der Suche nach Profilen von Maurern, die auf das Bauen für viele unserer Kunden in der Region Yverdon spezialisiert sind.\nBeschreibung der Post\n- Bauarbeiten für allgemeines Mauerwerk\n- Lesen und Dolmetschen von Plänen\n- Montage von Mauern (Ziegelsteine, Steine)\n- Gründung von Fundamenten, Platten und Kapellen\n- Formen und Gießen von Beton\n- Fertigstellung und Qualitätskontrolle der Arbeiten\n- Ad-hoc-Überwachung von Beihilfen oder Freimaurern B\nWir warten\n- Erfahrung im Bau von Mauerwerk bestätigt\n- Beherrschung traditioneller Techniken\n- Autonomie, Präzision und Organisationssinn\n- Einhaltung der Sicherheitsvorschriften\n- Teamgeist\n- Lizenz B geschätzt\n- Höhe der Trainingsarbeit\n- Autonomie auf der Post\nWir bieten\n- Attraktive Einnahmen\n- Ein Listening Advisor im Follow-up Ihrer Datei\n- Eine langfristige Mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nIhre Kontaktperson\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnkündigungsnummer rfa4e9 online seit 24.12.2026",
-        "fr": "- Offres d'emplois\n- Maçon/ne A Bâtiment (H/F/D)\nEmploi temporaire\nMaçon/ne A Bâtiment (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 38 ans sur le marché. Nos domaines de compétences sont le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche constamment des profils de maçons/maçonnes spécialisés/ées dans le bâtiment pour plusieurs de nos clients dans la région d'Yverdon.\nDescription du poste\n- Réaliser des travaux de maçonnerie générale en bâtiment\n- Lecture et interprétation des plans\n- Montage de murs (parpaings, briques, pierres)\n- Réalisation de fondations, dalles et chapes\n- Coffrage et coulage de béton\n- Finitions et contrôle de la qualité des ouvrages\n- Encadrement ponctuel des aides ou maçons B\nNous attendons\n- Expérience confirmée en maçonnerie bâtiment\n- Maîtrise des techniques traditionnelles\n- Autonomie, précision et sens de l’organisation\n- Respect des règles de sécurité\n- Esprit d’équipe\n- Permis B apprécié\n- Formation travaux hauteur\n- Autonomie sur le poste\nNous offrons\n- Salaire attractif\n- Un conseiller à l'écoute dans le suivi de votre dossier\n- Une mission de longue durée\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce rfa4e9 en ligne depuis 24.12.2026"
-      },
-      "location": "Yverdon-les-Bains",
-      "canton": "VD",
-      "url": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-a-batiment-(h-f-d)/DJWKoEHFH4aKrH0pnkjlQN",
-      "source": "le team sa Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:20:15.084Z",
-      "addressLocality": "Yverdon-les-Bains",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-a-batiment-(h-f-d)/DJWKoEHFH4aKrH0pnkjlQN",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
-      ],
-      "previousSlugsByLocale": {
-        "en": [
-          "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
-        ],
-        "de": [
-          "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
-        ]
-      },
-      "firstSeenAt": "2026-12-24T09:57:15.038Z",
-      "category": "engineering",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1400",
-      "streetAddress": "Yverdon-les-Bains",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:20:15.084Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "le-team-828346f40194",
-      "slug": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4",
-      "slugByLocale": {
-        "it": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4",
-        "en": "mason-b-civil-engineering-m-f-d-le-team-sa-yverdon-les-bains-828346f4",
-        "de": "mason-b-bauingenieurwesen-m-w-d-le-team-sa-yverdon-les-bains-828346f4",
-        "fr": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
-      },
-      "slugDisambiguator": "828346f4",
-      "company": "le team sa",
-      "companyKey": "le-team",
-      "companyDomain": "team.jobs",
-      "title": "Maçon/ne B Génie Civil (H/F/D)",
-      "titleByLocale": {
-        "it": "Maçon/ne B Génie Civil (f/m/d)",
-        "en": "Mason B Civil Engineering (M/F/D)",
-        "de": "Mason B Bauingenieurwesen (M/W/D)",
-        "fr": "Maçon/ne B Génie Civil (H/F/D)"
-      },
-      "description": "- Offres d'emplois\n- Maçon/ne B Génie Civil (H/F/D)\nEmploi temporaire\nMaçon/ne B Génie Civil (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 39 ans sur le marché. Nos domaines de compétences sont le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche plusieurs maçons/maçonnes pour plusieurs clients dans le région d'Yverdon.\nDescription du poste\n- Réaliser des travaux de maçonnerie en génie civil\n- Coffrage, ferraillage et coulage de béton\n- Montage d’ouvrages béton (fondations, murs, dalles)\n- Respect des plans et des consignes de sécurité\nNous attendons\n- Formation ou expérience en maçonnerie / génie civil\n- Autonomie et rigueur\n- Esprit d’équipe\n- Permis B\n- Formation travaux hauteur un atout\n- Autonomie sur le poste\nNous offrons\n- Salaire attractif\n- Un conseiller à votre écoute dans le suivi de votre dossier\n- Une longue mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce 39gyzs en ligne depuis 24.12.2026",
-      "descriptionByLocale": {
-        "it": "- Possibilità di lavoro\n- Mason B Ingegneria civile (M/F/D)\nOccupazione temporanea\nMason B Ingegneria civile (M/F/D)\nApplicare ora\nDescrizione della Società\nleteam sa è una società di lavoro temporanea leader con 28 agenzie e una presenza di oltre 39 anni sul mercato. Le nostre competenze sono la costruzione, l'artigianato, l'industria e la tecnologia.\nLa nostra agenzia è alla ricerca di diversi massoni per diversi clienti nella regione di Yverdon.\nDescrizione del post\n- Lavori di costruzione in ingegneria civile\n- Formatura, ringhiera e colata di cemento\n- Montaggio di strutture in cemento (fondazioni, pareti, lastre)\n- Compliance con piani e istruzioni di sicurezza\nStiamo aspettando\n- Formazione o esperienza in muratura / ingegneria civile\n- Autonomia e rigore\n- Spirito di squadra\n- Permesso B\n- Altezza del lavoro di formazione\n- Autonomia sul post\nOffriamo\n- Retribuzioni interessanti\n- Un consulente per voi nel seguire il vostro file\n- Una lunga missione\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nLa persona di contatto\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\n39gyz pubblicità dal 24.12.2026",
-        "en": "- Job opportunities\n- Mason B Civil Engineering (M/F/D)\nTemporary employment\nMason B Civil Engineering (M/F/D)\nApply Now\nCompany description\nleteam sa is a leading temporary work company with 28 agencies and a presence of more than 39 years on the market. Our areas of expertise are construction, crafts, industry and technology.\nOur agency is looking for several masons/masons for several clients in the Yverdon region.\nDescription of post\n- Construction work in civil engineering\n- Formwork, railing and concrete casting\n- Assembly of concrete structures (foundations, walls, slabs)\n- Compliance with safety plans and instructions\nWe are waiting\n- Training or experience in masonry / civil engineering\n- Autonomy and rigor\n- Team spirit\n- Permit B\n- Training work height an asset\n- Autonomy on the post\nWe offer\n- Attractive earnings\n- An advisor to you in following up your file\n- A long mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nYour contact person\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\n39gyzs advert since 24.12.2026",
-        "de": "- Beschäftigungsmöglichkeiten\n- Mason B Bauingenieurwesen (M/W/D)\nZeitarbeit\nMason B Bauingenieurwesen (M/W/D)\nJetzt bewerben\nBeschreibung des Unternehmens\nleteam sa ist ein führendes Zeitarbeitsunternehmen mit 28 Agenturen und einer Präsenz von mehr als 39 Jahren auf dem Markt. Unsere Fachgebiete sind Bau, Handwerk, Industrie und Technologie.\nUnsere Agentur sucht mehrere Maurer / Maurer für mehrere Kunden in der Region Yverdon.\nBeschreibung der Post\n- Bauarbeiten im Tiefbau\n- Schaltung, Geländer und Betonguss\n- Montage von Betonkonstruktionen (Grundlagen, Wände, Platten)\n- Einhaltung von Sicherheitsplänen und -anweisungen\nWir warten\n- Ausbildung oder Erfahrung im Mauerwerk/Bauingenieurwesen\n- Autonomie und Strenge\n- Teamgeist\n- Genehmigung B\n- Ausbildungsarbeit Höhe eines Assets\n- Autonomie auf der Post\nWir bieten\n- Attraktive Einnahmen\n- Ein Berater für Sie bei der Nachverfolgung Ihrer Datei\n- Eine lange Mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nIhre Kontaktperson\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\n39gyz-Werbung seit 24.12.2026",
-        "fr": "- Offres d'emplois\n- Maçon/ne B Génie Civil (H/F/D)\nEmploi temporaire\nMaçon/ne B Génie Civil (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 39 ans sur le marché. Nos domaines de compétences sont le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche plusieurs maçons/maçonnes pour plusieurs clients dans le région d'Yverdon.\nDescription du poste\n- Réaliser des travaux de maçonnerie en génie civil\n- Coffrage, ferraillage et coulage de béton\n- Montage d’ouvrages béton (fondations, murs, dalles)\n- Respect des plans et des consignes de sécurité\nNous attendons\n- Formation ou expérience en maçonnerie / génie civil\n- Autonomie et rigueur\n- Esprit d’équipe\n- Permis B\n- Formation travaux hauteur un atout\n- Autonomie sur le poste\nNous offrons\n- Salaire attractif\n- Un conseiller à votre écoute dans le suivi de votre dossier\n- Une longue mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce 39gyzs en ligne depuis 24.12.2026"
-      },
-      "location": "Yverdon-les-Bains",
-      "canton": "VD",
-      "url": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-b-genie-civil-(h-f-d)/Hiq4tvFPztHhCmfvHdOOHf",
-      "source": "le team sa Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:20:15.084Z",
-      "addressLocality": "Yverdon-les-Bains",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-b-genie-civil-(h-f-d)/Hiq4tvFPztHhCmfvHdOOHf",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
-      ],
-      "previousSlugsByLocale": {
-        "en": [
-          "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
-        ],
-        "de": [
-          "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
-        ]
-      },
-      "firstSeenAt": "2026-12-24T09:57:15.039Z",
-      "category": "engineering",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1400",
-      "streetAddress": "Yverdon-les-Bains",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:20:15.084Z",
+      "validThrough": "2027-01-23T21:19:08.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -528,7 +285,7 @@
       "url": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-b-batiment-(h-f-d)/EbU4P5ALvqyyU184Lq49zH",
       "source": "le team sa Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:20:15.084Z",
+      "crawledAt": "2026-12-24T21:19:08.743Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -545,9 +302,6 @@
       "applyUrl": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-b-batiment-(h-f-d)/EbU4P5ALvqyyU184Lq49zH",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce"
-      ],
       "previousSlugsByLocale": {
         "en": [
           "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce"
@@ -556,6 +310,9 @@
           "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce"
         ]
       },
+      "previousSlugs": [
+        "macon-ne-b-batiment-h-f-d-yverdon-les-bains-le-team-sa-fb27e3ce"
+      ],
       "firstSeenAt": "2026-12-24T09:57:15.040Z",
       "category": "engineering",
       "salaryMin": 69000,
@@ -574,7 +331,250 @@
       "postalCode": "1400",
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:20:15.084Z",
+      "validThrough": "2027-03-24T21:19:08.743Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "le-team-8a63f36d10bb",
+      "slug": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d",
+      "slugByLocale": {
+        "it": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d",
+        "en": "mason-ne-cfc-building-m-f-d-le-team-sa-yverdon-les-bains-8a63f36d",
+        "de": "freimaurer-ne-cfc-building-m-w-d-le-team-sa-yverdon-les-bains-8a63f36d",
+        "fr": "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
+      },
+      "slugDisambiguator": "8a63f36d",
+      "company": "le team sa",
+      "companyKey": "le-team",
+      "companyDomain": "team.jobs",
+      "title": "Maçon/ne CFC Bâtiment (H/F/D)",
+      "titleByLocale": {
+        "it": "Maçon/ne CFC Bâtiment (f/m/d)",
+        "en": "Mason/ne CFC Building (M/F/D)",
+        "de": "Freimaurer/ne CFC Building (M/W/D)",
+        "fr": "Maçon/ne CFC Bâtiment (H/F/D)"
+      },
+      "description": "- Offres d'emplois\n- Maçon/ne CFC Bâtiment (H/F/D)\nEmploi temporaire\nMaçon/ne CFC Bâtiment (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 39 ans sur le marché. Nos domaines de compétences incluent le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche un profil maçon/maçonne CFC bâtiment pour un client à Yverdon-les-Bains.\nDescription du poste\n- Vous serez chargé de préparer le chantier, ce qui inclut l'aménagement de l'espace et la préparation des matériaux nécessaires aux travaux.\n- Vous aurez pour mission de construire des structures en fabriquant, assemblant et maintenant les ouvrages. Cela comprend l'utilisation de coffrages métalliques et traditionnels, ainsi que la pose de briques.\n- Vous serez impliqué dans les finitions, la capacité à lire des plans et à travailler de manière autonome est essentielle pour ce poste.\nNous attendons\n- Vous êtes titulaire d'un CFC en maçonnerie\n- Vous disposez d'une expérience significative dans le domaine, ainsi qu'une bonne connaissance des techniques de construction modernes.\n- Vous êtes capable de travailler en équipe tout en étant autonome, et avoir un sens aigu du détail. La ponctualité et le respect des délais sont également des qualités essentielles que nous recherchons.\n- Formation travaux hauteur un atout\n- Autonomie sur le poste\nNous offrons\n- Nous proposons une mission de longue durée avec un salaire compétitif\n- Vous aurez accès à un conseiller dédié qui sera à votre écoute pour le suivi de votre dossier\n- Nous croyons en l'importance du développement professionnel et vous aurez l'opportunité de suivre des formations pour améliorer vos compétences et votre expertise dans le domaine\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce 15mz3v en ligne depuis 24.12.2026",
+      "descriptionByLocale": {
+        "it": "- Possibilità di lavoro\n- Mason/ne CFC Building (M/F/D)\nOccupazione temporanea\nMason/ne CFC Building (M/F/D)\nApplicare ora\nDescrizione della Società\nleteam sa è una società di lavoro temporanea leader con 28 agenzie e una presenza di oltre 39 anni sul mercato. Le nostre aree di abilità includono costruzione, artigianato, industria e tecnologia.\nLa nostra agenzia sta cercando un edificio CFC profilo Mason per un cliente a Yverdon-les-Bains.\nDescrizione del post\n- Sarete responsabili per la preparazione del cantiere, che comprende la pianificazione dello spazio e la preparazione dei materiali necessari per il lavoro.\n- La vostra missione sarà quella di costruire strutture mediante la produzione, l'assemblaggio e il mantenimento delle opere. Questo include l'uso di metallo e forme tradizionali, così come la posa di mattoni.\n- Sarete coinvolti nella finitura, la capacità di leggere piani e lavorare in modo indipendente è essenziale per questa posizione.\nStiamo aspettando\n- Hai un CFC in muratura\n- Avete esperienza significativa nel campo, così come una buona conoscenza delle tecniche di costruzione moderne.\n- Siete in grado di lavorare come squadra mentre siete autonomi, e hanno un forte senso di dettaglio. La puntualità e la tempestività sono anche qualità essenziali che cerchiamo.\n- Altezza del lavoro di formazione\n- Autonomia sul post\nOffriamo\n- Offriamo una missione a lungo termine con uno stipendio competitivo\n- Avrete accesso a un consulente dedicato che sarà a vostra disposizione per monitorare il vostro file\n- Crediamo nell'importanza dello sviluppo professionale e avrai l'opportunità di prendere formazione per migliorare le tue competenze e competenze nel campo\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nLa persona di contatto\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnnuncio numero 15mz3v online dal 24.12.2026",
+        "en": "- Job opportunities\n- Mason/ne CFC Building (M/F/D)\nTemporary employment\nMason/ne CFC Building (M/F/D)\nApply Now\nCompany description\nleteam sa is a leading temporary work company with 28 agencies and a presence of more than 39 years on the market. Our skill areas include building, crafts, industry and technology.\nOur agency is looking for a Mason profile CFC building for a customer in Yverdon-les-Bains.\nDescription of post\n- You will be responsible for preparing the construction site, which includes the planning of the space and the preparation of the materials necessary for the work.\n- Your mission will be to build structures by manufacturing, assembling and maintaining the works. This includes the use of metal and traditional forms, as well as the laying of bricks.\n- You will be involved in finishing, the ability to read plans and work independently is essential for this position.\nWe are waiting\n- You have a CFC in masonry\n- You have significant experience in the field, as well as a good knowledge of modern construction techniques.\n- You are able to work as a team while being autonomous, and have a keen sense of detail. Punctuality and timeliness are also essential qualities we seek.\n- Training work height an asset\n- Autonomy on the post\nWe offer\n- We offer a long-term mission with a competitive salary\n- You will have access to a dedicated advisor who will be at your disposal to track your file\n- We believe in the importance of professional development and you will have the opportunity to take training to improve your skills and expertise in the field\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nYour contact person\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnnouncement number 15mz3v online since 24.12.2026",
+        "de": "- Beschäftigungsmöglichkeiten\n- Freimaurer/ne CFC Building (M/W/D)\nZeitarbeit\nMason/ne CFC Building (M/W/D)\nJetzt bewerben\nBeschreibung des Unternehmens\nleteam sa ist ein führendes Zeitarbeitsunternehmen mit 28 Agenturen und einer Präsenz von mehr als 39 Jahren auf dem Markt. Unsere Kompetenzbereiche umfassen Bauen, Handwerk, Industrie und Technologie.\nUnsere Agentur sucht ein Mason Profil CFC Gebäude für einen Kunden in Yverdon-les-Bains.\nBeschreibung der Post\n- Sie sind für die Vorbereitung der Baustelle verantwortlich, die die Planung des Raumes und die Vorbereitung der für die Arbeit erforderlichen Materialien umfasst.\n- Ihre Mission wird es sein, Strukturen durch Herstellung, Montage und Wartung der Werke zu bauen. Dies umfasst die Verwendung von Metall und traditionellen Formen sowie die Verlegung von Ziegeln.\n- Sie werden in die Endbearbeitung einbezogen, die Fähigkeit, Pläne zu lesen und unabhängig zu arbeiten, ist für diese Position unerlässlich.\nWir warten\n- Sie haben einen CFC im Mauerwerk\n- Sie verfügen über umfangreiche Erfahrung auf diesem Gebiet sowie über gute Kenntnisse moderner Bautechniken.\n- Sie sind in der Lage, als Team zu arbeiten, während Sie autonom sind, und haben einen scharfen Sinn für Details. Pünktlichkeit und Aktualität sind auch wesentliche Qualitäten, die wir suchen.\n- Ausbildungsarbeit Höhe eines Assets\n- Autonomie auf der Post\nWir bieten\n- Wir bieten eine langfristige Mission mit einem wettbewerbsfähigen Gehalt\n- Sie haben Zugang zu einem engagierten Berater, der Ihnen zur Verfügung steht, um Ihre Datei zu verfolgen\n- Wir glauben an die Bedeutung der beruflichen Entwicklung und Sie haben die Möglichkeit, eine Ausbildung zu absolvieren, um Ihre Fähigkeiten und Ihr Fachwissen in diesem Bereich zu verbessern.\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nIhre Kontaktperson\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnkündigungsnummer 15mz3v online seit 24.12.2026",
+        "fr": "- Offres d'emplois\n- Maçon/ne CFC Bâtiment (H/F/D)\nEmploi temporaire\nMaçon/ne CFC Bâtiment (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 39 ans sur le marché. Nos domaines de compétences incluent le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche un profil maçon/maçonne CFC bâtiment pour un client à Yverdon-les-Bains.\nDescription du poste\n- Vous serez chargé de préparer le chantier, ce qui inclut l'aménagement de l'espace et la préparation des matériaux nécessaires aux travaux.\n- Vous aurez pour mission de construire des structures en fabriquant, assemblant et maintenant les ouvrages. Cela comprend l'utilisation de coffrages métalliques et traditionnels, ainsi que la pose de briques.\n- Vous serez impliqué dans les finitions, la capacité à lire des plans et à travailler de manière autonome est essentielle pour ce poste.\nNous attendons\n- Vous êtes titulaire d'un CFC en maçonnerie\n- Vous disposez d'une expérience significative dans le domaine, ainsi qu'une bonne connaissance des techniques de construction modernes.\n- Vous êtes capable de travailler en équipe tout en étant autonome, et avoir un sens aigu du détail. La ponctualité et le respect des délais sont également des qualités essentielles que nous recherchons.\n- Formation travaux hauteur un atout\n- Autonomie sur le poste\nNous offrons\n- Nous proposons une mission de longue durée avec un salaire compétitif\n- Vous aurez accès à un conseiller dédié qui sera à votre écoute pour le suivi de votre dossier\n- Nous croyons en l'importance du développement professionnel et vous aurez l'opportunité de suivre des formations pour améliorer vos compétences et votre expertise dans le domaine\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce 15mz3v en ligne depuis 24.12.2026"
+      },
+      "location": "Yverdon-les-Bains",
+      "canton": "VD",
+      "url": "https://team.jobs/fr/offres-demplois/maschinist/macon-ne-cfc-batiment-(h-f-d)/GxKpr2HVXPnuuBEwd1Mdm",
+      "source": "le team sa Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T21:19:08.743Z",
+      "addressLocality": "Yverdon-les-Bains",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "employmentType": "OTHER",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://team.jobs/fr/offres-demplois/maschinist/macon-ne-cfc-batiment-(h-f-d)/GxKpr2HVXPnuuBEwd1Mdm",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "en": [
+          "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
+        ],
+        "de": [
+          "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
+        ]
+      },
+      "previousSlugs": [
+        "macon-ne-cfc-batiment-h-f-d-yverdon-les-bains-le-team-sa-8a63f36d"
+      ],
+      "firstSeenAt": "2026-12-24T09:57:15.041Z",
+      "category": "engineering",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1400",
+      "streetAddress": "Yverdon-les-Bains",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T21:19:08.743Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "le-team-d97be7d37731",
+      "slug": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3",
+      "slugByLocale": {
+        "it": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3",
+        "en": "mason-a-building-m-f-d-le-team-sa-yverdon-les-bains-d97be7d3",
+        "de": "mason-a-building-m-w-d-le-team-sa-yverdon-les-bains-d97be7d3",
+        "fr": "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
+      },
+      "slugDisambiguator": "d97be7d3",
+      "company": "le team sa",
+      "companyKey": "le-team",
+      "companyDomain": "team.jobs",
+      "title": "Maçon/ne A Bâtiment (H/F/D)",
+      "titleByLocale": {
+        "it": "Maçon/ne A Bâtiment (f/m/d)",
+        "en": "Mason A Building (M/F/D)",
+        "de": "Mason A Building (M/W/D)",
+        "fr": "Maçon/ne A Bâtiment (H/F/D)"
+      },
+      "description": "- Offres d'emplois\n- Maçon/ne A Bâtiment (H/F/D)\nEmploi temporaire\nMaçon/ne A Bâtiment (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 38 ans sur le marché. Nos domaines de compétences sont le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche constamment des profils de maçons/maçonnes spécialisés/ées dans le bâtiment pour plusieurs de nos clients dans la région d'Yverdon.\nDescription du poste\n- Réaliser des travaux de maçonnerie générale en bâtiment\n- Lecture et interprétation des plans\n- Montage de murs (parpaings, briques, pierres)\n- Réalisation de fondations, dalles et chapes\n- Coffrage et coulage de béton\n- Finitions et contrôle de la qualité des ouvrages\n- Encadrement ponctuel des aides ou maçons B\nNous attendons\n- Expérience confirmée en maçonnerie bâtiment\n- Maîtrise des techniques traditionnelles\n- Autonomie, précision et sens de l’organisation\n- Respect des règles de sécurité\n- Esprit d’équipe\n- Permis B apprécié\n- Formation travaux hauteur\n- Autonomie sur le poste\nNous offrons\n- Salaire attractif\n- Un conseiller à l'écoute dans le suivi de votre dossier\n- Une mission de longue durée\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce rfa4e9 en ligne depuis 24.12.2026",
+      "descriptionByLocale": {
+        "it": "- Possibilità di lavoro\n- Mason A Building (M/F/D)\nOccupazione temporanea\nMason A Building (M/F/D)\nApplicare ora\nDescrizione della Società\nleteam sa è una società di lavoro temporanea leader con 28 agenzie e una presenza di oltre 38 anni sul mercato. Le nostre competenze sono la costruzione, l'artigianato, l'industria e la tecnologia.\nLa nostra agenzia è costantemente alla ricerca di profili di muratori specializzati nella costruzione di molti dei nostri clienti nella regione di Yverdon.\nDescrizione del post\n- Lavori di muratura generale nella costruzione\n- Leggere e interpretare i piani\n- Montaggio di pareti (pavimenti, mattoni, pietre)\n- Creazione di fondazioni, lastre e chapes\n- Formatura e colata di cemento\n- Finitura e controllo qualità delle opere\n- Controllo ad hoc degli aiuti o dei massoni B\nStiamo aspettando\n- Esperienza confermata nella muratura della costruzione\n- Mastery delle tecniche tradizionali\n- Autonomia, precisione e senso organizzativo\n- Rispetto delle regole di sicurezza\n- Spirito di squadra\n- Licenza B apprezzata\n- Altezza del lavoro di formazione\n- Autonomia sul post\nOffriamo\n- Retribuzioni interessanti\n- Un consulente di ascolto nel seguire il file\n- Una missione a lungo termine\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nLa persona di contatto\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nNumero di annuncio rfa4e9 online dal 24.12.2026",
+        "en": "- Job opportunities\n- Mason A Building (M/F/D)\nTemporary employment\nMason A Building (M/F/D)\nApply Now\nCompany description\nleteam sa is a leading temporary work company with 28 agencies and a presence of more than 38 years on the market. Our areas of expertise are construction, crafts, industry and technology.\nOur agency is constantly looking for profiles of masons specialized in building for many of our clients in the Yverdon region.\nDescription of post\n- General masonry work in building\n- Reading and interpreting plans\n- Mounting of walls (parpaings, bricks, stones)\n- Creation of foundations, slabs and chapes\n- Forming and casting of concrete\n- Finishing and quality control of works\n- Ad hoc supervision of aids or masons B\nWe are waiting\n- Experience confirmed in building masonry\n- Mastery of traditional techniques\n- Autonomy, precision and organizational sense\n- Compliance with safety rules\n- Team spirit\n- License B appreciated\n- Training work height\n- Autonomy on the post\nWe offer\n- Attractive earnings\n- A listening advisor in following up your file\n- A long-term mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nYour contact person\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnnouncement number rfa4e9 online since 24.12.2026",
+        "de": "- Beschäftigungsmöglichkeiten\n- Mason A Building (M/W/D)\nZeitarbeit\nMason A Building (M/W/D)\nJetzt bewerben\nBeschreibung des Unternehmens\nleteam sa ist ein führendes Zeitarbeitsunternehmen mit 28 Agenturen und einer Präsenz von mehr als 38 Jahren auf dem Markt. Unsere Fachgebiete sind Bau, Handwerk, Industrie und Technologie.\nUnsere Agentur ist ständig auf der Suche nach Profilen von Maurern, die auf das Bauen für viele unserer Kunden in der Region Yverdon spezialisiert sind.\nBeschreibung der Post\n- Bauarbeiten für allgemeines Mauerwerk\n- Lesen und Dolmetschen von Plänen\n- Montage von Mauern (Ziegelsteine, Steine)\n- Gründung von Fundamenten, Platten und Kapellen\n- Formen und Gießen von Beton\n- Fertigstellung und Qualitätskontrolle der Arbeiten\n- Ad-hoc-Überwachung von Beihilfen oder Freimaurern B\nWir warten\n- Erfahrung im Bau von Mauerwerk bestätigt\n- Beherrschung traditioneller Techniken\n- Autonomie, Präzision und Organisationssinn\n- Einhaltung der Sicherheitsvorschriften\n- Teamgeist\n- Lizenz B geschätzt\n- Höhe der Trainingsarbeit\n- Autonomie auf der Post\nWir bieten\n- Attraktive Einnahmen\n- Ein Listening Advisor im Follow-up Ihrer Datei\n- Eine langfristige Mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nIhre Kontaktperson\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nAnkündigungsnummer rfa4e9 online seit 24.12.2026",
+        "fr": "- Offres d'emplois\n- Maçon/ne A Bâtiment (H/F/D)\nEmploi temporaire\nMaçon/ne A Bâtiment (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 38 ans sur le marché. Nos domaines de compétences sont le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche constamment des profils de maçons/maçonnes spécialisés/ées dans le bâtiment pour plusieurs de nos clients dans la région d'Yverdon.\nDescription du poste\n- Réaliser des travaux de maçonnerie générale en bâtiment\n- Lecture et interprétation des plans\n- Montage de murs (parpaings, briques, pierres)\n- Réalisation de fondations, dalles et chapes\n- Coffrage et coulage de béton\n- Finitions et contrôle de la qualité des ouvrages\n- Encadrement ponctuel des aides ou maçons B\nNous attendons\n- Expérience confirmée en maçonnerie bâtiment\n- Maîtrise des techniques traditionnelles\n- Autonomie, précision et sens de l’organisation\n- Respect des règles de sécurité\n- Esprit d’équipe\n- Permis B apprécié\n- Formation travaux hauteur\n- Autonomie sur le poste\nNous offrons\n- Salaire attractif\n- Un conseiller à l'écoute dans le suivi de votre dossier\n- Une mission de longue durée\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce rfa4e9 en ligne depuis 24.12.2026"
+      },
+      "location": "Yverdon-les-Bains",
+      "canton": "VD",
+      "url": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-a-batiment-(h-f-d)/DJWKoEHFH4aKrH0pnkjlQN",
+      "source": "le team sa Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T21:19:08.742Z",
+      "addressLocality": "Yverdon-les-Bains",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "employmentType": "OTHER",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-a-batiment-(h-f-d)/DJWKoEHFH4aKrH0pnkjlQN",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "en": [
+          "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
+        ],
+        "de": [
+          "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
+        ]
+      },
+      "previousSlugs": [
+        "macon-ne-a-batiment-h-f-d-yverdon-les-bains-le-team-sa-d97be7d3"
+      ],
+      "firstSeenAt": "2026-12-24T09:57:15.038Z",
+      "category": "engineering",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1400",
+      "streetAddress": "Yverdon-les-Bains",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T21:19:08.742Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "le-team-828346f40194",
+      "slug": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4",
+      "slugByLocale": {
+        "it": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4",
+        "en": "mason-b-civil-engineering-m-f-d-le-team-sa-yverdon-les-bains-828346f4",
+        "de": "mason-b-bauingenieurwesen-m-w-d-le-team-sa-yverdon-les-bains-828346f4",
+        "fr": "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
+      },
+      "slugDisambiguator": "828346f4",
+      "company": "le team sa",
+      "companyKey": "le-team",
+      "companyDomain": "team.jobs",
+      "title": "Maçon/ne B Génie Civil (H/F/D)",
+      "titleByLocale": {
+        "it": "Maçon/ne B Génie Civil (f/m/d)",
+        "en": "Mason B Civil Engineering (M/F/D)",
+        "de": "Mason B Bauingenieurwesen (M/W/D)",
+        "fr": "Maçon/ne B Génie Civil (H/F/D)"
+      },
+      "description": "- Offres d'emplois\n- Maçon/ne B Génie Civil (H/F/D)\nEmploi temporaire\nMaçon/ne B Génie Civil (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 39 ans sur le marché. Nos domaines de compétences sont le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche plusieurs maçons/maçonnes pour plusieurs clients dans le région d'Yverdon.\nDescription du poste\n- Réaliser des travaux de maçonnerie en génie civil\n- Coffrage, ferraillage et coulage de béton\n- Montage d’ouvrages béton (fondations, murs, dalles)\n- Respect des plans et des consignes de sécurité\nNous attendons\n- Formation ou expérience en maçonnerie / génie civil\n- Autonomie et rigueur\n- Esprit d’équipe\n- Permis B\n- Formation travaux hauteur un atout\n- Autonomie sur le poste\nNous offrons\n- Salaire attractif\n- Un conseiller à votre écoute dans le suivi de votre dossier\n- Une longue mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce 39gyzs en ligne depuis 24.12.2026",
+      "descriptionByLocale": {
+        "it": "- Possibilità di lavoro\n- Mason B Ingegneria civile (M/F/D)\nOccupazione temporanea\nMason B Ingegneria civile (M/F/D)\nApplicare ora\nDescrizione della Società\nleteam sa è una società di lavoro temporanea leader con 28 agenzie e una presenza di oltre 39 anni sul mercato. Le nostre competenze sono la costruzione, l'artigianato, l'industria e la tecnologia.\nLa nostra agenzia è alla ricerca di diversi massoni per diversi clienti nella regione di Yverdon.\nDescrizione del post\n- Lavori di costruzione in ingegneria civile\n- Formatura, ringhiera e colata di cemento\n- Montaggio di strutture in cemento (fondazioni, pareti, lastre)\n- Compliance con piani e istruzioni di sicurezza\nStiamo aspettando\n- Formazione o esperienza in muratura / ingegneria civile\n- Autonomia e rigore\n- Spirito di squadra\n- Permesso B\n- Altezza del lavoro di formazione\n- Autonomia sul post\nOffriamo\n- Retribuzioni interessanti\n- Un consulente per voi nel seguire il vostro file\n- Una lunga missione\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nLa persona di contatto\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\n39gyz pubblicità dal 24.12.2026",
+        "en": "- Job opportunities\n- Mason B Civil Engineering (M/F/D)\nTemporary employment\nMason B Civil Engineering (M/F/D)\nApply Now\nCompany description\nleteam sa is a leading temporary work company with 28 agencies and a presence of more than 39 years on the market. Our areas of expertise are construction, crafts, industry and technology.\nOur agency is looking for several masons/masons for several clients in the Yverdon region.\nDescription of post\n- Construction work in civil engineering\n- Formwork, railing and concrete casting\n- Assembly of concrete structures (foundations, walls, slabs)\n- Compliance with safety plans and instructions\nWe are waiting\n- Training or experience in masonry / civil engineering\n- Autonomy and rigor\n- Team spirit\n- Permit B\n- Training work height an asset\n- Autonomy on the post\nWe offer\n- Attractive earnings\n- An advisor to you in following up your file\n- A long mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nYour contact person\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\n39gyzs advert since 24.12.2026",
+        "de": "- Beschäftigungsmöglichkeiten\n- Mason B Bauingenieurwesen (M/W/D)\nZeitarbeit\nMason B Bauingenieurwesen (M/W/D)\nJetzt bewerben\nBeschreibung des Unternehmens\nleteam sa ist ein führendes Zeitarbeitsunternehmen mit 28 Agenturen und einer Präsenz von mehr als 39 Jahren auf dem Markt. Unsere Fachgebiete sind Bau, Handwerk, Industrie und Technologie.\nUnsere Agentur sucht mehrere Maurer / Maurer für mehrere Kunden in der Region Yverdon.\nBeschreibung der Post\n- Bauarbeiten im Tiefbau\n- Schaltung, Geländer und Betonguss\n- Montage von Betonkonstruktionen (Grundlagen, Wände, Platten)\n- Einhaltung von Sicherheitsplänen und -anweisungen\nWir warten\n- Ausbildung oder Erfahrung im Mauerwerk/Bauingenieurwesen\n- Autonomie und Strenge\n- Teamgeist\n- Genehmigung B\n- Ausbildungsarbeit Höhe eines Assets\n- Autonomie auf der Post\nWir bieten\n- Attraktive Einnahmen\n- Ein Berater für Sie bei der Nachverfolgung Ihrer Datei\n- Eine lange Mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nIhre Kontaktperson\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\n39gyz-Werbung seit 24.12.2026",
+        "fr": "- Offres d'emplois\n- Maçon/ne B Génie Civil (H/F/D)\nEmploi temporaire\nMaçon/ne B Génie Civil (H/F/D)\nPostuler maintenant\nDescription de l'entreprise\nleteam sa est une entreprise de travail temporaire de premier plan avec 28 agences et une présence de plus de 39 ans sur le marché. Nos domaines de compétences sont le bâtiment, l'artisanat, l'industrie et la technologie.\nNotre agence recherche plusieurs maçons/maçonnes pour plusieurs clients dans le région d'Yverdon.\nDescription du poste\n- Réaliser des travaux de maçonnerie en génie civil\n- Coffrage, ferraillage et coulage de béton\n- Montage d’ouvrages béton (fondations, murs, dalles)\n- Respect des plans et des consignes de sécurité\nNous attendons\n- Formation ou expérience en maçonnerie / génie civil\n- Autonomie et rigueur\n- Esprit d’équipe\n- Permis B\n- Formation travaux hauteur un atout\n- Autonomie sur le poste\nNous offrons\n- Salaire attractif\n- Un conseiller à votre écoute dans le suivi de votre dossier\n- Une longue mission\nYverdon-les-Bains (1400 Yverdon-les-Bains)\nVotre personne de contact\nVirgil Decker\n+41 24 524 71 41\nv.decker@team.jobs\nN° d'annonce 39gyzs en ligne depuis 24.12.2026"
+      },
+      "location": "Yverdon-les-Bains",
+      "canton": "VD",
+      "url": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-b-genie-civil-(h-f-d)/Hiq4tvFPztHhCmfvHdOOHf",
+      "source": "le team sa Official Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T21:19:08.742Z",
+      "addressLocality": "Yverdon-les-Bains",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "employmentType": "OTHER",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-b-genie-civil-(h-f-d)/Hiq4tvFPztHhCmfvHdOOHf",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "en": [
+          "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
+        ],
+        "de": [
+          "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
+        ]
+      },
+      "previousSlugs": [
+        "macon-ne-b-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-828346f4"
+      ],
+      "firstSeenAt": "2026-12-24T09:57:15.039Z",
+      "category": "engineering",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1400",
+      "streetAddress": "Yverdon-les-Bains",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T21:19:08.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -609,7 +609,7 @@
       "url": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-a-genie-civil-(h-f-d)/BpeM81Z72pUa6kTUk1Xt7M",
       "source": "le team sa Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:20:15.083Z",
+      "crawledAt": "2026-12-24T21:19:08.741Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -626,9 +626,6 @@
       "applyUrl": "https://team.jobs/fr/offres-demplois/bauarbeiter/macon-ne-a-genie-civil-(h-f-d)/BpeM81Z72pUa6kTUk1Xt7M",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2"
-      ],
       "previousSlugsByLocale": {
         "en": [
           "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2"
@@ -637,6 +634,9 @@
           "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2"
         ]
       },
+      "previousSlugs": [
+        "macon-ne-a-genie-civil-h-f-d-yverdon-les-bains-le-team-sa-9a9f44d2"
+      ],
       "firstSeenAt": "2026-12-24T09:57:15.037Z",
       "category": "engineering",
       "salaryMin": 69000,
@@ -655,7 +655,7 @@
       "postalCode": "1400",
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:20:15.083Z",
+      "validThrough": "2027-03-24T21:19:08.741Z",
       "validThroughSource": "last-observed-window"
     }
   ]

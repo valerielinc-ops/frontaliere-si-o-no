@@ -1,90 +1,8 @@
 {
   "crawlerKey": "talan",
-  "assembledAt": "2026-12-25T22:42:26.589Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T22:38:40.380Z",
+  "runId": "179814601929969100",
   "jobs": [
-    {
-      "id": "talan-2ad20298aef5",
-      "slug": "forward-deployed-ingegnere-ia-talan-geneva",
-      "slugByLocale": {
-        "it": "forward-deployed-ingegnere-ia-talan-geneva",
-        "en": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland",
-        "de": "forward-deployed-ingenieur-ia-talan-geneva",
-        "fr": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Forward Deployed Engineer (IA)",
-      "titleByLocale": {
-        "it": "Forward Deployed Ingegnere (IA)",
-        "en": "Forward Deployed Engineer (AI)",
-        "de": "Forward Deployed Ingenieur (IA)",
-        "fr": "Forward Deployed Engineer (IA)"
-      },
-      "description": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\n Vous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\n Atouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\n Formation : Master en informatique ou dans un domaine équivalent.\n Environnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n.",
-      "descriptionByLocale": {
-        "it": "Stiamo cercando un Ingegnere Deployed Avanti per rafforzare il nostro team AI e distribuire le nostre soluzioni di intelligenza artificiale direttamente agli ambienti dei nostri clienti.\nInterverrete su diversi progetti e contesti client, dalla soluzione convalidata alla produzione: installazione, sicurezza, integrazione con sistemi esistenti, funzionamento e trasferimento a team interni. Sarete il partner tecnico dei team IT, sicurezza e dati del cliente, e il relè di campo dei nostri team di sviluppo.\n\n• Distribuire e configurare soluzioni AI (agenti, assistenti, applicazioni LLM) in ambienti clienti, principalmente Azure, ma anche AWS, Google Cloud o on-premise.\n\n• Progettare e automatizzare le implementazioni (come infrastruttura di codice, tubazioni CI/CD, contenitori) per renderle riproducibili da un cliente all'altro.\n\n• Avere le architetture convalidate dai team di sicurezza del cliente: rete privata, gestione dell'identità e dell'accesso, segreti, residenza dei dati.\n\n• Integrare le soluzioni nei sistemi esistenti: fonti di dati, piattaforme analitiche, strumenti collaborativi, API e directory aziendali.\n\n• Stabilire supervisione, registrazione e monitoraggio di utilizzo e costi.\n\n• Assicurare affidabilità, sicurezza, prestazioni e disponibilità dei servizi di produzione.\n\n• Utilizzare strumenti generici AI per accelerare lo sviluppo, il test, l'analisi dei registri e la documentazione, convalidando la qualità dei risultati prodotti.\n\n• Collabora con team tecnici e aziendali di clienti e assicura la documentazione delle soluzioni implementate.\n\n• Esperienza minima di 5 anni in cloud engineering, DevOps, piattaforma o sviluppo software, con start-up in ambiente aziendale.\n\n• Eccellente padronanza di Azure: rete (reti virtuali, endpoint privati, gateway), Entra ID (identità gestita, OAuth 2.0), hosting applicazioni, Key Vault, Azure Monitor.\n\n• Esperienza pratica di almeno un altro ambiente: AWS, Google Cloud, Kubernetes, OpenShift o on-premise.\n\n• Controllo dell'infrastruttura di codice (Terraform o Bicep) e delle tubazioni CI/CD.\n\n• Ottimo controllo di Python e ambienti containerizzati (Docker, Kubernetes).\n\n• Esperienza nell'implementazione delle applicazioni LLM e integrarle in sistemi aziendali: endpoint di modello, framework di agente (LangGraph, LangChain), osservabilità e valutazione.\n\n• Esperienza in ambienti regolamentati: recensioni di sicurezza, gestione dei cambiamenti, principio di meno privilegi.\n\n• Utilizzando gli assistenti IA per lo sviluppo e l'automazione, con la capacità di valutare criticamente il codice generato.\n\n• Capacità di distribuire e mantenere servizi critici, sicuri e in evoluzione.\n\n• Autonomia, eccellenti capacità analitiche, di problem solving e di comunicazione, compresi gli interlocutori non tecnici.\n\n• Inglese comune e francese.\nAttività complementari\n\n• Modello Context Protocol (MCP) esperienza pratica.\n\n• Conoscenza di Microsoft Fabric e Power BI e applicazioni Microsoft Teams.\n\n• Distribuzione di modelli locali su server GPU.\n\n• Certificazioni Azure.\nFormazione: Master in Informatica o equivalente.\nAmbiente tecnico: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI e AI strumenti applicati allo sviluppo.\n\n.",
-        "en": "We are looking for a Forward Deployed Engineer to strengthen our AI team and deploy our artificial intelligence solutions directly to our customers' environments.\nYou will intervene on several projects and client contexts, from validated solution to production: installation, security, integration with existing systems, operation and transfer to internal teams. You will be the technical partner of the IT, security and data teams of the customer, and the field relay of our development teams.\n\n• Deploy and configure AI solutions (agents, assistants, LLM applications) in customer environments, mainly Azure, but also AWS, Google Cloud or on-premise.\n\n• Design and automate deployments (as code infrastructure, CI/CD pipelines, containers) to make them reproducible from one client to another.\n\n• Have the architectures validated by the customer security teams: private network, identity and access management, secrets, data residence.\n\n• Integrate solutions into existing systems: data sources, analytical platforms, collaborative tools, API and business directories.\n\n• Establish supervision, logging and monitoring of usage and costs.\n\n• Ensure reliability, safety, performance and availability of production services.\n\n• Use generic AI tools to accelerate development, testing, log analysis and documentation, while validating the quality of the results produced.\n\n• Collaborate with technical and business teams of clients and ensure documentation of deployed solutions.\n\n• Minimum 5 years experience in cloud engineering, DevOps, platform or software development, with start-ups in business environment.\n\n• Excellent mastery of Azure: network (virtual networks, private endpoints, gateways), Entra ID (managed identities, OAuth 2.0), application hosting, Key Vault, Azure Monitor.\n\n• Practical experience of at least one other environment: AWS, Google Cloud, Kubernetes, OpenShift or on-premise.\n\n• Control of as code infrastructure (Terraform or Bicep) and CI/CD pipelines.\n\n• Very good control of Python and containerized environments (Docker, Kubernetes).\n\n• Experience in deploying LLM applications and integrating them into business systems: model endpoints, agent frameworks (LangGraph, LangChain), observability and evaluation.\n\n• Experience in regulated environments: security reviews, change management, the principle of least privilege.\n\n• Using IA assistants for development and automation, with a capacity to critically evaluate the generated code.\n\n• Ability to deploy and maintain critical, secure and evolving services.\n\n• Autonomy, excellent analytical, problem-solving and communication capabilities, including non-technical interlocutors.\n\n• Common English and French.\nComplementary assets\n\n• Model Context Protocol (MCP) practical experience.\n\n• Knowledge of Microsoft Fabric and Power BI as well as Microsoft Teams applications.\n\n• Local model deployment on GPU servers.\n\n• Azure certifications.\nTraining: Master in Computer Science or equivalent.\nTechnical environment: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI and AI tools applied to development.\n\n.",
-        "de": "Wir suchen einen Forward Deployed Engineer, um unser KI-Team zu stärken und unsere Lösungen für künstliche Intelligenz direkt in den Umgebungen unserer Kunden einzusetzen.\nSie werden in verschiedene Projekte und Kundenkontexte eingreifen, von der validierten Lösung bis zur Produktion: Installation, Sicherheit, Integration in bestehende Systeme, Betrieb und Übertragung an interne Teams. Sie sind der technische Partner der IT-, Sicherheits- und Datenteams des Kunden und der Feldrelais unserer Entwicklungsteams.\n\n• Bereitstellung und Konfiguration von KI-Lösungen (Agenten, Assistenten, LLM-Anwendungen) in Kundenumgebungen, hauptsächlich Azure, aber auch AWS, Google Cloud oder On-Premise.\n\n• Design und Automatisierung von Bereitstellungen (als Code-Infrastruktur, CI/CD-Pipelines, Container), um sie von einem Client zum anderen reproduzierbar zu machen.\n\n• Lassen Sie die Architekturen von den Kundensicherheitsteams validieren: privates Netzwerk, Identitäts- und Zugriffsmanagement, Geheimnisse, Datenspeicherung.\n\n• Integrieren Sie Lösungen in bestehende Systeme: Datenquellen, analytische Plattformen, kollaborative Tools, API und Unternehmensverzeichnisse.\n\n• Einrichtung von Überwachung, Protokollierung und Überwachung von Nutzung und Kosten.\n\n• Gewährleistung von Zuverlässigkeit, Sicherheit, Leistung und Verfügbarkeit von Produktionsdienstleistungen.\n\n• Verwenden Sie generische KI-Tools, um Entwicklung, Tests, Protokollanalyse und Dokumentation zu beschleunigen und gleichzeitig die Qualität der erzielten Ergebnisse zu validieren.\n\n• Arbeiten Sie mit technischen und geschäftlichen Kundenteams zusammen und gewährleisten Sie die Dokumentation der bereitgestellten Lösungen.\n\n• Mindestens 5 Jahre Erfahrung in Cloud Engineering, DevOps, Plattform- oder Softwareentwicklung mit Start-ups im Geschäftsumfeld.\n\n• Hervorragende Beherrschung von Azure: Netzwerk (virtuelle Netzwerke, private Endpunkte, Gateways), Entra ID (verwaltete Identitäten, OAuth 2.0), Anwendungshosting, Key Vault, Azure Monitor.\n\n• Praktische Erfahrung in mindestens einer anderen Umgebung: AWS, Google Cloud, Kubernetes, OpenShift oder On-Premise.\n\n• Steuerung von als Code Infrastruktur (Terraform oder Bicep) und CI/CD Pipelines.\n\n• Sehr gute Kontrolle über Python und containerisierte Umgebungen (Docker, Kubernetes).\n\n• Erfahrung in der Bereitstellung von LLM-Anwendungen und deren Integration in Geschäftssysteme: Modell-Endpunkte, Agenten-Frameworks (LangGraph, LangChain), Beobachtbarkeit und Auswertung.\n\n• Erfahrung in regulierten Umgebungen: Sicherheitsüberprüfungen, Change Management, das Prinzip der geringsten Privilegien.\n\n• Verwendung von IA-Assistenten für Entwicklung und Automatisierung, mit der Fähigkeit, den generierten Code kritisch zu bewerten.\n\n• Fähigkeit, kritische, sichere und sich entwickelnde Dienste bereitzustellen und zu pflegen.\n\n• Autonomie, ausgezeichnete Analyse-, Problemlösungs- und Kommunikationsfähigkeiten, einschließlich nicht-technischer Gesprächspartner.\n\n• Englisch und Französisch.\nZusätzliche Vermögenswerte\n\n• Praxiserfahrung im Model Context Protocol (MCP).\n\n• Kenntnisse von Microsoft Fabric und Power BI sowie Microsoft Teams Anwendungen.\n\n• Lokale Modellbereitstellung auf GPU-Servern.\n\n• Azure Zertifizierungen.\nAusbildung: Master in Informatik oder gleichwertig.\nTechnische Umgebung: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI und AI-Tools, die für die Entwicklung verwendet werden.\n\n.",
-        "fr": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\nVous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\nAtouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\nFormation : Master en informatique ou dans un domaine équivalent.\nEnvironnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:42:13.097Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T13:27:46.493Z",
-      "postedDate": "2026-12-07T13:27:46.493Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
-      "jobReqId": "744000165750470",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:14:43.692Z",
-      "salaryMin": 75500,
-      "salaryMax": 130500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 130500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:42:13.097Z",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "talan-c7f68da306f2",
       "slug": "data-ingegnere-socle-microsoft-fabric-et-architecture-talan-lausanne",
@@ -116,7 +34,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167378297-data-engineer-socle-microsoft-fabric-et-architecture?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:42:13.096Z",
+      "crawledAt": "2026-12-24T22:38:26.487Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "postalCode": "1003",
@@ -166,42 +84,42 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:42:13.096Z",
+      "validThrough": "2027-03-16T22:38:26.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "talan-8535ce9cb91d",
-      "slug": "esperto-sap-abap-talan-geneva",
+      "id": "talan-2ad20298aef5",
+      "slug": "forward-deployed-ingegnere-ia-talan-geneva",
       "slugByLocale": {
-        "it": "esperto-sap-abap-talan-geneva",
-        "en": "expert-sap-abap-talan-geneva-ge-switzerland",
-        "de": "sap-abap-experte-talan-geneva",
-        "fr": "expert-sap-abap-talan-geneva-ge-switzerland"
+        "it": "forward-deployed-ingegnere-ia-talan-geneva",
+        "en": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland",
+        "de": "forward-deployed-ingenieur-ia-talan-geneva",
+        "fr": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
       },
       "company": "Talan",
       "companyKey": "talan",
       "companyDomain": "talan.com",
-      "title": "Expert SAP ABAP",
+      "title": "Forward Deployed Engineer (IA)",
       "titleByLocale": {
-        "it": "Esperto SAP ABAP",
-        "en": "SAP ABAP Expert",
-        "de": "SAP-ABAP-Experte",
-        "fr": "Expert SAP ABAP"
+        "it": "Forward Deployed Ingegnere (IA)",
+        "en": "Forward Deployed Engineer (AI)",
+        "de": "Forward Deployed Ingenieur (IA)",
+        "fr": "Forward Deployed Engineer (IA)"
       },
-      "description": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\n Le candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\n Profil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte.",
+      "description": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\n Vous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\n Atouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\n Formation : Master en informatique ou dans un domaine équivalent.\n Environnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n.",
       "descriptionByLocale": {
-        "it": "Nell'ambito dell'evoluzione e della manutenzione dell'ambiente SAP, il nostro cliente sta cercando un SAP Developer ABAP Senior / Expert in grado di intervenire su sviluppi complessi, evoluzioni delle applicazioni e progetti di trasformazione.\nIl candidato interverrà su questioni tecniche ad alto valore aggiunto, in collaborazione con team funzionali e tecnici SAP.\n\n• Progettazione, sviluppo e manutenzione di applicazioni e componenti SAP in ABAP.\n\n• Analizzare le esigenze tecniche e funzionali e proporre soluzioni adeguate.\n\n• Eseguire sviluppi specifici, estensioni e ottimizzazioni dei programmi esistenti.\n\n• Intervento su questioni di performance, debug e risoluzione degli incidenti complessa.\n\n• Partecipa a progetti di cambiamento e trasformazione ambientale SAP.\n\n• Assicurare qualità, documentazione e manutenzione del codice.\n\n• Collabora con team funzionali, architetti e altri sviluppatori SAP.\n\n• Partecipa alle fasi di test, distribuzione e produzione.\n\nCompetenza tecnica\n\n• Esperienza confermata nello sviluppo di SAP ABAP, con un'eccellente padronanza di ABAP Objects.\n\n• Forte esperienza negli ambienti SAP ECC e/o S/4HANA.\n\n• Controllo specifici sviluppi SAP: User Exits, BAdI, Enhancements.\n\n• Buona conoscenza dei meccanismi di integrazione e di interfacciamento SAP: IDoc, RFC, BAPI e Web Services.\n\n• Capacità di eseguire analisi tecniche approfondite, debug e ottimizzazione delle prestazioni.\n\n• Esperienza con gli sviluppi SAP HANA.\n\n• Un vantaggio è l'esperienza con le tecnologie CDS Views, AMDP, RAP e SAP Fiori.\nProfilo ricercato\n\n• 15 anni di esperienza di sviluppo minimo SAP ABAP.\n\n• Autonomia e capacità di gestire complessi problemi tecnici.\n\n• Spirito analitico, rigore e senso di problem solving.\n\n• Buona relazione e capacità di collaborare con team multidisciplinari.\n\n• Inglese professionale e/o francese a seconda del contesto.",
-        "en": "As part of the evolution and maintenance of its SAP environment, our customer is looking for a SAP Developer ABAP Senior / Expert able to intervene on complex developments, application evolutions and transformation projects.\nThe candidate will intervene on technical issues with high added value, in collaboration with SAP functional and technical teams.\n\n• Design, develop and maintain SAP applications and components in ABAP.\n\n• Analyse technical and functional needs and propose suitable solutions.\n\n• Perform specific developments, extensions and optimizations of existing programs.\n\n• Intervention on issues of performance, debugging and complex incident resolution.\n\n• Participate in SAP environmental change and transformation projects.\n\n• Ensure code quality, documentation and maintenance.\n\n• Collaborate with functional teams, architects and other SAP developers.\n\n• Participate in testing, deployment and production phases.\n\nTechnical expertise sought\n\n• Confirmed expertise in SAP ABAP development, with excellent mastery of ABAP Objects.\n\n• Strong experience in SAP ECC and/or S/4HANA environments.\n\n• Controlling specific SAP developments: User Exits, BAdI, Enhancements.\n\n• Good knowledge of SAP integration and interfacing mechanisms: IDoc, RFC, BAPI and Web Services.\n\n• Ability to perform in-depth technical analysis, debugging and performance optimization.\n\n• Experience with SAP HANA developments.\n\n• An advantage is experience with CDS Views, AMDP, RAP and SAP Fiori technologies.\nProfile sought\n\n• 15 years minimum development experience SAP ABAP.\n\n• Autonomy and ability to handle complex technical issues.\n\n• Analytical spirit, rigour and sense of problem solving.\n\n• Good relationship and ability to collaborate with multidisciplinary teams.\n\n• Professional English and/or French depending on context.",
-        "de": "Im Rahmen der Weiterentwicklung und Pflege seiner SAP-Umgebung sucht unser Kunde einen SAP Developer ABAP Senior / Expert, der in komplexe Entwicklungen, Anwendungsentwicklungen und Transformationsprojekte eingreifen kann.\nDer Kandidat wird in Zusammenarbeit mit funktionalen und technischen SAP-Teams in technische Fragen mit hohem Mehrwert eingreifen.\n\n• Design, Entwicklung und Wartung von SAP-Anwendungen und Komponenten in ABAP.\n\n• Analysieren Sie technische und funktionale Bedürfnisse und schlagen Sie geeignete Lösungen vor.\n\n• Führen Sie spezifische Entwicklungen, Erweiterungen und Optimierungen bestehender Programme durch.\n\n• Intervention in Fragen der Performance, des Debugging und der Lösung komplexer Vorfälle.\n\n• Beteiligen Sie sich an SAP Umweltwandel- und Transformationsprojekten.\n\n• Sicherstellen von Codequalität, Dokumentation und Wartung.\n\n• Arbeiten Sie mit funktionalen Teams, Architekten und anderen SAP-Entwicklern zusammen.\n\n• Beteiligen Sie sich an Test-, Bereitstellungs- und Produktionsphasen.\n\nGefragtes technisches Fachwissen\n\n• Bestätigte Expertise in der SAP ABAP-Entwicklung mit hervorragender Beherrschung von ABAP-Objekten.\n\n• Starke Erfahrung in SAP ECC und/oder S/4HANA Umgebungen.\n\n• Steuerung spezifischer SAP-Entwicklungen: User Exits, BAdI, Enhancements.\n\n• Gute Kenntnisse der SAP-Integration und Schnittstellenmechanismen: IDoc, RFC, BAPI und Web Services.\n\n• Fähigkeit, eingehende technische Analysen, Debugging und Performance-Optimierung durchzuführen.\n\n• Erfahrung mit SAP HANA Entwicklungen.\n\n• Ein Vorteil ist die Erfahrung mit CDS Views, AMDP, RAP und SAP Fiori Technologien.\nProfil gesucht\n\n• 15 Jahre Mindestentwicklungserfahrung SAP ABAP.\n\n• Autonomie und Fähigkeit, komplexe technische Probleme zu bewältigen.\n\n• Analytischer Geist, Strenge und Sinn für Problemlösung.\n\n• Gute Beziehung und Fähigkeit zur Zusammenarbeit mit multidisziplinären Teams.\n\n• Professionelles Englisch und/oder Französisch je nach Kontext.",
-        "fr": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\nLe candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\nProfil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte."
+        "it": "Stiamo cercando un Ingegnere Deployed Avanti per rafforzare il nostro team AI e distribuire le nostre soluzioni di intelligenza artificiale direttamente agli ambienti dei nostri clienti.\nInterverrete su diversi progetti e contesti client, dalla soluzione convalidata alla produzione: installazione, sicurezza, integrazione con sistemi esistenti, funzionamento e trasferimento a team interni. Sarete il partner tecnico dei team IT, sicurezza e dati del cliente, e il relè di campo dei nostri team di sviluppo.\n\n• Distribuire e configurare soluzioni AI (agenti, assistenti, applicazioni LLM) in ambienti clienti, principalmente Azure, ma anche AWS, Google Cloud o on-premise.\n\n• Progettare e automatizzare le implementazioni (come infrastruttura di codice, tubazioni CI/CD, contenitori) per renderle riproducibili da un cliente all'altro.\n\n• Avere le architetture convalidate dai team di sicurezza del cliente: rete privata, gestione dell'identità e dell'accesso, segreti, residenza dei dati.\n\n• Integrare le soluzioni nei sistemi esistenti: fonti di dati, piattaforme analitiche, strumenti collaborativi, API e directory aziendali.\n\n• Stabilire supervisione, registrazione e monitoraggio di utilizzo e costi.\n\n• Assicurare affidabilità, sicurezza, prestazioni e disponibilità dei servizi di produzione.\n\n• Utilizzare strumenti generici AI per accelerare lo sviluppo, il test, l'analisi dei registri e la documentazione, convalidando la qualità dei risultati prodotti.\n\n• Collabora con team tecnici e aziendali di clienti e assicura la documentazione delle soluzioni implementate.\n\n• Esperienza minima di 5 anni in cloud engineering, DevOps, piattaforma o sviluppo software, con start-up in ambiente aziendale.\n\n• Eccellente padronanza di Azure: rete (reti virtuali, endpoint privati, gateway), Entra ID (identità gestita, OAuth 2.0), hosting applicazioni, Key Vault, Azure Monitor.\n\n• Esperienza pratica di almeno un altro ambiente: AWS, Google Cloud, Kubernetes, OpenShift o on-premise.\n\n• Controllo dell'infrastruttura di codice (Terraform o Bicep) e delle tubazioni CI/CD.\n\n• Ottimo controllo di Python e ambienti containerizzati (Docker, Kubernetes).\n\n• Esperienza nell'implementazione delle applicazioni LLM e integrarle in sistemi aziendali: endpoint di modello, framework di agente (LangGraph, LangChain), osservabilità e valutazione.\n\n• Esperienza in ambienti regolamentati: recensioni di sicurezza, gestione dei cambiamenti, principio di meno privilegi.\n\n• Utilizzando gli assistenti IA per lo sviluppo e l'automazione, con la capacità di valutare criticamente il codice generato.\n\n• Capacità di distribuire e mantenere servizi critici, sicuri e in evoluzione.\n\n• Autonomia, eccellenti capacità analitiche, di problem solving e di comunicazione, compresi gli interlocutori non tecnici.\n\n• Inglese comune e francese.\nAttività complementari\n\n• Modello Context Protocol (MCP) esperienza pratica.\n\n• Conoscenza di Microsoft Fabric e Power BI e applicazioni Microsoft Teams.\n\n• Distribuzione di modelli locali su server GPU.\n\n• Certificazioni Azure.\nFormazione: Master in Informatica o equivalente.\nAmbiente tecnico: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI e AI strumenti applicati allo sviluppo.\n\n.",
+        "en": "We are looking for a Forward Deployed Engineer to strengthen our AI team and deploy our artificial intelligence solutions directly to our customers' environments.\nYou will intervene on several projects and client contexts, from validated solution to production: installation, security, integration with existing systems, operation and transfer to internal teams. You will be the technical partner of the IT, security and data teams of the customer, and the field relay of our development teams.\n\n• Deploy and configure AI solutions (agents, assistants, LLM applications) in customer environments, mainly Azure, but also AWS, Google Cloud or on-premise.\n\n• Design and automate deployments (as code infrastructure, CI/CD pipelines, containers) to make them reproducible from one client to another.\n\n• Have the architectures validated by the customer security teams: private network, identity and access management, secrets, data residence.\n\n• Integrate solutions into existing systems: data sources, analytical platforms, collaborative tools, API and business directories.\n\n• Establish supervision, logging and monitoring of usage and costs.\n\n• Ensure reliability, safety, performance and availability of production services.\n\n• Use generic AI tools to accelerate development, testing, log analysis and documentation, while validating the quality of the results produced.\n\n• Collaborate with technical and business teams of clients and ensure documentation of deployed solutions.\n\n• Minimum 5 years experience in cloud engineering, DevOps, platform or software development, with start-ups in business environment.\n\n• Excellent mastery of Azure: network (virtual networks, private endpoints, gateways), Entra ID (managed identities, OAuth 2.0), application hosting, Key Vault, Azure Monitor.\n\n• Practical experience of at least one other environment: AWS, Google Cloud, Kubernetes, OpenShift or on-premise.\n\n• Control of as code infrastructure (Terraform or Bicep) and CI/CD pipelines.\n\n• Very good control of Python and containerized environments (Docker, Kubernetes).\n\n• Experience in deploying LLM applications and integrating them into business systems: model endpoints, agent frameworks (LangGraph, LangChain), observability and evaluation.\n\n• Experience in regulated environments: security reviews, change management, the principle of least privilege.\n\n• Using IA assistants for development and automation, with a capacity to critically evaluate the generated code.\n\n• Ability to deploy and maintain critical, secure and evolving services.\n\n• Autonomy, excellent analytical, problem-solving and communication capabilities, including non-technical interlocutors.\n\n• Common English and French.\nComplementary assets\n\n• Model Context Protocol (MCP) practical experience.\n\n• Knowledge of Microsoft Fabric and Power BI as well as Microsoft Teams applications.\n\n• Local model deployment on GPU servers.\n\n• Azure certifications.\nTraining: Master in Computer Science or equivalent.\nTechnical environment: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI and AI tools applied to development.\n\n.",
+        "de": "Wir suchen einen Forward Deployed Engineer, um unser KI-Team zu stärken und unsere Lösungen für künstliche Intelligenz direkt in den Umgebungen unserer Kunden einzusetzen.\nSie werden in verschiedene Projekte und Kundenkontexte eingreifen, von der validierten Lösung bis zur Produktion: Installation, Sicherheit, Integration in bestehende Systeme, Betrieb und Übertragung an interne Teams. Sie sind der technische Partner der IT-, Sicherheits- und Datenteams des Kunden und der Feldrelais unserer Entwicklungsteams.\n\n• Bereitstellung und Konfiguration von KI-Lösungen (Agenten, Assistenten, LLM-Anwendungen) in Kundenumgebungen, hauptsächlich Azure, aber auch AWS, Google Cloud oder On-Premise.\n\n• Design und Automatisierung von Bereitstellungen (als Code-Infrastruktur, CI/CD-Pipelines, Container), um sie von einem Client zum anderen reproduzierbar zu machen.\n\n• Lassen Sie die Architekturen von den Kundensicherheitsteams validieren: privates Netzwerk, Identitäts- und Zugriffsmanagement, Geheimnisse, Datenspeicherung.\n\n• Integrieren Sie Lösungen in bestehende Systeme: Datenquellen, analytische Plattformen, kollaborative Tools, API und Unternehmensverzeichnisse.\n\n• Einrichtung von Überwachung, Protokollierung und Überwachung von Nutzung und Kosten.\n\n• Gewährleistung von Zuverlässigkeit, Sicherheit, Leistung und Verfügbarkeit von Produktionsdienstleistungen.\n\n• Verwenden Sie generische KI-Tools, um Entwicklung, Tests, Protokollanalyse und Dokumentation zu beschleunigen und gleichzeitig die Qualität der erzielten Ergebnisse zu validieren.\n\n• Arbeiten Sie mit technischen und geschäftlichen Kundenteams zusammen und gewährleisten Sie die Dokumentation der bereitgestellten Lösungen.\n\n• Mindestens 5 Jahre Erfahrung in Cloud Engineering, DevOps, Plattform- oder Softwareentwicklung mit Start-ups im Geschäftsumfeld.\n\n• Hervorragende Beherrschung von Azure: Netzwerk (virtuelle Netzwerke, private Endpunkte, Gateways), Entra ID (verwaltete Identitäten, OAuth 2.0), Anwendungshosting, Key Vault, Azure Monitor.\n\n• Praktische Erfahrung in mindestens einer anderen Umgebung: AWS, Google Cloud, Kubernetes, OpenShift oder On-Premise.\n\n• Steuerung von als Code Infrastruktur (Terraform oder Bicep) und CI/CD Pipelines.\n\n• Sehr gute Kontrolle über Python und containerisierte Umgebungen (Docker, Kubernetes).\n\n• Erfahrung in der Bereitstellung von LLM-Anwendungen und deren Integration in Geschäftssysteme: Modell-Endpunkte, Agenten-Frameworks (LangGraph, LangChain), Beobachtbarkeit und Auswertung.\n\n• Erfahrung in regulierten Umgebungen: Sicherheitsüberprüfungen, Change Management, das Prinzip der geringsten Privilegien.\n\n• Verwendung von IA-Assistenten für Entwicklung und Automatisierung, mit der Fähigkeit, den generierten Code kritisch zu bewerten.\n\n• Fähigkeit, kritische, sichere und sich entwickelnde Dienste bereitzustellen und zu pflegen.\n\n• Autonomie, ausgezeichnete Analyse-, Problemlösungs- und Kommunikationsfähigkeiten, einschließlich nicht-technischer Gesprächspartner.\n\n• Englisch und Französisch.\nZusätzliche Vermögenswerte\n\n• Praxiserfahrung im Model Context Protocol (MCP).\n\n• Kenntnisse von Microsoft Fabric und Power BI sowie Microsoft Teams Anwendungen.\n\n• Lokale Modellbereitstellung auf GPU-Servern.\n\n• Azure Zertifizierungen.\nAusbildung: Master in Informatik oder gleichwertig.\nTechnische Umgebung: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI und AI-Tools, die für die Entwicklung verwendet werden.\n\n.",
+        "fr": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\nVous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\nAtouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\nFormation : Master en informatique ou dans un domaine équivalent.\nEnvironnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n."
       },
       "needsRetranslation": false,
       "location": "Geneva, GE, Switzerland",
       "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:42:13.095Z",
+      "crawledAt": "2026-12-24T22:38:26.482Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -210,30 +128,30 @@
       "country": "CH",
       "category": "IT",
       "contract": "full-time",
-      "employmentType": "OTHER",
+      "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
       "sector": "IT / SAP / AI Consulting",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-18T14:15:55.977Z",
-      "postedDate": "2026-12-18T14:15:55.977Z",
+      "datePosted": "2026-12-07T13:27:46.493Z",
+      "postedDate": "2026-12-07T13:27:46.493Z",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
-      "jobReqId": "744000167894280",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
+      "jobReqId": "744000165750470",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "expert-sap-abap-talan-geneva-ge-switzerland"
+        "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "expert-sap-abap-talan-geneva-ge-switzerland"
+          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
         ],
         "de": [
-          "expert-sap-abap-talan-geneva-ge-switzerland"
+          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
         ]
       },
-      "firstSeenAt": "2026-12-19T01:37:57.009Z",
+      "firstSeenAt": "2026-12-07T21:14:43.692Z",
       "salaryMin": 75500,
       "salaryMax": 130500,
       "salarySource": "estimated",
@@ -248,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:42:13.095Z",
+      "validThrough": "2027-03-07T22:38:26.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +201,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:42:13.095Z",
+      "crawledAt": "2026-12-24T22:38:26.477Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -333,42 +251,42 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:42:13.095Z",
+      "validThrough": "2027-03-15T22:38:26.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "talan-00b5c585445f",
-      "slug": "consulente-sap-basis-senior-talan-geneva",
+      "id": "talan-8535ce9cb91d",
+      "slug": "esperto-sap-abap-talan-geneva",
       "slugByLocale": {
-        "it": "consulente-sap-basis-senior-talan-geneva",
-        "en": "consultant-sap-basis-senior-talan-geneva-ge-switzerland",
-        "de": "berater-sap-basis-senior-talan-geneva",
-        "fr": "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        "it": "esperto-sap-abap-talan-geneva",
+        "en": "expert-sap-abap-talan-geneva-ge-switzerland",
+        "de": "sap-abap-experte-talan-geneva",
+        "fr": "expert-sap-abap-talan-geneva-ge-switzerland"
       },
       "company": "Talan",
       "companyKey": "talan",
       "companyDomain": "talan.com",
-      "title": "Consultant SAP Basis senior",
+      "title": "Expert SAP ABAP",
       "titleByLocale": {
-        "it": "Consulente SAP Basis senior",
-        "en": "Senior SAP Basis Consultant",
-        "de": "Berater SAP Basis senior",
-        "fr": "Consultant SAP Basis senior"
+        "it": "Esperto SAP ABAP",
+        "en": "SAP ABAP Expert",
+        "de": "SAP-ABAP-Experte",
+        "fr": "Expert SAP ABAP"
       },
-      "description": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\n Vous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\n Au-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant",
+      "description": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\n Le candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\n Profil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte.",
       "descriptionByLocale": {
-        "it": "Stiamo cercando un consulente di base SAP senior per intervenire in ambienti SAP esigenti, in progetti con un'alta dimensione tecnica.\nSi svolgerà un ruolo chiave nell'amministrazione, l'evoluzione e l'ottimizzazione delle infrastrutture SAP, portando la vostra esperienza su problemi tecnici complessi.\nOltre alle attività operative, dovrai:\n\n• Interventi tecnici pilota sugli ambienti SAP.\n\n• Partecipa a progetti di migrazione, trasformazione e rilascio.\n\n• Assicurare prestazioni, stabilità e disponibilità del sistema.\n\n• Analizzare e risolvere incidenti complessi.\n\n• Porta la tua esperienza nelle scelte architettoniche e negli orientamenti tecnici.\n\n• Collabora con i team di infrastrutture, sicurezza e applicazioni.\n\nSoprattutto, siamo alla ricerca di un profilo con competenze senior SAP BASIS, in grado di agire con autonomia e ostacoli tecnici.\n\n• Esperienza significativa nell'amministrazione SAP Basis, idealmente 8 anni o più.\n\n• Forte controllo degli ambienti SAP e dei loro problemi operativi.\n\n• Esperienza con progetti di migrazione, aggiornamento o trasformazione SAP.\n\n• Buona comprensione delle architetture tecniche e dei problemi di performance.\n\n• Capacità di diagnosticare e risolvere problemi complessi.\n\n• Autonomia, rigore e capacità di essere forza di proposizione.\n\n• Un'esperienza su SAP S/4HANA e SAP HANA sarà una vera risorsa.\n\n• Lingue: Inglese e Francese",
-        "en": "We are looking for a Senior SAP Base Consultant to intervene on demanding SAP environments, in projects with a high technical dimension.\nYou will play a key role in the administration, evolution and optimization of SAP infrastructures, bringing your expertise on complex technical issues.\nBeyond operational activities, you will have to:\n\n• Pilot technical interventions on SAP environments.\n\n• Participate in migration, transformation and release projects.\n\n• Ensure system performance, stability and availability.\n\n• Analyze and resolve complex incidents.\n\n• Bring your expertise in architectural choices and technical orientations.\n\n• Collaborate with infrastructure, security and application teams.\n\nAbove all, we are looking for a profile with SAP BASIS senior expertise, capable of acting with autonomy and technical hindrance.\n\n• Significant experience in SAP Basis administration, ideally 8 years or more.\n\n• Strong control of SAP environments and their operating problems.\n\n• Experience with SAP migration, upgrade or transformation projects.\n\n• Good understanding of technical architectures and performance issues.\n\n• Ability to diagnose and solve complex issues.\n\n• Autonomy, rigor and ability to be force of proposition.\n\n• An experience on SAP S/4HANA and SAP HANA will be a real asset.\n\n• Languages: English & French",
-        "de": "Wir suchen einen Senior SAP Base Consultant, der in anspruchsvollen SAP-Umgebungen in Projekten mit hoher technischer Dimension interveniert.\nSie spielen eine Schlüsselrolle bei der Verwaltung, Weiterentwicklung und Optimierung von SAP-Infrastrukturen und bringen Ihre Expertise zu komplexen technischen Fragestellungen mit.\nÜber die operativen Aktivitäten hinaus müssen Sie:\n\n• Pilottechnische Interventionen in SAP-Umgebungen.\n\n• Teilnahme an Migrations-, Transformations- und Release-Projekten.\n\n• Gewährleistung der Systemleistung, Stabilität und Verfügbarkeit.\n\n• Analysieren und Beheben komplexer Vorfälle.\n\n• Bringen Sie Ihre Expertise in architektonischen Entscheidungen und technischen Ausrichtungen ein.\n\n• Zusammenarbeit mit Infrastruktur-, Sicherheits- und Anwendungsteams.\n\nWir suchen vor allem ein Profil mit SAP BASIS Senior Expertise, das autonom und technisch hinderlich agieren kann.\n\n• Bedeutende Erfahrung in der SAP Basis Administration, idealerweise 8 Jahre oder mehr.\n\n• Starke Kontrolle über SAP-Umgebungen und deren Betriebsprobleme.\n\n• Erfahrung mit SAP Migrations-, Upgrade- oder Transformationsprojekten.\n\n• Gutes Verständnis von technischen Architekturen und Leistungsfragen.\n\n• Fähigkeit, komplexe Probleme zu diagnostizieren und zu lösen.\n\n• Autonomie, Strenge und Fähigkeit, Aussagekraft zu sein.\n\n• Eine Erfahrung mit SAP S/4HANA und SAP HANA wird eine echte Bereicherung sein.\n\n• Sprachen: Englisch & Französisch",
-        "fr": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\nVous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\nAu-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant"
+        "it": "Nell'ambito dell'evoluzione e della manutenzione dell'ambiente SAP, il nostro cliente sta cercando un SAP Developer ABAP Senior / Expert in grado di intervenire su sviluppi complessi, evoluzioni delle applicazioni e progetti di trasformazione.\nIl candidato interverrà su questioni tecniche ad alto valore aggiunto, in collaborazione con team funzionali e tecnici SAP.\n\n• Progettazione, sviluppo e manutenzione di applicazioni e componenti SAP in ABAP.\n\n• Analizzare le esigenze tecniche e funzionali e proporre soluzioni adeguate.\n\n• Eseguire sviluppi specifici, estensioni e ottimizzazioni dei programmi esistenti.\n\n• Intervento su questioni di performance, debug e risoluzione degli incidenti complessa.\n\n• Partecipa a progetti di cambiamento e trasformazione ambientale SAP.\n\n• Assicurare qualità, documentazione e manutenzione del codice.\n\n• Collabora con team funzionali, architetti e altri sviluppatori SAP.\n\n• Partecipa alle fasi di test, distribuzione e produzione.\n\nCompetenza tecnica\n\n• Esperienza confermata nello sviluppo di SAP ABAP, con un'eccellente padronanza di ABAP Objects.\n\n• Forte esperienza negli ambienti SAP ECC e/o S/4HANA.\n\n• Controllo specifici sviluppi SAP: User Exits, BAdI, Enhancements.\n\n• Buona conoscenza dei meccanismi di integrazione e di interfacciamento SAP: IDoc, RFC, BAPI e Web Services.\n\n• Capacità di eseguire analisi tecniche approfondite, debug e ottimizzazione delle prestazioni.\n\n• Esperienza con gli sviluppi SAP HANA.\n\n• Un vantaggio è l'esperienza con le tecnologie CDS Views, AMDP, RAP e SAP Fiori.\nProfilo ricercato\n\n• 15 anni di esperienza di sviluppo minimo SAP ABAP.\n\n• Autonomia e capacità di gestire complessi problemi tecnici.\n\n• Spirito analitico, rigore e senso di problem solving.\n\n• Buona relazione e capacità di collaborare con team multidisciplinari.\n\n• Inglese professionale e/o francese a seconda del contesto.",
+        "en": "As part of the evolution and maintenance of its SAP environment, our customer is looking for a SAP Developer ABAP Senior / Expert able to intervene on complex developments, application evolutions and transformation projects.\nThe candidate will intervene on technical issues with high added value, in collaboration with SAP functional and technical teams.\n\n• Design, develop and maintain SAP applications and components in ABAP.\n\n• Analyse technical and functional needs and propose suitable solutions.\n\n• Perform specific developments, extensions and optimizations of existing programs.\n\n• Intervention on issues of performance, debugging and complex incident resolution.\n\n• Participate in SAP environmental change and transformation projects.\n\n• Ensure code quality, documentation and maintenance.\n\n• Collaborate with functional teams, architects and other SAP developers.\n\n• Participate in testing, deployment and production phases.\n\nTechnical expertise sought\n\n• Confirmed expertise in SAP ABAP development, with excellent mastery of ABAP Objects.\n\n• Strong experience in SAP ECC and/or S/4HANA environments.\n\n• Controlling specific SAP developments: User Exits, BAdI, Enhancements.\n\n• Good knowledge of SAP integration and interfacing mechanisms: IDoc, RFC, BAPI and Web Services.\n\n• Ability to perform in-depth technical analysis, debugging and performance optimization.\n\n• Experience with SAP HANA developments.\n\n• An advantage is experience with CDS Views, AMDP, RAP and SAP Fiori technologies.\nProfile sought\n\n• 15 years minimum development experience SAP ABAP.\n\n• Autonomy and ability to handle complex technical issues.\n\n• Analytical spirit, rigour and sense of problem solving.\n\n• Good relationship and ability to collaborate with multidisciplinary teams.\n\n• Professional English and/or French depending on context.",
+        "de": "Im Rahmen der Weiterentwicklung und Pflege seiner SAP-Umgebung sucht unser Kunde einen SAP Developer ABAP Senior / Expert, der in komplexe Entwicklungen, Anwendungsentwicklungen und Transformationsprojekte eingreifen kann.\nDer Kandidat wird in Zusammenarbeit mit funktionalen und technischen SAP-Teams in technische Fragen mit hohem Mehrwert eingreifen.\n\n• Design, Entwicklung und Wartung von SAP-Anwendungen und Komponenten in ABAP.\n\n• Analysieren Sie technische und funktionale Bedürfnisse und schlagen Sie geeignete Lösungen vor.\n\n• Führen Sie spezifische Entwicklungen, Erweiterungen und Optimierungen bestehender Programme durch.\n\n• Intervention in Fragen der Performance, des Debugging und der Lösung komplexer Vorfälle.\n\n• Beteiligen Sie sich an SAP Umweltwandel- und Transformationsprojekten.\n\n• Sicherstellen von Codequalität, Dokumentation und Wartung.\n\n• Arbeiten Sie mit funktionalen Teams, Architekten und anderen SAP-Entwicklern zusammen.\n\n• Beteiligen Sie sich an Test-, Bereitstellungs- und Produktionsphasen.\n\nGefragtes technisches Fachwissen\n\n• Bestätigte Expertise in der SAP ABAP-Entwicklung mit hervorragender Beherrschung von ABAP-Objekten.\n\n• Starke Erfahrung in SAP ECC und/oder S/4HANA Umgebungen.\n\n• Steuerung spezifischer SAP-Entwicklungen: User Exits, BAdI, Enhancements.\n\n• Gute Kenntnisse der SAP-Integration und Schnittstellenmechanismen: IDoc, RFC, BAPI und Web Services.\n\n• Fähigkeit, eingehende technische Analysen, Debugging und Performance-Optimierung durchzuführen.\n\n• Erfahrung mit SAP HANA Entwicklungen.\n\n• Ein Vorteil ist die Erfahrung mit CDS Views, AMDP, RAP und SAP Fiori Technologien.\nProfil gesucht\n\n• 15 Jahre Mindestentwicklungserfahrung SAP ABAP.\n\n• Autonomie und Fähigkeit, komplexe technische Probleme zu bewältigen.\n\n• Analytischer Geist, Strenge und Sinn für Problemlösung.\n\n• Gute Beziehung und Fähigkeit zur Zusammenarbeit mit multidisziplinären Teams.\n\n• Professionelles Englisch und/oder Französisch je nach Kontext.",
+        "fr": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\nLe candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\nProfil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte."
       },
       "needsRetranslation": false,
       "location": "Geneva, GE, Switzerland",
       "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:42:13.094Z",
+      "crawledAt": "2026-12-24T22:38:26.475Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -377,45 +295,45 @@
       "country": "CH",
       "category": "IT",
       "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
       "sector": "IT / SAP / AI Consulting",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-18T14:25:59.781Z",
-      "postedDate": "2026-12-18T14:25:59.781Z",
+      "datePosted": "2026-12-18T14:15:55.977Z",
+      "postedDate": "2026-12-18T14:15:55.977Z",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
-      "jobReqId": "744000167898329",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
+      "jobReqId": "744000167894280",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        "expert-sap-abap-talan-geneva-ge-switzerland"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+          "expert-sap-abap-talan-geneva-ge-switzerland"
         ],
         "de": [
-          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+          "expert-sap-abap-talan-geneva-ge-switzerland"
         ]
       },
-      "firstSeenAt": "2026-12-19T01:37:56.987Z",
-      "salaryMin": 97500,
-      "salaryMax": 168000,
+      "firstSeenAt": "2026-12-19T01:37:57.009Z",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 168000,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:42:13.094Z",
+      "validThrough": "2027-03-18T22:38:26.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +368,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167899639-consultant-e-sap-sac-planning-senior-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:42:13.093Z",
+      "crawledAt": "2026-12-24T22:38:26.471Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -497,7 +415,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:42:13.093Z",
+      "validThrough": "2027-03-18T22:38:26.471Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +450,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167896709-consultant-e-sap-autorisations-senior-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:42:13.092Z",
+      "crawledAt": "2026-12-24T22:38:26.463Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -582,7 +500,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:42:13.092Z",
+      "validThrough": "2027-03-18T22:38:26.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -617,7 +535,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:42:13.090Z",
+      "crawledAt": "2026-12-24T22:38:26.461Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -664,7 +582,89 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:42:13.090Z",
+      "validThrough": "2027-03-18T22:38:26.461Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-00b5c585445f",
+      "slug": "consulente-sap-basis-senior-talan-geneva",
+      "slugByLocale": {
+        "it": "consulente-sap-basis-senior-talan-geneva",
+        "en": "consultant-sap-basis-senior-talan-geneva-ge-switzerland",
+        "de": "berater-sap-basis-senior-talan-geneva",
+        "fr": "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Consultant SAP Basis senior",
+      "titleByLocale": {
+        "it": "Consulente SAP Basis senior",
+        "en": "Senior SAP Basis Consultant",
+        "de": "Berater SAP Basis senior",
+        "fr": "Consultant SAP Basis senior"
+      },
+      "description": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\n Vous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\n Au-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant",
+      "descriptionByLocale": {
+        "it": "Stiamo cercando un consulente di base SAP senior per intervenire in ambienti SAP esigenti, in progetti con un'alta dimensione tecnica.\nSi svolgerà un ruolo chiave nell'amministrazione, l'evoluzione e l'ottimizzazione delle infrastrutture SAP, portando la vostra esperienza su problemi tecnici complessi.\nOltre alle attività operative, dovrai:\n\n• Interventi tecnici pilota sugli ambienti SAP.\n\n• Partecipa a progetti di migrazione, trasformazione e rilascio.\n\n• Assicurare prestazioni, stabilità e disponibilità del sistema.\n\n• Analizzare e risolvere incidenti complessi.\n\n• Porta la tua esperienza nelle scelte architettoniche e negli orientamenti tecnici.\n\n• Collabora con i team di infrastrutture, sicurezza e applicazioni.\n\nSoprattutto, siamo alla ricerca di un profilo con competenze senior SAP BASIS, in grado di agire con autonomia e ostacoli tecnici.\n\n• Esperienza significativa nell'amministrazione SAP Basis, idealmente 8 anni o più.\n\n• Forte controllo degli ambienti SAP e dei loro problemi operativi.\n\n• Esperienza con progetti di migrazione, aggiornamento o trasformazione SAP.\n\n• Buona comprensione delle architetture tecniche e dei problemi di performance.\n\n• Capacità di diagnosticare e risolvere problemi complessi.\n\n• Autonomia, rigore e capacità di essere forza di proposizione.\n\n• Un'esperienza su SAP S/4HANA e SAP HANA sarà una vera risorsa.\n\n• Lingue: Inglese e Francese",
+        "en": "We are looking for a Senior SAP Base Consultant to intervene on demanding SAP environments, in projects with a high technical dimension.\nYou will play a key role in the administration, evolution and optimization of SAP infrastructures, bringing your expertise on complex technical issues.\nBeyond operational activities, you will have to:\n\n• Pilot technical interventions on SAP environments.\n\n• Participate in migration, transformation and release projects.\n\n• Ensure system performance, stability and availability.\n\n• Analyze and resolve complex incidents.\n\n• Bring your expertise in architectural choices and technical orientations.\n\n• Collaborate with infrastructure, security and application teams.\n\nAbove all, we are looking for a profile with SAP BASIS senior expertise, capable of acting with autonomy and technical hindrance.\n\n• Significant experience in SAP Basis administration, ideally 8 years or more.\n\n• Strong control of SAP environments and their operating problems.\n\n• Experience with SAP migration, upgrade or transformation projects.\n\n• Good understanding of technical architectures and performance issues.\n\n• Ability to diagnose and solve complex issues.\n\n• Autonomy, rigor and ability to be force of proposition.\n\n• An experience on SAP S/4HANA and SAP HANA will be a real asset.\n\n• Languages: English & French",
+        "de": "Wir suchen einen Senior SAP Base Consultant, der in anspruchsvollen SAP-Umgebungen in Projekten mit hoher technischer Dimension interveniert.\nSie spielen eine Schlüsselrolle bei der Verwaltung, Weiterentwicklung und Optimierung von SAP-Infrastrukturen und bringen Ihre Expertise zu komplexen technischen Fragestellungen mit.\nÜber die operativen Aktivitäten hinaus müssen Sie:\n\n• Pilottechnische Interventionen in SAP-Umgebungen.\n\n• Teilnahme an Migrations-, Transformations- und Release-Projekten.\n\n• Gewährleistung der Systemleistung, Stabilität und Verfügbarkeit.\n\n• Analysieren und Beheben komplexer Vorfälle.\n\n• Bringen Sie Ihre Expertise in architektonischen Entscheidungen und technischen Ausrichtungen ein.\n\n• Zusammenarbeit mit Infrastruktur-, Sicherheits- und Anwendungsteams.\n\nWir suchen vor allem ein Profil mit SAP BASIS Senior Expertise, das autonom und technisch hinderlich agieren kann.\n\n• Bedeutende Erfahrung in der SAP Basis Administration, idealerweise 8 Jahre oder mehr.\n\n• Starke Kontrolle über SAP-Umgebungen und deren Betriebsprobleme.\n\n• Erfahrung mit SAP Migrations-, Upgrade- oder Transformationsprojekten.\n\n• Gutes Verständnis von technischen Architekturen und Leistungsfragen.\n\n• Fähigkeit, komplexe Probleme zu diagnostizieren und zu lösen.\n\n• Autonomie, Strenge und Fähigkeit, Aussagekraft zu sein.\n\n• Eine Erfahrung mit SAP S/4HANA und SAP HANA wird eine echte Bereicherung sein.\n\n• Sprachen: Englisch & Französisch",
+        "fr": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\nVous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\nAu-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant"
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:38:26.456Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:25:59.781Z",
+      "postedDate": "2026-12-18T14:25:59.781Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
+      "jobReqId": "744000167898329",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:56.987Z",
+      "salaryMin": 97500,
+      "salaryMax": 168000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 168000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T22:38:26.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -699,7 +699,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:42:13.087Z",
+      "crawledAt": "2026-12-24T22:38:26.444Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -746,7 +746,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:42:13.087Z",
+      "validThrough": "2027-03-18T22:38:26.444Z",
       "validThroughSource": "last-observed-window"
     }
   ]

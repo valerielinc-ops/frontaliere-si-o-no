@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vista",
-  "assembledAt": "2026-12-25T22:44:22.167Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T10:52:20.302Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "vista-9ce3a7fa4ae4",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/zubonpx8e5gtjyws5ehwfzllwb0pz74o72rpd7h661kw1moxkb05npdwyvqh4od4",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:12.116Z",
+      "crawledAt": "2026-12-24T10:52:16.617Z",
       "addressLocality": "Pfäffikon SZ",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:44:12.116Z",
+      "validThrough": "2027-01-23T10:52:16.617Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/q1uxhlk4ugvk4qm56pfcdmyzk70dlxq304kjsmjl5mnxajod6w58p5tcjwozc73c",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:11.499Z",
+      "crawledAt": "2026-12-24T10:52:16.009Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:44:11.499Z",
+      "validThrough": "2027-01-23T10:52:16.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/34wjhugkhodmc81hx5zfo4hnm7szw0psytab6xo5ii0qnqvuv5tck25owck6k7di",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:10.896Z",
+      "crawledAt": "2026-12-24T10:52:15.397Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -260,13 +260,12 @@
       "pensum": "20 - 30%",
       "pensumMin": 20,
       "pensumMax": 30,
-      "previousSlugs": [
-        "orthoptist-in-40-50-vista-binningen",
-        "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
-        "orthoptist-in-20-30-vista-binningen",
-        "ortottista-40-50-vista-augenpraxen-kliniken-binningen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "orthoptist-in-40-50-vista-binningen",
+          "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
+          "orthoptist-in-20-30-vista-binningen"
+        ],
         "it": [
           "orthoptist-in-40-50-vista-binningen",
           "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
@@ -277,16 +276,17 @@
           "orthoptist-in-40-50-vista-binningen",
           "orthoptist-in-20-30-vista-binningen"
         ],
-        "de": [
-          "orthoptist-in-40-50-vista-binningen",
-          "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
-          "orthoptist-in-20-30-vista-binningen"
-        ],
         "fr": [
           "orthoptist-in-40-50-vista-binningen",
           "orthoptist-in-20-30-vista-binningen"
         ]
       },
+      "previousSlugs": [
+        "orthoptist-in-40-50-vista-binningen",
+        "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
+        "orthoptist-in-20-30-vista-binningen",
+        "ortottista-40-50-vista-augenpraxen-kliniken-binningen"
+      ],
       "firstSeenAt": "2026-10-09T21:13:11.485Z",
       "salaryMin": 26300,
       "salaryMax": 37200,
@@ -302,7 +302,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:44:10.896Z",
+      "validThrough": "2027-01-23T10:52:15.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -336,7 +336,7 @@
       "url": "https://link.ostendis.com/publication/orthoptist-in/dul5dxoy8qyz33zid7e8ifz7mskrulow1xewdr5vt1hp73iji0coq12ehvrmbyq5",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:10.285Z",
+      "crawledAt": "2026-12-24T10:52:14.788Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -360,23 +360,23 @@
       "pensum": "60%",
       "pensumMin": 60,
       "pensumMax": 60,
-      "previousSlugs": [
-        "orthoptist-in-60-vista-basel"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "orthoptist-in-60-vista-basel"
+        ],
         "it": [
           "orthoptist-in-60-vista-basel"
         ],
         "en": [
           "orthoptist-in-60-vista-basel"
         ],
-        "de": [
-          "orthoptist-in-60-vista-basel"
-        ],
         "fr": [
           "orthoptist-in-60-vista-basel"
         ]
       },
+      "previousSlugs": [
+        "orthoptist-in-60-vista-basel"
+      ],
       "firstSeenAt": "2026-11-11T21:19:06.571Z",
       "salaryMin": 52500,
       "salaryMax": 74400,
@@ -392,7 +392,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:44:10.285Z",
+      "validThrough": "2027-02-09T10:52:14.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -427,7 +427,7 @@
       "url": "https://link.ostendis.com/publication/augenoptiker-in/dgslcit25yh4ut1nb2dlozpnv1ic7iz5gx6kov0mtqdd72kkyyy4r9eo6nmiu3qo",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:09.680Z",
+      "crawledAt": "2026-12-24T10:52:14.175Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -480,7 +480,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:44:09.680Z",
+      "validThrough": "2027-02-16T10:52:14.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -515,7 +515,7 @@
       "url": "https://link.ostendis.com/publication/praxisleitung/z1mzuekcwfcabzm6i77yo4yzu367bon9nolshmoqbmieqlqzgfaszhze1cbkdtlx",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:09.066Z",
+      "crawledAt": "2026-12-24T10:52:13.567Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -568,7 +568,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:44:09.066Z",
+      "validThrough": "2027-02-21T10:52:13.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -603,7 +603,7 @@
       "url": "https://link.ostendis.com/publication/pflegefachperson-hf-fage-patientenvorbereitung/qskhd7q6twmdc68cm4hmaivfs65exiayr8zf5t7o0124h4kmn4f9dfbpli74xion",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:08.440Z",
+      "crawledAt": "2026-12-24T10:52:12.938Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -656,7 +656,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:44:08.440Z",
+      "validThrough": "2027-03-02T10:52:12.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -690,7 +690,7 @@
       "url": "https://link.ostendis.com/publication/fage-dipl-pflegefachperson/6ntu8fbt8ff8m2ky7om03te7r13uufnqfpcdl05efaxah3smx0t5p5coto67o0pv",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:07.816Z",
+      "crawledAt": "2026-12-24T10:52:12.312Z",
       "addressLocality": "Dättwil AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -782,7 +782,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:44:07.816Z",
+      "validThrough": "2027-03-02T10:52:12.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -817,7 +817,7 @@
       "url": "https://link.ostendis.com/publication/mitarbeiter-in-service-centre/2dvkmndlztlo0mqc6fp1czb1ltrlqwrztccvdmdvdoppk1zqiznce7rsahzsvwr4",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:07.196Z",
+      "crawledAt": "2026-12-24T10:52:11.695Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -870,7 +870,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:44:07.196Z",
+      "validThrough": "2027-03-02T10:52:11.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -904,7 +904,7 @@
       "url": "https://link.ostendis.com/publication/springer-medizinische-praxisassistenz-oder-augenoptiker-in/njpakpo8fo0dx4d1bz2e0dqexd52zjf52twdn4tgc0u0f36xv6w1jlows7t6dgdx",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:06.586Z",
+      "crawledAt": "2026-12-24T10:52:11.087Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -959,7 +959,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:44:06.586Z",
+      "validThrough": "2027-03-18T10:52:11.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -994,7 +994,7 @@
       "url": "https://link.ostendis.com/publication/leitung-qualitaetsmanagement-prozesse/ncnnetsehub0il2nxf2o2vt7aokuf0crkruwym0dfl72badmvf6mkohieeglaza5",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:05.964Z",
+      "crawledAt": "2026-12-24T10:52:10.461Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1047,7 +1047,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:44:05.964Z",
+      "validThrough": "2027-02-04T10:52:10.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1081,7 +1081,7 @@
       "url": "https://link.ostendis.com/publication/augenoptiker-in-oder-praxisassistent-in/7pld6d5bb626kvodcevq8ffj4yprnbztyxqdyw2meqqomp7ivfohydqrb077hfvz",
       "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:05.335Z",
+      "crawledAt": "2026-12-24T10:52:09.824Z",
       "addressLocality": "Brugg AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1141,91 +1141,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:44:05.335Z",
+      "validThrough": "2027-03-22T10:52:09.824Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "vista-259795fb5f2a",
-      "slug": "wissenschaftliche-r-collaboratore-trice-klinische-forschung-60-80-vista-augenpraxen-kliniken-binningen",
-      "slugByLocale": {
-        "de": "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen",
-        "it": "wissenschaftliche-r-collaboratore-trice-klinische-forschung-60-80-vista-augenpraxen-kliniken-binningen",
-        "en": "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen",
-        "fr": "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen"
-      },
-      "company": "Vista Augenpraxen & Kliniken",
-      "companyKey": "vista",
-      "companyDomain": "vista.ch",
-      "title": "Wissenschaftliche/r Mitarbeiter/in Klinische Forschung 60 - 80%",
-      "titleByLocale": {
-        "de": "Wissenschaftliche/r Mitarbeiter/in Klinische Forschung 60 - 80%",
-        "it": "Collaboratore/trice scientifico/a nella ricerca clinica 60 - 80%",
-        "en": "Research Associate, Clinical Research 60 - 80%",
-        "fr": "Collaborateur·trice scientifique en recherche clinique à 60 - 80 %"
-      },
-      "description": "Zur Verstärkung unseres Teams suchen wir per sofort oder nach Vereinbarung eine qualifizierte und engagierte Persönlichkeit als Die Vista Augenpraxen & Kliniken sind mit ihren rund 35 Standorten und etwa 500 Mitarbeitenden die grösste Anbieterin der Augenmedizin in der Schweiz. Wir bieten erstklassige medizinische Leistungen für unsere Patienten und setzen Standards in den Fachdisziplinen der Augenheilkunde, Augenchirurgie und der Augenlasermedizin. Binningen Ihre Aufgaben\n• Vorbereitung, Einreichung und Betreuung klinischer Studien bei Ethikkommissionen und Swissmedic inklusive Studienregistrierungen (z. B. BASEC, SNCTP und ClinicalTrials.gov)\n• Erstellung und Aktualisierung von Studiendokumenten sowie fristgerechte Berichterstattung\n• Durchführung statistischer Auswertungen und Beratung zu Studiendesign und Fallzahlberechnungen\n• Mitarbeit bei wissenschaftlichen Publikationen, Abstracts und Präsentationen\n• Unterstützung bei Studienbudgets, Verträgen und finanzieller Administration\n• Betreuung von Sponsoren und Forschungspartnern sowie Unterstützung bei Audits und Monitoring\n• Fachliche Anleitung und Begleitung von Assistenzärzt:innen, Doktorand:innen und Masterstudierenden\n• Sicherstellung von Datenmanagement, Qualitätssicherung und Archivierung gemäss GCP\n• Aufbau eines gruppenweiten Literaturservices sowie Organisation von Studentenunterricht und Hospitationen an der Vista Augenklinik Binningen Das bringen Sie mit\n• Abgeschlossenes Hochschulstudium (Master) in Psychologie, Biomedizin oder Naturwissenschaften; Promotion von Vorteil\n• Mehrjährige Erfahrung in der klinischen Forschung\n• GCP-Zertifikat und Kenntnisse der Schweizer regulatorischen Anforderungen\n• Fundierte Statistikkenntnisse und Erfahrung mit Statistiksoftware (SPSS, R oder Stata)\n• Erfahrung im wissenschaftlichen Schreiben\n• Sehr gute Deutsch- und Englischkenntnisse (C1); Französisch von Vorteil\n• Strukturierte, selbständige und zuverlässige Arbeitsweise mit ausgeprägtem Organisationsgeschick\n• Kommunikationsstarke, teamfähige und verantwortungsbewusste Persönlichkeit mit Diskretion im Umgang mit Patienten- und Studiendaten\n• Freude an der Begleitung junger Ärzt:innen und am direkten Patientenkontakt Wir bieten Ihnen\n• Attraktive Anstellungsbedingungen: Profitieren Sie von mindestens fünf Wochen Ferien, starken Sozialleistungen wie einer überdurchschnittlichen Arbeitgeberbeteiligung an Ihrer beruflichen Vorsorge und einer privaten Unfallversicherung weltweit.\n• Teamgeist: Erleben Sie eine offene Du-Kultur, flache Hierarchien und diverse grosszügige Mitarbeiteranlässe.\n• Ihre Entwicklung: Wir fördern Sie und unterstützen Ihre Weiterbildung, damit Sie kontinuierlich wachsen und neue Perspektiven entdecken können. Zusätzlich dürfen Sie von unserem kostenlosen und umfangreichen internen Weiterbildungsangebot der Vista Academy profitieren.\n• Work-Life-Balance: Geniessen Sie regelmässige Arbeitszeiten ohne Nacht- und Wochenenddienst für verlässliche Planung und eine ausgewogene Balance zwischen Beruf und Privatleben.\n• Arbeitsumfeld: Freuen Sie sich auf einen modernen Arbeitsplatz mit neuester Medizintechnologie sowie ausgezeichneter ÖV-Anbindung – inklusive Halbtax als attraktiver Zusatz. Der Standort\n• Standort: Vista Augenklinik Binningen\n• Strasse: Hauptstrasse 55\n• Stadt: 4102 Binningen\n• Land: Schweiz Wir freuen uns sehr, Sie kennenzulernen. Bei Fragen dürfen Sie sich gerne an Sabrina Cassan unter Tel. +41 61 551 40 33 wenden. Jetzt bewerben Ich freue mich, Sie auf dem Weg zu Ihrem Traumjob begleiten zu dürfen. Für Fragen stehe ich Ihnen gerne zur Verfügung. Interessiert? Sabrina Cassan HR Managerin +41 61 551 40 33 Sie kennen Ihre Ziele - wir den Weg dorthin. Darin sind wir stark und erfahren. Wir engagieren uns für Sie und stellen Ihre Persönlichkeit ins Zentrum unserer Arbeit. Seit über drei Jahrzehnten, professionell, kompetent, flexibel und fair. Die Vista Augenpraxen und Kliniken bieten ihren Mitarbeitenden eine Vielzahl an Benefits, die das Arbeitsumfeld bereichern und die persönliche Entwicklung fördern. Eine Auswahl hiervon findet sich hier . Adresse Vista Augenpraxen und Kliniken Viaduktstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook",
-      "descriptionByLocale": {
-        "de": "Zur Verstärkung unseres Teams suchen wir per sofort oder nach Vereinbarung eine qualifizierte und engagierte Persönlichkeit als Die Vista Augenpraxen & Kliniken sind mit ihren rund 35 Standorten und etwa 500 Mitarbeitenden die grösste Anbieterin der Augenmedizin in der Schweiz. Wir bieten erstklassige medizinische Leistungen für unsere Patienten und setzen Standards in den Fachdisziplinen der Augenheilkunde, Augenchirurgie und der Augenlasermedizin. Binningen Ihre Aufgaben\n• Vorbereitung, Einreichung und Betreuung klinischer Studien bei Ethikkommissionen und Swissmedic inklusive Studienregistrierungen (z. B. BASEC, SNCTP und ClinicalTrials.gov)\n• Erstellung und Aktualisierung von Studiendokumenten sowie fristgerechte Berichterstattung\n• Durchführung statistischer Auswertungen und Beratung zu Studiendesign und Fallzahlberechnungen\n• Mitarbeit bei wissenschaftlichen Publikationen, Abstracts und Präsentationen\n• Unterstützung bei Studienbudgets, Verträgen und finanzieller Administration\n• Betreuung von Sponsoren und Forschungspartnern sowie Unterstützung bei Audits und Monitoring\n• Fachliche Anleitung und Begleitung von Assistenzärzt:innen, Doktorand:innen und Masterstudierenden\n• Sicherstellung von Datenmanagement, Qualitätssicherung und Archivierung gemäss GCP\n• Aufbau eines gruppenweiten Literaturservices sowie Organisation von Studentenunterricht und Hospitationen an der Vista Augenklinik Binningen Das bringen Sie mit\n• Abgeschlossenes Hochschulstudium (Master) in Psychologie, Biomedizin oder Naturwissenschaften; Promotion von Vorteil\n• Mehrjährige Erfahrung in der klinischen Forschung\n• GCP-Zertifikat und Kenntnisse der Schweizer regulatorischen Anforderungen\n• Fundierte Statistikkenntnisse und Erfahrung mit Statistiksoftware (SPSS, R oder Stata)\n• Erfahrung im wissenschaftlichen Schreiben\n• Sehr gute Deutsch- und Englischkenntnisse (C1); Französisch von Vorteil\n• Strukturierte, selbständige und zuverlässige Arbeitsweise mit ausgeprägtem Organisationsgeschick\n• Kommunikationsstarke, teamfähige und verantwortungsbewusste Persönlichkeit mit Diskretion im Umgang mit Patienten- und Studiendaten\n• Freude an der Begleitung junger Ärzt:innen und am direkten Patientenkontakt Wir bieten Ihnen\n• Attraktive Anstellungsbedingungen: Profitieren Sie von mindestens fünf Wochen Ferien, starken Sozialleistungen wie einer überdurchschnittlichen Arbeitgeberbeteiligung an Ihrer beruflichen Vorsorge und einer privaten Unfallversicherung weltweit.\n• Teamgeist: Erleben Sie eine offene Du-Kultur, flache Hierarchien und diverse grosszügige Mitarbeiteranlässe.\n• Ihre Entwicklung: Wir fördern Sie und unterstützen Ihre Weiterbildung, damit Sie kontinuierlich wachsen und neue Perspektiven entdecken können. Zusätzlich dürfen Sie von unserem kostenlosen und umfangreichen internen Weiterbildungsangebot der Vista Academy profitieren.\n• Work-Life-Balance: Geniessen Sie regelmässige Arbeitszeiten ohne Nacht- und Wochenenddienst für verlässliche Planung und eine ausgewogene Balance zwischen Beruf und Privatleben.\n• Arbeitsumfeld: Freuen Sie sich auf einen modernen Arbeitsplatz mit neuester Medizintechnologie sowie ausgezeichneter ÖV-Anbindung – inklusive Halbtax als attraktiver Zusatz. Der Standort\n• Standort: Vista Augenklinik Binningen\n• Strasse: Hauptstrasse 55\n• Stadt: 4102 Binningen\n• Land: Schweiz Wir freuen uns sehr, Sie kennenzulernen. Bei Fragen dürfen Sie sich gerne an Sabrina Cassan unter Tel. +41 61 551 40 33 wenden. Jetzt bewerben Ich freue mich, Sie auf dem Weg zu Ihrem Traumjob begleiten zu dürfen. Für Fragen stehe ich Ihnen gerne zur Verfügung. Interessiert? Sabrina Cassan HR Managerin +41 61 551 40 33 Sie kennen Ihre Ziele - wir den Weg dorthin. Darin sind wir stark und erfahren. Wir engagieren uns für Sie und stellen Ihre Persönlichkeit ins Zentrum unserer Arbeit. Seit über drei Jahrzehnten, professionell, kompetent, flexibel und fair. Die Vista Augenpraxen und Kliniken bieten ihren Mitarbeitenden eine Vielzahl an Benefits, die das Arbeitsumfeld bereichern und die persönliche Entwicklung fördern. Eine Auswahl hiervon findet sich hier . Adresse Vista Augenpraxen und Kliniken Viaduktstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook",
-        "it": "Per rafforzare il nostro team, stiamo cercando una personalità qualificata e impegnata come Vista Eye Practices & Clinics, con i suoi circa 35 sedi e circa 500 dipendenti, è il più grande fornitore di farmaci per gli occhi in Svizzera. Offriamo servizi medici di prima classe ai nostri pazienti e stabiliamo standard nelle discipline di oftalmologia, chirurgia oculare e medicina occhio laser. Binning i tuoi compiti\n• Preparazione, presentazione e supervisione di studi clinici a comitati etici e Swissmedic tra cui registrazioni di studio (ad esempio BASEC, SNCTP e ClinicalTrials.gov)\n• Preparazione e aggiornamento di documenti di studio e report tempestivi\n• Conduzione delle valutazioni statistiche e dei consigli sulla progettazione e i calcoli dei numeri di casi\n• Collaborazione in pubblicazioni scientifiche, astratti e presentazioni\n• Sostegno a bilanci di studio, contratti e amministrazione finanziaria\n• Supporto per sponsor e partner di ricerca, nonché supporto per audit e monitoraggio\n• Guida professionale e accompagnamento di medici assistenti:donne, dottorandi:donne e studenti master\n• Garantire la gestione dei dati, la garanzia della qualità e l'archiviazione secondo GCP\n• Istituzione di un servizio di letteratura a livello di gruppo e organizzazione di lezioni di studente e stage presso la Vista Eye Clinic Binningen Ecco cosa portano con loro.\n• Laurea universitaria completata (Master's) in psicologia, biomedicina o scienze naturali; Promozione dei vantaggi\n• Diversi anni di esperienza nella ricerca clinica\n• Certificato GCP e conoscenza dei requisiti normativi svizzeri\n• Conoscenze e esperienze statistiche sonore con software statistico (SPSS, R o Stata)\n• Esperienza nella scrittura scientifica\n• Conoscenza molto buona di tedesco e inglese (C1); vantaggio francese\n• Metodo di lavoro strutturato, indipendente e affidabile con forti competenze organizzative\n• personalità responsabile e responsabile della comunicazione, responsabile e responsabile nel trattare i dati del paziente e dello studio\n• Gioia di accompagnamento giovani medici: contatto interno e diretto paziente\n• Condizioni di lavoro attraenti: beneficia di almeno cinque settimane di ferie, forti benefici sociali come una partecipazione del datore di lavoro superiore alla media alla pensione professionale e l'assicurazione infortunio privato in tutto il mondo.\n• Spirito di squadra: sperimentare una cultura aperta, gerarchie piatte e vari generosi eventi dei dipendenti.\n• Il vostro sviluppo: Vi promuoviamo e sosteniamo la vostra formazione ulteriore in modo da poter crescere continuamente e scoprire nuove prospettive. Inoltre, è possibile beneficiare della nostra offerta di formazione interna gratuita e completa della Vista Academy.\n• Equilibrio vita-lavoro: Godetevi ore di lavoro regolari senza servizio notturno e fine settimana per una pianificazione affidabile e un equilibrio tra lavoro e vita privata.\n• Ambiente di lavoro: Godetevi un luogo di lavoro moderno con le più recenti tecnologie mediche e ottimi collegamenti con i trasporti pubblici – compresa la metà fiscale come un'aggiunta attraente. Location\n• Ubicazione: Vista Eye Clinic Binningen\n• Strada: strada principale 55\n• Città: 4102 Binningen\n• Paese: Svizzera Siamo molto felici di conoscervi. Se avete domande, si prega di contattare Sabrina Cassan a Tel. +41 61 551 40 33. Ora sono felice di accompagnarvi sulla strada per il vostro lavoro da sogno. Sarò volentieri a vostra disposizione per le domande. Interessante? Sabrina Cassan HR Manager +41 61 551 40 33 Conosci i tuoi obiettivi, noi conosciamo la strada. In questo siamo forti ed esperti. Ci impegniamo a voi e mettiamo la vostra personalità al centro del nostro lavoro. Per oltre tre decenni, professionale, competente, flessibile e giusto. Le pratiche oculari e cliniche Vista offrono ai propri dipendenti una varietà di vantaggi che arricchiscono l'ambiente di lavoro e promuovono lo sviluppo personale. Una selezione di questi può essere trovato qui. Indirizzo Vista Eye Practices and Clinics Viaductstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook",
-        "en": "To strengthen our team, we are looking for a qualified and committed personality as Vista Eye Practices & Clinics, with its approximately 35 locations and approximately 500 employees, is the largest provider of eye medicine in Switzerland. We offer first-class medical services to our patients and set standards in the disciplines of ophthalmology, eye surgery and laser eye medicine. Binning your tasks\n• Preparation, submission and supervision of clinical studies to ethics committees and Swissmedic including study registrations (e.g. BASEC, SNCTP and ClinicalTrials.gov)\n• Preparation and updating of study documents and timely reporting\n• Conduct of statistical evaluations and advice on study design and case number calculations\n• Collaboration in scientific publications, abstracts and presentations\n• Support for study budgets, contracts and financial administration\n• Support for sponsors and research partners as well as support for audits and monitoring\n• Professional guidance and accompaniment of assistant doctors:women, doctoral student:women and master students\n• Ensuring data management, quality assurance and archiving according to GCP\n• Establishment of a group-wide literature service and organization of student lessons and internships at the Vista Eye Clinic Binningen This is what they bring with them.\n• Completed university degree (Master's) in psychology, biomedicine or natural sciences; Promotion of benefits\n• Several years of experience in clinical research\n• GCP certificate and knowledge of Swiss regulatory requirements\n• Sound statistical knowledge and experience with statistical software (SPSS, R or Stata)\n• Experience in scientific writing\n• Very good knowledge of German and English (C1); French advantage\n• Structured, independent and reliable working method with strong organisational skills\n• Communication-strong, team-capable and responsible personality with discretion in dealing with patient and study data\n• Joy of accompanying young doctors: inside and direct patient contact We offer them\n• Attractive employment conditions: Benefit from at least five weeks of holidays, strong social benefits such as an above-average employer participation in your occupational pension and private accident insurance worldwide.\n• Team spirit: Experience an open du-culture, flat hierarchies and various generous employee events.\n• Your development: We promote you and support your further education so that you can continuously grow and discover new perspectives. In addition, you can benefit from our free and comprehensive internal training offer of the Vista Academy.\n• Work-life balance: Enjoy regular working hours without night and weekend service for reliable planning and a balance between work and private life.\n• Working environment: Enjoy a modern workplace with the latest medical technology and excellent public transport connections – including half tax as an attractive addition. Location\n• Location: Vista Eye Clinic Binningen\n• Street: main road 55\n• City: 4102 Binningen\n• Country: Switzerland We are very happy to meet you. If you have any questions, please contact Sabrina Cassan at Tel. +41 61 551 40 33. Now I am happy to accompany you on the way to your dream job. I will gladly be at your disposal for questions. Interested? Sabrina Cassan HR Manager +41 61 551 40 33 You know your goals - we know the way there. In this we are strong and experienced. We are committed to you and put your personality at the center of our work. For over three decades, professional, competent, flexible and fair. The Vista eye practices and clinics offer their employees a variety of benefits that enrich the working environment and promote personal development. A selection of these can be found here. Address Vista Eye Practices and Clinics Viaductstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook",
-        "fr": "Pour renforcer notre équipe, nous recherchons une personnalité qualifiée et engagée en tant que Vista Eye Practices & Clinics, avec ses quelque 35 emplacements et environ 500 employés, est le plus grand fournisseur de médecine oculaire en Suisse. Nous offrons des services médicaux de première classe à nos patients et établissons des normes dans les disciplines de l'ophtalmologie, de la chirurgie oculaire et de la médecine oculaire au laser. Raccordement de vos tâches\n• Préparation, soumission et supervision des études cliniques aux comités d'éthique et à Swissmedic, y compris les enregistrements d'études (par exemple, BASEC, SNCTP et ClinicalTrials.gov)\n• Élaboration et mise à jour des documents d ' étude et établissement des rapports en temps voulu\n• Évaluations statistiques et conseils sur la conception des études et le calcul du nombre de cas\n• Collaboration dans les publications scientifiques, les résumés et les présentations\n• Appui aux budgets d'études, aux contrats et à l'administration financière\n• Soutien aux commanditaires et aux partenaires de recherche ainsi qu'aux audits et au suivi\n• Orientation professionnelle et accompagnement des médecins adjoints:femmes, doctorantes:femmes et masters\n• Assurer la gestion des données, l ' assurance de la qualité et l ' archivage conformément au Protocole de Kyoto\n• Création d'un service de littérature à l'échelle du groupe et organisation de cours et de stages étudiants à la Vista Eye Clinic Binningen C'est ce qu'ils apportent.\n• Diplôme universitaire (maîtrise) en psychologie, en biomédecine ou en sciences naturelles; Promotion des avantages\n• Plusieurs années d'expérience en recherche clinique\n• Certificat GCP et connaissance des exigences réglementaires suisses\n• Connaissances statistiques solides et expérience des logiciels statistiques (SPSS, R ou Stata)\n• Expérience en écriture scientifique\n• Très bonne connaissance de l'allemand et de l'anglais (C1); avantage français\n• Méthode de travail structurée, indépendante et fiable, dotée de solides compétences organisationnelles\n• Personnalité forte, apte à l'équipe et responsable, avec discrétion dans le traitement des données sur les patients et les études\n• Joy d'accompagner de jeunes médecins : contact intérieur et direct avec le patient Nous leur offrons\n• Conditions d'emploi attractives: Bénéficiez d'au moins cinq semaines de vacances, de prestations sociales fortes telles qu'une participation de l'employeur à votre pension professionnelle et à l'assurance accidents privés dans le monde entier.\n• Esprit d'équipe : Vivez une du-culture ouverte, des hiérarchies plates et divers événements d'employés généreux.\n• Votre développement: Nous vous encourageons et soutenons votre formation continue afin que vous puissiez continuellement grandir et découvrir de nouvelles perspectives. En outre, vous pouvez bénéficier de notre offre de formation interne gratuite et complète de l'Académie Vista.\n• Équilibre entre le travail et la vie personnelle : Profitez d'heures de travail régulières sans service de nuit et de fin de semaine pour une planification fiable et un équilibre entre le travail et la vie privée.\n• Environnement de travail: Profitez d'un lieu de travail moderne avec la technologie médicale la plus récente et d'excellentes connexions de transport en commun – y compris la moitié de la taxe comme un ajout attrayant. Lieu\n• Lieu: Vista Eye Clinic Binningen\n• Rue : route principale 55\n• Ville: 4102 Binningen\n• Pays: Suisse Nous sommes très heureux de vous rencontrer. Si vous avez des questions, veuillez contacter Sabrina Cassan au +41 61 551 40 33. Maintenant, je suis heureux de vous accompagner sur le chemin de votre travail de rêve. Je serai volontiers à votre disposition pour vos questions. Intéressé ? Sabrina Cassan HR Manager +41 61 551 40 33 Vous connaissez vos objectifs - nous savons comment y aller. En cela, nous sommes forts et expérimentés. Nous sommes engagés envers vous et mettons votre personnalité au centre de notre travail. Depuis plus de trois décennies, professionnel, compétent, flexible et équitable. Les cliniques et les pratiques oculaires Vista offrent à leurs employés divers avantages qui enrichissent l'environnement de travail et favorisent le développement personnel. Une sélection de ceux-ci peut être trouvée ici. Adresse Vista Eye Practices and Clinics Viaductstrasse 42 4051 Basel Mail Link Whatsapp Linkedin Facebook"
-      },
-      "location": "Binningen",
-      "canton": "BL",
-      "url": "https://link.ostendis.com/publication/wissenschaftliche-mitarbeiter-in-klinische-forschung/jes9bln8v56fgke8xse9aufe333mj3bikilm0j6zm6h36gl1vvz3bf54d6clrtph",
-      "source": "Vista Augenpraxen & Kliniken Dedicated Parser (Ostendis JobPublisher)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:44:04.715Z",
-      "addressLocality": "Binningen",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4102",
-      "streetAddress": "Hauptstrasse 55",
-      "category": "Sanità",
-      "contract": "part-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-25",
-      "postedDate": "2026-12-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://link.ostendis.com/publication/wissenschaftliche-mitarbeiter-in-klinische-forschung/jes9bln8v56fgke8xse9aufe333mj3bikilm0j6zm6h36gl1vvz3bf54d6clrtph",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "department": "nichtärztliches Personal",
-      "pensum": "60 - 80%",
-      "pensumMin": 60,
-      "pensumMax": 80,
-      "previousSlugsByLocale": {
-        "it": [
-          "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen"
-        ]
-      },
-      "previousSlugs": [
-        "wissenschaftliche-r-mitarbeiter-in-klinische-forschung-60-80-vista-binningen"
-      ],
-      "salaryMin": 70000,
-      "salaryMax": 99200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 99200,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-25T22:44:04.715Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:44:24.587Z"
     }
   ]
 }

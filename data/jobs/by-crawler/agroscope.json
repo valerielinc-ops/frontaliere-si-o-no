@@ -1,7 +1,7 @@
 {
   "crawlerKey": "agroscope",
-  "assembledAt": "2026-12-25T22:45:25.243Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T22:40:45.404Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "title": "Hoch-/Fachhochschulpraktikant/in Versuchsstation Gemüsebau Ins",
@@ -11,12 +11,12 @@
       "company": "Agroscope",
       "companyKey": "agroscope",
       "companyDomain": "admin.ch",
-      "location": "Ins",
+      "location": "Wädenswil",
       "addressLocality": "Ins",
-      "postalCode": "3232",
+      "postalCode": "8820",
       "addressRegion": "BE",
       "addressCountry": "CH",
-      "canton": "BE",
+      "canton": "ZH",
       "country": "CH",
       "category": "science",
       "sector": "Pubblica amministrazione",
@@ -63,7 +63,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Ins",
       "streetAddressSource": "to-enrich",
@@ -72,31 +72,26 @@
       "previousSlugsByLocale": {
         "it": [
           "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-wadenswil",
-          "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-wadenswil",
-          "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-ins"
+          "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-wadenswil"
         ],
         "en": [
           "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-wadenswil",
           "university-university-of-applied-sciences-intern-at-the-vegetable-growing-experimental-station-in-ins-agroscope",
-          "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-ins",
-          "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-ins"
+          "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-ins"
         ],
         "fr": [
           "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-wadenswil",
-          "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-ins",
-          "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-ins"
+          "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-ins"
         ],
         "de": [
-          "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-ins",
-          "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-ins"
+          "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-ins"
         ]
       },
       "previousSlugs": [
         "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-wadenswil",
         "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-wadenswil",
         "university-university-of-applied-sciences-intern-at-the-vegetable-growing-experimental-station-in-ins-agroscope",
-        "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-ins",
-        "hoch-fachhochschulpraktikant-in-versuchsstation-gemusebau-ins-agroscope-ins"
+        "tirocinante-universitario-a-stazione-sperimentale-di-orticoltura-di-ins-agroscope-ins"
       ]
     },
     {
@@ -107,12 +102,12 @@
       "company": "Agroscope",
       "companyKey": "agroscope",
       "companyDomain": "admin.ch",
-      "location": "Posieux",
+      "location": "Wädenswil",
       "addressLocality": "Posieux",
-      "postalCode": "1725",
+      "postalCode": "8820",
       "addressRegion": "FR",
       "addressCountry": "CH",
-      "canton": "FR",
+      "canton": "ZH",
       "country": "CH",
       "category": "management",
       "sector": "Pubblica amministrazione",
@@ -148,9 +143,9 @@
       "previousSlugsByLocale": {
         "it": [
           "risorse-umane-leiter-in-agroscope-posieux",
+          "hr-leiter-in-agroscope-posieux",
           "responsabile-hr-agroscope-wadenswil",
-          "hr-leiter-in-agroscope-wadenswil",
-          "hr-leiter-in-agroscope-posieux"
+          "hr-leiter-in-agroscope-wadenswil"
         ],
         "de": [
           "hr-leiter-in-agroscope-wadenswil",
@@ -181,8 +176,8 @@
         "responsable-rh-agroscope-wadenswil",
         "responsabile-hr-agroscope-posieux"
       ],
-      "salaryMin": 102500,
-      "salaryMax": 165000,
+      "salaryMin": 110500,
+      "salaryMax": 178000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -190,12 +185,12 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 102500,
-          "maxValue": 165000,
+          "minValue": 110500,
+          "maxValue": 178000,
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Posieux",
       "streetAddressSource": "to-enrich",
@@ -292,7 +287,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
@@ -307,7 +302,7 @@
       "company": "Agroscope",
       "companyKey": "agroscope",
       "companyDomain": "admin.ch",
-      "location": "Zürich",
+      "location": "Wädenswil",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -348,8 +343,8 @@
       "previousSlugsByLocale": {
         "it": [
           "collaboratore-trice-in-im-facility-management-hauswartung-agroscope-zurich",
-          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
-          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich"
+          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-zurich",
+          "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil"
         ],
         "en": [
           "mitarbeiter-in-im-facility-management-hauswartung-agroscope-wadenswil",
@@ -386,7 +381,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -401,7 +396,7 @@
       "company": "Agroscope",
       "companyKey": "agroscope",
       "companyDomain": "admin.ch",
-      "location": "Zürich",
+      "location": "Wädenswil",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -443,8 +438,7 @@
         "it": [
           "wissenschaftliche-r-collaboratore-trice-in-insektenresistenz-beim-raps-agroscope-zurich",
           "ricercatore-ricercatrice-resistenza-agli-insetti-nel-colza-agroscope-wadenswil",
-          "wissenschaftliche-r-mitarbeiter-in-insektenresistenz-beim-raps-agroscope-wadenswil",
-          "wissenschaftliche-r-mitarbeiter-in-insektenresistenz-beim-raps-agroscope-zurich"
+          "wissenschaftliche-r-mitarbeiter-in-insektenresistenz-beim-raps-agroscope-wadenswil"
         ],
         "en": [
           "wissenschaftliche-r-collaboratore-trice-in-insektenresistenz-beim-raps-agroscope-zurich",
@@ -485,7 +479,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -500,7 +494,7 @@
       "company": "Agroscope",
       "companyKey": "agroscope",
       "companyDomain": "admin.ch",
-      "location": "Zürich",
+      "location": "Wädenswil",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -540,9 +534,9 @@
       "id": "agroscope-7fb131250f6c",
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-gebaudetechnik-agroscope-zurich",
           "responsabile-di-progetto-in-impiantistica-per-edifici-agroscope-wadenswil",
-          "projektleiter-in-gebaudetechnik-agroscope-wadenswil",
-          "projektleiter-in-gebaudetechnik-agroscope-zurich"
+          "projektleiter-in-gebaudetechnik-agroscope-wadenswil"
         ],
         "de": [
           "projektleiter-in-gebaudetechnik-agroscope-wadenswil",
@@ -550,20 +544,18 @@
         ],
         "en": [
           "projektleiter-in-gebaudetechnik-agroscope-wadenswil",
-          "responsabile-di-progetto-in-impiantistica-per-edifici-agroscope-zurich",
-          "projektleiter-in-gebaudetechnik-agroscope-zurich"
+          "responsabile-di-progetto-in-impiantistica-per-edifici-agroscope-zurich"
         ],
         "fr": [
           "projektleiter-in-gebaudetechnik-agroscope-wadenswil",
-          "responsabile-di-progetto-in-impiantistica-per-edifici-agroscope-zurich",
-          "projektleiter-in-gebaudetechnik-agroscope-zurich"
+          "responsabile-di-progetto-in-impiantistica-per-edifici-agroscope-zurich"
         ]
       },
       "previousSlugs": [
         "projektleiter-in-gebaudetechnik-agroscope-wadenswil",
+        "projektleiter-in-gebaudetechnik-agroscope-zurich",
         "responsabile-di-progetto-in-impiantistica-per-edifici-agroscope-wadenswil",
-        "responsabile-di-progetto-in-impiantistica-per-edifici-agroscope-zurich",
-        "projektleiter-in-gebaudetechnik-agroscope-zurich"
+        "responsabile-di-progetto-in-impiantistica-per-edifici-agroscope-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -579,7 +571,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -646,7 +638,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
@@ -762,7 +754,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
@@ -855,7 +847,7 @@
         }
       },
       "streetAddress": "Wädenswil",
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
@@ -947,7 +939,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -977,7 +969,7 @@
       "datePosted": "2026-10-15T12:46:19Z",
       "postedDate": "2026-10-15T12:46:19Z",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-24T22:45:25.026Z",
+      "validThrough": "2027-01-23T22:40:45.067Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Die Schweiz mitgestalten\n\n## Agroscope\nPosieux, Schweiz | 100-100% |\n01.08.2027\nbefristet\n31.07.2030\nJRQ$540-20719\nRte de la Tioleyre 4, 1725 Posieux\n\n## Diesen Beitrag können Sie leisten\n• Planung der verschiedenen Schritte eines Experiments: Aufbau und Kontrolle der Materialien und Geräte; Vorbereitung der Proben aus verschiedenen Matrizen mit Hilfe von Extraktionstechniken\n• Reinigung von Substanzen mit geeignetem Verfahren (Destillation, Zentrifugation, Filtration usw.)\n• Umfassende Charakterisierung von Produkten und deren Reinheit unter Verwendung von Präzisionsanalysegeräten\n• Einsatz digitaler und computergestützter Hilfsmittel zur Datenerfassung und -verarbeitung; Erstellung von Berichten über die durchgeführten Experimente und Präsentation der Ergebnisse\n• Entwicklung von sozialen und persönlichen Kompetenzen, Arbeitstechniken und Fachkenntnissen in Zusammenarbeit mit den Ausbildern und anderen Auszubildenden\n\n## Das macht Sie einzigartig\n• Abgeschlossene obligatorische Schulzeit. Eignung für Mathematik und Naturwissenschaften\n• Interesse an Landwirtschaft und Forschung\n• Offene, neugierige und motivierte Persönlichkeit, Sinn für Organisation und Initiative\n• Fähigkeit, sich in ein dynamisches Team zu integrieren. Fähigkeit, selbstständig und im Team zu arbeiten, Verantwortungsbewusstsein\n• Konzentrationsfähigkeit und Durchhaltevermögen\n• Kenntnisse zweier Amtssprachen\n\n## Auf den Punkt gebracht\nIm Rahmen deiner Ausbildung wirst du mit anderen Forschungsgruppen am Standort Posieux zusammenarbeiten. Auch Kooperationen mit externen Unternehmen werden organisiert. So können wir dir einen abwechslungsreichen Ausbildungsplatz bieten.\n\n## Gutes Essen, gesunde Umwelt\nAgroscope ist das Kompetenzzentrum des Bundes für die Forschung in der Land- und Ernährungswirtschaft. Die Forschenden üben ihre Tätigkeiten an verschiedenen Standorten in der Schweiz aus. Hauptsitz ist Bern-Liebefeld (ab 2026: Posieux FR). Angesiedelt ist Agroscope beim Eidg. Departement für Wirtschaft, Bildung und Forschung WBF.\n\n## Das bieten wir\nArbeiten für die SchweizWir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\nGelebte VielfaltDank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\nGesund am ArbeitsplatzWir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n7 Wochen FerienWir bieten während der Lehre sieben Wochen Ferien pro Jahr und unterstützen so die Erholung neben Arbeit und Schule.\nIndividuelle FörderungWir fördern unsere Lernenden individuell und unterstützen so ihre berufliche Entwicklung konsequenter.\n\n## Zusätzliche Informationen\nDie Forschungsgruppe Futtermittelchemie erbringt analytische Unterstützung für Agroscope-Forschungsprojekte und die amtliche Futtermittelkontrolle (Vollzugsaufgaben). Die Gruppe analysiert und entwickelt Methoden, um eine leistungsfähige und aktuelle Analytik zu gewährleisten, die den Bedürfnissen der landwirtschaftlichen Forschung gerecht wird. Die Labors sind nach ISO 17025 akkreditiert. Zudem werden Lernende zu Chemielaboranten ausgebildet.",
@@ -1045,7 +1037,7 @@
       "streetAddress": "Posieux",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:45:25.026Z",
+      "crawledAt": "2026-12-24T22:40:45.067Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/lernende-als-chemielaborant-in-efz/6c9743ee-85c1-4336-b01c-b65604db4ddf",
       "city": "Wädenswil"

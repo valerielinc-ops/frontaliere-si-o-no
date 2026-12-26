@@ -1,7 +1,7 @@
 {
   "crawlerKey": "baloise",
-  "assembledAt": "2026-12-25T10:48:25.914Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-24T10:37:39.125Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "baloise-fcba44183089",
@@ -34,7 +34,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/berater-w-m-d-private-banking-olten/baae08f3-884a-4f3f-8d20-b23c933fd676",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:48:16.166Z",
+      "crawledAt": "2026-12-24T10:37:35.842Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -80,7 +80,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T10:48:16.166Z",
+      "validThrough": "2027-01-23T10:37:35.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/senior-berater-w-m-d-private-banking-solothurn/5b8cd2c4-0f38-4f4b-9ca1-d5138b8d53f1",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:48:16.164Z",
+      "crawledAt": "2026-12-24T10:37:35.841Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -196,7 +196,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T10:48:16.164Z",
+      "validThrough": "2027-01-23T10:37:35.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +231,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/privatkundenberater-w-m-d-bank-region-solothurn/8b004cab-df59-4102-83a7-e23e3b3051b3",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:48:16.162Z",
+      "crawledAt": "2026-12-24T10:37:35.839Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -280,7 +280,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T10:48:16.162Z",
+      "validThrough": "2027-01-23T10:37:35.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -314,7 +314,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/berater-w-m-d-unternehmenskunden-bank/b8a2d618-e0fc-4e7f-b6c7-24fb0b2bcd28",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:48:16.160Z",
+      "crawledAt": "2026-12-24T10:37:35.837Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -370,7 +370,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T10:48:16.160Z",
+      "validThrough": "2027-01-27T10:37:35.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -404,7 +404,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/kundenberater-kundenservice-beratung-bank-w-m-d/bc41dd02-7fc0-4f7c-a6a2-be1d122dd5e8",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:48:16.158Z",
+      "crawledAt": "2026-12-24T10:37:35.835Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -454,12 +454,10 @@
           "Utilisation sûre des canaux de communication numériques ;"
         ]
       },
-      "previousSlugs": [
-        "kundenberater-inbound-sowie-outbound-und-kundenzone-w-m-d-baloise-solothurn",
-        "kundenberater-inbound-sowie-outbound-e-kundenzone-m-w-d-baloise-solothurn",
-        "kundenberater-kundenservice-amp-beratung-bank-w-m-d-baloise-solothurn"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "kundenberater-kundenservice-amp-beratung-bank-w-m-d-baloise-solothurn"
+        ],
         "it": [
           "kundenberater-inbound-sowie-outbound-und-kundenzone-w-m-d-baloise-solothurn",
           "kundenberater-inbound-sowie-outbound-e-kundenzone-m-w-d-baloise-solothurn",
@@ -469,14 +467,16 @@
           "kundenberater-inbound-sowie-outbound-und-kundenzone-w-m-d-baloise-solothurn",
           "kundenberater-kundenservice-amp-beratung-bank-w-m-d-baloise-solothurn"
         ],
-        "de": [
-          "kundenberater-kundenservice-amp-beratung-bank-w-m-d-baloise-solothurn"
-        ],
         "fr": [
           "kundenberater-inbound-sowie-outbound-und-kundenzone-w-m-d-baloise-solothurn",
           "kundenberater-kundenservice-amp-beratung-bank-w-m-d-baloise-solothurn"
         ]
       },
+      "previousSlugs": [
+        "kundenberater-inbound-sowie-outbound-und-kundenzone-w-m-d-baloise-solothurn",
+        "kundenberater-inbound-sowie-outbound-e-kundenzone-m-w-d-baloise-solothurn",
+        "kundenberater-kundenservice-amp-beratung-bank-w-m-d-baloise-solothurn"
+      ],
       "firstSeenAt": "2026-09-30T21:28:40.630Z",
       "salaryMin": 84000,
       "salaryMax": 119000,
@@ -492,7 +492,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T10:48:16.158Z",
+      "validThrough": "2027-01-23T10:37:35.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -526,7 +526,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/enterprise-it-architekt-w-m-d/effdf1c8-1746-4dc8-892c-3aa9abaaaf68",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:48:16.155Z",
+      "crawledAt": "2026-12-24T10:37:35.831Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -605,7 +605,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:48:16.155Z",
+      "validThrough": "2027-03-16T10:37:35.831Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -640,7 +640,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/senior-manager-third-party-risk-management-procurement-w-m-d/aa054a0d-487f-4fe7-b3a1-95343ba8cb18",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:48:16.134Z",
+      "crawledAt": "2026-12-24T10:37:35.811Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -686,7 +686,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:48:16.134Z",
+      "validThrough": "2027-03-23T10:37:35.811Z",
       "validThroughSource": "last-observed-window"
     }
   ]

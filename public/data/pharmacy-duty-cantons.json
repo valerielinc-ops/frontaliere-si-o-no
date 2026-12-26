@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T08:17:04.923Z",
+  "generatedAt": "2026-12-25T02:30:10.459Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "partial",
-      "fetchedAt": "2026-12-26T08:16:15.099Z",
+      "fetchedAt": "2026-12-25T02:29:21.350Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [],
@@ -20,10 +20,19 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T08:17:03.592Z",
+      "fetchedAt": "2026-12-25T02:30:09.133Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
+        {
+          "pharmacy": "pharma24",
+          "city": "Genève",
+          "coverageName": "Genève",
+          "dutyType": "24h",
+          "startsAt": "2026-12-24T23:00:00.000Z",
+          "endsAt": "2026-12-25T23:00:00.000Z",
+          "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/"
+        },
         {
           "pharmacy": "pharma24",
           "city": "Genève",
@@ -97,10 +106,19 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T08:17:04.923Z",
+      "fetchedAt": "2026-12-25T02:30:10.459Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
+        {
+          "pharmacy": "24 Stunden Apotheke Basel AG",
+          "city": "Basel",
+          "coverageName": "Basilea Città",
+          "dutyType": "24h",
+          "startsAt": "2026-12-24T23:00:00.000Z",
+          "endsAt": "2026-12-25T23:00:00.000Z",
+          "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt"
+        },
         {
           "pharmacy": "24 Stunden Apotheke Basel AG",
           "city": "Basel",
@@ -163,10 +181,19 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T08:17:04.923Z",
+      "fetchedAt": "2026-12-25T02:30:10.459Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
+        {
+          "pharmacy": "Bellevue Apotheke",
+          "city": "Zürich",
+          "coverageName": "Zurigo",
+          "dutyType": "24h",
+          "startsAt": "2026-12-24T23:00:00.000Z",
+          "endsAt": "2026-12-25T23:00:00.000Z",
+          "sourceUrl": "https://www.avkz.ch/notfalldienst"
+        },
         {
           "pharmacy": "Bellevue Apotheke",
           "city": "Zürich",
@@ -228,11 +255,93 @@
       "members": [
         "SO"
       ],
-      "state": "stale",
-      "fetchedAt": "2026-12-25T16:52:32.877Z",
+      "state": "fresh",
+      "fetchedAt": "2026-12-25T02:30:10.459Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
-      "duties": [],
+      "duties": [
+        {
+          "pharmacy": "Saner Apotheke Dornach",
+          "city": "Dornach",
+          "coverageName": "Dorneck-Thierstein",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-25T08:00:00.000Z",
+          "endsAt": "2026-12-25T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Hammer-Apotheke",
+          "city": "Olten",
+          "coverageName": "Olten",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-25T09:00:00.000Z",
+          "endsAt": "2026-12-25T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Medbase Apotheke - Zuchwil",
+          "city": "Zuchwil",
+          "coverageName": "Solothurn",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-25T09:00:00.000Z",
+          "endsAt": "2026-12-25T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Saner Apotheke Dornach",
+          "city": "Dornach",
+          "coverageName": "Dorneck-Thierstein",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-26T08:00:00.000Z",
+          "endsAt": "2026-12-26T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Central-Apotheke Olten",
+          "city": "Olten",
+          "coverageName": "Olten",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-26T09:00:00.000Z",
+          "endsAt": "2026-12-26T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Coop-Vitality Apotheke - Biberist",
+          "city": "Biberist",
+          "coverageName": "Solothurn",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-26T09:00:00.000Z",
+          "endsAt": "2026-12-26T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Saner Apotheke Dornach",
+          "city": "Dornach",
+          "coverageName": "Dorneck-Thierstein",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-27T08:00:00.000Z",
+          "endsAt": "2026-12-27T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Amavita Derendingen",
+          "city": "Derendingen",
+          "coverageName": "Solothurn",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-27T09:00:00.000Z",
+          "endsAt": "2026-12-27T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Jura Apotheke Eichenberger",
+          "city": "Dulliken",
+          "coverageName": "Olten",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-27T09:00:00.000Z",
+          "endsAt": "2026-12-27T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        }
+      ],
       "unresolvedDuties": 0
     }
   }
