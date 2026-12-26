@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T13:18:21.208Z",
+  "generatedAt": "2026-12-26T14:42:15.707Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -30106,6 +30106,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T16:31:00.912Z"
     },
+    "guidle:A1wc6hj::b28ca34f8f6f34d624457a5dd9956dbd37fbbaae7b4c804a3cf1bdb7f2e9e38f": {
+      "id": "guidle:A1wc6hj",
+      "sourceDescriptionHash": "b28ca34f8f6f34d624457a5dd9956dbd37fbbaae7b4c804a3cf1bdb7f2e9e38f",
+      "description": "A La Chaux-de-Fonds, l’esposizione presenta la Natività attraverso un modello con diversi ambienti di villaggio. Suoni d’acqua, profumi e luci si accompagnano a piccoli assaggi e decorazioni che si possono toccare.",
+      "descriptionByLocale": {
+        "it": "A La Chaux-de-Fonds, l’esposizione presenta la Natività attraverso un modello con diversi ambienti di villaggio. Suoni d’acqua, profumi e luci si accompagnano a piccoli assaggi e decorazioni che si possono toccare.",
+        "en": "In La Chaux-de-Fonds, the exhibition depicts the Nativity through a model showing different parts of village life. Water sounds, scents and lighting accompany small snacks and decorative details that can be touched.",
+        "de": "Die Ausstellung in La Chaux-de-Fonds veranschaulicht die Weihnachtsgeschichte anhand eines Dorfmodells mit verschiedenen Schauplätzen. Wassergeräusche, Düfte und Licht ergänzen kleine Speisen sowie Dekorationen, die sich ertasten lassen.",
+        "fr": "À La Chaux-de-Fonds, l’exposition met en scène la Nativité au moyen d’une maquette évoquant divers lieux d’un village. Elle associe des sons d’eau, des parfums et des éclairages à de petites choses à déguster et à des décors que l’on peut toucher."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:26:33.433Z"
+    },
     "guidle:A1wU3Y4::d60c3025dc3ec42a2e2b46c5d97a0fa8d0022e19ba1256adea9d37411fa995c2": {
       "id": "guidle:A1wU3Y4",
       "sourceDescriptionHash": "d60c3025dc3ec42a2e2b46c5d97a0fa8d0022e19ba1256adea9d37411fa995c2",
@@ -38968,6 +38982,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-06T16:20:55.657Z"
     },
+    "guidle:A8yDgTb::423f102f9dd85e341a20b07a49f5d709b5fff950bdee963aead3242bf1884c66": {
+      "id": "guidle:A8yDgTb",
+      "sourceDescriptionHash": "423f102f9dd85e341a20b07a49f5d709b5fff950bdee963aead3242bf1884c66",
+      "description": "Nel periodo dell’Avvento, diverse zone di Rheinfelden sono illuminate con installazioni stagionali. Il programma comprende anche finestre decorate, mercatini di Natale e proposte musicali.",
+      "descriptionByLocale": {
+        "it": "Nel periodo dell’Avvento, diverse zone di Rheinfelden sono illuminate con installazioni stagionali. Il programma comprende anche finestre decorate, mercatini di Natale e proposte musicali.",
+        "en": "Seasonal lighting is arranged across parts of Rheinfelden for the Advent period. The programme also includes decorated windows, Christmas markets and musical presentations.",
+        "de": "Während der Adventszeit werden verschiedene Bereiche von Rheinfelden saisonal beleuchtet. Zum Programm gehören auch gestaltete Fenster, Weihnachtsmärkte und musikalische Beiträge.",
+        "fr": "À Rheinfelden, des éclairages saisonniers sont installés dans plusieurs lieux pendant la période de l’Avent. Des fenêtres décorées, des marchés de Noël et des prestations musicales font également partie des activités."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:22:17.182Z"
+    },
     "guidle:A8Ye3rj::7e2fb6513a3d37de4ec5939e5b75fc5305b239302cce39cf59de205475a6a6c1": {
       "id": "guidle:A8Ye3rj",
       "sourceDescriptionHash": "7e2fb6513a3d37de4ec5939e5b75fc5305b239302cce39cf59de205475a6a6c1",
@@ -45786,6 +45814,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T14:27:10.133Z"
     },
+    "guidle:Ac6EWKi::a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4": {
+      "id": "guidle:Ac6EWKi",
+      "sourceDescriptionHash": "a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4",
+      "description": "A Pfäffikon si tiene un corso pratico dedicato all’uso quotidiano del cellulare. I partecipanti affrontano funzioni di base, installazione di applicazioni, impostazioni importanti e operazioni di telefonia bancaria con attenzione alla sicurezza.",
+      "descriptionByLocale": {
+        "it": "A Pfäffikon si tiene un corso pratico dedicato all’uso quotidiano del cellulare. I partecipanti affrontano funzioni di base, installazione di applicazioni, impostazioni importanti e operazioni di telefonia bancaria con attenzione alla sicurezza.",
+        "en": "This practical course in Pfäffikon focuses on using a mobile phone in everyday situations. Topics include essential controls, installing applications, adjusting settings, phone banking, and safer use of the device.",
+        "de": "Der Tageskurs in Pfäffikon behandelt den sicheren Umgang mit einem Mobiltelefon im Alltag. Auf dem Programm stehen grundlegende Bedienfunktionen, Apps, Geräteeinstellungen sowie Telefonbanking und Schutzmaßnahmen.",
+        "fr": "À Pfäffikon, ce cours pratique porte sur l’usage du téléphone mobile dans la vie courante. Il aborde les fonctions essentielles, l’installation d’applications, certains réglages et les opérations bancaires par téléphone, avec un volet consacré à la sécurité."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:16:44.767Z"
+    },
     "guidle:Ac7HNL6::095cfd8863e9f07a7585dc1df5c5b9ce995b6d9bc02cca97612f09fffb3e5c0c": {
       "id": "guidle:Ac7HNL6",
       "sourceDescriptionHash": "095cfd8863e9f07a7585dc1df5c5b9ce995b6d9bc02cca97612f09fffb3e5c0c",
@@ -46289,6 +46331,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-12T22:37:26.746Z"
+    },
+    "guidle:AcDg46P::62d0cf98c2edb66ca7af95ed9789bac525479b6b436aa52dad8fee8dd9a8db6f": {
+      "id": "guidle:AcDg46P",
+      "sourceDescriptionHash": "62d0cf98c2edb66ca7af95ed9789bac525479b6b436aa52dad8fee8dd9a8db6f",
+      "description": "L’appuntamento mette al centro Philip Guston e il tema della ricerca di nuove direzioni. Si svolge al Zentrum Paul Klee.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento mette al centro Philip Guston e il tema della ricerca di nuove direzioni. Si svolge al Zentrum Paul Klee.",
+        "en": "This event focuses on Philip Guston and the idea of seeking new directions. It takes place at the Zentrum Paul Klee.",
+        "de": "Die Veranstaltung widmet sich Philip Guston und dem Thema der Suche nach neuen Wegen. Sie findet im Zentrum Paul Klee statt.",
+        "fr": "Cet événement porte sur Philip Guston et la recherche de nouvelles orientations. Il se tient au Zentrum Paul Klee."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:26:53.020Z"
     },
     "guidle:AcdHYQW::cd0aaf1b361aeb59e8edb76de12d74e65cf73fdb361afce040b3f6379e3b4c93": {
       "id": "guidle:AcdHYQW",
@@ -53668,6 +53724,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T18:30:33.048Z"
     },
+    "guidle:AeWGc2b::40bf391d8aab288f31e0f4715d9af7452d0842af6ba00abe4546668b1fd28138": {
+      "id": "guidle:AeWGc2b",
+      "sourceDescriptionHash": "40bf391d8aab288f31e0f4715d9af7452d0842af6ba00abe4546668b1fd28138",
+      "description": "Il Männertreff a Weinfelden è un incontro per uomini dedicato al confronto. In un gruppo ristretto si affrontano temi legati alla vita e alla fede.",
+      "descriptionByLocale": {
+        "it": "Il Männertreff a Weinfelden è un incontro per uomini dedicato al confronto. In un gruppo ristretto si affrontano temi legati alla vita e alla fede.",
+        "en": "Männertreff in Weinfelden is a gathering for men centred on discussion. In a small group, participants consider topics related to life and faith.",
+        "de": "Der Männertreff in Weinfelden richtet sich an Männer und bietet Raum für Austausch. In kleiner Runde werden Themen des Lebens und des Glaubens besprochen.",
+        "fr": "Le Männertreff à Weinfelden est une rencontre destinée aux hommes et axée sur l’échange. En petit groupe, les discussions portent sur des sujets liés à la vie et à la foi."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:28:44.478Z"
+    },
     "guidle:AEWHahv::76f2cc0e2303692a990f73cb36953a031a33291221e45089bb99d60764a12d1f": {
       "id": "guidle:AEWHahv",
       "sourceDescriptionHash": "76f2cc0e2303692a990f73cb36953a031a33291221e45089bb99d60764a12d1f",
@@ -54871,6 +54941,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-07T23:32:37.240Z"
+    },
+    "guidle:AFdLkSE::212be8523144200ded4c38ba932976333e02d2d3ca4ab4ce1b59d206db52bb5f": {
+      "id": "guidle:AFdLkSE",
+      "sourceDescriptionHash": "212be8523144200ded4c38ba932976333e02d2d3ca4ab4ce1b59d206db52bb5f",
+      "description": "La serata al Dachstock è dedicata alla musica di Teuterekordz. Le indicazioni di genere la collegano al rap tedesco e al technorap.",
+      "descriptionByLocale": {
+        "it": "La serata al Dachstock è dedicata alla musica di Teuterekordz. Le indicazioni di genere la collegano al rap tedesco e al technorap.",
+        "en": "The Dachstock event features music by Teuterekordz. Its listed styles connect German-language rap with techno rap.",
+        "de": "Im Dachstock steht Musik von Teuterekordz auf dem Programm. Die Genreangaben verorten sie bei deutschem Rap und Technorap.",
+        "fr": "Au Dachstock, la soirée met à l’honneur la musique de Teuterekordz. Les styles indiqués relèvent du rap germanophone et du techno-rap."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:22:17.167Z"
     },
     "guidle:AFdU5t7::dd17bbc34fa3e2a70427fa8b917294aaaf1eb55fc8378b72a85278244767dfbb": {
       "id": "guidle:AFdU5t7",
@@ -57909,6 +57993,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T16:18:15.514Z"
+    },
+    "guidle:AgLYVnV::b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52": {
+      "id": "guidle:AgLYVnV",
+      "sourceDescriptionHash": "b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52",
+      "description": "Al Zentrum Paul Klee, l’appuntamento è incentrato sull’artista afro-cubano Guido Llinás e sul suo lavoro. Dopo essersi trasferito da Cuba a Parigi, Llinás sviluppò una lunga riflessione sul nero nella propria pratica artistica.",
+      "descriptionByLocale": {
+        "it": "Al Zentrum Paul Klee, l’appuntamento è incentrato sull’artista afro-cubano Guido Llinás e sul suo lavoro. Dopo essersi trasferito da Cuba a Parigi, Llinás sviluppò una lunga riflessione sul nero nella propria pratica artistica.",
+        "en": "At Zentrum Paul Klee, the event focuses on Afro-Cuban artist Guido Llinás and his work. After moving from Cuba to Paris, Llinás developed a sustained exploration of black in his artistic practice.",
+        "de": "Im Zentrum Paul Klee steht der afro-kubanische Künstler Guido Llinás und sein Werk im Mittelpunkt. Nach seinem Umzug von Kuba nach Paris setzte er sich über längere Zeit mit Schwarz in seiner künstlerischen Arbeit auseinander.",
+        "fr": "Au Zentrum Paul Klee, le rendez-vous est consacré à l’artiste afro-cubain Guido Llinás et à son œuvre. Après avoir quitté Cuba pour Paris, Llinás a mené une réflexion durable sur le noir dans sa pratique artistique."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:29:56.867Z"
     },
     "guidle:AGmBwuW::2cb9f43ff0d1f8f84d3706e7e3dc1413c1f3b2c0e8538318761924000e645528": {
       "id": "guidle:AGmBwuW",
@@ -61578,6 +61676,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-21T21:17:00.200Z"
     },
+    "guidle:AHwHU6C::62d0cf98c2edb66ca7af95ed9789bac525479b6b436aa52dad8fee8dd9a8db6f": {
+      "id": "guidle:AHwHU6C",
+      "sourceDescriptionHash": "62d0cf98c2edb66ca7af95ed9789bac525479b6b436aa52dad8fee8dd9a8db6f",
+      "description": "L’iniziativa dedicata a Philip Guston si svolge al Zentrum Paul Klee. Il titolo richiama la ricerca di nuove direzioni.",
+      "descriptionByLocale": {
+        "it": "L’iniziativa dedicata a Philip Guston si svolge al Zentrum Paul Klee. Il titolo richiama la ricerca di nuove direzioni.",
+        "en": "The event focuses on Philip Guston at Zentrum Paul Klee. Its title frames the subject around seeking new directions.",
+        "de": "Die Veranstaltung widmet sich Philip Guston und findet im Zentrum Paul Klee statt. Der Titel verweist auf die Suche nach neuen Wegen.",
+        "fr": "L’événement consacré à Philip Guston se déroule au Zentrum Paul Klee. Son titre évoque la recherche de nouvelles voies."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:30:47.496Z"
+    },
     "guidle:AHWme6d::aa68700f8b1de51e33ffc638bc2bd9abbeca5b7d41b04ee06342a7bb3ccbdfed": {
       "id": "guidle:AHWme6d",
       "sourceDescriptionHash": "aa68700f8b1de51e33ffc638bc2bd9abbeca5b7d41b04ee06342a7bb3ccbdfed",
@@ -65078,6 +65190,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T15:14:08.677Z"
     },
+    "guidle:Ajueuf7::93b2824fbafc4fcbd1b5cf12f8d7638d3e92b98d70c2bcc53d47a62e1294bcbb": {
+      "id": "guidle:Ajueuf7",
+      "sourceDescriptionHash": "93b2824fbafc4fcbd1b5cf12f8d7638d3e92b98d70c2bcc53d47a62e1294bcbb",
+      "description": "La manifestazione è un mercato d’autunno. Si tiene presso la Kath. Kirche Niederurnen.",
+      "descriptionByLocale": {
+        "it": "La manifestazione è un mercato d’autunno. Si tiene presso la Kath. Kirche Niederurnen.",
+        "en": "The event is an autumn market. It takes place at Kath. Kirche Niederurnen.",
+        "de": "Bei der Veranstaltung handelt es sich um einen Herbstmarkt. Sie findet bei der Kath. Kirche Niederurnen statt.",
+        "fr": "Cette manifestation est un marché d’automne. Elle se déroule à la Kath. Kirche Niederurnen."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:28:43.552Z"
+    },
     "guidle:AJugDN4::6408d01878f165bf087ead491bdfd8b55c952589b099f981832833b1ae9c6d08": {
       "id": "guidle:AJugDN4",
       "sourceDescriptionHash": "6408d01878f165bf087ead491bdfd8b55c952589b099f981832833b1ae9c6d08",
@@ -66198,6 +66324,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-16T05:50:53.486Z"
     },
+    "guidle:AkbRMQv::17afaa9d0b146aab250217c8ab9c18614cc50f0290f62e071e90cfa355a5cc74": {
+      "id": "guidle:AkbRMQv",
+      "sourceDescriptionHash": "17afaa9d0b146aab250217c8ab9c18614cc50f0290f62e071e90cfa355a5cc74",
+      "description": "L’incontro riguarda l’imbottigliamento del Clos de Chillon, il Grand Cru del castello. Il programma comprende una visita ai vigneti e occasioni per conoscere produttori locali, con la partecipazione di Maison Henri Badoux.",
+      "descriptionByLocale": {
+        "it": "L’incontro riguarda l’imbottigliamento del Clos de Chillon, il Grand Cru del castello. Il programma comprende una visita ai vigneti e occasioni per conoscere produttori locali, con la partecipazione di Maison Henri Badoux.",
+        "en": "The gathering centres on bottling Clos de Chillon, the château’s Grand Cru. The programme includes a vineyard visit and opportunities to meet local producers, with Maison Henri Badoux involved.",
+        "de": "Im Mittelpunkt steht die Abfüllung des Clos de Chillon, des Grand Cru des Schlosses. Zum Programm gehören ein Besuch der Weinberge und Begegnungen mit lokalen Produzenten; Maison Henri Badoux wirkt ebenfalls mit.",
+        "fr": "Cette rencontre porte sur la mise en bouteille du Clos de Chillon, le Grand Cru du château. Le programme prévoit une visite des vignes et des échanges avec des producteurs locaux, avec la participation de Maison Henri Badoux."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:16:42.887Z"
+    },
     "guidle:AKBtbEr::981a9d0c59168a83cb01fc2b18dee7f20992a55bb5d7db7ecd3ef3c2e15c3c9d": {
       "id": "guidle:AKBtbEr",
       "sourceDescriptionHash": "981a9d0c59168a83cb01fc2b18dee7f20992a55bb5d7db7ecd3ef3c2e15c3c9d",
@@ -66659,6 +66799,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T16:16:48.095Z"
+    },
+    "guidle:AKGJpVy::fac5d070da963c27e5f4bc8a633745c503cf30254cc8c521e48bafd8306615cb": {
+      "id": "guidle:AKGJpVy",
+      "sourceDescriptionHash": "fac5d070da963c27e5f4bc8a633745c503cf30254cc8c521e48bafd8306615cb",
+      "description": "Il webinar online presenta approcci al benessere fondati sulla ricerca e propone attività di riflessione personale. I temi includono i punti di forza, il loro impiego nella vita quotidiana e il modello PERMA, articolato in emozioni, coinvolgimento, relazioni, significato e risultati.",
+      "descriptionByLocale": {
+        "it": "Il webinar online presenta approcci al benessere fondati sulla ricerca e propone attività di riflessione personale. I temi includono i punti di forza, il loro impiego nella vita quotidiana e il modello PERMA, articolato in emozioni, coinvolgimento, relazioni, significato e risultati.",
+        "en": "This live online session introduces research-based approaches to wellbeing and includes practical reflection activities. It addresses personal strengths, their everyday use, and the PERMA framework, covering emotions, engagement, relationships, meaning and accomplishment.",
+        "de": "Das Live-Webinar stellt wissenschaftlich gestützte Ansätze zum Wohlbefinden vor und verbindet sie mit Reflexionsaufgaben. Behandelt werden persönliche Stärken, ihre Anwendung im Alltag sowie das PERMA-Modell mit Emotionen, Engagement, Beziehungen, Sinn und Erfolgen.",
+        "fr": "Ce webinaire en ligne présente des approches du bien-être appuyées par la recherche, avec des exercices de réflexion personnelle. Il aborde les forces individuelles, leur mobilisation au quotidien et le modèle PERMA, qui relie émotions, engagement, relations, sens et accomplissement."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:16:42.912Z"
     },
     "guidle:AKgvquJ::75611da57243b7e6d8aeac63ae4b462f35ca0c9584d14b7b35df7a4e016b975e": {
       "id": "guidle:AKgvquJ",
@@ -72540,6 +72694,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-09T21:24:29.975Z"
     },
+    "guidle:AN6Cq4K::d46a8a3fbf95c48bc71a33f7cb72016cb00508303f20d280493be37735be16e6": {
+      "id": "guidle:AN6Cq4K",
+      "sourceDescriptionHash": "d46a8a3fbf95c48bc71a33f7cb72016cb00508303f20d280493be37735be16e6",
+      "description": "Un seminario di informatica per appassionati affronta il lessico tecnico, le sigle e i collegamenti tra concetti IT. Si trattano l’architettura di PC e server, i sistemi operativi, i database e gli sviluppi del settore, con attenzione alla digitalizzazione sul lavoro.",
+      "descriptionByLocale": {
+        "it": "Un seminario di informatica per appassionati affronta il lessico tecnico, le sigle e i collegamenti tra concetti IT. Si trattano l’architettura di PC e server, i sistemi operativi, i database e gli sviluppi del settore, con attenzione alla digitalizzazione sul lavoro.",
+        "en": "This seminar is for people interested in computing who want to better understand IT vocabulary, abbreviations, and how concepts relate. Topics include PC and server architecture, operating systems, databases, and developments in the IT market, with a focus on workplace digitization.",
+        "de": "Das Seminar richtet sich an Interessierte, die ihr IT-Wissen für den zunehmend digitalen Arbeitsalltag vertiefen möchten. Behandelt werden Fachbegriffe und Kürzel, der Aufbau von PC- und Serversystemen, Betriebssysteme, Datenbanken sowie Entwicklungen im IT-Markt.",
+        "fr": "Ce séminaire d’informatique s’adresse aux personnes qui souhaitent mieux comprendre le vocabulaire technique, les sigles et les liens entre les notions. Il aborde l’architecture des PC et des serveurs, les systèmes d’exploitation, les bases de données ainsi que les évolutions du secteur informatique, en lien avec la numérisation au travail."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:20:56.181Z"
+    },
     "guidle:An77Y4G::90da73ca1b1be442ddd925761ffd36c381a9634a5493fa1b2742afbeabf15a0f": {
       "id": "guidle:An77Y4G",
       "sourceDescriptionHash": "90da73ca1b1be442ddd925761ffd36c381a9634a5493fa1b2742afbeabf15a0f",
@@ -74751,6 +74919,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T13:31:23.313Z"
+    },
+    "guidle:AnwZLDC::1e413cc674c3475e14475a37f6eb24068d497743cbce1e3ac03e2c13c0ac411b": {
+      "id": "guidle:AnwZLDC",
+      "sourceDescriptionHash": "1e413cc674c3475e14475a37f6eb24068d497743cbce1e3ac03e2c13c0ac411b",
+      "description": "La mostra presenta ritratti i cui contorni sono stati trasferiti con cuciture su tessuti trasparenti, trasformando le immagini in composizioni tessili. Accanto ai lavori compaiono anche vecchi contenitori di cartone, presentati come presenze che osservano.",
+      "descriptionByLocale": {
+        "it": "La mostra presenta ritratti i cui contorni sono stati trasferiti con cuciture su tessuti trasparenti, trasformando le immagini in composizioni tessili. Accanto ai lavori compaiono anche vecchi contenitori di cartone, presentati come presenze che osservano.",
+        "en": "Portrait outlines are stitched onto transparent fabrics, turning the source images into textile works. Older cardboard sleeves also feature in the exhibition as watchful presences.",
+        "de": "Porträtkonturen werden mit Fäden auf durchsichtige Stoffe übertragen und so in textile Arbeiten verwandelt. Daneben treten ältere Kartonhüllen als stille Gegenüber der gezeigten Motive auf.",
+        "fr": "Les contours de portraits sont repris au fil sur des étoffes transparentes, formant des compositions textiles où l’image se transforme. D’anciens étuis en carton figurent également dans l’exposition comme des présences qui observent."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:23:02.761Z"
     },
     "guidle:ANx52wd::b8a6a48bb0f06e3e7c1e26ff1858f8ad98807507d607dd6cbd5981fa4fcf140a": {
       "id": "guidle:ANx52wd",
@@ -84299,6 +84481,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T13:28:14.877Z"
+    },
+    "guidle:AsMTfWa::40bf391d8aab288f31e0f4715d9af7452d0842af6ba00abe4546668b1fd28138": {
+      "id": "guidle:AsMTfWa",
+      "sourceDescriptionHash": "40bf391d8aab288f31e0f4715d9af7452d0842af6ba00abe4546668b1fd28138",
+      "description": "A Weinfelden, un gruppo ristretto di uomini si riunisce per confrontarsi. La conversazione tocca temi legati alla vita e alla fede.",
+      "descriptionByLocale": {
+        "it": "A Weinfelden, un gruppo ristretto di uomini si riunisce per confrontarsi. La conversazione tocca temi legati alla vita e alla fede.",
+        "en": "Men gather in Weinfelden in a small-group setting. Their discussion covers topics related to life and faith.",
+        "de": "In Weinfelden kommen Männer in einer kleinen Runde zusammen. Sie tauschen sich über Themen rund um das Leben und den Glauben aus.",
+        "fr": "À Weinfelden, des hommes se retrouvent en petit groupe. Les échanges portent sur des sujets liés à l’existence et à la foi."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:19:42.785Z"
     },
     "guidle:AsnaApK::495e8acf90fc061484f3d28dc03ff69afa842a2f4fae59b32b2204399484a7db": {
       "id": "guidle:AsnaApK",
@@ -94296,6 +94492,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-20T12:13:13.160Z"
     },
+    "guidle:AwjW3jU::538c7a2406deb296f679ed089d1149fe6c7ad0b37943d95a2f4c1d6a034c1a0a": {
+      "id": "guidle:AwjW3jU",
+      "sourceDescriptionHash": "538c7a2406deb296f679ed089d1149fe6c7ad0b37943d95a2f4c1d6a034c1a0a",
+      "description": "Al Château de Chillon si svolge un’attività creativa destinata alle famiglie. L’iniziativa, realizzata con la collaborazione di musei della Riviera vodese, porta alla creazione di un ricordo personalizzato.",
+      "descriptionByLocale": {
+        "it": "Al Château de Chillon si svolge un’attività creativa destinata alle famiglie. L’iniziativa, realizzata con la collaborazione di musei della Riviera vodese, porta alla creazione di un ricordo personalizzato.",
+        "en": "At Château de Chillon, families take part in a creative activity. The program is developed with museums from the Vaud Riviera and results in a personalized keepsake.",
+        "de": "Bei dem Angebot im Château de Chillon steht eine gemeinsame kreative Beschäftigung für Familien im Mittelpunkt. Es entsteht in Zusammenarbeit mit Museen der Waadtländer Riviera und umfasst ein individuell gestaltetes Andenken.",
+        "fr": "Au Château de Chillon, cette activité réunit les familles autour d’un travail créatif. Elle est menée avec l’appui de musées de la Riviera vaudoise et donne lieu à un souvenir personnalisé."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:20:05.722Z"
+    },
     "guidle:AWjx3ZP::843f6bacb8d4141e2e81766faf70b4566bcbe7e5e5a54305fd989b0d2f7b3471": {
       "id": "guidle:AWjx3ZP",
       "sourceDescriptionHash": "843f6bacb8d4141e2e81766faf70b4566bcbe7e5e5a54305fd989b0d2f7b3471",
@@ -94897,6 +95107,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v1",
       "rewrittenAt": "2026-10-07T00:35:35.015Z"
+    },
+    "guidle:AwrUGJ4::9cdc0cd2bcbc087a7723381113c3e234d33fe71468009b23d71ff7ebb3cd34b1": {
+      "id": "guidle:AwrUGJ4",
+      "sourceDescriptionHash": "9cdc0cd2bcbc087a7723381113c3e234d33fe71468009b23d71ff7ebb3cd34b1",
+      "description": "Il corso di un giorno presenta le basi per realizzare video con uno smartphone. È rivolto anche a chi desidera usare più contenuti video sui social, acquisire sicurezza davanti alla camera o trovare il modo di realizzare un progetto video; non servono esperienze pregresse.",
+      "descriptionByLocale": {
+        "it": "Il corso di un giorno presenta le basi per realizzare video con uno smartphone. È rivolto anche a chi desidera usare più contenuti video sui social, acquisire sicurezza davanti alla camera o trovare il modo di realizzare un progetto video; non servono esperienze pregresse.",
+        "en": "This one-day course covers the essentials of making videos on a smartphone. It is intended for people who want to use video on social media, improve their confidence on camera or develop a concrete video idea; prior experience is not required.",
+        "de": "Der eintägige Kurs vermittelt Grundlagen für die Videoproduktion direkt mit dem Smartphone. Er richtet sich an Personen, die Videos für soziale Medien einsetzen, sicherer vor der Kamera werden oder eigene Videovorhaben umsetzen möchten; Vorkenntnisse sind nicht nötig.",
+        "fr": "Cette formation d’une journée aborde les bases de la création vidéo au moyen d’un smartphone. Elle s’adresse notamment aux personnes souhaitant recourir davantage aux vidéos sur les réseaux sociaux, être plus à l’aise face à la caméra ou concrétiser une idée de vidéo; aucune expérience préalable n’est requise."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:25:03.844Z"
     },
     "guidle:AWrVH4H::461654d93f1450a8cdd73c00b01aeb8ffca793fb61fcd61f6a3c2abf8308acc6": {
       "id": "guidle:AWrVH4H",
@@ -96788,6 +97012,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-09T18:41:32.747Z"
     },
+    "guidle:AxhYQg7::42ab7ec3d1753abe3d4c85821352e6545f222a1a4aac136061413178eeb122f3": {
+      "id": "guidle:AxhYQg7",
+      "sourceDescriptionHash": "42ab7ec3d1753abe3d4c85821352e6545f222a1a4aac136061413178eeb122f3",
+      "description": "L’appuntamento è un’assemblea cittadina della stagione primaverile. La sede è il Kirch- und Kulturzentrum Sentupada.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è un’assemblea cittadina della stagione primaverile. La sede è il Kirch- und Kulturzentrum Sentupada.",
+        "en": "The gathering is a spring citizens’ assembly. Its venue is Kirch- und Kulturzentrum Sentupada.",
+        "de": "Es handelt sich um eine Bürgerversammlung im Frühjahr. Veranstaltungsort ist das Kirch- und Kulturzentrum Sentupada.",
+        "fr": "Il s’agit d’une assemblée communale de printemps. Elle se tient au Kirch- und Kulturzentrum Sentupada."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:33:04.641Z"
+    },
     "guidle:AxiRDhS::1515dbcc93cb5439cfd1c1bb941e3674773c701b83fd54206aa196b17f3e02bf": {
       "id": "guidle:AxiRDhS",
       "sourceDescriptionHash": "1515dbcc93cb5439cfd1c1bb941e3674773c701b83fd54206aa196b17f3e02bf",
@@ -97852,6 +98090,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-20T01:17:04.352Z"
     },
+    "guidle:AxvcPQ2::9d3fbde8f340d91612e3578f0c3c176313fbc1c94baee7475126187a7331a40d": {
+      "id": "guidle:AxvcPQ2",
+      "sourceDescriptionHash": "9d3fbde8f340d91612e3578f0c3c176313fbc1c94baee7475126187a7331a40d",
+      "description": "A Château de Chillon, la giornata mette in evidenza la vita quotidiana all’interno del castello. Gli scambi con chi vi abita permettono di conoscerne le abitudini.",
+      "descriptionByLocale": {
+        "it": "A Château de Chillon, la giornata mette in evidenza la vita quotidiana all’interno del castello. Gli scambi con chi vi abita permettono di conoscerne le abitudini.",
+        "en": "At Château de Chillon, the event focuses on everyday life within the castle. Conversations with its residents offer insight into their routines.",
+        "de": "Im Château de Chillon steht der Alltag im Schloss im Mittelpunkt. Gespräche mit den dort Wohnenden vermitteln Einblicke in ihre Lebensweise.",
+        "fr": "Au Château de Chillon, l’événement présente des aspects de la vie quotidienne dans le château. Des échanges avec les personnes qui y vivent permettent d’en découvrir les habitudes."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:24:04.942Z"
+    },
     "guidle:AXVdRNf::74000426e56002a0a499dd407a7c4a76da0847e073fc5a71eec80ce53b35fa9b": {
       "id": "guidle:AXVdRNf",
       "sourceDescriptionHash": "74000426e56002a0a499dd407a7c4a76da0847e073fc5a71eec80ce53b35fa9b",
@@ -98425,6 +98677,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T04:51:52.070Z"
+    },
+    "guidle:Ay3bHaB::46bead3eab12612efb1bd8a1a39afb1f15956613d3d719b433a24a494b5696ea": {
+      "id": "guidle:Ay3bHaB",
+      "sourceDescriptionHash": "46bead3eab12612efb1bd8a1a39afb1f15956613d3d719b433a24a494b5696ea",
+      "description": "L’incontro di preparazione al matrimonio offre ai partner uno spazio di dialogo sulla relazione, sull’amore e sulla cerimonia religiosa. Tra i temi figurano ciò che li unisce, il sostegno reciproco, le promesse matrimoniali e il significato della benedizione.",
+      "descriptionByLocale": {
+        "it": "L’incontro di preparazione al matrimonio offre ai partner uno spazio di dialogo sulla relazione, sull’amore e sulla cerimonia religiosa. Tra i temi figurano ciò che li unisce, il sostegno reciproco, le promesse matrimoniali e il significato della benedizione.",
+        "en": "This marriage-preparation session gives couples time to consider their relationship and a church wedding. Discussion points include what partners share, mutual support, marriage vows and the importance of blessing.",
+        "de": "Die Ehevorbereitung umfasst Gespräche über die Paarbeziehung und die kirchliche Heirat. Themen sind gemeinsame Stärken, gegenseitige Unterstützung, das Eheversprechen und die Bedeutung des Segens.",
+        "fr": "Cette rencontre de préparation au mariage porte sur la relation de couple et la cérémonie religieuse. Les sujets abordés comprennent les points forts du couple, le soutien mutuel, les engagements conjugaux et le rôle de la bénédiction."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:25:03.858Z"
     },
     "guidle:Ay3gtc6::52bab3b4dd6371dfaaa297314a129ef8ef152e328bab18aab151555dfe464a6d": {
       "id": "guidle:Ay3gtc6",
@@ -99196,6 +99462,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-29T22:17:13.914Z"
     },
+    "guidle:AYEZBuR::a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4": {
+      "id": "guidle:AYEZBuR",
+      "sourceDescriptionHash": "a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4",
+      "description": "A Seehof si tiene un corso pratico sull’uso sicuro del cellulare. Le attività riguardano le app, le impostazioni del dispositivo e le nozioni di telefonia bancaria.",
+      "descriptionByLocale": {
+        "it": "A Seehof si tiene un corso pratico sull’uso sicuro del cellulare. Le attività riguardano le app, le impostazioni del dispositivo e le nozioni di telefonia bancaria.",
+        "en": "A practical course in Seehof covers safer everyday use of a mobile phone. Topics include apps, device settings and the basics of telephone banking.",
+        "de": "Ein Kurs in Seehof behandelt die sichere Nutzung des Mobiltelefons im Alltag. Dazu gehören Apps, wichtige Geräteeinstellungen und Grundlagen des Telefonbankings.",
+        "fr": "À Seehof, un cours pratique aborde l’utilisation plus sûre du téléphone portable au quotidien. Les thèmes incluent les applications, les réglages de l’appareil et les bases des services bancaires par téléphone."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:22:17.200Z"
+    },
     "guidle:AyF7r3R::5d8ad3816de38fa9583d3f10ef11a213385a7bbbe9b1ceed30d350e05cdfb975": {
       "id": "guidle:AyF7r3R",
       "sourceDescriptionHash": "5d8ad3816de38fa9583d3f10ef11a213385a7bbbe9b1ceed30d350e05cdfb975",
@@ -99335,6 +99615,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T12:15:46.289Z"
+    },
+    "guidle:AYG7kBs::b49b4c4aa6c5fe57587d735d16bea69a5b5a3a572d87ad2bba0474813b97a45d": {
+      "id": "guidle:AYG7kBs",
+      "sourceDescriptionHash": "b49b4c4aa6c5fe57587d735d16bea69a5b5a3a572d87ad2bba0474813b97a45d",
+      "description": "L’appuntamento serale si svolge al Château de Chillon, a Veytaux. I partecipanti possono esplorare il castello in costume, insieme alla famiglia o ad amici.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento serale si svolge al Château de Chillon, a Veytaux. I partecipanti possono esplorare il castello in costume, insieme alla famiglia o ad amici.",
+        "en": "The evening event takes place at Château de Chillon in Veytaux. Participants can explore the castle in costume, accompanied by family or friends.",
+        "de": "Die Abendveranstaltung findet im Château de Chillon in Veytaux statt. Die Teilnehmenden können das Schloss kostümiert gemeinsam mit der Familie oder mit Freunden erkunden.",
+        "fr": "La soirée se déroule au Château de Chillon, à Veytaux. Les participants peuvent découvrir le château en costume, avec leur famille ou des amis."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:19:19.332Z"
     },
     "guidle:AyGCRBZ::f15148dc9c043c376d2e35e31809905f1b9a2be04e6fc30063d6136414102ed4": {
       "id": "guidle:AyGCRBZ",
@@ -150072,6 +150366,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-26T13:03:38.075Z"
     },
+    "myswitzerland:64d05d92ccb6401682bba4ce8a1faded::58d72dc6cc127f5c9e2c0cb2d8c898ba6b4d56a00e38232f52eb3fe48e8cf4ef": {
+      "id": "myswitzerland:64d05d92ccb6401682bba4ce8a1faded",
+      "sourceDescriptionHash": "58d72dc6cc127f5c9e2c0cb2d8c898ba6b4d56a00e38232f52eb3fe48e8cf4ef",
+      "description": "Il concerto di Femi Luna si tiene a Solothurn e mette in evidenza una voce dal timbro scuro. Il suono combina melodie di pianoforte con l’accompagnamento della chitarra acustica.",
+      "descriptionByLocale": {
+        "it": "Il concerto di Femi Luna si tiene a Solothurn e mette in evidenza una voce dal timbro scuro. Il suono combina melodie di pianoforte con l’accompagnamento della chitarra acustica.",
+        "en": "Femi Luna performs a concert in Solothurn, with a low-toned voice at the centre of the sound. Piano melodies and acoustic guitar accompaniment also shape the music.",
+        "de": "Femi Luna gibt in Solothurn ein Konzert, bei dem ihre dunkle Stimme den Klang prägt. Pianomelodien und akustische Gitarren begleiten den Gesang.",
+        "fr": "À Solothurn, Femi Luna se produit en concert avec une voix grave au premier plan. Des mélodies de piano et un accompagnement à la guitare acoustique complètent le son."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:22:35.004Z"
+    },
     "myswitzerland:64d21eac6e1948978793ebb757f14bca::cf3df533564414d6e5e2fe06cfc30288467d8b88231b12be49ca9da766a28f08": {
       "id": "myswitzerland:64d21eac6e1948978793ebb757f14bca",
       "sourceDescriptionHash": "cf3df533564414d6e5e2fe06cfc30288467d8b88231b12be49ca9da766a28f08",
@@ -151164,6 +151472,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T15:15:52.264Z"
     },
+    "myswitzerland:66bfb3f070ed4756942617b078686cce::671e400cb95c178ce48f9d2a6e2801f5cfee83f9b31a4ea463246ac9b079041a": {
+      "id": "myswitzerland:66bfb3f070ed4756942617b078686cce",
+      "sourceDescriptionHash": "671e400cb95c178ce48f9d2a6e2801f5cfee83f9b31a4ea463246ac9b079041a",
+      "description": "TrickChischte Flumserberg è un evento che si svolge a Flumserberg. Nel snowpark si possono fare le prime esperienze di gara.",
+      "descriptionByLocale": {
+        "it": "TrickChischte Flumserberg è un evento che si svolge a Flumserberg. Nel snowpark si possono fare le prime esperienze di gara.",
+        "en": "TrickChischte Flumserberg takes place at Flumserberg. The event offers participants a chance to try a competition setting in the snowpark.",
+        "de": "Die Veranstaltung TrickChischte Flumserberg findet am Flumserberg statt. Im Snowpark können Teilnehmende erste Erfahrungen mit Wettkämpfen sammeln.",
+        "fr": "TrickChischte Flumserberg a lieu à Flumserberg. Dans le snowpark, les participants peuvent découvrir l’expérience d’une première compétition."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:18:46.373Z"
+    },
     "myswitzerland:66cb6f0668bc4b6484b7847a7fa35996::56abe59a3a8b3b1c013830e4db2cf2bc6c31a7465ab4731db8a09a5a138c092f": {
       "id": "myswitzerland:66cb6f0668bc4b6484b7847a7fa35996",
       "sourceDescriptionHash": "56abe59a3a8b3b1c013830e4db2cf2bc6c31a7465ab4731db8a09a5a138c092f",
@@ -152185,6 +152507,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T15:34:39.237Z"
+    },
+    "myswitzerland:68bf82c3a5224a4c8a18cf3138937b5b::2b51326fa58b77ec0e809a4028de1f896af9f7ed2565d359a2cc285dd61c7c6a": {
+      "id": "myswitzerland:68bf82c3a5224a4c8a18cf3138937b5b",
+      "sourceDescriptionHash": "2b51326fa58b77ec0e809a4028de1f896af9f7ed2565d359a2cc285dd61c7c6a",
+      "description": "L’incontro ad Arosa è dedicato alla degustazione di vini provenienti da regioni meridionali. Alcuni vini sono proposti anche in abbinamento ai pasti.",
+      "descriptionByLocale": {
+        "it": "L’incontro ad Arosa è dedicato alla degustazione di vini provenienti da regioni meridionali. Alcuni vini sono proposti anche in abbinamento ai pasti.",
+        "en": "The Arosa event features wines from southern regions. Some are also offered alongside meals.",
+        "de": "In Arosa findet eine Veranstaltung zur Verkostung von Weinen aus südlichen Anbaugebieten statt. Ein Teil des Angebots wird auch passend zu Mahlzeiten ausgeschenkt.",
+        "fr": "À Arosa, une rencontre est consacrée à la découverte de vins issus de régions méridionales. Certains sont également servis pour accompagner les repas."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:18:28.647Z"
     },
     "myswitzerland:68bfb455134b4fb3a41fe47e6bac754e::3468d8ade839e3bc08591f3bc252ed151bf943b8f84f6e607c7c738fb712a784": {
       "id": "myswitzerland:68bfb455134b4fb3a41fe47e6bac754e",
@@ -225518,6 +225854,20 @@
       "promptVersion": "event-description-rewrite-v1",
       "rewrittenAt": "2026-10-06T08:48:04.914Z"
     },
+    "tio-agenda:62820::09c80fea3994b918bce1ad8a206b2384720340ccc420590f78f56e9b45991566": {
+      "id": "tio-agenda:62820",
+      "sourceDescriptionHash": "09c80fea3994b918bce1ad8a206b2384720340ccc420590f78f56e9b45991566",
+      "description": "Uccio de Santis presenta a Lugano uno spettacolo comico costruito attorno a gag e battute. Sul palco è affiancato dai suoi collaboratori, con cui porta in scena un nuovo lavoro.",
+      "descriptionByLocale": {
+        "it": "Uccio de Santis presenta a Lugano uno spettacolo comico costruito attorno a gag e battute. Sul palco è affiancato dai suoi collaboratori, con cui porta in scena un nuovo lavoro.",
+        "en": "Uccio de Santis brings a comedy performance to Lugano, built around humorous routines and jokes. He shares the stage with his collaborators in a new production.",
+        "de": "Uccio de Santis zeigt in Lugano ein komödiantisches Bühnenprogramm mit Sketchen und Pointen. Gemeinsam mit seinen Kollegen gestaltet er eine neue Produktion.",
+        "fr": "Uccio de Santis propose à Lugano un spectacle comique composé de sketches et de plaisanteries. Il est accompagné sur scène par ses collaborateurs pour présenter une nouvelle création."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:24:22.627Z"
+    },
     "tio-agenda:62822::5ba30acfdcaaaacfe54a7a87b7229728636f99d33494d00d4f4ead37fb76e6a3": {
       "id": "tio-agenda:62822",
       "sourceDescriptionHash": "5ba30acfdcaaaacfe54a7a87b7229728636f99d33494d00d4f4ead37fb76e6a3",
@@ -242906,6 +243256,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-26T06:15:11.257Z"
     },
+    "tio-agenda:65481::6442fa0668416341dd07ae94b65846a0e7089701a6b81869997f896af593cd05": {
+      "id": "tio-agenda:65481",
+      "sourceDescriptionHash": "6442fa0668416341dd07ae94b65846a0e7089701a6b81869997f896af593cd05",
+      "description": "Massimiliano Loizzi porta in scena uno spettacolo teatrale che prende Fabbrico come punto di partenza per collegare episodi della storia locale alla memoria italiana. L’appuntamento si svolge al Cinema teatro di Chiasso.",
+      "descriptionByLocale": {
+        "it": "Massimiliano Loizzi porta in scena uno spettacolo teatrale che prende Fabbrico come punto di partenza per collegare episodi della storia locale alla memoria italiana. L’appuntamento si svolge al Cinema teatro di Chiasso.",
+        "en": "Performed by Massimiliano Loizzi, this theatre work uses Fabbrico’s past to connect local events with Italy’s broader historical memory. The performance is at Cinema teatro in Chiasso.",
+        "de": "Der Theaterabend mit Massimiliano Loizzi nimmt Fabbrico als Ausgangspunkt und setzt Ereignisse aus der Ortsgeschichte in Beziehung zu Italiens historischem Gedächtnis. Die Aufführung findet im Cinema teatro in Chiasso statt.",
+        "fr": "Dans ce spectacle de théâtre, Massimiliano Loizzi s’appuie sur Fabbrico pour rapprocher des épisodes de l’histoire locale et des repères de la mémoire italienne. La représentation a lieu au Cinema teatro, à Chiasso."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T14:36:13.114Z"
+    },
     "tio-agenda:65482::0658e8b152ec46412e043304bc2f5d06605d9718fa5b008cbcf22c211cd3be8f": {
       "id": "tio-agenda:65482",
       "sourceDescriptionHash": "0658e8b152ec46412e043304bc2f5d06605d9718fa5b008cbcf22c211cd3be8f",
@@ -244604,8 +244968,8 @@
       "id": "guidle:AA94GUj",
       "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:11:03.708Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:27:47.366Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244730,8 +245094,8 @@
       "id": "guidle:ABRXTWY",
       "sourceDescriptionHash": "6041a8d0b91580f94d8535a2527044928ccb46835dc1f66bb2a8791a37bfa7cd",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:04:38.239Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:23:47.989Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244795,15 +245159,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T03:21:10.882Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AcDg46P::62d0cf98c2edb66ca7af95ed9789bac525479b6b436aa52dad8fee8dd9a8db6f": {
-      "id": "guidle:AcDg46P",
-      "sourceDescriptionHash": "62d0cf98c2edb66ca7af95ed9789bac525479b6b436aa52dad8fee8dd9a8db6f",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:14:47.647Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244903,6 +245258,15 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T13:46:15.823Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AcYne3F::b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52": {
+      "id": "guidle:AcYne3F",
+      "sourceDescriptionHash": "b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-26T14:31:58.635Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245180,8 +245544,8 @@
       "id": "guidle:AfcqeJU",
       "sourceDescriptionHash": "f302ea96bdbc2335547d5eed8b54e6d230708aeec3ff03598b7bdf0dee7578b9",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:50:32.786Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:19:24.271Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245396,8 +245760,8 @@
       "id": "guidle:AHbgxci",
       "sourceDescriptionHash": "16f8be4e12be4a9b9817607e9dbee71c5fcb69ca72fe0558273677ac4ce4c224",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:02:46.558Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:29:47.371Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245464,6 +245828,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AHX58Hn::beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81": {
+      "id": "guidle:AHX58Hn",
+      "sourceDescriptionHash": "beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-26T14:17:33.037Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AhXqSbD::17071903b363c2354a4445a2065fa32e9963e1e6657ab4d9a93eb9ec40c36bbd": {
       "id": "guidle:AhXqSbD",
       "sourceDescriptionHash": "17071903b363c2354a4445a2065fa32e9963e1e6657ab4d9a93eb9ec40c36bbd",
@@ -245486,8 +245859,8 @@
       "id": "guidle:Ai3PUGK",
       "sourceDescriptionHash": "aa80ceb1b7d4b0ee4a4702244dbf9c2f5c6b99e81e852c596c53d13152f03da9",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:01:46.022Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:34:11.043Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245641,15 +246014,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-10T02:28:02.484Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:Ajueuf7::93b2824fbafc4fcbd1b5cf12f8d7638d3e92b98d70c2bcc53d47a62e1294bcbb": {
-      "id": "guidle:Ajueuf7",
-      "sourceDescriptionHash": "93b2824fbafc4fcbd1b5cf12f8d7638d3e92b98d70c2bcc53d47a62e1294bcbb",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:12:17.117Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246161,8 +246525,8 @@
       "id": "guidle:ANH1krB",
       "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:07:15.704Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:22:07.750Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246211,6 +246575,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AnSVUZB::eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52": {
+      "id": "guidle:AnSVUZB",
+      "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-26T14:23:11.391Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:ANtjbpb::296b9f4da9bef323b90b924c6a00e7cb1a28bdfaf1dbf2fabe90e1cf7fd96921": {
       "id": "guidle:ANtjbpb",
       "sourceDescriptionHash": "296b9f4da9bef323b90b924c6a00e7cb1a28bdfaf1dbf2fabe90e1cf7fd96921",
@@ -246226,15 +246599,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T18:38:45.681Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AnwZLDC::1e413cc674c3475e14475a37f6eb24068d497743cbce1e3ac03e2c13c0ac411b": {
-      "id": "guidle:AnwZLDC",
-      "sourceDescriptionHash": "1e413cc674c3475e14475a37f6eb24068d497743cbce1e3ac03e2c13c0ac411b",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:00:34.213Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246359,8 +246723,8 @@
       "id": "guidle:APQw8Gf",
       "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:55:04.919Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:18:06.310Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246661,6 +247025,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AshxqPE::1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d": {
+      "id": "guidle:AshxqPE",
+      "sourceDescriptionHash": "1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-26T14:27:24.812Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:ASkxXT3::a0c2bfd548c1109981f4c5da42536df7eab47673411bee5a06b89ecfa7b2494a": {
       "id": "guidle:ASkxXT3",
       "sourceDescriptionHash": "a0c2bfd548c1109981f4c5da42536df7eab47673411bee5a06b89ecfa7b2494a",
@@ -246913,6 +247286,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AUfJwyg::9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf": {
+      "id": "guidle:AUfJwyg",
+      "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-26T14:18:36.764Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AuiUtqJ::647b5a5d485e1f52550271b9ad0e1f3727bb49edf9d0489b741ed58e231bd6c9": {
       "id": "guidle:AuiUtqJ",
       "sourceDescriptionHash": "647b5a5d485e1f52550271b9ad0e1f3727bb49edf9d0489b741ed58e231bd6c9",
@@ -247033,9 +247415,9 @@
     "guidle:AuZSYj8::8c3e25ed3f0c45562397bf044715e3549eea2327b00609a31b1de87d39ab55b3": {
       "id": "guidle:AuZSYj8",
       "sourceDescriptionHash": "8c3e25ed3f0c45562397bf044715e3549eea2327b00609a31b1de87d39ab55b3",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:08:41.240Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:22:50.639Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247543,15 +247925,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AxvcPQ2::9d3fbde8f340d91612e3578f0c3c176313fbc1c94baee7475126187a7331a40d": {
-      "id": "guidle:AxvcPQ2",
-      "sourceDescriptionHash": "9d3fbde8f340d91612e3578f0c3c176313fbc1c94baee7475126187a7331a40d",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T13:00:21.597Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AXWdFvx::4739a023b0fe63b6b2b312d39e5abb2a4938a017fd0e4c8152c97e83f0278628": {
       "id": "guidle:AXWdFvx",
       "sourceDescriptionHash": "4739a023b0fe63b6b2b312d39e5abb2a4938a017fd0e4c8152c97e83f0278628",
@@ -247651,12 +248024,21 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AYwiTtU::9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483": {
+      "id": "guidle:AYwiTtU",
+      "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-26T14:20:28.917Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AyWJghH::9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf": {
       "id": "guidle:AyWJghH",
       "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:59:22.277Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:38:03.534Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249419,8 +249801,8 @@
       "id": "myswitzerland:6388950eb2f34663bdec5302f32dfdcf",
       "sourceDescriptionHash": "fcab26bf6b04dcb924c36f9956da474a14750d4fcfc90a46c772fcda0c26d36b",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:56:36.670Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:35:10.741Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249460,15 +249842,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:64d05d92ccb6401682bba4ce8a1faded::58d72dc6cc127f5c9e2c0cb2d8c898ba6b4d56a00e38232f52eb3fe48e8cf4ef": {
-      "id": "myswitzerland:64d05d92ccb6401682bba4ce8a1faded",
-      "sourceDescriptionHash": "58d72dc6cc127f5c9e2c0cb2d8c898ba6b4d56a00e38232f52eb3fe48e8cf4ef",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:59:36.472Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:6626d15784df40acb614c16bee4c87c7::4d49729f73924a434416764052670a360b97f3df89bafd0e551fd9d9a602934d": {
       "id": "myswitzerland:6626d15784df40acb614c16bee4c87c7",
       "sourceDescriptionHash": "4d49729f73924a434416764052670a360b97f3df89bafd0e551fd9d9a602934d",
@@ -249484,15 +249857,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T09:31:59.065Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:66bfb3f070ed4756942617b078686cce::671e400cb95c178ce48f9d2a6e2801f5cfee83f9b31a4ea463246ac9b079041a": {
-      "id": "myswitzerland:66bfb3f070ed4756942617b078686cce",
-      "sourceDescriptionHash": "671e400cb95c178ce48f9d2a6e2801f5cfee83f9b31a4ea463246ac9b079041a",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:49:51.425Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249520,15 +249884,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T18:43:03.977Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:68bf82c3a5224a4c8a18cf3138937b5b::2b51326fa58b77ec0e809a4028de1f896af9f7ed2565d359a2cc285dd61c7c6a": {
-      "id": "myswitzerland:68bf82c3a5224a4c8a18cf3138937b5b",
-      "sourceDescriptionHash": "2b51326fa58b77ec0e809a4028de1f896af9f7ed2565d359a2cc285dd61c7c6a",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:56:57.518Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252313,15 +252668,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "tio-agenda:62820::09c80fea3994b918bce1ad8a206b2384720340ccc420590f78f56e9b45991566": {
-      "id": "tio-agenda:62820",
-      "sourceDescriptionHash": "09c80fea3994b918bce1ad8a206b2384720340ccc420590f78f56e9b45991566",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:53:59.122Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "tio-agenda:62916::bd348cba2cb88a1f42796432bf4c33c4430f2914564ecc13f5ef8de168c08fcc": {
       "id": "tio-agenda:62916",
       "sourceDescriptionHash": "bd348cba2cb88a1f42796432bf4c33c4430f2914564ecc13f5ef8de168c08fcc",
@@ -253154,8 +253500,8 @@
       "id": "tio-agenda:65440",
       "sourceDescriptionHash": "46b5170d36b0d2fc3467ef52fe5532c6e974a187c31f29d33a5018419261def2",
       "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:55:00.860Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:17:41.786Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253163,26 +253509,17 @@
       "id": "tio-agenda:65444",
       "sourceDescriptionHash": "e7be9d3e3ca31d86c7d6f77ec69a18bc995bab2f34f6fe0d2da3ba8595bcd6a9",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:57:40.364Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:24:04.758Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "tio-agenda:65454::a386b5a2d60a0ade52e21dbb394a105dae334bf0bf6b9cdef59d3a448b0bbb77": {
       "id": "tio-agenda:65454",
       "sourceDescriptionHash": "a386b5a2d60a0ade52e21dbb394a105dae334bf0bf6b9cdef59d3a448b0bbb77",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:52:38.257Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65481::6442fa0668416341dd07ae94b65846a0e7089701a6b81869997f896af593cd05": {
-      "id": "tio-agenda:65481",
-      "sourceDescriptionHash": "6442fa0668416341dd07ae94b65846a0e7089701a6b81869997f896af593cd05",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T12:51:34.721Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T14:19:52.360Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
