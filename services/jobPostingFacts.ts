@@ -38,7 +38,7 @@ const EXPERIENCE = [
 
 function statedWorkload(title: string, min?: number, max?: number): string | null {
   const range = min && max ? [min, max] : null;
-  const written = range ? null : title.match(/(?<![\d.,])(\d{2,3})\s*%?\s*(?:[-–—]\s*(\d{2,3})\s*)?%/);
+  const written = range ? null : title.match(/(?:^|[^\d.,])(\d{2,3})\s*%?\s*(?:[-–—]\s*(\d{2,3})\s*)?%/);
   const [low, high] = range ?? (written ? [Number(written[1]), Number(written[2] || written[1])] : [0, 0]);
   if (low < 10 || high > 100 || low > high) return null;
   return low === high ? `${low}%` : `${low}-${high}%`;
@@ -50,7 +50,7 @@ function statedLanguages(text: string): JobPostingFacts['languages'] {
   const found: Array<{ code: LanguageCode; level: string }> = [];
   for (const [code, names] of LANGUAGE_NAMES) {
     // Name then level, with only a few connecting words between them.
-    const pattern = new RegExp(`(?<![\\p{L}])(?:${names})(?![\\p{L}])[\\s:(–-]{0,4}(?:(?:livello|niveau|level|mind\\.|mindestens|min\\.|almeno)\\s+){0,2}([ABC][12])(?![\\p{L}\\d])`, 'iu');
+    const pattern = new RegExp(`(?:^|[^\\p{L}])(?:${names})(?![\\p{L}])[\\s:(–-]{0,4}(?:(?:livello|niveau|level|mind\\.|mindestens|min\\.|almeno)\\s+){0,2}([ABC][12])(?![\\p{L}\\d])`, 'iu');
     const level = clauses.map((clause) => clause.match(pattern)?.[1]).find(Boolean);
     if (level) found.push({ code, level: level.toUpperCase() });
   }
