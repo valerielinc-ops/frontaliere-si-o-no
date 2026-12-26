@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { buildSalaryLandingBody } from '@/build-plugins/shared/salaryLandingShell';
 import { DEFAULT_INPUTS } from '@/constants';
 import { calculateSimulation } from '@/services/calculationService';
+import { TICINO_ADULT_AVERAGE_PREMIUM_CHF } from '@/services/ticinoAveragePremium';
 
 // Cifre attese scritte per la tariffa 2026: la build dei test resta su quell'anno.
 vi.mock('@/build-plugins/shared/buildTariffYear', () => ({ BUILD_TARIFF_YEAR: 2026 }));
@@ -79,6 +80,8 @@ describe('FAQ con un netto scritto: le cifre sono quelle del calcolatore', () =>
   const translations = readFileSync('services/seo/faq-translations.ts', 'utf8');
   const profile = (ral: number, frontierWorkerType: 'NEW' | 'OLD' = 'NEW') => calculateSimulation({
     ...DEFAULT_INPUTS, annualIncomeCHF: ral, frontierWorkerType, expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: 2026,
+    // I testi dicono la media UFSP 2026: il default del calcolatore cambia il 1° gennaio.
+    healthInsuranceCHF: TICINO_ADULT_AVERAGE_PREMIUM_CHF[2026],
   });
   const chf = (value: number, separator: string) => `CHF ${String(value).replace(/\B(?=(\d{3})+$)/g, separator)}`;
   const answerIt = (question: string) => {

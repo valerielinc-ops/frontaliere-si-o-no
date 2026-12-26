@@ -186,7 +186,7 @@ const translations: Record<string, string> = {
  'permits.l.right2': 'Accesso ai servizi sociali proporzionale',
  'permits.l.right3': 'Possibilità di conversione in permesso B',
  'permits.l.limit1': 'Durata massima limitata',
- 'permits.l.limit2': 'Legato strettamente al contratto specifico',
+ 'permits.l.limit2': 'La durata segue il contratto; il datore di lavoro si può cambiare (ALC, allegato I, art. 8)',
  'permits.l.limit3': 'Ricongiungimento familiare limitato (solo se contratto > 6 mesi)',
  'permits.l.limit4': 'Meno diritti sociali rispetto al B',
  'permits.l.limit5': 'Non conta per l\'anzianità verso il permesso C',

@@ -180,7 +180,7 @@ const deGuide: Record<string, string> = {
  'permits.l.right2': 'Anteiliger Zugang zu Sozialleistungen',
  'permits.l.right3': 'Möglichkeit der Umwandlung in Ausweis B',
  'permits.l.limit1': 'Maximale Dauer begrenzt',
- 'permits.l.limit2': 'Streng an den spezifischen Vertrag gebunden',
+ 'permits.l.limit2': 'Die Gültigkeit folgt dem Vertrag; ein Stellenwechsel ist möglich (FZA, Anhang I, Art. 8)',
  'permits.l.limit3': 'Familiennachzug eingeschränkt (nur bei Vertrag > 6 Monate)',
  'permits.l.limit4': 'Weniger Sozialrechte im Vergleich zum B',
  'permits.l.limit5': 'Zählt nicht für die Dauer zum Ausweis C',

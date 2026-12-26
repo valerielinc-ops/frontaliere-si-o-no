@@ -36,6 +36,15 @@ describe('offer comparison', () => {
     expect(compareJob(ch, old, 1.1, 6, null).netEUR).toBeCloseTo(1009.8, 6);
   });
 
+  it('lascia fuori l’assegno svizzero quando il coniuge lavora, come il calcolatore', () => {
+    const family = { ...DEFAULT_INPUTS, maritalStatus: 'MARRIED' as const, children: 2 };
+    const oneIncome = compareJob({ ...ch, salary: 80_000 }, family, 1.1, 6, null);
+    const twoIncomes = compareJob({ ...ch, salary: 80_000 }, { ...family, spouseWorks: true }, 1.1, 6, null);
+    expect(oneIncome.allowancePending).toBe(false);
+    expect(twoIncomes.allowancePending).toBe(true);
+    expect(twoIncomes.netEUR!).toBeLessThan(oneIncome.netEUR!);
+  });
+
   it('compares two Swiss jobs and consistently converts benefits and parking', () => {
     const current = compareJob(ch, old, 1.2, 6, null);
     const offer = compareJob({ ...ch, monthlyBenefits: 200, parking: 50 }, old, 1.2, 6, null);

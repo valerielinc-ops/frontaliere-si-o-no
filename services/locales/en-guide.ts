@@ -180,7 +180,7 @@ const enGuide: Record<string, string> = {
  'permits.l.right2': 'Proportional access to social services',
  'permits.l.right3': 'Possibility of conversion to permit B',
  'permits.l.limit1': 'Maximum duration limited',
- 'permits.l.limit2': 'Strictly tied to the specific contract',
+ 'permits.l.limit2': 'Validity follows the contract; you can still change employer (AFMP, Annex I, Art. 8)',
  'permits.l.limit3': 'Family reunification limited (only if contract > 6 months)',
  'permits.l.limit4': 'Fewer social rights compared to B',
  'permits.l.limit5': 'Does not count toward seniority for permit C',

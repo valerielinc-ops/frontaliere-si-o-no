@@ -534,12 +534,12 @@ export const DATASET_TRANSLATIONS: Record<string, LocaleBundle<DatasetTranslatio
  description: "Statistical data on Swiss-Italian cross-border workers and the Ticino job board observatory: number of G permits, active companies, locations, job offer trends and BFS 2026 statistics."
  },
  de: {
- name: "Grenzgaenger-Statistiken und Tessiner Stellenangebots-Observatorium 2026",
- description: "Statistische Daten zu Schweizer-italienischen Grenzgaengern und das Observatorium des Tessiner Job Boards: Anzahl G-Bewilligungen, aktive Unternehmen, Orte, Trends bei Stellenangeboten und BFS-Statistiken 2026."
+ name: "Grenzgänger-Statistiken und Tessiner Stellenangebots-Observatorium 2026",
+ description: "Statistische Daten zu Schweizer-italienischen Grenzgängern und das Observatorium des Tessiner Job Boards: Anzahl G-Bewilligungen, aktive Unternehmen, Orte, Trends bei Stellenangeboten und BFS-Statistiken 2026."
  },
  fr: {
  name: "Statistiques frontaliers et observatoire des offres d'emploi Tessin 2026",
- description: "Donnees statistiques sur les frontaliers suisses-italiens et observatoire du job board Tessin : nombre de permis G, entreprises actives, localites, tendances des offres et statistiques BFS 2026."
+ description: "Données statistiques sur les frontaliers suisses-italiens et observatoire du job board Tessin : nombre de permis G, entreprises actives, localités, tendances des offres et statistiques BFS 2026."
  }
  },
  "Confronto Stipendi Frontalieri Svizzera-Italia 2026": {
@@ -562,12 +562,12 @@ export const DATASET_TRANSLATIONS: Record<string, LocaleBundle<DatasetTranslatio
  description: "Daily observatory of the Frontaliere Ticino job board with posting trends, active companies, most dynamic locations and salary ranges observed in the offers."
  },
  de: {
- name: "Observatorium Loehne und Stellen im Tessin",
- description: "Taegliches Observatorium des Frontaliere Ticino Job Boards mit Ausschreibungstrends, aktiven Unternehmen, dynamischsten Orten und in den Angeboten beobachteten Gehaltsbereichen."
+ name: "Observatorium Löhne und Stellen im Tessin",
+ description: "Tägliches Observatorium des Frontaliere Ticino Job Boards mit Ausschreibungstrends, aktiven Unternehmen, dynamischsten Orten und in den Angeboten beobachteten Gehaltsbereichen."
  },
  fr: {
  name: "Observatoire des salaires et emplois au Tessin",
- description: "Observatoire quotidien du job board Frontaliere Ticino avec les tendances des annonces, entreprises actives, localites les plus dynamiques et fourchettes salariales observees dans les offres."
+ description: "Observatoire quotidien du job board Frontaliere Ticino avec les tendances des annonces, entreprises actives, localités les plus dynamiques et fourchettes salariales observées dans les offres."
  }
  },
  "Classifica Migliori Comuni di Frontiera 2026": {

@@ -10,6 +10,7 @@ import AmountInput from '@/components/calculator/AmountInput';
 import { verdictState } from '@/components/calculator/verdict';
 import { readSavedInputs, savedDelta, SAVED_INPUTS_KEY, writeSavedInputs } from '@/components/calculator/savedInputs';
 import TaxYearNotice from '@/components/calculator/TaxYearNotice';
+import { TICINO_CHILD_AVERAGE_PREMIUM_CHF, ticinoAdultAveragePremium } from '@/services/ticinoAveragePremium';
 import { getWithholdingRate } from '@/components/calculator/PayslipSimulator';
 import { useSimulationState } from '@/hooks/useSimulationState';
 import type { SimulationInputs, SimulationResult } from '@/types';
@@ -190,6 +191,28 @@ describe('dati ricordati nel browser', () => {
     act(() => visit.result.current.applyProfileInputs((prev) => ({ ...prev, annualIncomeCHF: 91_000 })));
     act(() => visit.result.current.setInputs((prev) => ({ ...prev, age: 44 })));
     expect(readSavedInputs()).toEqual({ annualIncomeCHF: 70_000 });
+  });
+});
+
+describe('premi cassa malati del residente', () => {
+  const paid = (inputs: Partial<SimulationInputs>) => calculateSimulation({ ...family, ...inputs }).chResident.healthInsurance;
+
+  it('parte dalla media UFSP di un adulto in Ticino', () => {
+    expect(DEFAULT_INPUTS.healthInsuranceCHF).toBe(ticinoAdultAveragePremium().chf);
+    expect(ticinoAdultAveragePremium(new Date(2026, 11, 31)).chf).toBe(582.3);
+    expect(ticinoAdultAveragePremium(new Date(2027, 0, 1)).chf).toBe(603.6);
+  });
+
+  it('conta i figli al premio dei minorenni, mai più di quello adulto', () => {
+    const child = TICINO_CHILD_AVERAGE_PREMIUM_CHF[2026];
+    // L'anno e' quello del calcolo, non quello dell'orologio.
+    expect(paid({ children: 1, familyMembers: 3, healthInsuranceCHF: 500, ticinoWithholdingTaxYear: 2027 }))
+      .toBeCloseTo((2 * 500 + TICINO_CHILD_AVERAGE_PREMIUM_CHF[2027]) * 12, 6);
+    expect(paid({ children: 2, familyMembers: 4, healthInsuranceCHF: 500 })).toBeCloseTo((2 * 500 + 2 * child) * 12, 6);
+    expect(paid({ children: 1, familyMembers: 3, healthInsuranceCHF: 100 })).toBe(3 * 100 * 12);
+    expect(paid({ children: 2, familyMembers: 4, healthInsuranceCHF: 0 })).toBe(0);
+    // Un nucleo scritto a mano più piccolo dei figli lascia almeno un adulto.
+    expect(paid({ children: 3, familyMembers: 1, healthInsuranceCHF: 500 })).toBe(500 * 12);
   });
 });
 
