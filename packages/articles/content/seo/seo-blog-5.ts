@@ -38237,7 +38237,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-permesso-g-vs-b-frontalieri-2026-errori-comuni': {
     title: 'Permesso G e B: gli equivoci più comuni',
-    description: 'Nessun obbligo di passare al permesso B nel 2026, contributi uguali, rinnovo da chiedere in tempo: le risposte agli equivoci più comuni tra permesso G e permesso B in Ticino.',
+    description: 'Permessi G e B in Ticino: nessun obbligo di passare al B nel 2026, contributi uguali e rinnovo da chiedere nei termini. Le risposte ai dubbi più comuni.',
     keywords: 'frontalieri, ticino, svizzera, italia, permessi, errori, comuni, cambiarne',
     ogTitle: 'Permesso G e B: gli equivoci più comuni',
     ogDescription: 'Nessun obbligo di passare al permesso B nel 2026, contributi uguali, rinnovo da chiedere in tempo: le risposte agli equivoci più comuni tra permesso G e permesso B in Ticino.',
