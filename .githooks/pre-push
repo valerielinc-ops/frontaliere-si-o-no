@@ -87,6 +87,32 @@ if [ -n "$push_input" ]; then
   done <<< "$push_input"
 fi
 
+# GitHub Actions can report a failed run with zero jobs when a workflow
+# file contains unresolved merge markers. Inspect the exact trees being pushed
+# before the automation exemption below: those writers must not publish a
+# workflow that prevents the checks from starting.
+if [ -n "$push_input" ]; then
+  while read -r _local_ref local_sha _remote_ref _remote_sha; do
+    [ -z "$local_sha" ] && continue
+    case "$_remote_ref" in
+      refs/heads/*) ;;
+      *) continue ;;
+    esac
+    is_zero_sha "$local_sha" && continue
+    if workflow_markers=$(git grep -n -E '^(<<<<<<< |=======$|>>>>>>> )' "$local_sha" -- '.github/workflows/*.yml' '.github/workflows/*.yaml'); then
+      echo "::error::Refusing push: Git conflict markers found in workflow YAML in $local_sha."
+      printf '%s\n' "$workflow_markers"
+      exit 1
+    else
+      grep_status=$?
+      if [ "$grep_status" -ne 1 ]; then
+        echo "::error::Could not inspect workflow YAML in pushed commit $local_sha (git grep exit $grep_status)." >&2
+        exit "$grep_status"
+      fi
+    fi
+  done <<< "$push_input"
+fi
+
 # ── CI/data-writer automation guard (article-generation outage 2026-07-08→10)
 # ────────────────────────────────────────────────────────────────────────────
 # npm ci's `prepare` script sets core.hooksPath=.githooks inside EVERY GitHub
