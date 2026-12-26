@@ -11840,15 +11840,10 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
       "description": "Casse automatiche in Migros e Coop: i racconti di chi lavora in cassa, le critiche di Unia e le risposte delle aziende, con date e fonti.",
       "image": {
         "@type": "ImageObject",
-        "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
-        "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.",
-        "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
-        "creator": { "@type": "NewsMediaOrganization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
-        "creditText": "Frontaliere Ticino",
-        "url": `${BASE_URL}/images/blog/caissiere-migros.webp`,
+        "url": `${BASE_URL}/images/blog/tema-migros-1.webp`,
         "width": 1200,
         "height": 675,
-        "caption": "Immagine di una caissière di Migros a Lugano, con sfondo della città e dei monti"
+        "caption": "Un edificio della Migros"
       },
       "datePublished": "2026-07-07T01:01:38+00:00",
       "dateModified": "2026-07-07T01:01:38+00:00",
@@ -33589,17 +33584,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-economia-svizzera-crescita-trimestrale': {
-    title: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
-    description: 'Nel secondo trimestre 2026 il PIL reale svizzero è salito dell\'1,5%, al netto degli eventi sportivi. A trainarlo, l\'industria chimica e farmaceutica.',
+    title: 'PIL svizzero: +1,3% nel 2° trimestre 2026, dato rivisto',
+    description: 'Il 30 novembre 2026 la SECO ha rivisto all\'1,3% la crescita del PIL svizzero nel 2° trimestre, al netto degli eventi sportivi. Il 3 settembre era 1,5%.',
     keywords: 'frontalieri, ticino, svizzera, italia, crescita, dell, economia, trimestre',
-    ogTitle: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
-    ogDescription: 'Il PIL reale svizzero, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria, soprattutto chimica e farmaceutica.',
+    ogTitle: 'PIL svizzero: +1,3% nel 2° trimestre 2026, dato rivisto',
+    ogDescription: 'Il 30 novembre 2026 la SECO ha rivisto all\'1,3% la crescita del PIL svizzero nel 2° trimestre, al netto degli eventi sportivi. Il 3 settembre era 1,5%.',
     canonicalPath: '/articoli-svizzera/economia-svizzera-crescita-trimestrale/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "PIL svizzero: +1,5% nel secondo trimestre 2026",
-      "description": "Il PIL reale svizzero, corretto degli eventi sportivi, è cresciuto dell'1,5% nel secondo trimestre 2026, trainato dall'industria, soprattutto chimica e farmaceutica.",
+      "headline": "PIL svizzero: +1,3% nel 2° trimestre 2026, dato rivisto",
+      "description": "Il 30 novembre 2026 la SECO ha rivisto all'1,3% la crescita del PIL svizzero nel 2° trimestre, al netto degli eventi sportivi. Il 3 settembre era 1,5%.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -86207,16 +86202,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-iniziativa-alimentazione-respinta': {
     title: 'Iniziativa alimentazione: nettamente respinta da Cantoni',
-    description: 'L\'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,66%. Scopri tutti i dati ufficiali.',
+    description: 'L\'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,76%. Scopri tutti i dati ufficiali.',
     keywords: 'frontalieri, ticino, svizzera, italia, iniziativa, alimentazione, nettamente, respinta',
     ogTitle: 'Iniziativa alimentazione nettamente respinta dai Cantoni',
-    ogDescription: 'L\'iniziativa sull\'alimentazione è stata respinta da tutti i 16 Cantoni con spoglio completato. In Ticino i contrari sono al 68,66% e nei Grigioni al 75,01%. Ecco tutti i dettagli e i dati ufficiali del voto.',
+    ogDescription: 'L\'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,76%. Scopri tutti i dati ufficiali.',
     canonicalPath: '/articoli-svizzera/iniziativa-alimentazione-respinta/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Iniziativa alimentazione: nettamente respinta da Cantoni",
-      "description": "L'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,66%. Scopri tutti i dati ufficiali.",
+      "description": "L'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,76%. Scopri tutti i dati ufficiali.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/iniziativa-alimentazione-respinta.webp`,
