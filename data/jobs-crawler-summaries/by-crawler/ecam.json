@@ -1,7 +1,7 @@
 {
   "key": "ecam",
   "label": "Ente Case Anziani Mendrisiotto (ECAM)",
-  "generatedAt": "2026-12-25T21:06:14.109Z",
+  "generatedAt": "2026-12-26T09:04:10.410Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 3509,
-  "avgDurationMs": 3509,
+  "durationMs": 4526,
+  "avgDurationMs": 4526,
   "durationHistory": [
-    3509
+    4526
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.ecam.swiss/wp-content/uploads/2026/01/Concorso-generale-sito-ECAM-2026.pdf",
       "source": "ECAM Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-25T21:06:10.098Z",
+      "crawledAt": "2026-12-26T09:04:06.688Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -72,5 +72,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }
