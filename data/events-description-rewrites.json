@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T04:23:06.098Z",
+  "generatedAt": "2026-12-26T05:24:42.665Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -34781,6 +34781,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-09T20:18:25.158Z"
+    },
+    "guidle:A5rpfVV::947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468": {
+      "id": "guidle:A5rpfVV",
+      "sourceDescriptionHash": "947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Zug; cantone: ZG; categoria: Architettura / Design; data: 2026-12-25. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Zug; cantone: ZG; categoria: Architettura / Design; data: 2026-12-25. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Zug; canton: ZG; category: Architettura / Design; date: 2026-12-25. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Zug; kanton: ZG; kategorie: Architettura / Design; datum: 2026-12-25. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Zug; canton: ZG; catégorie: Architettura / Design; date: 2026-12-25. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T05:15:28.468Z"
     },
     "guidle:A5RuqQU::3349e4648f6d8447bb7d8d6dc073e27fb3d52e3d65878114986f48ddf56b52d8": {
       "id": "guidle:A5RuqQU",
@@ -189720,6 +189734,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T22:17:05.487Z"
     },
+    "myswitzerland:ba7e5ca89ef94055bf3cecb007b7f208::3346769d8203f66d57072ae0a283389187961290ccef2c38378e31336fed6226": {
+      "id": "myswitzerland:ba7e5ca89ef94055bf3cecb007b7f208",
+      "sourceDescriptionHash": "3346769d8203f66d57072ae0a283389187961290ccef2c38378e31336fed6226",
+      "description": "A Niederwil AG si tiene una conferenza sui cambiamenti nelle relazioni, con attenzione alla vicinanza e alla separazione. L’intervento è affidato alla dott.ssa Bettina Ugolini dell’Università di Zurigo.",
+      "descriptionByLocale": {
+        "it": "A Niederwil AG si tiene una conferenza sui cambiamenti nelle relazioni, con attenzione alla vicinanza e alla separazione. L’intervento è affidato alla dott.ssa Bettina Ugolini dell’Università di Zurigo.",
+        "en": "A talk in Niederwil AG considers changes in relationships, including experiences of closeness and parting. Dr. Bettina Ugolini of the University of Zurich is listed as the speaker.",
+        "de": "Ein Vortrag in Niederwil AG behandelt Veränderungen in Beziehungen und die Erfahrungen von Nähe und Abschied. Dr. Bettina Ugolini, die an der Universität Zürich tätig ist, hält den Vortrag.",
+        "fr": "À Niederwil AG, une conférence porte sur l’évolution des relations, entre proximité et séparation. Bettina Ugolini, de l’Université de Zurich, intervient comme conférencière."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T05:18:46.272Z"
+    },
     "myswitzerland:ba998d9f3d934454bda9477e1ca21658::5248592e3b0e048fee588fa946d477de5f08c6a3aeaa48c5ffc9221436ccb6a8": {
       "id": "myswitzerland:ba998d9f3d934454bda9477e1ca21658",
       "sourceDescriptionHash": "5248592e3b0e048fee588fa946d477de5f08c6a3aeaa48c5ffc9221436ccb6a8",
@@ -241954,6 +241982,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-26T00:19:43.716Z"
     },
+    "tio-agenda:65518::8d19bbda1c345e02303f6f068e1bda3487fa6a01c7234364caa93acac3e37808": {
+      "id": "tio-agenda:65518",
+      "sourceDescriptionHash": "8d19bbda1c345e02303f6f068e1bda3487fa6a01c7234364caa93acac3e37808",
+      "description": "Nella Chiesa Collegiata dei Santi Giovanni e Provino di Agno, le interpreti vocali sono accompagnate dal Ceresio Ensemble e da Riccardo Quadri al pianoforte. Il repertorio comprende brani legati al periodo natalizio e composizioni note a livello internazionale.",
+      "descriptionByLocale": {
+        "it": "Nella Chiesa Collegiata dei Santi Giovanni e Provino di Agno, le interpreti vocali sono accompagnate dal Ceresio Ensemble e da Riccardo Quadri al pianoforte. Il repertorio comprende brani legati al periodo natalizio e composizioni note a livello internazionale.",
+        "en": "At the Chiesa Collegiata dei Santi Giovanni e Provino in Agno, vocal performers are accompanied by Ceresio Ensemble and pianist Riccardo Quadri. The repertoire includes Christmas-season pieces alongside internationally known works.",
+        "de": "In der Chiesa Collegiata dei Santi Giovanni e Provino in Agno werden die Gesangsstimmen vom Ceresio Ensemble und von Riccardo Quadri am Klavier begleitet. Das Programm umfasst Stücke aus dem Weihnachtsrepertoire sowie international bekannte Werke.",
+        "fr": "À la Chiesa Collegiata dei Santi Giovanni e Provino, à Agno, les voix sont accompagnées par le Ceresio Ensemble et par Riccardo Quadri au piano. Le programme réunit des œuvres associées à la période de Noël et des compositions connues à l’international."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T05:19:56.278Z"
+    },
     "tio-agenda:65519::09bbac8bc3a438c52b4db510dc6fcaa899f1043e112a7c05c5e6e741c7cf9f74": {
       "id": "tio-agenda:65519",
       "sourceDescriptionHash": "09bbac8bc3a438c52b4db510dc6fcaa899f1043e112a7c05c5e6e741c7cf9f74",
@@ -241967,6 +242009,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-26T00:21:50.437Z"
+    },
+    "tio-agenda:65520::edc26e7859ef330e5fda91a2890e91f2af1c8099d0cfad679ec94c80d804ef2b": {
+      "id": "tio-agenda:65520",
+      "sourceDescriptionHash": "edc26e7859ef330e5fda91a2890e91f2af1c8099d0cfad679ec94c80d804ef2b",
+      "description": "Lidia Cremona si esibisce all’organo Antegnati nella Chiesa Collegiata di Bellinzona. Il programma comprende composizioni legate al periodo natalizio.",
+      "descriptionByLocale": {
+        "it": "Lidia Cremona si esibisce all’organo Antegnati nella Chiesa Collegiata di Bellinzona. Il programma comprende composizioni legate al periodo natalizio.",
+        "en": "Lidia Cremona performs on the Antegnati organ at the Chiesa Collegiata in Bellinzona. The program features compositions associated with the Christmas season.",
+        "de": "Lidia Cremona spielt an der Antegnati-Orgel in der Chiesa Collegiata in Bellinzona. Das Programm umfasst Werke mit Bezug zur Weihnachtszeit.",
+        "fr": "Lidia Cremona se produit sur l’orgue Antegnati à la Chiesa Collegiata de Bellinzone. Le programme comprend des œuvres liées à la période de Noël."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T05:20:01.630Z"
     },
     "tio-agenda:65521::fce9571d1d957043d3c0c85ba08797e8f52134dbd9e2fb3217343a0fa6555655": {
       "id": "tio-agenda:65521",
@@ -243210,15 +243266,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:A5rpfVV::947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468": {
-      "id": "guidle:A5rpfVV",
-      "sourceDescriptionHash": "947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T04:16:52.398Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:A5WMmeD::0ce8e83f6a63f8f33552602a22ef20d06d13528c36188173b9ca865cf0eea24b": {
       "id": "guidle:A5WMmeD",
       "sourceDescriptionHash": "0ce8e83f6a63f8f33552602a22ef20d06d13528c36188173b9ca865cf0eea24b",
@@ -243987,9 +244034,9 @@
     "guidle:AeLUXMt::490111dfe6bd2a3b16a62358c413b39191ada5ee33720a6f074db413fe5447b3": {
       "id": "guidle:AeLUXMt",
       "sourceDescriptionHash": "490111dfe6bd2a3b16a62358c413b39191ada5ee33720a6f074db413fe5447b3",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T02:20:04.997Z",
+      "code": "sentence-count",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T05:18:44.052Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244051,8 +244098,8 @@
       "id": "guidle:AfADyVi",
       "sourceDescriptionHash": "423f4830ab3fc6d426257d5d87dce6c03c7edf0699e4a9aa0d41cdd7471c88d3",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T02:23:32.746Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T05:18:57.010Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246517,8 +246564,8 @@
       "id": "guidle:AZNeWDU",
       "sourceDescriptionHash": "46195c949f040485fa54ff58e06b8442b877136675f9209579a52dddfed1e6a6",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T02:21:14.682Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T05:21:08.350Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249546,21 +249593,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:ba7e5ca89ef94055bf3cecb007b7f208::3346769d8203f66d57072ae0a283389187961290ccef2c38378e31336fed6226": {
-      "id": "myswitzerland:ba7e5ca89ef94055bf3cecb007b7f208",
-      "sourceDescriptionHash": "3346769d8203f66d57072ae0a283389187961290ccef2c38378e31336fed6226",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T02:23:48.817Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:bacbf2b2835b479a8bfecd0496ea49c1::ab5c6cc2bd36144b431b72a96aa445457154697f78003314f85691e14aa189bd": {
       "id": "myswitzerland:bacbf2b2835b479a8bfecd0496ea49c1",
       "sourceDescriptionHash": "ab5c6cc2bd36144b431b72a96aa445457154697f78003314f85691e14aa189bd",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T02:27:05.342Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T05:20:39.455Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249649,8 +249687,8 @@
       "id": "myswitzerland:bfc1bd71f86b440eb351007a8739ff42",
       "sourceDescriptionHash": "fae46ddbf880f95c0898150b3790d380a141be7eed3fe93cc8b980c0acebc45f",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T02:20:52.354Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T05:19:38.101Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251970,27 +252008,9 @@
     "tio-agenda:65480::806a4aecde014425250aaf94389f812b880ee8f968ced66625bbede19e47c97a": {
       "id": "tio-agenda:65480",
       "sourceDescriptionHash": "806a4aecde014425250aaf94389f812b880ee8f968ced66625bbede19e47c97a",
-      "code": "sentence-count",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T02:25:26.617Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65518::8d19bbda1c345e02303f6f068e1bda3487fa6a01c7234364caa93acac3e37808": {
-      "id": "tio-agenda:65518",
-      "sourceDescriptionHash": "8d19bbda1c345e02303f6f068e1bda3487fa6a01c7234364caa93acac3e37808",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T02:19:21.704Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65520::edc26e7859ef330e5fda91a2890e91f2af1c8099d0cfad679ec94c80d804ef2b": {
-      "id": "tio-agenda:65520",
-      "sourceDescriptionHash": "edc26e7859ef330e5fda91a2890e91f2af1c8099d0cfad679ec94c80d804ef2b",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T02:22:01.228Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T05:19:59.531Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
