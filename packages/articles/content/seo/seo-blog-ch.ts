@@ -30360,7 +30360,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-iva-aumento-sicurezza': {
     title: 'IVA per l\'armamento: il Nazionale boccia l\'aumento',
-    description: 'Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l\'aumento: le aliquote non cambiano.',
+    description: 'Il Consiglio nazionale ha respinto il 18 dicembre 2026 l\'aumento IVA di 0,5 punti proposto per finanziare l\'esercito. Le aliquote restano invariate.',
     keywords: 'frontalieri, ticino, svizzera, italia, aumento, sicurezza, proposto, punti',
     ogTitle: 'IVA per l\'armamento: il Nazionale boccia l\'aumento',
     ogDescription: 'Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l\'aumento: le aliquote non cambiano.',
@@ -33590,7 +33590,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-economia-svizzera-crescita-trimestrale': {
     title: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
-    description: 'Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria e in particolare dalla chimica e farmaceutica.',
+    description: 'Nel secondo trimestre 2026 il PIL reale svizzero è salito dell\'1,5%, al netto degli eventi sportivi. A trainarlo, l\'industria chimica e farmaceutica.',
     keywords: 'frontalieri, ticino, svizzera, italia, crescita, dell, economia, trimestre',
     ogTitle: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
     ogDescription: 'Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria e in particolare dalla chimica e farmaceutica.',
