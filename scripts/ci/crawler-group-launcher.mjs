@@ -702,7 +702,7 @@ export async function runGroup({
     await recordSwissOutcomes({
       milanCounts, members: activeMembers, memberStateDir, workDir, baselines: egressBaselines,
       bucket: env.CRAWLER_BUCKET || 'frontaliere-ticino-crawler', log,
-      ...(hooks.writeEgressState ? { write: hooks.writeEgressState } : {}),
+      ...(hooks.writeEgressState ? { read: hooks.readEgressState ?? (async () => null), write: hooks.writeEgressState } : {}),
     });
   }
   const aggregateRun = filterAggregateBody(resolved.aggregate.run, effectiveDue ? activeMembers.map((m) => m.slug) : null, allSlugs);
