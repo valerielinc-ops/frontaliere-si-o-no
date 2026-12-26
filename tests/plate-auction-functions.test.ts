@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 import { FieldValue } from 'firebase-admin/firestore';
 import { describe, expect, it } from 'vitest';
 import { chunkPlateAuctionWrites, PLATE_AUCTION_BATCH_SIZE } from '../functions/src/plateAuctionBatch.js';
@@ -44,6 +45,7 @@ function fakeFirestore(previousRows: Record<string, unknown>[]) {
       return {
         collection: name,
         id,
+        async get() { return { data: () => undefined }; },
         async set(value: Record<string, unknown>) {
           if (name === PLATE_AUCTION_SOURCE_COLLECTION) sourceSets.push({ id, value });
         },
@@ -348,6 +350,8 @@ function statefulFirestore(initial: Record<string, unknown>[] = []) {
     plate_auctions_history: new Map(),
   };
   const store = (name: string) => (stores[name] ||= new Map());
+  const currentSets: string[] = [];
+  const fullReads: string[] = [];
   const isDelete = (value: unknown) => value instanceof FieldValue && value.isEqual(FieldValue.delete());
   const apply = (name: string, id: string, value: Doc, merge: boolean) => {
     const next: Doc = merge ? { ...(store(name).get(id) || {}) } : {};
@@ -363,6 +367,7 @@ function statefulFirestore(initial: Record<string, unknown>[] = []) {
     doc: (id: string) => ({
       collection: name,
       id,
+      async get() { return { data: () => store(name).get(id) }; },
       async set(value: Doc, options?: { merge?: boolean }) { apply(name, id, value, options?.merge === true); },
     }),
     where: (field: string, _operator: string, value: unknown) => ({
@@ -374,7 +379,12 @@ function statefulFirestore(initial: Record<string, unknown>[] = []) {
         }),
       }),
     }),
-    limit: () => ({ get: async () => ({ docs: [] }) }),
+    limit: () => ({
+      get: async () => {
+        fullReads.push(name);
+        return { docs: [...store(name).entries()].map(([id, doc]) => ({ id, data: () => ({ ...doc }) })) };
+      },
+    }),
   });
   return {
     db: {
@@ -383,6 +393,7 @@ function statefulFirestore(initial: Record<string, unknown>[] = []) {
         const operations: Array<() => void> = [];
         return {
           set(ref: { collection: string; id: string }, value: Doc, options?: { merge?: boolean }) {
+            if (ref.collection === PLATE_AUCTION_COLLECTION) currentSets.push(ref.id);
             operations.push(() => apply(ref.collection, ref.id, value, options?.merge === true));
           },
           delete(ref: { collection: string; id: string }) {
@@ -392,6 +403,9 @@ function statefulFirestore(initial: Record<string, unknown>[] = []) {
         };
       },
     },
+    /** Ids written to the current collection, and the collections read whole. */
+    currentSets,
+    fullReads,
     current: stores[PLATE_AUCTION_COLLECTION],
     history: stores.plate_auctions_history,
     sources: stores[PLATE_AUCTION_SOURCE_COLLECTION],
@@ -724,9 +738,107 @@ describe('plate-auction history: a copy only when the observation changed', () =
     await refresh(12, { ...prices, 105: 999 });
     expect(soHistory()).toHaveLength(21);
     expect(soHistory().filter((id) => id.includes('-105-'))).toHaveLength(2);
-    // The current row still advances on every refresh.
+    // The published row still advances on every refresh.
     const latest = new Date(base.getTime() + 12 * HOUR).toISOString();
-    expect([...firestore.current.values()].filter((doc) => doc.sourceKey === 'SO').every((doc) => doc.lastSeenAt === latest)).toBe(true);
+    const { auctions } = await getPublicPlateAuctionSnapshot(firestore.db as never);
+    expect(auctions).toHaveLength(20);
+    expect(auctions.every((row) => row.lastSeenAt === latest)).toBe(true);
+  });
+});
+
+// ~16'700 of the ~16'800 listed rows are identical from one run to the next.
+// Rewriting them only moved three dates, and the snapshot then read the whole
+// collection back.
+describe('plate-auction refresh: an unchanged row costs no write and no second read', () => {
+  const HOUR = 60 * 60 * 1000;
+  const base = new Date();
+  const at = (hours: number) => new Date(base.getTime() + hours * HOUR).toISOString();
+  const page = (prices: Record<number, number>) => `
+    <div id="tabContent1"><table><tbody></tbody></table></div>
+    <div id="tabContent3"><table><tbody>${Object.entries(prices).map(([plate, price]) => `
+      <tr class="L"><td><a onclick="openDetails(${plate})"><div class="number">${plate}</div></a></td><td class="amount">${price}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  const prices = Object.fromEntries(Array.from({ length: 20 }, (_unused, index) => [100 + index, 400 + index]));
+  const without = (...plates: number[]) => Object.fromEntries(Object.entries(prices).filter(([plate]) => !plates.includes(Number(plate))));
+  type Published = { auctions: Array<Record<string, unknown>>; generatedAt: string };
+
+  async function run(firestore: ReturnType<typeof statefulFirestore>, hours: number, listed: Record<number, number> | Error) {
+    firestore.currentSets.length = 0;
+    firestore.fullReads.length = 0;
+    const published: Published[] = [];
+    const result = await refreshPlateAuctions({
+      db: firestore.db as never,
+      fetcher: async (url: string) => {
+        if (!url.includes('eauktion.so.ch')) return '';
+        if (listed instanceof Error) throw listed;
+        return page(listed);
+      },
+      now: new Date(base.getTime() + hours * HOUR),
+      bucket: { file: () => ({ save: async (data: Buffer) => { published.push(JSON.parse(gunzipSync(data).toString('utf8'))); } }) } as never,
+    });
+    const fullReads = [...firestore.fullReads];
+    // What a reader rebuilding from Firestore would serve must be the same.
+    const rebuilt = await getPublicPlateAuctionSnapshot(firestore.db as never);
+    expect(published).toHaveLength(1);
+    expect({ ...published[0], generatedAt: '' }).toEqual({ ...JSON.parse(JSON.stringify(rebuilt)), generatedAt: '' });
+    const row = (plate: number) => published[0].auctions.find((auction) => auction.id === `so-fixed-${plate}`);
+    return { result, fullReads, row, sets: [...firestore.currentSets] };
+  }
+
+  it('writes only the changed row and publishes every listed row with the dates of this run', async () => {
+    const firestore = statefulFirestore();
+    expect((await run(firestore, 0, prices)).sets).toHaveLength(20);
+
+    const unchanged = await run(firestore, 6, prices);
+    expect(unchanged.sets).toEqual([]);
+    expect(unchanged.fullReads).not.toContain(PLATE_AUCTION_COLLECTION);
+    expect(unchanged.row(100)).toMatchObject({ sourceFetchedAt: at(6), lastVerifiedAt: at(6), lastSeenAt: at(6), firstSeenAt: at(0) });
+    expect(firestore.current.get('so-fixed-100')).toMatchObject({ lastSeenAt: at(0) });
+
+    const repriced = await run(firestore, 12, { ...prices, 105: 999 });
+    expect(repriced.sets).toEqual(['so-fixed-105']);
+    expect(repriced.row(105)).toMatchObject({ currentBidChf: 999, lastVerifiedAt: at(12) });
+    expect(repriced.row(100)).toMatchObject({ currentBidChf: 400, lastVerifiedAt: at(12) });
+  });
+
+  it('keeps the dates of the last successful fetch while the source is failing', async () => {
+    const firestore = statefulFirestore();
+    await run(firestore, 0, prices);
+    await run(firestore, 6, prices);
+    const failed = await run(firestore, 12, new Error('HTTP 404'));
+    expect(failed.result.summaries.so).toMatchObject({ status: 'degraded', errorCode: 'fetch_failed' });
+    expect(failed.sets).toEqual([]);
+    expect(failed.row(100)).toMatchObject({ sourceFetchedAt: at(6), lastVerifiedAt: at(6), lastSeenAt: at(6) });
+  });
+
+  it('dates a sold plate from the last fetch that listed it, not from its last write', async () => {
+    const firestore = statefulFirestore();
+    await run(firestore, 0, prices);
+    await run(firestore, 6, prices);
+    const sold = await run(firestore, 12, without(119));
+    expect(sold.sets).toEqual(['so-fixed-119']);
+    expect(sold.row(119)).toMatchObject({ auctionStatus: 'closed', closedAt: at(6), lastSeenAt: at(6), sourceFetchedAt: at(6) });
+    expect(sold.row(118)).toMatchObject({ auctionStatus: 'active', lastSeenAt: at(12) });
+  });
+
+  it('freezes the dates of a missing row and moves them again once it is relisted', async () => {
+    const firestore = statefulFirestore();
+    await run(firestore, 0, prices);
+    await run(firestore, 6, prices);
+    const partial = await run(firestore, 12, without(116, 117, 118, 119));
+    expect(partial.sets).toEqual(['so-fixed-116', 'so-fixed-117', 'so-fixed-118', 'so-fixed-119']);
+    expect(firestore.current.get('so-fixed-119')).toMatchObject({ missingSince: at(12), lastSeenAt: at(6) });
+    expect(partial.row(119)).toMatchObject({ auctionStatus: 'active', lastSeenAt: at(6), lastVerifiedAt: at(6) });
+    expect(partial.row(100)).toMatchObject({ lastSeenAt: at(12) });
+
+    const stillMissing = await run(firestore, 18, without(116, 117, 118, 119));
+    expect(stillMissing.sets).toEqual([]);
+    expect(stillMissing.row(119)).toMatchObject({ lastSeenAt: at(6) });
+
+    const relisted = await run(firestore, 24, prices);
+    expect(relisted.sets).toHaveLength(4);
+    expect(firestore.current.get('so-fixed-119')).not.toHaveProperty('missingSince');
+    expect(relisted.row(119)).toMatchObject({ auctionStatus: 'active', lastSeenAt: at(24) });
   });
 });
 

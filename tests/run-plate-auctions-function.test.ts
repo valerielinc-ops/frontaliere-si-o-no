@@ -5,9 +5,10 @@ import {
   expectedSourceKeys,
   POLL_INTERVAL_MS,
   POLL_TIMEOUT_MS,
+  relayClockStopped,
   runPlateAuctionsFunction,
   selectRefreshJob,
-  staleRelaySourceKeys,
+  unreachedRelaySourceKeys,
 } from '../scripts/ci/run-plate-auctions-function.mjs';
 
 const CREDENTIALS = { client_email: 'sa@example.iam.gserviceaccount.com', private_key: 'PRIVATE', project_id: 'demo-project' };
@@ -96,13 +97,35 @@ describe('run-plate-auctions-function', () => {
     expect(expectedSourceKeys({ a: { status: 'active' }, b: { status: 'blocked' } })).toEqual(['a']);
   });
 
-  it('treats missing, degraded, and older relay successes as stale', () => {
-    expect(staleRelaySourceKeys([
-      { key: 'fr', status: 'active', lastSuccessAt: RECENT },
-      { key: 'sz', status: 'active', lastSuccessAt: RELAY_OLD },
-      { key: 'ti', status: 'degraded', lastSuccessAt: RECENT },
-      { key: 'sg', status: 'active', lastSuccessAt: '-' },
-    ], START)).toEqual(['sz', 'ti', 'sg']);
+  it('reads the collector clock from lastFetchedAt, not from the health of a source', () => {
+    const row = (key: string, status: string, lastFetchedAt: string, lastSuccessAt: string) => ({
+      key, status, lastFetchedAt, lastSuccessAt, rowCount: 3, lastError: '-', refreshed: undefined, succeeded: undefined,
+    });
+    const rows = [
+      row('fr', 'active', RECENT, RECENT),
+      row('gl', 'degraded', RECENT, RELAY_OLD),
+      row('sz', 'active', RELAY_OLD, RELAY_OLD),
+      row('sg', 'missing', '-', '-'),
+    ];
+    expect(unreachedRelaySourceKeys(rows, START)).toEqual(['sz', 'sg']);
+    expect(relayClockStopped(rows, START)).toBe(true); // half of the sources
+    expect(relayClockStopped(rows.slice(0, 3), START)).toBe(false);
+  });
+
+  // gl was fetch_failed from 2026-12-21 (catalogue suspended by the canton over
+  // the holidays) and every GitHub run re-ran the refresh of all the sources.
+  it('does not re-run the whole refresh for one failing source', async () => {
+    const world = fakeWorld({
+      relayResponses: [{
+        fr: source(RECENT), sz: source(RECENT),
+        ti: source(RECENT, { status: 'degraded', errorCode: 'fetch_failed', lastSuccessAt: RELAY_OLD }),
+      }],
+    });
+    const result = await world.run({ dryRun: false, onlyIfStale: true });
+    expect(result).toMatchObject({ dryRun: false, skipped: true });
+    expect(world.calls.filter((call) => call.method === 'POST')).toHaveLength(0);
+    expect(world.logs.join('\n')).toContain('Unhealthy sources left to the next scheduled run: ti.');
+    expect(world.summaries.join('\n')).toContain('| ti | degraded |');
   });
 
   it('dry run: lists the jobs across pages, never triggers, prints the current relay state', async () => {
@@ -139,11 +162,11 @@ describe('run-plate-auctions-function', () => {
     expect(world.summaries.join('\n')).toContain('| ti | active |');
   });
 
-  it('uses the scheduler only when the relay snapshot is stale', async () => {
+  it('triggers the scheduler when the collector clock stopped', async () => {
     const fresh = at(START + 5_000);
     const world = fakeWorld({
       relayResponses: [
-        { fr: source(RECENT), sz: source(RELAY_OLD), ti: source(RECENT) },
+        { fr: source(RELAY_OLD), sz: source(RELAY_OLD), ti: source(RELAY_OLD) },
         { fr: source(fresh), sz: source(fresh), ti: source(fresh) },
       ],
     });

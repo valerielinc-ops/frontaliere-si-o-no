@@ -197,7 +197,7 @@ function memoryFirestore() {
     store(name).set(id, { ...(merge ? store(name).get(id) || {} : {}), ...value });
   };
   const collection = (name: string) => ({
-    doc: (id: string) => ({ collection: name, id, async set(value: Doc, options?: { merge?: boolean }) { apply(name, id, value, options?.merge === true); } }),
+    doc: (id: string) => ({ collection: name, id, async get() { return { data: () => store(name).get(id) }; }, async set(value: Doc, options?: { merge?: boolean }) { apply(name, id, value, options?.merge === true); } }),
     where: (field: string, _operator: string, value: unknown) => ({
       limit: () => ({ get: async () => ({ docs: [...store(name).entries()].filter(([, doc]) => doc[field] === value).map(([id, doc]) => ({ id, data: () => ({ ...doc }) })) }) }),
     }),

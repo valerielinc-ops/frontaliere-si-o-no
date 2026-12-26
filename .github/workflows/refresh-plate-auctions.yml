@@ -138,7 +138,8 @@ jobs:
         # SZ (and the geo-fenced FR/TI sources) cannot be read from the GitHub
         # runner. If the Cloud Scheduler clock stopped, let this run make one
         # bounded recovery attempt before ingest; a failed attempt must not
-        # freeze the cantons that the static collector can still reach.
+        # freeze the cantons that the static collector can still reach. One
+        # broken source is not a stopped clock and does not trigger a run.
         if: inputs.dry_run != true && inputs.dry_run != 'true'
         continue-on-error: true
         env:

@@ -421,6 +421,26 @@ function timestampMs(value) {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
+/** The stamps a listing receives from every fetch that still finds it. */
+const PLATE_AUCTION_LISTING_STAMP_FIELDS = ['sourceFetchedAt', 'lastVerifiedAt', 'lastSeenAt'];
+
+/**
+ * The refresh does not rewrite a current row that a fetch found unchanged
+ * (~16'700 writes per run just to move three dates, 2026-12-26). The proof
+ * that the row was still listed is `rowsListedAt` on its source document: the
+ * last fetch whose rows were all written. After that fetch every live row
+ * without `missingSince` was in the catalogue, because an absent one is
+ * closed, deleted or stamped, so its stamps are read from there. Closed and
+ * missing rows keep the stamps of the last fetch that listed them.
+ */
+function withListingStamps(row, rowsListedAt) {
+  const listedAt = timestampValue(rowsListedAt);
+  const listedMs = timestampMs(rowsListedAt);
+  if (listedMs === undefined || !['active', 'upcoming'].includes(row.auctionStatus) || row.missingSince !== undefined) return row;
+  const behind = PLATE_AUCTION_LISTING_STAMP_FIELDS.filter((field) => !(timestampMs(row[field]) >= listedMs));
+  return behind.length === 0 ? row : { ...row, ...Object.fromEntries(behind.map((field) => [field, listedAt])) };
+}
+
 function closeExpiredObservation(row, now) {
   if (!row || !['active', 'upcoming'].includes(row.auctionStatus)) return null;
   const endsAt = timestampMs(row.endsAt);
@@ -572,12 +592,16 @@ async function readSourceRows(db, sourceKey) {
   return [...documents.values()].sort((left, right) => String(left.id).localeCompare(String(right.id)));
 }
 
-export async function getPublicPlateAuctionSnapshot(db = getAdminDb(), now = new Date()) {
+/**
+ * `currentRows`: the rows of plate_auctions_current when the caller already
+ * holds them (the refresh, right after writing them); otherwise they are read.
+ */
+export async function getPublicPlateAuctionSnapshot(db = getAdminDb(), now = new Date(), { currentRows } = {}) {
   const [auctionRows, sourceRows] = await Promise.all([
     // Basel-Stadt publishes a large official fixed-price catalogue. Read all
     // pages and fail closed above the defensive cap instead of silently
     // truncating the public snapshot.
-    readCollection(db, PLATE_AUCTION_COLLECTION),
+    currentRows || readCollection(db, PLATE_AUCTION_COLLECTION),
     readCollection(db, PLATE_AUCTION_SOURCE_COLLECTION, { pageSize: 50, maxRows: 50 }),
   ]);
   let historyRows = [];
@@ -595,7 +619,10 @@ export async function getPublicPlateAuctionSnapshot(db = getAdminDb(), now = new
   const activeSourceCodes = new Set(Object.values(PUBLIC_PLATE_AUCTION_SOURCE_REGISTRY)
     .filter((source) => resolvePlateAuctionSourceStatus(source, now) === 'active')
     .map((source) => canonicalPlateCode(source.plateCode)));
-  const auctions = auctionRows.map(publicAuction).filter(Boolean)
+  const rowsListedAtBySource = new Map(sourceRows.map((source) => [canonicalPlateCode(source.id), source.rowsListedAt]));
+  const auctions = auctionRows
+    .map((row) => withListingStamps(row, rowsListedAtBySource.get(canonicalPlateCode(row.sourceKey || row.platePrefix))))
+    .map(publicAuction).filter(Boolean)
     .filter((auction) => activeSourceCodes.has(canonicalPlateCode(auction.sourceKey || auction.platePrefix)))
     .map((auction) => {
     const closed = closeExpiredObservation(auction, now);
@@ -669,7 +696,7 @@ export async function getPublicPlateAuctionSourceSnapshot({ db = getAdminDb(), s
     }
     : publicValue || { ...registrySource, rowCount: 0 };
   const auctions = sourceDocument && registrySource.status === 'active' && sourceDocument.status === 'active'
-    ? auctionRows.map((doc) => ({ id: doc.id, ...doc.data() })).map(publicAuction).filter(Boolean).map((auction) => {
+    ? auctionRows.map((doc) => withListingStamps({ id: doc.id, ...doc.data() }, sourceDocument.rowsListedAt)).map(publicAuction).filter(Boolean).map((auction) => {
       const closed = closeExpiredObservation(auction, now);
       return closed ? publicAuction(closed) : auction;
     }).filter(Boolean)
@@ -749,8 +776,8 @@ function snapshotFile(bucket) {
  * Build the public snapshot and publish it for getPlateAuctions. Called at the
  * end of every refresh, when the collection has just changed.
  */
-export async function publishPublicPlateAuctionSnapshot({ db, bucket } = {}) {
-  const snapshot = await getPublicPlateAuctionSnapshot(db);
+export async function publishPublicPlateAuctionSnapshot({ db, bucket, currentRows } = {}) {
+  const snapshot = await getPublicPlateAuctionSnapshot(db, new Date(), { currentRows });
   const compressed = await gzipAsync(Buffer.from(JSON.stringify(snapshot)));
   await snapshotFile(bucket).save(compressed, { resumable: false, contentType: 'application/gzip' });
   return { generatedAt: snapshot.generatedAt, auctions: snapshot.auctions.length, bytes: compressed.length };
@@ -941,8 +968,8 @@ const PLATE_AUCTION_FETCH_STAMP_FIELDS = new Set(['id', 'sourceFetchedAt', 'last
  * plate_auctions_history. In a sample of 40 of those copies, 37 differed from
  * the previous one only by `officialDetailUrl` (all BS); the other 3 were real
  * bids on AG (`bidCount`, `currentBidChf`, `rawSnapshotHash`). The current row
- * is still rewritten with merge on every refresh, so the new URL reaches
- * plate_auctions_current anyway.
+ * is still rewritten when one of these links changes (see
+ * `currentRowNeedsWrite`), so the new URL reaches plate_auctions_current.
  */
 const PLATE_AUCTION_SOURCE_LINK_FIELDS = new Set(['officialDetailUrl']);
 
@@ -964,9 +991,57 @@ export function plateAuctionObservationChanged(record, old) {
   return false;
 }
 
+/**
+ * True when plate_auctions_current has to be written for a listed row. A live
+ * row equal to the stored one is skipped: only its listing stamps moved, and
+ * those come from the source document (`withListingStamps`). Anything that
+ * mechanism does not cover is written, as every row was before.
+ */
+function currentRowNeedsWrite(record, old) {
+  if (!old || !old.firstSeenAt || old.missingSince !== undefined || !['active', 'upcoming'].includes(record.auctionStatus)) return true;
+  for (const key of PLATE_AUCTION_SOURCE_LINK_FIELDS) {
+    if (record[key] !== old[key]) return true;
+  }
+  return plateAuctionObservationChanged(record, old);
+}
+
+/**
+ * The current rows of one source after `writes`, with the semantics Firestore
+ * applied to them. Only current rows are deleted or merged; a plain set is a
+ * history copy.
+ */
+function applyCurrentWrites(rowsById, writes) {
+  const rows = new Map(rowsById);
+  for (const write of writes) {
+    if (write.delete) rows.delete(write.ref.id);
+    else if (write.merge) {
+      const merged = { ...rows.get(write.ref.id), ...write.record, id: write.ref.id };
+      // The only sentinel these records carry is FieldValue.delete().
+      for (const [field, value] of Object.entries(merged)) if (value instanceof FieldValue) delete merged[field];
+      rows.set(write.ref.id, merged);
+    }
+  }
+  return rows;
+}
+
+/**
+ * All the published current rows at the end of a refresh, in document order.
+ * A source the run did not finish (failed fetch or write) is read back from
+ * Firestore; the others are the rows this run read and wrote.
+ */
+async function collectCurrentRows(db, rowsBySource, now) {
+  const pages = await Promise.all(Object.entries(PUBLIC_PLATE_AUCTION_SOURCE_REGISTRY)
+    .filter(([, source]) => resolvePlateAuctionSourceStatus(source, now) === 'active')
+    .map(async ([key, source]) => (rowsBySource.has(key)
+      ? [...rowsBySource.get(key).values()]
+      : (await readSourceRows(db, source.plateCode)).map((doc) => ({ id: doc.id, ...doc.data() })))));
+  return pages.flat().sort((left, right) => (left.id < right.id ? -1 : left.id > right.id ? 1 : 0));
+}
+
 export async function refreshPlateAuctions({ db = getAdminDb(), fetcher, now = new Date(), bucket } = {}) {
   const fetchedAt = now.toISOString();
   const summaries = {};
+  const rowsBySource = new Map();
   for (const key of plateAuctionRefreshOrder(Object.keys(CONNECTORS))) {
     const config = CONNECTORS[key];
     if (resolvePlateAuctionSourceStatus(PUBLIC_PLATE_AUCTION_SOURCE_REGISTRY[key], now) !== 'active') continue;
@@ -979,8 +1054,9 @@ export async function refreshPlateAuctions({ db = getAdminDb(), fetcher, now = n
           ...(config.userAgent ? { userAgent: config.userAgent } : {}),
         }), fetchedAt);
       const sourceRef = db.collection(PLATE_AUCTION_SOURCE_COLLECTION).doc(key);
-      const previous = { docs: await readSourceRows(db, config.plateCode) };
-      const previousById = new Map(previous.docs.map((doc) => [doc.id, { id: doc.id, ...doc.data() }]));
+      const [previousDocs, previousSource] = await Promise.all([readSourceRows(db, config.plateCode), sourceRef.get()]);
+      const rowsListedAt = previousSource.data()?.rowsListedAt;
+      const previousById = new Map(previousDocs.map((doc) => [doc.id, withListingStamps({ id: doc.id, ...doc.data() }, rowsListedAt)]));
       // eCari's own "no auction running" page is an answered, empty catalogue:
       // it takes the normal path below. Only an empty parse WITHOUT that
       // explicit state is a broken fetch and stays `zero_rows`.
@@ -1004,6 +1080,7 @@ export async function refreshPlateAuctions({ db = getAdminDb(), fetcher, now = n
           }
           await batch.commit();
         }
+        rowsBySource.set(key, applyCurrentWrites(previousById, writes));
         await sourceRef.set(sourceDocument(key, config, fetchedAt, { status: 'degraded', rowCount: 0, errorCode: 'zero_rows' }), { merge: true });
         summaries[key] = { status: 'degraded', rowCount: 0, closedExpired: writes.length / 2 };
         continue;
@@ -1035,7 +1112,7 @@ export async function refreshPlateAuctions({ db = getAdminDb(), fetcher, now = n
         // only on the current document: history is a plain set, where a
         // delete sentinel is rejected.
         const currentRecord = old.missingSince === undefined ? record : { ...record, missingSince: FieldValue.delete() };
-        writes.push({ ref, record: currentRecord, merge: true });
+        if (currentRowNeedsWrite(record, previousById.get(row.id))) writes.push({ ref, record: currentRecord, merge: true });
         if (plateAuctionObservationChanged(record, previousById.get(row.id))) {
           writes.push({ ref: db.collection(PLATE_AUCTION_HISTORY_COLLECTION).doc(`${row.id}-${fetchedAt.replace(/[^0-9]/g, '').slice(0, 14)}`), record });
         }
@@ -1124,9 +1201,13 @@ export async function refreshPlateAuctions({ db = getAdminDb(), fetcher, now = n
           ? observeCatalogueDisappearance({ ...old, id }, now)
           : closeExpiredObservation(old, now);
         if (!record) {
-          // Preserved as live: stamp the first run that missed it, once.
+          // Preserved as live: stamp the first run that missed it, once. From
+          // here on the source document no longer speaks for this row, so the
+          // stamps of the last fetch that listed it are written with it.
           if (isUnexpiredLive(old) && missingSinceOf(old) === undefined) {
-            writes.push({ ref: db.collection(PLATE_AUCTION_COLLECTION).doc(id), record: { missingSince: fetchedAt }, merge: true });
+            const lastListing = Object.fromEntries(PLATE_AUCTION_LISTING_STAMP_FIELDS
+              .filter((field) => old[field] !== undefined).map((field) => [field, old[field]]));
+            writes.push({ ref: db.collection(PLATE_AUCTION_COLLECTION).doc(id), record: { ...lastListing, missingSince: fetchedAt }, merge: true });
           }
           continue;
         }
@@ -1154,6 +1235,7 @@ export async function refreshPlateAuctions({ db = getAdminDb(), fetcher, now = n
         }
         await batch.commit();
       }
+      rowsBySource.set(key, applyCurrentWrites(previousById, writes));
       // Same rule as ingest's sourceStatus(): recognized fixed-price sales and
       // measured timed-catalogue turnover leave `sourceDisappeared` true, so
       // deriving the patch from that raw flag would keep a healthy source
@@ -1171,7 +1253,9 @@ export async function refreshPlateAuctions({ db = getAdminDb(), fetcher, now = n
       const sourcePatch = newlyMissing.length > 0 && !healthyDespiteDisappearance
         ? { status: 'degraded', rowCount: rows.length, errorCode: 'source_disappeared' }
         : { status: 'active', rowCount: rows.length, lastSuccessAt: fetchedAt, errorCode: null };
-      await sourceRef.set(sourceDocument(key, config, fetchedAt, sourcePatch), { merge: true });
+      // Last, once every row above is committed: a run that stops midway leaves
+      // the previous `rowsListedAt`, never a date the rows cannot back.
+      await sourceRef.set(sourceDocument(key, config, fetchedAt, { ...sourcePatch, rowsListedAt: fetchedAt }), { merge: true });
       summaries[key] = { status: sourcePatch.status, rowCount: rows.length, ...(sourcePatch.errorCode ? { errorCode: sourcePatch.errorCode } : {}) };
     } catch (error) {
       await db.collection(PLATE_AUCTION_SOURCE_COLLECTION).doc(key).set(sourceDocument(key, config, fetchedAt, { status: 'degraded', errorCode: 'fetch_failed', errorMessage: error instanceof Error ? error.message.slice(0, 180) : 'unknown_error' }), { merge: true });
@@ -1226,7 +1310,8 @@ export async function refreshPlateAuctions({ db = getAdminDb(), fetcher, now = n
   let publicSnapshot = null;
   if (bucket !== null) {
     try {
-      publicSnapshot = await publishPublicPlateAuctionSnapshot({ db, bucket });
+      const currentRows = await collectCurrentRows(db, rowsBySource, now);
+      publicSnapshot = await publishPublicPlateAuctionSnapshot({ db, bucket, currentRows });
     } catch (error) {
       publicSnapshot = { error: error instanceof Error ? error.message.slice(0, 180) : 'unknown_error' };
       console.warn('[refreshPlateAuctions] snapshot not published:', publicSnapshot.error);

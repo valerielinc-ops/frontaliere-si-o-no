@@ -109,23 +109,32 @@ function isFreshSince(value, sinceMs) {
 }
 
 /**
- * The static collector cannot use an old relay snapshot safely. The envelope's
- * generatedAt is stamped when the HTTP function serves it, so only each
- * source's lastSuccessAt is evidence that the Swiss collector actually ran.
+ * Le fonti che il collector svizzero non ha raggiunto entro la finestra. Conta
+ * `lastFetchedAt`: ogni giro lo scrive per ogni fonte attiva, anche quando la
+ * fonte fallisce, quindi prova che l'orologio ha girato. `lastSuccessAt` e lo
+ * stato dicono invece se la singola fonte è sana. L'envelope `generatedAt` non
+ * è una prova, perché cambia anche quando la function ricostruisce la risposta.
  */
-export function staleRelaySourceKeys(
+export function unreachedRelaySourceKeys(
   rows,
   nowMs,
   maxAgeMs = PLATE_AUCTION_API_RELAY_MAX_AGE_MS,
 ) {
   return rows
-    .filter((row) => {
-      const lastSuccessMs = Date.parse(row.lastSuccessAt || '');
-      return row.status !== 'active'
-        || !Number.isFinite(lastSuccessMs)
-        || nowMs - lastSuccessMs > maxAgeMs;
-    })
+    .filter((row) => !isFreshSince(row.lastFetchedAt, nowMs - maxAgeMs))
     .map((row) => row.key);
+}
+
+/**
+ * L'orologio è fermo quando il giro non ha raggiunto almeno metà delle fonti
+ * attive. Una fonte guasta non basta: `gl` (catalogo sospeso dal cantone per
+ * le feste, `fetch_failed` dal 2026-12-21) faceva rilanciare l'intero refresh
+ * a ogni run di refresh-plate-auctions.yml, tre giri al giorno oltre ai
+ * quattro di Cloud Scheduler, senza poterla guarire: la stessa richiesta la
+ * ripete già il giro successivo.
+ */
+export function relayClockStopped(rows, nowMs, maxAgeMs = PLATE_AUCTION_API_RELAY_MAX_AGE_MS) {
+  return unreachedRelaySourceKeys(rows, nowMs, maxAgeMs).length * 2 >= rows.length;
 }
 
 /**
@@ -220,13 +229,17 @@ export async function runPlateAuctionsFunction({
       log(`Relay freshness probe failed; triggering a refresh: ${error instanceof Error ? error.message : String(error)}`);
     }
     if (relayProbeRows) {
-      const stale = staleRelaySourceKeys(relayProbeRows, now(), staleAfterMs);
-      if (stale.length === 0) {
-        log(`Relay snapshot is fresh for ${expectedKeys.length} active sources; scheduler job not triggered.`);
-        summary(`### refreshPlateAuctions relay watchdog\n\nRelay snapshot is fresh; no scheduler run was triggered.\n\n${renderMarkdownTable(relayProbeRows)}\n`);
+      const unreached = unreachedRelaySourceKeys(relayProbeRows, now(), staleAfterMs);
+      if (!relayClockStopped(relayProbeRows, now(), staleAfterMs)) {
+        // Il guasto di una fonte resta visibile qui e in check-health.mjs, che
+        // apre la sua issue: non è un motivo per rileggere tutte le altre.
+        const unhealthy = relayProbeRows.filter((row) => row.status !== 'active' || unreached.includes(row.key)).map((row) => row.key);
+        const note = unhealthy.length > 0 ? ` Unhealthy sources left to the next scheduled run: ${unhealthy.join(', ')}.` : '';
+        log(`Relay clock is running (${expectedKeys.length - unreached.length}/${expectedKeys.length} active sources reached in the window); scheduler job not triggered.${note}`);
+        summary(`### refreshPlateAuctions relay watchdog\n\nThe relay clock is running; no scheduler run was triggered.${note}\n\n${renderMarkdownTable(relayProbeRows)}\n`);
         return { dryRun, skipped: true, job: job.name, rows: relayProbeRows };
       }
-      log(`Relay snapshot is stale for ${stale.join(', ')}; triggering a scheduler refresh.`);
+      log(`Relay clock is stopped: no recent fetch for ${unreached.join(', ')}; triggering a scheduler refresh.`);
     }
   }
 
