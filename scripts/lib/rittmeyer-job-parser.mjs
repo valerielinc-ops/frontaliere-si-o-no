@@ -367,7 +367,14 @@ export function parseRittmeyerJobDetailWithUrl(html = '', pageUrl = '') {
     summary,
     applyUrl,
     area: facts.Bereich || '',
-    location: facts.Schweiz || normalizeSpace(address.addressLocality || address.addressRegion || ''),
+    location: normalizeSpace(address.addressLocality || '') || facts.Schweiz || normalizeSpace(address.addressRegion || ''),
+    workplace: {
+      addressLocality: normalizeSpace(address.addressLocality || ''),
+      addressRegion: normalizeSpace(address.addressRegion || ''),
+      addressCountry: normalizeSpace(address.addressCountry?.name || address.addressCountry || ''),
+      postalCode: normalizeSpace(address.postalCode || ''),
+      streetAddress: normalizeSpace(address.streetAddress || ''),
+    },
     workload: facts.Pensum || '',
     employmentType: normalizeSpace(Array.isArray(jsonLd.employmentType)
       ? jsonLd.employmentType.join(' ')

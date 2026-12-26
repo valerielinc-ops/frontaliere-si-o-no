@@ -714,6 +714,39 @@ function elementValue(html, openTagEnd, tagName, attrs) {
   return plainText(html.slice(openTagEnd, closing.index));
 }
 
+/**
+ * jobs.admin.ch renders the vacancy workplace in a `p.meta` beside the job
+ * title. Its JobPosting JSON-LD can instead carry the administration's Bern
+ * address. Use only this verified header structure on the exact portal; when
+ * the header names no Swiss locality, treat the location as inconclusive and
+ * suppress the generic JSON-LD seat.
+ */
+function federalPortalHeaderLocation(html = '', pageUrl = '') {
+  try {
+    if (new URL(pageUrl).hostname.toLowerCase() !== 'jobs.admin.ch') return null;
+  } catch {
+    return null;
+  }
+
+  const heading = /<h1\b[^>]*>[\s\S]{0,1000}?<\/h1\s*>/i.exec(html);
+  if (!heading) return null;
+  const headingStart = heading.index;
+  const mainStart = [...html.slice(0, headingStart).matchAll(/<main\b[^>]*\bid\s*=\s*["']home["'][^>]*>/gi)].at(-1)?.index;
+  const sectionStart = html.lastIndexOf('<section', headingStart);
+  const sectionEnd = html.indexOf('</section', headingStart);
+  if (mainStart === undefined || sectionStart < mainStart || sectionEnd < 0 || sectionEnd - sectionStart > 5000) return null;
+
+  const section = html.slice(sectionStart, sectionEnd);
+  for (const match of section.matchAll(/<p\b([^>]*)>([\s\S]{0,2000}?)<\/p\s*>/gi)) {
+    const className = readAttr(match[1], 'class').toLowerCase().split(/\s+/);
+    if (!className.includes('meta')) continue;
+    const locationText = plainText(match[2]).split('|')[0].trim();
+    const city = findSwissCityInText(locationText, { allowOfficialLocality: true, includeEnglishExonyms: true });
+    return city ? canonicalSwissCityName(city) : '';
+  }
+  return null;
+}
+
 function emptyLocationEvidenceCounts() {
   return { jsonld: 0, 'strong-markup': 0 };
 }
@@ -776,6 +809,21 @@ export function extractSourceLocationObservation(html = '', pageUrl = '', {
       { location: '', evidence: 'generic' },
       { jsonld: Number(rawStructuredCandidates.length > 0), 'strong-markup': 0 },
       { jsonld: 0, 'strong-markup': 0 },
+      includeDiagnostics,
+    );
+  }
+
+  const federalHeaderLocation = federalPortalHeaderLocation(html, pageUrl);
+  if (federalHeaderLocation !== null) {
+    const hasSwissHeaderLocation = Boolean(federalHeaderLocation);
+    return withLocationEvidenceCounts(
+      hasSwissHeaderLocation
+        ? { location: federalHeaderLocation, evidence: 'job-summary' }
+        : { location: '', evidence: 'generic' },
+      { ...structuredBeforeGate, 'strong-markup': 1 },
+      hasSwissHeaderLocation
+        ? { jsonld: 0, 'strong-markup': 1 }
+        : { jsonld: 0, 'strong-markup': 0 },
       includeDiagnostics,
     );
   }

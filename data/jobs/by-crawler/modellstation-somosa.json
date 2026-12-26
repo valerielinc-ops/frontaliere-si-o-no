@@ -1,7 +1,7 @@
 {
   "crawlerKey": "modellstation-somosa",
-  "assembledAt": "2026-12-25T10:16:08.490Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-26T21:50:00.753Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "modellstation-somosa-d93e007bb54a",
@@ -34,7 +34,7 @@
       "url": "https://www.somosa.ch/offene-stellen-detail/fachperson-medienwerkstatt-80",
       "source": "Modellstation SOMOSA Dedicated Parser (Contao)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:15:58.805Z",
+      "crawledAt": "2026-12-26T21:49:51.587Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:15:58.805Z",
+      "validThrough": "2027-01-25T21:49:51.587Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.somosa.ch/offene-stellen-detail/sozialpaedagogen-sozialpaedagoginnen-wg-a-80",
       "source": "Modellstation SOMOSA Dedicated Parser (Contao)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:15:58.422Z",
+      "crawledAt": "2026-12-26T21:49:51.203Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:15:58.422Z",
+      "validThrough": "2027-01-25T21:49:51.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://www.somosa.ch/offene-stellen-detail/assistenzaerztin-assistenzarzt-60-80",
       "source": "Modellstation SOMOSA Dedicated Parser (Contao)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:15:58.039Z",
+      "crawledAt": "2026-12-26T21:49:50.819Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -256,7 +256,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:15:58.039Z",
+      "validThrough": "2027-03-24T21:49:50.819Z",
       "validThroughSource": "last-observed-window"
     }
   ]

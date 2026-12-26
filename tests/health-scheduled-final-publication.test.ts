@@ -24,7 +24,6 @@ const profiles = [
   ['spitex', fetchAllSpitexZuerichJobs, 'https://spitex-zuerich.onlyfy.jobs/', '<a data-testid="job-card" aria-label="Pflegefachperson" href="/de/job/abcd1234"><h3 data-testid="job-title">Pflegefachperson</h3></a>', fixture('./fixtures/spitex-zuerich/job-ad-full.html')],
   ['diaconis', fetchAllStiftungDiaconisJobs, 'https://diaconis.abacuscity.ch/', '<a href="https://diaconis.abacuscity.ch/de/job_1_86/Pflegefachperson">Pflegefachperson</a>', `<main><p>${body}</p></main>`],
   ['suchtfachstelle', fetchAllSuchtfachstelleZuerichJobs, 'https://www.suchtfachstelle.zuerich/ueber-uns/offene-stellen', '<a href="https://www.suchtfachstelle.zuerich/stellenausschreibung-pflege">Pflegefachperson</a>', `<title>Pflegefachperson</title><section class="richtext"><p>${body}</p></section>`],
-  ['suedhang', fetchAllSuedhangJobs, 'https://www.suedhang.ch/karriere/offene-stellen/', '<a href="https://www.suedhang.ch/karriere/offene-stellen/pflege/">Pflegefachperson</a>', `<h1>Pflegefachperson</h1><main><p>${body}</p></main>`],
   ['uroviva', fetchAllUrovivaJobs, 'https://jobs.dualoo.com/portal/nthmjmb4?lang=DE', '<a class="jobElement" href="00000000-0000-0000-0000-000000000001/detail" data-eventData="{&quot;startDate&quot;:&quot;01.09.2026&quot;,&quot;location&quot;:&quot;Bülach&quot;}"><span class="jobName">Pflegefachperson</span></a>', `<div class="advertisement"><div class="advertisementDescriptionText"><p>${body}</p></div></div>`],
 ] as const;
 for (const [name, producer, listing, listHtml, detail] of profiles) describe(`${name} publication through actual producer`, () => {
@@ -41,6 +40,43 @@ for (const [name, producer, listing, listHtml, detail] of profiles) describe(`${
     expect(fetcher).toHaveBeenCalledTimes(name === 'diaconis' ? 3 : 2);
   });
 });
+describe('Südhang publication through the official JobPortal inventory', () => {
+  it.each(cases)('%s', async (_, raw, expected) => {
+    const id = '3a65545b-9f99-823e-510b-0dd3414edcd8';
+    const portal = '2731a016-29a4-4ccd-a2f0-ab3d93ca45f8';
+    const detail = `https://suedhang.jobportal.abaservices.ch/job-advertisement/${id}`;
+    const fetcher = vi.fn(async (input: string | URL | Request) => {
+      const url = new URL(urlOf(input));
+      expect(url.origin).toBe('https://api.jobportal.abaservices.ch');
+      expect(url.pathname).toBe(`/api/publication/publications/job-portal/${portal}/static-button`);
+      expect(url.searchParams.get('link')).toBe('https://jobs.suedhang.ch/job-overview');
+      return Response.json([{
+        PublicationId: id,
+        AbacusJobPortalId: portal,
+        PublicationUrlAbacusJobPortal: detail,
+        CompanyName: 'Klinik Südhang',
+        JobTitle: 'Pflegefachperson',
+        Introduction: `<p>${body}</p>`,
+        PlaceOfWorkCity: 'Kirchlindach',
+        PlaceOfWorkZip: '3038',
+        PlaceOfWorkState: 'BE',
+        PlaceOfWorkCountry: 'CH',
+        PublicationLanguage: 'de',
+        PublicationStartDateSortkey: raw,
+      }]);
+    });
+    vi.stubGlobal('fetch', fetcher);
+    const jobs = await fetchAllSuedhangJobs();
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({ datePosted: expected, postedDate: expected, postingDateSource: expected ? 'reported' : 'unknown' });
+    expect(jobs[0].description.split(/\s+/).length).toBeGreaterThan(50);
+    expect(jobs[0].applyUrl).toBe(detail);
+    expect(jobs[0].id).toBeTruthy();
+    expect(jobs[0].crawledAt).toBe('2026-10-04T12:00:00.000Z');
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('Vista public API and typed detail', () => {
   it.each(cases)('%s', async (_, raw, expected) => {
     const fetcher = vi.fn(async (input: string | URL | Request) => urlOf(input).includes('/ojp/data/')

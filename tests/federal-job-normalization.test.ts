@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   federalRegionCantons,
   federalWorkplaceFactValue,
+  hasExplicitForeignFederalWorkplace,
   normalizeFederalDepartmentCompany,
   normalizeFederalJobLocation,
   parseFederalWorkplaceAddress,
@@ -25,6 +26,18 @@ describe('federal job normalization', () => {
     expect(normalized.location).toBe('6593 Claro (TI)');
     expect(normalized.addressLocality).toBe('Claro');
     expect(normalized.canton).toBe('TI');
+  });
+
+  it('decodes source entities before normalizing federal workplace text', () => {
+    expect(normalizeFederalJobLocation('N&#39;Djamena, Schweiz').location).toBe('N’Djamena');
+    expect(resolveFederalWorkplaceLocality('N&#39;Djamena, Schweiz')).toBe('');
+  });
+
+  it('distinguishes an explicit foreign marker from missing Swiss-place evidence', () => {
+    expect(hasExplicitForeignFederalWorkplace('Ausland / Kosovo')).toBe(true);
+    expect(hasExplicitForeignFederalWorkplace('Schweiz, Bern')).toBe(false);
+    expect(hasExplicitForeignFederalWorkplace('')).toBe(false);
+    expect(hasExplicitForeignFederalWorkplace('Einsatzorte: Niamey, N&#39;Djamena')).toBe(false);
   });
 
   it('accepts one PLZ-city hyphen without collapsing separator-only values', () => {
@@ -63,6 +76,9 @@ describe('federal job normalization', () => {
       ['Waffenplatz, Bronschhofen SG', 'Bronschhofen'],
       // A former municipality with no marker is not placed at all.
       ['Bronschhofen', ''],
+      ['Schweiz, Bern', 'Bern'],
+      ['Schweiz, Payerne', 'Payerne'],
+      ["Einsatzorte: Niamey, N&#39;Djamena, Bujumbura, Damaskus und Kiew", ''],
     ];
     for (const [raw, expected] of cases) {
       expect(resolveFederalWorkplaceLocality(raw), raw).toBe(expected);
