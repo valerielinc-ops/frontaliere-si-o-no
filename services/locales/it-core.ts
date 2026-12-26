@@ -3522,7 +3522,7 @@ Regole:
  'notFound.backHome': 'Torna alla home',
  'notFound.jobExpired': 'Questa offerta di lavoro potrebbe essere scaduta. Scopri le posizioni attive.',
  'notFound.articleMoved': 'Questo articolo potrebbe essere stato spostato o aggiornato.',
- 'notFound.searchHint': 'Usa la ricerca in alto a destra per trovare quello che cerchi',
+ 'notFound.searchButton': 'Cerca nel sito',
  'notFound.desc.exchange': 'Convertitore CHF/EUR in tempo reale con storico e confronto provider',
  'notFound.desc.health': 'Confronta i premi LAMal delle casse malati svizzere',
  'notFound.desc.jobs': 'Offerte di lavoro aggiornate in {canton} e Svizzera',

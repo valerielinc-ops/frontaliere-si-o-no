@@ -9,7 +9,7 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 SAMPLER="$ROOT/scripts/ci/sample-mem-during.sh"
 CGROUP_PEAK="$ROOT/scripts/ci/run-with-cgroup-memory-peak.py"
-BUILD_INFO="$ROOT/.cache/tsc/tsconfig.tsbuildinfo"
+BUILD_INFO="$ROOT/.cache/tsc/tsconfig.ci.tsbuildinfo"
 CONTRACT="$ROOT/scripts/ci/typecheck-heap-contract.env"
 # shellcheck source=typecheck-heap-contract.env
 source "$CONTRACT"

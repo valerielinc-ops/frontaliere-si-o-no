@@ -3410,7 +3410,7 @@ Règles :
  'notFound.backHome': 'Retour à l\'accueil',
  'notFound.jobExpired': 'Cette offre d\'emploi a peut-être expiré. Découvrez les postes actifs.',
  'notFound.articleMoved': 'Cet article a peut-être été déplacé ou mis à jour.',
- 'notFound.searchHint': 'Utilisez la recherche en haut à droite pour trouver ce que vous cherchez',
+ 'notFound.searchButton': 'Rechercher sur le site',
  'notFound.desc.exchange': 'Convertisseur CHF/EUR en temps réel avec historique et comparaison',
  'notFound.desc.health': 'Comparez les primes LAMal des caisses maladie suisses',
  'notFound.desc.jobs': 'Offres d\'emploi mises à jour {cantonPrep} et en Suisse',

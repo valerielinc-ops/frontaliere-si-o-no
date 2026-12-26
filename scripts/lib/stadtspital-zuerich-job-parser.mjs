@@ -35,8 +35,11 @@
  * only; detail pages hydrate their body client-side (same portal behaviour
  * documented in the sibling parser). The vacancy text normally comes from
  * the city's official ad page with the same Referenz-Nr. ("Arbeiten für
- * Zürich", read with the sibling's `fetchOfficialAdTexts`). If that legacy
- * index is unavailable, the sibling parser reads the server-rendered
+ * Zürich"): the JSON index behind the city's `/jobportal` search lists them
+ * all in one plain HTTP answer (sibling's `fetchCurrentIndexAdTexts`, verified
+ * 2026-12-26: the same 98 postings the rendered page gave). Only when that
+ * index does not answer does the older chain run (`fetchOfficialAdTexts`):
+ * the legacy index, then the sibling parser reads the server-rendered
  * SuccessFactors detail by Referenz-Nr. before trying the hydrated current
  * detail page. A tile without a source-backed body is not published (issue
  * 5253: the synthetic tile summary that stood in for it made 146/147
@@ -53,8 +56,9 @@
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { slugify, stripHtml } from './crawler-template.mjs';
-import { parseListingTiles, fetchOfficialAdTexts } from './stadt-zuerich-job-parser.mjs';
+import { parseListingTiles, fetchCurrentIndexAdTexts, fetchOfficialAdTexts } from './stadt-zuerich-job-parser.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { withResidentialStore } from './residential-store-gate.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -183,7 +187,7 @@ async function fetchPage(url) {
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const res = await fetch(url, {
+    const res = await withResidentialStore(globalThis.fetch)(url, {
       signal: controller.signal,
       headers: {
         Accept: 'text/html,application/xhtml+xml',
@@ -198,13 +202,44 @@ async function fetchPage(url) {
   }
 }
 
+/* ── Vacancy texts ─────────────────────────────────────────── */
+
+/**
+ * Referenz-Nr. → vacancy text of the hospital tiles. A tile the city's own index does not list (talent pools,
+ * unsolicited applications) has no ad page anywhere: it is not chased through the fallback chain.
+ */
+async function fetchHospitalAdTexts(rows, delayMs, { publicationByRef, plainHttpOnly, ...browserFetchers }) {
+  const refs = new Set(rows.map((r) => r.ref).filter(Boolean).map(String));
+  const current = await fetchCurrentIndexAdTexts(refs, delayMs, { publicationByRef });
+  if (plainHttpOnly) {
+    if (!current) throw new Error('Stadtspital Zürich: the current official index gave no vacancy text (plain HTTP only)');
+    return current.texts;
+  }
+  const chain = (wanted) => fetchOfficialAdTexts(wanted, delayMs, {
+    unit: /stadtspital/i,
+    publicationByRef,
+    detailRows: rows.filter((r) => wanted.has(String(r.ref || ''))),
+    ...browserFetchers,
+  });
+  if (!current) return chain(refs);
+  const unread = new Set([...current.listed].filter((ref) => !current.texts.has(ref)));
+  if (unread.size > 0) {
+    try {
+      for (const [ref, text] of await chain(unread)) current.texts.set(String(ref), text);
+    } catch (err) {
+      console.warn(`  ⚠️ ${unread.size} listed ad page(s) without text after the fallback chain — ${err?.message || err}`);
+    }
+  }
+  return current.texts;
+}
+
 /* ── Main Fetch Function ──────────────────────────────────── */
 
 /**
  * Fetch all Stadtspital Zürich jobs from the facet-filtered city portal.
  * Returns an array of ParsedJob objects (source-locale only, German).
  */
-export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, fetchCurrentOfficialIndexPage } = {}) {
+export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, fetchCurrentOfficialIndexPage, plainHttpOnly = false } = {}) {
   console.log('🔍 Fetching Stadtspital Zürich jobs');
   console.log(`   Source: ${SEARCH_BASE}?${FACET_QUERY}\n`);
 
@@ -254,17 +289,12 @@ export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, f
   const sourceLang = 'de';
   const jobs = [];
   const publicationByRef = new Map();
-  const officialTexts = await fetchOfficialAdTexts(
-    new Set(rows.map((r) => r.ref).filter(Boolean)),
-    Math.min(delayMs, 300),
-    {
-      unit: /stadtspital/i,
-      publicationByRef,
-      detailRows: rows,
-      fetchCurrentDetailPage,
-      fetchCurrentOfficialIndexPage,
-    },
-  );
+  const officialTexts = await fetchHospitalAdTexts(rows, Math.min(delayMs, 300), {
+    publicationByRef,
+    plainHttpOnly,
+    fetchCurrentDetailPage,
+    fetchCurrentOfficialIndexPage,
+  });
   let withoutText = 0;
 
   for (const row of rows) {
@@ -338,6 +368,14 @@ export async function fetchAllStadtspitalZuerichJobs({ fetchCurrentDetailPage, f
   }
   console.log(`\n📋 Total Stadtspital Zürich jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+/**
+ * The crawl a residential Mac records (`scripts/residential/page-store.mjs`): the requests of a normal run, without the
+ * browser fallbacks, which the recorder cannot see. An index that does not answer is a failed recording, not a store.
+ */
+export function crawlStadtspitalZuerichForResidentialStore() {
+  return fetchAllStadtspitalZuerichJobs({ plainHttpOnly: true });
 }
 
 export { slugify, stripHtml };

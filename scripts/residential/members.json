@@ -305,5 +305,21 @@
     "fetcher": "scripts/residential/workday-store.mjs",
     "family": "workday",
     "crawl": { "module": "scripts/lib/vontobel-job-parser.mjs", "export": "fetchAllVontobelJobs" }
+  },
+  {
+    "member": "ksml",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["bkd.apps.be.ch"],
+    "crawl": { "module": "scripts/lib/ksml-job-parser.mjs", "export": "fetchAllKsmlJobs" },
+    "maxRequests": 600
+  },
+  {
+    "member": "stadtspital-zuerich",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["stadt-zuerich.ch"],
+    "crawl": { "module": "scripts/lib/stadtspital-zuerich-job-parser.mjs", "export": "crawlStadtspitalZuerichForResidentialStore" },
+    "maxRequests": 300
   }
 ]
