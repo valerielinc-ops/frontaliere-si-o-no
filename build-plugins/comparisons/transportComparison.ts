@@ -24,6 +24,8 @@ export interface CarFuel {
   readonly chfPerEur: number;
   readonly monthlyEUR: number;
   readonly monthlyCHF: number;
+  /** Media del giorno in Ticino per il calcolatore della SPA; null se il dataset non la contiene. */
+  readonly swiss: null | { readonly pricePerLitreCHF: number; readonly priceDate: string };
 }
 
 export interface FuelDataset {
@@ -31,6 +33,37 @@ export interface FuelDataset {
   readonly sources?: {
     readonly italy?: { readonly priceSnapshotDate?: string };
     readonly exchangeRate?: { readonly chfPerEur?: number };
+  };
+  readonly national?: {
+    readonly source?: { readonly sourceId?: string; readonly observedAt?: string | null };
+    readonly stations?: readonly {
+      readonly canton?: string | null;
+      readonly source?: string;
+      readonly observedAt?: string | null;
+      readonly sp95PriceChf?: number | null;
+      readonly priceStatus?: { readonly sp95?: string };
+    }[];
+  };
+}
+
+/**
+ * Media della benzina 95 dei distributori del Ticino nell'ultima acquisizione TCS. Stesso
+ * filtro delle pagine carburanti: conta solo il prezzo disponibile letto in quella data.
+ */
+function ticinoPetrol(dataset: FuelDataset): CarFuel['swiss'] {
+  const sourceId = dataset.national?.source?.sourceId;
+  const observedAt = dataset.national?.source?.observedAt;
+  if (!sourceId || !observedAt) return null;
+  const prices: number[] = [];
+  for (const station of dataset.national?.stations ?? []) {
+    if (station.canton !== 'TI' || station.source !== sourceId || station.observedAt !== observedAt) continue;
+    if (station.priceStatus?.sp95 !== 'available' || !station.sp95PriceChf || station.sp95PriceChf <= 0) continue;
+    prices.push(station.sp95PriceChf);
+  }
+  if (prices.length === 0) return null;
+  return {
+    pricePerLitreCHF: prices.reduce((sum, price) => sum + price, 0) / prices.length,
+    priceDate: observedAt.slice(0, 10),
   };
 }
 
@@ -42,7 +75,7 @@ export function carFuelFromDataset(dataset: FuelDataset): CarFuel | null {
   if (!pricePerLitreEUR || !priceDate || !chfPerEur) return null;
   const litres = (CAR_SCENARIO.oneWayKm * 2 * CAR_SCENARIO.daysPerMonth * CAR_SCENARIO.litresPer100Km) / 100;
   const monthlyEUR = litres * pricePerLitreEUR;
-  return { pricePerLitreEUR, priceDate, chfPerEur, monthlyEUR, monthlyCHF: monthlyEUR * chfPerEur };
+  return { pricePerLitreEUR, priceDate, chfPerEur, monthlyEUR, monthlyCHF: monthlyEUR * chfPerEur, swiss: ticinoPetrol(dataset) };
 }
 
 interface Figures {

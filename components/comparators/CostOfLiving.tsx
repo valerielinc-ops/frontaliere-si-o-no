@@ -8,6 +8,7 @@ import { TICINO_AVERAGE_PREMIUM_SOURCE_URL, ticinoAdultAveragePremium } from '@/
 import { useTranslation } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import { useExchangeRate } from '@/services/exchangeRateService';
+import { SegmentControl } from '@/components/shared/SegmentControl';
 import DataFreshness from '@/components/shared/DataFreshness';
 
 interface CityData {
@@ -175,6 +176,12 @@ const CITIES: CityData[] = [
 
 type CompareCategory = 'rent1bed' | 'rent3bed' | 'utilities' | 'internet' | 'groceries' | 'restaurant' | 'transport' | 'health';
 
+/** I due affitti sono alternative: nel totale entra solo quello scelto. */
+type HousingCategory = Extract<CompareCategory, 'rent1bed' | 'rent3bed'>;
+const HOUSING_CATEGORIES: readonly HousingCategory[] = ['rent1bed', 'rent3bed'];
+const isHousingCategory = (key: CompareCategory): key is HousingCategory =>
+ (HOUSING_CATEGORIES as readonly CompareCategory[]).includes(key);
+
 const CATEGORY_CONFIG: { key: CompareCategory; icon: React.ReactNode; colorIT: string; colorCH: string }[] = [
  { key: 'rent1bed', icon: <Home size={14} />, colorIT: 'bg-success-strong', colorCH: 'bg-danger-strong' },
  { key: 'rent3bed', icon: <Home size={14} />, colorIT: 'bg-success-strong', colorCH: 'bg-danger-strong' },
@@ -194,6 +201,7 @@ const CostOfLiving: React.FC = () => {
  const [selectedCityCH, setSelectedCityCH] = useState('Lugano');
  const [selectedCityIT, setSelectedCityIT] = useState('Como');
  const [showAnnual, setShowAnnual] = useState(false);
+ const [housing, setHousing] = useState<HousingCategory>('rent1bed');
 
  const citiesCH = CITIES.filter(c => c.country === 'CH');
  const citiesIT = CITIES.filter(c => c.country === 'IT');
@@ -218,8 +226,9 @@ const CostOfLiving: React.FC = () => {
  ];
 
  // Total monthly costs
- const totalCH_EUR = categories.reduce((sum, cat) => sum + getValueInEUR(cityCH[cat.key], cityCH.currency), 0) * multiplier;
- const totalIT_EUR = categories.reduce((sum, cat) => sum + getValueInEUR(cityIT[cat.key], cityIT.currency), 0) * multiplier;
+ const countedCategories = categories.filter(cat => !isHousingCategory(cat.key) || cat.key === housing);
+ const totalCH_EUR = countedCategories.reduce((sum, cat) => sum + getValueInEUR(cityCH[cat.key], cityCH.currency), 0) * multiplier;
+ const totalIT_EUR = countedCategories.reduce((sum, cat) => sum + getValueInEUR(cityIT[cat.key], cityIT.currency), 0) * multiplier;
  const totalSavings = totalCH_EUR - totalIT_EUR;
  const savingsPercent = totalCH_EUR > 0 ? (totalSavings / totalCH_EUR) * 100 : 0;
 
@@ -296,6 +305,20 @@ const CostOfLiving: React.FC = () => {
  </div>
  </div>
 
+ {/* Alloggio: decide quale dei due affitti entra nel totale */}
+ <div className="max-w-sm mx-auto space-y-1">
+ <p className="text-xs font-bold text-muted uppercase tracking-wide text-center">{t('costOfLiving.housing')}</p>
+ <SegmentControl
+ options={[
+ { key: 'rent1bed', label: t('costOfLiving.housing1bed') },
+ { key: 'rent3bed', label: t('costOfLiving.housing3bed') },
+ ]}
+ value={housing}
+ onChange={key => setHousing(key as HousingCategory)}
+ activeTextClass="text-warning"
+ />
+ </div>
+
  {/* Toggle Monthly/Annual */}
  <div className="flex justify-center">
  <div className="bg-surface rounded-xl border border-edge p-1 inline-flex">
@@ -316,8 +339,8 @@ const CostOfLiving: React.FC = () => {
 
  {/* Summary Stats */}
  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
- <div><span className="text-muted">🇨🇭 {cityCH.name}:</span>{' '}<span className="font-semibold text-heading">€ {totalCH_EUR.toFixed(0)}</span>{' '}<span className="text-muted">{showAnnual ? t('costOfLiving.perYear') : t('costOfLiving.perMonth')}</span></div>
- <div><span className="text-muted">🇮🇹 {cityIT.name}:</span>{' '}<span className="font-semibold text-heading">€ {totalIT_EUR.toFixed(0)}</span>{' '}<span className="text-muted">{showAnnual ? t('costOfLiving.perYear') : t('costOfLiving.perMonth')}</span></div>
+ <div data-testid="col-total-ch"><span className="text-muted">🇨🇭 {cityCH.name}:</span>{' '}<span className="font-semibold text-heading">€ {totalCH_EUR.toFixed(0)}</span>{' '}<span className="text-muted">{showAnnual ? t('costOfLiving.perYear') : t('costOfLiving.perMonth')}</span></div>
+ <div data-testid="col-total-it"><span className="text-muted">🇮🇹 {cityIT.name}:</span>{' '}<span className="font-semibold text-heading">€ {totalIT_EUR.toFixed(0)}</span>{' '}<span className="text-muted">{showAnnual ? t('costOfLiving.perYear') : t('costOfLiving.perMonth')}</span></div>
  <div className="flex items-center gap-1">
  <span className="text-muted">{t('costOfLiving.savings')}:</span>{' '}
  {totalSavings > 0 ? <TrendingDown size={16} className="text-success" /> : <TrendingUp size={16} className="text-danger" />}
@@ -347,11 +370,18 @@ const CostOfLiving: React.FC = () => {
  const maxVal = Math.max(valCH_EUR, valIT_EUR);
 
  return (
- <div key={cat.key} className="p-4 border-b border-edge/50 last:border-b-0 hover:bg-surface-raised transition-colors">
+ <div key={cat.key} data-testid={`col-row-${cat.key}`} className="p-4 border-b border-edge/50 last:border-b-0 hover:bg-surface-raised transition-colors">
  <div className="grid grid-cols-2 sm:grid-cols-4 items-center gap-2">
- <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
+ <div className="flex flex-wrap items-center gap-2 col-span-2 sm:col-span-1">
  <span className="text-warning">{cat.icon}</span>
  <span className="font-bold text-sm text-strong">{cat.label}</span>
+ {isHousingCategory(cat.key) && (
+ <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
+ cat.key === housing ? 'bg-warning-subtle text-warning' : 'bg-surface-raised text-muted'
+ }`}>
+ {t(cat.key === housing ? 'costOfLiving.inTotal' : 'costOfLiving.notInTotal')}
+ </span>
+ )}
  </div>
  <div className="text-center">
  <div className="font-bold text-sm">{valCH.toFixed(0)} CHF</div>
