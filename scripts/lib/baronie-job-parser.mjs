@@ -1,3 +1,5 @@
+import { JSDOM } from 'jsdom';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { decode as decodeHTML } from 'html-entities';
 import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 import { isTargetSwissLocation } from './target-swiss-locations.mjs';
@@ -293,6 +295,24 @@ export async function fetchBaronieJobUrls(timeoutMs = 15000) {
       const href = match[1];
       const fullUrl = href.startsWith('http') ? href : `https://www.baronie.com${href}`;
       urls.add(fullUrl);
+    }
+    if (urls.size === 0 && res.url === CAREERS_URL) {
+      const { window } = new JSDOM(html);
+      try {
+        const document = window.document;
+        const entries = document.querySelector('#entries');
+        if (
+          document.querySelector('link[rel="canonical"]')?.getAttribute('href') === CAREERS_URL
+          && entries?.children.length === 2
+          && entries.firstElementChild?.classList.contains('js-masonry-grid-sizer')
+          && entries.lastElementChild?.matches('p')
+          && normalizeSpace(entries.lastElementChild.textContent) === 'No vacancies available'
+        ) {
+          return markAuthoritativeEmptySnapshot([], 'Baronie careers entries render an explicit no-vacancies notice');
+        }
+      } finally {
+        window.close();
+      }
     }
     return [...urls];
   } catch (err) {
