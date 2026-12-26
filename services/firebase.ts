@@ -160,6 +160,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // E2: Calculator paywall modal (soft paywall — PDF report capture after
  // 3+ simulations or 2+ visits). Default off for gradual rollout.
  ENABLE_CALCULATOR_PAYWALL: 'false',
+ // «Quanto mettere da parte» nei risultati del calcolatore: spento finche' non si scrive 'true' in Remote Config.
+ CALCULATOR_SET_ASIDE_ENABLED: 'false',
  // `on` limits our own invites to one per visit (services/popupQueue.ts).
  PROMPT_ONE_PER_VISIT: 'off',
  // `on` puts the newsletter window back in front of the mobile full analysis.

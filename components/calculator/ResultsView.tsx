@@ -30,6 +30,7 @@ import InlineNetDeltaBadge from './InlineNetDeltaBadge';
 import { formatBreakdownKey } from './breakdownLabel';
 import { PENSION_PARAMETERS_YEAR } from '@/services/pensionParameters';
 import { isNewsletterCtaEligible } from '@/services/newsletterCtaState';
+import SetAsideCard from './SetAsideCard';
 
 interface Props {
  result: SimulationResult;
@@ -690,6 +691,8 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  />
  </Suspense>
  
+ <SetAsideCard result={result} inputs={inputs} />
+
  {/* Comparison Grid: Changed from md:grid-cols-2 to xl:grid-cols-2 to allow full width on iPad/Tablets */}
  <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 mb-8">
  {/* SWITZERLAND COLUMN */}

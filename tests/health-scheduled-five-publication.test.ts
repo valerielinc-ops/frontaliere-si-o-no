@@ -10,7 +10,7 @@ const now = new Date();
 const past = new Date(now.getTime() - 7 * 86400000).toISOString();
 const future = new Date(now.getTime() + 7 * 86400000).toISOString();
 const body = 'La nostra clinica cerca personale qualificato per assistere i pazienti e collaborare con il gruppo multidisciplinare nelle cure quotidiane. '.repeat(5);
-const ld = (raw: unknown) => `<script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', datePosted: raw, validThrough: past, dateModified: past, jobStartDate: past })}</script>`;
+const ld = (raw: unknown, identity: Record<string, unknown> = {}) => `<script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', ...identity, datePosted: raw, validThrough: past, dateModified: past, jobStartDate: past })}</script>`;
 const cases: ReadonlyArray<readonly [string, unknown, string]> = [['reported', past, past], ['missing', undefined, ''], ['invalid', 'bad', ''], ['future', future, ''], ['invalid calendar', `${now.getUTCFullYear() - 1}-02-30`, '']];
 const sources = [['osc', fetchAllCantonTicinoOscJobs], ['cds', fetchAllCdsSavogninJobs], ['cereneo', fetchAllCereneoJobs]] as const;
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.useRealTimers(); });
@@ -21,7 +21,15 @@ for (const [source, producer] of sources) describe(`${source} same-detail public
       const url = input instanceof Request ? input.url : String(input);
       let html = '';
       if (source === 'osc') html = url.includes('?yid=') ? `${ld(raw)}<h2>Dipartimento della sanità e della socialità</h2><h2>1/26</h2><h2>Infermiere OSC Mendrisio</h2><p>${body}</p><h2>Scadenza</h2><p>${past}</p>` : `<a href="https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=1">Infermiere OSC</a>`;
-      if (source === 'cds') html = url.includes('/aktuelles/') ? `${ld(raw)}<h3 id="subtitle_DE:123:text">Pflegefachperson</h3><div id="text1_DE:123:text:idtext">${body}</div><div id="text2_DE:123:text:idtext">Eintritt ${past}</div>` : `<div class="news-item"><h4>Pflegefachperson</h4><div>${body}</div><a class="mehrlesen" href="/DE/aktuelles/123.html">Mehr</a></div>`;
+      if (source === 'cds') {
+        html = url.includes('/detail')
+          ? `${ld(raw, {
+            title: 'Pflegefachperson',
+            hiringOrganization: { name: 'Center da Sanadad Savognin SA' },
+            jobLocation: { address: { addressLocality: 'Savognin', addressCountry: 'CH', postalCode: '7460' } },
+          })}<div class="advertisementDescriptionText"><p>${body}</p><p>Eintritt ${past}</p></div>`
+          : `<a href="e14e4fum/01234567-89ab-4cde-8fab-0123456789ab/detail?lang=DE">Mehr</a>`;
+      }
       if (source === 'cereneo') html = url.includes('/detail') ? `${ld(raw)}<div class="advertisementResponsibilitiesText">${body}</div>` : `<a class="jobElement" data-eventData="{&quot;startDate&quot;:&quot;ab sofort&quot;,&quot;location&quot;:&quot;cereneo Schweiz AG - Vitznau&quot;}" href="muy5swcr/e92babc9-d7a7-43ad-90f7-d07c64aae4f0/detail?lang=DE"><span class="jobName">Pflegefachperson</span></a>`;
       return new Response(html, { status: 200 });
     });

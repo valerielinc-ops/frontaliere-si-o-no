@@ -938,7 +938,8 @@ export async function fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicatio
 
 /**
  * Referenz-Nr. → full vacancy text, read from the city's official ad pages.
- * Prefer the legacy portal index, then use reference-bound current sources
+ * The city crawler starts with the current JSON index. When that source yields
+ * no text, use the legacy portal index, then reference-bound current sources
  * (the migrated official jobportal and SuccessFactors), the retired
  * deterministic official detail URL, and finally the hydrated jobs2web detail
  * page. Each fallback is tied to the tile's exact reference or validated
@@ -952,7 +953,7 @@ export async function fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicatio
  *
  * @param {Set<string>} wantedRefs Referenz-Nr. of the tiles to fill
  * @param {number} delayMs pause between two ad pages
- * @param {{ unit?: RegExp, publicationByRef?: Map<string, ReturnType<typeof sourcePostingDateFields>>, detailRows?: Array<{ ref?: string, path?: string }>, fetchCurrentDetailPage?: (url: string, row: object) => Promise<string|{url?: string, finalUrl?: string, html?: string, descriptionHtml?: string}>, fetchCurrentOfficialIndexPage?: (wantedRefs: string[]) => Promise<string> }} [options]
+ * @param {{ unit?: RegExp, publicationByRef?: Map<string, ReturnType<typeof sourcePostingDateFields>>, detailRows?: Array<{ ref?: string, path?: string }>, fetchCurrentDetailPage?: (url: string, row: object) => Promise<string|{url?: string, finalUrl?: string, html?: string, descriptionHtml?: string}>, fetchCurrentOfficialIndexPage?: (wantedRefs: string[]) => Promise<string>, preferCurrentIndex?: boolean }} [options]
  * @returns {Promise<Map<string, string>>}
  */
 export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
@@ -961,6 +962,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
   detailRows,
   fetchCurrentDetailPage,
   fetchCurrentOfficialIndexPage,
+  preferCurrentIndex = false,
 } = {}) {
   const byRef = new Map();
   const mergeByRef = (source) => {
@@ -1017,6 +1019,15 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
 
     return byRef.size > 0 ? byRef : null;
   };
+  if (preferCurrentIndex) {
+    const current = await fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef });
+    if (current) {
+      mergeByRef(current.texts);
+      if (missingRefs().size === 0) return byRef;
+      return await recoverReferenceBoundFallbacks() ?? byRef;
+    }
+  }
+
   let index;
   try {
     const params = new URLSearchParams({
@@ -1168,6 +1179,7 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
     {
       publicationByRef,
       detailRows: rows,
+      preferCurrentIndex: true,
       fetchCurrentDetailPage,
       fetchCurrentOfficialIndexPage,
     },
