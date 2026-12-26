@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PlateAuctionsPage } from '@/components/pages/PlateAuctionsPage';
 import { parsePlateAuctionApiSnapshot, PLATE_AUCTION_DETAIL_SEED_ID } from '@/services/plateAuctions/api';
 import { buildPlateAuctionPath } from '@/services/plateAuctions/paths';
-import { plateDetailHeading, plateDirectoryHeading, plateRankingsHeading } from '@/services/plateAuctions/cantonPage';
+import { plateCantonHeading, plateDetailHeading, plateDirectoryHeading, plateRankingsHeading } from '@/services/plateAuctions/cantonPage';
 
 const row = (sourceKey: string, plate: string, price: number) => ({
   id: plate.toLowerCase(), sourceKey, canton: sourceKey, platePrefix: sourceKey, normalizedPlate: plate, currentBidChf: price,
@@ -48,7 +48,10 @@ vi.mock('@/services/plateAuctions/api', async (importActual) => ({
   fetchPlateAuctionEditorialSnapshot: vi.fn(async () => null),
 }));
 
-vi.mock('@/components/shared/AdSenseBanner', () => ({ default: () => null }));
+vi.mock('@/components/shared/AdSenseBanner', async (importActual) => ({
+  ...(await importActual<typeof import('@/components/shared/AdSenseBanner')>()),
+  default: () => null,
+}));
 
 async function open(path: Parameters<typeof buildPlateAuctionPath>[0]) {
   window.history.pushState({}, '', buildPlateAuctionPath(path));
@@ -156,16 +159,54 @@ describe('handoff from the served page to the live one', () => {
     expect(served.style.display).toBe('none');
   });
 
+  it('shows the page of the served link followed while waiting, not the one that was landed on', async () => {
+    scrollTo(1800);
+    render(<PlateAuctionsPage />);
+    await settle();
+    // What the global click interceptor does: pushState without popstate, served main removed, scroll to the top.
+    window.history.pushState({}, '', buildPlateAuctionPath({ locale: 'it', view: 'canton', canton: 'GR' }));
+    served.remove();
+    scrollTo(0);
+    act(() => { window.dispatchEvent(new Event('scroll')); });
+    await waitFor(() => expect(live()).toBeTruthy());
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(plateCantonHeading('it', 'Grigioni'));
+  });
+
+  it('keeps the rankings filters when the reader comes back up on the page they landed on', async () => {
+    window.history.pushState({}, '', buildPlateAuctionPath({ locale: 'it', view: 'rankings' }));
+    scrollTo(1800);
+    render(<PlateAuctionsPage />);
+    await settle();
+    scrollTo(0);
+    act(() => { window.dispatchEvent(new Event('scroll')); });
+    await waitFor(() => expect(live()).toBeTruthy());
+    expect(live()?.getAttribute('data-query-state')).toMatch(/^final:week:/);
+  });
+
   it('gives up the wait when the reader leaves the page', async () => {
     scrollTo(1800);
+    const listen = vi.spyOn(window, 'addEventListener');
     const view = render(<PlateAuctionsPage />);
     await settle();
+    const waits = listen.mock.calls.flatMap(([type, , options]) => (type === 'scroll' && typeof options === 'object' && options.signal ? [options.signal] : []));
+    expect(waits).toHaveLength(1);
     view.unmount();
+    // The listener leaves with the page, not only the answer it would have given.
+    expect(waits[0].aborted).toBe(true);
     const seed = vi.spyOn(document, 'getElementById');
     scrollTo(0);
     window.dispatchEvent(new Event('scroll'));
     await settle();
     // Handing the data over starts by reading the served seed: nobody does it any more.
+    expect(seed).not.toHaveBeenCalledWith(PLATE_AUCTION_DETAIL_SEED_ID);
+  });
+
+  it('hands nothing over to a page left before the feed answered', async () => {
+    scrollTo(0);
+    const view = render(<PlateAuctionsPage />);
+    view.unmount();
+    const seed = vi.spyOn(document, 'getElementById');
+    await settle();
     expect(seed).not.toHaveBeenCalledWith(PLATE_AUCTION_DETAIL_SEED_ID);
   });
 });

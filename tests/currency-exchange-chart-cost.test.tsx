@@ -27,7 +27,9 @@ describe('costo del grafico della serie storica', () => {
     });
     const view = render(<CurrencyExchange />);
     await waitFor(() => expect(view.container.querySelector('.recharts-area-curve')).toBeTruthy(), { timeout: 20_000 });
-    expect(view.container.querySelectorAll('.recharts-xAxis .recharts-cartesian-axis-tick').length).toBeLessThanOrEqual(6);
+    const dates = view.container.querySelectorAll('.recharts-xAxis .recharts-cartesian-axis-tick').length;
+    expect(dates).toBeGreaterThan(0);
+    expect(dates).toBeLessThanOrEqual(6);
     expect(view.container.querySelector('.recharts-cartesian-grid-vertical')).toBeNull();
     expect(measured).toBeGreaterThan(0);
     expect(measured).toBeLessThan(40);
