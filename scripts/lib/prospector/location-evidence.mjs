@@ -266,7 +266,7 @@ const SINGLE_CANTON_AREAS = new Map([
   ['zurcher oberland', 'ZH'], ['zurcher unterland', 'ZH'], ['zurcher weinland', 'ZH'],
   ['freiamt', 'AG'], ['fricktal', 'AG'],
   ['toggenburg', 'SG'], ['furstenland', 'SG'], ['sarganserland', 'SG'],
-  ['viamala', 'GR'], ['engadin', 'GR'], ['oberengadin', 'GR'], ['unterengadin', 'GR'], ['prattigau', 'GR'],
+  ['engadin', 'GR'], ['oberengadin', 'GR'], ['unterengadin', 'GR'], ['prattigau', 'GR'],
   ['baselbiet', 'BL'], ['oberbaselbiet', 'BL'],
   ['sopraceneri', 'TI'], ['sottoceneri', 'TI'], ['luganese', 'TI'], ['locarnese', 'TI'], ['mendrisiotto', 'TI'],
 ]);

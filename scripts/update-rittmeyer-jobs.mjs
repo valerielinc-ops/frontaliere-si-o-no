@@ -87,6 +87,13 @@ const ONLYFY_LISTING_MAX_PAGES = 50;
 // `aliases` matches the strings the source actually emits (e.g. "Tessin" DE).
 export const RITTMEYER_SITES = [
   {
+    key: 'viamala',
+    aliases: ['viamala'],
+    location: 'Viamala', addressLocality: 'Viamala',
+    canton: 'GR', addressRegion: 'GR', addressCountry: 'CH',
+    postalCode: '', streetAddress: '',
+  },
+  {
     key: 'camorino',
     aliases: ['camorino', 'tessin', 'ticino'],
     location: 'Camorino', addressLocality: 'Camorino',
