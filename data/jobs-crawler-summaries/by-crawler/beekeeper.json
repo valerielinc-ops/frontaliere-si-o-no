@@ -1,7 +1,7 @@
 {
   "key": "beekeeper",
   "label": "Beekeeper",
-  "generatedAt": "2026-12-25T21:22:56.746Z",
+  "generatedAt": "2026-12-26T09:56:52.766Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 2866,
-  "avgDurationMs": 2866,
+  "durationMs": 3076,
+  "avgDurationMs": 3076,
   "durationHistory": [
-    2866
+    3076
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://job.lumapps.com/jobs/8935470-senior-product-manager-zurich",
       "source": "Beekeeper Dedicated Parser (LumApps/Teamtailor)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T21:22:53.700Z",
+      "crawledAt": "2026-12-26T09:56:49.552Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Herostrasse 12",
@@ -62,7 +62,7 @@
       "salaryMax": 181000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:22:53.700Z",
+      "validThrough": "2027-03-23T09:56:49.552Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -73,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }
