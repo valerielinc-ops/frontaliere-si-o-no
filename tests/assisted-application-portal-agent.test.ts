@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   AGENT_MAX_RUNTIME_MS,
   AGENT_NAVIGATION_KEY,
@@ -26,6 +26,14 @@ import { candidateForForm, isPotentialSuccessFactorsRouteCandidate, machineLabel
 
 const act = (action: Record<string, string>) => ({ ref: 'e5', action: 'click', value: '', document: 'none', question: '', answer: '', source: 'widget', ...action });
 const turn = (status: string, actions: any[] = [], questions: any[] = []) => ({ status, reason: '', advanceRef: '', actions, questions });
+
+beforeEach(() => {
+  vi.stubGlobal('window', { location: { href: 'https://jobs.example.test/application' } });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('pre-dispatch locator click classification', () => {
   it('combines the action code and wait evidence from an error wrapper', () => {
@@ -1951,7 +1959,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
       evaluate: async () => ({ name: 'No', button: true, tag: 'button', inputType: '', editable: false, inList: false, submits: false, leaves: false }),
       click: async () => { clicked = true; },
     };
-    const result = await runAction({ locator: () => locator } as any, contextual.actions[0]);
+    const result = await runAction({ url: () => 'https://jobs.example.test/application', locator: () => locator } as any, contextual.actions[0]);
     expect(result).toEqual({ ok: false, error: 'answer_option_mismatch' });
     expect(clicked).toBe(false);
 
@@ -1965,7 +1973,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
       evaluate: async () => ({ name: 'Yes', button: false, tag: 'div', inputType: '', editable: false, inList: true, submits: false, leaves: false }),
       press: async () => { pressed = true; },
     };
-    const savedAnswerKeyPress = await runAction({ locator: () => keyboardLocator } as any, keyPress.actions[0]);
+    const savedAnswerKeyPress = await runAction({ url: () => 'https://jobs.example.test/application', locator: () => keyboardLocator } as any, keyPress.actions[0]);
     expect(savedAnswerKeyPress).toEqual({ ok: true });
     expect(pressed).toBe(true);
   });
@@ -1986,7 +1994,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
       evaluate: async () => ({ name: 'No', button: false, tag: 'div', inputType: '', editable: false, inList: true, submits: false, leaves: false }),
       press: async () => { pressed = true; },
     };
-    const result = await runAction({ locator: () => locator } as any, step.actions[0]);
+    const result = await runAction({ url: () => 'https://jobs.example.test/application', locator: () => locator } as any, step.actions[0]);
     expect(result).toEqual({ ok: true });
     expect(pressed).toBe(true);
   });
@@ -2328,7 +2336,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
       evaluate: async () => ({ name: 'Afficher plus', button: true, tag: 'button', inputType: '', editable: false, inList: false, submits: false, leaves: false }),
       click: async () => { navigationClicks += 1; },
     };
-    await expect(runAction({ locator: () => navigationLocator } as any, navigation.actions[0])).resolves.toEqual({ ok: true, clickedName: 'Afficher plus' });
+    await expect(runAction({ url: () => 'https://jobs.example.test/application', locator: () => navigationLocator } as any, navigation.actions[0])).resolves.toEqual({ ok: true, clickedName: 'Afficher plus' });
     expect(navigationClicks).toBe(1);
 
     for (const value of ['Add another language', 'Ajouter une langue', 'Sprache hinzufügen', 'Aggiungi un\'altra lingua']) {
@@ -2400,7 +2408,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
       evaluate: async () => ({ name: 'Yes', button: true, tag: 'button', inputType: '', editable: false, inList: false, submits: false, leaves: false }),
       click: async () => { mismatchedAnswerClicks += 1; },
     };
-    await expect(runAction({ locator: () => mismatchedAnswerLocator } as any, alreadyAnswered.actions[0]))
+    await expect(runAction({ url: () => 'https://jobs.example.test/application', locator: () => mismatchedAnswerLocator } as any, alreadyAnswered.actions[0]))
       .resolves.toEqual({ ok: false, error: 'answer_option_mismatch' });
     expect(mismatchedAnswerClicks).toBe(0);
 

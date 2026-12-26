@@ -21,6 +21,10 @@ const SEO_SERVICE = readFileSync(
  'utf-8',
 );
 const I18N = readFileSync(resolve(__dirname, '..', 'services', 'i18n.ts'), 'utf-8');
+const STATIC_HEAD_AUTHORITY = readFileSync(
+ resolve(__dirname, '..', 'services', 'seo', 'staticHeadAuthority.ts'),
+ 'utf-8',
+);
 
 describe('<html lang> ↔ hreflang sync invariants (Issue 204)', () => {
  it('setLocale() in i18n.ts sets document.documentElement.lang', () => {
@@ -50,10 +54,11 @@ describe('<html lang> ↔ hreflang sync invariants (Issue 204)', () => {
   expect(helperBody![1]).toMatch(/document\.documentElement\.lang\s*=\s*locale/);
  });
 
- it('hreflang tag emission iterates the same locales the lang attribute can take', () => {
+ it('hreflang emission uses the supported locales and shared head writer', () => {
   // Sanity: the hreflang updater must emit one alternate per supported
   // locale; the lang attribute can only be set to one of these values.
   expect(SEO_SERVICE).toMatch(/'it',\s*'en',\s*'de',\s*'fr'/);
-  expect(SEO_SERVICE).toMatch(/link\.hreflang\s*=\s*lang/);
+  expect(SEO_SERVICE).toMatch(/applyHreflangEntries\(\[\.\.\.hreflangEntries,\s*xDefault\]\)/);
+  expect(STATIC_HEAD_AUTHORITY).toMatch(/link\.setAttribute\('hreflang',\s*lang\)/);
  });
 });

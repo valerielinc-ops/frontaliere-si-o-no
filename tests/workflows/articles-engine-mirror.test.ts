@@ -513,13 +513,22 @@ describe('every workflow that opens a PR produces a contract-conforming body', (
     // bare, but a `printf '%s\n' ...` list writes it as `'## Implementato' \`.
     // Requiring a bare line failed on the engine mirror itself.
     const raw = openers.find((o) => o.file === file)!.raw;
+    // The weekly editorial workflow delegates its body to this generator and
+    // runs the shared gate before opening the PR, so inspect the generator too.
+    const bodySource = file === 'seo-weekly-codex-actions.yml'
+      ? `${raw}\n${fs.readFileSync(path.resolve('scripts/seo-weekly-editorial.mjs'), 'utf8')}`
+      : raw;
+    if (file === 'seo-weekly-codex-actions.yml') {
+      expect(raw).toContain('node scripts/seo-weekly-editorial.mjs body');
+      expect(raw).toContain('node scripts/ci/pr-body-check-gate.mjs --body-file');
+    }
     expect(
-      /^[ \t]*['"]?## Implementato\b/m.test(raw),
+      /^[ \t]*['"]?## Implementato\b/m.test(bodySource),
       `${file} calls gh pr create but never writes \`## Implementato\` — the ` +
         'body-contract gate rejects the PR on arrival',
     ).toBe(true);
     expect(
-      /^[ \t]*['"]?## Non implementato \(ancora\)/m.test(raw),
+      /^[ \t]*['"]?## Non implementato \(ancora\)/m.test(bodySource),
       `${file} calls gh pr create but never writes \`## Non implementato (ancora)\` ` +
         '— note the literal "(ancora)": the gate rejects the header without it',
     ).toBe(true);

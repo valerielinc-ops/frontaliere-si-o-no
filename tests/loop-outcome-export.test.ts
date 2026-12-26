@@ -28,6 +28,7 @@ import {
   L1_GA4_EVENT_CONTRACT,
   L4_GA4_RETURN_CONTRACT,
   L4_DELIVERY_CONSENT_WINDOW_MS,
+  L4_DELIVERY_CONTRACT_VERSION,
   L4_DELIVERY_CONTRACT_EFFECTIVE_AT,
   readDeliveryConsentEvidence,
   L5_DECISION_EVENT_CONTRACT,
@@ -43,13 +44,20 @@ function row(path: string, data: Record<string, unknown>) {
   return { name: `${ROOT}/${path}`, data };
 }
 
+
+const CURRENT_L4_TEST_WATERMARK = { attemptAt: Date.parse('2026-09-01T00:00:00.000Z') };
+function buildL4TestLedger(options: any) {
+  return buildL4OutcomeLedger({ deliveryWatermark: CURRENT_L4_TEST_WATERMARK, ...options });
+}
+
 describe('read-only loop outcome exporters', () => {
   it('accepts filter-time evidence inside the measured batch window and rejects older proof', () => {
     const sentAt = '2026-10-06T12:00:00.000Z';
     const proof = {
       consent_checked: true,
       consent_allowed: true,
-      outcome_contract_version: 1,
+      provider_attempt_started_at: sentAt,
+      outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
       consent_basis: 'subscription',
     };
 
@@ -464,7 +472,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('counts only consented, attributable L4 deliveries and records the guardrails', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {
@@ -480,9 +488,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-03T09:00:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-03T09:00:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-03T08:59:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         scheduled_for: '2026-09-03T08:45:00.000Z',
         send_time_source: 'personal',
         delivered_at: '2026-09-03T09:01:00.000Z',
@@ -520,7 +529,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('records a checked consent denial without conflating the deduplication ledger', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -533,7 +542,7 @@ describe('read-only loop outcome exporters', () => {
         consent_allowed: false,
         consent_basis: 'no-subscription-basis',
         consent_checked_at: '2026-09-12T08:59:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         scheduled_for: null,
         send_time_source: 'global',
         delivered_at: '2026-09-12T09:01:00.000Z',
@@ -557,7 +566,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('attributes a valid delivery when its current stop event happened after provider acceptance', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -572,9 +581,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:10:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:10:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T09:00:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         delivered_at: '2026-09-12T09:11:00.000Z',
       })],
       eventRows: [row('newsletter_subscribers/user@example.test/events/stop-1', {
@@ -599,7 +609,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('keeps a current cross-channel stop fail-closed without matching event evidence', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -613,9 +623,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:10:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:10:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T09:00:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
       })],
       predicates: {
         evaluateJobAlertConsent: () => ({ allowed: false, reason: 'cross-channel-stop' }),
@@ -633,7 +644,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('rejects an incomplete pre-acceptance stop even when a complete matching event follows the send', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -647,9 +658,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:10:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:10:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T09:00:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         delivered_at: '2026-09-12T09:11:00.000Z',
       })],
       eventRows: [
@@ -684,7 +696,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('uses an incomplete post-send event only when matching root server evidence completes its time proof', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -698,9 +710,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:10:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:10:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T09:00:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         delivered_at: '2026-09-12T09:11:00.000Z',
       })],
       eventRows: [row('newsletter_subscribers/user@example.test/events/bounce-1', {
@@ -727,7 +740,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('refuses a timestamp-less event excluded by Firestore when its root server ledger proves a pre-send stop', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -742,9 +755,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:10:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:10:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T09:00:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
       })],
       // Firestore's timestamp filter cannot return the malformed event. The
       // canonical writer's server stamp on the subscriber root is the second
@@ -769,7 +783,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('classifies a complete global stop-all ledger after the send with the canonical sender contract', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -787,9 +801,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:10:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:10:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T09:00:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         delivered_at: '2026-09-12T09:11:00.000Z',
       })],
       eventRows: [row('newsletter_subscribers/user@example.test/events/stop-all-1', {
@@ -817,7 +832,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('keeps a global stop-all fail-closed when its root server stamps are incomplete', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -832,9 +847,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:10:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:10:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T09:00:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
       })],
       eventRows: [row('newsletter_subscribers/user@example.test/events/stop-all-1', {
         event_type: 'all_email_unsubscribed',
@@ -860,7 +876,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('keeps the consent violation when the stop occurred before acceptance but its webhook was persisted later', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -874,9 +890,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:10:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:10:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T09:00:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         delivered_at: '2026-09-12T09:11:00.000Z',
       })],
       eventRows: [row('newsletter_subscribers/user@example.test/events/stop-1', {
@@ -900,7 +917,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('keeps other current-consent denials fail-closed even when a stop event is newer than the send', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -914,9 +931,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:10:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:10:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T09:00:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
       })],
       eventRows: [row('newsletter_subscribers/user@example.test/events/stop-1', {
         event_type: 'unsubscribed',
@@ -939,7 +957,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('classifies absent consent proof as missing while keeping a valid deduplication key checked', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -950,7 +968,7 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:00:00.000Z',
         consent_checked: false,
         consent_allowed: false,
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         delivered_at: '2026-09-12T09:01:00.000Z',
       })],
       predicates: {
@@ -975,16 +993,17 @@ describe('read-only loop outcome exporters', () => {
     const proof = {
       campaign_id: 'a1', ranking_delivery_id: `jer_job_alert_${'a'.repeat(24)}`,
       sent_at: sentAt, consent_checked: true, consent_allowed: true,
-      outcome_contract_version: 1, consent_basis: 'subscription', consent_checked_at: sentAt,
+      provider_attempt_started_at: sentAt,
+      outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION, consent_basis: 'subscription', consent_checked_at: sentAt,
     };
     const invalidProofs = [
       { consent_checked: false },
-      { outcome_contract_version: 2 },
+      { outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION + 1 },
       { consent_basis: '' },
       { consent_checked_at: 'invalid' },
       { consent_checked_at: new Date(Date.parse(sentAt) - L4_DELIVERY_CONSENT_WINDOW_MS - 1).toISOString() },
     ];
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/fixture/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/fixture', {})],
@@ -997,7 +1016,8 @@ describe('read-only loop outcome exporters', () => {
     const reasons = output.export.missingConsentEvidenceReasons;
     expect(reasons).toEqual({
       checkOrAllowNotTrue: 1, invalidVersion: 1, missingBasis: 1,
-      invalidCheckedAt: 1, invalidSentAt: 0, outsideWindow: 1, other: 0,
+      invalidCheckedAt: 1, invalidSentAt: 0, invalidProviderAttemptAt: 0,
+      outsideWindow: 1, other: 0,
     });
     expect(Object.values(reasons).reduce<number>((sum, count: unknown) => {
       if (typeof count !== 'number') throw new TypeError('Consent reason count must be a number');
@@ -1026,14 +1046,15 @@ describe('read-only loop outcome exporters', () => {
       sent_at: '2026-09-12T09:00:00.000Z',
       consent_checked: true,
       consent_allowed: true,
+      provider_attempt_started_at: '2026-09-12T09:00:00.000Z',
       consent_basis: 'explicit-alert',
       consent_checked_at: '2026-09-12T08:59:00.000Z',
-      outcome_contract_version: 1,
+      outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
       scheduled_for: null,
       send_time_source: 'global',
       delivered_at: '2026-09-12T09:01:00.000Z',
     });
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -1049,7 +1070,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('keeps a delivered row without an alert id out of attribution', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -1059,9 +1080,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:00:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:00:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T08:59:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         scheduled_for: null,
         send_time_source: 'global',
         delivered_at: '2026-09-12T09:01:00.000Z',
@@ -1088,23 +1110,25 @@ describe('read-only loop outcome exporters', () => {
       sentAt = '2026-09-12T09:00:00.000Z',
       consentCheckedAt = null,
       deliveredAt = '2026-09-12T09:01:00.000Z',
+      outcomeContractVersion = L4_DELIVERY_CONTRACT_VERSION,
     } = {}) => row(`job_alert_subscribers/user@example.test/campaign_deliveries/${id}`, {
       campaign_id: alertId,
       ranking_delivery_id: proofId,
       sent_at: sentAt,
       consent_checked: consent ? true : null,
       consent_allowed: consent ? true : null,
+      provider_attempt_started_at: consent ? sentAt : null,
       consent_basis: consent ? 'explicit-alert' : null,
       consent_checked_at: consent
         ? (consentCheckedAt || new Date(Date.parse(sentAt) - 60_000).toISOString())
         : null,
-      outcome_contract_version: 1,
+      outcome_contract_version: outcomeContractVersion,
       scheduled_for: null,
       send_time_source: 'global',
       delivered_at: deliveredAt,
     });
     const ledger = ({ alertRows = [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })], deliveryRows, predicates }:
-      { alertRows?: unknown[]; deliveryRows: unknown[]; predicates?: Record<string, unknown> }) => buildL4OutcomeLedger({
+      { alertRows?: unknown[]; deliveryRows: unknown[]; predicates?: Record<string, unknown> }) => buildL4TestLedger({
       now: NOW,
       alertRows,
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -1224,7 +1248,7 @@ describe('read-only loop outcome exporters', () => {
     });
 
     it('keeps pre-rollout rows diagnostic without treating them as current consent failures', () => {
-      const measured = buildL4OutcomeLedger({
+      const measured = buildL4TestLedger({
         now: new Date('2026-11-26T13:00:00.000Z'),
         alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
         jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -1234,6 +1258,7 @@ describe('read-only loop outcome exporters', () => {
             id: 'legacy',
             sentAt: '2026-11-26T12:00:00.000Z',
             consent: false,
+            outcomeContractVersion: 1,
           }),
           senderDelivery({
             id: 'current',
@@ -1241,7 +1266,7 @@ describe('read-only loop outcome exporters', () => {
             sentAt: '2026-11-26T12:59:00.000Z',
           }),
         ],
-        deliveryContractEffectiveAt: L4_DELIVERY_CONTRACT_EFFECTIVE_AT,
+        deliveryWatermark: { attemptAt: Date.parse(L4_DELIVERY_CONTRACT_EFFECTIVE_AT) },
         predicates: { evaluateJobAlertConsent: () => ({ allowed: true, reason: 'explicit-alert' }) },
       });
 
@@ -1264,7 +1289,7 @@ describe('read-only loop outcome exporters', () => {
     });
 
     it('retains pre-rollout rows that already carry complete immutable proof', () => {
-      const output = buildL4OutcomeLedger({
+      const output = buildL4TestLedger({
         now: new Date('2026-11-26T13:05:00.000Z'),
         alertRows: [
           row('job_alert_subscribers/user@example.test/alerts/a1', { active: true }),
@@ -1286,7 +1311,7 @@ describe('read-only loop outcome exporters', () => {
             deliveredAt: '2026-11-26T13:00:00.000Z',
           }),
         ],
-        deliveryContractEffectiveAt: L4_DELIVERY_CONTRACT_EFFECTIVE_AT,
+        deliveryWatermark: { attemptAt: Date.parse(L4_DELIVERY_CONTRACT_EFFECTIVE_AT) },
         predicates: { evaluateJobAlertConsent: () => ({ allowed: true, reason: 'explicit-alert' }) },
       });
 
@@ -1297,20 +1322,20 @@ describe('read-only loop outcome exporters', () => {
           deduplicationChecked: true,
           unattributedDeliveries: 0,
           measuredDeliveryRows: 2,
-          legacyDeliveryRows: 1,
+          legacyDeliveryRows: 0,
           legacyDeliveryRowsExcluded: 0,
         },
       });
     });
 
     it('does not reuse recipient-window evidence from a pre-rollout row', () => {
-      const output = buildL4OutcomeLedger({
+      const output = buildL4TestLedger({
         now: new Date('2026-11-26T13:05:00.000Z'),
         alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
         jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
         newsletterRoots: [row('newsletter_subscribers/user@example.test', {})],
         deliveryRows: [
-          senderDelivery({ id: 'legacy', sentAt: '2026-11-26T12:00:00.000Z', consent: false }),
+          senderDelivery({ id: 'legacy', sentAt: '2026-11-26T12:00:00.000Z', consent: false, outcomeContractVersion: 1 }),
           senderDelivery({
             id: 'current',
             proofId: `jer_job_alert_${'b'.repeat(24)}`,
@@ -1323,7 +1348,7 @@ describe('read-only loop outcome exporters', () => {
           provider: 'maileroo',
           occurred_at: '2026-11-26T13:00:00.000Z',
         })],
-        deliveryContractEffectiveAt: L4_DELIVERY_CONTRACT_EFFECTIVE_AT,
+        deliveryWatermark: { attemptAt: Date.parse(L4_DELIVERY_CONTRACT_EFFECTIVE_AT) },
         predicates: { evaluateJobAlertConsent: () => ({ allowed: true, reason: 'explicit-alert' }) },
       });
 
@@ -1341,7 +1366,7 @@ describe('read-only loop outcome exporters', () => {
     });
 
     it('still fails closed for a post-rollout row without consent proof', () => {
-      const output = buildL4OutcomeLedger({
+      const output = buildL4TestLedger({
         now: new Date('2026-11-26T13:05:00.000Z'),
         alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
         jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -1350,7 +1375,7 @@ describe('read-only loop outcome exporters', () => {
           sentAt: '2026-11-26T12:59:00.000Z',
           consent: false,
         })],
-        deliveryContractEffectiveAt: L4_DELIVERY_CONTRACT_EFFECTIVE_AT,
+        deliveryWatermark: { attemptAt: Date.parse(L4_DELIVERY_CONTRACT_EFFECTIVE_AT) },
         predicates: { evaluateJobAlertConsent: () => ({ allowed: true, reason: 'explicit-alert' }) },
       });
 
@@ -1409,9 +1434,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-03T09:00:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-03T09:00:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-03T08:59:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         scheduled_for: '2026-09-03T08:45:00.000Z',
         send_time_source: 'personal',
         delivered_at: '2026-09-03T09:01:00.000Z',
@@ -1419,6 +1445,10 @@ describe('read-only loop outcome exporters', () => {
       events: [],
     };
     const firestore = {
+      readDocument: async () => ({ data: {
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
+        provider_attempt_started_at: '2026-09-01T00:00:00.000Z',
+      } }),
       runQuery: async (query: Record<string, unknown>) => {
         const source = query.collectionId === 'alerts' ? rows.alerts
           : query.collectionId === 'job_alert_subscribers' ? rows.jobs
@@ -1481,7 +1511,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('fails closed when an L4 delivery cannot be attributed or scheduled', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: true })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -1505,7 +1535,7 @@ describe('read-only loop outcome exporters', () => {
   });
 
   it('attributes a consented historical delivery after the alert is no longer active', () => {
-    const output = buildL4OutcomeLedger({
+    const output = buildL4TestLedger({
       now: NOW,
       alertRows: [row('job_alert_subscribers/user@example.test/alerts/a1', { active: false })],
       jobAlertRoots: [row('job_alert_subscribers/user@example.test', {})],
@@ -1516,9 +1546,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:00:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:00:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-12T08:59:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         scheduled_for: '2026-09-12T08:45:00.000Z',
         send_time_source: 'personal',
         delivered_at: '2026-09-12T09:01:00.000Z',
@@ -1558,15 +1589,16 @@ describe('read-only loop outcome exporters', () => {
         consent_checked: true,
         consent_allowed: true,
         consent_basis: 'explicit-alert',
+        provider_attempt_started_at: String(data.provider_attempt_started_at ?? sentAt),
         consent_checked_at: checkedAt,
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         scheduled_for: null,
         send_time_source: 'global',
         ...data,
       });
     };
     const event = (id: string, data: Record<string, unknown>) => row(`${USER}/events/${id}`, data);
-    const ledger = (deliveryRows: unknown[], eventRows: unknown[], alertRows = [row(`${USER}/alerts/a1`, { active: true })]) => buildL4OutcomeLedger({
+    const ledger = (deliveryRows: unknown[], eventRows: unknown[], alertRows = [row(`${USER}/alerts/a1`, { active: true })]) => buildL4TestLedger({
       now: NOW,
       alertRows,
       jobAlertRoots: [row(USER, {})],
@@ -1604,7 +1636,7 @@ describe('read-only loop outcome exporters', () => {
     });
 
     it('lets one window event support a single delivery of the same recipient', () => {
-      const output = buildL4OutcomeLedger({
+      const output = buildL4TestLedger({
         now: NOW,
         alertRows: [row(`${USER}/alerts/a1`, { active: true }), row(`${USER}/alerts/a2`, { active: true })],
         jobAlertRoots: [row(USER, {})],
@@ -1669,7 +1701,7 @@ describe('read-only loop outcome exporters', () => {
     });
 
     it('does not reuse an event already joined by message id to another delivery', () => {
-      const output = buildL4OutcomeLedger({
+      const output = buildL4TestLedger({
         now: NOW,
         alertRows: [row(`${USER}/alerts/a1`, { active: true }), row(`${USER}/alerts/a2`, { active: true })],
         jobAlertRoots: [row(USER, {})],
@@ -1720,7 +1752,7 @@ describe('read-only loop outcome exporters', () => {
     });
 
     it('splits noConsentedAlert into a missing alert row and a consent refusal without opening the gates', () => {
-      const output = buildL4OutcomeLedger({
+      const output = buildL4TestLedger({
         now: NOW,
         alertRows: [row(`${USER}/alerts/refused`, { active: true })],
         jobAlertRoots: [row(USER, {})],
@@ -1734,7 +1766,7 @@ describe('read-only loop outcome exporters', () => {
             consent_allowed: false,
             consent_basis: 'no-consent',
             consent_checked_at: '2026-09-12T08:59:00.000Z',
-            outcome_contract_version: 1,
+            outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
           }),
           row(`${USER}/campaign_deliveries/d2`, {
             campaign_id: 'deleted',
@@ -1892,9 +1924,10 @@ describe('read-only loop outcome exporters', () => {
         sent_at: '2026-09-12T09:00:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-12T09:00:00.000Z',
         consent_basis: 'backfill-newsletter-registration',
         consent_checked_at: '2026-09-12T08:59:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         scheduled_for: '2026-09-12T08:45:00.000Z',
         send_time_source: 'personal',
         delivered_at: '2026-09-12T09:01:00.000Z',
@@ -1902,6 +1935,10 @@ describe('read-only loop outcome exporters', () => {
       events: [],
     };
     const client = {
+      readDocument: async () => ({ data: {
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
+        provider_attempt_started_at: '2026-09-01T00:00:00.000Z',
+      } }),
       runQuery: async (query: Record<string, unknown>) => {
         calls.push(query);
         const source = query.collectionId === 'alerts' ? rows.alerts

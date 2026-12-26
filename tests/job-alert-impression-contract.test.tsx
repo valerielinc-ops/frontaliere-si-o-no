@@ -544,7 +544,16 @@ describe('#5040 — the apply hand-off leaves a visible trace on the page', () =
 
     const applyStart = source.indexOf('const handleApply = (job: JobListing');
     const applyEnd = source.indexOf('// Receipts of earlier rewarded grants', applyStart);
-    expect(source.slice(applyStart, applyEnd)).toContain('void redirectExternalApplication(job, surface, false);');
+    expect(applyStart).toBeGreaterThanOrEqual(0);
+    expect(applyEnd).toBeGreaterThan(applyStart);
+    // The handoff now runs inside openEmployer so a resumed/open-card click
+    // gets the same applied receipt as the original apply click.
+    const openEmployerStart = source.indexOf('const openEmployer = (job: JobListing');
+    const openEmployerEnd = source.indexOf('const handleApply = (job: JobListing', openEmployerStart);
+    const openEmployer = source.slice(openEmployerStart, openEmployerEnd);
+    const handleApply = source.slice(applyStart, applyEnd);
+    expect(openEmployer).toContain('void redirectExternalApplication(job, surface, false);');
+    expect(handleApply).toContain('openEmployer(');
   });
 
   it('the receipt is rendered on both the mobile and the desktop apply blocks', () => {
