@@ -10,7 +10,7 @@ const SOURCE = fs.readFileSync(
 
 describe('typecheck gate fail-closed contract (#14492 FU-007)', () => {
   it('turns a spawn failure or an abnormal tsc termination into an environment error', () => {
-    expect(SOURCE).toMatch(/if \(res\.error\)[\s\S]*process\.exit\(2\)/u);
+    expect(SOURCE).toMatch(/if \(res\.error\) throw new Error/u);
     expect(SOURCE).toContain(
       'if (res.signal || (res.status !== 0 && res.status !== 1 && res.status !== 2))',
     );

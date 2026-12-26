@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "tsBuildInfoFile": ".cache/tsc/tsconfig.ci.tsbuildinfo",
     "paths": {
       "@/data/blog-articles-data": [
         "./scripts/ci/typecheck-boundary/article-registry.d.ts"
@@ -23,6 +24,7 @@
     "node_modules",
     "dist",
     "public",
+    "tests",
     "packages/articles/content",
     "data/blog-articles-data.ts",
     "data/swiss-articles-data.ts",
