@@ -5,7 +5,7 @@
  * archived listings on cds-savognin.ch.
  */
 import { createHash } from 'node:crypto';
-import { extractJobPostingLd } from './jsonld-jobposting.mjs';
+import { extractJobPostingsLd, selectJobPostingLd } from './jsonld-jobposting.mjs';
 import { parseDualooDetail } from './dualoo-detail.mjs';
 import { extractLinks } from './prospector/careers-trail.mjs';
 import { sourcePostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
@@ -207,7 +207,7 @@ export async function fetchAllCdsSavogninJobs({ fetchPage = fetchHtml } = {}) {
   for (const link of extractLinks(listingHtml, PORTAL_URL)) {
     const url = new URL(link.url);
     const match = PORTAL_DETAIL_PATH.exec(url.pathname);
-    if (url.origin !== 'https://jobs.dualoo.com' || !match) continue;
+    if (url.origin !== 'https://jobs.dualoo.com' || !match || SPONTANEOUS_RE.test(link.text)) continue;
     const id = match[1].toLowerCase();
     url.search = '';
     url.hash = '';
@@ -217,14 +217,14 @@ export async function fetchAllCdsSavogninJobs({ fetchPage = fetchHtml } = {}) {
   const listings = [];
   for (const [id, url] of listingsById) {
     const html = await fetchPage(`${url}?lang=DE`);
-    const posting = extractJobPostingLd(html);
+    const posting = selectJobPostingLd(extractJobPostingsLd(html), { url });
     const title = normalizeSpace(posting?.title || '');
+    if (SPONTANEOUS_RE.test(title)) continue;
     const address = posting?.jobLocation?.address;
     if (!title || !/^Center da Sanadad Savognin(?: SA)?$/i.test(normalizeSpace(posting?.hiringOrganization?.name || ''))
       || address?.addressCountry !== 'CH' || address?.addressLocality !== DEFAULT_CITY || !address.postalCode) {
       throw new Error(`CDS Savognin vacancy detail lacks verified identity or location: ${id}`);
     }
-    if (SPONTANEOUS_RE.test(title)) continue;
     const body = parseDualooDetail(html);
     if (!meetsSourceBodyFloor(body)) {
       throw new Error(`CDS Savognin vacancy detail lacks a complete source description: ${id}`);

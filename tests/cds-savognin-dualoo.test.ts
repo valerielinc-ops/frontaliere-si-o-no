@@ -17,6 +17,7 @@ function detail(company = 'Center da Sanadad Savognin SA') {
   return `<script type="application/ld+json">${JSON.stringify({
     '@type': 'JobPosting',
     title: 'Pflegefachperson',
+    url: detailUrl,
     datePosted: '2026-12-23',
     hiringOrganization: { name: company },
     jobLocation: { address: {
@@ -44,6 +45,28 @@ describe('Savognin Dualoo vacancies', () => {
     })]);
     expect(isTrustedDomain(detailUrl)).toBe(true);
     expect(isTrustedDomain(`${origin}/portal/other-tenant/${vacancyId}/detail`)).toBe(false);
+  });
+
+  it('skips a spontaneous candidacy before reading its detail', async () => {
+    const spontaneous = `${portalId}/12345678-aaaa-bbbb-cccc-0123456789ab/detail`;
+    const fetchPage = vi.fn(async (url: string) => {
+      if (url === portalUrl) return `${listing}<a href="${spontaneous}">Spontanbewerbung</a>`;
+      if (url === `${detailUrl}?lang=DE`) return detail();
+      return '<p>Apply without choosing a vacancy</p>';
+    });
+    await expect(fetchAllCdsSavogninJobs({ fetchPage })).resolves.toHaveLength(1);
+    expect(fetchPage.mock.calls).toEqual([[portalUrl], [`${detailUrl}?lang=DE`]]);
+  });
+
+  it('uses the JobPosting for the requested detail even after a related vacancy', async () => {
+    const related = detail()
+      .replace(vacancyId, '12345678-aaaa-bbbb-cccc-0123456789ab')
+      .replace('Pflegefachperson', 'Anderer Beruf')
+      .replace('2026-12-23', '2026-12-01');
+    const fetchPage = async (url: string) => url === portalUrl ? listing : related + detail();
+    await expect(fetchAllCdsSavogninJobs({ fetchPage })).resolves.toEqual([
+      expect.objectContaining({ title: 'Pflegefachperson', url: detailUrl, postedDate: '2026-12-23' }),
+    ]);
   });
 
   it('rejects the snapshot if a detail can no longer be attributed to the hospital', async () => {
