@@ -178,6 +178,7 @@ import {
   renderJobAlertSubject,
 } from './lib/job-alert-subject-experiment.mjs';
 import { isImmediateCompanyAlert } from './lib/company-alert-routing.mjs';
+import { JOB_ALERT_SEND_FIELDS } from './lib/job-alert-send-fields.mjs';
 import {
   DEFAULT_JOB_ALERT_LOOKBACK_MS,
   createJobAlertCandidateSelector,
@@ -3563,14 +3564,16 @@ async function main({ availability } = {}) {
   // workflow_dispatch test sends even if the collection-group index is missing.
   // Normal path: collectionGroup across job_alert_subscribers/*/alerts/* — needs
   // the composite index (active ASC, frequency ASC) declared in firestore.indexes.json.
+  // Both paths project only the fields the sender reads (JOB_ALERT_SEND_FIELDS):
+  // `ranking_stats` alone is most of a document and is never read here.
   let alertDocs;
   if (TARGET_EMAIL_RAW) {
     const subRef = db.collection('job_alert_subscribers').doc(TARGET_EMAIL_RAW).collection('alerts');
-    const snap = await subRef.where('active', '==', true).get();
+    const snap = await subRef.where('active', '==', true).select(...JOB_ALERT_SEND_FIELDS).get();
     alertDocs = snap.docs;
     console.log(`   📍 Direct subcollection query for the test recipient: ${alertDocs.length} active alert(s)`);
   } else {
-    const alertsSnap = await db.collectionGroup('alerts').where('active', '==', true).get();
+    const alertsSnap = await db.collectionGroup('alerts').where('active', '==', true).select(...JOB_ALERT_SEND_FIELDS).get();
     alertDocs = alertsSnap.docs.filter((doc) => {
       // Defensive: collectionGroup returns ALL `alerts` subcollections in the project.
       // Restrict to docs whose grandparent collection is job_alert_subscribers.

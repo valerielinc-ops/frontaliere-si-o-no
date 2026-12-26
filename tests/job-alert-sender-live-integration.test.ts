@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { projectSnapshot } from './helpers/projectSnapshot';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.now();
@@ -92,10 +93,14 @@ const db: any = {
   }),
   collectionGroup: (name: string) => ({
     where: () => ({
-      get: async () => {
-        const docs = [...store.keys()].filter((p) => collectionOf(p) === name && p.startsWith('job_alert_subscribers/')).map((p) => snapshotOf(p));
-        return { docs, size: docs.length, empty: docs.length === 0 };
-      },
+      // Come Firestore: i campi non chiesti non tornano, senza alcun errore.
+      select: (...fields: string[]) => ({
+        get: async () => {
+          const docs = [...store.keys()].filter((p) => collectionOf(p) === name && p.startsWith('job_alert_subscribers/'))
+            .map((p) => projectSnapshot(snapshotOf(p), fields));
+          return { docs, size: docs.length, empty: docs.length === 0 };
+        },
+      }),
     }),
   }),
   getAll: async (...refs: any[]) => refs.map((ref) => snapshotOf(ref.path)),
