@@ -93,6 +93,23 @@ describe('section tree measurement', () => {
     }
   });
 
+  it('counts the pages left to their published copy like the ones in dist', async () => {
+    const [, ...rest] = fs.readdirSync(root()).filter((name) => fs.statSync(path.join(root(), name)).isDirectory());
+    const away = rest.slice(0, rest.length - 5);
+    const list = path.join(tmp, 'kept.txt');
+    // One is in dist too: counted once.
+    const rows = [...away, rest.at(-1)!].map((name) => `R\ten/find-jobs-ticino/${name}/index.html`)
+      .concat('R\ten/find-jobs-ticino-bis/altra/index.html', 'W\ten/find-jobs-ticino/scritta/index.html', 'D\ten/find-jobs-ticino/tolta/index.html');
+    fs.writeFileSync(list, `${[JSON.stringify({ type: 'header', version: 1, locale: 'en' }), ...rows, JSON.stringify({ type: 'footer', rows: rows.length })].join('\n')}\n`);
+    const measure = async (retainedFile?: string) => (await measureSectionTreeLayoutMetrics({
+      dist, locale: 'en', sourceRunId: '1', sourceSha: 'a'.repeat(40), slugs: { ticino: { en: 'find-jobs-ticino' } }, retainedFile,
+    })).sections.ticino.bytes;
+    const whole = await measure();
+    for (const name of away) fs.rmSync(path.join(root(), name), { recursive: true });
+    expect(await measure()).toBeLessThan(whole / 10);
+    expect(await measure(list)).toBe(whole);
+  });
+
   it('still refuses an unsupported entry, with the same message', async () => {
     const pipe = path.join(root(), 'annuncio-di-prova-3-è', 'coda');
     expect(spawnSync('mkfifo', [pipe]).status).toBe(0);

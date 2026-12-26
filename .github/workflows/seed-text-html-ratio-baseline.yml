@@ -142,6 +142,7 @@ jobs:
           # nothing to diagnose it with (#7394, #7395, #7396, #7397).
           # Operator override; empty on the schedule.
           run-id: ${{ inputs.deploy_run_id }}
+          whole-site: 'true'
           output-dir: /tmp/pages
           github-token: ${{ github.token }}
 

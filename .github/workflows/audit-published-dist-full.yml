@@ -101,6 +101,12 @@ jobs:
             # section manifest, and six IT shard batches. Newer publishers
             # own those IT artifacts themselves. Detect the owner from the
             # complete artifact contract instead of assuming one layout.
+            # A build that left expired pages to their published copy is not the
+            # whole site this audit is about.
+            if grep -q '^expired-archive-plan' <<< "$source_names"; then
+              echo "Skipping source run $source_id: it left expired pages to their published copy"
+              continue
+            fi
             source_complete=true
             for name in "jobs-master-$source_id" \
               "sitemap-page-manifest-en-$source_id" \

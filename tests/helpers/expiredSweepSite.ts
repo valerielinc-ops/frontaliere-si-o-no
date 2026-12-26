@@ -40,6 +40,8 @@ export type Sweep = {
   env?: Record<string, string>;
   /** Manifest of the build before this one. */
   previousManifest?: string;
+  /** What the rest of the build does over the same site, after the jobs plugin. */
+  then?: (site: string) => Promise<void>;
 };
 
 function readTree(dir: string, base = dir, tree: Record<string, string> = {}): Record<string, string> {
@@ -63,7 +65,7 @@ function posting(name: string) {
   };
 }
 
-export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], impressed = [], broken = false, missing = false, edited = [], undescribed = [], assembled = [], registryCanton = {}, borrowed = {}, cap = '0', env = {}, previousManifest }: Sweep) {
+export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], impressed = [], broken = false, missing = false, edited = [], undescribed = [], assembled = [], registryCanton = {}, borrowed = {}, cap = '0', env = {}, previousManifest, then }: Sweep) {
   const site = fs.mkdtempSync(path.join(root, 'site-'));
   const data = path.join(site, 'data');
   const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
@@ -123,6 +125,7 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
     await (employerProfilePagesPlugin(site).closeBundle as () => Promise<void>)();
     (localeJobsSplitPlugin(site).closeBundle as () => void)();
     await (jobsSeoPagesPlugin(site).closeBundle as () => Promise<void>)();
+    await then?.(site);
     const file = path.join(site, '.cache', 'expired-ledger', `${locale}.jsonl`);
     const comparisonFile = expiredLedgerComparisonFile(file);
     const comparison = fs.existsSync(comparisonFile) ? JSON.parse(fs.readFileSync(comparisonFile, 'utf8')) as ExpiredLedgerComparison : null;

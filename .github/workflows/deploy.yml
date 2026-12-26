@@ -2095,6 +2095,8 @@ jobs:
       # It reads entry NAMES and types only, and no later step adds or removes a
       # file under a section (the hreflang rewrite replaces files in place), so
       # the value is the same as when it ran after that rewrite.
+      # The expired pages this build left to their published copy are not in
+      # dist, but the push measures the tree with them: count them from its list.
       - name: Measure section tree layouts for cross-locale preflight
         env:
           SECTION_TREE_METRICS_LOCALE: ${{ matrix.locale }}
@@ -2113,6 +2115,7 @@ jobs:
             --source-run-attempt "$SECTION_TREE_METRICS_SOURCE_RUN_ATTEMPT" \
             --source-sha "$SECTION_TREE_METRICS_SOURCE_SHA" \
             --tree-limit "$SHARD_REMOTE_TREE_LIMIT_BYTES" \
+            --retained ".cache/expired-archive-lists/$SECTION_TREE_METRICS_LOCALE.txt" \
             --out "$SECTION_TREE_METRICS_OUT"
 
       # First publish only this leg's complete manifest. Non-IT source artifacts

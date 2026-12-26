@@ -13,6 +13,7 @@ import { checkArchiveUnion } from '../scripts/ci/archive-union-check.mjs';
 import { chooseArchivePlan, completeLedgers, jobShards, readShard } from '../scripts/ci/expired-archive-plan.mjs';
 import { describeRetainedList } from '../scripts/ci/shard-retained.mjs';
 import { EXPIRED_ARCHIVE_REVISION, expiredLedgerArtifactName, parseArchiveSignature, parseExpiredArchivePlan } from '../scripts/lib/expired-archive-lane.mjs';
+import { JOBS_PAGE_SIZE } from '../build-plugins/seoHubsData';
 import { sweep, type Sweep } from './helpers/expiredSweepSite';
 
 let root: string;
@@ -101,6 +102,10 @@ describe('archive lane in the jobs SEO build', () => {
     const { pages } = footerOf(reference.manifest).archive;
     const left = await whole(shortBuild(reference, { scopes: ['de/another-section'] }), /section=[1-9]/);
     expect(footerOf(left.manifest).archive).toEqual({ rendered: false, run: '100', sections: pages });
+    // The incremental post-walk looks for every page of the build before in dist.
+    const walked = await whole(shortBuild(reference, {}, { env: { POST_WALK_INCREMENTAL: '1' } }), /every page is rendered: POST_WALK_INCREMENTAL=1/);
+    expect(fs.existsSync(walked.list)).toBe(false);
+    expect(footerOf(walked.manifest).archive).toMatchObject({ rendered: true, pages });
     // An unreadable archive file: its pages would look like dropped ones.
     const torn = await whole(shortBuild(reference, {}, { broken: true }), /part of the archive could not be read/);
     expect(fs.existsSync(torn.list)).toBe(false);
@@ -177,6 +182,62 @@ describe('pages the rest of the build depends on', () => {
     expect(evidence).toMatchObject({ partial: true, locale: 'de' });
     expect(evidence.entries.length).toBeGreaterThan(0);
   }, 600_000);
+});
+
+// Everything below the jobs plugin sees a dist without the kept pages. In the
+// order of vite.config.ts, those that list, link, copy or bridge job pages.
+const REST_OF_BUILD: Array<[file: string, plugin: string, ...options: unknown[]]> = [
+  ['jobRecencyPagesPlugin', 'jobRecencyPagesPlugin'],
+  ['expiredArchiveIndexPlugin', 'expiredArchiveIndexPlugin'],
+  ['jobSectorPagesPlugin', 'jobSectorPagesPlugin'],
+  ['staticPagesPlugin', 'staticPagesPlugin'],
+  ['relatedSearchClustersPlugin', 'relatedSearchClustersPlugin'],
+  ['legacyRedirectsPlugin', 'legacyRedirectsPlugin'],
+  ['cantonOrphanRedirectsPlugin', 'cantonOrphanRedirectsPlugin'],
+  ['jobOrphanBridgePlugin', 'jobOrphanBridgePlugin'],
+  ['locationHubBridgePlugin', 'locationHubBridgePlugin'],
+  ['companyHubBridgePlugin', 'companyHubBridgePlugin'],
+  ['legacyAliasPlugin', 'legacyAliasPlugin'],
+  ['cfHot404BridgePlugin', 'cfHot404BridgePlugin'],
+  ['jobCanonRedirectMapPlugin', 'jobCanonRedirectMapPlugin'],
+  ['hubDemandLinksPlugin', 'hubDemandLinksPlugin'],
+  ['homeNewJobsPlugin', 'homeNewJobsPlugin'],
+  ['llmsTxtPlugin', 'llmsTxtPlugin'],
+  ['postWalkCoordinatorPlugin', 'postWalkCoordinatorPlugin', { baseUrl: 'https://frontaliereticino.ch' }],
+  ['sitemapAliasPlugin', 'sitemapAliasPlugin'],
+];
+
+async function restOfBuild(site: string): Promise<void> {
+  const seeded = fs.readFileSync('public/sitemap-pages.xml', 'utf8').match(/<url>[\s\S]*?<\/url>/g)!
+    .filter((entry) => entry.includes('<loc>https://frontaliereticino.ch/cerca-lavoro-ticino/</loc>'));
+  expect(seeded).toHaveLength(1);
+  fs.mkdirSync(path.join(site, 'services', 'seo'), { recursive: true });
+  fs.copyFileSync('services/seo/seo-pages.ts', path.join(site, 'services', 'seo', 'seo-pages.ts'));
+  fs.writeFileSync(path.join(site, 'public', 'sitemap-pages.xml'), `<urlset>${seeded.join('')}</urlset>`);
+  for (const [file, name, ...options] of REST_OF_BUILD) {
+    const { closeBundle } = (await import(`../build-plugins/${file}.ts`))[name](site, ...options);
+    await (closeBundle.handler ?? closeBundle).call({ warn: console.warn });
+  }
+}
+
+describe('plugins after the jobs one', () => {
+  it.each(['it', 'en'] as const)('writes the same %s site whether the archive pages are in dist or only online', async (locale) => {
+    // Enough postings for a second page of the Italian full list, which only
+    // the kept ones fill. The other languages show them all on the first.
+    const names = Array.from({ length: JOBS_PAGE_SIZE / 2 + 10 }, (_, index) => `n${index}`);
+    const site: Sweep = { locale, names, then: restOfBuild };
+    const reference = await complete(site);
+    if (locale === 'it') {
+      expect(reference.tree).toHaveProperty(['cerca-lavoro-ticino/tutti/page-2/index.html']);
+      expect(reference.tree['cerca-lavoro-ticino/index.html']).toContain('/cerca-lavoro-ticino/tutti/page-2/');
+    } else {
+      expect(reference.tree['en/find-jobs-ticino/all/index.html']).toContain('/en-sachbearbeitung-n0-bern/');
+    }
+    const short = await shortBuild(reference, {}, site);
+    expect(rowsOf(short, 'R').length).toBeGreaterThan(JOBS_PAGE_SIZE);
+    const { problems } = union(reference, short, reference, true);
+    expect(problems).toEqual(Object.fromEntries(Object.keys(problems).map((name) => [name, []])));
+  }, 900_000);
 });
 
 describe('union check', () => {
@@ -313,6 +374,28 @@ describe('deploy workflows', () => {
     const uses = deploy.filter((step) => /expired-archive|archive_ledger/.test(JSON.stringify(step.with ?? {})) && !/publication evidence/.test(step.name ?? ''));
     expect(uses.length).toBe(6);
     for (const step of uses) expect(step.if).toMatch(/archive_mode == '|steps\.archive_lane\.outputs\.mode == 'reuse'|steps\.upload-archive-(?:plan|ledger)\.outcome == 'failure'/);
+  });
+
+  it('measures a section with its kept pages, and audits the whole site only', () => {
+    expect(deploy.find(({ name }) => name === 'Measure section tree layouts for cross-locale preflight')!.run)
+      .toContain('--retained ".cache/expired-archive-lists/$SECTION_TREE_METRICS_LOCALE.txt"');
+    const inventory = publish.find(({ id }) => id === 'source-artifacts')!.run!;
+    const partial = (...names: string[]) => {
+      const page = JSON.stringify([{ artifacts: names.map((name) => ({ name, expired: false })) }]);
+      return run(`gh() { echo '${page}'; }\n${inventory}`, { GITHUB_REPOSITORY: 'o/r', SOURCE_RUN_ID: '1' });
+    };
+    expect(partial('jobs-master-1', 'expired-archive-evidence-it-1', 'expired-archive-ledger-r3-it')).toBe('partial_dist=false\n');
+    expect(partial('jobs-master-1', 'expired-archive-plan')).toBe('partial_dist=true\n');
+    for (const name of ['Dispatch published dist audit', 'Dispatch exact published dist to Cathedral SEO gates']) {
+      expect(publish.find((step) => step.name === name)!.if).toContain("needs.resolve-publish-plan.outputs.partial_dist != 'true'");
+    }
+    // Who writes a baseline, or compares with one, walks back to a whole build.
+    for (const file of ['cathedral-seo-gates-check', 'seed-bfs-depth-baseline', 'seed-orphan-pages-baseline', 'seed-text-html-ratio-baseline', 'seed-title-baselines']) {
+      const fetch = steps(`${file}.yml`).find((step) => (step as { uses?: string }).uses?.endsWith('/fetch-pages-artifact'))!;
+      expect(fetch.with, file).toHaveProperty('whole-site', 'true');
+    }
+    const weekly = steps('audit-published-dist-full.yml').find(({ id }) => id === 'identity')!.run!;
+    expect(weekly).toMatch(/grep -q '\^expired-archive-plan' <<< "\$source_names"; then\n[^\n]+\n\s+continue\n/);
   });
 
   it('hands the list of kept pages to both publishers only when there is one', () => {

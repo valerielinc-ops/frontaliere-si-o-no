@@ -597,6 +597,7 @@ import {
 } from './sharedWriteRegistry';
 import { canonicalCleanedKey } from './shared/canonicalCleanedKey';
 import { buildJobMetaDescription, jobMetaIntro } from './shared/jobMetaDescription';
+import { postWalkIncrementalEnabled } from './shared/postWalkIncremental';
 import { RenderedArchive } from './shared/renderedArchive';
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
@@ -16142,6 +16143,10 @@ ${staticAnalyticsHtml}
  if (expiredArchivePlanFile && !expiredLedger && incrementalManifests && jobsSeoSample === null) {
   if (expiredJobEdgeRequestedSections.length > 0) {
    console.warn('::warning::[expired-archive] every page is rendered: the edge dataset needs their records');
+  } else if (postWalkIncrementalEnabled()) {
+   // It rebuilds its inventory from the manifest of the build before, which has
+   // no entry for a page left to its published copy.
+   console.warn('::warning::[expired-archive] every page is rendered: POST_WALK_INCREMENTAL=1 needs them in dist');
   } else if (skippedExpiredFiles.length > 0) {
    console.warn('::warning::[expired-archive] every page is rendered: part of the archive could not be read');
   } else {
