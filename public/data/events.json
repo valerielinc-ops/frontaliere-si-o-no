@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T20:05:26.049Z",
+  "generatedAt": "2026-12-26T20:28:55.631Z",
   "totalEvents": 21874,
   "events": [
     {
@@ -992077,6 +992077,14 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
+      "description": "L’appuntamento è dedicato al K-pop dal vivo. La sede è la Salle Métropole.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è dedicato al K-pop dal vivo. La sede è la Salle Métropole.",
+        "en": "The event centers on live K-pop. Its venue is Salle Métropole.",
+        "de": "Die Veranstaltung widmet sich K-Pop live. Veranstaltungsort ist die Salle Métropole.",
+        "fr": "Le rendez-vous est consacré au K-pop en direct. Il a lieu à la Salle Métropole."
+      },
+      "descriptionRewriteValidated": true,
       "contentChangedAt": "2026-12-26"
     },
     {
@@ -1006405,6 +1006413,14 @@
         "resized",
         "converted-to-webp"
       ],
+      "description": "Alla Gemeindebibliothek und Ludothek Ostermundigen, una persona esperta presenta giochi da tavolo recenti e già conosciuti. In seguito è possibile provarli, oppure portare un gioco personale.",
+      "descriptionByLocale": {
+        "it": "Alla Gemeindebibliothek und Ludothek Ostermundigen, una persona esperta presenta giochi da tavolo recenti e già conosciuti. In seguito è possibile provarli, oppure portare un gioco personale.",
+        "en": "At Gemeindebibliothek und Ludothek Ostermundigen, a games specialist introduces both newer and familiar board games. Visitors can try them afterward or bring a game of their own.",
+        "de": "In der Gemeindebibliothek und Ludothek Ostermundigen stellt eine fachkundige Person neuere und vertraute Brettspiele vor. Anschliessend können die Spiele ausprobiert werden; auch das Mitbringen eines eigenen Spiels ist möglich.",
+        "fr": "À la Gemeindebibliothek und Ludothek Ostermundigen, une personne spécialisée présente des jeux de société récents ainsi que des titres connus. Les participants peuvent ensuite les essayer ou apporter un jeu personnel."
+      },
+      "descriptionRewriteValidated": true,
       "contentChangedAt": "2026-12-26"
     },
     {
