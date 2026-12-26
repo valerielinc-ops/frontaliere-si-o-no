@@ -447,7 +447,7 @@ jobs:
   build-locale:
     needs: [matrix-setup, prep]
     name: build-locale (${{ matrix.locale }}, ${{ matrix.variant }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ startsWith(matrix.variant, 'arm') && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 360
     # `actions: read`: a leg may read the expired ledger of an earlier run.
     permissions:
@@ -463,7 +463,7 @@ jobs:
       # dispatch su 30 misurate hanno una gamba sola, quindi per l'uso reale
       # non cambia niente; un confronto fra varianti diventa sequenziale, che
       # e' il prezzo esplicito di non rubare slot a `tests`.
-      max-parallel: 1
+      max-parallel: 4
       matrix:
         include: ${{ fromJSON(needs.matrix-setup.outputs.matrix) }}
     env:
@@ -496,6 +496,10 @@ jobs:
       # inputs once"); production never sets it and keeps fetching.
       OG_WEBCAM_REPLAY_DIR: ${{ inputs.compare_variants == true && format('{0}/data/.bench-inputs/og-border-wait', github.workspace) || '' }}
     steps:
+      - name: CPU model of this runner
+        run: |
+          echo "[runner-cpu] $(lscpu | sed -n 's/^Model name: *//p' | head -1) x$(nproc) $(uname -m)"
+          free -m; df -h /
       # Copied minimally from deploy.yml's build-locale job, whose source of
       # truth is the production cleanup step in this same repository.
       # Lockstep con deploy.yml build-locale: rimozione in background,
@@ -570,7 +574,7 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: node_modules
-          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+          key: node-modules-${{ runner.os }}${{ runner.arch == 'ARM64' && '-arm64' || '' }}-node22-${{ hashFiles('package-lock.json') }}
 
       - name: Install dependencies
         if: steps.node-modules-cache.outputs.cache-hit != 'true'
