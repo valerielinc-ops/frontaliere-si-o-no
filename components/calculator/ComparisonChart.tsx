@@ -7,6 +7,7 @@ import ChartWrapper from '@/components/shared/ChartWrapper';
 import { SimulationResult, TaxResult, SimulationInputs } from '../../types';
 import { BarChart3, PieChart as PieIcon, TrendingUp, Wallet, Percent, ArrowUpRight, Info, LineChart as LineIcon, Layers } from 'lucide-react';
 import { calculateSimulation } from '../../services/calculationService';
+import { withOtherParentDefault } from '../../services/calculatorHousehold';
 import { Analytics } from '../../services/analytics';
 import { useTranslation } from '../../services/i18n';
 import { SegmentControl } from '../shared/SegmentControl';
@@ -156,16 +157,16 @@ const ComparisonChartBase: React.FC<Props> = ({ result, inputs, isDarkMode, isFo
  const data = [];
  for (let income = 50000; income <= 300000; income += 10000) {
  // 1. CH Resident
- const simCH = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear, annualIncomeCHF: income });
+ const simCH = calculateSimulation({ ...withOtherParentDefault(inputs), ticinoWithholdingTaxYear, annualIncomeCHF: income });
  
  // 2. New Frontier < 20km
- const simNewLess20 = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear, annualIncomeCHF: income, frontierWorkerType: 'NEW', distanceZone: 'WITHIN_20KM' });
+ const simNewLess20 = calculateSimulation({ ...withOtherParentDefault(inputs), ticinoWithholdingTaxYear, annualIncomeCHF: income, frontierWorkerType: 'NEW', distanceZone: 'WITHIN_20KM' });
  
  // 3. New Frontier > 20km
- const simNewMore20 = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear, annualIncomeCHF: income, frontierWorkerType: 'NEW', distanceZone: 'OVER_20KM' });
+ const simNewMore20 = calculateSimulation({ ...withOtherParentDefault(inputs), ticinoWithholdingTaxYear, annualIncomeCHF: income, frontierWorkerType: 'NEW', distanceZone: 'OVER_20KM' });
 
  // 4. Old Frontier < 20km (Reference): oltre 20 km coincide con la serie 3
- const simOld = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear, annualIncomeCHF: income, frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM' });
+ const simOld = calculateSimulation({ ...withOtherParentDefault(inputs), ticinoWithholdingTaxYear, annualIncomeCHF: income, frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM' });
 
  // Calculate Taxes (Total Deductions: Social + Tax + Health for CH; Social + Tax for IT)
  // Note:"Tasse" in this context usually means the burden.

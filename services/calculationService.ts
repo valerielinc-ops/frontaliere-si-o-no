@@ -5,6 +5,7 @@ import { NASPI_AMOUNTS_BY_YEAR } from './naspiParameters';
 import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from './pensionParameters';
 import { hasTicinoTariffCode, TI_TARIFF_MAX_CHILDREN, TI_WITHHOLDING_TARIFF_YEAR, ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from './withholdingTariffTi';
 export { defaultTicinoCalculatorTaxYear } from './ticinoTariffYear';
+import { effectiveOtherParentWork } from './calculatorHousehold';
 
 // --- Imposta alla fonte svizzera: tariffe ufficiali AFC (Ticino) ---
 // Le aliquote NON si calcolano piu' da punti interpolati: stanno nella tariffa
@@ -200,6 +201,41 @@ const calculateTicinoWealthTax = (netWealth: number): number => {
  return Math.round(tax);
 };
 
+/**
+ * Assegni familiari di chi fa il frontaliere quando l'altro genitore lavora in
+ * Italia, dove vivono i figli: due diritti a titolo di un'attivita' lucrativa,
+ * quindi paga per primo lo Stato di residenza dei figli e la Svizzera solo
+ * l'eventuale integrazione differenziale. Reg. (CE) n. 883/2004 art. 68 par. 1
+ * lett. b) i) e par. 2, applicato alla Svizzera dall'ALC (allegato II); UFAS,
+ * Guida all'applicazione dell'ALC per le prestazioni familiari, par. 7.1:
+ * https://sozialversicherungen.admin.ch/it/d/6450
+ * L'integrazione dipende dall'importo italiano, che il sito non conosce: non si
+ * somma. Vale solo se il chiamante dice dove lavora l'altro genitore.
+ */
+function familyAllowanceIsDifferential(inputs: SimulationInputs): boolean {
+ return inputs.otherParentWork !== undefined && effectiveOtherParentWork(inputs) === 'IT';
+}
+
+/** Base della ritenuta del frontaliere: lordo, piu' gli assegni se spettano per intero. */
+function frontierSourceBaseCHF(inputs: SimulationInputs): number {
+ return familyAllowanceIsDifferential(inputs)
+  ? inputs.annualIncomeCHF
+  : ticinoSourceTaxableIncomeCHF(inputs.annualIncomeCHF, inputs.children);
+}
+
+/**
+ * Ritenuta del frontaliere con le tariffe di `year`. Entro 20 km il nuovo ha
+ * R/S/T/U; il vecchio A/B/C/H; oltre 20 km A/B/C/H nel 2026 e W/X/Y/Z dal 2027.
+ */
+function frontierWithholding(inputs: SimulationInputs, year: TicinoWithholdingTaxYear) {
+ const outsideAgreement = inputs.distanceZone === 'OVER_20KM';
+ const base = frontierSourceBaseCHF(inputs);
+ const tariff = getTicinoTaxRate(base, inputs.maritalStatus, inputs.children, inputs.spouseWorks, inputs.frontierWorkerType === 'NEW' && !outsideAgreement, year, outsideAgreement);
+ return { code: tariff.code, amountCHF: base * tariff.rate };
+}
+
+const ALLOWANCE_PENDING_NOTE = 'calc.notes.familyAllowanceDifferential';
+
 type SimulationTaxInputs = SimulationInputs & {
  /** Anno della sola tariffa alla fonte ticinese. Se omesso, usa il 2026. */
  ticinoWithholdingTaxYear?: TicinoWithholdingTaxYear;
@@ -219,7 +255,7 @@ export function calculateTransitionalFrontierNet(
  if (!Number.isFinite(inputs.annualIncomeCHF) || inputs.annualIncomeCHF <= 0 ||
      !Number.isFinite(inputs.customExchangeRate) || inputs.customExchangeRate <= 0 ||
      !Number.isInteger(inputs.children) || inputs.children < 0 || inputs.children > TI_TARIFF_MAX_CHILDREN) return;
- const modeledTaxableCHF = ticinoSourceTaxableIncomeCHF(inputs.annualIncomeCHF, inputs.children);
+ const modeledTaxableCHF = frontierSourceBaseCHF(inputs);
  // Il pannello accetta un imponibile mensile con due decimali, annualizzato su 12 mesi.
  if (annualTaxableIncomeCHF === undefined ||
      Math.round((modeledTaxableCHF / 12) * 100) !== Math.round((annualTaxableIncomeCHF / 12) * 100) ||
@@ -283,17 +319,24 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  // art. 3). Vecchio frontaliere entro 20 km: A/B/C/H al 100%. Oltre 20 km il comune
  // e' fuori dall'Accordo, per vecchi e nuovi: A/B/C/H nel 2026, W/X/Y/Z dal 2027.
  const outsideAgreement = distanceZone === 'OVER_20KM';
- const newFrontierWithin20km = frontierWorkerType === 'NEW' && !outsideAgreement;
- const withheldTariff = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, newFrontierWithin20km, ticinoWithholdingTaxYear, outsideAgreement);
- const taxWithheldInCH_CHF = transitionalWithholdingCHF ?? sourceTaxableIncomeCHF * withheldTariff.rate;
+ const withheldTariff = frontierWithholding(inputs, ticinoWithholdingTaxYear);
+ const taxWithheldInCH_CHF = transitionalWithholdingCHF ?? withheldTariff.amountCHF;
+ const sourceTaxByYearCHF = { 2026: frontierWithholding(inputs, 2026).amountCHF, 2027: frontierWithholding(inputs, 2027).amountCHF };
+ const allowancePending = familyAllowanceIsDifferential(inputs);
+ const frontierAllowanceCHF = frontierSourceBaseCHF(inputs) - annualIncomeCHF;
+ const frontierGrossCHF = annualIncomeCHF + frontierAllowanceCHF;
  const expensesTotalIT = calcExpensesTotal(expensesIT);
  const expensesTotalIT_CHF = expensesTotalIT / EXCHANGE_RATE; // Convert EUR to CHF
 
  const grossIncomeEUR = annualIncomeCHF * EXCHANGE_RATE;
- const allowanceEUR = annualFamilyAllowanceCHF * EXCHANGE_RATE;
+ const allowanceEUR = frontierAllowanceCHF * EXCHANGE_RATE;
  const socialEUR = totalSocialDeductions * EXCHANGE_RATE;
  let paidSourceTaxEUR = taxWithheldInCH_CHF * EXCHANGE_RATE;
  
+ const allowanceRow = (description: string): TaxBreakdownItem => allowancePending
+ ? { label: 'calc.familyAllowanceDifferential', amount: 0, amountEUR: 0, percentage: 0, description: ALLOWANCE_PENDING_NOTE, pending: true }
+ : { label: 'calc.familyAllowanceCH', amount: frontierAllowanceCHF, amountEUR: allowanceEUR, percentage: (frontierAllowanceCHF/frontierGrossCHF)*100, description };
+
  let finalItTaxEUR = 0;
  let notesIT: string[] = [];
  let itBreakdown: TaxBreakdownItem[] = [];
@@ -316,7 +359,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  let ssnHealthTaxEUR = 0;
  let ssnHealthTaxCHF = 0;
  // DM 14 November 2025, art. 1: salary net of payroll deductions, not disposable income.
- const netBeforeSsnEUR = (grossTotalCH - totalSocialDeductions - taxWithheldInCH_CHF) * EXCHANGE_RATE;
+ const netBeforeSsnEUR = (frontierGrossCHF - totalSocialDeductions - taxWithheldInCH_CHF) * EXCHANGE_RATE;
  
  if (enableOldFrontierHealthTax) {
  // SSN Tax: configurable % of net income, min 30€/month (360€/year), max 200€/month (2400€/year)
@@ -326,10 +369,10 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  }
  
  itBreakdown = [
- { label: 'calc.grossIncome', amount: annualIncomeCHF, amountEUR: grossIncomeEUR, percentage: (annualIncomeCHF/grossTotalCH)*100, description: 'calc.grossIncomeDesc' },
- { label: 'calc.familyAllowanceCH', amount: annualFamilyAllowanceCHF, amountEUR: allowanceEUR, percentage: (annualFamilyAllowanceCHF/grossTotalCH)*100, description: 'calc.familyAllowanceCHDesc' },
- { label: 'calc.socialContributionsCH', amount: -totalSocialDeductions, amountEUR: -socialEUR, percentage: (totalSocialDeductions/grossTotalCH)*100, description: 'calc.socialContributionsCHDesc' },
- { label: 'calc.sourceChFull', amount: -taxWithheldInCH_CHF, amountEUR: -paidSourceTaxEUR, percentage: (taxWithheldInCH_CHF/grossTotalCH)*100, description: 'calc.sourceChFullDesc' },
+ { label: 'calc.grossIncome', amount: annualIncomeCHF, amountEUR: grossIncomeEUR, percentage: (annualIncomeCHF/frontierGrossCHF)*100, description: 'calc.grossIncomeDesc' },
+ allowanceRow('calc.familyAllowanceCHDesc'),
+ { label: 'calc.socialContributionsCH', amount: -totalSocialDeductions, amountEUR: -socialEUR, percentage: (totalSocialDeductions/frontierGrossCHF)*100, description: 'calc.socialContributionsCHDesc' },
+ { label: 'calc.sourceChFull', amount: -taxWithheldInCH_CHF, amountEUR: -paidSourceTaxEUR, percentage: (taxWithheldInCH_CHF/frontierGrossCHF)*100, description: 'calc.sourceChFullDesc' },
  ];
  
  // Add SSN Tax line if enabled
@@ -338,7 +381,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  label: 'calc.ssnHealthTax', 
  amount: -ssnHealthTaxCHF, 
  amountEUR: -ssnHealthTaxEUR, 
- percentage: (ssnHealthTaxCHF/grossTotalCH)*100, 
+ percentage: (ssnHealthTaxCHF/frontierGrossCHF)*100, 
  description: `calc.ssnHealthTaxDesc|${Math.round(ssnHealthTaxEUR/12)}` 
  });
  }
@@ -347,29 +390,31 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  label: 'calc.personalExpensesIT', 
  amount: -expensesTotalIT_CHF, 
  amountEUR: -expensesTotalIT, 
- percentage: (expensesTotalIT_CHF/grossTotalCH)*100, 
+ percentage: (expensesTotalIT_CHF/frontierGrossCHF)*100, 
  description: 'calc.personalExpensesITDesc' 
  });
  
+ if (allowancePending) notesIT.push(ALLOWANCE_PENDING_NOTE);
+
  // Update totalTaxIT_CHF to include SSN if enabled
  const totalTaxIT_CHF_OLD = taxWithheldInCH_CHF + ssnHealthTaxCHF;
- const netAnnualIT_CHF_OLD = grossTotalCH - totalSocialDeductions - totalTaxIT_CHF_OLD - expensesTotalIT_CHF;
+ const netAnnualIT_CHF_OLD = frontierGrossCHF - totalSocialDeductions - totalTaxIT_CHF_OLD - expensesTotalIT_CHF;
  
  itBreakdown.push({
  label: 'calc.netAnnualIncome',
  amount: netAnnualIT_CHF_OLD,
  amountEUR: netAnnualIT_CHF_OLD * EXCHANGE_RATE,
- percentage: (netAnnualIT_CHF_OLD/grossTotalCH)*100,
+ percentage: (netAnnualIT_CHF_OLD/frontierGrossCHF)*100,
  description: notesIT.join("||")
  });
 
- const netSwissSalaryAnnual_OLD = grossTotalCH - totalSocialDeductions - taxWithheldInCH_CHF;
+ const netSwissSalaryAnnual_OLD = frontierGrossCHF - totalSocialDeductions - taxWithheldInCH_CHF;
  
  return {
  chResident: chResidentResult,
  itResident: { 
  grossIncome: annualIncomeCHF, 
- familyAllowance: annualFamilyAllowanceCHF, 
+ familyAllowance: frontierAllowanceCHF, 
  socialContributions: totalSocialDeductions, 
  taxableIncome: annualIncomeCHF, 
  taxes: totalTaxIT_CHF_OLD, 
@@ -380,13 +425,14 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  swissNetIncomeMonthlyCHF: netSwissSalaryAnnual_OLD / monthsBasis,
  currency: 'CHF', 
  breakdown: itBreakdown, 
- details: { regime: "calc.regime.oldFrontier", effectiveRate: (totalTaxIT_CHF_OLD / grossTotalCH) * 100, source: "calc.notes.fiscalAgreement", franchigiaEUR: 0, notes: notesIT } 
+ details: { regime: "calc.regime.oldFrontier", effectiveRate: (totalTaxIT_CHF_OLD / frontierGrossCHF) * 100, source: "calc.notes.fiscalAgreement", franchigiaEUR: 0, notes: notesIT } 
  },
  savingsCHF: netAnnualIT_CHF_OLD - netIncomeAnnualCH,
  savingsEUR: (netAnnualIT_CHF_OLD - netIncomeAnnualCH) * EXCHANGE_RATE,
  exchangeRate: EXCHANGE_RATE,
  monthsBasis: monthsBasis,
- ticinoWithholdingTaxYear
+ ticinoWithholdingTaxYear,
+ sourceTaxByYearCHF
  };
  } else {
  franchigiaUsed = FRANCHIGIA_NUOVI_FRONTALIERI;
@@ -414,7 +460,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  const finalItTaxCHF = finalItTaxEUR / EXCHANGE_RATE;
 
  irpefDetails = { taxableBaseEUR: italianTaxableBaseEUR, grossTaxEUR: irpefGross, deductionsEUR: itDeductions, workDeductionEUR: progressiveWorkDeduction, addizionaliEUR: italianTax.addizionaleDueEUR, creditSwissTaxEUR: usableTaxCredit, finalNetTaxEUR: finalItTaxEUR };
- notesIT = [concurrentRegime, "calc.notes.concurrentTax", "calc.notes.franchiseApplied"];
+ notesIT = [concurrentRegime, "calc.notes.concurrentTax", "calc.notes.franchiseApplied", ...(allowancePending ? [ALLOWANCE_PENDING_NOTE] : [])];
 
  // Build IRPEF sub-items for expandable breakdown
  const irpefSubItems = [
@@ -427,25 +473,25 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  ];
 
  itBreakdown = [
- { label: 'calc.grossIncome', amount: annualIncomeCHF, amountEUR: grossIncomeEUR, percentage: (annualIncomeCHF/grossTotalCH)*100, description: 'calc.grossIncomeDesc' },
- { label: 'calc.familyAllowanceCH', amount: annualFamilyAllowanceCHF, amountEUR: allowanceEUR, percentage: (annualFamilyAllowanceCHF/grossTotalCH)*100, description: 'calc.familyAllowanceCHDesc2' },
- { label: 'calc.socialContributionsCH', amount: -totalSocialDeductions, amountEUR: -socialEUR, percentage: (totalSocialDeductions/grossTotalCH)*100, description: 'calc.socialContributionsCHDeductibleDesc' },
- { label: `calc.sourceCHPartial|${withheldTariff.code}`, amount: -taxWithheldInCH_CHF, amountEUR: -paidSourceTaxEUR, percentage: (taxWithheldInCH_CHF/grossTotalCH)*100, description: 'calc.sourceCHPartialDesc' },
- { label: 'calc.irpefBalance', amount: -finalItTaxCHF, amountEUR: -finalItTaxEUR, percentage: (finalItTaxCHF/grossTotalCH)*100, description: 'calc.irpefBalanceDesc', subItems: irpefSubItems },
- { label: 'calc.personalExpensesIT', amount: -expensesTotalIT_CHF, amountEUR: -expensesTotalIT, percentage: (expensesTotalIT_CHF/grossTotalCH)*100, description: 'calc.personalExpensesITDesc' },
+ { label: 'calc.grossIncome', amount: annualIncomeCHF, amountEUR: grossIncomeEUR, percentage: (annualIncomeCHF/frontierGrossCHF)*100, description: 'calc.grossIncomeDesc' },
+ allowanceRow('calc.familyAllowanceCHDesc2'),
+ { label: 'calc.socialContributionsCH', amount: -totalSocialDeductions, amountEUR: -socialEUR, percentage: (totalSocialDeductions/frontierGrossCHF)*100, description: 'calc.socialContributionsCHDeductibleDesc' },
+ { label: `calc.sourceCHPartial|${withheldTariff.code}`, amount: -taxWithheldInCH_CHF, amountEUR: -paidSourceTaxEUR, percentage: (taxWithheldInCH_CHF/frontierGrossCHF)*100, description: 'calc.sourceCHPartialDesc' },
+ { label: 'calc.irpefBalance', amount: -finalItTaxCHF, amountEUR: -finalItTaxEUR, percentage: (finalItTaxCHF/frontierGrossCHF)*100, description: 'calc.irpefBalanceDesc', subItems: irpefSubItems },
+ { label: 'calc.personalExpensesIT', amount: -expensesTotalIT_CHF, amountEUR: -expensesTotalIT, percentage: (expensesTotalIT_CHF/frontierGrossCHF)*100, description: 'calc.personalExpensesITDesc' },
  ];
  }
 
  const totalTaxIT_CHF = taxWithheldInCH_CHF + (finalItTaxEUR / EXCHANGE_RATE);
- const netAnnualIT_CHF = grossTotalCH - totalSocialDeductions - totalTaxIT_CHF - expensesTotalIT_CHF;
- const netSwissSalaryAnnual = grossTotalCH - totalSocialDeductions - taxWithheldInCH_CHF;
+ const netAnnualIT_CHF = frontierGrossCHF - totalSocialDeductions - totalTaxIT_CHF - expensesTotalIT_CHF;
+ const netSwissSalaryAnnual = frontierGrossCHF - totalSocialDeductions - taxWithheldInCH_CHF;
  
  // Add Net Income Row
  itBreakdown.push({
  label: 'calc.netAnnualIncome',
  amount: netAnnualIT_CHF,
  amountEUR: netAnnualIT_CHF * EXCHANGE_RATE,
- percentage: (netAnnualIT_CHF/grossTotalCH)*100,
+ percentage: (netAnnualIT_CHF/frontierGrossCHF)*100,
  description: notesIT.join("||")
  });
 
@@ -453,7 +499,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  chResident: chResidentResult,
  itResident: {
  grossIncome: annualIncomeCHF,
- familyAllowance: annualFamilyAllowanceCHF,
+ familyAllowance: frontierAllowanceCHF,
  socialContributions: totalSocialDeductions,
  taxableIncome: annualIncomeCHF,
  taxes: totalTaxIT_CHF, 
@@ -464,13 +510,14 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  swissNetIncomeMonthlyCHF: netSwissSalaryAnnual / monthsBasis,
  currency: 'CHF', 
  breakdown: itBreakdown, 
- details: { regime: concurrentRegime, effectiveRate: (totalTaxIT_CHF / grossTotalCH) * 100, source: "calc.notes.fiscalAgreement", franchigiaEUR: franchigiaUsed, notes: notesIT, irpefDetails: irpefDetails } 
+ details: { regime: concurrentRegime, effectiveRate: (totalTaxIT_CHF / frontierGrossCHF) * 100, source: "calc.notes.fiscalAgreement", franchigiaEUR: franchigiaUsed, notes: notesIT, irpefDetails: irpefDetails } 
  },
  savingsCHF: netAnnualIT_CHF - netIncomeAnnualCH,
  savingsEUR: (netAnnualIT_CHF - netIncomeAnnualCH) * EXCHANGE_RATE,
  exchangeRate: EXCHANGE_RATE,
  monthsBasis: monthsBasis,
- ticinoWithholdingTaxYear
+ ticinoWithholdingTaxYear,
+ sourceTaxByYearCHF
  };
 }
 
@@ -973,6 +1020,8 @@ export interface SeasonalScenarioInput {
   maritalStatus: 'SINGLE' | 'MARRIED' | 'DIVORCED' | 'WIDOWED';
   spouseWorks: boolean;
   children: number;
+  /** Come `SimulationInputs.otherParentWork`: 'IT' lascia fuori l'assegno svizzero. */
+  otherParentWork?: 'NONE' | 'IT' | 'CH';
   /** Eta' dei figli (una per figlio); se assente i figli sono minorenni: nessuna detrazione IRPEF per figli. */
   childrenAges?: number[];
   /** Reddito annuo del coniuge (EUR) per la detrazione art. 12 c. 2 TUIR; se assente e `spouseWorks` e' false si assume 0. */
@@ -1053,7 +1102,9 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
   // Family allowance is paid per month actually employed — prorated here (unlike
   // calculateSimulation's always-full-year convention) since this function explicitly
   // models a partial working year.
-  const familyAllowanceCHF = children * SWISS_CHILD_ALLOWANCE_ANNUAL * (monthsWorked / 12);
+  const allowancePending = input.otherParentWork !== undefined
+    && effectiveOtherParentWork({ maritalStatus, children, spouseWorks, familyMembers: 1, otherParentWork: input.otherParentWork }) === 'IT';
+  const familyAllowanceCHF = allowancePending ? 0 : children * SWISS_CHILD_ALLOWANCE_ANNUAL * (monthsWorked / 12);
 
   const avsAmount = grossWorkedCHF * avsRate;
   const acAmount = Math.min(grossWorkedCHF, AC_SALARY_CAP_CHF) * acRate;
@@ -1068,7 +1119,7 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
   // l'aliquota si applica a quanto percepito nei mesi lavorati, assegni compresi
   // (soggetti all'imposta alla fonte). Entro 20 km vale la tariffa R/S/T/U,
   // gia' all'80% dell'ordinaria (Accordo 2020 art. 3): nessun fattore ulteriore.
-  const annualizedSourceBaseCHF = ticinoSourceTaxableIncomeCHF(annualizedGrossCHF, children);
+  const annualizedSourceBaseCHF = allowancePending ? annualizedGrossCHF : ticinoSourceTaxableIncomeCHF(annualizedGrossCHF, children);
   const { rate: effectiveTaxRateCH } = getTicinoTaxRate(annualizedSourceBaseCHF, maritalStatus, children, spouseWorks, distanceZone === 'WITHIN_20KM', ticinoWithholdingTaxYear, distanceZone === 'OVER_20KM');
   const swissSourceTaxCHF = (grossWorkedCHF + familyAllowanceCHF) * effectiveTaxRateCH;
   const netSwissSalaryCHF = grossWorkedCHF + familyAllowanceCHF - swissSocialContributionsCHF - swissSourceTaxCHF;
