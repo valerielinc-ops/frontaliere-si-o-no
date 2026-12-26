@@ -13,6 +13,7 @@ import { publishedSlugsForIds } from '@/services/runtimeArticleResolution';
 import { fetchArticleOverlay } from '@/services/articlesOverlay';
 import { onOpenSiteSearch } from './siteSearchBus';
 import { rankSearchEntries, type SearchKind } from './siteSearchRanking';
+import { normalizeSearchText } from '@/services/searchText';
 import type { SearchPlace } from './siteSearchPlaces';
 
 interface SearchResult {
@@ -1302,17 +1303,17 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  // Fuzzy suggestions for the"no results" guided state
  const noResultsSuggestions = useMemo(() => {
  if (searchResults.length > 0 || !query.trim()) return [];
- const q = query.toLowerCase().trim();
+ const q = normalizeSearchText(query);
  const qStart = q.slice(0, Math.max(3, Math.ceil(q.length * 0.6)));
  return fullSearchIndex
  .map(item => {
  let score = 0;
  for (const kw of item.keywords) {
- const kwLower = kw.toLowerCase();
+ const kwLower = normalizeSearchText(kw);
  if (kwLower.includes(qStart)) score += 3;
  else if (qStart.includes(kwLower.slice(0, 3))) score += 1;
  }
- if (item.title.toLowerCase().includes(qStart)) score += 5;
+ if (normalizeSearchText(item.title).includes(qStart)) score += 5;
  return { ...item, score };
  })
  .filter(r => r.score > 0)

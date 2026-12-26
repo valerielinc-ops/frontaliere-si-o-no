@@ -7,6 +7,8 @@
  * come before news.
  */
 
+import { normalizeSearchText } from '@/services/searchText';
+
 export type SearchKind = 'tool' | 'guide' | 'place' | 'glossary' | 'article';
 
 export interface RankableEntry {
@@ -44,17 +46,6 @@ const SYNONYM_GROUPS: readonly string[][] = [
   ['dichiarazione dei redditi', 'tax return', 'steuererklarung', 'declaration d impots'],
   ['tredicesima', '13th salary', '13 monatslohn', '13e salaire'],
 ];
-
-/** Lower case, no accents, apostrophes and punctuation as spaces. */
-export function normalizeSearchText(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replace(/ß/g, 'ss')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
 
 function stem(word: string): string {
   if (word.length <= 3 || /^\d+$/.test(word)) return word;
