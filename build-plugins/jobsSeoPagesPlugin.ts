@@ -16193,6 +16193,11 @@ ${staticAnalyticsHtml}
  if (expiredArchivePlanFile && !expiredLedger && incrementalManifests && jobsSeoSample === null) {
   if (expiredJobEdgeRequestedSections.length > 0) {
    console.warn('::warning::[expired-archive] every page is rendered: the edge dataset needs their records');
+  } else if (process.env.POST_WALK_INCREMENTAL === '1') {
+   // Read here: its module would bring the reuse storage into the fingerprint of the renderer.
+   // It rebuilds its inventory from the manifest of the build before, which has
+   // no entry for a page left to its published copy.
+   console.warn('::warning::[expired-archive] every page is rendered: POST_WALK_INCREMENTAL=1 needs them in dist');
   } else if (skippedExpiredFiles.length > 0) {
    console.warn('::warning::[expired-archive] every page is rendered: part of the archive could not be read');
   } else {
