@@ -111,6 +111,9 @@ export function useSimulationState(
  const initialCalcDone = useRef(false);
  const initialCalcInFlight = useRef(false);
  const calculationRequested = useRef(false);
+ // Retry of the effect run now on screen: a calculation still in flight can fail
+ // after the visitor has left the calculator and come back.
+ const retryInitialCalcRef = useRef<() => void>(() => {});
  // True once a render had no use for the result: the initial calculation is
  // then run on the way into a screen that shows it, not at first load.
  const openedWithoutResult = useRef(false);
@@ -258,6 +261,7 @@ export function useSimulationState(
    runInitialCalc();
   }, INITIAL_CALCULATION_RETRY_DELAY_MS);
  };
+ retryInitialCalcRef.current = scheduleRetry;
 
  const runInitialCalc = () => {
  if (cancelled || initialCalcDone.current || initialCalcInFlight.current) return;
@@ -278,7 +282,7 @@ export function useSimulationState(
   })
   .catch((e) => {
    reportCaughtError(e, 'simulation.initialCalc');
-   scheduleRetry();
+   retryInitialCalcRef.current();
   })
   .finally(() => {
    initialCalcInFlight.current = false;

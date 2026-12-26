@@ -279,6 +279,28 @@ describe('useSimulationState', () => {
       expect(Analytics.trackCalculation).not.toHaveBeenCalled();
     });
 
+    it('retries a calculation that fails after the visitor left and came back', async () => {
+      vi.useFakeTimers();
+      let idle = () => {};
+      vi.stubGlobal('requestIdleCallback', vi.fn((callback: () => void) => { idle = callback; return 1; }));
+      vi.stubGlobal('cancelIdleCallback', vi.fn());
+      mockCalculateSimulation.mockImplementationOnce(() => {
+        throw new Error('transient calculation failure');
+      });
+      const { result, rerender } = renderOn('calculator');
+
+      // Away and back before the first calculation has settled.
+      act(() => idle());
+      rerender({ activeTab: 'job-board' });
+      rerender({ activeTab: 'calculator' });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2000);
+      });
+
+      expect(result.current.result).toBeTruthy();
+      expect(mockCalculateSimulation).toHaveBeenCalledTimes(2);
+    });
+
     it('keeps changed inputs for the calculator without calculating them', async () => {
       const { result, rerender } = renderOn('job-board');
 

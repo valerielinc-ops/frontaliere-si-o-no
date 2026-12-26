@@ -172,19 +172,24 @@ describe('App smoke test', () => {
     render(<App />);
 
     // Navigate to each tab — none should cause infinite re-renders
-    // Use getAllByText since nav items appear in both desktop and mobile nav
-    const tabs = ['Lavoro', 'nav.confronti', 'nav.fisco', 'nav.guida', 'nav.vita', 'nav.stats'];
-    for (const tabText of tabs) {
-      const btns = screen.getAllByText(tabText);
-      await user.click(btns[0]);
-    }
+    // Use getAllByText since nav items appear in both desktop and mobile nav.
+    // Each click is painted and checked, or the section would never open.
+    const open = async (label: string, tab: string) => {
+      vi.mocked(pushRoute).mockClear();
+      await user.click(screen.getAllByText(label)[0]);
+      paintTap();
+      expect(pushRoute).toHaveBeenCalledWith(expect.objectContaining({ activeTab: tab }));
+    };
+    await open('Lavoro', 'job-board');
+    await open('nav.confronti', 'confronti');
+    await open('nav.fisco', 'fisco');
+    await open('nav.guida', 'guida');
+    await open('nav.vita', 'vita');
+    await open('nav.stats', 'stats');
     // footer.improveTitle link appears in footer (simplified footer uses title as link text)
-    const improveLinks = screen.getAllByText('footer.improveTitle');
-    await user.click(improveLinks[0]);
-
+    await open('footer.improveTitle', 'feedback');
     // Back to calculator
-    const calcBtns = screen.getAllByText('nav.simulator');
-    await user.click(calcBtns[0]);
+    await open('nav.simulator', 'calculator');
 
     // No React errors during navigation
     const reactErrors = consoleErrorSpy.mock.calls.filter(
