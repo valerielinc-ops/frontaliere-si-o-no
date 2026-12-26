@@ -16,7 +16,8 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { fetchHtml, slugify, stripHtml } from './crawler-template.mjs';
 import { assertFeedBodyLooksLikeXml } from './feed-endpoint-guard.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
-import { assertRssChannelItems } from './assert-json-list-shape.mjs';
+import { assertRssChannelItems, isNoVacancyPlaceholderItem } from './assert-json-list-shape.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -225,6 +226,16 @@ export function parseCareersRss(xml = '') {
     }
   });
 
+  const channel = parsed.rss.channel;
+  const placeholder = channel?.item;
+  if (
+    String(channel?.link ?? '').trim() === 'https://careers.orior.ch/go/Le-Patron/4574301/'
+    && isNoVacancyPlaceholderItem(placeholder)
+    && String(placeholder.link ?? '').trim() === 'https://careers.orior.ch'
+  ) {
+    return markAuthoritativeEmptySnapshot([], 'Le Patron RSS returned its explicit zero-vacancy item');
+  }
+
   const items = assertRssChannelItems(parsed, { source: CAREERS_KEY });
   let ignoredItems = 0;
   let malformedItems = 0;
@@ -306,9 +317,9 @@ export async function fetchAllCareersJobs() {
   const listings = await fetchJobListings();
   const rssItemStats = listings?.[RSS_ITEM_STATS];
   if (rssItemStats) assertDropRatioWithinLimit(rssItemStats.total, rssItemStats.dropped);
-  if (!listings || listings.length === 0) {
-    console.warn('⚠️ The valid Le Patron RSS channel currently has no job items.');
-    return [];
+  if (listings.length === 0) {
+    console.log('The valid Le Patron RSS channel currently has no job items.');
+    return listings;
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
