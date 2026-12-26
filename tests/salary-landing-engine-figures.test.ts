@@ -11,6 +11,17 @@ import { calculateSimulation } from '@/services/calculationService';
 // Cifre attese scritte per la tariffa 2026: la build dei test resta su quell'anno.
 vi.mock('@/build-plugins/shared/buildTariffYear', () => ({ BUILD_TARIFF_YEAR: 2026 }));
 
+// Le FAQ riportano questo cambio. Anche le cifre generate (come il bonus)
+// usano lo stesso scenario in questo test, tramite i default del rendering.
+const { exchangeRate } = vi.hoisted(() => ({ exchangeRate: 1.08 }));
+vi.mock('@/constants', async (importOriginal) => {
+  const constants = await importOriginal<typeof import('@/constants')>();
+  return {
+    ...constants,
+    DEFAULT_INPUTS: { ...constants.DEFAULT_INPUTS, customExchangeRate: exchangeRate },
+  };
+});
+
 const page = (canonicalPath: string) =>
   buildSalaryLandingBody({ canonicalPath, h1Text: 'H1', seoDesc: '', editorialHtml: '', navHtml: '' });
 
@@ -81,16 +92,28 @@ describe('FAQ con un netto scritto: le cifre sono quelle del calcolatore', () =>
   };
   const SEPARATORS = { en: ',', de: '.', fr: ' ' } as const;
   const LOCALES = ['en', 'de', 'fr'] as const;
+  const expectPublishedRate = (question: string) => {
+    const rate = exchangeRate.toFixed(2);
+    expect(answerIt(question)).toContain(`1 CHF = ${rate.replace('.', ',')} €`);
+    for (const locale of LOCALES) {
+      expect(answerIn(question, locale)).toContain(`1 CHF = ${locale === 'en' ? rate : rate.replace('.', ',')} €`);
+    }
+  };
 
   it('guadagno medio: netto a 60.000 e 80.000 lordi', () => {
     const question = 'Quanto guadagna in media un frontaliere in Ticino?';
-    const figures = [60000, 80000].map((ral) => round100(profile(ral).itResident.netIncomeAnnual));
+    expectPublishedRate(question);
+    const figures = [60000, 80000].flatMap((ral) => {
+      const annual = profile(ral).itResident.netIncomeAnnual;
+      return [round100(annual), round100(annual / 12)];
+    });
     for (const value of figures) expect(answerIt(question)).toContain(chf(value, '.'));
     for (const locale of LOCALES) for (const value of figures) expect(answerIn(question, locale)).toContain(chf(value, SEPARATORS[locale]));
   });
 
   it('frontaliere o residente: differenza di netto a 40.000, 60.000 e 80.000', () => {
     const question = 'Quanto si risparmia vivendo in Italia e lavorando in Svizzera?';
+    expectPublishedRate(question);
     const gaps = [40000, 60000, 80000].map((ral) => {
       const result = profile(ral);
       return result.itResident.netIncomeAnnual - result.chResident.netIncomeAnnual;
@@ -105,6 +128,7 @@ describe('FAQ con un netto scritto: le cifre sono quelle del calcolatore', () =>
 
   it('confronto Italia–Svizzera: netto mensile a 70.000 nei due regimi', () => {
     const question = 'Come si confronta il netto tra Italia e Svizzera?';
+    expectPublishedRate(question);
     for (const regime of ['NEW', 'OLD'] as const) {
       const value = round100(profile(70000, regime).itResident.netIncomeAnnual / 12);
       expect(answerIt(question)).toContain(chf(value, '.'));
