@@ -56,6 +56,12 @@
       "issue": 22287,
       "reason": "La PR #6798 ha rimosso il duplicato spz. La bacheca jobs.paraplegie.ch e il tenant Prospective 1001777 sono coperti dal crawler paraplegie."
     },
+    "skan": {
+      "retiredAt": "2026-12-15T18:25:36Z",
+      "issue": 22845,
+      "homeGroup": 24,
+      "reason": "La PR #21793 ha rimosso il crawler duplicato e trasferito le offerte e gli indirizzi storici a skan-com, che copre ancora la stessa bacheca ufficiale SKAN."
+    },
     "internezzo-ag": {
       "retiredAt": "2026-11-16T08:49:10Z",
       "issue": 17537,
