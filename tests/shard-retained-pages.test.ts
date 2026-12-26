@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { MANIFEST_VERSION } from '../build-plugins/shared/incrementalManifest.mjs';
 import { findLosses, loadRetainedList, undeclaredLimit } from '../scripts/ci/shard-retained.mjs';
 import { ordinaryLimit } from '../scripts/lib/expired-archive-lane.mjs';
 import {
