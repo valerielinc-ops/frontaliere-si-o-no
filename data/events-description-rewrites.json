@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T06:19:17.301Z",
+  "generatedAt": "2026-12-26T07:22:29.852Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -244211,8 +244211,8 @@
       "id": "guidle:AeVVV1T",
       "sourceDescriptionHash": "e1f885bd82410dea4a80e9ce712151e098c491c1da62a92e6eb2221fc31bdff2",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T04:19:32.780Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T07:18:23.387Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
