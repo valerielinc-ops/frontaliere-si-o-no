@@ -18,6 +18,9 @@ on:
       - 'build-plugins/shared/expiredArchiveReuse.ts'
       - 'build-plugins/sitemapAliasPlugin.ts'
       - 'scripts/backfill-expired-from-history.mjs'
+      - 'scripts/assemble-jobs-dataset.mjs'
+      - 'scripts/assisted-application/**'
+      - 'functions/src/lib/applicationConsent.js'
       - 'scripts/ci/expired-archive-*.mjs'
       - 'scripts/ci/crawler-group-launcher.mjs'
       - 'scripts/ci/corpus-wide-tests.mjs'
@@ -51,6 +54,7 @@ on:
       - 'tests/article-fabrication-guard.test.ts'
       - 'tests/article-hero-image-integrity.test.ts'
       - 'tests/article-news-title-invariant.test.ts'
+      - 'tests/assisted-application-privacy-preflight.test.ts'
       - 'tests/border-wait-og-webcam.test.ts'
       - 'tests/border-wait-pages.test.ts'
       - 'tests/build-plugins/job-board-hub-output.test.ts'
@@ -75,6 +79,7 @@ on:
       - 'tests/public-employer-hub.test.ts'
       - 'tests/r2-calls-bounded.test.ts'
       - 'tests/search-console-compat.test.ts'
+      - 'tests/scripts/shrink-guard-evidence.test.ts'
       - 'tests/section-tree-layout.test.ts'
       - 'tests/seo-completeness.test.ts'
       - 'tests/shard-delta-push.test.ts'
@@ -101,7 +106,7 @@ permissions:
 
 jobs:
   publication-safety:
-    name: Publication and data retention tests
+    name: Publication, data retention, and privacy tests
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -128,6 +133,7 @@ jobs:
             tests/article-fabrication-guard.test.ts \
             tests/article-hero-image-integrity.test.ts \
             tests/article-news-title-invariant.test.ts \
+            tests/assisted-application-privacy-preflight.test.ts \
             tests/backfill-expired-route-preservation.test.ts \
             tests/border-wait-og-webcam.test.ts \
             tests/border-wait-pages.test.ts \
@@ -153,6 +159,7 @@ jobs:
             tests/public-employer-hub.test.ts \
             tests/r2-calls-bounded.test.ts \
             tests/search-console-compat.test.ts \
+            tests/scripts/shrink-guard-evidence.test.ts \
             tests/section-tree-layout.test.ts \
             tests/seo-completeness.test.ts \
             tests/shard-delta-push.test.ts \
@@ -175,16 +182,16 @@ jobs:
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          description="## Publication and data retention Vitest failure
+          description="## Publication and data safety Vitest failure
 
           **Dependency setup:** ${INSTALL_OUTCOME}
           **Test suite:** ${TEST_OUTCOME}
           **Trigger:** ${GITHUB_EVENT_NAME}
           **Run:** ${RUN_URL}
 
-          The daily or source-triggered non-blocking safety suite failed. The run covers archive and shard retention, public page generation, route compatibility, data history, translation state, CDN ordering, and sitemap checks."
+          The daily or source-triggered non-blocking safety suite failed. The run covers archive and shard retention, public page generation, route compatibility, data history, translation state, CDN ordering, sitemap checks, and assisted-application privacy consent."
           args=(
-            --title 'Publication safety Vitest: retention or publish regression'
+            --title 'Publication and data safety Vitest: retention or privacy regression'
             --exact-title
             --description "$description"
             --priority 2
@@ -205,7 +212,7 @@ jobs:
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           node scripts/lib/github-issue-creator.mjs --resolve \
-            --title 'Publication safety Vitest: retention or publish regression' \
+            --title 'Publication and data safety Vitest: retention or privacy regression' \
             --exact-title \
             --workflow "$GITHUB_WORKFLOW" \
             --run-url "$RUN_URL"

@@ -15,6 +15,9 @@ const DOC = YAML.parse(WORKFLOW) as Record<string, any>;
 const SAFETY_STEP = DOC.jobs['publication-safety'].steps.find((step: any) => step.id === 'publication-tests');
 
 const REQUIRED_PUBLICATION_SOURCES = [
+  'scripts/assemble-jobs-dataset.mjs',
+  'scripts/assisted-application/**',
+  'functions/src/lib/applicationConsent.js',
   'scripts/lib/push-section-shard.sh',
   'scripts/ci/shard-*.mjs',
   'scripts/ci/expired-archive-*.mjs',
@@ -32,10 +35,12 @@ const REQUIRED_PUBLICATION_TESTS = [
 ];
 
 const ADDITIONAL_DATA_PUBLICATION_TESTS = [
+  'tests/assisted-application-privacy-preflight.test.ts',
   'tests/crawler-group-generation-finalizer.test.ts',
   'tests/generate-crawler-group-workflows.test.ts',
   'tests/live-data-test-guard.test.ts',
   'tests/r2-calls-bounded.test.ts',
+  'tests/scripts/shrink-guard-evidence.test.ts',
   'tests/volg-crawler.test.ts',
   'tests/weisse-arena-crawler.test.ts',
 ];
@@ -53,10 +58,10 @@ describe('publication-safety-vitest.yml', () => {
     }
   });
 
-  it('runs the publication, public-page, and persisted-data safety tests', () => {
+  it('runs publication, public-page, persisted-data, and portal privacy safety tests', () => {
     const run = String(SAFETY_STEP.run ?? '');
     expect(new Set(VITEST_PUBLICATION_SAFETY_TESTS).size).toBe(VITEST_PUBLICATION_SAFETY_TESTS.length);
-    expect(VITEST_PUBLICATION_SAFETY_TESTS.length).toBeGreaterThanOrEqual(33);
+    expect(VITEST_PUBLICATION_SAFETY_TESTS.length).toBeGreaterThanOrEqual(41);
     for (const file of VITEST_PUBLICATION_SAFETY_TESTS) {
       expect(run).toContain(file);
       expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);
