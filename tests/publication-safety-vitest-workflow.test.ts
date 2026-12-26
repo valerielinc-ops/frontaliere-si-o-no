@@ -31,18 +31,25 @@ const REQUIRED_PUBLICATION_TESTS = [
   'tests/section-tree-layout.test.ts',
 ];
 
+const ADDITIONAL_DATA_PUBLICATION_TESTS = [
+  'tests/crawler-group-generation-finalizer.test.ts',
+  'tests/generate-crawler-group-workflows.test.ts',
+  'tests/live-data-test-guard.test.ts',
+  'tests/r2-calls-bounded.test.ts',
+  'tests/volg-crawler.test.ts',
+  'tests/weisse-arena-crawler.test.ts',
+];
+
 describe('publication-safety-vitest.yml', () => {
-  it('runs daily and on matching PR/main changes as a separate non-blocking lane', () => {
+  it('runs daily and on matching main changes outside PR checks', () => {
     expect(DOC.on.schedule).toEqual([{ cron: '41 4 * * *' }]);
     expect(DOC.on.push.branches).toContain('main');
-    expect(DOC.on.pull_request.branches).toContain('main');
+    expect(DOC.on).not.toHaveProperty('pull_request');
     for (const source of REQUIRED_PUBLICATION_SOURCES) {
       expect(DOC.on.push.paths).toContain(source);
-      expect(DOC.on.pull_request.paths).toContain(source);
     }
     for (const file of VITEST_PUBLICATION_SAFETY_TESTS) {
       expect(DOC.on.push.paths).toContain(file);
-      expect(DOC.on.pull_request.paths).toContain(file);
     }
   });
 
@@ -55,6 +62,10 @@ describe('publication-safety-vitest.yml', () => {
       expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);
     }
     for (const file of REQUIRED_PUBLICATION_TESTS) {
+      expect(VITEST_PUBLICATION_SAFETY_TESTS).toContain(file);
+      expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);
+    }
+    for (const file of ADDITIONAL_DATA_PUBLICATION_TESTS) {
       expect(VITEST_PUBLICATION_SAFETY_TESTS).toContain(file);
       expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);
     }

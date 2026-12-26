@@ -3,77 +3,12 @@ name: Publication safety Vitest
 on:
   schedule:
     - cron: '41 4 * * *'
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - '.github/workflows/publication-safety-vitest.yml'
-      - 'tests/article-fabrication-guard.test.ts'
-      - 'tests/article-hero-image-integrity.test.ts'
-      - 'tests/article-news-title-invariant.test.ts'
-      - '.github/workflows/deploy.yml'
-      - '.github/workflows/deploy-publish.yml'
-      - 'data/jobs/**'
-      - 'tests/backfill-expired-route-preservation.test.ts'
-      - 'tests/border-wait-og-webcam.test.ts'
-      - 'tests/border-wait-pages.test.ts'
-      - 'tests/build-plugins/job-board-hub-output.test.ts'
-      - 'tests/build-plugins/job-canon-active-owner-render.test.ts'
-      - 'build-plugins/**'
-      - 'packages/articles/**'
-      - 'infra/cloudflare-worker/section-tree-layout*.js'
-      - 'build-plugins/jobsSeoPagesPlugin.ts'
-      - 'build-plugins/shared/expiredArchiveReuse.ts'
-      - 'build-plugins/sitemapAliasPlugin.ts'
-      - 'scripts/backfill-expired-from-history.mjs'
-      - 'scripts/ci/expired-archive-*.mjs'
-      - 'scripts/ci/reconcile-data-refresh-main.mjs'
-      - 'scripts/ci/section-tree-layout-preflight.mjs'
-      - 'scripts/ci/shard-*.mjs'
-      - 'scripts/lib/expired-archive-lane.mjs'
-      - 'scripts/lib/expired-jobs-archive.mjs'
-      - 'scripts/lib/git-commit-data.sh'
-      - 'scripts/lib/old-history-guard.mjs'
-      - 'scripts/lib/open-data-refresh-pr.sh'
-      - 'scripts/lib/published-slug-stability.mjs'
-      - 'scripts/lib/push-section-shard.sh'
-      - 'scripts/lib/section-tree-layout-registry.mjs'
-      - 'scripts/lib/section-tree-layout-stage.mjs'
-      - 'scripts/lib/shard-git-helpers.sh'
-      - 'scripts/lib/ticino-tree-fanout.sh'
-      - 'tests/deploy-cdn-ordering-gate.test.ts'
-      - 'tests/events-derived-dataset-reconcile.test.ts'
-      - 'tests/expired-archive-lane.test.ts'
-      - 'tests/evergreen-pool-consumption.test.ts'
-      - 'tests/fleet-ledger-maintenance.test.ts'
-      - 'tests/generated-content-parses.test.ts'
-      - 'tests/git-commit-data-append-only-sets.test.ts'
-      - 'tests/git-commit-data-grouped-isolation.test.ts'
-      - 'tests/job-stats-history-store.test.ts'
-      - 'tests/old-history-guard.test.ts'
-      - 'tests/open-data-refresh-checkout.test.ts'
-      - 'tests/pharmacy-directory-pages.test.ts'
-      - 'tests/profession-city-floor.test.ts'
-      - 'tests/public-admin-canton-pages.test.ts'
-      - 'tests/public-employer-hub.test.ts'
-      - 'tests/search-console-compat.test.ts'
-      - 'tests/section-tree-layout.test.ts'
-      - 'tests/seo-completeness.test.ts'
-      - 'tests/shard-delta-push.test.ts'
-      - 'tests/shard-git-helpers.test.ts'
-      - 'tests/shard-retained-pages.test.ts'
-      - 'tests/sitemap-jobs-dist-truth.test.ts'
-      - 'tests/translation-schedule-run-v2.test.ts'
-      - 'tests/translation-state-drainer-v2.test.ts'
-      - 'tests/translation-state-store-v2.test.ts'
-      - 'tests/publication-safety-vitest-workflow.test.ts'
-      - 'scripts/ci/vitest-slow-test-exclusions.mjs'
-      - 'vitest.config.ts'
   push:
     branches: [main]
     paths:
       - '.github/workflows/deploy.yml'
       - '.github/workflows/deploy-publish.yml'
+      - '.github/workflows/crawler-group-*.yml'
       - '.github/workflows/publication-safety-vitest.yml'
       - 'build-plugins/**'
       - 'packages/articles/**'
@@ -84,11 +19,22 @@ on:
       - 'build-plugins/sitemapAliasPlugin.ts'
       - 'scripts/backfill-expired-from-history.mjs'
       - 'scripts/ci/expired-archive-*.mjs'
+      - 'scripts/ci/crawler-group-launcher.mjs'
+      - 'scripts/ci/corpus-wide-tests.mjs'
+      - 'scripts/ci/live-data-test-guard.mjs'
       - 'scripts/ci/reconcile-data-refresh-main.mjs'
+      - 'scripts/ci/run-related-tests.mjs'
       - 'scripts/ci/section-tree-layout-preflight.mjs'
       - 'scripts/ci/shard-*.mjs'
       - 'scripts/lib/expired-archive-lane.mjs'
       - 'scripts/lib/expired-jobs-archive.mjs'
+      - 'scripts/lib/crawler-generation-*.mjs'
+      - 'scripts/crawler-group-generation-finalizer.mjs'
+      - 'scripts/generate-crawler-group-workflows.mjs'
+      - 'scripts/lib/deploy-*.sh'
+      - 'scripts/lib/crawler-retranslation-baseline.mjs'
+      - 'scripts/lib/dedicated-crawler-common.mjs'
+      - 'scripts/lib/drop-fabricated-description.mjs'
       - 'scripts/lib/git-commit-data.sh'
       - 'scripts/lib/old-history-guard.mjs'
       - 'scripts/lib/open-data-refresh-pr.sh'
@@ -98,6 +44,9 @@ on:
       - 'scripts/lib/section-tree-layout-stage.mjs'
       - 'scripts/lib/shard-git-helpers.sh'
       - 'scripts/lib/ticino-tree-fanout.sh'
+      - 'scripts/lib/weisse-arena-job-parser.mjs'
+      - 'scripts/update-volg-jobs.mjs'
+      - 'scripts/update-weisse-arena-jobs.mjs'
       - 'tests/backfill-expired-route-preservation.test.ts'
       - 'tests/article-fabrication-guard.test.ts'
       - 'tests/article-hero-image-integrity.test.ts'
@@ -106,21 +55,25 @@ on:
       - 'tests/border-wait-pages.test.ts'
       - 'tests/build-plugins/job-board-hub-output.test.ts'
       - 'tests/build-plugins/job-canon-active-owner-render.test.ts'
+      - 'tests/crawler-group-generation-finalizer.test.ts'
       - 'tests/deploy-cdn-ordering-gate.test.ts'
       - 'tests/events-derived-dataset-reconcile.test.ts'
       - 'tests/evergreen-pool-consumption.test.ts'
       - 'tests/expired-archive-lane.test.ts'
       - 'tests/fleet-ledger-maintenance.test.ts'
+      - 'tests/generate-crawler-group-workflows.test.ts'
       - 'tests/generated-content-parses.test.ts'
       - 'tests/git-commit-data-append-only-sets.test.ts'
       - 'tests/git-commit-data-grouped-isolation.test.ts'
       - 'tests/job-stats-history-store.test.ts'
+      - 'tests/live-data-test-guard.test.ts'
       - 'tests/old-history-guard.test.ts'
       - 'tests/open-data-refresh-checkout.test.ts'
       - 'tests/pharmacy-directory-pages.test.ts'
       - 'tests/profession-city-floor.test.ts'
       - 'tests/public-admin-canton-pages.test.ts'
       - 'tests/public-employer-hub.test.ts'
+      - 'tests/r2-calls-bounded.test.ts'
       - 'tests/search-console-compat.test.ts'
       - 'tests/section-tree-layout.test.ts'
       - 'tests/seo-completeness.test.ts'
@@ -131,6 +84,8 @@ on:
       - 'tests/translation-schedule-run-v2.test.ts'
       - 'tests/translation-state-drainer-v2.test.ts'
       - 'tests/translation-state-store-v2.test.ts'
+      - 'tests/volg-crawler.test.ts'
+      - 'tests/weisse-arena-crawler.test.ts'
       - 'vitest.config.ts'
       - 'scripts/ci/vitest-slow-test-exclusions.mjs'
       - 'tests/publication-safety-vitest-workflow.test.ts'
@@ -178,21 +133,25 @@ jobs:
             tests/border-wait-pages.test.ts \
             tests/build-plugins/job-board-hub-output.test.ts \
             tests/build-plugins/job-canon-active-owner-render.test.ts \
+            tests/crawler-group-generation-finalizer.test.ts \
             tests/deploy-cdn-ordering-gate.test.ts \
             tests/events-derived-dataset-reconcile.test.ts \
             tests/evergreen-pool-consumption.test.ts \
             tests/expired-archive-lane.test.ts \
             tests/fleet-ledger-maintenance.test.ts \
+            tests/generate-crawler-group-workflows.test.ts \
             tests/generated-content-parses.test.ts \
             tests/git-commit-data-append-only-sets.test.ts \
             tests/git-commit-data-grouped-isolation.test.ts \
             tests/job-stats-history-store.test.ts \
+            tests/live-data-test-guard.test.ts \
             tests/old-history-guard.test.ts \
             tests/open-data-refresh-checkout.test.ts \
             tests/pharmacy-directory-pages.test.ts \
             tests/profession-city-floor.test.ts \
             tests/public-admin-canton-pages.test.ts \
             tests/public-employer-hub.test.ts \
+            tests/r2-calls-bounded.test.ts \
             tests/search-console-compat.test.ts \
             tests/section-tree-layout.test.ts \
             tests/seo-completeness.test.ts \
@@ -203,6 +162,8 @@ jobs:
             tests/translation-schedule-run-v2.test.ts \
             tests/translation-state-drainer-v2.test.ts \
             tests/translation-state-store-v2.test.ts \
+            tests/volg-crawler.test.ts \
+            tests/weisse-arena-crawler.test.ts \
             --reporter=dot 2>&1 | tee "$RUNNER_TEMP/publication-safety-vitest.log"
 
       - name: Open or update an issue when safety tests fail

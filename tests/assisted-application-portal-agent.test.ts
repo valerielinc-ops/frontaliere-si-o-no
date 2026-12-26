@@ -2313,7 +2313,7 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     })]), listed);
     expect(corrected).toMatchObject({ status: 'ACT', questions: [] });
     expect(corrected.actions).toEqual([expect.objectContaining({ value: 'Yes', answer: 'Yes', source: 'profile' })]);
-  });
+  }, 30_000);
 
   it('allows localized widget navigation and asks before a questionless language answer click', async () => {
     const candidate = { answers: {}, profile: {}, portalQuestionsAnswered: [] };

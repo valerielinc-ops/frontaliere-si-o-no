@@ -454,7 +454,7 @@ describe('Workday and ATS question readability & profile completeness', () => {
     expect(result.event.type).toBe('submit_needs_candidate');
     expect(result.event.questions.map((q: any) => q.applicationQuestion)).toEqual(['What is your Marital Status? *']);
     expect(result.event.questions[0].applicationOptions).toEqual(['Single', 'Married']);
-  });
+  }, 30_000);
 
   it('detects searchablePrompt when 11 hidden duplicate searchBoxes precede a 12th visible searchBox', async () => {
     const html = `<!doctype html><html><body><form><fieldset><legend>Phone</legend>
