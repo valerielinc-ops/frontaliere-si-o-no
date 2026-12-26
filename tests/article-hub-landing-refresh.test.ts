@@ -11,7 +11,9 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { refreshArticleHubLandings, stripCloudflareJsDetection } from '../scripts/lib/refresh-article-hub-landings.mjs';
+import { AGENT_SEARCH_HEAD_HTML, articlesApiBaseScriptTag } from '../infra/cloudflare-worker/locale-router.js';
+import { refreshArticleHubLandings } from '../scripts/lib/refresh-article-hub-landings.mjs';
+import { stripCloudflareJsDetection } from '../scripts/lib/strip-edge-additions.mjs';
 import { ARTICLE_HUB_LANDING_HEAD } from '../packages/articles/engine/shared/articleHubLandingHead';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
@@ -89,12 +91,17 @@ describe('stripCloudflareJsDetection', () => {
 });
 
 describe('refreshArticleHubLandings', () => {
-  it('never stores the snippet Cloudflare added to the live shell', async () => {
+  it('never stores what the edge added to the live shell', async () => {
     const root = mkdtempSync(join(tmpdir(), 'article-hub-landing-'));
     const dist = join(root, 'dist');
     try {
       writeFixture(root);
-      const shell = `${SHELL}${cfSnippet('a4ba8a77cfeaa0f3')}${cfSnippet('a4ba8a77cfeaa0f4')}`;
+      // The served hub on 2026-12-26: today's Worker tags, plus stored copies
+      // that still name the previous corpus host.
+      const edgeHead = articlesApiBaseScriptTag()
+        + articlesApiBaseScriptTag('https://previous-host.example/frontaliere-articles').repeat(2)
+        + AGENT_SEARCH_HEAD_HTML;
+      const shell = `${edgeHead}${SHELL}${cfSnippet('a4ba8a77cfeaa0f3')}${cfSnippet('a4ba8a77cfeaa0f4')}`;
       expect(shell).toContain('__CF$cv$params');
       const result = await refreshArticleHubLandings({
         rootDir: root,
@@ -104,7 +111,11 @@ describe('refreshArticleHubLandings', () => {
         fetchImpl: fakeFetch(shell, []),
       });
       expect(result.errors).toEqual([]);
-      expect(readFileSync(join(dist, 'articoli-frontaliere/index.html'), 'utf-8')).not.toContain('__CF$cv$params');
+      const written = readFileSync(join(dist, 'articoli-frontaliere/index.html'), 'utf-8');
+      expect(written).toContain('<nav class="s-eazYqN">nav</nav>');
+      for (const added of ['__CF$cv$params', '__ARTICLES_API_BASE__', 'name="agent:', 'opensearch.xml']) {
+        expect(written).not.toContain(added);
+      }
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

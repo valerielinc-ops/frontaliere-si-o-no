@@ -88,3 +88,41 @@ describe('renderTrafficFluidMeasuredBanner', () => {
     expect(html).not.toContain('Traffico fluido su tutti i valichi');
   });
 });
+
+it('shows measurement age and removes crossing advice after 30 minutes', async () => {
+  const { JSDOM } = await import('jsdom');
+  const { BORDER_WAIT_HYDRATION_JS } = await import('@/build-plugins/borderWaitHydrationScript');
+  const dom = new JSDOM(`<html lang="it"><body>
+    <ul><li data-bw-crossing="other"></li><li data-bw-crossing="test"><time data-bw-field="lastUpdate"></time></li></ul>
+    <div data-bw-swap="advice" data-bw-for="test" data-bw-swap-state="unavailable">
+      <div data-bw-swap-out>Indisponibile</div>
+      <template data-bw-state="ok">Passa ora</template>
+      <template data-bw-state="unavailable">Indisponibile</template>
+    </div></body></html>`, { runScripts: 'outside-only', pretendToBeVisual: true });
+  try {
+    const { window } = dom;
+    const at = Date.now();
+    let now = at + 30 * 60_000;
+    window.Date.now = () => now;
+    window.fetch = async () => new Response(JSON.stringify({ documents: [{ name: 'crossings/test', fields: {
+        lastUpdate: { timestampValue: new Date(at).toISOString() },
+        waitTimeMinutes: { integerValue: '0' },
+        waitQuality: { stringValue: 'live' },
+        crossingProvider: { stringValue: 'tomtom' },
+      } }] }), { status: 200 });
+    let tick = () => {};
+    window.setInterval = (callback: () => void) => { tick = callback; return 1; };
+    window.eval(BORDER_WAIT_HYDRATION_JS);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const advice = window.document.querySelector('[data-bw-swap-out]');
+    expect(advice?.textContent).toBe('Passa ora');
+    expect(window.document.querySelector('li')?.getAttribute('data-bw-crossing')).toBe('test');
+    expect(window.document.querySelector('time')?.textContent).toContain('30 minuti fa');
+    now += 60_000;
+    tick();
+    expect(advice?.textContent).toBe('Indisponibile');
+    expect(window.document.querySelector('time')?.textContent).toContain('31 minuti fa');
+  } finally {
+    dom.window.close();
+  }
+});

@@ -136,5 +136,10 @@ export function slugNeedsBrandRefresh({
   if (!isBrandRelabelledKey) return false;
   if (!String(title || '').trim() || !String(company || '').trim()) return false;
   const canonical = buildSlug(title, company, location, disambiguator);
-  return Boolean(canonical) && canonical !== String(currentSlug || '').trim();
+  const current = String(currentSlug || '').trim();
+  const brand = slugify(company);
+  // Registered slugs may use an earlier title or locale wording. A brand
+  // repair must only replace a slug that lacks the declared employer label.
+  return Boolean(canonical && brand) && canonical !== current
+    && !`-${current}-`.includes(`-${brand}-`);
 }

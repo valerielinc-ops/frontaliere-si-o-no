@@ -153,7 +153,7 @@ describe('trackJobViewBehavior', () => {
 
 describe('application-intent ranking projection', () => {
   it('stores only a bounded redirect-only key and its 90-day retention', () => {
-    const now = Date.parse('2026-09-26T12:00:00.000Z');
+    const now = Date.now();
     expect(trackApplicationIntent('acme:software-engineer-lugano', now)).toBe(true);
     const intent = getBehaviorData().applicationIntent?.intents[0];
     expect(intent).toEqual({
@@ -277,7 +277,7 @@ describe('lastVisit', () => {
  });
 
  it('returns the previous timestamp before recording the current visit', () => {
- const previous = Date.parse('2026-09-17T08:00:00.000Z');
+ const previous = Date.now() - 24 * 60 * 60 * 1000;
  const data = emptyBehavior();
  data.lastVisit = new Date(previous).toISOString();
  localStorage.setItem('frontaliere_job_personalization', JSON.stringify(data));

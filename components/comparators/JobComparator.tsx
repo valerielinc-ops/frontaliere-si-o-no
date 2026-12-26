@@ -1,372 +1,263 @@
-import React, { useState, useMemo, useEffect, Suspense } from 'react';
-import type { UserProfileData } from '@/components/pages/UserProfile';
-import { Briefcase, Plus, Trash2, Trophy, Car, Clock, DollarSign, TrendingUp, Home, Coffee, ParkingCircle, Info, Calculator, MapPin } from 'lucide-react';
-import { lazyRetry } from '@/services/lazyRetry';
-
-const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
-import { calculateSimulation } from '@/services/calculationService';
-import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
-import { Analytics } from '@/services/analytics';
+import { Suspense, useEffect, useId, useRef, useState } from 'react';
 import { DEFAULT_INPUTS } from '@/constants';
+import { profileToSimInputs, type UserProfileData } from '@/components/pages/UserProfile';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
+import { Analytics } from '@/services/analytics';
+import { CANTON_CODES } from '@/services/cantonList';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { useTranslation } from '@/services/i18n';
-import { ToolTitle } from '@/components/shared/StaticPageFrame';
+import { lazyRetry } from '@/services/lazyRetry';
+import { compareJob, MAX_OFFER_SALARY, readOfferPrefill, type ComparedJob, type OfferTaxProfile } from '@/services/offerComparison';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
+import { TI_TARIFF_MAX_CHILDREN } from '@/services/withholdingTariffTi';
+import carFuel from '@/services/transportCarFuel';
 
-interface JobOffer {
- id: string;
- companyName: string;
- country: 'CH' | 'IT';
- grossSalaryCHF: number;
- distanceKm: number;
- travelTimeMin: number;
- hasMealVouchers: boolean;
- mealVoucherValue: number;
- hasParking: boolean;
- parkingCostMonthly: number;
- homeOfficeDays: number;
- otherBenefitsCHF: number;
- canton: string;
-}
+const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
+const control = 'block w-full min-w-0 min-h-12 rounded-lg border border-edge bg-surface-alt px-2 text-base text-strong focus-visible:ring-2 focus-visible:ring-accent';
+const button = 'min-h-12 rounded-lg border border-edge px-3 text-accent focus-visible:ring-2 focus-visible:ring-accent';
 
-const defaultOffer = (): JobOffer => ({
- id: Math.random().toString(36).substr(2, 9),
- companyName: '',
- country: 'CH',
- grossSalaryCHF: 100000,
- distanceKm: 30,
- travelTimeMin: 45,
- hasMealVouchers: false,
- mealVoucherValue: 8,
- hasParking: false,
- parkingCostMonthly: 150,
- homeOfficeDays: 0,
- otherBenefitsCHF: 0,
- canton: 'TI',
-});
+type JobDraft = Omit<ComparedJob, 'salary'> & { salary: number | null };
 
-const JobComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ userProfile }) => {
- const { t } = useTranslation();
- const { rate: exchangeRate } = useExchangeRate();
- const [offers, setOffers] = useState<JobOffer[]>([
- { ...defaultOffer(), companyName: '', grossSalaryCHF: 100000, country: 'CH' },
- { ...defaultOffer(), companyName: '', grossSalaryCHF: 110000, distanceKm: 50, travelTimeMin: 60, country: 'CH' },
- ]);
-
- // Prefill salary from user profile
- useEffect(() => {
- if (userProfile?.grossSalary) {
- const s = parseFloat(userProfile.grossSalary);
- if (!isNaN(s) && s > 0) {
- setOffers(prev => prev.map((o, i) => i === 0 ? { ...o, grossSalaryCHF: s } : { ...o, grossSalaryCHF: Math.round(s * 1.1) }));
- }
- }
- }, [userProfile]);
-
- const addOffer = () => {
- if (offers.length >= 4) return;
- setOffers([...offers, { ...defaultOffer(), companyName: `${t('jobs.offer')} ${offers.length + 1}` }]);
- Analytics.trackJobComparison('add_job', offers.length + 1);
- };
-
- const removeOffer = (id: string) => {
- if (offers.length <= 2) return;
- setOffers(offers.filter(o => o.id !== id));
- };
-
- const updateOffer = (id: string, field: keyof JobOffer, value: any) => {
- setOffers(offers.map(o => o.id === id ? { ...o, [field]: value } : o));
- };
-
- const results = useMemo(() => {
- return offers.map(offer => {
- // Calculate net salary using the simulator
- const inputs = {
- ...DEFAULT_INPUTS,
- annualIncomeCHF: offer.grossSalaryCHF,
- frontierWorkerType: 'NEW' as const,
- ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear(),
- };
- const sim = calculateSimulation(inputs);
- 
- // For CH positions: use standard frontaliere calculation
- // For IT positions: salary is in EUR, different tax model
- const isIT = offer.country === 'IT';
- const netMonthlyIT = isIT 
- ? offer.grossSalaryCHF * 0.65 / 12 // Rough IT net estimate (~65% of gross for IT contracts)
- : sim.itResident.netIncomeMonthly;
- const netMonthlyCH = isIT ? 0 : sim.chResident.netIncomeMonthly;
-
- // Transport costs (monthly)
- const workDays = 22 - (offer.homeOfficeDays * 4.33);
- const fuelCostPerKm = 0.15; // EUR
- const tollsPerDay = offer.distanceKm > 40 ? 5 : 0;
- const transportCostMonthly = (offer.distanceKm * 2 * fuelCostPerKm * workDays) + (tollsPerDay * workDays);
-
- // Parking costs
- const parkingCost = offer.hasParking ? 0 : offer.parkingCostMonthly;
-
- // Meal savings (only for IT positions)
- const mealSaving = (offer.hasMealVouchers && isIT) ? offer.mealVoucherValue * workDays : 0;
-
- // Time cost (value at €15/hour)
- const timeCostMonthly = (offer.travelTimeMin / 60 * 2 * workDays) * 15;
-
- // Other benefits
- const otherBenefitsMonthly = isIT 
- ? offer.otherBenefitsCHF / 12 
- : offer.otherBenefitsCHF / 12 / exchangeRate;
-
- // Net advantage (IT resident perspective)
- const totalCosts = transportCostMonthly + parkingCost + timeCostMonthly;
- const totalBenefits = mealSaving + otherBenefitsMonthly;
- const effectiveNetMonthly = netMonthlyIT - totalCosts + totalBenefits;
-
- return {
- offer,
- netMonthlyIT,
- netMonthlyCH,
- transportCostMonthly,
- parkingCost,
- mealSaving,
- timeCostMonthly,
- otherBenefitsMonthly,
- totalCosts,
- totalBenefits,
- effectiveNetMonthly,
- workDays,
- };
- }).sort((a, b) => b.effectiveNetMonthly - a.effectiveNetMonthly);
- }, [offers]);
-
- const bestResult = results[0];
-
- const offerColors = ['amber', 'emerald', 'stone', 'rose'];
-
- return (
- <div className="space-y-6 animate-fade-in">
- {/* Header */}
- <div className="pb-6 border-b-2 border-warning-border">
- <div className="flex items-center gap-3 mb-3">
- <Briefcase size={28} className="text-warning" />
- <ToolTitle className="text-3xl sm:text-4xl font-extrabold font-display text-heading">{t('jobs.title')}</ToolTitle>
- </div>
- <p className="text-lg text-muted">{t('jobs.subtitle')}</p>
- </div>
-
- {/* Offers Input */}
- <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
- {offers.map((offer, idx) => (
- <div key={offer.id} className="bg-surface rounded-2xl border border-edge p-5 shadow-sm space-y-4">
- <div className="flex items-center justify-between">
- <input
- type="text"
- value={offer.companyName}
- onChange={(e) => updateOffer(offer.id, 'companyName', e.target.value)}
- className="text-lg font-bold text-strong bg-transparent border-none outline-none focus-visible:ring-2 focus-visible:ring-warning w-full"
- placeholder={t('jobs.companyName')}
- aria-label="Nome azienda"
- />
- {offers.length > 2 && (
- <button onClick={() => removeOffer(offer.id)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-danger hover:text-danger hover:bg-danger-subtle rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2" aria-label={t('jobs.removeOffer')}>
- <Trash2 size={16} />
- </button>
- )}
- </div>
-
- <div className="space-y-3">
- {/* Country selector */}
- <div>
- <label className="text-xs font-bold text-muted uppercase flex items-center gap-1">
- <MapPin size={12} />
- {t('jobs.country') || 'Paese posizione'}
- </label>
- <div className="flex gap-1 mt-1">
- <button
- onClick={() => {
- updateOffer(offer.id, 'country', 'CH');
- if (offer.hasMealVouchers) updateOffer(offer.id, 'hasMealVouchers', false);
- }}
- className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm font-bold transition-colors ${
- offer.country === 'CH'
- ? 'bg-danger-strong text-on-accent'
- : 'bg-surface-raised text-subtle hover:bg-surface-raised'
- }`}
- >
- 🇨🇭 Svizzera
- </button>
- <button
- onClick={() => updateOffer(offer.id, 'country', 'IT')}
- className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm font-bold transition-colors ${
- offer.country === 'IT'
- ? 'bg-success-strong text-on-accent'
- : 'bg-surface-raised text-subtle hover:bg-surface-raised'
- }`}
- >
- 🇮🇹 Italia
- </button>
- </div>
- </div>
-
- <div>
- <label className="text-xs font-bold text-muted uppercase">
- {offer.country === 'CH' ? t('jobs.grossSalary') : t('jobs.grossSalaryIT')}
- </label>
- <input type="number" inputMode="numeric" value={offer.grossSalaryCHF} onChange={(e) => updateOffer(offer.id, 'grossSalaryCHF', Number(e.target.value))}
- className="w-full px-3 py-2 bg-surface-alt border border-edge rounded-lg font-bold text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-warning"
- min={0} step={1000} aria-label="Stipendio lordo annuo" />
- </div>
-
- <div className="grid grid-cols-2 gap-2">
- <div>
- <label className="text-xs font-bold text-muted uppercase">{t('jobs.distance')}</label>
- <input type="number" inputMode="numeric" value={offer.distanceKm} onChange={(e) => updateOffer(offer.id, 'distanceKm', Number(e.target.value))}
- className="w-full px-3 py-2 bg-surface-alt border border-edge rounded-lg font-semibold text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-warning"
- min={0} aria-label="Distanza in km" />
- </div>
- <div>
- <label className="text-xs font-bold text-muted uppercase">{t('jobs.travelTime')}</label>
- <input type="number" inputMode="numeric" value={offer.travelTimeMin} onChange={(e) => updateOffer(offer.id, 'travelTimeMin', Number(e.target.value))}
- className="w-full px-3 py-2 bg-surface-alt border border-edge rounded-lg font-semibold text-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-warning"
- min={0} aria-label="Tempo di viaggio in minuti" />
- </div>
- </div>
-
- <div>
- <label className="text-xs font-bold text-muted uppercase">{t('jobs.homeOffice')}</label>
- <input type="range" min={0} max={5} value={offer.homeOfficeDays} onChange={(e) => updateOffer(offer.id, 'homeOfficeDays', Number(e.target.value))}
- className="w-full accent-warning" aria-label="Giorni di home office a settimana" />
- <div className="text-center text-sm font-bold text-body">{offer.homeOfficeDays} {t('jobs.days')}</div>
- </div>
-
- {offer.country === 'IT' && (
- <div className="flex items-center gap-2">
- <input type="checkbox" id={`meal-vouchers-${offer.id}`} checked={offer.hasMealVouchers} onChange={(e) => updateOffer(offer.id, 'hasMealVouchers', e.target.checked)}
- className="w-4 h-4 text-warning rounded" />
- <label htmlFor={`meal-vouchers-${offer.id}`} className="text-xs font-bold text-subtle">{t('jobs.mealVouchers')} (€{offer.mealVoucherValue}/{t('common.day') || 'gg'})</label>
- </div>
- )}
-
- <div className="flex items-center gap-2">
- <input type="checkbox" id={`parking-${offer.id}`} checked={offer.hasParking} onChange={(e) => updateOffer(offer.id, 'hasParking', e.target.checked)}
- className="w-4 h-4 text-warning rounded" />
- <label htmlFor={`parking-${offer.id}`} className="text-xs font-bold text-subtle">{t('jobs.parking')}</label>
- </div>
- </div>
- </div>
- ))}
-
- {offers.length < 4 && (
- <button
- onClick={addOffer}
- className="rounded-2xl border-2 border-dashed border-edge p-4 sm:p-6 flex flex-col items-center justify-center gap-3 text-muted hover:text-warning hover:border-warning transition-colors min-h-[200px]"
- >
- <Plus size={32} />
- <span className="font-bold">{t('jobs.addOffer')}</span>
- </button>
- )}
- </div>
-
- {/* Results */}
- <div className="space-y-4">
- <h2 className="text-2xl font-bold font-display text-strong flex items-center gap-2">
- <Trophy size={24} className="text-warning" />
- {t('jobs.ranking')}
- </h2>
-
- {results.map((r, idx) => {
- const isBest = idx === 0;
- return (
- <div
- key={r.offer.id}
- className={`bg-surface rounded-2xl border-2 p-4 sm:p-6 transition-[color,background-color,border-color,box-shadow] ${
- isBest ? 'border-success ring-2 ring-success/20 shadow-lg' : 'border-edge'
- }`}
- >
- {isBest && (
- <div className="mb-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-success-strong text-on-accent text-xs font-bold rounded-full">
- <Trophy size={14} />
- {t('jobs.bestChoice')}
- </div>
- )}
-
- <div className="flex items-start justify-between gap-4 mb-4">
- <div>
- <h3 className="text-xl font-bold font-display text-strong">{r.offer.companyName || `${t('jobs.offer')} ${idx + 1}`}</h3>
- <p className="text-sm text-muted">RAL CHF {r.offer.grossSalaryCHF.toLocaleString('it-IT')} • {r.offer.distanceKm} km • {r.offer.travelTimeMin} min</p>
- </div>
- <div className="text-right">
- <div className="text-xs font-bold text-muted uppercase">{t('jobs.effectiveNet')}</div>
- <div className={`text-3xl font-bold ${isBest ? 'text-success' : 'text-strong'}`}>
- € {Math.round(r.effectiveNetMonthly).toLocaleString('it-IT')}
- </div>
- <div className="text-xs text-muted">/mese</div>
- </div>
- </div>
-
- <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
- <div className="p-3 bg-surface-alt rounded-xl">
- <div className="flex items-center gap-1.5 text-xs text-muted mb-1">
- <DollarSign size={12} />
- {t('jobs.netTaxes')}
- </div>
- <div className="font-bold text-strong">€ {Math.round(r.netMonthlyIT).toLocaleString('it-IT')}</div>
- </div>
- <div className="p-3 bg-danger-subtle rounded-xl">
- <div className="flex items-center gap-1.5 text-sm text-danger mb-1">
- <Car size={12} />
- {t('jobs.transport')}
- </div>
- <div className="font-bold text-danger">-€ {Math.round(r.transportCostMonthly).toLocaleString('it-IT')}</div>
- </div>
- <div className="p-3 bg-warning-subtle rounded-xl">
- <div className="flex items-center gap-1.5 text-sm text-warning mb-1">
- <Clock size={12} />
- {t('jobs.timeValue')}
- </div>
- <div className="font-bold text-warning">-€ {Math.round(r.timeCostMonthly).toLocaleString('it-IT')}</div>
- </div>
- <div className="p-3 bg-success-subtle rounded-xl">
- <div className="flex items-center gap-1.5 text-sm text-success mb-1">
- <Coffee size={12} />
- {t('jobs.benefits')}
- </div>
- <div className="font-bold text-success">+€ {Math.round(r.totalBenefits).toLocaleString('it-IT')}</div>
- </div>
- </div>
-
- {!isBest && bestResult && (
- <div className="mt-3 p-3 bg-warning-subtle rounded-xl text-sm">
- <span className="text-warning font-bold">
- {t('jobs.difference')}: -€ {Math.round(bestResult.effectiveNetMonthly - r.effectiveNetMonthly).toLocaleString('it-IT')}/{t('common.monthly').toLowerCase()}
- </span>
- <span className="text-muted ml-2">
- (-€ {Math.round((bestResult.effectiveNetMonthly - r.effectiveNetMonthly) * 12).toLocaleString('it-IT')}/{t('common.annual').toLowerCase()})
- </span>
- </div>
- )}
- </div>
- );
- })}
- </div>
-
- {/* Info */}
- <div className="bg-neutral-subtle rounded-2xl border border-neutral-border p-5">
- <div className="flex items-start gap-3">
- <Info size={20} className="text-accent flex-shrink-0 mt-0.5" />
- <div className="text-sm text-body">
- <p className="font-bold mb-1">{t('jobs.howItWorks')}</p>
- <ul className="space-y-1 text-sm list-disc ml-4">
- <li>{t('jobs.howItWorks1')}</li>
- <li>{t('jobs.howItWorks2')}</li>
- <li>{t('jobs.howItWorks3')}</li>
- <li>{t('jobs.howItWorks4')}</li>
- </ul>
- </div>
- </div>
- </div>
- <Suspense fallback={null}><RelatedTools context="salary" /></Suspense>
- </div>
- );
+const newOffer: JobDraft = {
+  country: 'CH', canton: 'TI', company: '', salary: null,
+  distanceKm: 0, travelMinutes: 0, remoteDays: 0, tollsEUR: 0, parking: 0, dailyMeal: 0, monthlyBenefits: 0,
 };
 
-export default JobComparator;
+function initialTaxProfile(userProfile?: UserProfileData | null): OfferTaxProfile {
+  const prefill = userProfile ? profileToSimInputs(userProfile) : {};
+  return {
+    age: prefill.age ?? DEFAULT_INPUTS.age,
+    children: prefill.children ?? DEFAULT_INPUTS.children,
+    spouseWorks: prefill.spouseWorks ?? DEFAULT_INPUTS.spouseWorks,
+    maritalStatus: prefill.maritalStatus === 'MARRIED' ? 'MARRIED' : DEFAULT_INPUTS.maritalStatus,
+    frontierWorkerType: prefill.frontierWorkerType ?? DEFAULT_INPUTS.frontierWorkerType,
+    distanceZone: prefill.distanceZone ?? DEFAULT_INPUTS.distanceZone,
+    itAddizionaleRate: DEFAULT_INPUTS.itAddizionaleRate,
+  };
+}
+
+function initialCurrentJob(userProfile?: UserProfileData | null): JobDraft & { salaryCountry: JobDraft['country'] } {
+  const swiss = userProfile?.frontaliereType === 'permit-g' || userProfile?.frontaliereType === 'permit-b';
+  const grossSalary = userProfile?.grossSalary?.trim();
+  const salary = Number(grossSalary);
+  return { ...newOffer, country: swiss ? 'CH' : 'IT', salaryCountry: swiss ? 'CH' : 'IT', salary: grossSalary && salary >= 0 && salary <= MAX_OFFER_SALARY ? salary : null };
+}
+
+function NumberField({ label, value, onChange, min = 0, max = MAX_OFFER_SALARY, step = 'any' }: {
+  label: string;
+  value: number | null;
+  onChange: (value: number | null) => void;
+  min?: number;
+  max?: number;
+  step?: number | 'any';
+}) {
+  const id = useId();
+  return <div className="min-w-0">
+    <label htmlFor={id} className="block text-sm text-body">{label}</label>
+    <input id={id} name={id} className={control} type="number" inputMode={step === 1 ? 'numeric' : 'decimal'}
+      min={min} max={max} step={step} value={value ?? ''}
+      onChange={event => {
+        const number = event.target.valueAsNumber;
+        onChange(Number.isFinite(number) ? Math.min(max, Math.max(0, step === 1 ? Math.trunc(number) : number)) : null);
+      }} onBlur={() => { if (value !== null && value < min) onChange(min); }} />
+  </div>;
+}
+
+export default function JobComparator({ userProfile }: { userProfile?: UserProfileData | null }) {
+  const { t, locale } = useTranslation();
+  const { rate } = useExchangeRate();
+  const groupId = useId();
+  const [personal, setPersonal] = useState(() => initialTaxProfile(userProfile));
+  const [today, setToday] = useState(() => initialCurrentJob(userProfile));
+  const hasEdited = useRef(false);
+  useEffect(() => {
+    if (!userProfile || hasEdited.current) return;
+    setPersonal(initialTaxProfile(userProfile));
+    setToday(initialCurrentJob(userProfile));
+  }, [userProfile]);
+  const [offers, setOffers] = useState(() => [{
+    ...newOffer,
+    ...(typeof window === 'undefined' ? {} : readOfferPrefill(window.location.search, window.location.hash)),
+    id: 1,
+  }]);
+  const [activeId, setActiveId] = useState(1);
+  const [litres, setLitres] = useState(6.5);
+  const [fuel, setFuel] = useState<number | null>(carFuel?.pricePerLitreEUR ?? null);
+  const activeOffer = offers.find(offer => offer.id === activeId) ?? offers[0];
+  const updateOffer = (patch: Partial<JobDraft>) => setOffers(previous =>
+    previous.map(offer => offer.id === activeOffer.id ? { ...offer, ...patch } : offer));
+  const taxYear = defaultTicinoCalculatorTaxYear();
+  const taxProfile = { ...personal, age: Math.max(18, personal.age) };
+  const estimate = (job: JobDraft) => job.salary === null ? null : compareJob({ ...job, salary: job.salary }, taxProfile, rate, litres, fuel, taxYear);
+  const currentSalary = today.salary === null || today.salaryCountry === today.country
+    ? today.salary
+    : Math.round(today.salary * (today.country === 'CH' ? 1 / rate : rate));
+  const baseline = estimate({ ...today, salary: currentSalary });
+  const comparisons = offers.map(offer => ({ offer, result: estimate(offer) }));
+  const result = (comparisons.find(entry => entry.offer.id === activeOffer.id) ?? comparisons[0]).result;
+  const difference = result?.remainingEUR == null || baseline?.remainingEUR == null ? null : result.remainingEUR - baseline.remainingEUR;
+  const money = (eur: number, currency: 'EUR' | 'CHF' = 'EUR') =>
+    new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 0 }).format(currency === 'CHF' ? eur / rate : eur);
+  const both = (eur: number | null) => eur === null ? '—' : `${money(eur)} (${money(eur, 'CHF')})`;
+  const currency = (job: JobDraft) => job.country === 'IT' ? 'EUR' : 'CHF';
+
+  const details = (job: JobDraft, update: (patch: Partial<JobDraft>) => void, id: string) => {
+    const field = (key: 'distanceKm' | 'travelMinutes' | 'remoteDays' | 'tollsEUR' | 'parking' | 'dailyMeal' | 'monthlyBenefits', label: string, max?: number, step?: number) =>
+      <NumberField label={label} value={job[key]} max={max} step={step} onChange={value => update({ [key]: value ?? 0 })} />;
+    return <div className="grid gap-3">
+      {job.country === 'CH' && <div>
+        <label htmlFor={id + '-canton'} className="block text-sm">{t('jobs.v2.canton')}</label>
+        <select id={id + '-canton'} className={control} value={job.canton} onChange={event => update({ canton: event.target.value })}>
+          {CANTON_CODES.map(canton => <option key={canton}>{canton}</option>)}
+        </select>
+      </div>}
+      {field('distanceKm', t('jobs.v2.distance'))}
+      {field('travelMinutes', t('jobs.v2.minutes'))}
+      {field('remoteDays', t('jobs.v2.remote'), 5, 1)}
+      {field('tollsEUR', t('jobs.v2.tolls'))}
+      {field('parking', t('jobs.v2.parking', { currency: currency(job) }))}
+      {field('dailyMeal', t('jobs.v2.meal', { currency: currency(job) }))}
+      {field('monthlyBenefits', t('jobs.v2.benefits', { currency: currency(job) }))}
+    </div>;
+  };
+
+  return <div className="space-y-4" onChangeCapture={() => { hasEdited.current = true; }}>
+    <ToolTitle className="text-2xl font-extrabold text-heading sm:text-4xl">{t('jobs.v2.title')}</ToolTitle>
+    <div className="grid grid-cols-2 gap-3">
+      <fieldset className="min-w-0">
+        <legend className="font-bold text-heading">{t('jobs.v2.today')}</legend>
+        <NumberField label={t('jobs.v2.salary', { currency: currency(today) })} value={currentSalary}
+          onChange={value => setToday(previous => ({ ...previous, salary: value, salaryCountry: previous.country }))} />
+      </fieldset>
+      <fieldset className="min-w-0">
+        <legend className="font-bold text-heading">{t('jobs.v2.offer')}</legend>
+        <NumberField label={t('jobs.v2.salary', { currency: 'CHF' })} value={activeOffer.salary}
+          onChange={value => updateOffer({ salary: value })} />
+      </fieldset>
+    </div>
+    <p role="status" className="break-words rounded-xl bg-surface-alt p-3 text-lg font-bold text-heading">
+      {today.salary === null ? t('jobs.v2.enterTodaySalary')
+        : activeOffer.salary === null ? t('jobs.v2.enterOfferSalary')
+          : difference === null
+            ? t(result?.unsupportedCanton || baseline?.unsupportedCanton ? 'jobs.v2.unsupported' : 'jobs.v2.missingFuel')
+            : t(Math.round(difference) === 0 ? 'jobs.v2.equal' : difference > 0 ? 'jobs.v2.more' : 'jobs.v2.less',
+              { amount: both(Math.abs(difference)) })}
+    </p>
+    {(result?.outsideAgreement || baseline?.outsideAgreement) && <p className="text-sm text-body">{t('jobs.v2.outside')}</p>}
+    <table className="w-full table-fixed break-words text-left text-sm text-body">
+      <thead><tr>
+        <td />
+        <th scope="col" className="p-1">{t('jobs.v2.today')}</th>
+        <th scope="col" className="p-1">{t('jobs.v2.offer')}</th>
+      </tr></thead>
+      <tbody>
+      {([
+        ['jobs.netTaxes', both(baseline?.netEUR ?? null), both(result?.netEUR ?? null)],
+        ['jobs.transport', both(baseline?.commuteEUR ?? null), both(result?.commuteEUR ?? null)],
+        ['jobs.v2.parkingRow', both(baseline?.parkingEUR ?? null), both(result?.parkingEUR ?? null)],
+        ['jobs.benefits', both(baseline?.benefitsEUR ?? null), both(result?.benefitsEUR ?? null)],
+        ['jobs.v2.hours', baseline?.travelHours.toLocaleString(locale, { maximumFractionDigits: 1 }) ?? '—', result?.travelHours.toLocaleString(locale, { maximumFractionDigits: 1 }) ?? '—'],
+      ]).map(([label, current, offer]) => <tr key={label}>
+        <th scope="row" className="p-1 font-normal">{t(label)}</th>
+        <td className="p-1">{current}</td><td className="p-1">{offer}</td>
+      </tr>)}
+      </tbody>
+    </table>
+    <div className="flex flex-wrap items-end gap-2">
+      {offers.length < 4 && <button type="button" className={button} onClick={() => {
+        const id = Math.max(...offers.map(offer => offer.id)) + 1;
+        setOffers([...offers, { ...newOffer, id }]);
+        setActiveId(id);
+        Analytics.trackJobComparison('add_job', offers.length + 1);
+      }}>{t('jobs.addOffer')}</button>}
+      {offers.length > 1 && <button type="button" className={button} onClick={() => setOffers(offers.filter(offer => offer.id !== activeOffer.id))}>{t('jobs.removeOffer')}</button>}
+    </div>
+    {offers.length > 1 && <ol className="space-y-2 break-words text-sm text-body" aria-label={t('jobs.ranking')}>
+      {[...comparisons].sort((a, b) => (b.result?.remainingEUR ?? -Infinity) - (a.result?.remainingEUR ?? -Infinity)).map(({ offer, result: item }) => (
+        <li key={offer.id}>
+          <button type="button" className={button + " max-w-full break-words"} aria-pressed={offer.id === activeOffer.id} onClick={() => setActiveId(offer.id)}>
+            {offer.company || `${t('jobs.offer')} ${offers.findIndex(entry => entry.id === offer.id) + 1}`}
+          </button>{' '}{both(item?.remainingEUR ?? null)}
+        </li>
+      ))}
+    </ol>}
+    <div className="grid gap-4 sm:grid-cols-2">
+      <fieldset className="min-w-0 space-y-3 rounded-xl border border-edge p-3">
+        <legend className="px-1 font-bold">{t('jobs.v2.today')}</legend>
+        <div>
+          <label htmlFor={groupId + '-country'} className="block text-sm">{t('jobs.country')}</label>
+          <select id={groupId + '-country'} className={control} value={today.country}
+            onChange={event => {
+              const country = event.target.value === 'CH' ? 'CH' : 'IT';
+              const factor = country === 'CH' ? 1 / rate : rate;
+              setToday(previous => ({ ...previous, country,
+                parking: Math.round(previous.parking * factor * 100) / 100, monthlyBenefits: Math.round(previous.monthlyBenefits * factor * 100) / 100,
+                dailyMeal: Math.round(previous.dailyMeal * factor * 100) / 100 }));
+            }}>
+            <option value="IT">{t('jobs.v2.italy')}</option><option value="CH">{t('jobs.v2.switzerland')}</option>
+          </select>
+        </div>
+        {details(today, patch => setToday(previous => ({ ...previous, ...patch })), groupId + '-today')}
+      </fieldset>
+      <fieldset className="min-w-0 space-y-3 rounded-xl border border-edge p-3">
+        <legend className="px-1 font-bold">{t('jobs.v2.offer')}</legend>
+        <div>
+          <label htmlFor={groupId + '-company'} className="block text-sm">{t('jobs.companyName')}</label>
+          <input id={groupId + '-company'} className={control} maxLength={120} value={activeOffer.company}
+            onChange={event => updateOffer({ company: event.target.value })} />
+        </div>
+        {details(activeOffer, updateOffer, groupId + '-selected')}
+      </fieldset>
+    </div>
+    <fieldset className="min-w-0 space-y-3 rounded-xl border border-edge p-3">
+      <legend className="px-1 font-bold">{t('jobs.v2.personal')}</legend>
+      <p className="text-sm text-body">{t('jobs.v2.assumptions')}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <NumberField label={t('jobs.v2.age')} value={personal.age} min={18} max={100} step={1}
+          onChange={value => { if (value !== null) setPersonal(previous => ({ ...previous, age: value })); }} />
+        <NumberField label={t('jobs.v2.children')} value={personal.children} max={TI_TARIFF_MAX_CHILDREN} step={1}
+          onChange={value => setPersonal(previous => ({ ...previous, children: value ?? 0 }))} />
+        <div>
+          <label htmlFor={groupId + '-civil'} className="block text-sm">{t('jobs.v2.civil')}</label>
+          <select id={groupId + '-civil'} className={control} value={personal.maritalStatus}
+            onChange={event => setPersonal({ ...personal, maritalStatus: event.target.value === 'MARRIED' ? 'MARRIED' : 'SINGLE' })}>
+            <option value="SINGLE">{t('jobs.v2.single')}</option><option value="MARRIED">{t('jobs.v2.married')}</option>
+          </select>
+        </div>
+        <div>
+          <input id={groupId + '-spouse'} type="checkbox" checked={personal.spouseWorks} className="accent-accent"
+            onChange={event => setPersonal({ ...personal, spouseWorks: event.target.checked })} />
+          <label htmlFor={groupId + '-spouse'} className="inline-flex min-h-12 items-center ps-2 text-sm">{t('jobs.v2.spouse')}</label>
+        </div>
+        <div>
+          <label htmlFor={groupId + '-regime'} className="block text-sm">{t('jobs.v2.regime')}</label>
+          <select id={groupId + '-regime'} className={control} value={personal.frontierWorkerType}
+            onChange={event => setPersonal({ ...personal, frontierWorkerType: event.target.value === 'OLD' ? 'OLD' : 'NEW' })}>
+            <option value="NEW">{t('jobs.v2.new')}</option><option value="OLD">{t('jobs.v2.old')}</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor={groupId + '-zone'} className="block text-sm">{t('jobs.v2.zone')}</label>
+          <select id={groupId + '-zone'} className={control} value={personal.distanceZone}
+            onChange={event => setPersonal({ ...personal, distanceZone: event.target.value === 'OVER_20KM' ? 'OVER_20KM' : 'WITHIN_20KM' })}>
+            <option value="WITHIN_20KM">{t('jobs.v2.yes')}</option><option value="OVER_20KM">{t('jobs.v2.no')}</option>
+          </select>
+        </div>
+        <NumberField label={t('jobs.v2.localTax')} value={personal.itAddizionaleRate * 100} max={10}
+          onChange={value => setPersonal({ ...personal, itAddizionaleRate: (value ?? 0) / 100 })} />
+      </div>
+    </fieldset>
+    <fieldset className="min-w-0 space-y-3 rounded-xl border border-edge p-3">
+      <legend className="px-1 font-bold">{t('jobs.v2.commute')}</legend>
+      <p className="text-sm text-body">{t('jobs.v2.days')}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <NumberField label={t('jobs.v2.litres')} value={litres} max={100} onChange={value => setLitres(value ?? 0)} />
+        <NumberField label={t('jobs.v2.fuel')} value={fuel} max={100} onChange={setFuel} />
+      </div>
+      <p className="text-sm text-body">{carFuel
+        ? t('jobs.v2.fuelSource', { date: carFuel.priceDate })
+        : t('jobs.v2.missingFuel')}</p>
+    </fieldset>
+    <Suspense fallback={null}><RelatedTools context="salary" /></Suspense>
+  </div>;
+}

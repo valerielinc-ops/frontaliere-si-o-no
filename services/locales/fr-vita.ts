@@ -204,7 +204,7 @@ const frVita: Record<string, string> = {
  'profile.widget.netSalary': 'Salaire net estimé',
  'profile.widget.netCH': 'Net CH',
  'profile.widget.netIT': 'Net IT',
- 'profile.widget.fxRate': 'Taux de change EUR/CHF',
+ 'profile.widget.fxRate': 'Taux de change CHF → EUR',
  'profile.widget.live': 'En direct',
  'profile.widget.month': 'mois',
  'profile.widget.morning': 'Bonjour',

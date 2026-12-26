@@ -746,7 +746,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Qual è la differenza tra gli strumenti disponibili?", "acceptedAnswer": { "@type": "Answer", "text": "Il simulatore principale calcola il netto da un lordo. 'Confronto RAL' paragona stipendi CH e IT. 'Busta Paga' simula una busta paga completa. 'What-If' mostra l'impatto di scenari alternativi (figli, cambio residenza, promozione). 'Permesso G vs B' confronta costi e benefici tra commuting e residenza." } },
  { "@type": "Question", "name": "Il simulatore funziona anche per i vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Selezionando il regime dei vecchi frontalieri, il simulatore applica l’imposta svizzera senza IRPEF italiana sul salario coperto dall’articolo 9. Verifica di soddisfare i requisiti prima di scegliere il regime; non è una scelta libera fra due opzioni fiscali. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Conviene davvero fare il frontaliere nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Per la maggior parte dei profili sì: con CHF 60.000 lordi un nuovo frontaliere single entro 20 km netta circa 3.600 € al mese (12 mensilità, stima 2026). La convenienza dipende da stato civile, numero di figli, comune di residenza (addizionali IRPEF), distanza dal confine e costo dei trasporti. Usa il nostro simulatore 'What-If' per confrontare il tuo caso specifico con il reddito italiano attuale prima di decidere." } },
- { "@type": "Question", "name": "Quanto si risparmia vivendo in Italia e lavorando in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Sul solo netto dipende dal lordo. Con i parametri predefiniti del calcolatore (single senza figli, 30 anni, cassa malati del residente CHF 450 al mese), a CHF 40.000 lordi l'anno il nuovo frontaliere trattiene circa CHF 2.500 in più di un residente in Svizzera, a CHF 60.000 circa CHF 3.600 in meno e a CHF 80.000 circa CHF 8.100 in meno. Il vantaggio di abitare in Italia viene da affitto e spesa, che il calcolatore non include: confronta i tuoi costi reali e aggiungi trasporto e assicurazione sanitaria." } },
+ { "@type": "Question", "name": "Quanto si risparmia vivendo in Italia e lavorando in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Sul solo netto dipende dal lordo. Con i parametri predefiniti del calcolatore (1 CHF = 1,08 €, single senza figli, 30 anni, cassa malati del residente CHF 450 al mese), a CHF 40.000 lordi l'anno il nuovo frontaliere trattiene circa CHF 2.600 in più di un residente in Svizzera, a CHF 60.000 circa CHF 3.500 in meno e a CHF 80.000 circa CHF 8.100 in meno. Il vantaggio di abitare in Italia viene da affitto e spesa, che il calcolatore non include: confronta i tuoi costi reali e aggiungi trasporto e assicurazione sanitaria." } },
  { "@type": "Question", "name": "Come confrontare due offerte di lavoro CH con stipendi diversi?", "acceptedAnswer": { "@type": "Answer", "text": "Non confrontare solo il lordo: usa il simulatore 'Confronto RAL CH-IT' inserendo entrambi i lordi, lo stesso stato civile/figli e il comune di residenza. Confronta poi netto mensile in EUR, tredicesima (non è obbligatoria per legge: dipende dal contratto o dal CCL), contributi LPP (7–18% in base all'età), partecipazione LAMal del datore (se presente), e benefit (mensa, buoni pasto, auto aziendale). Una differenza di CHF 500 lordi può diventare solo 250–300 € netti." } }
  ]
  }
@@ -823,7 +823,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto guadagna in media un frontaliere in Ticino?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Dipende da settore, ruolo ed esperienza: le statistiche ufficiali sui salari sono pubblicate dall'USTAT. Per il netto, secondo il calcolatore un nuovo frontaliere single senza figli entro 20 km, a 30 anni, con CHF 60.000 lordi l'anno porta a casa circa CHF 40.100 (circa CHF 3.300 al mese) e con CHF 80.000 circa CHF 49.300 (circa CHF 4.100 al mese), dopo contributi, imposta alla fonte e IRPEF."
+ "text": "Dipende da settore, ruolo ed esperienza: le statistiche ufficiali sui salari sono pubblicate dall'USTAT. Per il netto, secondo il calcolatore (1 CHF = 1,08 €) un nuovo frontaliere single senza figli entro 20 km, a 30 anni, con CHF 60.000 lordi l'anno porta a casa circa CHF 40.100 (circa CHF 3.300 al mese) e con CHF 80.000 circa CHF 49.300 (circa CHF 4.100 al mese), dopo contributi, imposta alla fonte e IRPEF."
  }
  },
  {
@@ -2417,7 +2417,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "FAQPage",
  "mainEntity": [
  { "@type": "Question", "name": "Qual è la differenza tra RAL italiana e salario lordo svizzero?", "acceptedAnswer": { "@type": "Answer", "text": "La RAL italiana (Retribuzione Annua Lorda) è il totale lordo prima di tasse e contributi sociali dipendente. In Svizzera, il concetto equivalente è il salario lordo annuo (Bruttolohn), ma la composizione cambia: l'INPS (9,19% dipendente) è sostituito da AVS (5,3%), AC (1,1%) e LPP (variabile per età), e l'imposta alla fonte si preleva in busta paga; il nuovo frontaliere paga poi anche l'IRPEF con credito per l'imposta svizzera. A parità di importo il netto cambia quindi con il regime fiscale: confronta i netti col calcolatore, non i lordi." } },
- { "@type": "Question", "name": "Come si confronta il netto tra Italia e Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il confronto corretto considera: 1) RAL in valuta locale (EUR in Italia, CHF in Svizzera), 2) Contributi sociali obbligatori, 3) Imposte (IRPEF+addizionali in Italia; in Svizzera l'imposta alla fonte e, per il nuovo frontaliere, anche l'IRPEF italiana), 4) Costo vita. Secondo il calcolatore, con CHF 70.000 lordi l'anno un frontaliere single a 30 anni ha circa CHF 3.700 netti al mese se nuovo e circa CHF 4.700 se vecchio. Il netto di un'offerta italiana va preso dalla sua busta paga; contano anche affitto, trasporti e assicurazione." } },
+ { "@type": "Question", "name": "Come si confronta il netto tra Italia e Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il confronto corretto considera: 1) RAL in valuta locale (EUR in Italia, CHF in Svizzera), 2) Contributi sociali obbligatori, 3) Imposte (IRPEF+addizionali in Italia; in Svizzera l'imposta alla fonte e, per il nuovo frontaliere, anche l'IRPEF italiana), 4) Costo vita. Secondo il calcolatore (1 CHF = 1,08 €), con CHF 70.000 lordi l'anno un frontaliere single a 30 anni ha circa CHF 3.700 netti al mese se nuovo e circa CHF 4.700 se vecchio. Il netto di un'offerta italiana va preso dalla sua busta paga; contano anche affitto, trasporti e assicurazione." } },
  { "@type": "Question", "name": "Per un nuovo frontaliere, il confronto cambia?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Per confrontare stipendi italiani e svizzeri devi includere, oltre a contributi e imposta svizzera, l’imposta italiana con credito per le imposte svizzere. Per un nuovo frontaliere fiscale la trattenuta svizzera è l’80% dell’ordinaria. Franchigia, detrazioni, cambio e costi di viaggio incidono sul netto: non si può dedurre un vantaggio percentuale fisso dal solo status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Il 13° stipendio è incluso nella RAL?", "acceptedAnswer": { "@type": "Answer", "text": "In Italia sì: la RAL di norma include 13esima (e 14esima dove prevista dal CCNL). In Svizzera la tredicesima non è obbligatoria per legge ma è tipicamente contrattuale: il contratto può indicare 12 mensilità più tredicesima (total package) oppure 13 mensilità esplicite. Verificare sempre il contratto e il CCL di settore: con CHF 5.000 lordi al mese, la tredicesima vale CHF 5.000 l'anno." } },
  { "@type": "Question", "name": "Come incide il comune di residenza italiana sul confronto?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri, il comune italiano di residenza determina l'addizionale comunale IRPEF (0–0,9%) e indirettamente altre imposte locali (IMU, TARI, TASI). Un frontaliere residente a Como (addizionale 0,8%) paga centinaia di euro in più rispetto a un residente in un comune con addizionale azzerata grazie ai ristorni. Il simulatore include i dati dei principali comuni di frontiera per un confronto preciso." } },
@@ -4308,7 +4308,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  jobsObservatory: {
  title: 'Osservatorio stipendi e lavori piu cercati in Ticino',
- description: 'Osservatorio aggiornato ogni giorno su stipendi, ruoli piu richiesti, aziende che assumono e localita piu attive nel lavoro in Ticino. Dati collegati alle.',
+ description: 'Offerte attive in Ticino per ruolo, azienda e località. L’osservatorio distingue gli stipendi dichiarati negli annunci dalle stime del portale.',
  keywords: 'stipendi ticino, lavori piu cercati ticino, aziende che assumono ticino, offerte lavoro ticino oggi, osservatorio lavoro ticino, stipendi frontalieri ticino',
  ogTitle: 'Osservatorio stipendi e lavori in Ticino',
  ogDescription: 'Dati giornalieri su stipendi osservati negli annunci, ruoli piu pubblicati, aziende che assumono e localita piu attive nel mercato del lavoro ticinese.',
@@ -4336,7 +4336,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "FAQPage",
  "mainEntity": [
  { "@type": "Question", "name": "Come vengono calcolati i ruoli piu richiesti in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "La pagina usa il volume di annunci attivi e pubblicati nel job board Frontaliere Ticino per mostrare ruoli, aziende e localita piu dinamici." } },
- { "@type": "Question", "name": "Gli stipendi mostrati sono netti o lordi?", "acceptedAnswer": { "@type": "Answer", "text": "L osservatorio usa i salary range annuali lordi presenti negli annunci e ne calcola medie e mediane osservate per aziende, localita e ruoli." } },
+ { "@type": "Question", "name": "Gli stipendi mostrati sono netti o lordi?", "acceptedAnswer": { "@type": "Answer", "text": "Gli importi sono in CHF lordi annui. Gli stipendi dichiarati negli annunci sono distinti dalle stime del portale." } },
  { "@type": "Question", "name": "Con quale frequenza viene aggiornato l osservatorio?", "acceptedAnswer": { "@type": "Answer", "text": "L osservatorio viene aggiornato ogni giorno quando il job board viene rigenerato con i nuovi annunci, le rimozioni e gli aggiornamenti." } }
  ]
  }
@@ -6564,6 +6564,15 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "description": "Piattaforma informativa per frontalieri italiani in Svizzera",
  "inLanguage": "it"
  },
+  {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${BASE_URL}/chi-siamo/#responsabile`,
+  "name": "Valerie Linc",
+  "jobTitle": "CEO",
+  "sameAs": ["https://www.linkedin.com/in/valerie-linc-543715174/"],
+  "worksFor": { "@id": `${BASE_URL}/#organization` }
+  },
   {
   "@context": "https://schema.org",
   "@type": "Organization",

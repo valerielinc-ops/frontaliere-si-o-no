@@ -1,16 +1,20 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { Search, X, ArrowRight, Calculator, Layers, PiggyBank, BookOpen, BarChart2, HelpCircle, ArrowRightLeft, Phone, Car, Heart, Building2, AlertTriangle, Briefcase, ShoppingCart, Euro, TrendingUp, Sparkles, MapPin, Calendar, PartyPopper, FileText, GraduationCap, Building, Compass, BriefcaseBusiness, MessageSquare, Map as MapIcon, Baby, Award, Scale, Home, Mail, Handshake, Video, Sunrise, User as UserIcon, Gift, Hammer, BookA, BarChart3, Wrench, Users, Clock, Newspaper, Receipt, Banknote, Coins, Star } from 'lucide-react';
-import { useTranslation, loadAllTranslations, getCantonI18nParams } from '@/services/i18n';
+import { useTranslation, loadAllTranslations, loadBlogMeta, getCantonI18nParams } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import { resilientImport } from '@/services/resilientImport';
 import { ALL_GLOSSARY_TERM_IDS } from '@/services/router';
-import { learnRuntimeCantonSlugs } from '@/services/router';
+import { learnRuntimeBlogSlugs, learnRuntimeCantonSlugs, learnRuntimeSwissSlugs } from '@/services/router';
 import type { GlossaryTermId, BlogArticleId } from '@/services/router';
 import type { ArticleSection } from '@/services/articleSections';
 import { loadLiveCantonArticleSections, localizeCantonArticleSections, type RuntimeCantonArticleSection } from '@/services/runtimeArticleSections';
 import { publishedSlugsForIds } from '@/services/runtimeArticleResolution';
 import { fetchArticleOverlay } from '@/services/articlesOverlay';
+import { onOpenSiteSearch } from './siteSearchBus';
+import { rankSearchEntries, type SearchKind } from './siteSearchRanking';
+import { normalizeSearchText } from '@/services/searchText';
+import type { SearchPlace } from './siteSearchPlaces';
 
 interface SearchResult {
  id: string;
@@ -28,6 +32,10 @@ interface SearchResult {
  blogSection?: ArticleSection;
  /** Localized runtime slug, learned before the result is exposed. */
  blogSlug?: string;
+ /** Static page outside the app's tabs: the result loads this address. */
+ href?: string;
+ /** Tools and guides rank above articles; see `siteSearchRanking`. */
+ kind?: SearchKind;
 }
 
 /** Filter params that SiteSearch can pass to the job board when navigating */
@@ -95,6 +103,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
       subTab: row.id,
       blogSection: section.section,
       blogSlug: slugById.get(row.id)?.[locale] || row.id,
+      kind: 'article',
       icon: Newspaper,
       color: 'text-accent',
       keywords: [section.displayName.toLowerCase(), ...row.id.split('-').filter((word) => word.length > 2)],
@@ -108,6 +117,53 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
   void load().catch(() => {
    if (!cancelled) setCantonSearchResults([]);
   });
+  return () => {
+   cancelled = true;
+  };
+ }, [isOpen, locale]);
+
+ // Article titles are not part of the page translations: without this the
+ // bundled articles never reach the index until the articles tab was visited.
+ const [articleTitlesVersion, setArticleTitlesVersion] = useState(0);
+ const [places, setPlaces] = useState<SearchPlace[]>([]);
+ const [recentArticles, setRecentArticles] = useState<SearchResult[]>([]);
+ useEffect(() => {
+  if (!isOpen) return;
+  let cancelled = false;
+  loadBlogMeta('frontaliere').then(() => {
+   if (!cancelled) setArticleTitlesVersion((version) => version + 1);
+  }).catch(() => { /* tools and guides stay searchable */ });
+  import('./siteSearchPlaces').then((m) => {
+   if (!cancelled) setPlaces(m.searchPlaces(locale));
+  }).catch(() => { /* tools and guides stay searchable */ });
+  // Articles published after this build, from the same recent index the
+  // article lists read.
+  const loadRecent = async () => {
+   const results = await Promise.all((['frontaliere', 'svizzera'] as const).map(async (section) => {
+    const rows = await fetchArticleOverlay(section, locale).catch(() => []);
+    const slugPairs = await publishedSlugsForIds(section, rows.map((row) => row.id)).catch(() => []);
+    const slugById = new globalThis.Map(slugPairs);
+    for (const [id, slugs] of slugPairs) {
+     if (section === 'frontaliere') learnRuntimeBlogSlugs(id, slugs);
+     else learnRuntimeSwissSlugs(id, slugs);
+    }
+    return rows.map((row) => ({
+     id: section === 'frontaliere' ? `blog-${row.id}` : `blog-svizzera-${row.id}`,
+     title: row.title,
+     description: row.excerpt || row.title,
+     section: t('nav.blog') || 'Articoli',
+     tab: 'blog',
+     subTab: row.id,
+     ...(section === 'svizzera' ? { blogSection: section, blogSlug: slugById.get(row.id)?.[locale] || row.id } : {}),
+     icon: Newspaper,
+     color: 'text-accent',
+     keywords: row.id.split('-').filter((word) => word.length > 2),
+     kind: 'article',
+    } satisfies SearchResult));
+   }));
+   if (!cancelled) setRecentArticles(results.flat());
+  };
+  void loadRecent().catch(() => { /* bundled articles stay searchable */ });
   return () => {
    cancelled = true;
   };
@@ -200,7 +256,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  subTab: 'health',
  icon: Heart,
  color: 'text-danger',
- keywords: ['assicurazione', 'sanitaria', 'lamal', 'health', 'insurance', 'cassa malati', 'ssn', 'santé', 'krankenversicherung', 'medical'],
+ keywords: ['assicurazione', 'sanitaria', 'lamal', 'health', 'insurance', 'cassa malati', 'ssn', 'santé', 'krankenversicherung', 'medical', 'diritto d’opzione', 'right of option', 'Optionsrecht', 'droit d’option'],
  },
  {
  id: 'transport',
@@ -387,7 +443,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  subTab: 'pension',
  icon: PiggyBank,
  color: 'text-success',
- keywords: ['pensione', 'avs', 'lpp', 'pilastro', 'contributi', 'pension', 'retirement', 'rente', 'retraite', 'ahv', 'bvg'],
+ keywords: ['pensione', 'avs', 'lpp', 'secondo pilastro', 'primo pilastro', 'contributi', 'pension', 'retirement', 'rente', 'retraite', 'ahv', 'bvg'],
  },
  {
  id: 'pillar3',
@@ -1151,6 +1207,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  icon: BookA,
  color: 'text-info',
  keywords: [title.toLowerCase(), 'glossario', 'definizione', termId.toLowerCase().replace(/([A-Z])/g, ' $1').trim()],
+ kind: 'glossary',
  });
  }
  }
@@ -1171,6 +1228,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  icon: Newspaper,
  color: 'text-accent',
  keywords: articleId.split('-').filter(w => w.length > 2),
+ kind: 'article',
  });
  }
  }
@@ -1213,58 +1271,49 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  icon: Calculator,
  color: 'text-accent',
  keywords: [...lp.keywords, 'simulazione', 'salary', 'landing', 'calcolo'],
+ // One example figure each: below the calculator and the tools.
+ kind: 'glossary',
  });
  }
 
  return entries;
- }, [t, blogArticleIds]);
+ }, [t, blogArticleIds, articleTitlesVersion]);
 
- // Combined search index: static entries + dynamic entries
- const fullSearchIndex = useMemo(() => [...searchIndex, ...dynamicEntries, ...cantonSearchResults], [searchIndex, dynamicEntries, cantonSearchResults]);
+ // Combined search index: static entries, dynamic entries, static pages and
+ // the articles published after this build (skipped when already listed).
+ const fullSearchIndex = useMemo(() => {
+  const listed = new globalThis.Set([...searchIndex, ...dynamicEntries, ...cantonSearchResults].map((entry) => entry.id));
+  return [
+   ...searchIndex,
+   ...places.map((place): SearchResult => ({
+    ...place,
+    section: t('nav.guida') || 'Guida',
+    tab: 'guida',
+    icon: place.kind === 'place' ? MapPin : BookOpen,
+    color: 'text-info',
+   })),
+   ...dynamicEntries,
+   ...cantonSearchResults,
+   ...recentArticles.filter((entry) => !listed.has(entry.id)),
+  ];
+ }, [searchIndex, places, dynamicEntries, cantonSearchResults, recentArticles, t]);
 
- // Fuzzy search function
- const searchResults = useMemo(() => {
- if (!query.trim()) return [];
-
- const q = query.toLowerCase().trim();
- const words = q.split(/\s+/);
-
- const scored = fullSearchIndex.map(item => {
- let score = 0;
- const titleLower = item.title.toLowerCase();
- const descLower = item.description.toLowerCase();
- const keywordsStr = item.keywords.join(' ').toLowerCase();
-
- for (const word of words) {
- if (titleLower.includes(word)) score += 10;
- if (keywordsStr.includes(word)) score += 5;
- if (descLower.includes(word)) score += 3;
- if (item.section.toLowerCase().includes(word)) score += 2;
- }
-
- return { ...item, score };
- });
-
- return scored
- .filter(r => r.score > 0)
- .sort((a, b) => b.score - a.score)
- .slice(0, 8);
- }, [query, fullSearchIndex]);
+ const searchResults = useMemo(() => rankSearchEntries(fullSearchIndex, query), [query, fullSearchIndex]);
 
  // Fuzzy suggestions for the"no results" guided state
  const noResultsSuggestions = useMemo(() => {
  if (searchResults.length > 0 || !query.trim()) return [];
- const q = query.toLowerCase().trim();
+ const q = normalizeSearchText(query);
  const qStart = q.slice(0, Math.max(3, Math.ceil(q.length * 0.6)));
  return fullSearchIndex
  .map(item => {
  let score = 0;
  for (const kw of item.keywords) {
- const kwLower = kw.toLowerCase();
+ const kwLower = normalizeSearchText(kw);
  if (kwLower.includes(qStart)) score += 3;
  else if (qStart.includes(kwLower.slice(0, 3))) score += 1;
  }
- if (item.title.toLowerCase().includes(qStart)) score += 5;
+ if (normalizeSearchText(item.title).includes(qStart)) score += 5;
  return { ...item, score };
  })
  .filter(r => r.score > 0)
@@ -1296,6 +1345,9 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  window.addEventListener('keydown', handleKeyDown);
  return () => window.removeEventListener('keydown', handleKeyDown);
  }, []);
+
+ // Pages with their own search button (the 404) open this dialog.
+ useEffect(() => onOpenSiteSearch(() => setIsOpen(true)), []);
 
  // Focus input when opened + ensure all translations are loaded
  useEffect(() => {
@@ -1361,6 +1413,10 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  setIsOpen(false);
  Analytics.trackSearch(query);
  setQuery('');
+ if (result.href) {
+  window.location.assign(result.href);
+  return;
+ }
  onNavigate(result.tab, result.subTab, result._filterParams, result.blogSection, result.blogSlug);
  }, [onNavigate, query]);
 
@@ -1535,6 +1591,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  return (
  <button
  key={result.id}
+ data-search-result={result.id}
  onClick={() => handleSelect(result)}
  className={`w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors ${
  index === selectedIndex

@@ -17,7 +17,7 @@ import { BORDER_WAIT_HYDRATION_JS } from '../build-plugins/borderWaitHydrationSc
 import { generateBorderWaitPages, type BorderWaitCurrent } from '../build-plugins/borderWaitPagesPlugin';
 import { buildOggiPath, buildRegionalHubPath, buildRootHubPath } from '../build-plugins/borderWaitData';
 import { renderPage } from '../build-plugins/borderWaitMapPlugin';
-import { BORDER_READING_MAX_AGE_MS } from '../services/dataFreshness';
+import { BORDER_ADVICE_MAX_AGE_MS, BORDER_READING_MAX_AGE_MS } from '../services/dataFreshness';
 import {
   DECISION_MOMENT_BRIDGE_EVENT,
   DECISION_MOMENT_QUEUE_KEY,
@@ -50,6 +50,8 @@ function liveDoc(slug: string, minutes: number) {
   };
 }
 
+let ageTimer: ReturnType<typeof setInterval> | undefined;
+
 async function hydrate(html: string, documents = [liveDoc('chiasso-brogeda', 3), liveDoc('gaggiolo', 4)]) {
   document.documentElement.innerHTML = new DOMParser().parseFromString(html, 'text/html').documentElement.innerHTML;
   // jsdom can discard the entire CSS declaration list for a border shorthand
@@ -66,7 +68,9 @@ async function hydrate(html: string, documents = [liveDoc('chiasso-brogeda', 3),
   const containers = [...document.querySelectorAll<HTMLElement>('[data-bw-crossing]')];
   const classesBefore = containers.map((el) => el.className);
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ documents }) }));
+  const interval = vi.spyOn(globalThis, 'setInterval');
   new Function(BORDER_WAIT_HYDRATION_JS)();
+  ageTimer = interval.mock.results.at(-1)?.value;
   await vi.waitFor(() => {
     expect(document.querySelector('[data-bw-crossing]')?.getAttribute('data-bw-hydrated')).toBe('true');
   });
@@ -80,6 +84,7 @@ const slotText = (kind: 'hub' | 'advice', slot: string) =>
   swapHost(kind)?.querySelector(`[data-bw-swap-out] [data-bw-slot="${slot}"]`)?.textContent;
 
 afterEach(() => {
+  clearInterval(ageTimer);
   clearTimeout((window as unknown as { __bwTimer?: ReturnType<typeof setTimeout> }).__bwTimer);
   delete (window as unknown as Record<string, unknown>)[DECISION_MOMENT_QUEUE_KEY];
   vi.unstubAllGlobals();
@@ -247,7 +252,7 @@ describe('border-wait hydration — present-tense blocks follow the live reading
 
   it('leaf: advice and status tile follow the live tone', async () => {
     const html = pages[buildOggiPath('it', 'chiasso-brogeda')];
-    expect(html).toMatch(/data-bw-swap=["']?advice["']? data-bw-swap-state=["']?bad/);
+    expect(html).toMatch(/data-bw-swap=["']?advice["']? data-bw-swap-state=["']?unavailable/);
     await hydrate(html, [liveDoc('chiasso-brogeda', 3)]);
 
     expect(swapHost('advice')?.getAttribute('data-bw-swap-state')).toBe('ok');
@@ -256,18 +261,30 @@ describe('border-wait hydration — present-tense blocks follow the live reading
     expect(tile?.getAttribute('style')).toContain('var(--color-success-subtle)');
   });
 
-  it('leaf: a swapped advice is the build-time advice of that tone and prints no minutes', async () => {
-    // Snapshot 21 min → the build renders the «bad» advice with the real wait.
-    // A live 20 min swaps to the «bad» template: same text, because the advice
-    // depends on the tone and the historical hours only, never on the minutes.
+  it('leaf: live advice matches the emitted template for its tone and prints no minutes', async () => {
     const html = pages[buildOggiPath('it', 'chiasso-brogeda')];
-    document.documentElement.innerHTML = new DOMParser().parseFromString(html, 'text/html').documentElement.innerHTML;
-    const buildTime = swapShown('advice');
+    const staticPage = new DOMParser().parseFromString(html, 'text/html');
+    const template = staticPage.querySelector<HTMLTemplateElement>('[data-bw-swap="advice"] template[data-bw-state="bad"]');
+    expect(template).not.toBeNull();
+    const expected = template?.content.textContent?.replace(/\s+/g, ' ').trim();
+    expect(expected).toContain('Coda lunga');
     await hydrate(html, [liveDoc('chiasso-brogeda', 20)]);
 
-    expect(swapHost('advice')?.getAttribute('data-bw-swap-state')).toBe('bad');
-    expect(swapShown('advice')).toBe(buildTime);
+    await vi.waitFor(() => expect(swapHost('advice')?.getAttribute('data-bw-swap-state')).toBe('bad'));
+    expect(swapShown('advice')).toBe(expected);
     expect(swapShown('advice')).not.toMatch(/\d+\s*min\b/);
+  });
+
+  it.each([0, 20])('leaf: a reading older than 30 minutes gives no crossing advice (%i min wait)', async (minutes) => {
+    const reading = liveDoc('chiasso-brogeda', minutes);
+    reading.fields.lastUpdate.timestampValue = new Date(Date.now() - BORDER_ADVICE_MAX_AGE_MS - 60_000).toISOString();
+    await hydrate(pages[buildOggiPath('it', 'chiasso-brogeda')], [reading]);
+
+    const tile = document.querySelector('section[data-bw-crossing="chiasso-brogeda"]');
+    expect(tile?.querySelector('[data-bw-field="totalCrossingMinutes"]')?.textContent).toBe(`${minutes} min`);
+    expect(swapHost('advice')?.getAttribute('data-bw-swap-state')).toBe('unavailable');
+    expect(swapShown('advice')).toContain('Tempi di attesa non disponibili');
+    expect(swapHost('advice')?.querySelector('[data-bw-swap-out] [data-bw-advice-status]')).toBeNull();
   });
 
   it('a non-numeric live wait counts as a missing reading', async () => {

@@ -11752,12 +11752,12 @@
     },
     {
       "id": "med-ipersonal-cf2d83b93d4a",
-      "slug": "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be",
+      "slug": "efz-per-metalmeccanismi-ipersonal-ag-lyss-be",
       "slugByLocale": {
-        "it": "efz-per-metalmeccanismi-ipersonal-ag-lyss-be",
-        "en": "metalworker-efz-ipersonal-ag-lyss-be",
-        "de": "metallbauer-in-efz-100-ipersonal-ag-region-lyss-be",
-        "fr": "efz-des-metallurgistes-ipersonal-ag-lyss-be"
+        "it": "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be",
+        "en": "metalworker-efz-ipersonal-ag-region-lyss-be",
+        "de": "metallbauer-in-efz-ipersonal-ag-lyss-be",
+        "fr": "efz-des-metallurgistes-ipersonal-ag-region-lyss-be"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -11804,9 +11804,7 @@
         "metalworker-efz-ipersonal-ag-lyss-be",
         "efz-des-metallurgistes-ipersonal-ag-lyss-be",
         "efz-per-metalmeccanismi-ipersonal-ag-lyss-be",
-        "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be",
-        "metalworker-efz-ipersonal-ag-region-lyss-be",
-        "efz-des-metallurgistes-ipersonal-ag-region-lyss-be"
+        "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -11824,14 +11822,14 @@
           "metallbauer-in-efz-100-ipersonal-ag-region-lyss-be",
           "efz-per-metalmeccanismi-ipersonal-ag-lyss-be",
           "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be",
-          "metalworker-efz-ipersonal-ag-region-lyss-be"
+          "metalworker-efz-ipersonal-ag-lyss-be"
         ],
         "de": [
           "metalworker-efz-ipersonal-ag-lyss-be",
           "efz-des-metallurgistes-ipersonal-ag-lyss-be",
           "efz-per-metalmeccanismi-ipersonal-ag-lyss-be",
           "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be",
-          "metallbauer-in-efz-ipersonal-ag-lyss-be"
+          "metallbauer-in-efz-100-ipersonal-ag-region-lyss-be"
         ],
         "fr": [
           "metallbauer-in-efz-ipersonal-ag-lyss-be",
@@ -11839,7 +11837,7 @@
           "metallbauer-in-efz-100-ipersonal-ag-region-lyss-be",
           "efz-per-metalmeccanismi-ipersonal-ag-lyss-be",
           "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be",
-          "efz-des-metallurgistes-ipersonal-ag-region-lyss-be"
+          "efz-des-metallurgistes-ipersonal-ag-lyss-be"
         ]
       },
       "firstSeenAt": "2026-11-21T21:45:40.097Z",

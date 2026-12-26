@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, Calculator, MapPinned, Scale, Sparkles } from 'lucide-react';
-import { useLocale } from '@/services/i18n';
+import { useLocale, useTranslation } from '@/services/i18n';
+import { asksOtherParentWork, effectiveOtherParentWork, type OtherParentWork } from '@/services/calculatorHousehold';
 import { buildPath, type AppRoute } from '@/services/router';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { PENSION_PARAMETERS_YEAR } from '@/services/pensionParameters';
@@ -367,6 +368,10 @@ const SeasonalNaspiSimulator: React.FC = () => {
   const [maritalStatus, setMaritalStatus] = useState<MaritalStatus>('SINGLE');
   const [spouseWorks, setSpouseWorks] = useState(false);
   const [children, setChildren] = useState(0);
+  const [otherParentWork, setOtherParentWork] = useState<OtherParentWork>();
+  const { t } = useTranslation();
+  const household = { maritalStatus, children, spouseWorks, familyMembers: 1, otherParentWork };
+  const otherParent = effectiveOtherParentWork(household);
   const [monthsWorked, setMonthsWorked] = useState(8);
   const [contributedMonthsLast4Years, setContributedMonthsLast4Years] = useState(48);
   const [monthsAlreadyIndemnifiedInQuadriennio, setMonthsAlreadyIndemnifiedInQuadriennio] = useState(0);
@@ -387,11 +392,12 @@ const SeasonalNaspiSimulator: React.FC = () => {
     maritalStatus,
     spouseWorks,
     children,
+    otherParentWork: otherParent,
     distanceZone,
     addizionaleComunalePercent: comune.irpefAddizionale,
     exchangeRate,
     ticinoWithholdingTaxYear: tariffYear,
-  }), [tariffYear, grossMonthlyCHF, contributedMonthsLast4Years, monthsAlreadyIndemnifiedInQuadriennio, age, maritalStatus, spouseWorks, children, distanceZone, comune.irpefAddizionale, exchangeRate]);
+  }), [tariffYear, grossMonthlyCHF, contributedMonthsLast4Years, monthsAlreadyIndemnifiedInQuadriennio, age, maritalStatus, spouseWorks, children, otherParent, distanceZone, comune.irpefAddizionale, exchangeRate]);
 
   const monthsOnNaspi = 12 - monthsWorked;
 
@@ -510,6 +516,21 @@ const SeasonalNaspiSimulator: React.FC = () => {
                 className="w-full rounded-xl border border-edge bg-surface px-3 py-2 text-sm text-body"
               />
             </label>
+            {asksOtherParentWork(household) && (
+              <label className="space-y-1.5">
+                <span className="text-xs font-semibold text-muted">{t('input.otherParentWork')}</span>
+                <select
+                  value={otherParent}
+                  onChange={(e) => setOtherParentWork(e.target.value as OtherParentWork)}
+                  className="w-full rounded-xl border border-edge bg-surface px-3 py-2 text-sm text-body"
+                >
+                  <option value="NONE">{t('input.otherParent.none')}</option>
+                  <option value="IT">{t('input.otherParent.it')}</option>
+                  <option value="CH">{t('input.otherParent.ch')}</option>
+                </select>
+                {otherParent === 'IT' && <span className="block text-xs text-subtle">{t('calc.notes.familyAllowanceDifferential')}</span>}
+              </label>
+            )}
             <label className="space-y-1.5">
               <span className="text-xs font-semibold text-muted">{copy.labelMonthsWorked}: {monthsWorked}</span>
               <input

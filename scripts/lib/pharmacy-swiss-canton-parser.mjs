@@ -257,22 +257,17 @@ function swissFetchWeek(fetchedAt) {
   localDate.setUTCDate(localDate.getUTCDate() - weekday + 1);
   const startMs = localDate.getTime();
   localDate.setUTCDate(localDate.getUTCDate() + 7);
-  return { startMs, endMs: localDate.getTime(), startDate: new Date(startMs).toISOString().slice(0, 10) };
+  return { year: values.year, startMs, endMs: localDate.getTime(), startDate: new Date(startMs).toISOString().slice(0, 10) };
 }
 
-function hasDutyInFetchWeek(rows, fetchedAt) {
-  const week = swissFetchWeek(fetchedAt);
-  if (!week) throw new Error(`Invalid Solothurn fetch timestamp: ${fetchedAt}`);
-  return {
-    week,
-    // A fetch after the current Sunday's interval has ended correctly marks
-    // that source row as expired. It still proves that the official calendar
-    // covered the fetch week; operational consumers keep filtering to
-    // `verified` rows when they publish a currently active duty.
-    covered: rows.some((row) => (row.status === 'verified' || row.status === 'expired')
-      && Date.parse(row.endsAt) > week.startMs
-      && Date.parse(row.startsAt) < week.endMs),
-  };
+function hasDutyInFetchWeek(rows, week) {
+  // A fetch after the current Sunday's interval has ended correctly marks
+  // that source row as expired. It still proves that the official calendar
+  // covered the fetch week; operational consumers keep filtering to
+  // `verified` rows when they publish a currently active duty.
+  return rows.some((row) => (row.status === 'verified' || row.status === 'expired')
+    && Date.parse(row.endsAt) > week.startMs
+    && Date.parse(row.startsAt) < week.endMs);
 }
 
 function delemontIdentity(name, sourceUrl, fetchedAt) {
@@ -463,12 +458,12 @@ function germanMonthNumber(value) {
   return GERMAN_MONTHS.get(normalizeWhitespace(value).toLocaleLowerCase('de')) || null;
 }
 
-function parseGermanDate(value, expectedYear) {
+function parseGermanDate(value, localYear) {
   const match = /(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag),?\s+(\d{1,2})\.\s+([^\s]+)\s+(\d{4})/i.exec(normalizeWhitespace(value));
   if (!match) return null;
   const month = germanMonthNumber(match[2]);
   const year = Number(match[3]);
-  if (!month || !Number.isInteger(year) || year !== expectedYear) return null;
+  if (!month || !Number.isInteger(year) || Math.abs(year - localYear) > 1) return null;
   return isoDate(year, month, Number(match[1]));
 }
 
@@ -483,8 +478,9 @@ function solothurnIdentity(rawName, postalCity, sourceUrl, fetchedAt) {
   return identity(known.id, known.name, known.city, sourceUrl, fetchedAt, 'SO', 'association');
 }
 
-export function parseSolothurnDutyPage({ html, sourceUrl, fetchedAt, calendarYear = new Date().getUTCFullYear() } = {}) {
-  if (!Number.isInteger(calendarYear)) throw new Error(`Invalid Solothurn calendar year: ${calendarYear}`);
+export function parseSolothurnDutyPage({ html, sourceUrl, fetchedAt } = {}) {
+  const fetchWeek = swissFetchWeek(fetchedAt);
+  if (!fetchWeek) throw new Error(`Invalid Solothurn fetch timestamp: ${fetchedAt}`);
   const pageText = stripHtml(String(html || ''));
   if (!/Die Apotheken des Kantons Solothurn sind in 3 Regionen aufgeteilt/i.test(pageText)
     || !/Notfalldienst an Sonn- und Feiertagen/i.test(pageText)) {
@@ -512,8 +508,9 @@ export function parseSolothurnDutyPage({ html, sourceUrl, fetchedAt, calendarYea
     if (values.length < 5) continue;
     const region = SOLOTHURN_REGIONS[normalizeKey(values[0])];
     if (!region) throw new Error(`Solothurn duty region is not allowlisted: ${values[0]}`);
-    const date = parseGermanDate(values[1], calendarYear);
-    if (!date) throw new Error(`Solothurn duty date is invalid or outside ${calendarYear}: ${values[1]}`);
+    // AVSO publishes the upcoming calendar before the current calendar has ended.
+    const date = parseGermanDate(values[1], fetchWeek.year);
+    if (!date) throw new Error(`Solothurn duty date is invalid or outside the adjacent calendar years: ${values[1]}`);
     const pharmacy = solothurnIdentity(values[2], values[4], sourceUrl, fetchedAt);
     const rowId = `so-${region.key}-${date}`;
     if (seenRows.has(rowId)) throw new Error(`Solothurn calendar contains duplicate duty: ${rowId}`);
@@ -536,10 +533,8 @@ export function parseSolothurnDutyPage({ html, sourceUrl, fetchedAt, calendarYea
   if (regions.size !== Object.keys(SOLOTHURN_REGIONS).length) {
     throw new Error(`Solothurn calendar does not expose all three regions: ${[...regions].sort().join(', ') || 'none'}`);
   }
-  if (rows.length === 0) throw new Error(`Solothurn calendar contains no ${calendarYear} duty rows`);
-  const fetchWeek = hasDutyInFetchWeek(rows, fetchedAt);
-  if (!fetchWeek.covered) {
-    throw new Error(`Solothurn calendar has no duty in fetch week ${fetchWeek.week.startDate}`);
+  if (!hasDutyInFetchWeek(rows, fetchWeek)) {
+    throw new Error(`Solothurn calendar has no duty in fetch week ${fetchWeek.startDate}`);
   }
   rows.sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt) || a.id.localeCompare(b.id));
   return {

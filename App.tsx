@@ -266,6 +266,9 @@ import type { UserProfileData } from '@/components/pages/UserProfile';
 import type { ContactPrefill } from '@/components/pages/ContactPage';
 import { SubTabNav } from '@/components/navigation/SubTabNav';
 import { MobileMenuButton, MobileMenuPanel, setMobileMenuOpen } from '@/components/navigation/MobileMenu';
+import { MobileMenuLinks } from '@/components/navigation/MobileMenuLinks';
+import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
+import { runWhenCalculatorIdle } from '@/services/calculatorQuiet';
 import { RotatingItems } from '@/components/shared/RotatingItems';
 import type { SubTabItem } from '@/components/navigation/SubTabNav';
 import { ArticleSectionNavigation } from '@/components/navigation/ArticleSectionNav';
@@ -787,7 +790,7 @@ const App: React.FC = () => {
  // defaults to false on RC failure so links stay SHOWN.
  const killSwitches = useKillSwitches();
 
- const { inputs, setInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(activeTab, seoLanding);
+ const { inputs, setInputs, applyProfileInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(activeTab, seoLanding);
  const deferredResult = useDeferredValue(result);
  // The deferred value is useful after an existing result changes, but it must
  // not hide the first result forever when the transition is starved by other
@@ -864,7 +867,7 @@ const App: React.FC = () => {
   const prefilled = profileToSimInputs(profile);
   if (Object.keys(prefilled).length > 0) {
    profileAppliedInputsRef.current = { uid: authUser?.uid ?? null, values: prefilled };
-   setInputs(prev => ({ ...prev, ...prefilled }));
+   applyProfileInputs(prev => ({ ...prev, ...prefilled }));
   }
  }
  } catch (e) { reportCaughtError(e, 'app.loadUserProfile'); }
@@ -1232,6 +1235,8 @@ const App: React.FC = () => {
  const [newsletterActionEmail, setNewsletterActionEmail] = useState<string | null>(null);
  const [showNewsletterWelcome, setShowNewsletterWelcome] = useState(false);
  const [companyFollowFollowup, setCompanyFollowFollowup] = useState<CompanyFollowFollowup | null>(null);
+ useEscapeToClose(() => setCompanyFollowFollowup(null), !!companyFollowFollowup?.required);
+ useEscapeToClose(() => setShowNewsletterWelcome(false), showNewsletterWelcome);
  const [companyFollowRetry, setCompanyFollowRetry] = useState<null | (() => Promise<void>)>(null);
  const [companyFollowRetrying, setCompanyFollowRetrying] = useState(false);
  const [newsletterActionType, setNewsletterActionType] = useState<'unsubscribe' | 'resubscribe' | null>(null);
@@ -1804,6 +1809,7 @@ const App: React.FC = () => {
  let disposed = false;
  let queued = false;
  let promptTimeout: ReturnType<typeof setTimeout> | null = null;
+ let cancelWait = () => {};
  const trigger = () => {
  if (queued || window.sessionStorage.getItem(ONETAP_PROMPTED_KEY)) return;
  queued = true;
@@ -1825,9 +1831,9 @@ const App: React.FC = () => {
  requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
  };
  if (typeof idleWindow.requestIdleCallback === 'function') {
- idleWindow.requestIdleCallback(run, { timeout: 5000 });
+ idleWindow.requestIdleCallback(() => { cancelWait = runWhenCalculatorIdle(run); }, { timeout: 5000 });
  } else {
- run();
+ cancelWait = runWhenCalculatorIdle(run);
  }
  }, 2000);
  };
@@ -1837,6 +1843,7 @@ const App: React.FC = () => {
 
  return () => {
  disposed = true;
+ cancelWait();
  if (promptTimeout) clearTimeout(promptTimeout);
  for (const e of ['pointerdown', 'keydown', 'touchstart'] as const)
  window.removeEventListener(e, trigger, { capture: true });
@@ -1855,8 +1862,10 @@ const App: React.FC = () => {
  if (window.sessionStorage.getItem(ONETAP_PROMPTED_KEY)) return;
  if (window.sessionStorage.getItem(ONETAP_PENDING_KEY) !== '1') return;
 
+ return runWhenCalculatorIdle(() => {
  if (!claimOneTapPrompt(window.sessionStorage)) return;
  promptOneTap().catch(() => {});
+ });
  }, [authLoading, authUser, newsletterAutologinInFlight, isArticleDetailForAuth]);
 
  // Reader no-ads entitlement (#3655, part 2/2 of #2961): mounted ONCE here,
@@ -2970,6 +2979,8 @@ const App: React.FC = () => {
  <span className="text-sm font-medium">What&apos;s New</span>
  </button>
 
+ <MobileMenuLinks onOpenTab={handleTabChange} />
+
  {/* Profile / Login */}
  {authUser ? (
  <button
@@ -3225,8 +3236,9 @@ const App: React.FC = () => {
  path={notFoundPath}
  onNavigate={(tab, subTab) => {
  setNotFoundPath(undefined);
- handleTabChange(tab as ActiveTab);
- void subTab; // subTab handled by handleTabChange via existing subtab state
+ // The same navigation the site search uses: it opens the sub-tab
+ // the link names, not only its section.
+ handleSearchNavigate(tab, subTab);
  }}
  />
  </div>

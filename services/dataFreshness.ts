@@ -20,3 +20,5 @@ export function borderReadingState(value?: string | null, now = new Date()): 'li
   if (!iso) return 'unavailable';
   return now.getTime() - Date.parse(iso) > BORDER_READING_MAX_AGE_MS ? 'stale' : 'live';
 }
+
+export const BORDER_ADVICE_MAX_AGE_MS = 30 * 60 * 1000;

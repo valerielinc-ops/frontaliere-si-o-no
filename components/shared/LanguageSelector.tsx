@@ -1,44 +1,12 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { type Locale, getLocale, setLocale, onLocaleChange, LOCALE_LABELS } from '@/services/i18n';
-import { ensureArticleSlugData, ensureJobSlugMapForPath, isArticleRouteAvailableInLocale, parsePath, updatePathForLocale } from '@/services/router';
+import { type Locale, getLocale, onLocaleChange, LOCALE_LABELS } from '@/services/i18n';
+import { useAvailableLocales } from './useAvailableLocales';
+import { switchSiteLanguage } from '@/services/routerLocaleSwitch';
 import { Analytics } from '@/services/analytics';
-
-const allLocales = Object.keys(LOCALE_LABELS) as Locale[];
-
-/**
- * The locales offered for the page on screen: an article whose translation is
- * not published yet has no page in that language, so the language is hidden
- * instead of leading to a missing page. Every other page offers all locales.
- */
-function localesForCurrentPage(): Locale[] {
- if (typeof window === 'undefined') return allLocales;
- const { route } = parsePath(window.location.pathname);
- const pageLocale = getLocale();
- return allLocales.filter((locale) => locale === pageLocale || isArticleRouteAvailableInLocale(route, locale));
-}
 
 const LanguageSelector: React.FC = () => {
  const [isOpen, setIsOpen] = useState(false);
- // Bumped once the slug map of the page on screen is loaded: until then an
- // article is not proven to exist in the other languages (see
- // isArticleRouteAvailableInLocale), so the list is recomputed when it lands.
- const [slugDataVersion, setSlugDataVersion] = useState(0);
- // Recomputed each time the menu opens, so it follows the page on screen.
- const locales = React.useMemo(
-  () => (isOpen ? localesForCurrentPage() : allLocales),
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  [isOpen, slugDataVersion],
- );
-
- useEffect(() => {
- if (!isOpen || typeof window === 'undefined') return;
- let cancelled = false;
- const { route } = parsePath(window.location.pathname);
- ensureArticleSlugData(route).then(() => {
- if (!cancelled) setSlugDataVersion((version) => version + 1);
- });
- return () => { cancelled = true; };
- }, [isOpen]);
+ const locales = useAvailableLocales(isOpen);
  const [current, setCurrent] = useState<Locale>(getLocale());
  const [focusIdx, setFocusIdx] = useState(-1);
  const dropdownRef = useRef<HTMLDivElement>(null);
@@ -66,21 +34,11 @@ const LanguageSelector: React.FC = () => {
  }, [isOpen, current]);
 
  const handleSelect = useCallback(async (locale: Locale) => {
- try {
- // Per-slug shard fetch (~16 KB br) covering the current URL's job slug,
- // if any — updatePathForLocale / getLocalizedJobSlug only ever translate
- // the CURRENT slug, so the full slug-map monolith is not needed here
- // (issue #3526).
- await ensureJobSlugMapForPath();
- } catch {
- // Non-blocking
- }
- setLocale(locale);
- updatePathForLocale(locale);
- setCurrent(locale);
  setIsOpen(false);
  buttonRef.current?.focus();
  Analytics.trackSettingsChange('locale', locale);
+ await switchSiteLanguage(locale);
+ setCurrent(getLocale());
  }, []);
 
  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {

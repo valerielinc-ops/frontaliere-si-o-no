@@ -186,6 +186,8 @@ const LamalSsnBreakeven: React.FC<LamalSsnBreakevenProps> = ({
 
  return (
  <div>
+ <p className="mb-3 text-sm font-semibold text-strong">{t('health.lamalSsn.whoPays')}</p>
+
  {/* Inputs — fixed grid, zero-CLS */}
  <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
  <div>

@@ -12,6 +12,7 @@
 import { AI_USE_STATEMENT } from '../packages/articles/engine/shared/aiDisclosure';
 import { getBankComparisonContent, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { renderRevenueModelHtml } from '../services/revenueDisclosure';
+import { renderSiteOwnerHtml } from '../services/siteOwner';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { renderSchoolCalendarSource, renderSchoolYearLinks } from './schoolCalendarLinks';
 import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
@@ -957,19 +958,16 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  },
  '/compara-servizi/confronta-offerte-lavoro': {
  en: [
- 'The Swiss jobs section gathers job postings published on official company sources across Cantons Ticino, Graubünden and Valais, with data normalization to facilitate comparison between role, location, contract type, and match with your professional profile.',
- 'For each position, useful metadata is maintained: publication date, company, location, requirements, and direct link to apply on the employer\'s original website.',
- 'Listings are filtered for target cantons (TI, GR, VS) and updated daily by dedicated crawlers that monitor the HR portals of over 100 companies, public entities, and multinationals based in the region.',
+ 'To compare a job offer with your current pay, start with the annual gross amount, including any thirteenth salary, and spread both net amounts over 12 months. If you live in Italy and work in Ticino, your tax status, municipality and family situation affect what you keep.',
+ 'Subtract the cost of commuting and parking for each job, then add the value of benefits such as meal vouchers. Count the hours spent on the road separately. Remote work changes how often you commute.',
  ],
  de: [
- 'Die Stellensuche in der Schweiz sammelt Stellenangebote von offiziellen Unternehmensquellen in den Kantonen Tessin, Graubünden und Wallis mit Datennormalisierung zum einfachen Vergleich von Rolle, Standort, Vertragsart und Übereinstimmung mit Ihrem Berufsprofil.',
- 'Für jede Stelle werden nützliche Metadaten gepflegt: Veröffentlichungsdatum, Unternehmen, Standort, Anforderungen und Direktlink zur Bewerbung auf der Originalwebsite des Arbeitgebers.',
- 'Die Angebote werden für die Zielkantone (TI, GR, VS) gefiltert und täglich von dedizierten Crawlern aktualisiert, die die HR-Portale von über 100 Unternehmen, öffentlichen Einrichtungen und Konzernen in der Region überwachen.',
+ 'Vergleiche ein Stellenangebot mit deinem heutigen Lohn auf Jahresbasis, einschliesslich eines allfälligen 13. Monatslohns. Verteile beide Nettobeträge auf zwölf Monate. Wer in Italien wohnt und im Tessin arbeitet, zahlt je nach Steuerstatus, Wohngemeinde und Familiensituation unterschiedlich viel.',
+ 'Ziehe für beide Stellen die Kosten für Arbeitsweg und Parkplatz ab und rechne den Wert von Leistungen wie Essensgutscheinen hinzu. Vergleiche die Fahrtzeit separat in Stunden. Mit Homeoffice fallen weniger Fahrten an.',
  ],
  fr: [
- 'La section emploi en Suisse recueille les offres d\'emploi publiées sur les sources officielles des entreprises dans les cantons du Tessin, des Grisons et du Valais, avec normalisation des données pour faciliter la comparaison entre poste, lieu, type de contrat et adéquation avec votre profil professionnel.',
- 'Pour chaque poste, des métadonnées utiles sont conservées : date de publication, entreprise, localité, exigences et lien direct pour postuler sur le site original de l\'employeur.',
- 'Les offres sont filtrées pour les cantons cibles (TI, GR, VS) et mises à jour quotidiennement par des crawlers dédiés qui surveillent les portails RH de plus de 100 entreprises dans la région.',
+ 'Pour comparer une offre à ton salaire actuel, pars du brut annuel, treizième salaire compris, et ramène les deux salaires nets à une moyenne sur douze mois. Si tu vis en Italie et travailles au Tessin, ton régime fiscal, ta commune et ta situation familiale influencent le résultat.',
+ 'Déduis les frais de trajet et de parking pour chaque emploi, puis ajoute les avantages comme les titres-restaurant. Compare le temps de trajet séparément en heures. Le télétravail réduit le nombre de déplacements.',
  ],
  },
  '/compara-servizi/costo-auto': {
@@ -2858,6 +2856,7 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  // The one AI statement shared with the IT page, React /chi-siamo/ and articles.
  AI_USE_STATEMENT.en,
  renderRevenueModelHtml('en'),
+ ...renderSiteOwnerHtml('en', { heading: 's-o3IET6', link: 's-OsohZU' }),
  ],
  de: [
  'Frontaliere Ticino ist eine unabhängige Informationsplattform für Grenzgänger zwischen der Schweiz (Kanton Tessin) und Italien. Die Plattform bietet kostenlose Rechner, Vergleichstools, praktische Leitfäden und Stellenangebote — alle mit Daten aus offiziellen schweizerischen und italienischen Quellen gepflegt.',
@@ -2865,6 +2864,7 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  'Inhalte werden kontinuierlich aktualisiert, um Gesetzesänderungen, neue Steuersätze und sich weiterentwickelnde bilaterale Abkommen widerzuspiegeln. Die Plattform arbeitet unabhängig von Finanzinstituten, Versicherungsanbietern oder Arbeitgebern.',
  AI_USE_STATEMENT.de,
  renderRevenueModelHtml('de'),
+ ...renderSiteOwnerHtml('de', { heading: 's-o3IET6', link: 's-OsohZU' }),
  ],
  fr: [
  'Frontaliere Ticino est une plateforme d\'information indépendante pour les travailleurs frontaliers entre la Suisse (Canton du Tessin) et l\'Italie. La plateforme offre des calculateurs gratuits, des outils de comparaison, des guides pratiques et des offres d\'emploi — le tout alimenté par des données de sources officielles suisses et italiennes.',
@@ -2872,6 +2872,7 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  'Le contenu est mis à jour en continu pour refléter les changements législatifs, les nouveaux taux d\'imposition et l\'évolution des accords bilatéraux. La plateforme fonctionne indépendamment de toute institution financière, assureur ou employeur.',
  AI_USE_STATEMENT.fr,
  renderRevenueModelHtml('fr'),
+ ...renderSiteOwnerHtml('fr', { heading: 's-o3IET6', link: 's-OsohZU' }),
  ],
  },
 
