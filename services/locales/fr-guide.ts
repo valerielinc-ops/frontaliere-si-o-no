@@ -32,6 +32,7 @@ const frGuide: Record<string, string> = {
  'permits.cmp.5yearsParens': '(5 ans)',
  'permits.cmp.selfEmployed': 'Travail indépendant',
  'permits.cmp.pillar3': '3ème pilier',
+ 'permits.cmp.yesNoAutoDeduction': 'Oui, déduction non automatique',
  'permits.g.name': 'Permis G',
  'permits.g.fullName': 'Permis frontalier',
  'permits.g.duration': '5 ans (renouvelable)',
@@ -52,7 +53,7 @@ const frGuide: Record<string, string> = {
  'permits.g.processingTime': '2-4 semaines',
  'permits.g.cost': 'CHF 75 au Tessin pour les adultes UE/AELE, CHF 40 pour les mineurs (tarif SPOP). Les autres cantons appliquent leur propre tarif.',
  'permits.g.renewal': 'Valable 5 ans avec un contrat à durée indéterminée ou de plus d\'un an, sinon autant que le contrat. Le renouvellement n\'est pas automatique : au Tessin, il faut le demander au moins 14 jours avant l\'échéance. Si vous cessez de travailler, il perd sa validité après six mois.',
- 'permits.g.right1': 'Travailler en Suisse (salarié)',
+ 'permits.g.right1': 'Travailler en Suisse comme salarié ou indépendant (avec le siège de l’entreprise en Suisse)',
  'permits.g.right2': 'Ouvrir un compte bancaire suisse',
  'permits.g.right3': 'Accéder aux services sociaux suisses (AVS, AI, LPP)',
  'permits.g.right4': 'Faire valoir le travail en Suisse pour le chômage en Italie (NASpI), avec le document U1',
@@ -1007,6 +1008,7 @@ const frGuide: Record<string, string> = {
 
  // ── AI-extractable intro paragraphs ──
  'guide.permitCompare.intro.p1': 'Avec le permis G, vous habitez en Italie et travaillez en Suisse, en rentrant au moins une fois par semaine, et l\'impôt à la source est prélevé en Suisse. Avec le permis B, vous habitez en Suisse et l\'assurance maladie suisse est obligatoire : au Tessin, la prime moyenne d\'un adulte est de 603.60 francs par mois en 2027.',
+ 'permitCompare.healthSource': 'Permis B : pour l’assurance maladie, nous prenons la prime moyenne d’un adulte au Tessin en {year}, CHF {amount} par mois (OFSP).',
 };
 
 export default frGuide;

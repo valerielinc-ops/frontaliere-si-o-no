@@ -4,6 +4,7 @@ import { Home, TrendingDown, TrendingUp, MapPin, Train, Zap, Wifi, Utensils, Hea
 import { lazyRetry } from '@/services/lazyRetry';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
+import { TICINO_AVERAGE_PREMIUM_SOURCE_URL, ticinoAdultAveragePremium } from '@/services/ticinoAveragePremium';
 import { useTranslation } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import { useExchangeRate } from '@/services/exchangeRateService';
@@ -24,6 +25,9 @@ interface CityData {
  currency: string;
 }
 
+// Un solo premio per tutte le città ticinesi: il cantone è un'unica regione di premio.
+const TI_PREMIUM = ticinoAdultAveragePremium();
+
 const CITIES: CityData[] = [
  // Swiss cities near Italian border
  {
@@ -37,7 +41,7 @@ const CITIES: CityData[] = [
  groceries: 650,
  restaurant: 30,
  transport: 100,
- health: 380,
+ health: TI_PREMIUM.chf,
  currency: 'CHF',
  },
  {
@@ -51,7 +55,7 @@ const CITIES: CityData[] = [
  groceries: 600,
  restaurant: 28,
  transport: 85,
- health: 370,
+ health: TI_PREMIUM.chf,
  currency: 'CHF',
  },
  {
@@ -65,7 +69,7 @@ const CITIES: CityData[] = [
  groceries: 580,
  restaurant: 26,
  transport: 80,
- health: 365,
+ health: TI_PREMIUM.chf,
  currency: 'CHF',
  },
  {
@@ -79,7 +83,7 @@ const CITIES: CityData[] = [
  groceries: 620,
  restaurant: 28,
  transport: 90,
- health: 375,
+ health: TI_PREMIUM.chf,
  currency: 'CHF',
  },
  {
@@ -93,7 +97,7 @@ const CITIES: CityData[] = [
  groceries: 640,
  restaurant: 30,
  transport: 90,
- health: 378,
+ health: TI_PREMIUM.chf,
  currency: 'CHF',
  },
  // Italian cities near Swiss border
@@ -398,6 +402,12 @@ const CostOfLiving: React.FC = () => {
  );
  })}
  </div>
+
+ <p className="text-xs text-muted">
+   <a href={TICINO_AVERAGE_PREMIUM_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="text-link underline">
+     {t('costOfLiving.healthSource', { year: TI_PREMIUM.year, amount: TI_PREMIUM.chf.toFixed(2) })}
+   </a>
+ </p>
 
  {/* Frontaliere Tip */}
  <Callout status="warning" icon={<DollarSign size={20} />}>

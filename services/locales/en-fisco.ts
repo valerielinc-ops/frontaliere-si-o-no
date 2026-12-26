@@ -604,7 +604,7 @@ const enFisco: Record<string, string> = {
  'taxCredit.info': 'The tax credit subtracts the withholding tax already paid in Switzerland from Italian IRPEF and reduces double taxation of your salary (Art. 165 TUIR). It concerns people who declare that salary in Italy, such as new cross-border workers: an old cross-border worker is taxed only in Switzerland.',
  'taxCredit.grossSalary': 'Annual gross salary',
  'taxCredit.swissTax': 'Swiss withholding tax paid',
- 'taxCredit.exchangeRate': 'EUR/CHF exchange rate',
+ 'taxCredit.exchangeRate': 'CHF to EUR exchange rate',
  'taxCredit.otherIncome': 'Other Italian income',
  'taxCredit.newFrontaliere': 'New cross-border worker',
  'taxCredit.newFrontaliereHelp': '€10,000 allowance. You are new unless you already worked as a cross-border worker between 31 December 2018 and 17 July 2023 while living in a municipality that the canton where you worked recognised as a border municipality at the time.',

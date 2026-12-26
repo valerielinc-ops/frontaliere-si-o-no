@@ -32,6 +32,7 @@ const enGuide: Record<string, string> = {
  'permits.cmp.5yearsParens': '(5 years)',
  'permits.cmp.selfEmployed': 'Self-employment',
  'permits.cmp.pillar3': '3rd pillar',
+ 'permits.cmp.yesNoAutoDeduction': 'Yes, deduction not automatic',
  'permits.g.name': 'Permit G',
  'permits.g.fullName': 'Cross-border Commuter Permit',
  'permits.g.duration': '5 years (renewable)',
@@ -52,7 +53,7 @@ const enGuide: Record<string, string> = {
  'permits.g.processingTime': '2-4 weeks',
  'permits.g.cost': 'CHF 75 in Ticino for EU/EFTA adults, CHF 40 for minors (SPOP fee schedule). Other cantons apply their own fee.',
  'permits.g.renewal': 'Valid 5 years with an open-ended contract or one over a year, otherwise as long as the contract. Renewal is not automatic: in Ticino you must apply at least 14 days before it expires. If you stop working, it loses its validity after six months.',
- 'permits.g.right1': 'Work in Switzerland (employed)',
+ 'permits.g.right1': 'Work in Switzerland as an employee or self-employed (with the business based in Switzerland)',
  'permits.g.right2': 'Open a Swiss bank account',
  'permits.g.right3': 'Access Swiss social services (AHV, IV, BVG)',
  'permits.g.right4': 'Have your Swiss work count towards unemployment benefit in Italy (NASpI), with the U1 form',
@@ -1007,6 +1008,7 @@ const enGuide: Record<string, string> = {
 
  // ── AI-extractable intro paragraphs ──
  'guide.permitCompare.intro.p1': 'The G permit lets you live in Italy and work in Switzerland, returning home at least once a week, with tax at source deducted in Switzerland. With the B permit you live in Switzerland and Swiss health insurance is mandatory: in Ticino the average premium for an adult is CHF 603.60 a month in 2027.',
+ 'permitCompare.healthSource': 'B permit: health insurance uses the average adult premium in Ticino in {year}, CHF {amount} a month (FOPH).',
 };
 
 export default enGuide;
