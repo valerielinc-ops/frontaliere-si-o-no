@@ -202,6 +202,16 @@ describe('Prospector production validation', () => {
     expect(selectPublishableTitle('Mehr erfahren', 'Mehr erfahren', 'Careers | Employer')).toBe('');
   });
 
+  it('drops a listing-card action only when detail evidence confirms the full role', () => {
+    const role = 'Anlagen- und Apparatebauer / Schweisser - w / m / d (Pensum 100 %)';
+    const card = `${role} Mehr erfahren`;
+    expect(selectPublishableTitle('', card, ['', role, role])).toBe(role);
+    expect(selectPublishableTitle(card, card, [role, '', role])).toBe(role);
+    expect(selectPublishableTitle('', card, ['', 'Offene Stellen', role])).toBe(card);
+    expect(selectPublishableTitle('', `${role} für die Produktion`, ['', role, role]))
+      .toBe(`${role} für die Produktion`);
+  });
+
   it('uses the detail title and labelled workplace when listing data contains CTAs and a company address', async () => {
     const seed = 'https://hanseisenring.ch/unternehmen/karriere/jobportal';
     const roles = [
