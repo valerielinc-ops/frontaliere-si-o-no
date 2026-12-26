@@ -11,6 +11,7 @@ import type { ArticleSection } from '@/services/articleSections';
 import { loadLiveCantonArticleSections, localizeCantonArticleSections, type RuntimeCantonArticleSection } from '@/services/runtimeArticleSections';
 import { publishedSlugsForIds } from '@/services/runtimeArticleResolution';
 import { fetchArticleOverlay } from '@/services/articlesOverlay';
+import { onOpenSiteSearch } from './siteSearchBus';
 
 interface SearchResult {
  id: string;
@@ -1296,6 +1297,9 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  window.addEventListener('keydown', handleKeyDown);
  return () => window.removeEventListener('keydown', handleKeyDown);
  }, []);
+
+ // Pages with their own search button (the 404) open this dialog.
+ useEffect(() => onOpenSiteSearch(() => setIsOpen(true)), []);
 
  // Focus input when opened + ensure all translations are loaded
  useEffect(() => {

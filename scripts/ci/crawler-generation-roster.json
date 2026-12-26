@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 777,
+  "crawlerCount": 784,
   "groups": {
     "10": [
       "atec-personal",
@@ -73,7 +73,8 @@
       "stiftung-ilgenhalde",
       "swiss-re",
       "tecan",
-      "tpl-lugano"
+      "tpl-lugano",
+      "work4youag-ch-work4youag-ch"
     ],
     "12": [
       "agie-charmilles",
@@ -104,6 +105,7 @@
       "raiffeisen",
       "sanatorium-kilchberg",
       "servicekuhn-ch",
+      "shieldtec",
       "sika",
       "stadt-luzern",
       "suchthilfe-region-basel",
@@ -135,6 +137,7 @@
       "nsn-medical",
       "on-running",
       "pbl",
+      "pneuhaus-frank",
       "prada",
       "pwc",
       "reboot-monkey",
@@ -169,6 +172,7 @@
       "leukerbad-clinic",
       "lhm-luzerner-hohenklinik-montana",
       "medacta-international",
+      "opan-ch",
       "p3b-ch",
       "pallas-kliniken",
       "recruitingapp-2649",
@@ -269,6 +273,7 @@
       "kispi",
       "klinik-arlesheim",
       "new-yorker",
+      "omniapeople-ch",
       "ophtalmique",
       "pdgr",
       "pigna",
@@ -294,6 +299,7 @@
       "etat-de-fribourg",
       "etat-de-vaud",
       "etavis",
+      "flexsis-ch",
       "h2r-ch",
       "hofweissbad",
       "huber-suhner",
@@ -322,6 +328,7 @@
     "19": [
       "agat",
       "alpiq",
+      "averecura",
       "bucher-suter",
       "convit-holding",
       "corealis-consulting-ag",
@@ -888,6 +895,7 @@
     "audemars-piguet": "data/jobs/by-crawler/audemars-piguet.json",
     "avaloq": "data/jobs/by-crawler/avaloq.json",
     "avantgarten-ch": "data/jobs/by-crawler/avantgarten-ch.json",
+    "averecura": "data/jobs/by-crawler/averecura.json",
     "averecura-holding-ag": "data/jobs/by-crawler/averecura-holding-ag.json",
     "axa-svizzera": "data/jobs/by-crawler/axa-svizzera.json",
     "axpo-group": "data/jobs/by-crawler/axpo-group.json",
@@ -1089,6 +1097,7 @@
     "fincons-group": "data/jobs/by-crawler/fincons-group.json",
     "fisba": "data/jobs/by-crawler/fisba.json",
     "fixit-ch": "data/jobs/by-crawler/fixit-ch.json",
+    "flexsis-ch": "data/jobs/by-crawler/flexsis-ch.json",
     "flury-stiftung": "data/jobs/by-crawler/flury-stiftung.json",
     "fmi": "data/jobs/by-crawler/fmi.json",
     "fnz": "data/jobs/by-crawler/fnz.json",
@@ -1338,8 +1347,10 @@
     "ofima": "data/jobs/by-crawler/ofima.json",
     "okjob": "data/jobs/by-crawler/okjob.json",
     "omega": "data/jobs/by-crawler/omega.json",
+    "omniapeople-ch": "data/jobs/by-crawler/omniapeople-ch.json",
     "on-running": "data/jobs/by-crawler/on-running.json",
     "opacc-software-ag": "data/jobs/by-crawler/opacc-software-ag.json",
+    "opan-ch": "data/jobs/by-crawler/opan-ch.json",
     "ophtalmique": "data/jobs/by-crawler/ophtalmique.json",
     "opus-personal": "data/jobs/by-crawler/opus-personal.json",
     "orell-fuessli-thalia": "data/jobs/by-crawler/orell-fuessli-thalia.json",
@@ -1367,6 +1378,7 @@
     "pkb-private-bank": "data/jobs/by-crawler/pkb-private-bank.json",
     "pks-bewerbung-ch": "data/jobs/by-crawler/pks-bewerbung-ch.json",
     "planzer": "data/jobs/by-crawler/planzer.json",
+    "pneuhaus-frank": "data/jobs/by-crawler/pneuhaus-frank.json",
     "pole-sante-pays-enhaut": "data/jobs/by-crawler/pole-sante-pays-enhaut.json",
     "policelavaux-ch": "data/jobs/by-crawler/policelavaux-ch.json",
     "posta-svizzera-centro-regionale": "data/jobs/by-crawler/posta-svizzera-centro-regionale.json",
@@ -1445,6 +1457,7 @@
     "sensibile": "data/jobs/by-crawler/sensibile.json",
     "servicekuhn-ch": "data/jobs/by-crawler/servicekuhn-ch.json",
     "sfs-group": "data/jobs/by-crawler/sfs-group.json",
+    "shieldtec": "data/jobs/by-crawler/shieldtec.json",
     "sicpa": "data/jobs/by-crawler/sicpa.json",
     "siegfried": "data/jobs/by-crawler/siegfried.json",
     "siemens": "data/jobs/by-crawler/siemens.json",
@@ -1596,6 +1609,7 @@
     "walter-zoo-ag-gossau": "data/jobs/by-crawler/walter-zoo-ag-gossau.json",
     "weisse-arena": "data/jobs/by-crawler/weisse-arena.json",
     "wokin": "data/jobs/by-crawler/wokin.json",
+    "work4youag-ch-work4youag-ch": "data/jobs/by-crawler/work4youag-ch-work4youag-ch.json",
     "wuerth-international": "data/jobs/by-crawler/wuerth-international.json",
     "yapeal": "data/jobs/by-crawler/yapeal.json",
     "yellowshark": "data/jobs/by-crawler/yellowshark.json",
@@ -1610,5 +1624,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:fbb16ace24fdb01c2fb9887c408d0544479e5303d3b5003eb0f03afcba919996"
+  "digest": "sha256:f157cd17c17a2ae4e02a2bc73887e23b2665c1bc7f6087f02919791c2eb0b54e"
 }

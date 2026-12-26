@@ -250,6 +250,9 @@ describe('Prospector Umantis detail boundary', () => {
       ['9011', '9102 Herisau', 'AR'],
       ['9012', '9450 Altstätten', 'SG'],
       ['9013', '9471 Buchs', 'SG'],
+      ['3854', '9201 Gossau', 'SG'],
+      ['3838', '9053 Teufen', 'AR'],
+      ['3820', '9500 Wil', 'SG'],
     ] as const;
     const listing = `<table>${locations.map(([id, value]) => `
       <tr><td><a href="/Vacancies/${id}/Description/1">Vacancy ${id}</a></td>
@@ -273,13 +276,16 @@ describe('Prospector Umantis detail boundary', () => {
       retries: 0,
     });
 
-    expect(rows).toHaveLength(3);
+    expect(rows).toHaveLength(6);
     expect(rows.map(({ addressLocality, addressRegion, canton, postalCode }) => ({
       addressLocality, addressRegion, canton, postalCode,
     }))).toEqual([
       { addressLocality: 'Herisau', addressRegion: 'AR', canton: 'AR', postalCode: '9102' },
       { addressLocality: 'Altstätten', addressRegion: 'SG', canton: 'SG', postalCode: '9450' },
       { addressLocality: 'Buchs', addressRegion: 'SG', canton: 'SG', postalCode: '9471' },
+      { addressLocality: 'Gossau', addressRegion: 'SG', canton: 'SG', postalCode: '9201' },
+      { addressLocality: 'Teufen', addressRegion: 'AR', canton: 'AR', postalCode: '9053' },
+      { addressLocality: 'Wil', addressRegion: 'SG', canton: 'SG', postalCode: '9500' },
     ]);
 
     const mismatched = extractUmantisListingEvidence(listing, seed, {
