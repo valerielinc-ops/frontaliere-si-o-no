@@ -2,20 +2,22 @@
 /**
  * Favre SA job parser — Fetcher and job builder.
  *
- * Source: https://www.groupe-r.ch/emploi.html?id=19
+ * Sources: the Groupe R live vacancy index and the official Favre careers page.
  *
- * Exports the 4 required functions for the crawler template:
+ * Exports the source fetcher and company matchers for the crawler template:
  *   - fetchAllFavresaChJobs()  — Fetch and parse all jobs
  *   - isFavresaChJob()         — Match jobs belonging to this company
  *   - isTrustedDomain()           — Validate URLs belong to this company
- *   - slugify() / stripHtml()     — Re-exported from crawler-template.mjs
  */
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
-import { slugify, stripHtml } from './crawler-template.mjs';
-import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
-import { mergeSourcePostingDates } from './source-posting-date.mjs';
-import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
+import { slugify } from './crawler-template.mjs';
+import { mergeSourcePostingDates, sourcePostingDateFields } from './source-posting-date.mjs';
+import { fetchHtml } from './hospital-custom-html-helpers.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
+import { extractJobPostingsLd, jobPostingAddress, jobPostingDescriptionText, selectJobPostingLd } from './jsonld-jobposting.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import {
   sourceBackedSwissGeographyFields,
   resolveSpecRowSwissGeography,
@@ -27,7 +29,9 @@ export const FAVRESA_CH_KEY = 'favresa-ch';
 export const FAVRESA_CH_COMPANY_NAME = 'Favre SA';
 export const FAVRESA_CH_COMPANY_DOMAIN = 'groupe-r.ch';
 
-const CAREER_URL = 'https://www.groupe-r.ch/emploi.html?id=19';
+const GROUP_LISTING_URL = 'https://www.groupe-r.ch/emplois.html';
+const CAREER_URL = 'https://www.favresa.ch/fr-ch/v2-emplois';
+const GROUP_ORIGIN = new URL(GROUP_LISTING_URL).origin;
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -108,13 +112,52 @@ function detectEmploymentType(text = '') {
   return 'OTHER';
 }
 
-/* ── Fetcher guidato dalla spec ───────────────────────────────
- * Spec: data/prospector/crawlers/{key}.json — seed, modalita' di estrazione e
- * template degli URL di dettaglio, appresi dalla pagina reale.
- */
-async function fetchJobListings() {
-  const spec = loadSpec(FAVRESA_CH_KEY);
-  return runSpecInProduction(spec);
+function liveGroupDetailUrls(html) {
+  const renderedGrid = scanMarkupStartTags(html, 'div').some(({ raw }) =>
+    readAttr(raw, 'id') === 'jobs-grid' && readAttr(raw, 'data-ssr') === '1');
+  if (!renderedGrid) throw new Error('Groupe R job listing lacks the rendered vacancy inventory');
+  const urls = scanMarkupStartTags(html, 'a')
+    .filter(({ raw }) => readAttr(raw, 'class').split(/\s+/).includes('job'))
+    .map(({ raw }) => {
+      const url = new URL(readAttr(raw, 'href'), GROUP_LISTING_URL);
+      if (url.origin !== GROUP_ORIGIN || url.pathname !== '/emploi.html'
+        || !/^\?id=\d+$/.test(url.search) || url.hash || url.username || url.password) {
+        throw new Error('Groupe R job listing contains an unexpected vacancy URL');
+      }
+      return url.href;
+    });
+  return [...new Set(urls)];
+}
+
+async function fetchJobListings(fetchPage) {
+  const urls = liveGroupDetailUrls(await fetchPage(GROUP_LISTING_URL));
+  const listings = [];
+  for (const url of urls) {
+    const html = await fetchPage(url);
+    const posting = selectJobPostingLd(extractJobPostingsLd(html), { url });
+    const employer = normalizeSpace(posting?.hiringOrganization?.name);
+    if (!employer || posting.url !== url) {
+      throw new Error('Groupe R vacancy detail has no confirmed employer or URL');
+    }
+    if (!/^Favre S\.?A\.?$/i.test(employer)) continue;
+    const place = Array.isArray(posting.jobLocation) ? posting.jobLocation[0] : posting.jobLocation;
+    listings.push({
+      ...jobPostingAddress(posting),
+      addressCountry: place?.address?.addressCountry,
+      ...sourcePostingDateFields(posting.datePosted),
+      description: jobPostingDescriptionText(posting.description),
+      title: posting.title,
+      timeType: posting.employmentType,
+      url,
+    });
+  }
+  if (listings.length) return listings;
+
+  const careers = await fetchPage(CAREER_URL);
+  const confirmedEmpty = scanMarkupStartTags(careers, 'h2').some(({ end }) =>
+    /^\s*Aucun poste ouvert actuellement\s*<\/h2>/i.test(careers.slice(end)));
+  if (!confirmedEmpty) throw new Error('Favre careers did not confirm a zero-vacancy inventory');
+  return markAuthoritativeEmptySnapshot([], 'Favre confirms no open vacancy on its official careers page');
 }
 
 /**
@@ -124,15 +167,12 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllFavresaChJobs() {
+export async function fetchAllFavresaChJobs({ fetchPage = fetchHtml } = {}) {
   console.log(`🔍 Fetching Favre SA jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
-  if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return copySpecFetchMetadata([], listings || []);
-  }
+  const listings = await fetchJobListings(fetchPage);
+  if (!listings.length) return listings;
 
   console.log(`  📋 Listings found: ${listings.length}`);
 
@@ -141,7 +181,7 @@ export async function fetchAllFavresaChJobs() {
     // TODO: Extract fields from each listing.
     // Adapt these field names to match the actual API response.
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3) throw new Error('Favre vacancy has no source title');
 
     const sourceGeographyEvidence = {
       location: listing.location,
@@ -159,7 +199,7 @@ export async function fetchAllFavresaChJobs() {
         : resolvedGeography);
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
-    if (!geography) continue;
+    if (!geography) throw new Error('Favre vacancy has no verified Swiss workplace');
     const {
       location,
       canton,
@@ -169,12 +209,10 @@ export async function fetchAllFavresaChJobs() {
       postalCode,
       streetAddress,
     } = geography;
-    const descriptionHtml = listing.description || '';
-    const descriptionText = stripHtml(descriptionHtml);
-    if (!descriptionText) continue;
+    const descriptionText = listing.description;
+    if (!meetsSourceBodyFloor(descriptionText)) throw new Error('Favre vacancy lacks source description');
     // The detail URL is the vacancy identity: falling back to the listing page
     // would give every posting the same `url`, `applyUrl` and `id` hash.
-    if (!listing.url) continue;
     const publicUrl = listing.url;
     const employmentType = detectEmploymentType(listing.timeType || title);
 
@@ -230,5 +268,5 @@ export async function fetchAllFavresaChJobs() {
   }
 
   console.log(`\n📋 Total Favre SA jobs discovered: ${jobs.length}`);
-  return copySpecFetchMetadata(jobs, listings || []);
+  return jobs;
 }

@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
+  fetchAllFavresaChJobs,
   FAVRESA_CH_KEY,
   FAVRESA_CH_COMPANY_NAME,
   isFavresaChJob,
@@ -125,5 +127,37 @@ describe('Favre SA crawler parser', () => {
     it('slug is URL-safe', () => {
       expect(validJob.slug).toMatch(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/);
     });
+  });
+});
+
+describe('Favre live inventory', () => {
+  const group = 'https://www.groupe-r.ch/emplois.html';
+  const careers = 'https://www.favresa.ch/fr-ch/v2-emplois';
+  const detailUrl = 'https://www.groupe-r.ch/emploi.html?id=43';
+  const listing = '<div id="jobs-grid" data-ssr="1"><a class="job" href="/emploi.html?id=43">Annonce</a></div>';
+  const detail = (employer: string) => `<script type="application/ld+json">${JSON.stringify({
+    '@type': 'JobPosting',
+    title: 'Spécialiste de la logistique',
+    url: detailUrl,
+    description: '<p>Vous assurez la réception des marchandises, contrôlez les livraisons et préparez les commandes avec le reste de l’équipe.</p>'.repeat(6),
+    hiringOrganization: { name: employer },
+    jobLocation: { address: { addressLocality: 'Corcelles-près-Payerne', postalCode: '1562', addressRegion: 'VD', addressCountry: 'CH' } },
+    datePosted: '2026-11-01',
+  })}</script>`;
+
+  it('validates a newly listed Favre vacancy without a hardcoded ID', async () => {
+    const fetchPage = async (url: string) => url === group ? listing : detail('Favre SA');
+    await expect(fetchAllFavresaChJobs({ fetchPage })).resolves.toEqual([
+      expect.objectContaining({ url: detailUrl, company: 'Favre SA', canton: 'VD', postedDate: '2026-11-01' }),
+    ]);
+  });
+
+  it('accepts zero only when Favre confirms it after other Group vacancies are excluded', async () => {
+    const empty = '<h2 class="ar-h2">Aucun poste ouvert actuellement</h2>';
+    const fetchWithCareers = (body: string) => async (url: string) =>
+      url === group ? listing : url === careers ? body : detail('Groupe R Management SA');
+    expect(isAuthoritativeEmptySnapshot(await fetchAllFavresaChJobs({ fetchPage: fetchWithCareers(empty) }))).toBe(true);
+    await expect(fetchAllFavresaChJobs({ fetchPage: fetchWithCareers(`<!-- ${empty} -->`) }))
+      .rejects.toThrow(/did not confirm/);
   });
 });
