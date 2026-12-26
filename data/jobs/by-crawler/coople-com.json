@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "coople-com-62fec063ad41",
-      "slug": "einsatz-in-der-spulkuche-e-come-abraumer-im-langenberg-nicht-im-zurich-coople-ag-langnau-am-albis",
+      "slug": "impiego-in-cucina-lavapiatti-e-come-sbarazzatore-al-langenberg-non-a-zurigo-coople-ag-langnau-am-albis",
       "slugByLocale": {
         "de": "einsatz-in-der-spulkuche-und-als-abraumer-im-langenberg-nicht-im-zurich-langnau-am-albis",
-        "it": "einsatz-in-der-spulkuche-e-come-abraumer-im-langenberg-nicht-im-zurich-coople-ag-langnau-am-albis",
-        "en": "einsatz-in-der-spulkuche-und-als-abraumer-im-langenberg-nicht-im-zurich-langnau-am-albis",
-        "fr": "einsatz-in-der-spulkuche-und-als-abraumer-im-langenberg-nicht-im-zurich-langnau-am-albis"
+        "it": "impiego-in-cucina-lavapiatti-e-come-sbarazzatore-al-langenberg-non-a-zurigo-coople-ag-langnau-am-albis",
+        "en": "use-in-the-dishwasher-and-as-a-clearer-in-the-langenberg-not-in-zurich-coople-ag-langnau-am-albis",
+        "fr": "utiliser-dans-le-lave-vaisselle-et-comme-un-plus-clair-dans-le-langenberg-pas-a-zurich-coople-ag-langnau-am-albis"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -58,10 +58,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "einsatz-in-der-spulkuche-und-als-abraumer-im-langenberg-nicht-im-zurich-langnau-am-albis",
+          "einsatz-in-der-spulkuche-e-come-abraumer-im-langenberg-nicht-im-zurich-coople-ag-langnau-am-albis"
+        ],
+        "en": [
+          "einsatz-in-der-spulkuche-e-come-abraumer-im-langenberg-nicht-im-zurich-coople-ag-langnau-am-albis",
           "einsatz-in-der-spulkuche-und-als-abraumer-im-langenberg-nicht-im-zurich-langnau-am-albis"
+        ],
+        "fr": [
+          "einsatz-in-der-spulkuche-e-come-abraumer-im-langenberg-nicht-im-zurich-coople-ag-langnau-am-albis",
+          "einsatz-in-der-spulkuche-und-als-abraumer-im-langenberg-nicht-im-zurich-langnau-am-albis"
+        ],
+        "de": [
+          "einsatz-in-der-spulkuche-e-come-abraumer-im-langenberg-nicht-im-zurich-coople-ag-langnau-am-albis"
         ]
       },
       "previousSlugs": [
+        "einsatz-in-der-spulkuche-e-come-abraumer-im-langenberg-nicht-im-zurich-coople-ag-langnau-am-albis",
         "einsatz-in-der-spulkuche-und-als-abraumer-im-langenberg-nicht-im-zurich-langnau-am-albis"
       ],
       "salaryMin": 73500,
@@ -251,12 +264,12 @@
     },
     {
       "id": "coople-com-c93e70c873c5",
-      "slug": "housekeeping-avec-experience-h-f-duillier-coople-com-ch",
+      "slug": "pulizia-con-esperienza-m-f-coople-ag-duillier",
       "slugByLocale": {
         "fr": "housekeeping-avec-experience-h-f-duillier-coople-com-ch",
-        "it": "housekeeping-avec-experience-h-f-duillier-coople-com-ch",
+        "it": "pulizia-con-esperienza-m-f-coople-ag-duillier",
         "en": "housekeeping-avec-experience-h-f-duillier-coople-com-ch",
-        "de": "housekeeping-avec-experience-h-f-duillier-coople-com-ch"
+        "de": "housekeeping-mit-erfahrung-m-w-coople-ag-duillier"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -318,7 +331,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:25:14.072Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.072Z"
+      "firstSeenAt": "2026-12-25T21:25:14.072Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "housekeeping-avec-experience-h-f-duillier-coople-com-ch"
+        ],
+        "de": [
+          "housekeeping-avec-experience-h-f-duillier-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-529075108476",
@@ -412,12 +433,12 @@
     },
     {
       "id": "coople-com-a2842ec2c443",
-      "slug": "pflegehelfer-in-srk-e-ags-coople-ag-lenk",
+      "slug": "ausiliario-a-di-cura-crs-e-ags-coople-ag-lenk",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-und-ags-lenk-coople-com-ch",
-        "it": "pflegehelfer-in-srk-e-ags-coople-ag-lenk",
-        "en": "pflegehelfer-in-srk-und-ags-lenk-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-und-ags-lenk-coople-com-ch"
+        "it": "ausiliario-a-di-cura-crs-e-ags-coople-ag-lenk",
+        "en": "care-assistant-srk-and-ags-coople-ag-lenk",
+        "fr": "aide-soignant-e-srk-et-ags-coople-ag-lenk"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -465,10 +486,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegehelfer-in-srk-und-ags-lenk-coople-com-ch",
+          "pflegehelfer-in-srk-e-ags-coople-ag-lenk"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-e-ags-coople-ag-lenk",
           "pflegehelfer-in-srk-und-ags-lenk-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-e-ags-coople-ag-lenk",
+          "pflegehelfer-in-srk-und-ags-lenk-coople-com-ch"
+        ],
+        "de": [
+          "pflegehelfer-in-srk-e-ags-coople-ag-lenk"
         ]
       },
       "previousSlugs": [
+        "pflegehelfer-in-srk-e-ags-coople-ag-lenk",
         "pflegehelfer-in-srk-und-ags-lenk-coople-com-ch"
       ],
       "salaryMin": 84000,
@@ -491,12 +525,12 @@
     },
     {
       "id": "coople-com-bad1416eeeb9",
-      "slug": "hilfskoch-hilfskochin-einsatz-beim-flims-coople-com-ch",
+      "slug": "assistente-cuoco-assistente-cuoco-uso-nel-coople-ag-flims",
       "slugByLocale": {
         "de": "hilfskoch-hilfskochin-einsatz-beim-flims-coople-com-ch",
-        "it": "hilfskoch-hilfskochin-einsatz-beim-flims-coople-com-ch",
-        "en": "hilfskoch-hilfskochin-einsatz-beim-flims-coople-com-ch",
-        "fr": "hilfskoch-hilfskochin-einsatz-beim-flims-coople-com-ch"
+        "it": "assistente-cuoco-assistente-cuoco-uso-nel-coople-ag-flims",
+        "en": "assistant-cook-assistant-cook-use-in-the-coople-ag-flims",
+        "fr": "cuisinier-adjoint-cuisinier-adjoint-utilisation-dans-le-coople-ag-flims"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -558,16 +592,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:25:14.071Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.071Z"
+      "firstSeenAt": "2026-12-25T21:25:14.071Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hilfskoch-hilfskochin-einsatz-beim-flims-coople-com-ch"
+        ],
+        "en": [
+          "hilfskoch-hilfskochin-einsatz-beim-flims-coople-com-ch"
+        ],
+        "fr": [
+          "hilfskoch-hilfskochin-einsatz-beim-flims-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-87d2cf5e2d42",
-      "slug": "koch-kochin-rapperswil-jona-coople-com-ch",
+      "slug": "cucina-chef-coople-ag-rapperswil-jona",
       "slugByLocale": {
         "de": "koch-kochin-rapperswil-jona-coople-com-ch",
-        "it": "koch-kochin-rapperswil-jona-coople-com-ch",
-        "en": "koch-kochin-rapperswil-jona-coople-com-ch",
-        "fr": "koch-kochin-rapperswil-jona-coople-com-ch"
+        "it": "cucina-chef-coople-ag-rapperswil-jona",
+        "en": "cook-chef-coople-ag-rapperswil-jona",
+        "fr": "cuisson-chef-coople-ag-rapperswil-jona"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -629,7 +674,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:25:14.071Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.071Z"
+      "firstSeenAt": "2026-12-25T21:25:14.071Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-rapperswil-jona-coople-com-ch"
+        ],
+        "en": [
+          "koch-kochin-rapperswil-jona-coople-com-ch"
+        ],
+        "fr": [
+          "koch-kochin-rapperswil-jona-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-c0076f39e457",
@@ -723,12 +779,12 @@
     },
     {
       "id": "coople-com-7a9212a18b1f",
-      "slug": "caissiere-c1-rdc-sierre-coople-com-ch-2",
+      "slug": "cassiera-c1-rdc-coople-ag-sierre-4f2ba3",
       "slugByLocale": {
         "de": "caissiere-c1-rdc-sierre-coople-com-ch",
-        "it": "caissiere-c1-rdc-sierre-coople-com-ch-2",
-        "en": "caissiere-c1-rdc-sierre-coople-com-ch-2",
-        "fr": "caissiere-c1-rdc-sierre-coople-com-ch-2"
+        "it": "cassiera-c1-rdc-coople-ag-sierre-4f2ba3",
+        "en": "cashier-c1-ground-floor-coople-ag-sierre",
+        "fr": "cassiere-c1-rdc-coople-ag-sierre-4f2ba3"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -790,7 +846,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T21:25:14.070Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.486Z"
+      "firstSeenAt": "2026-12-24T09:19:16.486Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "caissiere-c1-rdc-sierre-coople-com-ch-2"
+        ],
+        "en": [
+          "caissiere-c1-rdc-sierre-coople-com-ch-2"
+        ],
+        "fr": [
+          "caissiere-c1-rdc-sierre-coople-com-ch-2"
+        ],
+        "de": [
+          "caissiere-c1-rdc-sierre-coople-com-ch-2"
+        ]
+      },
+      "previousSlugs": [
+        "caissiere-c1-rdc-sierre-coople-com-ch-2"
+      ]
     },
     {
       "id": "coople-com-9123d11c7596",
@@ -1213,12 +1286,12 @@
     },
     {
       "id": "coople-com-fd5f9833ca8f",
-      "slug": "entretien-des-entrepots-et-conseiller-de-ventes-4all-neuchatel-coople-com-ch",
+      "slug": "magazzino-di-manutenzione-e-vendita-consulente-4all-coople-ag-neuchatel",
       "slugByLocale": {
         "fr": "entretien-des-entrepots-et-conseiller-de-ventes-4all-neuchatel-coople-com-ch",
-        "it": "entretien-des-entrepots-et-conseiller-de-ventes-4all-neuchatel-coople-com-ch",
-        "en": "entretien-des-entrepots-et-conseiller-de-ventes-4all-neuchatel-coople-com-ch",
-        "de": "entretien-des-entrepots-et-conseiller-de-ventes-4all-neuchatel-coople-com-ch"
+        "it": "magazzino-di-manutenzione-e-vendita-consulente-4all-coople-ag-neuchatel",
+        "en": "warehouse-maintenance-and-sales-advisor-4all-coople-ag-neuchatel",
+        "de": "lagerhaltung-und-verkaufsberater-4all-coople-ag-neuchatel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1280,16 +1353,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:25:14.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.069Z"
+      "firstSeenAt": "2026-12-25T21:25:14.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "entretien-des-entrepots-et-conseiller-de-ventes-4all-neuchatel-coople-com-ch"
+        ],
+        "en": [
+          "entretien-des-entrepots-et-conseiller-de-ventes-4all-neuchatel-coople-com-ch"
+        ],
+        "de": [
+          "entretien-des-entrepots-et-conseiller-de-ventes-4all-neuchatel-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-d9c550f057e9",
-      "slug": "fachmann-fachfrau-gesundheit-efz-basel-coople-com-ch",
+      "slug": "operatore-operatrice-sociosanitario-a-afc-coople-ag-basel",
       "slugByLocale": {
         "de": "fachmann-fachfrau-gesundheit-efz-basel-coople-com-ch",
-        "it": "fachmann-fachfrau-gesundheit-efz-basel-coople-com-ch",
-        "en": "fachmann-fachfrau-gesundheit-efz-basel-coople-com-ch",
-        "fr": "fachmann-fachfrau-gesundheit-efz-basel-coople-com-ch"
+        "it": "operatore-operatrice-sociosanitario-a-afc-coople-ag-basel",
+        "en": "health-specialist-efz-coople-ag-basel",
+        "fr": "specialiste-de-la-sante-efz-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1351,16 +1435,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:25:14.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.069Z"
+      "firstSeenAt": "2026-12-25T21:25:14.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmann-fachfrau-gesundheit-efz-basel-coople-com-ch"
+        ],
+        "en": [
+          "fachmann-fachfrau-gesundheit-efz-basel-coople-com-ch"
+        ],
+        "fr": [
+          "fachmann-fachfrau-gesundheit-efz-basel-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-0d37e041a802",
-      "slug": "maxime-vendeur-euse-2026-coople-ag-petit-lancy",
+      "slug": "maxime-vendita-2026-coople-ag-petit-lancy",
       "slugByLocale": {
         "fr": "maxime-vendeur-euse-2026-petit-lancy-coople-com-ch",
-        "it": "maxime-vendeur-euse-2026-coople-ag-petit-lancy",
-        "en": "maxime-vendeur-euse-2026-petit-lancy-coople-com-ch",
-        "de": "maxime-vendeur-euse-2026-petit-lancy-coople-com-ch"
+        "it": "maxime-vendita-2026-coople-ag-petit-lancy",
+        "en": "maxime-seller-2026-coople-ag-petit-lancy",
+        "de": "maxime-verkaufer-2026-coople-ag-petit-lancy"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1408,10 +1503,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maxime-vendeur-euse-2026-petit-lancy-coople-com-ch",
+          "maxime-vendeur-euse-2026-coople-ag-petit-lancy"
+        ],
+        "en": [
+          "maxime-vendeur-euse-2026-coople-ag-petit-lancy",
           "maxime-vendeur-euse-2026-petit-lancy-coople-com-ch"
+        ],
+        "de": [
+          "maxime-vendeur-euse-2026-coople-ag-petit-lancy",
+          "maxime-vendeur-euse-2026-petit-lancy-coople-com-ch"
+        ],
+        "fr": [
+          "maxime-vendeur-euse-2026-coople-ag-petit-lancy"
         ]
       },
       "previousSlugs": [
+        "maxime-vendeur-euse-2026-coople-ag-petit-lancy",
         "maxime-vendeur-euse-2026-petit-lancy-coople-com-ch"
       ],
       "salaryMin": 72500,
@@ -1525,12 +1633,12 @@
     },
     {
       "id": "coople-com-b0c0de283d1f",
-      "slug": "koch-allrounder-baden-coople-com-ch",
+      "slug": "cucina-allrounder-coople-ag-baden",
       "slugByLocale": {
         "de": "koch-allrounder-baden-coople-com-ch",
-        "it": "koch-allrounder-baden-coople-com-ch",
-        "en": "koch-allrounder-baden-coople-com-ch",
-        "fr": "koch-allrounder-baden-coople-com-ch"
+        "it": "cucina-allrounder-coople-ag-baden",
+        "en": "cooking-allrounder-coople-ag-baden",
+        "fr": "cuisiner-allrounder-coople-ag-baden"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1592,7 +1700,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:25:14.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.069Z"
+      "firstSeenAt": "2026-12-25T21:25:14.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-allrounder-baden-coople-com-ch"
+        ],
+        "en": [
+          "koch-allrounder-baden-coople-com-ch"
+        ],
+        "fr": [
+          "koch-allrounder-baden-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-19b7eb22d048",
@@ -1770,12 +1889,12 @@
     },
     {
       "id": "coople-com-bbb080e240ee",
-      "slug": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch",
+      "slug": "assistente-di-cura-srk-ags-coople-ag-berlingen",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch",
-        "it": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch",
-        "en": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-ags-berlingen-coople-com-ch"
+        "it": "assistente-di-cura-srk-ags-coople-ag-berlingen",
+        "en": "nursing-assistant-srk-ags-coople-ag-berlingen",
+        "fr": "auxiliaire-de-sante-crs-asa-coople-ag-berlingen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1837,16 +1956,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:25:14.056Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.056Z"
+      "firstSeenAt": "2026-12-25T21:25:14.056Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-ags-berlingen-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-ags-berlingen-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-ags-berlingen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-c2fca71204e7",
-      "slug": "pflegehelfer-in-srk-ags-oktober-november-dezember-januar-churwalden-coople-com-ch",
+      "slug": "assistente-di-cura-srk-ags-ottobre-novembre-dicembre-gennaio-coople-ag-churwalden",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-ags-oktober-november-dezember-januar-churwalden-coople-com-ch",
-        "it": "pflegehelfer-in-srk-ags-oktober-november-dezember-januar-churwalden-coople-com-ch",
-        "en": "pflegehelfer-in-srk-ags-oktober-november-dezember-januar-churwalden-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-ags-oktober-november-dezember-januar-churwalden-coople-com-ch"
+        "it": "assistente-di-cura-srk-ags-ottobre-novembre-dicembre-gennaio-coople-ag-churwalden",
+        "en": "nursing-assistant-srk-ags-october-november-december-january-coople-ag-churwalden",
+        "fr": "auxiliaire-de-sante-crs-asa-octobre-novembre-decembre-janvier-coople-ag-churwalden"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1908,14 +2038,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:25:14.056Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.056Z"
+      "firstSeenAt": "2026-12-25T21:25:14.056Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-ags-oktober-november-dezember-januar-churwalden-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-ags-oktober-november-dezember-januar-churwalden-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-ags-oktober-november-dezember-januar-churwalden-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-0c7bb54b0d28",
-      "slug": "express-food-runner-service-aushilfe-18-00-23-00-uhr-luzern-coople-com-ch",
+      "slug": "express-food-runner-servizio-assistenza-18-00-23-00-coople-ag-luzern",
       "slugByLocale": {
         "de": "express-food-runner-service-aushilfe-18-00-23-00-uhr-luzern-coople-com-ch",
-        "it": "express-food-runner-service-aushilfe-18-00-23-00-uhr-luzern-coople-com-ch",
+        "it": "express-food-runner-servizio-assistenza-18-00-23-00-coople-ag-luzern",
         "en": "express-food-runner-service-aushilfe-18-00-23-00-uhr-luzern-coople-com-ch",
         "fr": "express-food-runner-service-aushilfe-18-00-23-00-uhr-luzern-coople-com-ch"
       },
@@ -1979,16 +2120,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:25:14.055Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.055Z"
+      "firstSeenAt": "2026-12-25T21:25:14.055Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "express-food-runner-service-aushilfe-18-00-23-00-uhr-luzern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-127238dd031c",
-      "slug": "caissier-iere-caisse-petit-lancy-coople-com-ch",
+      "slug": "cashier-coople-ag-petit-lancy",
       "slugByLocale": {
         "fr": "caissier-iere-caisse-petit-lancy-coople-com-ch",
-        "it": "caissier-iere-caisse-petit-lancy-coople-com-ch",
+        "it": "cashier-coople-ag-petit-lancy",
         "en": "caissier-iere-caisse-petit-lancy-coople-com-ch",
-        "de": "caissier-iere-caisse-petit-lancy-coople-com-ch"
+        "de": "kassierer-coople-ag-petit-lancy"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2050,16 +2196,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:25:14.055Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.055Z"
+      "firstSeenAt": "2026-12-25T21:25:14.055Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "caissier-iere-caisse-petit-lancy-coople-com-ch"
+        ],
+        "de": [
+          "caissier-iere-caisse-petit-lancy-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-7bd98ab77f9f",
-      "slug": "spuler-in-basel-coople-com-ch",
+      "slug": "lavapiatti-coople-ag-basel",
       "slugByLocale": {
         "de": "spuler-in-basel-coople-com-ch",
-        "it": "spuler-in-basel-coople-com-ch",
-        "en": "spuler-in-basel-coople-com-ch",
-        "fr": "spuler-in-basel-coople-com-ch"
+        "it": "lavapiatti-coople-ag-basel",
+        "en": "dishwasher-coople-ag-basel",
+        "fr": "plongeur-plongeuse-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2121,16 +2275,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:25:14.054Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.054Z"
+      "firstSeenAt": "2026-12-25T21:25:14.054Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spuler-in-basel-coople-com-ch"
+        ],
+        "en": [
+          "spuler-in-basel-coople-com-ch"
+        ],
+        "fr": [
+          "spuler-in-basel-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-0af1e8ca2518",
-      "slug": "waiter-waitress-restaurant-living-room-zurich-coople-com-ch",
+      "slug": "cameriere-waitress-ristorante-soggiorno-coople-ag-zurich",
       "slugByLocale": {
         "de": "waiter-waitress-restaurant-living-room-zurich-coople-com-ch",
-        "it": "waiter-waitress-restaurant-living-room-zurich-coople-com-ch",
+        "it": "cameriere-waitress-ristorante-soggiorno-coople-ag-zurich",
         "en": "waiter-waitress-restaurant-living-room-zurich-coople-com-ch",
-        "fr": "waiter-waitress-restaurant-living-room-zurich-coople-com-ch"
+        "fr": "garcon-waitres-restaurant-salon-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2193,16 +2358,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:25:14.053Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.053Z"
+      "firstSeenAt": "2026-12-25T21:25:14.053Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "waiter-waitress-restaurant-living-room-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "waiter-waitress-restaurant-living-room-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-2d587289da5b",
-      "slug": "chef-de-partie-frauenfeld-coople-com-ch",
+      "slug": "capopartita-coople-ag-frauenfeld",
       "slugByLocale": {
         "de": "chef-de-partie-frauenfeld-coople-com-ch",
-        "it": "chef-de-partie-frauenfeld-coople-com-ch",
-        "en": "chef-de-partie-frauenfeld-coople-com-ch",
-        "fr": "chef-de-partie-frauenfeld-coople-com-ch"
+        "it": "capopartita-coople-ag-frauenfeld",
+        "en": "party-boss-coople-ag-frauenfeld",
+        "fr": "chef-de-parti-coople-ag-frauenfeld"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2264,7 +2437,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:25:14.051Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:25:14.051Z"
+      "firstSeenAt": "2026-12-25T21:25:14.051Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-partie-frauenfeld-coople-com-ch"
+        ],
+        "en": [
+          "chef-de-partie-frauenfeld-coople-com-ch"
+        ],
+        "fr": [
+          "chef-de-partie-frauenfeld-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-d83e9f549ce8",

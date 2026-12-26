@@ -5009,12 +5009,12 @@
     },
     {
       "id": "stadtspital-zuerich-abafc38bcfb7",
-      "slug": "diatkochin-diatkoch-stadtspital-zuerich-52628",
+      "slug": "cucina-dietetica-cucina-dietetica-stadtspital-zurich-zurich",
       "slugByLocale": {
         "de": "diatkochin-diatkoch-stadtspital-zuerich-52628",
-        "it": "diatkochin-diatkoch-stadtspital-zuerich-52628",
-        "en": "diatkochin-diatkoch-stadtspital-zuerich-52628",
-        "fr": "diatkochin-diatkoch-stadtspital-zuerich-52628"
+        "it": "cucina-dietetica-cucina-dietetica-stadtspital-zurich-zurich",
+        "en": "dietetic-cook-diet-cook-stadtspital-zurich-zurich",
+        "fr": "cuisiniere-dietetique-cuisiniere-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
       "companyKey": "stadtspital-zuerich",
@@ -5079,7 +5079,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-25T21:46:50.101Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:46:50.101Z"
+      "firstSeenAt": "2026-12-25T21:46:50.101Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "diatkochin-diatkoch-stadtspital-zuerich-52628"
+        ],
+        "en": [
+          "diatkochin-diatkoch-stadtspital-zuerich-52628"
+        ],
+        "fr": [
+          "diatkochin-diatkoch-stadtspital-zuerich-52628"
+        ]
+      }
     },
     {
       "id": "stadtspital-zuerich-5d6104d67298",

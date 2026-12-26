@@ -279351,7 +279351,7 @@
       "validThrough": "2027-02-25T22:04:50.363Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-27T22:54:54.928Z",
-      "translationHoldSince": "2026-12-25T22:05:43.280Z"
+      "translationHoldReleasedAt": "2026-12-26T01:25:21.865Z"
     },
     {
       "id": "fachkraft-04c0edbb5071",
@@ -279623,7 +279623,7 @@
       "validThrough": "2027-03-14T22:04:50.324Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-15T20:09:50.446Z",
-      "translationHoldSince": "2026-12-25T22:05:43.280Z"
+      "translationHoldReleasedAt": "2026-12-26T01:25:21.865Z"
     },
     {
       "id": "fachkraft-a6019a5cf156",
@@ -279709,7 +279709,7 @@
       "validThrough": "2027-03-15T22:04:50.319Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T22:08:20.357Z",
-      "translationHoldSince": "2026-12-25T22:05:43.280Z"
+      "translationHoldReleasedAt": "2026-12-26T01:25:21.865Z"
     },
     {
       "id": "fachkraft-3503ea5e0176",
@@ -279889,7 +279889,7 @@
       "validThrough": "2027-03-15T22:04:50.303Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T22:08:20.312Z",
-      "translationHoldSince": "2026-12-25T22:05:43.280Z"
+      "translationHoldReleasedAt": "2026-12-26T01:25:21.865Z"
     },
     {
       "id": "fachkraft-102074347d35",
@@ -279975,7 +279975,7 @@
       "validThrough": "2027-02-16T22:04:50.292Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-19T22:53:44.169Z",
-      "translationHoldSince": "2026-12-25T22:05:43.280Z"
+      "translationHoldReleasedAt": "2026-12-26T01:25:21.865Z"
     },
     {
       "id": "fachkraft-f89f499ae31d",
@@ -280160,7 +280160,7 @@
       "validThrough": "2027-02-17T22:04:50.272Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-20T23:15:16.193Z",
-      "translationHoldSince": "2026-12-25T22:05:43.280Z"
+      "translationHoldReleasedAt": "2026-12-26T01:25:21.865Z"
     },
     {
       "id": "fachkraft-7e6af1486283",
@@ -280246,7 +280246,7 @@
       "validThrough": "2027-03-15T22:04:50.227Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T22:08:20.046Z",
-      "translationHoldSince": "2026-12-25T22:05:43.280Z"
+      "translationHoldReleasedAt": "2026-12-26T01:25:21.865Z"
     },
     {
       "id": "fachkraft-1149970d0feb",
@@ -280669,8 +280669,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-fachkraft-ch",
         "it": "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-zurich",
-        "en": "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-fachkraft-ch",
-        "fr": "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-fachkraft-ch"
+        "en": "electrician-for-service-calls-fachkraft-ch-gmbh-zurich-zurich",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-interventions-de-service-fachkraft-ch-gmbh-zurich-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -280716,7 +280716,6 @@
       },
       "previousSlugs": [
         "elettricista-per-interventi-di-assistenza-fachkraft-ch-gmbh-zurich-zurich",
-        "electrician-for-service-calls-fachkraft-ch-gmbh-zurich-zurich",
         "installateur-installatrice-electricien-electricienne-pour-les-interventions-de-service-fachkraft-ch-gmbh-zurich-zurich",
         "electrical-installer-for-service-work-fachkraft-ch-gmbh-zurich",
         "installateur-electricien-installatrice-electricienne-pour-des-interventions-de-service-fachkraft-ch-gmbh-zurich",
@@ -280731,10 +280730,10 @@
           "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-fachkraft-ch"
         ],
         "en": [
-          "electrician-for-service-calls-fachkraft-ch-gmbh-zurich-zurich",
           "electrical-installer-for-service-work-fachkraft-ch-gmbh-zurich",
           "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-zurich",
-          "electrical-installer-for-service-calls-fachkraft-ch-gmbh-zurich-zurich"
+          "electrical-installer-for-service-calls-fachkraft-ch-gmbh-zurich-zurich",
+          "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-fachkraft-ch"
         ],
         "de": [
           "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-zurich"
@@ -280743,7 +280742,8 @@
           "installateur-installatrice-electricien-electricienne-pour-les-interventions-de-service-fachkraft-ch-gmbh-zurich-zurich",
           "installateur-electricien-installatrice-electricienne-pour-des-interventions-de-service-fachkraft-ch-gmbh-zurich",
           "installatore-trice-elettrico-a-in-per-serviceeinsatze-fachkraft-ch-gmbh-zurich",
-          "installateur-rice-electricien-ne-pour-interventions-de-service-fachkraft-ch-gmbh-zurich-zurich"
+          "installateur-rice-electricien-ne-pour-interventions-de-service-fachkraft-ch-gmbh-zurich-zurich",
+          "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-fachkraft-ch"
         ]
       },
       "salaryMin": 79000,
