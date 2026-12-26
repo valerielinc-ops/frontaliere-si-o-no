@@ -1,7 +1,7 @@
 {
   "key": "corealis-consulting-ag",
   "label": "Corealis Consulting AG",
-  "generatedAt": "2026-12-26T09:14:22.930Z",
+  "generatedAt": "2026-12-24T21:48:20.041Z",
   "total": 4,
   "discovered": 4,
   "parsed": 4,
@@ -62,10 +62,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 16492,
-  "avgDurationMs": 16492,
+  "durationMs": 16374,
+  "avgDurationMs": 16374,
   "durationHistory": [
-    16492
+    16374
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -83,7 +83,7 @@
       "url": "https://corealis.jobs.personio.com/job/2729541?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:14:13.366Z",
+      "crawledAt": "2026-12-24T21:48:10.853Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "salaryMax": 48200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:14:13.366Z",
+      "validThrough": "2027-01-23T21:48:10.853Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://corealis.jobs.personio.com/job/2532504?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:14:13.366Z",
+      "crawledAt": "2026-12-24T21:48:10.852Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -151,7 +151,7 @@
       "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:14:13.366Z",
+      "validThrough": "2027-01-23T21:48:10.852Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -173,7 +173,7 @@
       "url": "https://corealis.jobs.personio.com/job/2771234?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:14:13.365Z",
+      "crawledAt": "2026-12-24T21:48:10.851Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -196,7 +196,7 @@
       "salaryMax": 152000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:14:13.365Z",
+      "validThrough": "2027-01-23T21:48:10.851Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -218,7 +218,7 @@
       "url": "https://corealis.jobs.personio.com/job/2618501?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:14:13.363Z",
+      "crawledAt": "2026-12-24T21:48:10.849Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -241,7 +241,7 @@
       "salaryMax": 152000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:14:13.363Z",
+      "validThrough": "2027-01-23T21:48:10.849Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -252,5 +252,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

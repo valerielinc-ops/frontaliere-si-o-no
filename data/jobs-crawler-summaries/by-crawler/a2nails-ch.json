@@ -1,7 +1,7 @@
 {
   "key": "a2nails-ch",
   "label": "A2 Nails Nyon",
-  "generatedAt": "2026-12-26T16:42:37.050Z",
+  "generatedAt": "2026-12-24T22:40:32.582Z",
   "total": 1,
   "discovered": 4,
   "parsed": 4,
@@ -58,10 +58,10 @@
   "updatedCount": 0,
   "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 51563,
-  "avgDurationMs": 51563,
+  "durationMs": 22552,
+  "avgDurationMs": 22552,
   "durationHistory": [
-    51563
+    22552
   ],
   "newJobs": [
     {
@@ -76,7 +76,7 @@
       "url": "https://a2nails.ch/jobs/?lang=de&utm_source=a2nails_site&utm_medium=organic_site&utm_campaign=hr_site_recruitment_202605&utm_content=de_home_join_team",
       "source": "A2 Nails Nyon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T16:41:50.142Z",
+      "crawledAt": "2026-12-24T22:40:15.824Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -99,7 +99,7 @@
       "salaryMax": 91000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T16:41:50.142Z",
+      "validThrough": "2027-01-23T22:40:15.824Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-07T09:48:11.755Z",
       "_qualityScore": 84,
@@ -115,7 +115,7 @@
   "removedJobs": [
     {
       "id": "a2nails-ch-c9d676be7428",
-      "slug": "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch",
+      "slug": "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon-vaud",
       "company": "A2 Nails Nyon",
       "companyKey": "a2nails-ch",
       "companyDomain": "a2nails.ch",
@@ -125,7 +125,7 @@
       "url": "https://a2nails.ch/jobs/?lang=ru&utm_source=a2nails_site&utm_medium=organic_site&utm_campaign=hr_site_recruitment_202605&utm_content=ru_home_join_team",
       "source": "A2 Nails Nyon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:50:41.802Z",
+      "crawledAt": "2026-12-24T11:08:25.413Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -143,13 +143,13 @@
       "postedDate": "2026-07-29",
       "postingDateSource": "reported",
       "applyUrl": "https://a2nails.ch/jobs/?lang=ru&utm_source=a2nails_site&utm_medium=organic_site&utm_campaign=hr_site_recruitment_202605&utm_content=ru_home_join_team",
+      "firstSeenAt": "2026-11-07T09:48:11.755Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T10:50:41.802Z",
+      "validThrough": "2027-01-23T11:08:25.413Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-07T09:48:11.755Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -160,5 +160,5 @@
     }
   ],
   "unchangedJobs": [],
-  "codeCommit": "253b92ec95880795bc48924b7131e4382ef9e520"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "straumann",
-  "assembledAt": "2026-12-26T10:36:10.710Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T10:50:35.659Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "straumann-dae1f864032e",
@@ -34,7 +34,7 @@
       "url": "https://careers.straumann.com/global/en/job/22927/head-of-global-health-safety-operations-m-f-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:35:58.116Z",
+      "crawledAt": "2026-12-24T10:50:31.734Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:35:58.116Z",
+      "validThrough": "2027-03-19T10:50:31.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://careers.straumann.com/global/en/job/22497/cdc-operations-manager-m-f-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:35:57.898Z",
+      "crawledAt": "2026-12-24T10:50:31.439Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -160,7 +160,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:35:57.898Z",
+      "validThrough": "2027-02-04T10:50:31.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +194,7 @@
       "url": "https://careers.straumann.com/global/en/job/22795/mecanicien-de-maintenance-machines-speciales",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:35:57.718Z",
+      "crawledAt": "2026-12-24T10:50:31.243Z",
       "addressLocality": "Villeret",
       "addressRegion": "BE",
       "postalCode": "2613",
@@ -243,7 +243,7 @@
       },
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:35:57.718Z",
+      "validThrough": "2027-03-03T10:50:31.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -277,7 +277,7 @@
       "url": "https://careers.straumann.com/global/en/job/22479/zahntechniker-design-digital-cad-w-m-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:35:57.553Z",
+      "crawledAt": "2026-12-24T10:50:31.059Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -325,7 +325,7 @@
       "postalCode": "4310",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T10:35:57.553Z",
+      "validThrough": "2027-03-24T10:50:31.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -359,7 +359,7 @@
       "url": "https://careers.straumann.com/global/en/job/21681/global-medical-education-life-cycle-and-demo-materials-manager",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:35:57.346Z",
+      "crawledAt": "2026-12-24T10:50:30.826Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -408,7 +408,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:35:57.346Z",
+      "validThrough": "2027-01-23T10:50:30.826Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -442,7 +442,7 @@
       "url": "https://careers.straumann.com/global/en/job/19026/apprentissage-mecanicien-de-production-et-polymecanicien-cfc",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:35:56.887Z",
+      "crawledAt": "2026-12-24T10:50:30.556Z",
       "addressLocality": "Villeret",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -491,7 +491,7 @@
       "postalCode": "2613",
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:35:56.887Z",
+      "validThrough": "2027-01-23T10:50:30.556Z",
       "validThroughSource": "last-observed-window"
     }
   ]

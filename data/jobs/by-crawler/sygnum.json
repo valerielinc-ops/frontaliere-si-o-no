@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sygnum",
-  "assembledAt": "2026-12-25T22:49:28.172Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T11:07:45.690Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "sygnum-f11752de2e9d",
@@ -34,7 +34,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN309",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:49:11.708Z",
+      "crawledAt": "2026-12-24T11:07:40.920Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T22:49:11.708Z",
+      "validThrough": "2027-02-01T11:07:40.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN288",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:49:09.845Z",
+      "crawledAt": "2026-12-24T11:07:39.073Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -165,7 +165,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:49:09.845Z",
+      "validThrough": "2027-01-23T11:07:39.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN305",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:49:09.560Z",
+      "crawledAt": "2026-12-24T11:07:38.798Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -249,7 +249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:49:09.560Z",
+      "validThrough": "2027-01-28T11:07:38.798Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "p3b-ch",
-  "assembledAt": "2026-12-26T10:35:13.212Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T22:27:55.525Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "p3b-ch-811c7304d8bd",
@@ -34,7 +34,7 @@
       "url": "https://www.p3b.ch/jobs/software-entwickler-in-net-azure",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.693Z",
+      "crawledAt": "2026-12-24T22:27:45.098Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -83,7 +83,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.693Z",
+      "validThrough": "2027-03-15T22:27:45.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.p3b.ch/jobs/software-entwickler-in-java",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.692Z",
+      "crawledAt": "2026-12-24T22:27:45.097Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -166,7 +166,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.692Z",
+      "validThrough": "2027-03-15T22:27:45.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://www.p3b.ch/jobs/network-engineer",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.691Z",
+      "crawledAt": "2026-12-24T22:27:45.096Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -246,7 +246,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.691Z",
+      "validThrough": "2027-03-15T22:27:45.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://www.p3b.ch/jobs/ict-systemadministrator-in",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.691Z",
+      "crawledAt": "2026-12-24T22:27:45.096Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -329,7 +329,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.691Z",
+      "validThrough": "2027-03-15T22:27:45.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -363,7 +363,7 @@
       "url": "https://www.p3b.ch/jobs/projekt-manager-in-informatik-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.690Z",
+      "crawledAt": "2026-12-24T22:27:45.095Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -412,7 +412,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.690Z",
+      "validThrough": "2027-03-15T22:27:45.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -446,7 +446,7 @@
       "url": "https://www.p3b.ch/jobs/m365-and-cloud-consultant-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.689Z",
+      "crawledAt": "2026-12-24T22:27:45.094Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -489,87 +489,7 @@
       "addressLocality": "Raum Bern",
       "streetAddress": "Raum Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.689Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "p3b-ch-fd922f41b543",
-      "slug": "senior-system-ingegnere-80-100-w-m-d-p3b-ag-bern",
-      "slugByLocale": {
-        "it": "senior-system-ingegnere-80-100-w-m-d-p3b-ag-bern",
-        "en": "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch",
-        "de": "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch",
-        "fr": "senior-system-ingenieur-80-100-w-m-d-p3b-ag-bern"
-      },
-      "company": "p3b ag",
-      "companyKey": "p3b-ch",
-      "companyDomain": "p3b.ch",
-      "title": "Senior System Engineer 80-100% (w/m/d)",
-      "titleByLocale": {
-        "it": "Senior System Ingegnere 80-100% (w/m/d)",
-        "en": "Senior System Engineer 80-100% (m/f/d)",
-        "de": "Senior System Engineer 80-100% (w/m/d)",
-        "fr": "Senior System Ingénieur 80-100% (w/m/d)"
-      },
-      "description": "Startseite Jobs Senior System-Engineer 80-100% (w/m/d)\nSenior System Engineer\n80-100% (w/m/d)\nRaum Bern - Server, Cloud, Virtualisierung und Automatisierung sind dein Spielfeld – und dein Wissen macht das ganze Team stärker!\nServer, Cloud, Virtualisierung und Automatisierung sind dein Spielfeld – und dein Wissen macht das ganze Team stärker!\n- Raum Bern, teilweise im Homeoffice oder bei den Kund:innen vor Ort\n- Ab sofort oder nach Vereinbarung\n- 80–100%\n- Unbefristet\nDein Job\n- Du stellst den Betrieb , die Wartung und die Weiterentwicklung der Microsoft-Systemlandschaft sicher – on-premises und in der Cloud\n- Du planst, testest und implementierst neue ICT-Services und erarbeitest die passenden Konzepte dazu\n- Du betreust und optimierst die Virtualisierungsumgebung\n- Du automatisierst wiederkehrende Abläufe und schaffst so Freiraum fürs Wesentliche\n- Du verantwortest die Umsetzung von Cyber-Security-Massnahmen zum Schutz von Daten und Systemen\nAusserdem\n- hilfst du dem Team bei Support-Knacknüssen weiter\n- bringst du dein Know-how in ICT-Projekte ein und treibst Prozessoptimierungen voran\n- teilst du dein Wissen gerne im Team und bringst so alle weiter\n- bist du bei den Kund:innen vor Ort eine kompetente Ansprechperson\nDein Profil\n- Abgeschlossene Informatikausbildung EFZ – eine technische Aus-/Weiterbildung ist ein Plus\n- Mehr als fünf Jahre Berufserfahrung als System Engineer oder in einer vergleichbaren Position\n- Fundiertes Know-how in Microsoft-Technologien wie Windows Server, Client, Azure und M365\n- Erfahrung mit Virtualisierungslösungen (VMware, Hyper-V) sowie in der Automatisierung (PowerShell)\n- Zertifizierungen im Umfeld des System Engineerings runden dein Profil ab\n- Sehr gute Deutschkenntnisse (Level C1) setzen wir voraus – weitere Sprachen wie Englisch oder Französisch sind willkommen\nDeine Persönlichkeit\n- Du behältst auch bei komplexen Problemen den Überblick und handelst gezielt\n- Du erklärst Technisches verständlich – im Team genauso wie bei den Kund:innen\n- Du arbeitest strukturiert, selbstständig und kundenorientiert\n- Du teilst dein Wissen gerne und bist neugierig auf neue Technologien\n- Du bist bereit für den nächsten Schritt und suchst eine neue Herausforderung!\nDu sorgst für eine zuverlässige IT – und hast die Lösung von morgen schon im Kopf!\nDein neuer Arbeitgeber\n- Ob interne IT-Abteilung oder IT-Dienstleister:in: Unsere Kund:innen überzeugen seit vielen Jahren mit Erfolg und Stabilität am Markt\n- Du wirst Teil eines eingespielten Teams von Spezialist:innen\n- Dich erwartet eine offene Unternehmenskultur, in der deine Ideen gefragt sind\n- Langjährige Kund:innen von p3b suchen dich\n- Im persönlichen Gespräch erzählen wir dir mehr!\nDein Gewinn\n- Eine vielseitige Tätigkeit mit viel Verantwortung und Gestaltungsspielraum\n- Moderne und faire Anstellungsbedingungen\n- Flexible Arbeitszeiten, Homeoffice-Möglichkeiten und eine gute Work-Life-Balance\n- Die Chance, deine Skills einzubringen und dich laufend weiterzuentwickeln\n- Kurze Entscheidungswege dank flachen Hierarchien\n- Neugierig geworden? Wir freuen uns auf dich!\nInteressiert? Bewirb dich jetzt und wir melden uns bei dir.\nBei Fragen ist Marcel gerne für dich da.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nDoch nicht der passende Job? Kein Problem.\nZum nächsten Job\nZur Jobübersicht\nSpontan bewerben",
-      "descriptionByLocale": {
-        "it": "Home Jobs Senior System Engineer 80-100% (m/f/d)\nIngegnere di sistema senior\n80-100% (m/f/d)\nServer, cloud, virtualizzazione e automazione sono il tuo campo di gioco – e la tua conoscenza rende tutto il team più forte!\nServer, cloud, virtualizzazione e automazione sono il tuo campo di gioco – e la tua conoscenza rende tutto il team più forte!\n- Stanza Berna, in parte nell'ufficio o con i clienti: in loco\n- D'ora in poi o d'accordo\n- 80–100%\n- Perpetuo\nIl tuo lavoro\n- Garantisci il funzionamento, la manutenzione e l'ulteriore sviluppo del panorama del sistema Microsoft – on-premises e nel cloud\n- Pianifica, testa e implementa nuovi servizi ICT e sviluppa i concetti appropriati\n- Gestisci e ottimizza l'ambiente di virtualizzazione\n- Si automatizzano i processi ricorrenti e quindi creare spazio per gli essenziali\n- Sei responsabile dell'attuazione delle misure di sicurezza informatica per proteggere i dati e i sistemi\nInoltre,\n- Aiuta il team con le crepe di supporto\n- portare il tuo know-how a progetti ICT e ottimizzazioni di processo avanzate\n- ti piace condividere le tue conoscenze nella squadra e portare così tutti\n- se sei con il cliente: una persona di contatto competente in loco\nIl tuo profilo\n- Formazione informatica completa EFZ – un'istruzione tecnica è un plus\n- Più di cinque anni di esperienza professionale come ingegnere di sistema o in una posizione paragonabile\n- Competenze approfondite in tecnologie Microsoft come Windows Server, Client, Azure e M365\n- Esperienza con soluzioni di virtualizzazione (VMware, Hyper-V) e automazione (PowerShell)\n- Certificazioni nell'area di ingegneria del sistema completano il tuo profilo\n- Abbiamo bisogno di una buona conoscenza del tedesco (livello C1) – altre lingue come inglese o francese sono benvenuti\nLa tua personalità\n- Si tiene anche traccia di problemi complessi e agire specificamente\n- Spieghi l'intelligibile tecnico – nel team e con i clienti:\n- Lavori in modo strutturato, indipendente e orientato al cliente\n- Ti piace condividere le tue conoscenze e sei curioso di nuove tecnologie\n- Siete pronti per il prossimo passo e siete alla ricerca di una nuova sfida!\nAssicurare IT affidabile – e avere la soluzione di domani già in mente!\nIl tuo nuovo datore di lavoro\n- Che si tratti di reparto IT interno o fornitore di servizi IT: in: I nostri clienti sono stati convincenti con successo e stabilità nel mercato da molti anni\n- Diventerai parte di un team esperto di specialisti:\n- Puoi aspettarti una cultura aziendale aperta in cui le tue idee sono richieste\n- Cliente a lungo termine: gli interni di p3b ti stanno cercando\n- In una conversazione personale vi diremo di più!\nIl tuo profitto\n- Un'attività versatile con un sacco di responsabilità e di portata per il design\n- Condizioni di lavoro moderne ed eque\n- Ore di lavoro flessibili, opportunità di ufficio domestico e un buon equilibrio di vita lavorativa\n- L'opportunità di contribuire alle vostre competenze e sviluppare continuamente\n- Brevi percorsi decisionali grazie alle gerarchie piatte\n- Sei diventato curioso? Non vediamo l'ora di vederti!\nInteressante? Applica ora e ti contatteremo.\nPer domande, Marcel è felice di essere lì per te.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nMa non il lavoro giusto? Nessun problema.\nProssimo lavoro\nPanoramica del lavoro\nApplicare spontaneamente",
-        "en": "Home Jobs Senior System Engineer 80-100% (m/f/d)\nSenior System Engineer\n80-100% (m/f/d)\nServer, cloud, virtualization and automation are your playing field – and your knowledge makes the whole team stronger!\nServer, cloud, virtualization and automation are your playing field – and your knowledge makes the whole team stronger!\n- Room Bern, partly in the home office or with the customers: on site\n- From now on or by agreement\n- 80–100%\n- Perpetual\nYour job\n- You ensure the operation, maintenance and further development of the Microsoft system landscape – on-premises and in the cloud\n- You plan, test and implement new ICT services and develop the appropriate concepts\n- You manage and optimize the virtualization environment\n- You automate recurring processes and thus create space for the essentials\n- You are responsible for implementing cyber security measures to protect data and systems\nIn addition,\n- Help the team with support cracks\n- bring your know-how to ICT projects and advance process optimizations\n- you like to share your knowledge in the team and thus bring everyone further\n- if you are with the customer: a competent contact person on site\nYour profile\n- Completed computer science training EFZ – a technical education is a plus\n- More than five years of professional experience as a system engineer or in a comparable position\n- In-depth expertise in Microsoft technologies such as Windows Server, Client, Azure and M365\n- Experience with virtualization solutions (VMware, Hyper-V) and automation (PowerShell)\n- Certifications in the area of system engineering round off your profile\n- We require a very good knowledge of German (level C1) – other languages such as English or French are welcome\nYour personality\n- You also keep track of complex problems and act specifically\n- You explain the technical intelligible – in the team as well as with the customers:\n- You work in a structured, independent and customer-oriented way\n- You like to share your knowledge and are curious about new technologies\n- You are ready for the next step and are looking for a new challenge!\nYou ensure reliable IT – and have the solution of tomorrow already in mind!\nYour new employer\n- Whether internal IT department or IT service provider: in: Our customers have been convincing with success and stability in the market for many years\n- You will become part of an experienced team of specialists:\n- You can expect an open company culture in which your ideas are in demand\n- Long-term customer: insides of p3b are looking for you\n- In a personal conversation we will tell you more!\nYour profit\n- A versatile activity with a lot of responsibility and scope for design\n- Modern and fair employment conditions\n- Flexible working hours, home office opportunities and a good work-life balance\n- The opportunity to contribute your skills and continuously develop\n- Short decision paths thanks to flat hierarchies\n- Have you become curious? We look forward to seeing you!\nInterested? Apply now and we will contact you.\nFor questions, Marcel is happy to be there for you.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nBut not the right job? No problem.\nNext job\nJob overview\nApply spontaneously",
-        "de": "Startseite Jobs Senior System-Engineer 80-100% (w/m/d)\nSenior System Engineer\n80-100% (w/m/d)\nRaum Bern - Server, Cloud, Virtualisierung und Automatisierung sind dein Spielfeld – und dein Wissen macht das ganze Team stärker!\nServer, Cloud, Virtualisierung und Automatisierung sind dein Spielfeld – und dein Wissen macht das ganze Team stärker!\n- Raum Bern, teilweise im Homeoffice oder bei den Kund:innen vor Ort\n- Ab sofort oder nach Vereinbarung\n- 80–100%\n- Unbefristet\nDein Job\n- Du stellst den Betrieb , die Wartung und die Weiterentwicklung der Microsoft-Systemlandschaft sicher – on-premises und in der Cloud\n- Du planst, testest und implementierst neue ICT-Services und erarbeitest die passenden Konzepte dazu\n- Du betreust und optimierst die Virtualisierungsumgebung\n- Du automatisierst wiederkehrende Abläufe und schaffst so Freiraum fürs Wesentliche\n- Du verantwortest die Umsetzung von Cyber-Security-Massnahmen zum Schutz von Daten und Systemen\nAusserdem\n- hilfst du dem Team bei Support-Knacknüssen weiter\n- bringst du dein Know-how in ICT-Projekte ein und treibst Prozessoptimierungen voran\n- teilst du dein Wissen gerne im Team und bringst so alle weiter\n- bist du bei den Kund:innen vor Ort eine kompetente Ansprechperson\nDein Profil\n- Abgeschlossene Informatikausbildung EFZ – eine technische Aus-/Weiterbildung ist ein Plus\n- Mehr als fünf Jahre Berufserfahrung als System Engineer oder in einer vergleichbaren Position\n- Fundiertes Know-how in Microsoft-Technologien wie Windows Server, Client, Azure und M365\n- Erfahrung mit Virtualisierungslösungen (VMware, Hyper-V) sowie in der Automatisierung (PowerShell)\n- Zertifizierungen im Umfeld des System Engineerings runden dein Profil ab\n- Sehr gute Deutschkenntnisse (Level C1) setzen wir voraus – weitere Sprachen wie Englisch oder Französisch sind willkommen\nDeine Persönlichkeit\n- Du behältst auch bei komplexen Problemen den Überblick und handelst gezielt\n- Du erklärst Technisches verständlich – im Team genauso wie bei den Kund:innen\n- Du arbeitest strukturiert, selbstständig und kundenorientiert\n- Du teilst dein Wissen gerne und bist neugierig auf neue Technologien\n- Du bist bereit für den nächsten Schritt und suchst eine neue Herausforderung!\nDu sorgst für eine zuverlässige IT – und hast die Lösung von morgen schon im Kopf!\nDein neuer Arbeitgeber\n- Ob interne IT-Abteilung oder IT-Dienstleister:in: Unsere Kund:innen überzeugen seit vielen Jahren mit Erfolg und Stabilität am Markt\n- Du wirst Teil eines eingespielten Teams von Spezialist:innen\n- Dich erwartet eine offene Unternehmenskultur, in der deine Ideen gefragt sind\n- Langjährige Kund:innen von p3b suchen dich\n- Im persönlichen Gespräch erzählen wir dir mehr!\nDein Gewinn\n- Eine vielseitige Tätigkeit mit viel Verantwortung und Gestaltungsspielraum\n- Moderne und faire Anstellungsbedingungen\n- Flexible Arbeitszeiten, Homeoffice-Möglichkeiten und eine gute Work-Life-Balance\n- Die Chance, deine Skills einzubringen und dich laufend weiterzuentwickeln\n- Kurze Entscheidungswege dank flachen Hierarchien\n- Neugierig geworden? Wir freuen uns auf dich!\nInteressiert? Bewirb dich jetzt und wir melden uns bei dir.\nBei Fragen ist Marcel gerne für dich da.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nDoch nicht der passende Job? Kein Problem.\nZum nächsten Job\nZur Jobübersicht\nSpontan bewerben",
-        "fr": "Accueil Jobs Ingénieur système senior 80-100% (h/f/d)\nIngénieur principal du système\n80-100% (h/f/d)\nServeur, cloud, virtualisation et automatisation sont vos règles du jeu – et vos connaissances renforcent toute l'équipe!\nServeur, cloud, virtualisation et automatisation sont vos règles du jeu – et vos connaissances renforcent toute l'équipe!\n- Chambre Bern, en partie dans le bureau à domicile ou avec les clients: sur place\n- Désormais ou par accord\n- 80–100%\n- Perpétuelle\nVotre travail\n- Vous veillez au fonctionnement, à la maintenance et au développement du paysage du système Microsoft – sur site et dans le cloud\n- Vous planifiez, testez et implémentez de nouveaux services TIC et développez les concepts appropriés\n- Vous gérez et optimisez l'environnement de virtualisation\n- Vous automatisez les processus récurrents et créez ainsi de l'espace pour l'essentiel\n- Vous êtes responsable de la mise en œuvre de mesures de cybersécurité pour protéger les données et les systèmes\nEn outre,\n- Aider l'équipe avec les fissures de soutien\n- apportez votre savoir-faire aux projets TIC et avancez les optimisations de processus\n- vous aimez partager vos connaissances dans l'équipe et ainsi amener tout le monde plus loin\n- si vous êtes avec le client: une personne de contact compétente sur place\nVotre profil\n- Formation en informatique terminée EFZ – une formation technique est un plus\n- Plus de cinq ans d'expérience professionnelle en tant qu'ingénieur système ou dans un poste comparable\n- Expertise approfondie dans les technologies Microsoft telles que Windows Server, Client, Azure et M365\n- Expérience des solutions de virtualisation (VMware, Hyper-V) et d'automatisation (PowerShell)\n- Les certifications dans le domaine de l'ingénierie système complètent votre profil\n- Nous avons besoin d'une très bonne connaissance de l'allemand (niveau C1) – d'autres langues comme l'anglais ou le français sont les bienvenues\nVotre personnalité\n- Vous gardez également une trace des problèmes complexes et agissez spécifiquement\n- Vous expliquez l'intelligible technique – dans l'équipe comme avec les clients:\n- Vous travaillez de manière structurée, indépendante et axée sur le client\n- Vous aimez partager vos connaissances et êtes curieux des nouvelles technologies\n- Vous êtes prêt pour la prochaine étape et êtes à la recherche d'un nouveau défi!\nVous assurez une informatique fiable – et avez la solution de demain déjà à l'esprit!\nVotre nouvel employeur\n- Qu'il s'agisse du service informatique interne ou du fournisseur de services informatiques: en: Nos clients sont convaincants avec succès et stabilité sur le marché depuis de nombreuses années\n- Vous ferez partie d'une équipe de spécialistes expérimentés:\n- Vous pouvez vous attendre à une culture d'entreprise ouverte dans laquelle vos idées sont en demande\n- Client à long terme: les intérieurs de p3b sont à votre recherche\n- Dans une conversation personnelle, nous allons vous en dire plus!\nVotre profit\n- Une activité polyvalente avec beaucoup de responsabilités et de possibilités pour la conception\n- Conditions d'emploi modernes et équitables\n- Des horaires flexibles, des possibilités de travail à domicile et un bon équilibre entre le travail et la vie personnelle\n- L'opportunité de contribuer à vos compétences et de se développer continuellement\n- Courts chemins de décision grâce à des hiérarchies plates\n- Tu es devenu curieux? Nous avons hâte de vous voir!\nIntéressé? Faites votre demande dès maintenant et nous vous contacterons.\nPour des questions, Marcel est heureux d'être là pour vous.\nMarcel.zahnd@p3b.ch\n+41 79 335 28 61\nMais pas le bon boulot? Pas de problème.\nTravail suivant\nAperçu de l'emploi\nAppliquer spontanément"
-      },
-      "location": "Raum Bern",
-      "canton": "BE",
-      "url": "https://www.p3b.ch/jobs/senior-system-engineer-80-100-w-m-d",
-      "source": "p3b ag Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.688Z",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.p3b.ch/jobs/senior-system-engineer-80-100-w-m-d",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch"
-        ],
-        "fr": [
-          "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T15:39:42.313Z",
-      "salaryMin": 128000,
-      "salaryMax": 187500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 128000,
-          "maxValue": 187500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3001",
-      "addressLocality": "Raum Bern",
-      "streetAddress": "Raum Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.688Z",
+      "validThrough": "2027-03-15T22:27:45.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -603,7 +523,7 @@
       "url": "https://www.p3b.ch/jobs/it-security-engineer-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.688Z",
+      "crawledAt": "2026-12-24T22:27:45.093Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -649,7 +569,87 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.688Z",
+      "validThrough": "2027-03-15T22:27:45.093Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "p3b-ch-fd922f41b543",
+      "slug": "senior-system-ingegnere-80-100-w-m-d-p3b-ag-bern",
+      "slugByLocale": {
+        "it": "senior-system-ingegnere-80-100-w-m-d-p3b-ag-bern",
+        "en": "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch",
+        "de": "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch",
+        "fr": "senior-system-ingenieur-80-100-w-m-d-p3b-ag-bern"
+      },
+      "company": "p3b ag",
+      "companyKey": "p3b-ch",
+      "companyDomain": "p3b.ch",
+      "title": "Senior System Engineer 80-100% (w/m/d)",
+      "titleByLocale": {
+        "it": "Senior System Ingegnere 80-100% (w/m/d)",
+        "en": "Senior System Engineer 80-100% (m/f/d)",
+        "de": "Senior System Engineer 80-100% (w/m/d)",
+        "fr": "Senior System Ingénieur 80-100% (w/m/d)"
+      },
+      "description": "Startseite Jobs Senior System-Engineer 80-100% (w/m/d)\nSenior System Engineer\n80-100% (w/m/d)\nRaum Bern - Server, Cloud, Virtualisierung und Automatisierung sind dein Spielfeld – und dein Wissen macht das ganze Team stärker!\nServer, Cloud, Virtualisierung und Automatisierung sind dein Spielfeld – und dein Wissen macht das ganze Team stärker!\n- Raum Bern, teilweise im Homeoffice oder bei den Kund:innen vor Ort\n- Ab sofort oder nach Vereinbarung\n- 80–100%\n- Unbefristet\nDein Job\n- Du stellst den Betrieb , die Wartung und die Weiterentwicklung der Microsoft-Systemlandschaft sicher – on-premises und in der Cloud\n- Du planst, testest und implementierst neue ICT-Services und erarbeitest die passenden Konzepte dazu\n- Du betreust und optimierst die Virtualisierungsumgebung\n- Du automatisierst wiederkehrende Abläufe und schaffst so Freiraum fürs Wesentliche\n- Du verantwortest die Umsetzung von Cyber-Security-Massnahmen zum Schutz von Daten und Systemen\nAusserdem\n- hilfst du dem Team bei Support-Knacknüssen weiter\n- bringst du dein Know-how in ICT-Projekte ein und treibst Prozessoptimierungen voran\n- teilst du dein Wissen gerne im Team und bringst so alle weiter\n- bist du bei den Kund:innen vor Ort eine kompetente Ansprechperson\nDein Profil\n- Abgeschlossene Informatikausbildung EFZ – eine technische Aus-/Weiterbildung ist ein Plus\n- Mehr als fünf Jahre Berufserfahrung als System Engineer oder in einer vergleichbaren Position\n- Fundiertes Know-how in Microsoft-Technologien wie Windows Server, Client, Azure und M365\n- Erfahrung mit Virtualisierungslösungen (VMware, Hyper-V) sowie in der Automatisierung (PowerShell)\n- Zertifizierungen im Umfeld des System Engineerings runden dein Profil ab\n- Sehr gute Deutschkenntnisse (Level C1) setzen wir voraus – weitere Sprachen wie Englisch oder Französisch sind willkommen\nDeine Persönlichkeit\n- Du behältst auch bei komplexen Problemen den Überblick und handelst gezielt\n- Du erklärst Technisches verständlich – im Team genauso wie bei den Kund:innen\n- Du arbeitest strukturiert, selbstständig und kundenorientiert\n- Du teilst dein Wissen gerne und bist neugierig auf neue Technologien\n- Du bist bereit für den nächsten Schritt und suchst eine neue Herausforderung!\nDu sorgst für eine zuverlässige IT – und hast die Lösung von morgen schon im Kopf!\nDein neuer Arbeitgeber\n- Ob interne IT-Abteilung oder IT-Dienstleister:in: Unsere Kund:innen überzeugen seit vielen Jahren mit Erfolg und Stabilität am Markt\n- Du wirst Teil eines eingespielten Teams von Spezialist:innen\n- Dich erwartet eine offene Unternehmenskultur, in der deine Ideen gefragt sind\n- Langjährige Kund:innen von p3b suchen dich\n- Im persönlichen Gespräch erzählen wir dir mehr!\nDein Gewinn\n- Eine vielseitige Tätigkeit mit viel Verantwortung und Gestaltungsspielraum\n- Moderne und faire Anstellungsbedingungen\n- Flexible Arbeitszeiten, Homeoffice-Möglichkeiten und eine gute Work-Life-Balance\n- Die Chance, deine Skills einzubringen und dich laufend weiterzuentwickeln\n- Kurze Entscheidungswege dank flachen Hierarchien\n- Neugierig geworden? Wir freuen uns auf dich!\nInteressiert? Bewirb dich jetzt und wir melden uns bei dir.\nBei Fragen ist Marcel gerne für dich da.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nDoch nicht der passende Job? Kein Problem.\nZum nächsten Job\nZur Jobübersicht\nSpontan bewerben",
+      "descriptionByLocale": {
+        "it": "Home Jobs Senior System Engineer 80-100% (m/f/d)\nIngegnere di sistema senior\n80-100% (m/f/d)\nServer, cloud, virtualizzazione e automazione sono il tuo campo di gioco – e la tua conoscenza rende tutto il team più forte!\nServer, cloud, virtualizzazione e automazione sono il tuo campo di gioco – e la tua conoscenza rende tutto il team più forte!\n- Stanza Berna, in parte nell'ufficio o con i clienti: in loco\n- D'ora in poi o d'accordo\n- 80–100%\n- Perpetuo\nIl tuo lavoro\n- Garantisci il funzionamento, la manutenzione e l'ulteriore sviluppo del panorama del sistema Microsoft – on-premises e nel cloud\n- Pianifica, testa e implementa nuovi servizi ICT e sviluppa i concetti appropriati\n- Gestisci e ottimizza l'ambiente di virtualizzazione\n- Si automatizzano i processi ricorrenti e quindi creare spazio per gli essenziali\n- Sei responsabile dell'attuazione delle misure di sicurezza informatica per proteggere i dati e i sistemi\nInoltre,\n- Aiuta il team con le crepe di supporto\n- portare il tuo know-how a progetti ICT e ottimizzazioni di processo avanzate\n- ti piace condividere le tue conoscenze nella squadra e portare così tutti\n- se sei con il cliente: una persona di contatto competente in loco\nIl tuo profilo\n- Formazione informatica completa EFZ – un'istruzione tecnica è un plus\n- Più di cinque anni di esperienza professionale come ingegnere di sistema o in una posizione paragonabile\n- Competenze approfondite in tecnologie Microsoft come Windows Server, Client, Azure e M365\n- Esperienza con soluzioni di virtualizzazione (VMware, Hyper-V) e automazione (PowerShell)\n- Certificazioni nell'area di ingegneria del sistema completano il tuo profilo\n- Abbiamo bisogno di una buona conoscenza del tedesco (livello C1) – altre lingue come inglese o francese sono benvenuti\nLa tua personalità\n- Si tiene anche traccia di problemi complessi e agire specificamente\n- Spieghi l'intelligibile tecnico – nel team e con i clienti:\n- Lavori in modo strutturato, indipendente e orientato al cliente\n- Ti piace condividere le tue conoscenze e sei curioso di nuove tecnologie\n- Siete pronti per il prossimo passo e siete alla ricerca di una nuova sfida!\nAssicurare IT affidabile – e avere la soluzione di domani già in mente!\nIl tuo nuovo datore di lavoro\n- Che si tratti di reparto IT interno o fornitore di servizi IT: in: I nostri clienti sono stati convincenti con successo e stabilità nel mercato da molti anni\n- Diventerai parte di un team esperto di specialisti:\n- Puoi aspettarti una cultura aziendale aperta in cui le tue idee sono richieste\n- Cliente a lungo termine: gli interni di p3b ti stanno cercando\n- In una conversazione personale vi diremo di più!\nIl tuo profitto\n- Un'attività versatile con un sacco di responsabilità e di portata per il design\n- Condizioni di lavoro moderne ed eque\n- Ore di lavoro flessibili, opportunità di ufficio domestico e un buon equilibrio di vita lavorativa\n- L'opportunità di contribuire alle vostre competenze e sviluppare continuamente\n- Brevi percorsi decisionali grazie alle gerarchie piatte\n- Sei diventato curioso? Non vediamo l'ora di vederti!\nInteressante? Applica ora e ti contatteremo.\nPer domande, Marcel è felice di essere lì per te.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nMa non il lavoro giusto? Nessun problema.\nProssimo lavoro\nPanoramica del lavoro\nApplicare spontaneamente",
+        "en": "Home Jobs Senior System Engineer 80-100% (m/f/d)\nSenior System Engineer\n80-100% (m/f/d)\nServer, cloud, virtualization and automation are your playing field – and your knowledge makes the whole team stronger!\nServer, cloud, virtualization and automation are your playing field – and your knowledge makes the whole team stronger!\n- Room Bern, partly in the home office or with the customers: on site\n- From now on or by agreement\n- 80–100%\n- Perpetual\nYour job\n- You ensure the operation, maintenance and further development of the Microsoft system landscape – on-premises and in the cloud\n- You plan, test and implement new ICT services and develop the appropriate concepts\n- You manage and optimize the virtualization environment\n- You automate recurring processes and thus create space for the essentials\n- You are responsible for implementing cyber security measures to protect data and systems\nIn addition,\n- Help the team with support cracks\n- bring your know-how to ICT projects and advance process optimizations\n- you like to share your knowledge in the team and thus bring everyone further\n- if you are with the customer: a competent contact person on site\nYour profile\n- Completed computer science training EFZ – a technical education is a plus\n- More than five years of professional experience as a system engineer or in a comparable position\n- In-depth expertise in Microsoft technologies such as Windows Server, Client, Azure and M365\n- Experience with virtualization solutions (VMware, Hyper-V) and automation (PowerShell)\n- Certifications in the area of system engineering round off your profile\n- We require a very good knowledge of German (level C1) – other languages such as English or French are welcome\nYour personality\n- You also keep track of complex problems and act specifically\n- You explain the technical intelligible – in the team as well as with the customers:\n- You work in a structured, independent and customer-oriented way\n- You like to share your knowledge and are curious about new technologies\n- You are ready for the next step and are looking for a new challenge!\nYou ensure reliable IT – and have the solution of tomorrow already in mind!\nYour new employer\n- Whether internal IT department or IT service provider: in: Our customers have been convincing with success and stability in the market for many years\n- You will become part of an experienced team of specialists:\n- You can expect an open company culture in which your ideas are in demand\n- Long-term customer: insides of p3b are looking for you\n- In a personal conversation we will tell you more!\nYour profit\n- A versatile activity with a lot of responsibility and scope for design\n- Modern and fair employment conditions\n- Flexible working hours, home office opportunities and a good work-life balance\n- The opportunity to contribute your skills and continuously develop\n- Short decision paths thanks to flat hierarchies\n- Have you become curious? We look forward to seeing you!\nInterested? Apply now and we will contact you.\nFor questions, Marcel is happy to be there for you.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nBut not the right job? No problem.\nNext job\nJob overview\nApply spontaneously",
+        "de": "Startseite Jobs Senior System-Engineer 80-100% (w/m/d)\nSenior System Engineer\n80-100% (w/m/d)\nRaum Bern - Server, Cloud, Virtualisierung und Automatisierung sind dein Spielfeld – und dein Wissen macht das ganze Team stärker!\nServer, Cloud, Virtualisierung und Automatisierung sind dein Spielfeld – und dein Wissen macht das ganze Team stärker!\n- Raum Bern, teilweise im Homeoffice oder bei den Kund:innen vor Ort\n- Ab sofort oder nach Vereinbarung\n- 80–100%\n- Unbefristet\nDein Job\n- Du stellst den Betrieb , die Wartung und die Weiterentwicklung der Microsoft-Systemlandschaft sicher – on-premises und in der Cloud\n- Du planst, testest und implementierst neue ICT-Services und erarbeitest die passenden Konzepte dazu\n- Du betreust und optimierst die Virtualisierungsumgebung\n- Du automatisierst wiederkehrende Abläufe und schaffst so Freiraum fürs Wesentliche\n- Du verantwortest die Umsetzung von Cyber-Security-Massnahmen zum Schutz von Daten und Systemen\nAusserdem\n- hilfst du dem Team bei Support-Knacknüssen weiter\n- bringst du dein Know-how in ICT-Projekte ein und treibst Prozessoptimierungen voran\n- teilst du dein Wissen gerne im Team und bringst so alle weiter\n- bist du bei den Kund:innen vor Ort eine kompetente Ansprechperson\nDein Profil\n- Abgeschlossene Informatikausbildung EFZ – eine technische Aus-/Weiterbildung ist ein Plus\n- Mehr als fünf Jahre Berufserfahrung als System Engineer oder in einer vergleichbaren Position\n- Fundiertes Know-how in Microsoft-Technologien wie Windows Server, Client, Azure und M365\n- Erfahrung mit Virtualisierungslösungen (VMware, Hyper-V) sowie in der Automatisierung (PowerShell)\n- Zertifizierungen im Umfeld des System Engineerings runden dein Profil ab\n- Sehr gute Deutschkenntnisse (Level C1) setzen wir voraus – weitere Sprachen wie Englisch oder Französisch sind willkommen\nDeine Persönlichkeit\n- Du behältst auch bei komplexen Problemen den Überblick und handelst gezielt\n- Du erklärst Technisches verständlich – im Team genauso wie bei den Kund:innen\n- Du arbeitest strukturiert, selbstständig und kundenorientiert\n- Du teilst dein Wissen gerne und bist neugierig auf neue Technologien\n- Du bist bereit für den nächsten Schritt und suchst eine neue Herausforderung!\nDu sorgst für eine zuverlässige IT – und hast die Lösung von morgen schon im Kopf!\nDein neuer Arbeitgeber\n- Ob interne IT-Abteilung oder IT-Dienstleister:in: Unsere Kund:innen überzeugen seit vielen Jahren mit Erfolg und Stabilität am Markt\n- Du wirst Teil eines eingespielten Teams von Spezialist:innen\n- Dich erwartet eine offene Unternehmenskultur, in der deine Ideen gefragt sind\n- Langjährige Kund:innen von p3b suchen dich\n- Im persönlichen Gespräch erzählen wir dir mehr!\nDein Gewinn\n- Eine vielseitige Tätigkeit mit viel Verantwortung und Gestaltungsspielraum\n- Moderne und faire Anstellungsbedingungen\n- Flexible Arbeitszeiten, Homeoffice-Möglichkeiten und eine gute Work-Life-Balance\n- Die Chance, deine Skills einzubringen und dich laufend weiterzuentwickeln\n- Kurze Entscheidungswege dank flachen Hierarchien\n- Neugierig geworden? Wir freuen uns auf dich!\nInteressiert? Bewirb dich jetzt und wir melden uns bei dir.\nBei Fragen ist Marcel gerne für dich da.\nmarcel.zahnd@p3b.ch\n+41 79 335 28 61\nDoch nicht der passende Job? Kein Problem.\nZum nächsten Job\nZur Jobübersicht\nSpontan bewerben",
+        "fr": "Accueil Jobs Ingénieur système senior 80-100% (h/f/d)\nIngénieur principal du système\n80-100% (h/f/d)\nServeur, cloud, virtualisation et automatisation sont vos règles du jeu – et vos connaissances renforcent toute l'équipe!\nServeur, cloud, virtualisation et automatisation sont vos règles du jeu – et vos connaissances renforcent toute l'équipe!\n- Chambre Bern, en partie dans le bureau à domicile ou avec les clients: sur place\n- Désormais ou par accord\n- 80–100%\n- Perpétuelle\nVotre travail\n- Vous veillez au fonctionnement, à la maintenance et au développement du paysage du système Microsoft – sur site et dans le cloud\n- Vous planifiez, testez et implémentez de nouveaux services TIC et développez les concepts appropriés\n- Vous gérez et optimisez l'environnement de virtualisation\n- Vous automatisez les processus récurrents et créez ainsi de l'espace pour l'essentiel\n- Vous êtes responsable de la mise en œuvre de mesures de cybersécurité pour protéger les données et les systèmes\nEn outre,\n- Aider l'équipe avec les fissures de soutien\n- apportez votre savoir-faire aux projets TIC et avancez les optimisations de processus\n- vous aimez partager vos connaissances dans l'équipe et ainsi amener tout le monde plus loin\n- si vous êtes avec le client: une personne de contact compétente sur place\nVotre profil\n- Formation en informatique terminée EFZ – une formation technique est un plus\n- Plus de cinq ans d'expérience professionnelle en tant qu'ingénieur système ou dans un poste comparable\n- Expertise approfondie dans les technologies Microsoft telles que Windows Server, Client, Azure et M365\n- Expérience des solutions de virtualisation (VMware, Hyper-V) et d'automatisation (PowerShell)\n- Les certifications dans le domaine de l'ingénierie système complètent votre profil\n- Nous avons besoin d'une très bonne connaissance de l'allemand (niveau C1) – d'autres langues comme l'anglais ou le français sont les bienvenues\nVotre personnalité\n- Vous gardez également une trace des problèmes complexes et agissez spécifiquement\n- Vous expliquez l'intelligible technique – dans l'équipe comme avec les clients:\n- Vous travaillez de manière structurée, indépendante et axée sur le client\n- Vous aimez partager vos connaissances et êtes curieux des nouvelles technologies\n- Vous êtes prêt pour la prochaine étape et êtes à la recherche d'un nouveau défi!\nVous assurez une informatique fiable – et avez la solution de demain déjà à l'esprit!\nVotre nouvel employeur\n- Qu'il s'agisse du service informatique interne ou du fournisseur de services informatiques: en: Nos clients sont convaincants avec succès et stabilité sur le marché depuis de nombreuses années\n- Vous ferez partie d'une équipe de spécialistes expérimentés:\n- Vous pouvez vous attendre à une culture d'entreprise ouverte dans laquelle vos idées sont en demande\n- Client à long terme: les intérieurs de p3b sont à votre recherche\n- Dans une conversation personnelle, nous allons vous en dire plus!\nVotre profit\n- Une activité polyvalente avec beaucoup de responsabilités et de possibilités pour la conception\n- Conditions d'emploi modernes et équitables\n- Des horaires flexibles, des possibilités de travail à domicile et un bon équilibre entre le travail et la vie personnelle\n- L'opportunité de contribuer à vos compétences et de se développer continuellement\n- Courts chemins de décision grâce à des hiérarchies plates\n- Tu es devenu curieux? Nous avons hâte de vous voir!\nIntéressé? Faites votre demande dès maintenant et nous vous contacterons.\nPour des questions, Marcel est heureux d'être là pour vous.\nMarcel.zahnd@p3b.ch\n+41 79 335 28 61\nMais pas le bon boulot? Pas de problème.\nTravail suivant\nAperçu de l'emploi\nAppliquer spontanément"
+      },
+      "location": "Raum Bern",
+      "canton": "BE",
+      "url": "https://www.p3b.ch/jobs/senior-system-engineer-80-100-w-m-d",
+      "source": "p3b ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T22:27:45.092Z",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.p3b.ch/jobs/senior-system-engineer-80-100-w-m-d",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch"
+        ],
+        "fr": [
+          "senior-system-engineer-80-100-w-m-d-bern-p3b-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T15:39:42.313Z",
+      "salaryMin": 128000,
+      "salaryMax": 187500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 128000,
+          "maxValue": 187500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3001",
+      "addressLocality": "Raum Bern",
+      "streetAddress": "Raum Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T22:27:45.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -683,7 +683,7 @@
       "url": "https://www.p3b.ch/jobs/senior-requirements-engineer-w-m-d-60-100",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.685Z",
+      "crawledAt": "2026-12-24T22:27:45.091Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -729,7 +729,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.685Z",
+      "validThrough": "2027-03-15T22:27:45.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -763,7 +763,7 @@
       "url": "https://www.p3b.ch/jobs/senior-devops-engineer-w-m-d-80-100",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:34:58.680Z",
+      "crawledAt": "2026-12-24T22:27:45.089Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -809,7 +809,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:34:58.680Z",
+      "validThrough": "2027-03-15T22:27:45.089Z",
       "validThroughSource": "last-observed-window"
     }
   ]

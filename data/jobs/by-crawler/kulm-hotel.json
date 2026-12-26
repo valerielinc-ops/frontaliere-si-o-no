@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kulm-hotel",
-  "assembledAt": "2026-12-26T09:19:05.457Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T09:04:49.416Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "kulm-hotel-e033c6a0f08d",
@@ -34,7 +34,7 @@
       "url": "https://careers.kulm.com/en/vacancies/756",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:18:55.977Z",
+      "crawledAt": "2026-12-24T09:04:45.091Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -87,7 +87,7 @@
       },
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T09:18:55.977Z",
+      "validThrough": "2027-02-06T09:04:45.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://careers.kulm.com/en/vacancies/762",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:18:55.905Z",
+      "crawledAt": "2026-12-24T09:04:44.948Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -174,7 +174,7 @@
       },
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:18:55.905Z",
+      "validThrough": "2027-03-23T09:04:44.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://careers.kulm.com/en/vacancies/749",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:18:55.029Z",
+      "crawledAt": "2026-12-24T09:04:44.072Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressRegion": "GR",
@@ -247,7 +247,7 @@
       },
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:18:55.029Z",
+      "validThrough": "2027-02-12T09:04:44.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +281,7 @@
       "url": "https://careers.kulm.com/en/vacancies/742",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:18:54.148Z",
+      "crawledAt": "2026-12-24T09:04:43.188Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressRegion": "GR",
@@ -334,7 +334,7 @@
       },
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T09:18:54.148Z",
+      "validThrough": "2027-03-21T09:04:43.188Z",
       "validThroughSource": "last-observed-window"
     }
   ]

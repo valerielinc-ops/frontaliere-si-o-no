@@ -99,6 +99,7 @@
     "https://jobs.admin.ch/offene-stellen/logistiker-in-vorortlager/0b7b3206-d0ef-4b00-90d9-96ee0ed70278",
     "https://jobs.admin.ch/offene-stellen/spezialist-in-elektrotechnik/b35c4fe2-5eff-4ff4-8b44-97fbe51ae892",
     "https://jobs.admin.ch/offene-stellen/chef-in-vorortlager-eschenbach/5410e1f5-a5e2-4d7e-8037-a20524f9a568",
+    "https://jobs.admin.ch/offene-stellen/ict-change-und-release-manager-in-senior/eb043ee3-b94d-4c1e-a32f-066e118dc180",
     "https://jobs.admin.ch/offene-stellen/lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst/2180f3f4-76d6-47d5-9634-e03f08c7fb98",
     "https://jobs.admin.ch/offene-stellen/lehrgang-als-ict-systemspezialist-in-junior-an-der-ict-warrior-academy-start-im-maerz-2027/85852838-ee1c-4fbd-afae-f0b4f9b2015c",
     "https://jobs.admin.ch/offene-stellen/lernende-r-kaufmann-frau-efz-sportlehre-musiklehre/52550469-140f-419c-8a69-8a8c217d9cfc",
@@ -939,6 +940,15 @@
       "postedDate": "2026-11-23T12:36:18Z",
       "postingDateSource": "reported"
     },
+    "https://jobs.admin.ch/offene-stellen/ict-change-und-release-manager-in-senior/eb043ee3-b94d-4c1e-a32f-066e118dc180": {
+      "location": "Bern",
+      "workplaceLocation": "Bern",
+      "canton": "BE",
+      "company": "Swiss Armed Forces (VTG)",
+      "datePosted": "2026-11-20T11:15:55Z",
+      "postedDate": "2026-11-20T11:15:55Z",
+      "postingDateSource": "reported"
+    },
     "https://jobs.admin.ch/offene-stellen/lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst/2180f3f4-76d6-47d5-9634-e03f08c7fb98": {
       "location": "Bremgarten",
       "workplaceLocation": "Bremgarten (AG)",
@@ -1325,5 +1335,5 @@
     }
   },
   "notes": "Swiss Armed Forces (VTG) — Prospective.ch JobBooster (Career Center 1000624, jobs.admin.ch). VTG verwaltungseinheit IDs: 1083433,1132413,1526654,1132414,1083406. Swiss-wide seed URLs auto-discovered from the API.",
-  "updatedAt": "2026-12-26T09:35:50.796Z"
+  "updatedAt": "2026-12-24T21:02:13.026Z"
 }

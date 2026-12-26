@@ -1,7 +1,7 @@
 {
   "key": "suchthilfe-region-basel",
   "label": "Suchthilfe Region Basel",
-  "generatedAt": "2026-12-26T09:49:13.114Z",
+  "generatedAt": "2026-12-24T22:02:05.881Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -15,16 +15,64 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
+  "removedCount": 1,
   "unchangedCount": 3,
-  "durationMs": 10351,
-  "avgDurationMs": 10351,
+  "durationMs": 11832,
+  "avgDurationMs": 11832,
   "durationHistory": [
-    10351
+    11832
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
+  "removedJobs": [
+    {
+      "id": "suchthilfe-region-basel-9ee6eb185429",
+      "slug": "servizio-infermieristico-60-80-suchthilfe-region-basel-reinach",
+      "company": "Suchthilfe Region Basel",
+      "companyKey": "suchthilfe-region-basel",
+      "companyDomain": "suchthilfe.ch",
+      "title": "Pflegefachperson Tagdienst 60-80%",
+      "location": "Reinach",
+      "canton": "BL",
+      "url": "https://www.suchthilfe.ch/wp-content/uploads/2026/10/PflegeHF_ESTA_2026.pdf",
+      "source": "Suchthilfe Region Basel Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T09:54:19.749Z",
+      "addressLocality": "Reinach",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4153",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.suchthilfe.ch/jobs/",
+      "firstSeenAt": "2026-10-20T21:16:24.846Z",
+      "salaryMin": 70000,
+      "salaryMax": 99200,
+      "salarySource": "estimated",
+      "streetAddress": "Reinach",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-22T09:54:19.749Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T22:45:23.798Z",
+      "_qualityScore": 91,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 25,
+        "completeness": 23
+      }
+    }
+  ],
   "unchangedJobs": [
     {
       "id": "suchthilfe-region-basel-06baa9c33d24",
@@ -39,7 +87,7 @@
       "url": "https://www.suchthilfe.ch/wp-content/uploads/2026/12/Pflege-Fachp_2026.pdf",
       "source": "Suchthilfe Region Basel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:49:03.760Z",
+      "crawledAt": "2026-12-24T22:01:54.787Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -62,7 +110,7 @@
       "salarySource": "estimated",
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:49:03.760Z",
+      "validThrough": "2027-03-24T22:01:54.787Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -85,7 +133,7 @@
       "url": "https://www.suchthilfe.ch/wp-content/uploads/2020/09/Gastfamilien_2020.pdf",
       "source": "Suchthilfe Region Basel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:49:03.295Z",
+      "crawledAt": "2026-12-24T22:01:54.330Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -108,7 +156,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:49:03.295Z",
+      "validThrough": "2027-01-23T22:01:54.330Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -131,7 +179,7 @@
       "url": "https://www.suchthilfe.ch/wp-content/uploads/2026/12/Pflege-Fachp-Nacht_2026.pdf",
       "source": "Suchthilfe Region Basel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:49:02.836Z",
+      "crawledAt": "2026-12-24T22:01:53.865Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -154,7 +202,7 @@
       "salarySource": "estimated",
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:49:02.836Z",
+      "validThrough": "2027-03-24T22:01:53.865Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -165,5 +213,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

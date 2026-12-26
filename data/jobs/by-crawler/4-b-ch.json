@@ -1,7 +1,7 @@
 {
   "crawlerKey": "4-b-ch",
-  "assembledAt": "2026-12-26T09:17:13.786Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T09:16:37.704Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "4-b-ch-888158835ed4",
@@ -34,7 +34,7 @@
       "url": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
       "source": "4B AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:17:05.362Z",
+      "crawledAt": "2026-12-24T09:16:35.294Z",
       "addressLocality": "Hochdorf",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T09:17:05.362Z",
+      "validThrough": "2027-02-11T09:16:35.294Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ksow",
-  "assembledAt": "2026-12-25T22:53:42.138Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T11:14:15.894Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ksow-553b13e21c9c",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/facharzt-fmh-allgemeine-innere-medizin-ca/1rn6v8yexqoha8aa0h3j3v8fwsaljtvz2lq36nnjyhbnst2trkc5tt3golid0m7f",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:33.179Z",
+      "crawledAt": "2026-12-24T11:14:12.001Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -85,23 +85,23 @@
         ]
       },
       "needsRetranslation": false,
-      "previousSlugs": [
-        "facharzt-fmh-allgemeine-innere-medizin-a-ca-10-ksow-sarnen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "facharzt-fmh-allgemeine-innere-medizin-a-ca-10-ksow-sarnen"
+        ],
         "it": [
           "facharzt-fmh-allgemeine-innere-medizin-a-ca-10-ksow-sarnen"
         ],
         "en": [
           "facharzt-fmh-allgemeine-innere-medizin-a-ca-10-ksow-sarnen"
         ],
-        "de": [
-          "facharzt-fmh-allgemeine-innere-medizin-a-ca-10-ksow-sarnen"
-        ],
         "fr": [
           "facharzt-fmh-allgemeine-innere-medizin-a-ca-10-ksow-sarnen"
         ]
       },
+      "previousSlugs": [
+        "facharzt-fmh-allgemeine-innere-medizin-a-ca-10-ksow-sarnen"
+      ],
       "firstSeenAt": "2026-05-26T14:05:31.266Z",
       "salaryMin": 8600,
       "salaryMax": 12200,
@@ -118,7 +118,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:53:33.179Z",
+      "validThrough": "2027-01-23T11:14:12.001Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -152,7 +152,7 @@
       "url": "https://link.ostendis.com/publication/hebamme-hf-als-beleghebamme/sps0tnlmko6qyyzaidf5ejsnjh7al617qbyx6zmrt55d5etvj0mii5e50rdf3bib",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:32.075Z",
+      "crawledAt": "2026-12-24T11:14:10.695Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -194,11 +194,10 @@
         ]
       },
       "needsRetranslation": false,
-      "previousSlugs": [
-        "hebamme-hf-als-beleghebamme-ksow-sarnen",
-        "hebamme-hf-as-a-record-liftingamme-kantonsspital-obwalden-sarnen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "hebamme-hf-als-beleghebamme-ksow-sarnen"
+        ],
         "it": [
           "hebamme-hf-als-beleghebamme-ksow-sarnen"
         ],
@@ -206,13 +205,14 @@
           "hebamme-hf-as-a-record-liftingamme-kantonsspital-obwalden-sarnen",
           "hebamme-hf-als-beleghebamme-ksow-sarnen"
         ],
-        "de": [
-          "hebamme-hf-als-beleghebamme-ksow-sarnen"
-        ],
         "fr": [
           "hebamme-hf-als-beleghebamme-ksow-sarnen"
         ]
       },
+      "previousSlugs": [
+        "hebamme-hf-als-beleghebamme-ksow-sarnen",
+        "hebamme-hf-as-a-record-liftingamme-kantonsspital-obwalden-sarnen"
+      ],
       "firstSeenAt": "2026-05-26T14:05:22.515Z",
       "salaryMin": 85500,
       "salaryMax": 121500,
@@ -229,7 +229,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:53:32.075Z",
+      "validThrough": "2027-01-23T11:14:10.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -263,7 +263,7 @@
       "url": "https://link.ostendis.com/publication/dipl-fachperson-operationstechnik-hf/zvlnudeefxpj3lstnn3rdi0v7fzfv2o6zek40f7yq80ioqeoz2vdodv14sbiie2l",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:30.973Z",
+      "crawledAt": "2026-12-24T11:14:09.477Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -309,11 +309,10 @@
         ]
       },
       "needsRetranslation": false,
-      "previousSlugs": [
-        "dipl-fachperson-operationstechnik-hf-a-50-100-kantonsspital-obwalden-sarnen",
-        "dipl-fachperson-operationstechnik-hf-a-50-100-ksow-sarnen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-fachperson-operationstechnik-hf-a-50-100-ksow-sarnen"
+        ],
         "it": [
           "dipl-fachperson-operationstechnik-hf-a-50-100-ksow-sarnen"
         ],
@@ -321,13 +320,14 @@
           "dipl-fachperson-operationstechnik-hf-a-50-100-kantonsspital-obwalden-sarnen",
           "dipl-fachperson-operationstechnik-hf-a-50-100-ksow-sarnen"
         ],
-        "de": [
-          "dipl-fachperson-operationstechnik-hf-a-50-100-ksow-sarnen"
-        ],
         "fr": [
           "dipl-fachperson-operationstechnik-hf-a-50-100-ksow-sarnen"
         ]
       },
+      "previousSlugs": [
+        "dipl-fachperson-operationstechnik-hf-a-50-100-kantonsspital-obwalden-sarnen",
+        "dipl-fachperson-operationstechnik-hf-a-50-100-ksow-sarnen"
+      ],
       "firstSeenAt": "2026-05-26T14:05:17.375Z",
       "salaryMin": 75000,
       "salaryMax": 109500,
@@ -344,7 +344,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:53:30.973Z",
+      "validThrough": "2027-01-23T11:14:09.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -378,7 +378,7 @@
       "url": "https://link.ostendis.com/publication/leitende-arzt-aerztin-innere-medizin-schwerpunkt-geriatrie/vs7xfcnesedeepbf3eazkakjmfzj286ocmhfx8sm67absaxp6r2b4m2q4yyoprvc",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:29.800Z",
+      "crawledAt": "2026-12-24T11:14:08.255Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -430,7 +430,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:53:29.800Z",
+      "validThrough": "2027-01-23T11:14:08.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -464,7 +464,7 @@
       "url": "https://link.ostendis.com/publication/dipl-experte-in-notfallpflege-nds-hf-oder-pflegefachperson-hf/cltooq170hv1mlpf74ma4qorps5m7365vh2wprt4vphrz7gfqlkehwozvtr2jhv7",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:28.595Z",
+      "crawledAt": "2026-12-24T11:14:06.971Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -556,7 +556,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:53:28.595Z",
+      "validThrough": "2027-01-23T11:14:06.971Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -590,7 +590,7 @@
       "url": "https://link.ostendis.com/publication/vollzeitstudium-dipl-fachfrau-fachmann-operationstechnik-hf/uivc5rdvnw5u75bub47fcsvf1qy0d33dzjw5xpokd0t1uewhxn6eb1dhue0z83xw",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:27.272Z",
+      "crawledAt": "2026-12-24T11:14:05.757Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -639,7 +639,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:53:27.272Z",
+      "validThrough": "2027-01-23T11:14:05.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -673,7 +673,7 @@
       "url": "https://link.ostendis.com/publication/sozialarbeiter-in-fh-hfs/yelztwd6hssenpdynxyf2qpypop26353103e6c82a5lkjfmp0yssn4d3nfis2ado",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:26.016Z",
+      "crawledAt": "2026-12-24T11:14:04.538Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -693,23 +693,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": false,
-      "previousSlugs": [
-        "sozialarbeiter-in-fh-hfs-a-40-ksow-sarnen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "sozialarbeiter-in-fh-hfs-a-40-ksow-sarnen"
+        ],
         "it": [
           "sozialarbeiter-in-fh-hfs-a-40-ksow-sarnen"
         ],
         "en": [
           "sozialarbeiter-in-fh-hfs-a-40-ksow-sarnen"
         ],
-        "de": [
-          "sozialarbeiter-in-fh-hfs-a-40-ksow-sarnen"
-        ],
         "fr": [
           "sozialarbeiter-in-fh-hfs-a-40-ksow-sarnen"
         ]
       },
+      "previousSlugs": [
+        "sozialarbeiter-in-fh-hfs-a-40-ksow-sarnen"
+      ],
       "firstSeenAt": "2026-09-10T23:15:43.112Z",
       "salaryMin": 34200,
       "salaryMax": 48600,
@@ -726,7 +726,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:53:26.016Z",
+      "validThrough": "2027-01-23T11:14:04.538Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -760,7 +760,7 @@
       "url": "https://link.ostendis.com/publication/diaetkoch-koechin-koch-koechin-efz/kpcey41rlkhrag7d4oc0tdteobgw8o0qxwzmhexksvbkxbxy8ct0cexmpmc4uduo",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:24.338Z",
+      "crawledAt": "2026-12-24T11:14:03.224Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -779,17 +779,12 @@
       "applyUrl": "https://link.ostendis.com/publication/diaetkoch-koechin-koch-koechin-efz/kpcey41rlkhrag7d4oc0tdteobgw8o0qxwzmhexksvbkxbxy8ct0cexmpmc4uduo",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "dietetic-cook-cook-cook-efz-a-80-100-kantonsspital-obwalden-sarnen",
-        "cuisiniere-dietetique-cuisiniere-cuisiniere-efz-a-80-100-kantonsspital-obwalden-sarnen",
-        "diatkoch-kochin-koch-kochin-cfc-a-80-100-kantonsspital-obwalden-sarnen",
-        "diatkoch-kochin-koch-kochin-efz-a-80-100-ksow-sarnen",
-        "diatkoch-kochin-koch-kochin-efz-a-80-100-kantonsspital-obwalden-sarnen",
-        "diatkoch-kochin-koch-kochin-efz-a-60-80-ksow-sarnen",
-        "cuoco-a-dietetico-a-cuoco-a-afc-a-80-100-kantonsspital-obwalden-sarnen",
-        "diete-cuire-cuisiner-cuisiner-efz-a-80-100-kantonsspital-obwalden-sarnen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "diatkoch-kochin-koch-kochin-efz-a-80-100-ksow-sarnen",
+          "diatkoch-kochin-koch-kochin-efz-a-80-100-kantonsspital-obwalden-sarnen",
+          "diatkoch-kochin-koch-kochin-efz-a-60-80-ksow-sarnen"
+        ],
         "it": [
           "diatkoch-kochin-koch-kochin-cfc-a-80-100-kantonsspital-obwalden-sarnen",
           "diatkoch-kochin-koch-kochin-efz-a-80-100-ksow-sarnen",
@@ -800,17 +795,22 @@
           "dietetic-cook-cook-cook-efz-a-80-100-kantonsspital-obwalden-sarnen",
           "diatkoch-kochin-koch-kochin-efz-a-60-80-ksow-sarnen"
         ],
-        "de": [
-          "diatkoch-kochin-koch-kochin-efz-a-80-100-ksow-sarnen",
-          "diatkoch-kochin-koch-kochin-efz-a-80-100-kantonsspital-obwalden-sarnen",
-          "diatkoch-kochin-koch-kochin-efz-a-60-80-ksow-sarnen"
-        ],
         "fr": [
           "cuisiniere-dietetique-cuisiniere-cuisiniere-efz-a-80-100-kantonsspital-obwalden-sarnen",
           "diete-cuire-cuisiner-cuisiner-efz-a-80-100-kantonsspital-obwalden-sarnen",
           "diatkoch-kochin-koch-kochin-efz-a-60-80-ksow-sarnen"
         ]
       },
+      "previousSlugs": [
+        "dietetic-cook-cook-cook-efz-a-80-100-kantonsspital-obwalden-sarnen",
+        "cuisiniere-dietetique-cuisiniere-cuisiniere-efz-a-80-100-kantonsspital-obwalden-sarnen",
+        "diatkoch-kochin-koch-kochin-cfc-a-80-100-kantonsspital-obwalden-sarnen",
+        "diatkoch-kochin-koch-kochin-efz-a-80-100-ksow-sarnen",
+        "diatkoch-kochin-koch-kochin-efz-a-80-100-kantonsspital-obwalden-sarnen",
+        "diatkoch-kochin-koch-kochin-efz-a-60-80-ksow-sarnen",
+        "cuoco-a-dietetico-a-cuoco-a-afc-a-80-100-kantonsspital-obwalden-sarnen",
+        "diete-cuire-cuisiner-cuisiner-efz-a-80-100-kantonsspital-obwalden-sarnen"
+      ],
       "firstSeenAt": "2026-10-01T21:23:56.110Z",
       "salaryMin": 55600,
       "salaryMax": 69200,
@@ -827,7 +827,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:53:24.338Z",
+      "validThrough": "2027-01-23T11:14:03.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +861,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-ueberwachungsstation-hf/by3ccdt48c1qc7bhytzj0jsgmjly737v42chv5kc2sw677ofpjrb5jkjy76zjjx4",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:22.959Z",
+      "crawledAt": "2026-12-24T11:14:02.034Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -881,11 +881,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": false,
-      "previousSlugs": [
-        "dipl-pflegefachperson-uberwachungsstation-hf-a-70-ksow-sarnen",
-        "dipl-pflegefachperson-uberwachungsstation-hf-a-70-kantonsspital-obwalden-sarnen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachperson-uberwachungsstation-hf-a-70-ksow-sarnen"
+        ],
         "it": [
           "dipl-pflegefachperson-uberwachungsstation-hf-a-70-ksow-sarnen",
           "dipl-pflegefachperson-uberwachungsstation-hf-a-70-kantonsspital-obwalden-sarnen"
@@ -894,14 +893,15 @@
           "dipl-pflegefachperson-uberwachungsstation-hf-a-70-kantonsspital-obwalden-sarnen",
           "dipl-pflegefachperson-uberwachungsstation-hf-a-70-ksow-sarnen"
         ],
-        "de": [
-          "dipl-pflegefachperson-uberwachungsstation-hf-a-70-ksow-sarnen"
-        ],
         "fr": [
           "dipl-pflegefachperson-uberwachungsstation-hf-a-70-kantonsspital-obwalden-sarnen",
           "dipl-pflegefachperson-uberwachungsstation-hf-a-70-ksow-sarnen"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachperson-uberwachungsstation-hf-a-70-ksow-sarnen",
+        "dipl-pflegefachperson-uberwachungsstation-hf-a-70-kantonsspital-obwalden-sarnen"
+      ],
       "firstSeenAt": "2026-10-12T09:21:37.476Z",
       "salaryMin": 59800,
       "salaryMax": 85100,
@@ -918,7 +918,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:53:22.959Z",
+      "validThrough": "2027-01-23T11:14:02.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -952,7 +952,7 @@
       "url": "https://link.ostendis.com/publication/physiotherapeut-in-fh/mkmuml00b4kfmfgl82p8matgwms3bya8d0lmpafqejvofj461buz0xv53hsgmfqq",
       "source": "Kantonsspital Obwalden Dedicated Parser (Ostendis via Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:53:21.615Z",
+      "crawledAt": "2026-12-24T11:14:00.871Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -971,11 +971,10 @@
       "applyUrl": "https://link.ostendis.com/publication/physiotherapeut-in-fh/mkmuml00b4kfmfgl82p8matgwms3bya8d0lmpafqejvofj461buz0xv53hsgmfqq",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "physiotherapeut-in-fh-a-80-100-ksow-sarnen",
-        "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "physiotherapeut-in-fh-a-80-100-ksow-sarnen"
+        ],
         "it": [
           "physiotherapeut-in-fh-a-80-100-ksow-sarnen",
           "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen"
@@ -984,14 +983,15 @@
           "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen",
           "physiotherapeut-in-fh-a-80-100-ksow-sarnen"
         ],
-        "de": [
-          "physiotherapeut-in-fh-a-80-100-ksow-sarnen"
-        ],
         "fr": [
           "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen",
           "physiotherapeut-in-fh-a-80-100-ksow-sarnen"
         ]
       },
+      "previousSlugs": [
+        "physiotherapeut-in-fh-a-80-100-ksow-sarnen",
+        "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen"
+      ],
       "firstSeenAt": "2026-12-02T14:58:50.387Z",
       "salaryMin": 85500,
       "salaryMax": 121500,
@@ -1008,7 +1008,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:53:21.615Z",
+      "validThrough": "2027-02-28T11:14:00.871Z",
       "validThroughSource": "last-observed-window"
     }
   ]

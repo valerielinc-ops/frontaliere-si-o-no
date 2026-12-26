@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rhne-reseau-hospitalier-neuchatelois",
-  "assembledAt": "2026-12-26T10:33:35.231Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T22:26:15.805Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-154cbfbff0a9",
@@ -35,7 +35,7 @@
       "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=56bb2a16-b8aa-4ac4-9f3c-cba168c373de&cat=all",
       "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:33:20.873Z",
+      "crawledAt": "2026-12-24T22:25:56.806Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -115,176 +115,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T10:33:20.873Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rhne-reseau-hospitalier-neuchatelois-9ff421cacadf",
-      "slug": "tecnico-a-di-manutenzione-cvse-nord-al-100-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
-      "slugByLocale": {
-        "it": "tecnico-a-di-manutenzione-cvse-nord-al-100-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
-        "en": "hvac-maintenance-technician-north-full-time-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
-        "de": "techniker-in-fur-hlkse-wartung-nord-100-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
-        "fr": "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
-      },
-      "company": "Réseau hospitalier neuchâtelois (RHNE)",
-      "companyKey": "rhne-reseau-hospitalier-neuchatelois",
-      "companyDomain": "rhne.ch",
-      "title": "Technicien·ne maintenance CVSE Nord à 100%",
-      "titleByLocale": {
-        "it": "Tecnico/a di manutenzione CVSE Nord al 100%",
-        "en": "HVAC Maintenance Technician – North – Full-time",
-        "de": "Techniker/in für HLKSE-Wartung Nord, 100 %",
-        "fr": "Technicien·ne maintenance CVSE Nord à 100%"
-      },
-      "description": "Rattaché au département Logistique, le service technique est en charge des infrastructures, des énergies et équipements techniques et biomédicaux. Notre service œuvre activement pour assurer la conformité des prestations techniques par rapport aux besoins des clients-es internes, ainsi qu'aux exigences légales et réglementaires. Afin de répondre aux attentes et aux objectifs de l’institution.\n\nTechnicien·ne maintenance CVSE Nord à 100%\n\nVos missions\n\n• Assurer la maintenance préventive et corrective des équipements, des installations et des infrastructures sous la responsabilité du service technique\n\n• Coordonner, collaborer et assurer le suivi des entreprises externes dans leurs prestations sur site\n\n• Suivre l’évolution technologique et normative, conseiller le ou la responsable de maintenance dans ces domaines\n\n• Participer à la gestion des équipements sur la GMAO, renseignements des équipements, déclarations et saisies des maintenances\n\nVotre profil\n\n• CFC Sanitaire ou électricien avec de très bonnes connaissance en chauffage et ventilation, ou titre et expérience jugés équivalents\n\n• Brevet fédéral d'agent·e de maintenance ou titre jugé équivalent (Un atout)\n\n• Etre en possession de l’article 15 ou 13 OIBT ou volonté de suivre la/les formation/s\n\n• Polyvalence et connaissances techniques générales dans tous les domaines CVSE\n\n• Disponibilité, y compris le week-end, pour le service de piquet (Site principal atteignable en tout temps en 30min. max)\n\n• Disposer à effectuer des missions sur l'ensemble des sites RHNe\n\n• Possession du permis de conduire B obligatoire\n\nVos compétences\n\n• Compétences techniques élargies (sanitaire, ventilation,chauffage. traitement de l’eau, mécanique, AdB/MCR, GMAO)\n\n• Compétences mécaniques et une habilité manuelle (réparation et démontage)\n\n• Capacité d'analyse et d'évaluation des situations complexes et aptitude à appliquer des solutions dans l'urgence\n\n• Capacité d'anticipation, bon esprit de synthèse, sens des priorités et des responsabilités\n\n• Goût pour le travail en équipe, flexibilité, autonomie, méthode et rigueur\n\n• Capacités relationnelles, de conseil et de négociation\n\nInformations complémentaires\n\n• Lieu de travail : site de La Chaux-de-Fonds (avec mobilité sur les autre sites)\n\n• Entrée en fonction : de suite ou à convenir en contrat de durée indéterminée\n\n• Renseignement : Monsieur Philippe Walker, Responsable maintenance CVSE et Facilities Nord, +41 79 559 40 41\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 17 janvier 2027 en cliquant sur le lien suivant :\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
-      "descriptionByLocale": {
-        "it": "Attaccato al Dipartimento Logistica, il Servizio Tecnico è responsabile di infrastrutture, energia e attrezzature tecniche e biomediche. Il nostro servizio lavora attivamente per garantire che i servizi tecnici siano conformi alle esigenze dei clienti interni, nonché ai requisiti legali e normativi. Al fine di soddisfare le aspettative e gli obiettivi dell'istituzione.\n\nManutenzione tecnico CVSE Nord 100%\n\nLe vostre missioni\n\n• Preventiva e correttiva manutenzione di attrezzature, impianti e infrastrutture sotto la responsabilità del Servizio Tecnico\n\n• Coordinare, collaborare e monitorare le aziende esterne nei loro servizi in loco\n\n• Monitorare gli sviluppi tecnologici e normativi, consigliare il responsabile manutenzione in questi settori\n\n• Partecipazione alla gestione delle attrezzature GMAO, informazioni sulle attrezzature, rapporti di manutenzione e convulsioni\n\nIl tuo profilo\n\n• CFC Sanitaria o elettricista con ottime conoscenze nel riscaldamento e ventilazione, o titolo e esperienza considerata equivalente\n\n• Patente federale di agente di manutenzione o titolo equivalente (Un bene)\n\n• Essere in possesso dell'articolo 15 o 13 dell'ITTO o partecipare alla formazione\n\n• versatilità generale e conoscenza tecnica in tutti i campi di CVSE\n\n• Disponibilità, compresi i fine settimana, per il servizio di picket (Il sito principale può essere raggiunto in ogni momento in 30min. max)\n\n• Avere missioni a tutti i siti HRN\n\n• Possedimento obbligatorio della patente di guida B\n\nLe tue competenze\n\n• Competenze tecniche avanzate (sanitaria, ventilazione, riscaldamento. Trattamento acqua, meccanico, AdB/MCR, GMAO)\n\n• Competenze meccaniche e competenze manuali (riparazione e smontaggio)\n\n• Capacità di analizzare e valutare situazioni complesse e capacità di applicare soluzioni nelle emergenze\n\n• Capacità di anticipazione, buona sintesi, senso di priorità e responsabilità\n\n• Gusto per lavoro di squadra, flessibilità, autonomia, metodo e rigore\n\n• Capacità di relazione, consulenza e negoziazione\n\nUlteriori informazioni\n\n• Luogo di lavoro: sito de La Chaux-de-Fonds (con mobilità su altri siti)\n\n• Entrata in ufficio: immediatamente o da concordare su un contratto indeterminato\n\n• Informazioni: Philippe Walker, HVAC e North Facilities Maintenance Manager, +41 79 559 40 41\n\nLe domande complete (lettera di motivazione, Curriculum Vitae, diplomi, certificati di lavoro) possono essere inviate fino al 17 gennaio 2027 cliccando sul seguente link:\n\nQualsiasi domanda relativa alla procedura di postulazione può essere indirizzata telefonicamente al reparto Engaging al numero +41 32 713 30 13\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
-        "en": "Attached to the Logistics Department, the Technical Service is responsible for infrastructure, energy and technical and biomedical equipment. Our service works actively to ensure that technical services are consistent with the needs of internal clients, as well as with legal and regulatory requirements. In order to meet the expectations and objectives of the institution.\n\nMaintenance technician CVSE North 100%\n\nYour missions\n\n• Preventive and corrective maintenance of equipment, facilities and infrastructure under the responsibility of the Technical Service\n\n• Coordinate, collaborate and monitor external companies in their on-site services\n\n• Monitor technological and normative developments, advise the maintenance manager in these areas\n\n• Participate in GMAO equipment management, equipment information, maintenance reports and seizures\n\nYour profile\n\n• CFC Sanitary or electrician with very good knowledge in heating and ventilation, or title and experience deemed equivalent\n\n• Federal patent of maintenance agent or equivalent title (An asset)\n\n• To be in possession of Article 15 or 13 ITTO or to attend training/s\n\n• General versatility and technical knowledge in all fields of CVSE\n\n• Availability, including on weekends, for picket service (Main site can be reached at all times in 30min. max)\n\n• Have missions to all HRN sites\n\n• Compulsory possession of driving licence B\n\nYour skills\n\n• Extended technical skills (sanitary, ventilation, heating. Water treatment, mechanical, AdB/MCR, GMAO)\n\n• Mechanical skills and manual competence (repair and dismantling)\n\n• Capacity to analyse and assess complex situations and ability to apply solutions in emergencies\n\n• Capacity for anticipation, good synthesis, sense of priorities and responsibilities\n\n• Taste for teamwork, flexibility, autonomy, method and rigour\n\n• Relationship, advisory and negotiating capacities\n\nFurther information\n\n• Place of work : site de La Chaux-de-Fonds (with mobility on other sites)\n\n• Entry into office: immediately or to be agreed on an indeterminate contract\n\n• Information: Philippe Walker, HVAC and North Facilities Maintenance Manager, +41 79 559 40 41\n\nFull applications (motivation letter, Curriculum Vitae, diplomas, work certificates) can be sent until 17 January 2027 by clicking on the following link:\n\nAny questions concerning the postulation procedure can be addressed by telephone to the Engaging department at +41 32 713 30 13\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
-        "de": "An die Logistikabteilung angeschlossen, ist der Technische Dienst für Infrastruktur, Energie sowie technische und biomedizinische Ausrüstung zuständig. Unser Service arbeitet aktiv daran, sicherzustellen, dass die technischen Dienstleistungen den Bedürfnissen interner Kunden sowie den gesetzlichen und regulatorischen Anforderungen entsprechen. Um die Erwartungen und Ziele der Institution zu erfüllen.\n\nWartungstechniker CVSE North 100%\n\nIhre Missionen\n\n• Vorbeugende und korrektive Wartung der Ausrüstung, Einrichtungen und Infrastruktur unter der Verantwortung des Technischen Dienstes\n\n• Koordinieren, zusammenarbeiten und überwachen Sie externe Unternehmen in ihren On-Site-Services\n\n• Überwachen Sie technologische und normative Entwicklungen, beraten Sie den Instandhaltungsleiter in diesen Bereichen\n\n• Beteiligen Sie sich an GMAO Equipment Management, Equipment Information, Wartungsberichten und Beschlagnahmen\n\nDein Profil\n\n• CFC Sanitär oder Elektriker mit sehr guten Kenntnissen in Heizung und Lüftung oder Titel und Erfahrung als gleichwertig angesehen\n\n• Bundespatent des Wartungsagenten oder gleichwertiger Titel (Ein Vermögenswert)\n\n• Im Besitz von Artikel 15 oder 13 ITTO zu sein oder an Schulungen teilzunehmen\n\n• Allgemeine Vielseitigkeit und technische Kenntnisse in allen Bereichen von CVSE\n\n• Verfügbarkeit, auch am Wochenende, für den Streikpostenservice (Hauptstandort ist jederzeit in 30min erreichbar. max.)\n\n• Missionen zu allen HRN-Standorten\n\n• Obligatorischer Besitz des Führerscheins B\n\nIhre Fähigkeiten\n\n• Erweiterte technische Fähigkeiten (Sanitär, Lüftung, Heizung). Wasseraufbereitung, mechanisch, AdB/MCR, GMAO\n\n• Mechanische Fähigkeiten und handwerkliche Kompetenz (Reparatur und Demontage)\n\n• Fähigkeit zur Analyse und Bewertung komplexer Situationen und Fähigkeit zur Anwendung von Lösungen in Notfällen\n\n• Antizipationsfähigkeit, gute Synthese, Sinn für Prioritäten und Verantwortlichkeiten\n\n• Geschmack an Teamwork, Flexibilität, Autonomie, Methode und Strenge\n\n• Beziehungen, Beratungs- und Verhandlungskapazitäten\n\nWeitere Informationen\n\n• Arbeitsort : site de La Chaux-de-Fonds (mit Mobilität auf anderen Seiten)\n\n• Amtsantritt: sofort oder auf unbestimmten Vertrag zu vereinbaren\n\n• Informationen: Philippe Walker, HVAC und North Facilities Maintenance Manager, +41 79 559 40 41\n\nVollständige Bewerbungen (Motivationsschreiben, Lebenslauf, Diplome, Arbeitszertifikate) können bis zum 17. Januar 2027 unter folgendem Link verschickt werden:\n\nFragen zum Postulationsverfahren können telefonisch an die Engaging-Abteilung unter +41 32 713 30 13 gerichtet werden.\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
-        "fr": "Rattaché au département Logistique, le service technique est en charge des infrastructures, des énergies et équipements techniques et biomédicaux. Notre service œuvre activement pour assurer la conformité des prestations techniques par rapport aux besoins des clients-es internes, ainsi qu'aux exigences légales et réglementaires. Afin de répondre aux attentes et aux objectifs de l’institution.\n\nTechnicien·ne maintenance CVSE Nord à 100%\n\nVos missions\n\n• Assurer la maintenance préventive et corrective des équipements, des installations et des infrastructures sous la responsabilité du service technique\n\n• Coordonner, collaborer et assurer le suivi des entreprises externes dans leurs prestations sur site\n\n• Suivre l’évolution technologique et normative, conseiller le ou la responsable de maintenance dans ces domaines\n\n• Participer à la gestion des équipements sur la GMAO, renseignements des équipements, déclarations et saisies des maintenances\n\nVotre profil\n\n• CFC Sanitaire ou électricien avec de très bonnes connaissance en chauffage et ventilation, ou titre et expérience jugés équivalents\n\n• Brevet fédéral d'agent·e de maintenance ou titre jugé équivalent (Un atout)\n\n• Etre en possession de l’article 15 ou 13 OIBT ou volonté de suivre la/les formation/s\n\n• Polyvalence et connaissances techniques générales dans tous les domaines CVSE\n\n• Disponibilité, y compris le week-end, pour le service de piquet (Site principal atteignable en tout temps en 30min. max)\n\n• Disposer à effectuer des missions sur l'ensemble des sites RHNe\n\n• Possession du permis de conduire B obligatoire\n\nVos compétences\n\n• Compétences techniques élargies (sanitaire, ventilation,chauffage. traitement de l’eau, mécanique, AdB/MCR, GMAO)\n\n• Compétences mécaniques et une habilité manuelle (réparation et démontage)\n\n• Capacité d'analyse et d'évaluation des situations complexes et aptitude à appliquer des solutions dans l'urgence\n\n• Capacité d'anticipation, bon esprit de synthèse, sens des priorités et des responsabilités\n\n• Goût pour le travail en équipe, flexibilité, autonomie, méthode et rigueur\n\n• Capacités relationnelles, de conseil et de négociation\n\nInformations complémentaires\n\n• Lieu de travail : site de La Chaux-de-Fonds (avec mobilité sur les autre sites)\n\n• Entrée en fonction : de suite ou à convenir en contrat de durée indéterminée\n\n• Renseignement : Monsieur Philippe Walker, Responsable maintenance CVSE et Facilities Nord, +41 79 559 40 41\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 17 janvier 2027 en cliquant sur le lien suivant :\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
-      },
-      "needsRetranslation": false,
-      "location": "La Chaux-de-Fonds",
-      "canton": "NE",
-      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=87abecd6-aa84-4eef-b536-451c4ce5072f&cat=all",
-      "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:33:17.821Z",
-      "addressLocality": "La Chaux-de-Fonds",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2300",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-17",
-      "postedDate": "2026-12-17",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.jobup.ch/fr/application/create/87abecd6-aa84-4eef-b536-451c4ce5072f?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "87",
-      "previousSlugs": [
-        "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
-        ],
-        "en": [
-          "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
-        ],
-        "de": [
-          "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:59:39.806Z",
-      "salaryMin": 84500,
-      "salaryMax": 120000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84500,
-          "maxValue": 120000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "La Chaux-de-Fonds",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:33:17.821Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rhne-reseau-hospitalier-neuchatelois-10a020caadfd",
-      "slug": "contabile-al-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
-      "slugByLocale": {
-        "it": "contabile-al-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
-        "en": "100-accountant-reseau-hospitalier-neuchatelois-rhne-neuchatel",
-        "de": "buchhalterin-mit-100-pensum-reseau-hospitalier-neuchatelois-rhne-neuchatel",
-        "fr": "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-      },
-      "company": "Réseau hospitalier neuchâtelois (RHNE)",
-      "companyKey": "rhne-reseau-hospitalier-neuchatelois",
-      "companyDomain": "rhne.ch",
-      "title": "Comptable à 100%",
-      "titleByLocale": {
-        "it": "Contabile al 100%",
-        "en": "100% accountant",
-        "de": "Buchhalterin mit 100 % Pensum",
-        "fr": "Comptable à 100%"
-      },
-      "description": "Vos missions\n\n• Participer au bon fonctionnement de la gestion des factures fournisseurs\n\n• Garantir le suivi des immobilisations, des amortissements et des investissements\n\n• Contribuer à la bonne tenue de la comptabilité financière et analytique\n\n• Assurer différentes tâches du service (débiteurs, liquidités et facturation annexe)\n\nVotre profil\n\n• CFC d’employé·e de commerce ou titre jugé équivalent avec au moins 10 ans de pratique en comptabilité\n\n• Expérience professionnelle dans le domaine de la comptabilité financière et analytique souhaitée\n\n• Compétence dans l’amélioration continue des processus comptables et financiers\n\n• Maîtrise des outils informatiques courants (niveau Excel avancé), Opale un atout\n\nVos compétences\n\n• Rigueur et sens aigu du respect des procédures et des règles comptables en vigueur\n\n• Aptitude à travailler aussi bien en équipe que de manière autonome\n\n• Capacité à collaborer avec les autres services au niveau institutionnel\n\n• Sens de l’organisation, maîtrise des délais et gestion des priorités\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, Neuchâtel\n\n• Entrée en fonction : dès le 1er mai 2027 en contrat de durée indéterminée\n\n• Renseignement : Monsieur Sébastien de Bosset, Responsable adjoint de la comptabilité, +41 79 559 57 04\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 14 janvier 2027.\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
-      "descriptionByLocale": {
-        "it": "Le vostre missioni\n\n• Partecipare alla corretta gestione delle fatture dei fornitori\n\n• Assicurare il monitoraggio delle attività di capitale, ammortamenti e investimenti\n\n• Contribuire a una solida contabilità finanziaria e analitica\n\n• Fornire vari compiti del servizio (debiti, contanti e fatturazione accessoria)\n\nIl tuo profilo\n\n• Dipendente commerciale SWC o equivalente con almeno 10 anni di pratica contabile\n\n• Esperienza professionale nel settore della contabilità finanziaria e analitica\n\n• Competenza nel miglioramento continuo dei processi contabili e finanziari\n\n• Mastering comuni strumenti IT (livello avanzato Excel), Opale un asset\n\nLe tue competenze\n\n• Rigor e forte senso di conformità alle attuali procedure contabili e regole\n\n• Capacità di lavorare come squadra e indipendentemente\n\n• Capacità di collaborare con altri servizi a livello istituzionale\n\n• Senso organizzativo, tempestività e gestione prioritaria\n\nUlteriori informazioni\n\n• Luogo di lavoro: sito de Pourtalès, Neuchâtel\n\n• Entrata in carica: dal 1° maggio 2027 su contratto indeterminato\n\n• Informazioni: Sébastien de Bosset, Vice Capo della Contabilità, +41 79 559 57 04\n\nLe domande complete (lettera di motivazione, Curriculum Vitae, diplomi, certificati di lavoro) sono dovute fino al 14 gennaio 2027.\n\nQualsiasi domanda relativa alla procedura di postulazione può essere indirizzata telefonicamente al reparto Engaging al numero +41 32 713 30 13.\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
-        "en": "Your missions\n\n• Participate in the proper management of vendor invoices\n\n• Ensure monitoring of capital assets, depreciation and investments\n\n• Contribute to sound financial and analytical accounting\n\n• Provide various tasks of the service (debiters, cash and ancillary billing)\n\nYour profile\n\n• SWC of trade employee or equivalent with at least 10 years of accounting practice\n\n• Professional experience in the area of financial and analytical accounting\n\n• Competency in continuous improvement of accounting and financial processes\n\n• Mastering common IT tools (advanced Excel level), Opale an asset\n\nYour skills\n\n• Rigor and strong sense of compliance with current accounting procedures and rules\n\n• Ability to work as a team as well as independently\n\n• Ability to collaborate with other services at the institutional level\n\n• Organizational sense, timeliness and priority management\n\nFurther information\n\n• Place of work : site de Pourtalès, Neuchâtel\n\n• Entry into office: from 1 May 2027 on an indeterminate contract\n\n• Information: Sébastien de Bosset, Deputy Head of Accounting, +41 79 559 57 04\n\nFull applications (motivation letter, Curriculum Vitae, diplomas, work certificates) are due until 14 January 2027.\n\nAny questions concerning the postulation procedure can be addressed by telephone to the Engaging department at +41 32 713 30 13.\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
-        "de": "Ihre Missionen\n\n• Beteiligen Sie sich an der ordnungsgemäßen Verwaltung von Lieferantenrechnungen\n\n• Überwachung von Kapitalanlagen, Abschreibungen und Investitionen\n\n• Beitrag zu einer soliden Finanz- und Analysebuchhaltung\n\n• Bereitstellung verschiedener Aufgaben des Dienstes (Debiter, Bargeld- und Nebenabrechnung)\n\nDein Profil\n\n• SWC von Handelsangestellten oder gleichwertigen Unternehmen mit mindestens 10 Jahren Buchhaltungspraxis\n\n• Berufserfahrung im Bereich Finanz- und Analysebuchhaltung\n\n• Kompetenz zur kontinuierlichen Verbesserung der Buchhaltungs- und Finanzprozesse\n\n• Beherrschung gängiger IT-Tools (Advanced Excel Level), Opale ein Asset\n\nIhre Fähigkeiten\n\n• Strenge und starkes Gefühl der Einhaltung der aktuellen Rechnungslegungsverfahren und -regeln\n\n• Fähigkeit, sowohl als Team als auch unabhängig zu arbeiten\n\n• Fähigkeit zur Zusammenarbeit mit anderen Diensten auf institutioneller Ebene\n\n• Organisationssinn, Pünktlichkeit und Prioritätenmanagement\n\nWeitere Informationen\n\n• Arbeitsort : site de Pourtalès, Neuchâtel\n\n• Amtsantritt: ab 1. Mai 2027 auf unbestimmten Vertrag\n\n• Informationen: Sébastien de Bosset, Stellvertretender Leiter der Buchhaltung, +41 79 559 57 04\n\nVollständige Bewerbungen (Motivationsschreiben, Lebenslauf, Diplome, Arbeitszertifikate) sind bis zum 14. Januar 2027 fällig.\n\nAlle Fragen zum Postulationsverfahren können telefonisch an die Engaging-Abteilung unter +41 32 713 30 13 gerichtet werden.\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
-        "fr": "Vos missions\n\n• Participer au bon fonctionnement de la gestion des factures fournisseurs\n\n• Garantir le suivi des immobilisations, des amortissements et des investissements\n\n• Contribuer à la bonne tenue de la comptabilité financière et analytique\n\n• Assurer différentes tâches du service (débiteurs, liquidités et facturation annexe)\n\nVotre profil\n\n• CFC d’employé·e de commerce ou titre jugé équivalent avec au moins 10 ans de pratique en comptabilité\n\n• Expérience professionnelle dans le domaine de la comptabilité financière et analytique souhaitée\n\n• Compétence dans l’amélioration continue des processus comptables et financiers\n\n• Maîtrise des outils informatiques courants (niveau Excel avancé), Opale un atout\n\nVos compétences\n\n• Rigueur et sens aigu du respect des procédures et des règles comptables en vigueur\n\n• Aptitude à travailler aussi bien en équipe que de manière autonome\n\n• Capacité à collaborer avec les autres services au niveau institutionnel\n\n• Sens de l’organisation, maîtrise des délais et gestion des priorités\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, Neuchâtel\n\n• Entrée en fonction : dès le 1er mai 2027 en contrat de durée indéterminée\n\n• Renseignement : Monsieur Sébastien de Bosset, Responsable adjoint de la comptabilité, +41 79 559 57 04\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 14 janvier 2027.\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
-      },
-      "location": "Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=24f881a5-71fb-498a-9558-166a341de55e&cat=all",
-      "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:33:14.403Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-16",
-      "postedDate": "2026-12-16",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.jobup.ch/fr/application/create/24f881a5-71fb-498a-9558-166a341de55e?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "24",
-      "previousSlugs": [
-        "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-        ],
-        "en": [
-          "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-        ],
-        "de": [
-          "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:59:37.197Z",
-      "salaryMin": 84500,
-      "salaryMax": 120000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84500,
-          "maxValue": 120000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Neuchâtel",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:33:14.403Z",
+      "validThrough": "2027-03-14T22:25:56.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -318,7 +149,7 @@
       "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=124a991d-ea95-4b86-9723-9c18cc6290f5&cat=all",
       "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:33:11.334Z",
+      "crawledAt": "2026-12-24T22:25:54.064Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -370,7 +201,176 @@
       },
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:33:11.334Z",
+      "validThrough": "2027-03-04T22:25:54.064Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rhne-reseau-hospitalier-neuchatelois-9ff421cacadf",
+      "slug": "tecnico-a-di-manutenzione-cvse-nord-al-100-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+      "slugByLocale": {
+        "it": "tecnico-a-di-manutenzione-cvse-nord-al-100-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "en": "hvac-maintenance-technician-north-full-time-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "de": "techniker-in-fur-hlkse-wartung-nord-100-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
+        "fr": "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
+      },
+      "company": "Réseau hospitalier neuchâtelois (RHNE)",
+      "companyKey": "rhne-reseau-hospitalier-neuchatelois",
+      "companyDomain": "rhne.ch",
+      "title": "Technicien·ne maintenance CVSE Nord à 100%",
+      "titleByLocale": {
+        "it": "Tecnico/a di manutenzione CVSE Nord al 100%",
+        "en": "HVAC Maintenance Technician – North – Full-time",
+        "de": "Techniker/in für HLKSE-Wartung Nord, 100 %",
+        "fr": "Technicien·ne maintenance CVSE Nord à 100%"
+      },
+      "description": "Rattaché au département Logistique, le service technique est en charge des infrastructures, des énergies et équipements techniques et biomédicaux. Notre service œuvre activement pour assurer la conformité des prestations techniques par rapport aux besoins des clients-es internes, ainsi qu'aux exigences légales et réglementaires. Afin de répondre aux attentes et aux objectifs de l’institution.\n\nTechnicien·ne maintenance CVSE Nord à 100%\n\nVos missions\n\n• Assurer la maintenance préventive et corrective des équipements, des installations et des infrastructures sous la responsabilité du service technique\n\n• Coordonner, collaborer et assurer le suivi des entreprises externes dans leurs prestations sur site\n\n• Suivre l’évolution technologique et normative, conseiller le ou la responsable de maintenance dans ces domaines\n\n• Participer à la gestion des équipements sur la GMAO, renseignements des équipements, déclarations et saisies des maintenances\n\nVotre profil\n\n• CFC Sanitaire ou électricien avec de très bonnes connaissance en chauffage et ventilation, ou titre et expérience jugés équivalents\n\n• Brevet fédéral d'agent·e de maintenance ou titre jugé équivalent (Un atout)\n\n• Etre en possession de l’article 15 ou 13 OIBT ou volonté de suivre la/les formation/s\n\n• Polyvalence et connaissances techniques générales dans tous les domaines CVSE\n\n• Disponibilité, y compris le week-end, pour le service de piquet (Site principal atteignable en tout temps en 30min. max)\n\n• Disposer à effectuer des missions sur l'ensemble des sites RHNe\n\n• Possession du permis de conduire B obligatoire\n\nVos compétences\n\n• Compétences techniques élargies (sanitaire, ventilation,chauffage. traitement de l’eau, mécanique, AdB/MCR, GMAO)\n\n• Compétences mécaniques et une habilité manuelle (réparation et démontage)\n\n• Capacité d'analyse et d'évaluation des situations complexes et aptitude à appliquer des solutions dans l'urgence\n\n• Capacité d'anticipation, bon esprit de synthèse, sens des priorités et des responsabilités\n\n• Goût pour le travail en équipe, flexibilité, autonomie, méthode et rigueur\n\n• Capacités relationnelles, de conseil et de négociation\n\nInformations complémentaires\n\n• Lieu de travail : site de La Chaux-de-Fonds (avec mobilité sur les autre sites)\n\n• Entrée en fonction : de suite ou à convenir en contrat de durée indéterminée\n\n• Renseignement : Monsieur Philippe Walker, Responsable maintenance CVSE et Facilities Nord, +41 79 559 40 41\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 17 janvier 2027 en cliquant sur le lien suivant :\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
+      "descriptionByLocale": {
+        "it": "Attaccato al Dipartimento Logistica, il Servizio Tecnico è responsabile di infrastrutture, energia e attrezzature tecniche e biomediche. Il nostro servizio lavora attivamente per garantire che i servizi tecnici siano conformi alle esigenze dei clienti interni, nonché ai requisiti legali e normativi. Al fine di soddisfare le aspettative e gli obiettivi dell'istituzione.\n\nManutenzione tecnico CVSE Nord 100%\n\nLe vostre missioni\n\n• Preventiva e correttiva manutenzione di attrezzature, impianti e infrastrutture sotto la responsabilità del Servizio Tecnico\n\n• Coordinare, collaborare e monitorare le aziende esterne nei loro servizi in loco\n\n• Monitorare gli sviluppi tecnologici e normativi, consigliare il responsabile manutenzione in questi settori\n\n• Partecipazione alla gestione delle attrezzature GMAO, informazioni sulle attrezzature, rapporti di manutenzione e convulsioni\n\nIl tuo profilo\n\n• CFC Sanitaria o elettricista con ottime conoscenze nel riscaldamento e ventilazione, o titolo e esperienza considerata equivalente\n\n• Patente federale di agente di manutenzione o titolo equivalente (Un bene)\n\n• Essere in possesso dell'articolo 15 o 13 dell'ITTO o partecipare alla formazione\n\n• versatilità generale e conoscenza tecnica in tutti i campi di CVSE\n\n• Disponibilità, compresi i fine settimana, per il servizio di picket (Il sito principale può essere raggiunto in ogni momento in 30min. max)\n\n• Avere missioni a tutti i siti HRN\n\n• Possedimento obbligatorio della patente di guida B\n\nLe tue competenze\n\n• Competenze tecniche avanzate (sanitaria, ventilazione, riscaldamento. Trattamento acqua, meccanico, AdB/MCR, GMAO)\n\n• Competenze meccaniche e competenze manuali (riparazione e smontaggio)\n\n• Capacità di analizzare e valutare situazioni complesse e capacità di applicare soluzioni nelle emergenze\n\n• Capacità di anticipazione, buona sintesi, senso di priorità e responsabilità\n\n• Gusto per lavoro di squadra, flessibilità, autonomia, metodo e rigore\n\n• Capacità di relazione, consulenza e negoziazione\n\nUlteriori informazioni\n\n• Luogo di lavoro: sito de La Chaux-de-Fonds (con mobilità su altri siti)\n\n• Entrata in ufficio: immediatamente o da concordare su un contratto indeterminato\n\n• Informazioni: Philippe Walker, HVAC e North Facilities Maintenance Manager, +41 79 559 40 41\n\nLe domande complete (lettera di motivazione, Curriculum Vitae, diplomi, certificati di lavoro) possono essere inviate fino al 17 gennaio 2027 cliccando sul seguente link:\n\nQualsiasi domanda relativa alla procedura di postulazione può essere indirizzata telefonicamente al reparto Engaging al numero +41 32 713 30 13\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
+        "en": "Attached to the Logistics Department, the Technical Service is responsible for infrastructure, energy and technical and biomedical equipment. Our service works actively to ensure that technical services are consistent with the needs of internal clients, as well as with legal and regulatory requirements. In order to meet the expectations and objectives of the institution.\n\nMaintenance technician CVSE North 100%\n\nYour missions\n\n• Preventive and corrective maintenance of equipment, facilities and infrastructure under the responsibility of the Technical Service\n\n• Coordinate, collaborate and monitor external companies in their on-site services\n\n• Monitor technological and normative developments, advise the maintenance manager in these areas\n\n• Participate in GMAO equipment management, equipment information, maintenance reports and seizures\n\nYour profile\n\n• CFC Sanitary or electrician with very good knowledge in heating and ventilation, or title and experience deemed equivalent\n\n• Federal patent of maintenance agent or equivalent title (An asset)\n\n• To be in possession of Article 15 or 13 ITTO or to attend training/s\n\n• General versatility and technical knowledge in all fields of CVSE\n\n• Availability, including on weekends, for picket service (Main site can be reached at all times in 30min. max)\n\n• Have missions to all HRN sites\n\n• Compulsory possession of driving licence B\n\nYour skills\n\n• Extended technical skills (sanitary, ventilation, heating. Water treatment, mechanical, AdB/MCR, GMAO)\n\n• Mechanical skills and manual competence (repair and dismantling)\n\n• Capacity to analyse and assess complex situations and ability to apply solutions in emergencies\n\n• Capacity for anticipation, good synthesis, sense of priorities and responsibilities\n\n• Taste for teamwork, flexibility, autonomy, method and rigour\n\n• Relationship, advisory and negotiating capacities\n\nFurther information\n\n• Place of work : site de La Chaux-de-Fonds (with mobility on other sites)\n\n• Entry into office: immediately or to be agreed on an indeterminate contract\n\n• Information: Philippe Walker, HVAC and North Facilities Maintenance Manager, +41 79 559 40 41\n\nFull applications (motivation letter, Curriculum Vitae, diplomas, work certificates) can be sent until 17 January 2027 by clicking on the following link:\n\nAny questions concerning the postulation procedure can be addressed by telephone to the Engaging department at +41 32 713 30 13\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
+        "de": "An die Logistikabteilung angeschlossen, ist der Technische Dienst für Infrastruktur, Energie sowie technische und biomedizinische Ausrüstung zuständig. Unser Service arbeitet aktiv daran, sicherzustellen, dass die technischen Dienstleistungen den Bedürfnissen interner Kunden sowie den gesetzlichen und regulatorischen Anforderungen entsprechen. Um die Erwartungen und Ziele der Institution zu erfüllen.\n\nWartungstechniker CVSE North 100%\n\nIhre Missionen\n\n• Vorbeugende und korrektive Wartung der Ausrüstung, Einrichtungen und Infrastruktur unter der Verantwortung des Technischen Dienstes\n\n• Koordinieren, zusammenarbeiten und überwachen Sie externe Unternehmen in ihren On-Site-Services\n\n• Überwachen Sie technologische und normative Entwicklungen, beraten Sie den Instandhaltungsleiter in diesen Bereichen\n\n• Beteiligen Sie sich an GMAO Equipment Management, Equipment Information, Wartungsberichten und Beschlagnahmen\n\nDein Profil\n\n• CFC Sanitär oder Elektriker mit sehr guten Kenntnissen in Heizung und Lüftung oder Titel und Erfahrung als gleichwertig angesehen\n\n• Bundespatent des Wartungsagenten oder gleichwertiger Titel (Ein Vermögenswert)\n\n• Im Besitz von Artikel 15 oder 13 ITTO zu sein oder an Schulungen teilzunehmen\n\n• Allgemeine Vielseitigkeit und technische Kenntnisse in allen Bereichen von CVSE\n\n• Verfügbarkeit, auch am Wochenende, für den Streikpostenservice (Hauptstandort ist jederzeit in 30min erreichbar. max.)\n\n• Missionen zu allen HRN-Standorten\n\n• Obligatorischer Besitz des Führerscheins B\n\nIhre Fähigkeiten\n\n• Erweiterte technische Fähigkeiten (Sanitär, Lüftung, Heizung). Wasseraufbereitung, mechanisch, AdB/MCR, GMAO\n\n• Mechanische Fähigkeiten und handwerkliche Kompetenz (Reparatur und Demontage)\n\n• Fähigkeit zur Analyse und Bewertung komplexer Situationen und Fähigkeit zur Anwendung von Lösungen in Notfällen\n\n• Antizipationsfähigkeit, gute Synthese, Sinn für Prioritäten und Verantwortlichkeiten\n\n• Geschmack an Teamwork, Flexibilität, Autonomie, Methode und Strenge\n\n• Beziehungen, Beratungs- und Verhandlungskapazitäten\n\nWeitere Informationen\n\n• Arbeitsort : site de La Chaux-de-Fonds (mit Mobilität auf anderen Seiten)\n\n• Amtsantritt: sofort oder auf unbestimmten Vertrag zu vereinbaren\n\n• Informationen: Philippe Walker, HVAC und North Facilities Maintenance Manager, +41 79 559 40 41\n\nVollständige Bewerbungen (Motivationsschreiben, Lebenslauf, Diplome, Arbeitszertifikate) können bis zum 17. Januar 2027 unter folgendem Link verschickt werden:\n\nFragen zum Postulationsverfahren können telefonisch an die Engaging-Abteilung unter +41 32 713 30 13 gerichtet werden.\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
+        "fr": "Rattaché au département Logistique, le service technique est en charge des infrastructures, des énergies et équipements techniques et biomédicaux. Notre service œuvre activement pour assurer la conformité des prestations techniques par rapport aux besoins des clients-es internes, ainsi qu'aux exigences légales et réglementaires. Afin de répondre aux attentes et aux objectifs de l’institution.\n\nTechnicien·ne maintenance CVSE Nord à 100%\n\nVos missions\n\n• Assurer la maintenance préventive et corrective des équipements, des installations et des infrastructures sous la responsabilité du service technique\n\n• Coordonner, collaborer et assurer le suivi des entreprises externes dans leurs prestations sur site\n\n• Suivre l’évolution technologique et normative, conseiller le ou la responsable de maintenance dans ces domaines\n\n• Participer à la gestion des équipements sur la GMAO, renseignements des équipements, déclarations et saisies des maintenances\n\nVotre profil\n\n• CFC Sanitaire ou électricien avec de très bonnes connaissance en chauffage et ventilation, ou titre et expérience jugés équivalents\n\n• Brevet fédéral d'agent·e de maintenance ou titre jugé équivalent (Un atout)\n\n• Etre en possession de l’article 15 ou 13 OIBT ou volonté de suivre la/les formation/s\n\n• Polyvalence et connaissances techniques générales dans tous les domaines CVSE\n\n• Disponibilité, y compris le week-end, pour le service de piquet (Site principal atteignable en tout temps en 30min. max)\n\n• Disposer à effectuer des missions sur l'ensemble des sites RHNe\n\n• Possession du permis de conduire B obligatoire\n\nVos compétences\n\n• Compétences techniques élargies (sanitaire, ventilation,chauffage. traitement de l’eau, mécanique, AdB/MCR, GMAO)\n\n• Compétences mécaniques et une habilité manuelle (réparation et démontage)\n\n• Capacité d'analyse et d'évaluation des situations complexes et aptitude à appliquer des solutions dans l'urgence\n\n• Capacité d'anticipation, bon esprit de synthèse, sens des priorités et des responsabilités\n\n• Goût pour le travail en équipe, flexibilité, autonomie, méthode et rigueur\n\n• Capacités relationnelles, de conseil et de négociation\n\nInformations complémentaires\n\n• Lieu de travail : site de La Chaux-de-Fonds (avec mobilité sur les autre sites)\n\n• Entrée en fonction : de suite ou à convenir en contrat de durée indéterminée\n\n• Renseignement : Monsieur Philippe Walker, Responsable maintenance CVSE et Facilities Nord, +41 79 559 40 41\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 17 janvier 2027 en cliquant sur le lien suivant :\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
+      },
+      "needsRetranslation": false,
+      "location": "La Chaux-de-Fonds",
+      "canton": "NE",
+      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=87abecd6-aa84-4eef-b536-451c4ce5072f&cat=all",
+      "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:25:51.378Z",
+      "addressLocality": "La Chaux-de-Fonds",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2300",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-17",
+      "postedDate": "2026-12-17",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.jobup.ch/fr/application/create/87abecd6-aa84-4eef-b536-451c4ce5072f?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "externalId": "87",
+      "previousSlugs": [
+        "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
+        ],
+        "en": [
+          "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
+        ],
+        "de": [
+          "technicien-ne-maintenance-cvse-nord-a-100-rhne-reseau-hospitalier-neuchatelois-la-chaux-de"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:59:39.806Z",
+      "salaryMin": 84500,
+      "salaryMax": 120000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84500,
+          "maxValue": 120000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "La Chaux-de-Fonds",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-17T22:25:51.378Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rhne-reseau-hospitalier-neuchatelois-10a020caadfd",
+      "slug": "contabile-al-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+      "slugByLocale": {
+        "it": "contabile-al-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "en": "100-accountant-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "de": "buchhalterin-mit-100-pensum-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "fr": "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+      },
+      "company": "Réseau hospitalier neuchâtelois (RHNE)",
+      "companyKey": "rhne-reseau-hospitalier-neuchatelois",
+      "companyDomain": "rhne.ch",
+      "title": "Comptable à 100%",
+      "titleByLocale": {
+        "it": "Contabile al 100%",
+        "en": "100% accountant",
+        "de": "Buchhalterin mit 100 % Pensum",
+        "fr": "Comptable à 100%"
+      },
+      "description": "Vos missions\n\n• Participer au bon fonctionnement de la gestion des factures fournisseurs\n\n• Garantir le suivi des immobilisations, des amortissements et des investissements\n\n• Contribuer à la bonne tenue de la comptabilité financière et analytique\n\n• Assurer différentes tâches du service (débiteurs, liquidités et facturation annexe)\n\nVotre profil\n\n• CFC d’employé·e de commerce ou titre jugé équivalent avec au moins 10 ans de pratique en comptabilité\n\n• Expérience professionnelle dans le domaine de la comptabilité financière et analytique souhaitée\n\n• Compétence dans l’amélioration continue des processus comptables et financiers\n\n• Maîtrise des outils informatiques courants (niveau Excel avancé), Opale un atout\n\nVos compétences\n\n• Rigueur et sens aigu du respect des procédures et des règles comptables en vigueur\n\n• Aptitude à travailler aussi bien en équipe que de manière autonome\n\n• Capacité à collaborer avec les autres services au niveau institutionnel\n\n• Sens de l’organisation, maîtrise des délais et gestion des priorités\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, Neuchâtel\n\n• Entrée en fonction : dès le 1er mai 2027 en contrat de durée indéterminée\n\n• Renseignement : Monsieur Sébastien de Bosset, Responsable adjoint de la comptabilité, +41 79 559 57 04\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 14 janvier 2027.\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
+      "descriptionByLocale": {
+        "it": "Le vostre missioni\n\n• Partecipare alla corretta gestione delle fatture dei fornitori\n\n• Assicurare il monitoraggio delle attività di capitale, ammortamenti e investimenti\n\n• Contribuire a una solida contabilità finanziaria e analitica\n\n• Fornire vari compiti del servizio (debiti, contanti e fatturazione accessoria)\n\nIl tuo profilo\n\n• Dipendente commerciale SWC o equivalente con almeno 10 anni di pratica contabile\n\n• Esperienza professionale nel settore della contabilità finanziaria e analitica\n\n• Competenza nel miglioramento continuo dei processi contabili e finanziari\n\n• Mastering comuni strumenti IT (livello avanzato Excel), Opale un asset\n\nLe tue competenze\n\n• Rigor e forte senso di conformità alle attuali procedure contabili e regole\n\n• Capacità di lavorare come squadra e indipendentemente\n\n• Capacità di collaborare con altri servizi a livello istituzionale\n\n• Senso organizzativo, tempestività e gestione prioritaria\n\nUlteriori informazioni\n\n• Luogo di lavoro: sito de Pourtalès, Neuchâtel\n\n• Entrata in carica: dal 1° maggio 2027 su contratto indeterminato\n\n• Informazioni: Sébastien de Bosset, Vice Capo della Contabilità, +41 79 559 57 04\n\nLe domande complete (lettera di motivazione, Curriculum Vitae, diplomi, certificati di lavoro) sono dovute fino al 14 gennaio 2027.\n\nQualsiasi domanda relativa alla procedura di postulazione può essere indirizzata telefonicamente al reparto Engaging al numero +41 32 713 30 13.\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
+        "en": "Your missions\n\n• Participate in the proper management of vendor invoices\n\n• Ensure monitoring of capital assets, depreciation and investments\n\n• Contribute to sound financial and analytical accounting\n\n• Provide various tasks of the service (debiters, cash and ancillary billing)\n\nYour profile\n\n• SWC of trade employee or equivalent with at least 10 years of accounting practice\n\n• Professional experience in the area of financial and analytical accounting\n\n• Competency in continuous improvement of accounting and financial processes\n\n• Mastering common IT tools (advanced Excel level), Opale an asset\n\nYour skills\n\n• Rigor and strong sense of compliance with current accounting procedures and rules\n\n• Ability to work as a team as well as independently\n\n• Ability to collaborate with other services at the institutional level\n\n• Organizational sense, timeliness and priority management\n\nFurther information\n\n• Place of work : site de Pourtalès, Neuchâtel\n\n• Entry into office: from 1 May 2027 on an indeterminate contract\n\n• Information: Sébastien de Bosset, Deputy Head of Accounting, +41 79 559 57 04\n\nFull applications (motivation letter, Curriculum Vitae, diplomas, work certificates) are due until 14 January 2027.\n\nAny questions concerning the postulation procedure can be addressed by telephone to the Engaging department at +41 32 713 30 13.\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
+        "de": "Ihre Missionen\n\n• Beteiligen Sie sich an der ordnungsgemäßen Verwaltung von Lieferantenrechnungen\n\n• Überwachung von Kapitalanlagen, Abschreibungen und Investitionen\n\n• Beitrag zu einer soliden Finanz- und Analysebuchhaltung\n\n• Bereitstellung verschiedener Aufgaben des Dienstes (Debiter, Bargeld- und Nebenabrechnung)\n\nDein Profil\n\n• SWC von Handelsangestellten oder gleichwertigen Unternehmen mit mindestens 10 Jahren Buchhaltungspraxis\n\n• Berufserfahrung im Bereich Finanz- und Analysebuchhaltung\n\n• Kompetenz zur kontinuierlichen Verbesserung der Buchhaltungs- und Finanzprozesse\n\n• Beherrschung gängiger IT-Tools (Advanced Excel Level), Opale ein Asset\n\nIhre Fähigkeiten\n\n• Strenge und starkes Gefühl der Einhaltung der aktuellen Rechnungslegungsverfahren und -regeln\n\n• Fähigkeit, sowohl als Team als auch unabhängig zu arbeiten\n\n• Fähigkeit zur Zusammenarbeit mit anderen Diensten auf institutioneller Ebene\n\n• Organisationssinn, Pünktlichkeit und Prioritätenmanagement\n\nWeitere Informationen\n\n• Arbeitsort : site de Pourtalès, Neuchâtel\n\n• Amtsantritt: ab 1. Mai 2027 auf unbestimmten Vertrag\n\n• Informationen: Sébastien de Bosset, Stellvertretender Leiter der Buchhaltung, +41 79 559 57 04\n\nVollständige Bewerbungen (Motivationsschreiben, Lebenslauf, Diplome, Arbeitszertifikate) sind bis zum 14. Januar 2027 fällig.\n\nAlle Fragen zum Postulationsverfahren können telefonisch an die Engaging-Abteilung unter +41 32 713 30 13 gerichtet werden.\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
+        "fr": "Vos missions\n\n• Participer au bon fonctionnement de la gestion des factures fournisseurs\n\n• Garantir le suivi des immobilisations, des amortissements et des investissements\n\n• Contribuer à la bonne tenue de la comptabilité financière et analytique\n\n• Assurer différentes tâches du service (débiteurs, liquidités et facturation annexe)\n\nVotre profil\n\n• CFC d’employé·e de commerce ou titre jugé équivalent avec au moins 10 ans de pratique en comptabilité\n\n• Expérience professionnelle dans le domaine de la comptabilité financière et analytique souhaitée\n\n• Compétence dans l’amélioration continue des processus comptables et financiers\n\n• Maîtrise des outils informatiques courants (niveau Excel avancé), Opale un atout\n\nVos compétences\n\n• Rigueur et sens aigu du respect des procédures et des règles comptables en vigueur\n\n• Aptitude à travailler aussi bien en équipe que de manière autonome\n\n• Capacité à collaborer avec les autres services au niveau institutionnel\n\n• Sens de l’organisation, maîtrise des délais et gestion des priorités\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, Neuchâtel\n\n• Entrée en fonction : dès le 1er mai 2027 en contrat de durée indéterminée\n\n• Renseignement : Monsieur Sébastien de Bosset, Responsable adjoint de la comptabilité, +41 79 559 57 04\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 14 janvier 2027.\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
+      },
+      "location": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=24f881a5-71fb-498a-9558-166a341de55e&cat=all",
+      "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:25:48.735Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-16",
+      "postedDate": "2026-12-16",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.jobup.ch/fr/application/create/24f881a5-71fb-498a-9558-166a341de55e?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "externalId": "24",
+      "previousSlugs": [
+        "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ],
+        "en": [
+          "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ],
+        "de": [
+          "comptable-a-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:59:37.197Z",
+      "salaryMin": 84500,
+      "salaryMax": 120000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84500,
+          "maxValue": 120000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Neuchâtel",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-16T22:25:48.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -405,7 +405,7 @@
       "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=5b29a07f-81e3-46ff-b0dc-3c2f06ed0c4b&cat=all",
       "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:33:08.270Z",
+      "crawledAt": "2026-12-24T22:25:45.990Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -455,82 +455,76 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T10:33:08.270Z",
+      "validThrough": "2027-02-07T22:25:45.990Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "rhne-reseau-hospitalier-neuchatelois-483519be3354",
-      "slug": "responsabile-del-servizio-fisico-ent-a-80-100-reseau-hospitalier-neuchatelois-rhne-neuchatel-2",
+      "id": "rhne-reseau-hospitalier-neuchatelois-6f13d70f0c37",
+      "slug": "responsabile-clinica-o-medico-ospedaliero-80-100-reseau-hospitalier-neuchatelois-rhne-le-locle",
       "slugByLocale": {
-        "it": "responsabile-del-servizio-fisico-ent-a-80-100-reseau-hospitalier-neuchatelois-rhne-neuchatel-2",
-        "en": "physician-head-of-service-ent-at-80-100-reseau-hospitalier-neuchatelois-rhne-neuchatel-2",
-        "de": "physician-head-of-service-hno-bei-80-100-reseau-hospitalier-neuchatelois-rhne-neuchatel-2",
-        "fr": "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        "it": "responsabile-clinica-o-medico-ospedaliero-80-100-reseau-hospitalier-neuchatelois-rhne-le-locle",
+        "en": "head-of-clinic-or-hospital-doctor-80-100-reseau-hospitalier-neuchatelois-rhne-le-locle",
+        "de": "leiterin-klinik-oder-krankenhausarzt-80-100-reseau-hospitalier-neuchatelois-rhne-le-locle",
+        "fr": "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
       },
       "company": "Réseau hospitalier neuchâtelois (RHNE)",
       "companyKey": "rhne-reseau-hospitalier-neuchatelois",
       "companyDomain": "rhne.ch",
-      "title": "Médecin chef·fe de service ORL à 80-100%",
+      "title": "Médecin chef-fe de clinique ou médecin hospitalier·ère à 80-100%",
       "titleByLocale": {
-        "it": "Responsabile del servizio fisico ENT a 80-100%",
-        "en": "Physician Head of Service ENT at 80-100%",
-        "de": "Physician Head of Service HNO bei 80-100%",
-        "fr": "Médecin chef·fe de service ORL à 80-100%"
+        "it": "Responsabile clinica o medico ospedaliero 80-100%",
+        "en": "Head of clinic or hospital doctor 80-100%",
+        "de": "Leiterin Klinik oder Krankenhausarzt 80-100%",
+        "fr": "Médecin chef-fe de clinique ou médecin hospitalier·ère à 80-100%"
       },
-      "description": "Le Service d'oto-rhino-laryngologie (ORL) assure la prise en charge diagnostique et thérapeutique des patient·e·s adultes et enfants présentant des pathologies ORL, en ambulatoire (6'000 passages sur les 2 sites) et en hospitalisation (plus de 600 séjours adultes et environ 200 pédiatriques par an). Le service travaille en étroite collaboration avec les différentes spécialités médicales et chirurgicales afin d'offrir une prise en charge multidisciplinaire de haut niveau et centrée sur les patient·e·s. Il offre un environnement stimulant permettant de développer des compétences cliniques et chirurgicales, de participer activement à la formation des médecins et de contribuer au pilotage stratégique du service.\n\nMédecin chef·fe de service ORL à 80-100%\n\nVos missions\n\n• Superviser et développer le service d'ORL en assurant une prise en charge optimale des patient·e·s\n\n• Assurer les consultations spécialisées en oto-rhino-laryngologie\n\n• Assurer la prise en charge des patient·e·s ambulatoires et hospitalisé·e·s, en collaboration avec l'équipe médico-soignante\n\n• Participer à l'activité chirurgicale et à la prise en charge des patient·e·s au bloc opératoire\n\n• Garantir l'organisation et la coordination des parcours de soins en collaboration avec les équipes multidisciplinaires\n\n• Piloter l'activité médicale et médico-économique du service, en veillant à la qualité et à la performance des prestations\n\n• Encadrer, accompagner et fédérer l'équipe médicale autour d'objectifs communs\n\n• Participer à la continuité des soins et au service de garde/piquet ORL\n\n• Collaborer avec les différentes spécialités médicales et chirurgicales dans le cadre des prises en charge multidisciplinaires\n\n• Participer et développer l’enseignement prégradué et postgradué\n\n• Participe et/ou développer à la recherche clinique\n\n• Contribuer au développement stratégique du service, en lien avec le chef du département et la direction médicale\n\nVotre profil\n\n• Diplôme de médecin suisse ou titre étranger reconnu par la MEBEKO\n\n• Titre de spécialiste FMH en oto-rhino-laryngologie ou titre étranger équivalent reconnu par la MEBEKO\n\n• Expérience clinique et chirurgicale confirmée en ORL, idéalement en tant que médecin cadre avec une expérience de chef de clinique universitaire\n\n• Diplômes et titres inscrits au registre des professions médicales (MedReg)\n\n• Formation en management ou intérêt marqué à suivre une telle formation\n\n• Niveau de langue en français B2, attesté\n\nVos compétences\n\n• Engagement, disponibilité et sens des responsabilités\n\n• Leadership et capacité à fédérer une équipe\n\n• Flexibilité et bonnes capacités d'adaptation\n\n• Aptitudes pour l'enseignement et la transmission des connaissances\n\n• Sens de la communication et de la négociation, capacité à travailler en interdisciplinarité\n\n• Autonomie, capacité de décision et de mise en œuvre\n\n• Aptitude à travailler en équipe et en réseau\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, à Neuchâtel et site de La Chaux-de-Fonds\n\n• Entrée en fonction : de suite ou à convenir\n\n• Cadre et conditions de travail attractifs régis par la CCT des médecins cadres du Réseau hospitalier neuchâtelois\n\n• Renseignement : Prof Marc-Olivier Sauvain, médecin chef de département, +41 79 559 49 81\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 31 décembre 2026 en cliquant sur le lien suivant : Cliquez pour postuler\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
+      "description": "Donnez un nouvel élan à votre parcours : rejoignez notre équipe de réadaptation gériatrique et de médecine interne au sein d’un département dynamique, reconnu pour la qualité de sa formation.\n\nLe Département de gériatrie, réadaptation et soins palliatifs vous offre un cadre de travail stimulant, où expertise clinique, transmission des savoirs et innovation se conjuguent avec des perspectives d’évolution au sein de l’institution.\n\nMédecin chef-fe de clinique ou médecin hospitalier·ère à 80-100%\n\nVos missions\n\n• Prise en charge des patient·e·s relevant de la réadaptation gériatrique et de médecine interne et oncologie\n\n• Supervision et formation des médecins assistant·e·s et chef·fe·s de clinique du service\n\n• Participation au service de piquet et/ou de garde du service/département\n\n• Participation aux activités de formation et recherche relevant de la réadaptation et de la gériatrie\n\n• Travail en interdisciplinarité avec une équipe dynamique de professionnels de santé\n\nVotre profil\n\n• Diplôme de médecin suisse ou européen avec titres inscrits au registre des professions médicales (MedReg)\n\n• Titre de spécialiste ou en voie d’obtention ou titre jugé équivalent.\n\n• Expérience dans un service de médecine de réadaptation, ou en gériatrie\n\n• Niveau de langue en français B2, attesté\n\nVos compétences\n\n• Sens des responsabilités et bon esprit d’initiative et d’innovation\n\n• Engagement professionnel, flexibilité et capacités d'adaptation\n\n• Excellentes capacités à travailler en interdisciplinarité et en réseau\n\n• Empathique, à l’écoute\n\n• Aptitudes à encadrer et former les médecins assistant·e·s\n\nInformations complémentaires\n\n• Lieu de travail : multisite, site principale Le Locle\n\n• Entrée en fonction : de suite ou à convenir\n\n• Cadre et conditions de travail attractifs régis par la CCT des médecins cadres du Réseau hospitalier neuchâtelois\n\n• Possibilité de job sharring\n\n• Renseignement : Dre Yolanda Espolio Desbaillet, Médecin cheffe de département, +41 79 559 47 31\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 31 janvier 2027 en cliquant sur le lien suivant : Cliquez pour postuler\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
       "descriptionByLocale": {
-        "it": "L'OTH-Rhino-Laryngology Service (ORL) è responsabile per la gestione diagnostica e terapeutica dei pazienti adulti e dei bambini con patologie ENT, negli ambulatori (6000 visite in entrambi i siti) e in ospedale (oltre 600 soggiorni per adulti e circa 200 pazienti pedonali all'anno). Il dipartimento lavora a stretto contatto con le varie specialità mediche e chirurgiche per fornire cure di alto livello, multi-disciplinari concentrati sul paziente. Offre un ambiente stimolante per lo sviluppo di competenze cliniche e chirurgiche, partecipando attivamente alla formazione dei medici e contribuendo alla gestione strategica del servizio.\n\nResponsabile del servizio fisico ENT a 80-100%\n\nLe vostre missioni\n\n• Supervisione e sviluppo del servizio ORL assicurando una cura ottimale del paziente\n\n• Fornire consultazioni di esperti in oto-rhino-laryngology\n\n• Cura dei pazienti ambulatoriali e ospedalizzati, in collaborazione con il team di assistenza medica\n\n• Partecipare all'attività chirurgica e alla gestione del paziente nella sala operatoria\n\n• Assicurare l'organizzazione e il coordinamento delle vie di cura in collaborazione con team multidisciplinari\n\n• Pilota l'attività medico-economica del servizio, garantendo la qualità e l'efficienza dei servizi\n\n• Quadro, supporto e unire il team medico intorno a obiettivi comuni\n\n• Continuità della cura e del servizio di assistenza/piquet\n\n• Collabora con le varie specialità mediche e chirurgiche nell'ambito della gestione multidisciplinare\n\n• Partecipazione e sviluppo dell'istruzione pre- e post-laurea\n\n• Partecipa e/o sviluppa nella ricerca clinica\n\n• Contribuire allo sviluppo strategico del servizio, in collaborazione con il Capo del Dipartimento e la Direzione Medica\n\nIl tuo profilo\n\n• Diploma medico svizzero o titolo straniero riconosciuto da MEBEKO\n\n• Titolo di specialista FMH in oto-rhino-laryngology o equivalente titolo straniero riconosciuto da MEBEKO\n\n• Esperienza clinica e chirurgica confermata in ENT, idealmente come medico si adatta con un'esperienza come capo della clinica universitaria\n\n• Diploma e titoli nel registro delle professioni mediche (MedReg)\n\n• Formazione manageriale o interesse per tale formazione\n\n• Livello linguistico in francese B2, certificato\n\nLe tue competenze\n\n• Impegno, disponibilità e responsabilità\n\n• Leadership e capacità di unire un team\n\n• Flessibilità e buona adattabilità\n\n• Competenze per l'insegnamento e il trasferimento di conoscenze\n\n• Significato della comunicazione e della negoziazione, capacità di lavorare in interdisciplinarità\n\n• Capacità di autonomia, decisionale e attuazione\n\n• Capacità di lavorare in team e reti\n\nUlteriori informazioni\n\n• Ubicazione: sito de Pourtalès, a Neuchâtel e sito de La Chaux-de-Fonds\n\n• Entrata in carica: dal 1° gennaio 2027 o da concordare\n\n• Quadro attraente e condizioni di lavoro regolate dal CLC dei medici esecutivi della rete ospedaliera Neuchâtel\n\n• Informazioni: Prof. Marc-Olivier Sauvain, Capo Dipartimento, +41 79 559 49 81\n\nLe domande complete (lettera di motivazione, Curriculum Vitae, diplomi, certificati di lavoro) possono essere inviate a noi fino al 31 dicembre 2026 cliccando sul seguente link:\n\nQualsiasi domanda relativa alla procedura di postulazione può essere indirizzata telefonicamente al Dipartimento Engaging al numero +41 32 713 30 13.\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
-        "en": "The OTH-Rhino-Laryngology Service (ORL) is responsible for the diagnostic and therapeutic management of adult patients and children with ENT pathologies, in outpatients (6000 visits at both sites) and in hospital (more than 600 adult stays and about 200 paediatric patients per year). The department works closely with the various medical and surgical specialties to provide high-level, multi-disciplinary patient-centred care. It offers a stimulating environment for developing clinical and surgical skills, participating actively in the training of physicians and contributing to the strategic management of the service.\n\nPhysician Head of Service ENT at 80-100%\n\nYour missions\n\n• Supervising and developing the ORL service by ensuring optimal patient care\n\n• Provide expert consultations in oto-rhino-laryngology\n\n• Care for outpatients and hospitalized patients, in collaboration with the medical-care team\n\n• Participate in surgical activity and patient management in the operating room\n\n• Ensure the organization and coordination of care pathways in collaboration with multidisciplinary teams\n\n• Pilot the medical and medico-economic activity of the service, ensuring the quality and performance of the services\n\n• Framework, support and unite the medical team around common goals\n\n• Continuity of care and the care/piquet service\n\n• Collaborate with the various medical and surgical specialties as part of multidisciplinary management\n\n• Participation and development of pre- and post-graduate education\n\n• Participates and/or develops in clinical research\n\n• Contribute to the strategic development of the service, in conjunction with the Head of the Department and the Medical Directorate\n\nYour profile\n\n• Swiss doctor diploma or foreign title recognized by MEBEKO\n\n• Title of FMH specialist in oto-rhino-laryngology or equivalent foreign title recognized by MEBEKO\n\n• Confirmed clinical and surgical experience in ENT, ideally as a physician fits with an experience as head of university clinic\n\n• Diplomas and titles on the Register of Medical Professions (MedReg)\n\n• Management training or interest in such training\n\n• Language level in French B2, certified\n\nYour skills\n\n• Commitment, availability and accountability\n\n• Leadership and ability to unite a team\n\n• Flexibility and good adaptability\n\n• Skills for teaching and knowledge transfer\n\n• Meaning of communication and negotiation, ability to work in interdisciplinarity\n\n• Autonomy, decision-making and implementation capacity\n\n• Ability to work in teams and networks\n\nFurther information\n\n• Location : site de Pourtalès, in Neuchâtel and site de La Chaux-de-Fonds\n\n• Entry into office: from 1 January 2027 or to be agreed\n\n• Attractive framework and working conditions governed by the CLC of the executive doctors of the Neuchâtel hospital network\n\n• Information: Prof. Marc-Olivier Sauvain, Head of Department, +41 79 559 49 81\n\nFull applications (motivation letter, Curriculum Vitae, diplomas, work certificates) can be sent to us until 31 December 2026 by clicking on the following link: Click to apply\n\nAny questions concerning the postulation procedure can be addressed by telephone to the Engaging Department at +41 32 713 30 13.\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
-        "de": "Der OTH-Rhino-Laryngology Service (ORL) ist verantwortlich für das diagnostische und therapeutische Management von erwachsenen Patienten und Kindern mit HNO-Pathologien, bei ambulanten Patienten (6000 Besuche an beiden Standorten) und im Krankenhaus (mehr als 600 Erwachsenenaufenthalte und etwa 200 pädiatrische Patienten pro Jahr). Die Abteilung arbeitet eng mit den verschiedenen medizinischen und chirurgischen Fachgebieten zusammen, um eine hochrangige, multidisziplinäre patientenzentrierte Versorgung zu bieten. Es bietet ein anregendes Umfeld für die Entwicklung klinischer und chirurgischer Fähigkeiten, die aktive Teilnahme an der Ausbildung von Ärzten und einen Beitrag zum strategischen Management des Dienstes.\n\nPhysician Head of Service HNO bei 80-100%\n\nIhre Missionen\n\n• Überwachung und Entwicklung des ORL-Service durch Gewährleistung einer optimalen Patientenversorgung\n\n• Bereitstellung von Expertenberatungen in der Oto-Rhino-Laryngologie\n\n• Betreuung ambulanter und hospitalisierter Patienten in Zusammenarbeit mit dem medizinischen Versorgungsteam\n\n• Teilnahme an chirurgischen Aktivitäten und Patientenmanagement im Operationssaal\n\n• Gewährleistung der Organisation und Koordination von Pflegewegen in Zusammenarbeit mit multidisziplinären Teams\n\n• Pilot der medizinischen und medizinisch-wirtschaftlichen Tätigkeit des Dienstes, um die Qualität und Leistung der Dienste zu gewährleisten\n\n• Framework, Unterstützung und Vereinigung des medizinischen Teams um gemeinsame Ziele\n\n• Kontinuität der Pflege und des Pflege-/Pikettdienstes\n\n• Zusammenarbeit mit den verschiedenen medizinischen und chirurgischen Spezialgebieten als Teil des multidisziplinären Managements\n\n• Beteiligung und Entwicklung von Pre- und Postgraduiertenausbildung\n\n• Beteiligt sich und / oder entwickelt sich in der klinischen Forschung\n\n• Beitrag zur strategischen Entwicklung des Dienstes in Zusammenarbeit mit dem Abteilungsleiter und der Medizinischen Direktion\n\nDein Profil\n\n• Schweizer Arztdiplom oder ausländischer Titel anerkannt von MEBEKO\n\n• Titel FMH-Spezialist für Oto-Rhino-Laryngologie oder gleichwertige ausländische Titel von MEBEKO anerkannt\n\n• Bestätigte klinische und chirurgische Erfahrung in HNO, idealerweise als Arzt passt mit einer Erfahrung als Leiter der Universitätsklinik\n\n• Diplome und Titel im Register für medizinische Berufe (MedReg)\n\n• Managementschulung oder Interesse an einer solchen Ausbildung\n\n• Sprachniveau in Französisch B2, zertifiziert\n\nIhre Fähigkeiten\n\n• Verpflichtung, Verfügbarkeit und Rechenschaftspflicht\n\n• Führung und Fähigkeit, ein Team zu vereinen\n\n• Flexibilität und gute Anpassungsfähigkeit\n\n• Kompetenzen in Lehre und Wissenstransfer\n\n• Bedeutung von Kommunikation und Verhandlung, Fähigkeit, in Interdisziplinarität zu arbeiten\n\n• Autonomie, Entscheidungs- und Umsetzungsfähigkeit\n\n• Fähigkeit, in Teams und Netzwerken zu arbeiten\n\nWeitere Informationen\n\n• Standort : site de Pourtalès, Neuenburg und site de La Chaux-de-Fonds\n\n• Amtsantritt: ab 1. Januar 2027 oder noch zu vereinbaren\n\n• Attraktive Rahmenbedingungen und Arbeitsbedingungen, die vom CLC der leitenden Ärzte des Krankenhausnetzwerks Neuenburg geregelt werden\n\n• Informationen: Prof. Marc-Olivier Sauvain, Abteilungsleiter, +41 79 559 49 81\n\nVollständige Bewerbungen (Motivationsschreiben, Lebenslauf, Diplome, Arbeitszertifikate) können Sie uns bis zum 31. Dezember 2026 unter folgendem Link zusenden: Klicken Sie zur Bewerbung\n\nAlle Fragen zum Postulationsverfahren können telefonisch an die Engaging-Abteilung unter +41 32 713 30 13 gerichtet werden.\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
-        "fr": "Le Service d'oto-rhino-laryngologie (ORL) assure la prise en charge diagnostique et thérapeutique des patient·e·s adultes et enfants présentant des pathologies ORL, en ambulatoire (6'000 passages sur les 2 sites) et en hospitalisation (plus de 600 séjours adultes et environ 200 pédiatriques par an). Le service travaille en étroite collaboration avec les différentes spécialités médicales et chirurgicales afin d'offrir une prise en charge multidisciplinaire de haut niveau et centrée sur les patient·e·s. Il offre un environnement stimulant permettant de développer des compétences cliniques et chirurgicales, de participer activement à la formation des médecins et de contribuer au pilotage stratégique du service.\n\nMédecin chef·fe de service ORL à 80-100%\n\nVos missions\n\n• Superviser et développer le service d'ORL en assurant une prise en charge optimale des patient·e·s\n\n• Assurer les consultations spécialisées en oto-rhino-laryngologie\n\n• Assurer la prise en charge des patient·e·s ambulatoires et hospitalisé·e·s, en collaboration avec l'équipe médico-soignante\n\n• Participer à l'activité chirurgicale et à la prise en charge des patient·e·s au bloc opératoire\n\n• Garantir l'organisation et la coordination des parcours de soins en collaboration avec les équipes multidisciplinaires\n\n• Piloter l'activité médicale et médico-économique du service, en veillant à la qualité et à la performance des prestations\n\n• Encadrer, accompagner et fédérer l'équipe médicale autour d'objectifs communs\n\n• Participer à la continuité des soins et au service de garde/piquet ORL\n\n• Collaborer avec les différentes spécialités médicales et chirurgicales dans le cadre des prises en charge multidisciplinaires\n\n• Participer et développer l’enseignement prégradué et postgradué\n\n• Participe et/ou développer à la recherche clinique\n\n• Contribuer au développement stratégique du service, en lien avec le chef du département et la direction médicale\n\nVotre profil\n\n• Diplôme de médecin suisse ou titre étranger reconnu par la MEBEKO\n\n• Titre de spécialiste FMH en oto-rhino-laryngologie ou titre étranger équivalent reconnu par la MEBEKO\n\n• Expérience clinique et chirurgicale confirmée en ORL, idéalement en tant que médecin cadre avec une expérience de chef de clinique universitaire\n\n• Diplômes et titres inscrits au registre des professions médicales (MedReg)\n\n• Formation en management ou intérêt marqué à suivre une telle formation\n\n• Niveau de langue en français B2, attesté\n\nVos compétences\n\n• Engagement, disponibilité et sens des responsabilités\n\n• Leadership et capacité à fédérer une équipe\n\n• Flexibilité et bonnes capacités d'adaptation\n\n• Aptitudes pour l'enseignement et la transmission des connaissances\n\n• Sens de la communication et de la négociation, capacité à travailler en interdisciplinarité\n\n• Autonomie, capacité de décision et de mise en œuvre\n\n• Aptitude à travailler en équipe et en réseau\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, à Neuchâtel et site de La Chaux-de-Fonds\n\n• Entrée en fonction : de suite ou à convenir\n\n• Cadre et conditions de travail attractifs régis par la CCT des médecins cadres du Réseau hospitalier neuchâtelois\n\n• Renseignement : Prof Marc-Olivier Sauvain, médecin chef de département, +41 79 559 49 81\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 31 décembre 2026 en cliquant sur le lien suivant : Cliquez pour postuler\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
+        "it": "Dai nuovo impulso al tuo viaggio: unisciti al nostro team di riabilitazione geriatrica e medicina interna in un reparto dinamico, riconosciuto per la qualità della sua formazione.\n\nIl Dipartimento di Geriatrics, Rehabilitation e Palliative Care offre un ambiente di lavoro stimolante, dove competenze cliniche, trasferimento di conoscenze e innovazione si combinano con prospettive in evoluzione all'interno dell'istituzione.\n\nResponsabile clinica o medico ospedaliero 80-100%\n\nLe vostre missioni\n\n• Cura dei pazienti nel campo della riabilitazione geriatrica e della medicina interna e oncologia\n\n• Supervisione e formazione di assistenti medici e personale della clinica principale\n\n• Partecipazione al servizio di picket e/o turni/dipartimento\n\n• Partecipazione alle attività di riabilitazione e geriatrica\n\n• Interdisciplinarità con un team dinamico di operatori sanitari\n\nIl tuo profilo\n\n• Diploma di medico svizzero o europeo con qualifiche iscritte nel registro delle professioni mediche (MedReg)\n\n• Titolo di specialista o nel processo di ottenere o titolo ritenuto equivalente.\n\n• Esperienza nella medicina di riabilitazione, o geriatria\n\n• Livello di lingua in francese B2, certificato\n\nLe tue competenze\n\n• Responsabilità e iniziativa e innovazione\n\n• Impegno professionale, flessibilità e adattabilità\n\n• Ottima capacità di lavorare in interdisciplinarità e networking\n\n• Empatico, ascolto\n\n• Capacità di supervisionare e formare i medici assistenti\n\nUlteriori informazioni\n\n• Luogo di lavoro: multisito, sito principale Le Locle\n\n• Entrata in ufficio: immediatamente o da concordare\n\n• Quadro attraente e condizioni di lavoro regolate dal CLC di medici anziani della rete ospedaliera Neuchâtel\n\n• Possibilità di condivisione del lavoro\n\n• Informazioni: Dr. Yolanda Espolio Desbaillet, Capo Dipartimento, +41 79 559 47 31\n\nLe domande complete (lettera di motivazione, Curriculum Vitae, diplomi, certificati di lavoro) possono essere inviate fino al 31 gennaio 2027 cliccando sul seguente link:\n\nQualsiasi domanda relativa alla procedura di postulazione può essere indirizzata telefonicamente al reparto Engaging al numero +41 32 713 30 13\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
+        "en": "Give new impetus to your journey: join our team of geriatric rehabilitation and internal medicine in a dynamic department, recognized for the quality of its training.\n\nThe Department of Geriatrics, Rehabilitation and Palliative Care offers a stimulating working environment, where clinical expertise, knowledge transfer and innovation combine with evolving perspectives within the institution.\n\nHead of clinic or hospital doctor 80-100%\n\nYour missions\n\n• Care for patients in the field of geriatric rehabilitation and internal medicine and oncology\n\n• Supervision and training of assistant doctors and chief clinic staff\n\n• Participation in picket and/or shift service/department\n\n• Participation in rehabilitation and geriatric training and research activities\n\n• Interdisciplinarity with a dynamic team of health professionals\n\nYour profile\n\n• Diploma of Swiss or European doctor with qualifications entered in the Register of Medical Professions (MedReg)\n\n• Title of specialist or in the process of obtaining or title deemed equivalent.\n\n• Experience in rehabilitation medicine, or geriatrics\n\n• Language level in French B2, certified\n\nYour skills\n\n• Responsibility and initiative and innovation\n\n• Professional commitment, flexibility and adaptability\n\n• Excellent ability to work in interdisciplinarity and networking\n\n• Empathic, listening\n\n• Ability to supervise and train assistant doctors\n\nFurther information\n\n• Workplace: multisite, main site Le Locle\n\n• Entry into office: immediately or to be agreed\n\n• Attractive framework and working conditions governed by the CLC of senior doctors of the Neuchâtel hospital network\n\n• Possibility of job sharing\n\n• Information: Dr. Yolanda Espolio Desbaillet, Head of Department, +41 79 559 47 31\n\nFull applications (motivation letter, Curriculum Vitae, diplomas, work certificates) can be sent to us until 31 January 2027 by clicking on the following link: Click to apply\n\nAny questions concerning the postulation procedure can be addressed by telephone to the Engaging department at +41 32 713 30 13\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
+        "de": "Geben Sie Ihrem Weg neue Impulse: Schließen Sie sich unserem Team für geriatrische Rehabilitation und Innere Medizin in einer dynamischen Abteilung an, die für die Qualität ihrer Ausbildung anerkannt ist.\n\nDie Abteilung für Geriatrie, Rehabilitation und Palliative Care bietet ein anregendes Arbeitsumfeld, in dem klinische Expertise, Wissenstransfer und Innovation mit sich entwickelnden Perspektiven innerhalb der Institution kombiniert werden.\n\nLeiterin Klinik oder Krankenhausarzt 80-100%\n\nIhre Missionen\n\n• Pflege von Patienten im Bereich der geriatrischen Rehabilitation und der inneren Medizin und Onkologie\n\n• Beaufsichtigung und Ausbildung von Assistenzärzten und leitendem Klinikpersonal\n\n• Teilnahme an Streikposten- und/oder Schichtdienst/-dienststellen\n\n• Teilnahme an Rehabilitations- und geriatrischen Ausbildungs- und Forschungstätigkeiten\n\n• Interdisziplinarität mit einem dynamischen Team von Gesundheitsexperten\n\nDein Profil\n\n• Diplom eines schweizerischen oder europäischen Arztes mit im Register für medizinische Berufe (MedReg) eingetragenen Qualifikationen\n\n• Titel des Spezialisten oder im Prozess der Erlangung oder Titel als gleichwertig angesehen.\n\n• Erfahrung in der Rehabilitationsmedizin oder Geriatrie\n\n• Sprachniveau in Französisch B2, zertifiziert\n\nIhre Fähigkeiten\n\n• Verantwortung und Initiative und Innovation\n\n• Berufliches Engagement, Flexibilität und Anpassungsfähigkeit\n\n• Hervorragende Fähigkeit, in Interdisziplinarität und Vernetzung zu arbeiten\n\n• Empathisch, Zuhören\n\n• Fähigkeit, Assistenzärzte zu beaufsichtigen und auszubilden\n\nWeitere Informationen\n\n• Arbeitsplatz: Multisite, Hauptseite Le Locle\n\n• Amtsantritt: sofort oder noch zu vereinbaren\n\n• Attraktive Rahmenbedingungen und Arbeitsbedingungen, die vom CLC der leitenden Ärzte des Krankenhausnetzwerks Neuenburg geregelt werden\n\n• Möglichkeit des Jobsharing\n\n• Information: Dr. Yolanda Espolio Desbaillet, Abteilungsleiterin, +41 79 559 47 31\n\nVollständige Bewerbungen (Motivationsschreiben, Lebenslauf, Diplome, Arbeitszertifikate) können uns bis zum 31. Januar 2027 unter folgendem Link zugesandt werden: Klicken Sie zur Bewerbung\n\nFragen zum Postulationsverfahren können telefonisch an die Engaging-Abteilung unter +41 32 713 30 13 gerichtet werden.\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
+        "fr": "Donnez un nouvel élan à votre parcours : rejoignez notre équipe de réadaptation gériatrique et de médecine interne au sein d’un département dynamique, reconnu pour la qualité de sa formation.\n\nLe Département de gériatrie, réadaptation et soins palliatifs vous offre un cadre de travail stimulant, où expertise clinique, transmission des savoirs et innovation se conjuguent avec des perspectives d’évolution au sein de l’institution.\n\nMédecin chef-fe de clinique ou médecin hospitalier·ère à 80-100%\n\nVos missions\n\n• Prise en charge des patient·e·s relevant de la réadaptation gériatrique et de médecine interne et oncologie\n\n• Supervision et formation des médecins assistant·e·s et chef·fe·s de clinique du service\n\n• Participation au service de piquet et/ou de garde du service/département\n\n• Participation aux activités de formation et recherche relevant de la réadaptation et de la gériatrie\n\n• Travail en interdisciplinarité avec une équipe dynamique de professionnels de santé\n\nVotre profil\n\n• Diplôme de médecin suisse ou européen avec titres inscrits au registre des professions médicales (MedReg)\n\n• Titre de spécialiste ou en voie d’obtention ou titre jugé équivalent.\n\n• Expérience dans un service de médecine de réadaptation, ou en gériatrie\n\n• Niveau de langue en français B2, attesté\n\nVos compétences\n\n• Sens des responsabilités et bon esprit d’initiative et d’innovation\n\n• Engagement professionnel, flexibilité et capacités d'adaptation\n\n• Excellentes capacités à travailler en interdisciplinarité et en réseau\n\n• Empathique, à l’écoute\n\n• Aptitudes à encadrer et former les médecins assistant·e·s\n\nInformations complémentaires\n\n• Lieu de travail : multisite, site principale Le Locle\n\n• Entrée en fonction : de suite ou à convenir\n\n• Cadre et conditions de travail attractifs régis par la CCT des médecins cadres du Réseau hospitalier neuchâtelois\n\n• Possibilité de job sharring\n\n• Renseignement : Dre Yolanda Espolio Desbaillet, Médecin cheffe de département, +41 79 559 47 31\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 31 janvier 2027 en cliquant sur le lien suivant : Cliquez pour postuler\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
       },
-      "location": "Neuchâtel",
+      "needsRetranslation": false,
+      "location": "Le Locle",
       "canton": "NE",
-      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=9b1364ab-783f-4faf-887b-43446f55cffa&cat=all",
+      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=02f02a94-16c9-4edb-9feb-14361b3a73b5&cat=all",
       "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:33:05.208Z",
-      "addressLocality": "Neuchâtel",
+      "crawledAt": "2026-12-24T22:25:42.819Z",
+      "addressLocality": "Le Locle",
       "addressRegion": "NE",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "2000",
+      "postalCode": "2400",
       "category": "Sanità / Ospedali",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
+      "experienceLevel": "junior",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-19",
-      "postedDate": "2026-11-19",
+      "datePosted": "2026-12-03",
+      "postedDate": "2026-12-03",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.jobup.ch/fr/application/create/9b1364ab-783f-4faf-887b-43446f55cffa?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
+      "applyUrl": "https://www.jobup.ch/fr/application/create/02f02a94-16c9-4edb-9feb-14361b3a73b5?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "requirements": [],
       "requirementsByLocale": {},
-      "externalId": "9",
+      "externalId": "02",
       "previousSlugs": [
-        "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2",
-        "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2",
-          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+          "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
         ],
         "en": [
-          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2",
-          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+          "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
         ],
         "de": [
-          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2",
-          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-        ],
-        "fr": [
-          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2"
+          "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
         ]
       },
-      "firstSeenAt": "2026-11-19T09:28:21.150Z",
+      "firstSeenAt": "2026-12-03T21:22:07.283Z",
       "salaryMin": 115000,
       "salaryMax": 163000,
       "salarySource": "estimated",
@@ -544,94 +538,9 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddress": "Neuchâtel",
+      "streetAddress": "Le Locle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T10:33:05.208Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rhne-reseau-hospitalier-neuchatelois-e7ce147aadda",
-      "slug": "dipendente-fatturazione-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
-      "slugByLocale": {
-        "it": "dipendente-fatturazione-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
-        "en": "invoicing-employee-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
-        "de": "fakturierung-mitarbeiter-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
-        "fr": "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-      },
-      "company": "Réseau hospitalier neuchâtelois (RHNE)",
-      "companyKey": "rhne-reseau-hospitalier-neuchatelois",
-      "companyDomain": "rhne.ch",
-      "title": "Employé·e de facturation 100%",
-      "titleByLocale": {
-        "it": "Dipendente fatturazione 100%",
-        "en": "Invoicing employee 100%",
-        "de": "Fakturierung Mitarbeiter 100%",
-        "fr": "Employé·e de facturation 100%"
-      },
-      "description": "Vos missions\n\nContribuer à l’exhaustivité et à l’optimisation de la facturation ambulatoire, notamment :\n\n• Contrôler et encoder des prestations ambulatoires TARDOC (ERP Opale)\n\n• Vérifier les données administratives du patient\n\n• Traiter des listes de contrôle de la qualité de facturation\n\n• Suivre et intégrer les factures de laboratoires\n\n• Participer à des actions de rattrapage\n\n• Effectuer des correspondances avec les assureurs\n\n• Participer à la réception des appels téléphoniques, au courrier et à la gestion des boîtes génériques de l’unité\n\n• Effectuer diverses tâches administratives\n\nVotre profil\n\n• CFC d’employéže de commerce ou titre jugé équivalent\n\n• Expérience dans le secteur de la gestion administrative des patient·e·s ou en assurance maladie\n\nVos compétences\n\n• Maîtrise des outils bureautiques courants, principalement Excel et Outlook\n\n• Bonnes connaissances de la tarification ambulatoire (TARDOC)\n\n• Pratique d’un ERP lié au patient et à la saisie des prestations\n\n• Sens de l’organisation, rigueur et esprit de synthèse\n\n• Autonomie, esprit d’initiative et flexibilité\n\n• Efficacité et discrétion\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtales, Neuchâtel\n\n• Entrée en fonction : dès le 1er février 2027 ou à convenir en contrat à durée indéterminée\n\n• Renseignement : Monsieur Vincent Menétrey, Responsable d’unité facturation, 41 79 559 56 24\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
-      "descriptionByLocale": {
-        "it": "Le vostre missioni\n\nContribuisci alla completezza e ottimizzazione della fatturazione ambulatoriale, tra cui:\n\n• Controllare e codificare i servizi ambulatoriale TARDOC (ERP Opale)\n\n• Controllare i dati amministrativi del paziente\n\n• Elenchi di controllo qualità fatturazione processo\n\n• Monitoraggio e integrazione delle fatture di laboratorio\n\n• Partecipazione alle azioni di cattura\n\n• Fare collegamenti con gli assicuratori\n\n• Assist nella ricezione di chiamate telefoniche, posta e gestione di scatole di unità generiche\n\n• Eseguire vari compiti amministrativi\n\nIl tuo profilo\n\n• Dipendente commerciale SWC o equivalente\n\n• Esperienza nella gestione amministrativa dei pazienti o in assicurazione sanitaria\n\nLe tue competenze\n\n• Mastery di strumenti di ufficio comuni, principalmente Excel e Outlook\n\n• Buona conoscenza dei prezzi ambulatoriali (TARDOC)\n\n• Pratica di un LES relativo al paziente e il sequestro dei benefici\n\n• Senso di organizzazione, rigore e sintesi\n\n• Autonomia, iniziativa e flessibilità\n\n• Efficacia e discrezione\n\nUlteriori informazioni\n\n• Luogo di lavoro: sito de Pourtales, Neuchâtel\n\n• Entrata in carica: dal 1° febbraio 2027 o da concordare su un contratto a tempo indeterminato\n\n• Informazioni: Mr. Vincent Menétrey, Invoicing Unit Manager, 41 79 559 56 24\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
-        "en": "Your missions\n\nContribute to the completeness and optimization of outpatient billing, including:\n\n• Control and encode TARDOC outpatient services (ERP Opale)\n\n• Check the patient's administrative data\n\n• Process billing quality control lists\n\n• Monitoring and integrating laboratory invoices\n\n• Participation in catch-up actions\n\n• Making connections with insurers\n\n• Assist in receiving telephone calls, mail and managing generic unit boxes\n\n• Perform various administrative tasks\n\nYour profile\n\n• SWC trade employee or equivalent\n\n• Experience in administrative management of patients or in health insurance\n\nYour skills\n\n• Mastery of common office tools, mainly Excel and Outlook\n\n• Good knowledge of ambulatory pricing (TARDOC)\n\n• Practice of a patient-related LES and the seizure of benefits\n\n• Sense of organization, rigour and synthesis\n\n• Autonomy, initiative and flexibility\n\n• Effectiveness and discretion\n\nFurther information\n\n• Workplace : site de Pourtales, Neuchâtel\n\n• Entry into office: from 1 February 2027 or to be agreed on an indefinite contract\n\n• Information: Mr. Vincent Menétrey, Invoicing Unit Manager, 41 79 559 56 24\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
-        "de": "Ihre Missionen\n\nBeitrag zur Vollständigkeit und Optimierung der ambulanten Abrechnung, einschließlich:\n\n• Kontrolle und Kodierung der ambulanten TARDOC-Dienste (ERP Opale)\n\n• Überprüfen Sie die administrativen Daten des Patienten\n\n• Qualitätskontrolllisten für die Prozessabrechnung\n\n• Überwachung und Integration von Laborrechnungen\n\n• Teilnahme an Aufholaktionen\n\n• Verbindungen zu Versicherern herstellen\n\n• Unterstützung beim Empfang von Telefonanrufen, Post und Verwaltung von generischen Einheitenboxen\n\n• Durchführung verschiedener administrativer Aufgaben\n\nDein Profil\n\n• SWC Trade Employee oder gleichwertiges Unternehmen\n\n• Erfahrung in der Verwaltung von Patienten oder in der Krankenversicherung\n\nIhre Fähigkeiten\n\n• Beherrschung von gängigen Office-Tools, hauptsächlich Excel und Outlook\n\n• Gute Kenntnisse der ambulanten Preisgestaltung (TARDOC)\n\n• Praxis eines patientenbezogenen LES und die Beschlagnahme von Leistungen\n\n• Sinn für Organisation, Strenge und Synthese\n\n• Autonomie, Initiative und Flexibilität\n\n• Wirksamkeit und Diskretion\n\nWeitere Informationen\n\n• Arbeitsplatz : site de Pourtales, Neuenburg\n\n• Amtsantritt: ab 1. Februar 2027 oder auf unbestimmte Zeit zu vereinbaren\n\n• Informationen: Herr Vincent Menétrey, Leiter der Rechnungsstellung, 41 79 559 56 24\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
-        "fr": "Vos missions\n\nContribuer à l’exhaustivité et à l’optimisation de la facturation ambulatoire, notamment :\n\n• Contrôler et encoder des prestations ambulatoires TARDOC (ERP Opale)\n\n• Vérifier les données administratives du patient\n\n• Traiter des listes de contrôle de la qualité de facturation\n\n• Suivre et intégrer les factures de laboratoires\n\n• Participer à des actions de rattrapage\n\n• Effectuer des correspondances avec les assureurs\n\n• Participer à la réception des appels téléphoniques, au courrier et à la gestion des boîtes génériques de l’unité\n\n• Effectuer diverses tâches administratives\n\nVotre profil\n\n• CFC d’employéže de commerce ou titre jugé équivalent\n\n• Expérience dans le secteur de la gestion administrative des patient·e·s ou en assurance maladie\n\nVos compétences\n\n• Maîtrise des outils bureautiques courants, principalement Excel et Outlook\n\n• Bonnes connaissances de la tarification ambulatoire (TARDOC)\n\n• Pratique d’un ERP lié au patient et à la saisie des prestations\n\n• Sens de l’organisation, rigueur et esprit de synthèse\n\n• Autonomie, esprit d’initiative et flexibilité\n\n• Efficacité et discrétion\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtales, Neuchâtel\n\n• Entrée en fonction : dès le 1er février 2027 ou à convenir en contrat à durée indéterminée\n\n• Renseignement : Monsieur Vincent Menétrey, Responsable d’unité facturation, 41 79 559 56 24\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
-      },
-      "needsRetranslation": false,
-      "location": "Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=0cc0a8bc-0f56-4ff9-afbe-b72e7ab14adf&cat=all",
-      "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:33:02.065Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-23",
-      "postedDate": "2026-12-23",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.jobup.ch/fr/application/create/0cc0a8bc-0f56-4ff9-afbe-b72e7ab14adf?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "0",
-      "previousSlugs": [
-        "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-        ],
-        "en": [
-          "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-        ],
-        "de": [
-          "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
-        ]
-      },
-      "firstSeenAt": "2026-12-23T14:44:49.795Z",
-      "salaryMin": 84500,
-      "salaryMax": 120000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84500,
-          "maxValue": 120000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Neuchâtel",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:33:02.065Z",
+      "validThrough": "2027-03-03T22:25:42.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -665,7 +574,7 @@
       "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=19461333-548a-4613-b532-64262a1c1ac7&cat=all",
       "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:58.890Z",
+      "crawledAt": "2026-12-24T22:25:40.318Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -746,7 +655,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:32:58.890Z",
+      "validThrough": "2027-03-15T22:25:40.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -780,7 +689,7 @@
       "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=3827a1f3-3dfa-40de-b0a2-8b9c83869829&cat=all",
       "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:55.822Z",
+      "crawledAt": "2026-12-24T22:25:37.590Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -827,92 +736,92 @@
       },
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:32:55.822Z",
+      "validThrough": "2027-03-23T22:25:37.590Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "rhne-reseau-hospitalier-neuchatelois-6f13d70f0c37",
-      "slug": "responsabile-clinica-o-medico-ospedaliero-80-100-reseau-hospitalier-neuchatelois-rhne-le-locle",
+      "id": "rhne-reseau-hospitalier-neuchatelois-e7ce147aadda",
+      "slug": "dipendente-fatturazione-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
       "slugByLocale": {
-        "it": "responsabile-clinica-o-medico-ospedaliero-80-100-reseau-hospitalier-neuchatelois-rhne-le-locle",
-        "en": "head-of-clinic-or-hospital-doctor-80-100-reseau-hospitalier-neuchatelois-rhne-le-locle",
-        "de": "leiterin-klinik-oder-krankenhausarzt-80-100-reseau-hospitalier-neuchatelois-rhne-le-locle",
-        "fr": "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
+        "it": "dipendente-fatturazione-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "en": "invoicing-employee-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "de": "fakturierung-mitarbeiter-100-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "fr": "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
       },
       "company": "Réseau hospitalier neuchâtelois (RHNE)",
       "companyKey": "rhne-reseau-hospitalier-neuchatelois",
       "companyDomain": "rhne.ch",
-      "title": "Médecin chef-fe de clinique ou médecin hospitalier·ère à 80-100%",
+      "title": "Employé·e de facturation 100%",
       "titleByLocale": {
-        "it": "Responsabile clinica o medico ospedaliero 80-100%",
-        "en": "Head of clinic or hospital doctor 80-100%",
-        "de": "Leiterin Klinik oder Krankenhausarzt 80-100%",
-        "fr": "Médecin chef-fe de clinique ou médecin hospitalier·ère à 80-100%"
+        "it": "Dipendente fatturazione 100%",
+        "en": "Invoicing employee 100%",
+        "de": "Fakturierung Mitarbeiter 100%",
+        "fr": "Employé·e de facturation 100%"
       },
-      "description": "Donnez un nouvel élan à votre parcours : rejoignez notre équipe de réadaptation gériatrique et de médecine interne au sein d’un département dynamique, reconnu pour la qualité de sa formation.\n\nLe Département de gériatrie, réadaptation et soins palliatifs vous offre un cadre de travail stimulant, où expertise clinique, transmission des savoirs et innovation se conjuguent avec des perspectives d’évolution au sein de l’institution.\n\nMédecin chef-fe de clinique ou médecin hospitalier·ère à 80-100%\n\nVos missions\n\n• Prise en charge des patient·e·s relevant de la réadaptation gériatrique et de médecine interne et oncologie\n\n• Supervision et formation des médecins assistant·e·s et chef·fe·s de clinique du service\n\n• Participation au service de piquet et/ou de garde du service/département\n\n• Participation aux activités de formation et recherche relevant de la réadaptation et de la gériatrie\n\n• Travail en interdisciplinarité avec une équipe dynamique de professionnels de santé\n\nVotre profil\n\n• Diplôme de médecin suisse ou européen avec titres inscrits au registre des professions médicales (MedReg)\n\n• Titre de spécialiste ou en voie d’obtention ou titre jugé équivalent.\n\n• Expérience dans un service de médecine de réadaptation, ou en gériatrie\n\n• Niveau de langue en français B2, attesté\n\nVos compétences\n\n• Sens des responsabilités et bon esprit d’initiative et d’innovation\n\n• Engagement professionnel, flexibilité et capacités d'adaptation\n\n• Excellentes capacités à travailler en interdisciplinarité et en réseau\n\n• Empathique, à l’écoute\n\n• Aptitudes à encadrer et former les médecins assistant·e·s\n\nInformations complémentaires\n\n• Lieu de travail : multisite, site principale Le Locle\n\n• Entrée en fonction : de suite ou à convenir\n\n• Cadre et conditions de travail attractifs régis par la CCT des médecins cadres du Réseau hospitalier neuchâtelois\n\n• Possibilité de job sharring\n\n• Renseignement : Dre Yolanda Espolio Desbaillet, Médecin cheffe de département, +41 79 559 47 31\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 31 janvier 2027 en cliquant sur le lien suivant : Cliquez pour postuler\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
+      "description": "Vos missions\n\nContribuer à l’exhaustivité et à l’optimisation de la facturation ambulatoire, notamment :\n\n• Contrôler et encoder des prestations ambulatoires TARDOC (ERP Opale)\n\n• Vérifier les données administratives du patient\n\n• Traiter des listes de contrôle de la qualité de facturation\n\n• Suivre et intégrer les factures de laboratoires\n\n• Participer à des actions de rattrapage\n\n• Effectuer des correspondances avec les assureurs\n\n• Participer à la réception des appels téléphoniques, au courrier et à la gestion des boîtes génériques de l’unité\n\n• Effectuer diverses tâches administratives\n\nVotre profil\n\n• CFC d’employéže de commerce ou titre jugé équivalent\n\n• Expérience dans le secteur de la gestion administrative des patient·e·s ou en assurance maladie\n\nVos compétences\n\n• Maîtrise des outils bureautiques courants, principalement Excel et Outlook\n\n• Bonnes connaissances de la tarification ambulatoire (TARDOC)\n\n• Pratique d’un ERP lié au patient et à la saisie des prestations\n\n• Sens de l’organisation, rigueur et esprit de synthèse\n\n• Autonomie, esprit d’initiative et flexibilité\n\n• Efficacité et discrétion\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtales, Neuchâtel\n\n• Entrée en fonction : dès le 1er février 2027 ou à convenir en contrat à durée indéterminée\n\n• Renseignement : Monsieur Vincent Menétrey, Responsable d’unité facturation, 41 79 559 56 24\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
       "descriptionByLocale": {
-        "it": "Dai nuovo impulso al tuo viaggio: unisciti al nostro team di riabilitazione geriatrica e medicina interna in un reparto dinamico, riconosciuto per la qualità della sua formazione.\n\nIl Dipartimento di Geriatrics, Rehabilitation e Palliative Care offre un ambiente di lavoro stimolante, dove competenze cliniche, trasferimento di conoscenze e innovazione si combinano con prospettive in evoluzione all'interno dell'istituzione.\n\nResponsabile clinica o medico ospedaliero 80-100%\n\nLe vostre missioni\n\n• Cura dei pazienti nel campo della riabilitazione geriatrica e della medicina interna e oncologia\n\n• Supervisione e formazione di assistenti medici e personale della clinica principale\n\n• Partecipazione al servizio di picket e/o turni/dipartimento\n\n• Partecipazione alle attività di riabilitazione e geriatrica\n\n• Interdisciplinarità con un team dinamico di operatori sanitari\n\nIl tuo profilo\n\n• Diploma di medico svizzero o europeo con qualifiche iscritte nel registro delle professioni mediche (MedReg)\n\n• Titolo di specialista o nel processo di ottenere o titolo ritenuto equivalente.\n\n• Esperienza nella medicina di riabilitazione, o geriatria\n\n• Livello di lingua in francese B2, certificato\n\nLe tue competenze\n\n• Responsabilità e iniziativa e innovazione\n\n• Impegno professionale, flessibilità e adattabilità\n\n• Ottima capacità di lavorare in interdisciplinarità e networking\n\n• Empatico, ascolto\n\n• Capacità di supervisionare e formare i medici assistenti\n\nUlteriori informazioni\n\n• Luogo di lavoro: multisito, sito principale Le Locle\n\n• Entrata in ufficio: immediatamente o da concordare\n\n• Quadro attraente e condizioni di lavoro regolate dal CLC di medici anziani della rete ospedaliera Neuchâtel\n\n• Possibilità di condivisione del lavoro\n\n• Informazioni: Dr. Yolanda Espolio Desbaillet, Capo Dipartimento, +41 79 559 47 31\n\nLe domande complete (lettera di motivazione, Curriculum Vitae, diplomi, certificati di lavoro) possono essere inviate fino al 31 gennaio 2027 cliccando sul seguente link:\n\nQualsiasi domanda relativa alla procedura di postulazione può essere indirizzata telefonicamente al reparto Engaging al numero +41 32 713 30 13\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
-        "en": "Give new impetus to your journey: join our team of geriatric rehabilitation and internal medicine in a dynamic department, recognized for the quality of its training.\n\nThe Department of Geriatrics, Rehabilitation and Palliative Care offers a stimulating working environment, where clinical expertise, knowledge transfer and innovation combine with evolving perspectives within the institution.\n\nHead of clinic or hospital doctor 80-100%\n\nYour missions\n\n• Care for patients in the field of geriatric rehabilitation and internal medicine and oncology\n\n• Supervision and training of assistant doctors and chief clinic staff\n\n• Participation in picket and/or shift service/department\n\n• Participation in rehabilitation and geriatric training and research activities\n\n• Interdisciplinarity with a dynamic team of health professionals\n\nYour profile\n\n• Diploma of Swiss or European doctor with qualifications entered in the Register of Medical Professions (MedReg)\n\n• Title of specialist or in the process of obtaining or title deemed equivalent.\n\n• Experience in rehabilitation medicine, or geriatrics\n\n• Language level in French B2, certified\n\nYour skills\n\n• Responsibility and initiative and innovation\n\n• Professional commitment, flexibility and adaptability\n\n• Excellent ability to work in interdisciplinarity and networking\n\n• Empathic, listening\n\n• Ability to supervise and train assistant doctors\n\nFurther information\n\n• Workplace: multisite, main site Le Locle\n\n• Entry into office: immediately or to be agreed\n\n• Attractive framework and working conditions governed by the CLC of senior doctors of the Neuchâtel hospital network\n\n• Possibility of job sharing\n\n• Information: Dr. Yolanda Espolio Desbaillet, Head of Department, +41 79 559 47 31\n\nFull applications (motivation letter, Curriculum Vitae, diplomas, work certificates) can be sent to us until 31 January 2027 by clicking on the following link: Click to apply\n\nAny questions concerning the postulation procedure can be addressed by telephone to the Engaging department at +41 32 713 30 13\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
-        "de": "Geben Sie Ihrem Weg neue Impulse: Schließen Sie sich unserem Team für geriatrische Rehabilitation und Innere Medizin in einer dynamischen Abteilung an, die für die Qualität ihrer Ausbildung anerkannt ist.\n\nDie Abteilung für Geriatrie, Rehabilitation und Palliative Care bietet ein anregendes Arbeitsumfeld, in dem klinische Expertise, Wissenstransfer und Innovation mit sich entwickelnden Perspektiven innerhalb der Institution kombiniert werden.\n\nLeiterin Klinik oder Krankenhausarzt 80-100%\n\nIhre Missionen\n\n• Pflege von Patienten im Bereich der geriatrischen Rehabilitation und der inneren Medizin und Onkologie\n\n• Beaufsichtigung und Ausbildung von Assistenzärzten und leitendem Klinikpersonal\n\n• Teilnahme an Streikposten- und/oder Schichtdienst/-dienststellen\n\n• Teilnahme an Rehabilitations- und geriatrischen Ausbildungs- und Forschungstätigkeiten\n\n• Interdisziplinarität mit einem dynamischen Team von Gesundheitsexperten\n\nDein Profil\n\n• Diplom eines schweizerischen oder europäischen Arztes mit im Register für medizinische Berufe (MedReg) eingetragenen Qualifikationen\n\n• Titel des Spezialisten oder im Prozess der Erlangung oder Titel als gleichwertig angesehen.\n\n• Erfahrung in der Rehabilitationsmedizin oder Geriatrie\n\n• Sprachniveau in Französisch B2, zertifiziert\n\nIhre Fähigkeiten\n\n• Verantwortung und Initiative und Innovation\n\n• Berufliches Engagement, Flexibilität und Anpassungsfähigkeit\n\n• Hervorragende Fähigkeit, in Interdisziplinarität und Vernetzung zu arbeiten\n\n• Empathisch, Zuhören\n\n• Fähigkeit, Assistenzärzte zu beaufsichtigen und auszubilden\n\nWeitere Informationen\n\n• Arbeitsplatz: Multisite, Hauptseite Le Locle\n\n• Amtsantritt: sofort oder noch zu vereinbaren\n\n• Attraktive Rahmenbedingungen und Arbeitsbedingungen, die vom CLC der leitenden Ärzte des Krankenhausnetzwerks Neuenburg geregelt werden\n\n• Möglichkeit des Jobsharing\n\n• Information: Dr. Yolanda Espolio Desbaillet, Abteilungsleiterin, +41 79 559 47 31\n\nVollständige Bewerbungen (Motivationsschreiben, Lebenslauf, Diplome, Arbeitszertifikate) können uns bis zum 31. Januar 2027 unter folgendem Link zugesandt werden: Klicken Sie zur Bewerbung\n\nFragen zum Postulationsverfahren können telefonisch an die Engaging-Abteilung unter +41 32 713 30 13 gerichtet werden.\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
-        "fr": "Donnez un nouvel élan à votre parcours : rejoignez notre équipe de réadaptation gériatrique et de médecine interne au sein d’un département dynamique, reconnu pour la qualité de sa formation.\n\nLe Département de gériatrie, réadaptation et soins palliatifs vous offre un cadre de travail stimulant, où expertise clinique, transmission des savoirs et innovation se conjuguent avec des perspectives d’évolution au sein de l’institution.\n\nMédecin chef-fe de clinique ou médecin hospitalier·ère à 80-100%\n\nVos missions\n\n• Prise en charge des patient·e·s relevant de la réadaptation gériatrique et de médecine interne et oncologie\n\n• Supervision et formation des médecins assistant·e·s et chef·fe·s de clinique du service\n\n• Participation au service de piquet et/ou de garde du service/département\n\n• Participation aux activités de formation et recherche relevant de la réadaptation et de la gériatrie\n\n• Travail en interdisciplinarité avec une équipe dynamique de professionnels de santé\n\nVotre profil\n\n• Diplôme de médecin suisse ou européen avec titres inscrits au registre des professions médicales (MedReg)\n\n• Titre de spécialiste ou en voie d’obtention ou titre jugé équivalent.\n\n• Expérience dans un service de médecine de réadaptation, ou en gériatrie\n\n• Niveau de langue en français B2, attesté\n\nVos compétences\n\n• Sens des responsabilités et bon esprit d’initiative et d’innovation\n\n• Engagement professionnel, flexibilité et capacités d'adaptation\n\n• Excellentes capacités à travailler en interdisciplinarité et en réseau\n\n• Empathique, à l’écoute\n\n• Aptitudes à encadrer et former les médecins assistant·e·s\n\nInformations complémentaires\n\n• Lieu de travail : multisite, site principale Le Locle\n\n• Entrée en fonction : de suite ou à convenir\n\n• Cadre et conditions de travail attractifs régis par la CCT des médecins cadres du Réseau hospitalier neuchâtelois\n\n• Possibilité de job sharring\n\n• Renseignement : Dre Yolanda Espolio Desbaillet, Médecin cheffe de département, +41 79 559 47 31\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 31 janvier 2027 en cliquant sur le lien suivant : Cliquez pour postuler\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
+        "it": "Le vostre missioni\n\nContribuisci alla completezza e ottimizzazione della fatturazione ambulatoriale, tra cui:\n\n• Controllare e codificare i servizi ambulatoriale TARDOC (ERP Opale)\n\n• Controllare i dati amministrativi del paziente\n\n• Elenchi di controllo qualità fatturazione processo\n\n• Monitoraggio e integrazione delle fatture di laboratorio\n\n• Partecipazione alle azioni di cattura\n\n• Fare collegamenti con gli assicuratori\n\n• Assist nella ricezione di chiamate telefoniche, posta e gestione di scatole di unità generiche\n\n• Eseguire vari compiti amministrativi\n\nIl tuo profilo\n\n• Dipendente commerciale SWC o equivalente\n\n• Esperienza nella gestione amministrativa dei pazienti o in assicurazione sanitaria\n\nLe tue competenze\n\n• Mastery di strumenti di ufficio comuni, principalmente Excel e Outlook\n\n• Buona conoscenza dei prezzi ambulatoriali (TARDOC)\n\n• Pratica di un LES relativo al paziente e il sequestro dei benefici\n\n• Senso di organizzazione, rigore e sintesi\n\n• Autonomia, iniziativa e flessibilità\n\n• Efficacia e discrezione\n\nUlteriori informazioni\n\n• Luogo di lavoro: sito de Pourtales, Neuchâtel\n\n• Entrata in carica: dal 1° febbraio 2027 o da concordare su un contratto a tempo indeterminato\n\n• Informazioni: Mr. Vincent Menétrey, Invoicing Unit Manager, 41 79 559 56 24\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
+        "en": "Your missions\n\nContribute to the completeness and optimization of outpatient billing, including:\n\n• Control and encode TARDOC outpatient services (ERP Opale)\n\n• Check the patient's administrative data\n\n• Process billing quality control lists\n\n• Monitoring and integrating laboratory invoices\n\n• Participation in catch-up actions\n\n• Making connections with insurers\n\n• Assist in receiving telephone calls, mail and managing generic unit boxes\n\n• Perform various administrative tasks\n\nYour profile\n\n• SWC trade employee or equivalent\n\n• Experience in administrative management of patients or in health insurance\n\nYour skills\n\n• Mastery of common office tools, mainly Excel and Outlook\n\n• Good knowledge of ambulatory pricing (TARDOC)\n\n• Practice of a patient-related LES and the seizure of benefits\n\n• Sense of organization, rigour and synthesis\n\n• Autonomy, initiative and flexibility\n\n• Effectiveness and discretion\n\nFurther information\n\n• Workplace : site de Pourtales, Neuchâtel\n\n• Entry into office: from 1 February 2027 or to be agreed on an indefinite contract\n\n• Information: Mr. Vincent Menétrey, Invoicing Unit Manager, 41 79 559 56 24\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
+        "de": "Ihre Missionen\n\nBeitrag zur Vollständigkeit und Optimierung der ambulanten Abrechnung, einschließlich:\n\n• Kontrolle und Kodierung der ambulanten TARDOC-Dienste (ERP Opale)\n\n• Überprüfen Sie die administrativen Daten des Patienten\n\n• Qualitätskontrolllisten für die Prozessabrechnung\n\n• Überwachung und Integration von Laborrechnungen\n\n• Teilnahme an Aufholaktionen\n\n• Verbindungen zu Versicherern herstellen\n\n• Unterstützung beim Empfang von Telefonanrufen, Post und Verwaltung von generischen Einheitenboxen\n\n• Durchführung verschiedener administrativer Aufgaben\n\nDein Profil\n\n• SWC Trade Employee oder gleichwertiges Unternehmen\n\n• Erfahrung in der Verwaltung von Patienten oder in der Krankenversicherung\n\nIhre Fähigkeiten\n\n• Beherrschung von gängigen Office-Tools, hauptsächlich Excel und Outlook\n\n• Gute Kenntnisse der ambulanten Preisgestaltung (TARDOC)\n\n• Praxis eines patientenbezogenen LES und die Beschlagnahme von Leistungen\n\n• Sinn für Organisation, Strenge und Synthese\n\n• Autonomie, Initiative und Flexibilität\n\n• Wirksamkeit und Diskretion\n\nWeitere Informationen\n\n• Arbeitsplatz : site de Pourtales, Neuenburg\n\n• Amtsantritt: ab 1. Februar 2027 oder auf unbestimmte Zeit zu vereinbaren\n\n• Informationen: Herr Vincent Menétrey, Leiter der Rechnungsstellung, 41 79 559 56 24\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
+        "fr": "Vos missions\n\nContribuer à l’exhaustivité et à l’optimisation de la facturation ambulatoire, notamment :\n\n• Contrôler et encoder des prestations ambulatoires TARDOC (ERP Opale)\n\n• Vérifier les données administratives du patient\n\n• Traiter des listes de contrôle de la qualité de facturation\n\n• Suivre et intégrer les factures de laboratoires\n\n• Participer à des actions de rattrapage\n\n• Effectuer des correspondances avec les assureurs\n\n• Participer à la réception des appels téléphoniques, au courrier et à la gestion des boîtes génériques de l’unité\n\n• Effectuer diverses tâches administratives\n\nVotre profil\n\n• CFC d’employéže de commerce ou titre jugé équivalent\n\n• Expérience dans le secteur de la gestion administrative des patient·e·s ou en assurance maladie\n\nVos compétences\n\n• Maîtrise des outils bureautiques courants, principalement Excel et Outlook\n\n• Bonnes connaissances de la tarification ambulatoire (TARDOC)\n\n• Pratique d’un ERP lié au patient et à la saisie des prestations\n\n• Sens de l’organisation, rigueur et esprit de synthèse\n\n• Autonomie, esprit d’initiative et flexibilité\n\n• Efficacité et discrétion\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtales, Neuchâtel\n\n• Entrée en fonction : dès le 1er février 2027 ou à convenir en contrat à durée indéterminée\n\n• Renseignement : Monsieur Vincent Menétrey, Responsable d’unité facturation, 41 79 559 56 24\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
       },
       "needsRetranslation": false,
-      "location": "Le Locle",
+      "location": "Neuchâtel",
       "canton": "NE",
-      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=02f02a94-16c9-4edb-9feb-14361b3a73b5&cat=all",
+      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=0cc0a8bc-0f56-4ff9-afbe-b72e7ab14adf&cat=all",
       "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:53.100Z",
-      "addressLocality": "Le Locle",
+      "crawledAt": "2026-12-24T22:25:34.581Z",
+      "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "2400",
+      "postalCode": "2000",
       "category": "Sanità / Ospedali",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "junior",
+      "experienceLevel": "senior",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-03",
-      "postedDate": "2026-12-03",
+      "datePosted": "2026-12-23",
+      "postedDate": "2026-12-23",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.jobup.ch/fr/application/create/02f02a94-16c9-4edb-9feb-14361b3a73b5?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
+      "applyUrl": "https://www.jobup.ch/fr/application/create/0cc0a8bc-0f56-4ff9-afbe-b72e7ab14adf?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "requirements": [],
       "requirementsByLocale": {},
-      "externalId": "02",
+      "externalId": "0",
       "previousSlugs": [
-        "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
+        "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
+          "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
         ],
         "en": [
-          "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
+          "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
         ],
         "de": [
-          "medecin-chef-fe-de-clinique-ou-medecin-hospitalier-ere-a-80-100-rhne-reseau-hospitalier"
+          "employe-e-de-facturation-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:22:07.283Z",
-      "salaryMin": 115000,
-      "salaryMax": 163000,
+      "firstSeenAt": "2026-12-23T14:44:49.795Z",
+      "salaryMin": 84500,
+      "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 163000,
+          "minValue": 84500,
+          "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
-      "streetAddress": "Le Locle",
+      "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:32:53.100Z",
+      "validThrough": "2027-03-23T22:25:34.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -946,7 +855,7 @@
       "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=8f16cae1-3c2f-402e-8840-e58ecb4f0dbf&cat=all",
       "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:50.479Z",
+      "crawledAt": "2026-12-24T22:25:31.935Z",
       "addressLocality": "Couvet",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1024,8 +933,210 @@
       },
       "streetAddress": "Couvet",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:32:50.479Z",
+      "validThrough": "2027-03-10T22:25:31.935Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rhne-reseau-hospitalier-neuchatelois-483519be3354",
+      "slug": "responsabile-del-servizio-fisico-ent-a-80-100-reseau-hospitalier-neuchatelois-rhne-neuchatel-2",
+      "slugByLocale": {
+        "it": "responsabile-del-servizio-fisico-ent-a-80-100-reseau-hospitalier-neuchatelois-rhne-neuchatel-2",
+        "en": "physician-head-of-service-ent-at-80-100-reseau-hospitalier-neuchatelois-rhne-neuchatel-2",
+        "de": "physician-head-of-service-hno-bei-80-100-reseau-hospitalier-neuchatelois-rhne-neuchatel-2",
+        "fr": "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+      },
+      "company": "Réseau hospitalier neuchâtelois (RHNE)",
+      "companyKey": "rhne-reseau-hospitalier-neuchatelois",
+      "companyDomain": "rhne.ch",
+      "title": "Médecin chef·fe de service ORL à 80-100%",
+      "titleByLocale": {
+        "it": "Responsabile del servizio fisico ENT a 80-100%",
+        "en": "Physician Head of Service ENT at 80-100%",
+        "de": "Physician Head of Service HNO bei 80-100%",
+        "fr": "Médecin chef·fe de service ORL à 80-100%"
+      },
+      "description": "Le Service d'oto-rhino-laryngologie (ORL) assure la prise en charge diagnostique et thérapeutique des patient·e·s adultes et enfants présentant des pathologies ORL, en ambulatoire (6'000 passages sur les 2 sites) et en hospitalisation (plus de 600 séjours adultes et environ 200 pédiatriques par an). Le service travaille en étroite collaboration avec les différentes spécialités médicales et chirurgicales afin d'offrir une prise en charge multidisciplinaire de haut niveau et centrée sur les patient·e·s. Il offre un environnement stimulant permettant de développer des compétences cliniques et chirurgicales, de participer activement à la formation des médecins et de contribuer au pilotage stratégique du service.\n\nMédecin chef·fe de service ORL à 80-100%\n\nVos missions\n\n• Superviser et développer le service d'ORL en assurant une prise en charge optimale des patient·e·s\n\n• Assurer les consultations spécialisées en oto-rhino-laryngologie\n\n• Assurer la prise en charge des patient·e·s ambulatoires et hospitalisé·e·s, en collaboration avec l'équipe médico-soignante\n\n• Participer à l'activité chirurgicale et à la prise en charge des patient·e·s au bloc opératoire\n\n• Garantir l'organisation et la coordination des parcours de soins en collaboration avec les équipes multidisciplinaires\n\n• Piloter l'activité médicale et médico-économique du service, en veillant à la qualité et à la performance des prestations\n\n• Encadrer, accompagner et fédérer l'équipe médicale autour d'objectifs communs\n\n• Participer à la continuité des soins et au service de garde/piquet ORL\n\n• Collaborer avec les différentes spécialités médicales et chirurgicales dans le cadre des prises en charge multidisciplinaires\n\n• Participer et développer l’enseignement prégradué et postgradué\n\n• Participe et/ou développer à la recherche clinique\n\n• Contribuer au développement stratégique du service, en lien avec le chef du département et la direction médicale\n\nVotre profil\n\n• Diplôme de médecin suisse ou titre étranger reconnu par la MEBEKO\n\n• Titre de spécialiste FMH en oto-rhino-laryngologie ou titre étranger équivalent reconnu par la MEBEKO\n\n• Expérience clinique et chirurgicale confirmée en ORL, idéalement en tant que médecin cadre avec une expérience de chef de clinique universitaire\n\n• Diplômes et titres inscrits au registre des professions médicales (MedReg)\n\n• Formation en management ou intérêt marqué à suivre une telle formation\n\n• Niveau de langue en français B2, attesté\n\nVos compétences\n\n• Engagement, disponibilité et sens des responsabilités\n\n• Leadership et capacité à fédérer une équipe\n\n• Flexibilité et bonnes capacités d'adaptation\n\n• Aptitudes pour l'enseignement et la transmission des connaissances\n\n• Sens de la communication et de la négociation, capacité à travailler en interdisciplinarité\n\n• Autonomie, capacité de décision et de mise en œuvre\n\n• Aptitude à travailler en équipe et en réseau\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, à Neuchâtel et site de La Chaux-de-Fonds\n\n• Entrée en fonction : de suite ou à convenir\n\n• Cadre et conditions de travail attractifs régis par la CCT des médecins cadres du Réseau hospitalier neuchâtelois\n\n• Renseignement : Prof Marc-Olivier Sauvain, médecin chef de département, +41 79 559 49 81\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 31 décembre 2026 en cliquant sur le lien suivant : Cliquez pour postuler\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
+      "descriptionByLocale": {
+        "it": "L'OTH-Rhino-Laryngology Service (ORL) è responsabile per la gestione diagnostica e terapeutica dei pazienti adulti e dei bambini con patologie ENT, negli ambulatori (6000 visite in entrambi i siti) e in ospedale (oltre 600 soggiorni per adulti e circa 200 pazienti pedonali all'anno). Il dipartimento lavora a stretto contatto con le varie specialità mediche e chirurgiche per fornire cure di alto livello, multi-disciplinari concentrati sul paziente. Offre un ambiente stimolante per lo sviluppo di competenze cliniche e chirurgiche, partecipando attivamente alla formazione dei medici e contribuendo alla gestione strategica del servizio.\n\nResponsabile del servizio fisico ENT a 80-100%\n\nLe vostre missioni\n\n• Supervisione e sviluppo del servizio ORL assicurando una cura ottimale del paziente\n\n• Fornire consultazioni di esperti in oto-rhino-laryngology\n\n• Cura dei pazienti ambulatoriali e ospedalizzati, in collaborazione con il team di assistenza medica\n\n• Partecipare all'attività chirurgica e alla gestione del paziente nella sala operatoria\n\n• Assicurare l'organizzazione e il coordinamento delle vie di cura in collaborazione con team multidisciplinari\n\n• Pilota l'attività medico-economica del servizio, garantendo la qualità e l'efficienza dei servizi\n\n• Quadro, supporto e unire il team medico intorno a obiettivi comuni\n\n• Continuità della cura e del servizio di assistenza/piquet\n\n• Collabora con le varie specialità mediche e chirurgiche nell'ambito della gestione multidisciplinare\n\n• Partecipazione e sviluppo dell'istruzione pre- e post-laurea\n\n• Partecipa e/o sviluppa nella ricerca clinica\n\n• Contribuire allo sviluppo strategico del servizio, in collaborazione con il Capo del Dipartimento e la Direzione Medica\n\nIl tuo profilo\n\n• Diploma medico svizzero o titolo straniero riconosciuto da MEBEKO\n\n• Titolo di specialista FMH in oto-rhino-laryngology o equivalente titolo straniero riconosciuto da MEBEKO\n\n• Esperienza clinica e chirurgica confermata in ENT, idealmente come medico si adatta con un'esperienza come capo della clinica universitaria\n\n• Diploma e titoli nel registro delle professioni mediche (MedReg)\n\n• Formazione manageriale o interesse per tale formazione\n\n• Livello linguistico in francese B2, certificato\n\nLe tue competenze\n\n• Impegno, disponibilità e responsabilità\n\n• Leadership e capacità di unire un team\n\n• Flessibilità e buona adattabilità\n\n• Competenze per l'insegnamento e il trasferimento di conoscenze\n\n• Significato della comunicazione e della negoziazione, capacità di lavorare in interdisciplinarità\n\n• Capacità di autonomia, decisionale e attuazione\n\n• Capacità di lavorare in team e reti\n\nUlteriori informazioni\n\n• Ubicazione: sito de Pourtalès, a Neuchâtel e sito de La Chaux-de-Fonds\n\n• Entrata in carica: dal 1° gennaio 2027 o da concordare\n\n• Quadro attraente e condizioni di lavoro regolate dal CLC dei medici esecutivi della rete ospedaliera Neuchâtel\n\n• Informazioni: Prof. Marc-Olivier Sauvain, Capo Dipartimento, +41 79 559 49 81\n\nLe domande complete (lettera di motivazione, Curriculum Vitae, diplomi, certificati di lavoro) possono essere inviate a noi fino al 31 dicembre 2026 cliccando sul seguente link:\n\nQualsiasi domanda relativa alla procedura di postulazione può essere indirizzata telefonicamente al Dipartimento Engaging al numero +41 32 713 30 13.\n\nLa rete ospedaliera Neuchâtel (RHNe) comprende i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Più di 2.600 collaboratori forniscono assistenza acuta, riabilitazione e assistenza palliativa per la popolazione di Neuchâtel.",
+        "en": "The OTH-Rhino-Laryngology Service (ORL) is responsible for the diagnostic and therapeutic management of adult patients and children with ENT pathologies, in outpatients (6000 visits at both sites) and in hospital (more than 600 adult stays and about 200 paediatric patients per year). The department works closely with the various medical and surgical specialties to provide high-level, multi-disciplinary patient-centred care. It offers a stimulating environment for developing clinical and surgical skills, participating actively in the training of physicians and contributing to the strategic management of the service.\n\nPhysician Head of Service ENT at 80-100%\n\nYour missions\n\n• Supervising and developing the ORL service by ensuring optimal patient care\n\n• Provide expert consultations in oto-rhino-laryngology\n\n• Care for outpatients and hospitalized patients, in collaboration with the medical-care team\n\n• Participate in surgical activity and patient management in the operating room\n\n• Ensure the organization and coordination of care pathways in collaboration with multidisciplinary teams\n\n• Pilot the medical and medico-economic activity of the service, ensuring the quality and performance of the services\n\n• Framework, support and unite the medical team around common goals\n\n• Continuity of care and the care/piquet service\n\n• Collaborate with the various medical and surgical specialties as part of multidisciplinary management\n\n• Participation and development of pre- and post-graduate education\n\n• Participates and/or develops in clinical research\n\n• Contribute to the strategic development of the service, in conjunction with the Head of the Department and the Medical Directorate\n\nYour profile\n\n• Swiss doctor diploma or foreign title recognized by MEBEKO\n\n• Title of FMH specialist in oto-rhino-laryngology or equivalent foreign title recognized by MEBEKO\n\n• Confirmed clinical and surgical experience in ENT, ideally as a physician fits with an experience as head of university clinic\n\n• Diplomas and titles on the Register of Medical Professions (MedReg)\n\n• Management training or interest in such training\n\n• Language level in French B2, certified\n\nYour skills\n\n• Commitment, availability and accountability\n\n• Leadership and ability to unite a team\n\n• Flexibility and good adaptability\n\n• Skills for teaching and knowledge transfer\n\n• Meaning of communication and negotiation, ability to work in interdisciplinarity\n\n• Autonomy, decision-making and implementation capacity\n\n• Ability to work in teams and networks\n\nFurther information\n\n• Location : site de Pourtalès, in Neuchâtel and site de La Chaux-de-Fonds\n\n• Entry into office: from 1 January 2027 or to be agreed\n\n• Attractive framework and working conditions governed by the CLC of the executive doctors of the Neuchâtel hospital network\n\n• Information: Prof. Marc-Olivier Sauvain, Head of Department, +41 79 559 49 81\n\nFull applications (motivation letter, Curriculum Vitae, diplomas, work certificates) can be sent to us until 31 December 2026 by clicking on the following link: Click to apply\n\nAny questions concerning the postulation procedure can be addressed by telephone to the Engaging Department at +41 32 713 30 13.\n\nThe Neuchâtel hospital network (RHNe) includes the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle and La Chrysalide. More than 2,600 collaborators provide acute care, rehabilitation and palliative care for the Neuchâtel population.",
+        "de": "Der OTH-Rhino-Laryngology Service (ORL) ist verantwortlich für das diagnostische und therapeutische Management von erwachsenen Patienten und Kindern mit HNO-Pathologien, bei ambulanten Patienten (6000 Besuche an beiden Standorten) und im Krankenhaus (mehr als 600 Erwachsenenaufenthalte und etwa 200 pädiatrische Patienten pro Jahr). Die Abteilung arbeitet eng mit den verschiedenen medizinischen und chirurgischen Fachgebieten zusammen, um eine hochrangige, multidisziplinäre patientenzentrierte Versorgung zu bieten. Es bietet ein anregendes Umfeld für die Entwicklung klinischer und chirurgischer Fähigkeiten, die aktive Teilnahme an der Ausbildung von Ärzten und einen Beitrag zum strategischen Management des Dienstes.\n\nPhysician Head of Service HNO bei 80-100%\n\nIhre Missionen\n\n• Überwachung und Entwicklung des ORL-Service durch Gewährleistung einer optimalen Patientenversorgung\n\n• Bereitstellung von Expertenberatungen in der Oto-Rhino-Laryngologie\n\n• Betreuung ambulanter und hospitalisierter Patienten in Zusammenarbeit mit dem medizinischen Versorgungsteam\n\n• Teilnahme an chirurgischen Aktivitäten und Patientenmanagement im Operationssaal\n\n• Gewährleistung der Organisation und Koordination von Pflegewegen in Zusammenarbeit mit multidisziplinären Teams\n\n• Pilot der medizinischen und medizinisch-wirtschaftlichen Tätigkeit des Dienstes, um die Qualität und Leistung der Dienste zu gewährleisten\n\n• Framework, Unterstützung und Vereinigung des medizinischen Teams um gemeinsame Ziele\n\n• Kontinuität der Pflege und des Pflege-/Pikettdienstes\n\n• Zusammenarbeit mit den verschiedenen medizinischen und chirurgischen Spezialgebieten als Teil des multidisziplinären Managements\n\n• Beteiligung und Entwicklung von Pre- und Postgraduiertenausbildung\n\n• Beteiligt sich und / oder entwickelt sich in der klinischen Forschung\n\n• Beitrag zur strategischen Entwicklung des Dienstes in Zusammenarbeit mit dem Abteilungsleiter und der Medizinischen Direktion\n\nDein Profil\n\n• Schweizer Arztdiplom oder ausländischer Titel anerkannt von MEBEKO\n\n• Titel FMH-Spezialist für Oto-Rhino-Laryngologie oder gleichwertige ausländische Titel von MEBEKO anerkannt\n\n• Bestätigte klinische und chirurgische Erfahrung in HNO, idealerweise als Arzt passt mit einer Erfahrung als Leiter der Universitätsklinik\n\n• Diplome und Titel im Register für medizinische Berufe (MedReg)\n\n• Managementschulung oder Interesse an einer solchen Ausbildung\n\n• Sprachniveau in Französisch B2, zertifiziert\n\nIhre Fähigkeiten\n\n• Verpflichtung, Verfügbarkeit und Rechenschaftspflicht\n\n• Führung und Fähigkeit, ein Team zu vereinen\n\n• Flexibilität und gute Anpassungsfähigkeit\n\n• Kompetenzen in Lehre und Wissenstransfer\n\n• Bedeutung von Kommunikation und Verhandlung, Fähigkeit, in Interdisziplinarität zu arbeiten\n\n• Autonomie, Entscheidungs- und Umsetzungsfähigkeit\n\n• Fähigkeit, in Teams und Netzwerken zu arbeiten\n\nWeitere Informationen\n\n• Standort : site de Pourtalès, Neuenburg und site de La Chaux-de-Fonds\n\n• Amtsantritt: ab 1. Januar 2027 oder noch zu vereinbaren\n\n• Attraktive Rahmenbedingungen und Arbeitsbedingungen, die vom CLC der leitenden Ärzte des Krankenhausnetzwerks Neuenburg geregelt werden\n\n• Informationen: Prof. Marc-Olivier Sauvain, Abteilungsleiter, +41 79 559 49 81\n\nVollständige Bewerbungen (Motivationsschreiben, Lebenslauf, Diplome, Arbeitszertifikate) können Sie uns bis zum 31. Dezember 2026 unter folgendem Link zusenden: Klicken Sie zur Bewerbung\n\nAlle Fragen zum Postulationsverfahren können telefonisch an die Engaging-Abteilung unter +41 32 713 30 13 gerichtet werden.\n\nDas Krankenhausnetz Neuenburg (RHNe) umfasst die Standorte Pourtalès (Neuenburg), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeiter sorgen für die akute Versorgung, Rehabilitation und Palliativversorgung der Neuenburger Bevölkerung.",
+        "fr": "Le Service d'oto-rhino-laryngologie (ORL) assure la prise en charge diagnostique et thérapeutique des patient·e·s adultes et enfants présentant des pathologies ORL, en ambulatoire (6'000 passages sur les 2 sites) et en hospitalisation (plus de 600 séjours adultes et environ 200 pédiatriques par an). Le service travaille en étroite collaboration avec les différentes spécialités médicales et chirurgicales afin d'offrir une prise en charge multidisciplinaire de haut niveau et centrée sur les patient·e·s. Il offre un environnement stimulant permettant de développer des compétences cliniques et chirurgicales, de participer activement à la formation des médecins et de contribuer au pilotage stratégique du service.\n\nMédecin chef·fe de service ORL à 80-100%\n\nVos missions\n\n• Superviser et développer le service d'ORL en assurant une prise en charge optimale des patient·e·s\n\n• Assurer les consultations spécialisées en oto-rhino-laryngologie\n\n• Assurer la prise en charge des patient·e·s ambulatoires et hospitalisé·e·s, en collaboration avec l'équipe médico-soignante\n\n• Participer à l'activité chirurgicale et à la prise en charge des patient·e·s au bloc opératoire\n\n• Garantir l'organisation et la coordination des parcours de soins en collaboration avec les équipes multidisciplinaires\n\n• Piloter l'activité médicale et médico-économique du service, en veillant à la qualité et à la performance des prestations\n\n• Encadrer, accompagner et fédérer l'équipe médicale autour d'objectifs communs\n\n• Participer à la continuité des soins et au service de garde/piquet ORL\n\n• Collaborer avec les différentes spécialités médicales et chirurgicales dans le cadre des prises en charge multidisciplinaires\n\n• Participer et développer l’enseignement prégradué et postgradué\n\n• Participe et/ou développer à la recherche clinique\n\n• Contribuer au développement stratégique du service, en lien avec le chef du département et la direction médicale\n\nVotre profil\n\n• Diplôme de médecin suisse ou titre étranger reconnu par la MEBEKO\n\n• Titre de spécialiste FMH en oto-rhino-laryngologie ou titre étranger équivalent reconnu par la MEBEKO\n\n• Expérience clinique et chirurgicale confirmée en ORL, idéalement en tant que médecin cadre avec une expérience de chef de clinique universitaire\n\n• Diplômes et titres inscrits au registre des professions médicales (MedReg)\n\n• Formation en management ou intérêt marqué à suivre une telle formation\n\n• Niveau de langue en français B2, attesté\n\nVos compétences\n\n• Engagement, disponibilité et sens des responsabilités\n\n• Leadership et capacité à fédérer une équipe\n\n• Flexibilité et bonnes capacités d'adaptation\n\n• Aptitudes pour l'enseignement et la transmission des connaissances\n\n• Sens de la communication et de la négociation, capacité à travailler en interdisciplinarité\n\n• Autonomie, capacité de décision et de mise en œuvre\n\n• Aptitude à travailler en équipe et en réseau\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, à Neuchâtel et site de La Chaux-de-Fonds\n\n• Entrée en fonction : de suite ou à convenir\n\n• Cadre et conditions de travail attractifs régis par la CCT des médecins cadres du Réseau hospitalier neuchâtelois\n\n• Renseignement : Prof Marc-Olivier Sauvain, médecin chef de département, +41 79 559 49 81\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 31 décembre 2026 en cliquant sur le lien suivant : Cliquez pour postuler\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
+      },
+      "location": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=9b1364ab-783f-4faf-887b-43446f55cffa&cat=all",
+      "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:25:29.312Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-19",
+      "postedDate": "2026-11-19",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.jobup.ch/fr/application/create/9b1364ab-783f-4faf-887b-43446f55cffa?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "externalId": "9",
+      "previousSlugs": [
+        "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2",
+        "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2",
+          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ],
+        "en": [
+          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2",
+          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ],
+        "de": [
+          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2",
+          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel"
+        ],
+        "fr": [
+          "medecin-chef-fe-de-service-orl-a-80-100-rhne-reseau-hospitalier-neuchatelois-neuchatel-2"
+        ]
+      },
+      "firstSeenAt": "2026-11-19T09:28:21.150Z",
+      "salaryMin": 115000,
+      "salaryMax": 163000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 115000,
+          "maxValue": 163000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Neuchâtel",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-17T22:25:29.312Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rhne-reseau-hospitalier-neuchatelois-279f76aa1758",
+      "slug": "collaboratore-trice-medico-amministrativo-a-al-70-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+      "slugByLocale": {
+        "it": "collaboratore-trice-medico-amministrativo-a-al-70-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "en": "medical-administrative-assistant-70-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "de": "medizinisch-administrative-mitarbeiterin-mitarbeiter-70-reseau-hospitalier-neuchatelois-rhne-neuchatel",
+        "fr": "collaborateur-trice-medico-administratif-ve-a-70-rhne-reseau-hospitalier-neuchatelois"
+      },
+      "company": "Réseau hospitalier neuchâtelois (RHNE)",
+      "companyKey": "rhne-reseau-hospitalier-neuchatelois",
+      "companyDomain": "rhne.ch",
+      "title": "Collaborateur·trice médico-administratif·ve à 70%",
+      "titleByLocale": {
+        "it": "Collaboratore/trice medico-amministrativo/a al 70%",
+        "en": "Medical Administrative Assistant (70%)",
+        "de": "Medizinisch-administrative Mitarbeiterin/Mitarbeiter 70%",
+        "fr": "Collaborateur·trice médico-administratif·ve à 70%"
+      },
+      "description": "Rattaché au service médico-administratif, le secrétariat de la gestion des lits est composé de plusieurs collaborateur·trice·s médico-administratif·ve·s. L'équipe traite tout le volet administratif des consultations d'anesthésie, mais aussi la planification opératoire, planification des séjours hospitaliers et le contrôle des données liées à l'hospitalisation.\n\nCollaborateur·trice médico-administratif·ve à 70%\n\nVos missions\n\n• Accueil physique des patient·e·s\n\n• Assurer la permanence téléphonique et renseigner les différents partenaires internes et externes\n\n• Planification opératoire et planification des rendez vous d’anesthésiologie\n\n• Traitement des demandes d’admission et d’intervention internes et externes\n\n• Contrôle des données liées au séjour des patient·e·s\n\n• Diverses tâches administratives\n\nVotre profil\n\n• CFC d’employé·e de commerce ou formation jugée équivalente\n\n• Diplôme de secrétaire médical, un atout\n\n• Expérience dans une fonction similaire (de préférence en milieu médical)\n\n• Parfaite maîtrise de la langue française\n\n• Maîtrise des outils informatiques (MS Office)\n\n• Connaissance des applications institutionnelles (OPALE, Carefolio, Polypoint RAP/DIS, PFM programming), un atout\n\nVos compétences\n\n• Capacité à collaborer en faisant preuve d'esprit d'équipe, de solidarité et de respect\n\n• Sens de l'organisation confirmé\n\n• Capacité à travailler de manière autonome\n\n• Polyvalence et flexibilité\n\n• Sens de l'accueil et aisance relationnelle\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, à Neuchâtel et site de la Chaux-de-Fonds\n\n• Entrée en fonction : à convenir en contrat de durée maximale jusqu’au 30 novembre 2027\n\n• Renseignement : Madame Marlen Nicod-Mesny, +41 79 559 54 23\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 23 décembre 2026.\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise.",
+      "descriptionByLocale": {
+        "it": "Collegato al dipartimento medico-amministrativo, il segretariato per la gestione dei letti è composto da diversi collaboratori medico-amministrativi. Il team si occupa di tutti gli aspetti amministrativi delle consulenze anestesiche, nonché della pianificazione operativa, della pianificazione dei ricoveri ospedalieri e del controllo dei dati relativi al ricovero.\n\n70% assistente medico-amministrativo\n\nLe tue missioni\n\n- Accoglienza fisica dei pazienti\n- Garantire una hotline telefonica e informare i vari partner interni ed esterni\n- Pianificazione operativa e programmazione delle visite anestesiologiche\n- Elaborazione delle richieste di ammissione e intervento interne ed esterne\n- Controllo dei dati relativi alla degenza del paziente\n- Vari compiti amministrativi\n\nIl tuo profilo\n\n- CFC per la formazione dei dipendenti commerciali o equivalente\n- Diploma da segretario medico, una risorsa\n- Esperienza in un ruolo simile (preferibilmente in un contesto medico)\n- Padronanza perfetta della lingua francese\n- Competenza negli strumenti informatici (MS Office)\n- Conoscenza delle applicazioni istituzionali (OPALE, Carefolio, Polypoint RAP/DIS, programmazione PFM), una risorsa\n\nLe tue abilità\n\n- Capacità di collaborare con lavoro di squadra, solidarietà e rispetto\n- Capacità organizzative comprovate\n- Capacità di lavorare in modo indipendente\n- Versatilità e flessibilità\n- Senso di ospitalità e facilità nelle interazioni\n\nUlteriori informazioni\n\n- Luogo di lavoro: Sito di Pourtalès, a Neuchâtel e sito di Chaux-de-Fonds\n- Ingresso in carica: da concordare contratto di durata massima fino al 30 novembre 2027\n- Informazioni: Sig.ra Marlen Nicod-Mesny, +41 79 559 54 23\n\nLe candidature complete (lettera di accompagnamento, Curriculum Vitae, diplomi, certificati di lavoro) dovranno pervenire a noi entro il 23 dicembre 2026.\n\nEventuali domande relative alla procedura di candidatura possono essere indirizzate telefonicamente al dipartimento Engagement al numero +41 32 713 30 13.\n\nLa Rete ospedaliera di Neuchâtel (RHNe) riunisce i siti di Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle e La Chrysalide. Oltre 2.600 collaboratori prestano assistenza acuta, riabilitazione e cure palliative alla popolazione di Neuchâtel.",
+        "en": "Attached to the medical-administrative department, the bed management secretariat is made up of several medical-administrative collaborators. The team handles all administrative aspects of anesthesia consultations, as well as operational planning, hospital stay planning, and data control related to hospitalization.\n\n70% medical-administrative assistant\n\nYour missions\n\n- Physical reception of patients\n- Ensure telephone hotline and inform the various internal and external partners\n- Operative planning and scheduling of anesthesiology appointments\n- Processing of internal and external admission and intervention requests\n- Control of data related to patient stay\n- Various administrative tasks\n\nYour profile\n\n- CFC for commercial employee or equivalent training\n- Medical secretary diploma, an asset\n- Experience in a similar role (preferably in a medical setting)\n- Perfect command of the French language\n- Proficiency in computer tools (MS Office)\n- Knowledge of institutional applications (OPALE, Carefolio, Polypoint RAP/DIS, PFM programming), an asset\n\nYour skills\n\n- Ability to collaborate with teamwork, solidarity, and respect\n- Proven organizational skills\n- Ability to work independently\n- Versatility and flexibility\n- Sense of hospitality and ease of interactions\n\nAdditional information\n\n- Workplace: Pourtalès site in Neuchâtel and La Chaux-de-Fonds site\n- Entry into office: to be agreed on a maximum duration contract until November 30, 2027\n- Information: Mrs Marlen Nicod-Mesny, +41 79 559 54 23\n\nComplete applications (cover letter, Curriculum Vitae, diplomas, work certificates) must be sent to us until December 23, 2026.\n\nAny questions regarding the application procedure can be directed by telephone to the Engagement department on +41 32 713 30 13.\n\nThe Neuchâtel Hospital Network (RHNe) brings together the sites of Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle, and La Chrysalide. More than 2,600 employees provide acute care, rehabilitation, and palliative care for the population of Neuchâtel.",
+        "de": "An die medizinisch-administrative Abteilung angegliedert, setzt sich das Bettenmanagementsekretariat aus mehreren medizinisch-administrativen Mitarbeitern zusammen. Das Team kümmert sich um alle administrativen Aspekte der Anästhesiekonsultationen sowie um die operative Planung, die Planung des Krankenhausaufenthalts und die Datenkontrolle im Zusammenhang mit Krankenhausaufenthalten.\n\n70 % medizinisch-administrative Assistentin\n\nIhre Missionen\n\n- Körperliche Aufnahme der Patienten\n- Stellen Sie eine Telefon-Hotline sicher und informieren Sie die verschiedenen internen und externen Partner\n- Operative Planung und Terminvereinbarung für Anästhesiologietermine\n- Bearbeitung interner und externer Aufnahme- und Interventionsanfragen\n- Kontrolle der Daten zum Patientenaufenthalt\n- Diverse Verwaltungsaufgaben\n\nIhr Profil\n\n- CFC für gewerbliche oder gleichwertige Ausbildung\n- Diplom als medizinischer Sekretär, ein Vorteil\n- Erfahrung in einer ähnlichen Rolle (vorzugsweise im medizinischen Umfeld)\n- Perfekte Beherrschung der französischen Sprache\n- Kompetenz im Umgang mit Computerwerkzeugen (MS Office)\n- Kenntnisse über institutionelle Anwendungen (OPALE, Carefolio, Polypoint RAP/DIS, PFM-Programmierung), ein Vorteil\n\nDeine Fähigkeiten\n\n- Fähigkeit, mit Teamarbeit, Solidarität und Respekt zusammenzuarbeiten\n- Nachweisliche organisatorische Fähigkeiten\n- Fähigkeit, eigenständig zu arbeiten\n- Vielseitigkeit und Flexibilität\n- Gastfreundschaftsgefühl und einfache Interaktionen\n\nWeitere Informationen\n\n- Arbeitsplatz: Standort Pourtalès, in Neuchâtel und Standort Chaux-de-Fonds\n- Amtsantritt: Vereinbarung einer maximalen Vertragslaufzeit bis zum 30. November 2027\n- Informationen: Frau Marlen Nicod-Mesny, +41 79 559 54 23\n\nVollständige Bewerbungen (Anschreiben, Lebenslauf, Diplome, Arbeitszertifikate) müssen uns bis spätestens 23. Dezember 2026 zugesandt werden.\n\nBei Fragen zum Bewerbungsverfahren wenden Sie sich bitte telefonisch an die Abteilung Engagement unter +41 32 713 30 13.\n\nDas Neuchâtel Hospital Network (RHNe) vereint die Standorte Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle und La Chrysalide. Mehr als 2.600 Mitarbeitende kümmern sich um Akutversorgung, Rehabilitation und Palliativversorgung für die Bevölkerung von Neuenburg.",
+        "fr": "Rattaché au service médico-administratif, le secrétariat de la gestion des lits est composé de plusieurs collaborateur·trice·s médico-administratif·ve·s. L'équipe traite tout le volet administratif des consultations d'anesthésie, mais aussi la planification opératoire, planification des séjours hospitaliers et le contrôle des données liées à l'hospitalisation.\n\nCollaborateur·trice médico-administratif·ve à 70%\n\nVos missions\n\n• Accueil physique des patient·e·s\n\n• Assurer la permanence téléphonique et renseigner les différents partenaires internes et externes\n\n• Planification opératoire et planification des rendez vous d’anesthésiologie\n\n• Traitement des demandes d’admission et d’intervention internes et externes\n\n• Contrôle des données liées au séjour des patient·e·s\n\n• Diverses tâches administratives\n\nVotre profil\n\n• CFC d’employé·e de commerce ou formation jugée équivalente\n\n• Diplôme de secrétaire médical, un atout\n\n• Expérience dans une fonction similaire (de préférence en milieu médical)\n\n• Parfaite maîtrise de la langue française\n\n• Maîtrise des outils informatiques (MS Office)\n\n• Connaissance des applications institutionnelles (OPALE, Carefolio, Polypoint RAP/DIS, PFM programming), un atout\n\nVos compétences\n\n• Capacité à collaborer en faisant preuve d'esprit d'équipe, de solidarité et de respect\n\n• Sens de l'organisation confirmé\n\n• Capacité à travailler de manière autonome\n\n• Polyvalence et flexibilité\n\n• Sens de l'accueil et aisance relationnelle\n\nInformations complémentaires\n\n• Lieu de travail : site de Pourtalès, à Neuchâtel et site de la Chaux-de-Fonds\n\n• Entrée en fonction : à convenir en contrat de durée maximale jusqu’au 30 novembre 2027\n\n• Renseignement : Madame Marlen Nicod-Mesny, +41 79 559 54 23\n\nLes postulations complètes (lettre de motivation, Curriculum Vitae, diplômes, certificats de travail) sont à nous adresser jusqu’au 23 décembre 2026.\n\nToute question concernant la procédure de postulation peut être adressée par téléphone au service Engagement au +41 32 713 30 13.\n\nLe Réseau hospitalier neuchâtelois (RHNe) regroupe les sites de Pourtalès (Neuchâtel), La Chaux-de-Fonds, Val-de-Travers, Val-de-Ruz, Le Locle et La Chrysalide. Plus de 2'600 collaboratrices et collaborateurs assurent les soins aigus, la réadaptation et les soins palliatifs pour la population neuchâteloise."
+      },
+      "location": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.rhne.ch/espace-emploi/emploi/postuler/tous-les-postes?jobId=6b3ddcf6-cac3-47bf-9c57-da34739d35f1&cat=all",
+      "source": "RHNE Réseau hospitalier neuchâtelois Dedicated Parser (Liferay HTML listing)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T11:14:03.735Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-10",
+      "postedDate": "2026-12-10",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.jobup.ch/fr/application/create/6b3ddcf6-cac3-47bf-9c57-da34739d35f1?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "CFC di impiegato/a di commercio o formazione considerata equivalente",
+          "Diplomo di segretaria/o medica/o, un vantaggio",
+          "Esperienza in una funzione simile (preferibilmente in ambiente medico)",
+          "Perfetta padronanza della lingua francese",
+          "Padronanza degli strumenti informatici (MS Office)",
+          "Conoscenza delle applicazioni istituzionali (OPALE, Carefolio, Polypoint RAP/DIS, PFM programming), un vantaggio"
+        ],
+        "en": [
+          "Federal Vocational Qualification (CFC) in commerce or equivalent training",
+          "Medical secretary diploma, an asset",
+          "Experience in a similar position (preferably in a medical environment)",
+          "Perfect command of French",
+          "Mastery of IT tools (MS Office)",
+          "Knowledge of the institutional applications (OPALE, Carefolio, Polypoint RAP/DIS, PFM programming), an asset"
+        ],
+        "de": [
+          "EFZ Handelsmitarbeiter/in oder als gleichwertig angesehene Ausbildung",
+          "Diplom als medizinische Sekretärin/medizinischer Sekretär, ein Vorteil",
+          "Erfahrung in einer ähnlichen Funktion (vorzugsweise im medizinischen Bereich)",
+          "Perfekte Beherrschung der französischen Sprache",
+          "Sicherer Umgang mit den IT-Tools (MS Office)",
+          "Kenntnis der institutionellen Anwendungen (OPALE, Carefolio, Polypoint RAP/DIS, PFM programming), ein Vorteil"
+        ]
+      },
+      "externalId": "6",
+      "previousSlugs": [
+        "collaborateur-trice-medico-administratif-ve-a-70-rhne-reseau-hospitalier-neuchatelois"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-medico-administratif-ve-a-70-rhne-reseau-hospitalier-neuchatelois"
+        ],
+        "en": [
+          "collaborateur-trice-medico-administratif-ve-a-70-rhne-reseau-hospitalier-neuchatelois"
+        ],
+        "de": [
+          "collaborateur-trice-medico-administratif-ve-a-70-rhne-reseau-hospitalier-neuchatelois"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T09:58:41.278Z",
+      "salaryMin": 59100,
+      "salaryMax": 84000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 59100,
+          "maxValue": 84000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Neuchâtel",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-10T11:14:03.735Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T22:25:56.838Z"
     }
   ]
 }

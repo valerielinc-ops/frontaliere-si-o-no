@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fhgr",
-  "assembledAt": "2026-12-26T10:48:12.755Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T11:18:40.027Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "fhgr-b96495651fa4",
@@ -34,7 +34,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/749/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:47:57.714Z",
+      "crawledAt": "2026-12-24T11:18:29.888Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -85,23 +85,23 @@
       },
       "department": "Institut für Bauen im alpinen Raum (IBAR)",
       "contractDuration": "temporary",
-      "previousSlugs": [
-        "bauingenieur-in-fhgr-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "bauingenieur-in-fhgr-ch"
+        ],
         "it": [
           "bauingenieur-in-fhgr-ch"
         ],
         "en": [
           "bauingenieur-in-fhgr-ch"
         ],
-        "de": [
-          "bauingenieur-in-fhgr-ch"
-        ],
         "fr": [
           "bauingenieur-in-fhgr-ch"
         ]
       },
+      "previousSlugs": [
+        "bauingenieur-in-fhgr-ch"
+      ],
       "firstSeenAt": "2026-04-13T10:32:26.327Z",
       "salaryMin": 51500,
       "salaryMax": 83000,
@@ -130,7 +130,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T10:47:57.714Z",
+      "validThrough": "2027-01-23T11:18:29.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -164,7 +164,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/805/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:47:57.001Z",
+      "crawledAt": "2026-12-24T11:18:29.111Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -184,12 +184,10 @@
       "requirementsByLocale": {},
       "department": "Institut für Multimedia Production (IMP)",
       "contractDuration": "permanent",
-      "previousSlugs": [
-        "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch",
-        "wissenschaftliche-n-projektleiter-in-technik-e-medienpraxis-fachhochschule-graubunden-chur",
-        "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch"
+        ],
         "it": [
           "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch",
           "wissenschaftliche-n-projektleiter-in-technik-e-medienpraxis-fachhochschule-graubunden-chur"
@@ -198,14 +196,16 @@
           "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur",
           "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch"
         ],
-        "de": [
-          "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch"
-        ],
         "fr": [
           "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur",
           "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch"
         ]
       },
+      "previousSlugs": [
+        "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch",
+        "wissenschaftliche-n-projektleiter-in-technik-e-medienpraxis-fachhochschule-graubunden-chur",
+        "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur"
+      ],
       "firstSeenAt": "2026-11-03T09:52:12.722Z",
       "salaryMin": 51500,
       "salaryMax": 83000,
@@ -234,7 +234,100 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T10:47:57.001Z",
+      "validThrough": "2027-02-01T11:18:29.111Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "fhgr-d4a484d1bbcf",
+      "slug": "collaboratore-trice-scientifico-a-di-progetto-fachhochschule-graubunden-zurich",
+      "slugByLocale": {
+        "it": "collaboratore-trice-scientifico-a-di-progetto-fachhochschule-graubunden-zurich",
+        "en": "research-project-associate-fachhochschule-graubunden-zurich",
+        "de": "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
+        "fr": "collaborateur-trice-scientifique-de-projet-fachhochschule-graubunden-zurich"
+      },
+      "company": "Fachhochschule Graubünden",
+      "companyKey": "fhgr",
+      "companyDomain": "fhgr.ch",
+      "title": "Wissenschaftliche/-n Projektmitarbeiter/-in",
+      "titleByLocale": {
+        "it": "Collaboratore/trice scientifico/a di progetto",
+        "en": "Research Project Associate",
+        "de": "Wissenschaftliche/-n Projektmitarbeiter/-in",
+        "fr": "Collaborateur/-trice scientifique de projet"
+      },
+      "description": "Als Hochschule setzt die FH Graubünden auf dynamisches Denken und proaktives Handeln. Unsere über 2400 Studierenden in Aus- und Weiterbildung entwickeln wir zu verantwortungsvollen Persönlichkeiten. In unserer inter- und transdisziplinären Forschung fokussieren wir auf die Themen angewandte Zukunftstechnologien, Entwicklung im alpinen Raum und unternehmerisches Handeln. Als Arbeitgeberin fördern wir die Chancengleichheit und Vielfalt. Für unser Institut für Management und Weiterbildung (IMW) , welches berufsbegleitende Weiterbildungsprogramme für Führungskräfte des mittleren und oberen Kaders anbietet, suchen wir per sofort oder nach Vereinbarung eine/n | Sie unterstützen die Planung, Organisation und reibungslose Durchführung des Lehrbetriebs unserer Weiterbildungsstudiengänge . Ein Schwerpunkt Ihrer Tätigkeit liegt in der Gewinnung, Beratung und Begleitung von Studieninteressierten. Sie führen Erstgespräche, beraten kompetent zum Weiterbildungsangebot, pflegen Kontakte und Leads im CRM und begleiten Interessierte durch gezielte Kontaktpflege bis zur Zulassung durch die Studienleitung. Als zentrale Ansprechperson für Dozierende und Studierende koordinieren Sie vielfältige Anliegen rund um den Studienbetrieb. Sie erstellen Stundenpläne, koordinieren die Raumplanung, organisieren Veranstaltungen und unterstützen die Einschreibe- und Feedbackprozesse. Darüber hinaus unterstützen Sie die Studienleitung bei der Vermarktung des Weiterbildungsangebots, der Qualitätssicherung, der Finanz- und Budgetplanung sowie beim Personalmanagement. Sie haben den Freiraum, eigene Ideen einzubringen, bestehende Abläufe zu hinterfragen und Prozesse in der Studierendenakquise und im Studienbetrieb aktiv mitzugestalten und weiterzuentwickeln. | Ihr Profil\n• Abgeschlossenes Bachelorstudium in Betriebswirtschaft oder einer verwandten Fachrichtung\n• Erfahrung in der Kundenberatung, Akquise oder im Interessentenmanagement, idealerweise im Bildungs- oder Dienstleistungsumfeld\n• Organisations- und kommunikationsstarke Persönlichkeit mit hoher Dienstleistungsorientierung und sicherem Auftreten\n• Eigeninitiative und Freude daran, Prozesse zu hinterfragen und weiterzuentwickeln\n• Freude an der Zusammenarbeit mit Studierenden und Dozierenden\n• Sehr gute Anwenderkenntnisse in MS Office, Erfahrung mit CRM- und E-Learning-Systemen (z. B. Moodle) sowie ein sicherer Umgang mit Social Media\n• Gute Sprachkenntnisse in Wort und Schrift in Deutsch und Englisch | Wir begeistern Sie mit\n• einem modernen Arbeitsplatz beim Hauptbahnhof Zürich\n• unserem dynamischen Teamspirit und unserer offenen Hochschulkultur\n• jährlich drei Wochen Zeitguthaben für die persönliche Weiterbildung\n• unserer Unterstützung in der persönlichen Weiterentwicklung\n• modernen Anstellungsbedingungen und vielen Sport- und Kulturangeboten",
+      "descriptionByLocale": {
+        "it": "Come università, FH Graubünden si concentra sul pensiero dinamico e sull'azione proattiva. I nostri oltre 2400 studenti in istruzione e formazione si sviluppano in personalità responsabili. Nella nostra ricerca interdisciplinare e transdisciplinare, ci concentriamo sui temi delle tecnologie future applicate, dello sviluppo nella regione alpina e dell'attività imprenditoriale. Come datore di lavoro, promuoviamo pari opportunità e diversità. Per il nostro Institute for Management and Continuing Education (IMW), che offre programmi di formazione continua part-time per la gestione intermedia e superiore, stiamo cercando un Essi sostengono la pianificazione, l'organizzazione e l'implementazione regolare delle operazioni di insegnamento dei nostri programmi di formazione continua. Un focus della vostra attività è l'acquisizione, il consiglio e il supporto di futuri studenti. Conducono interviste iniziali, forniscono consigli competenti sull'ulteriore offerta di istruzione, mantengono contatti e conduce nel CRM e accompagnano le parti interessate attraverso la manutenzione di contatti mirati fino all'ammissione dalla gestione dello studio. Come persona di contatto centrale per docenti e studenti, si coordina una vasta gamma di preoccupazioni per le operazioni di studio. Creano orari, coordinano la pianificazione territoriale, organizzano eventi e supportano i processi di iscrizione e feedback. Inoltre, si sostiene la gestione dello studio nella commercializzazione dell'offerta di formazione ulteriore, garanzia di qualità, pianificazione finanziaria e di bilancio, nonché la gestione del personale. Hai la libertà di contribuire alle tue idee, di mettere in discussione i processi esistenti e di plasmare e sviluppare attivamente i processi nelle operazioni di acquisizione e studio degli studenti. # Il tuo profilo\n• Laurea completata in amministrazione aziendale o una disciplina relativa\n• Esperienza nella consulenza clienti, acquisizione o gestione delle prospettive, idealmente nell'ambiente educativo o di servizio\n• Personalità organizzativa e comunicativa con un alto orientamento di servizio e un aspetto sicuro\n• Proprio iniziativa e piacere nel mettere in discussione e nello sviluppare processi\n• Gioia di lavoro con studenti e docenti\n• Ottima conoscenza dell'utente in MS Office, esperienza con sistemi CRM e e-learning (ad esempio Moodle) e un uso sicuro dei social media\n• Buone competenze linguistiche in parola e scrittura in tedesco e inglese Essi:\n• un luogo di lavoro moderno presso la stazione centrale di Zurigo\n• Il nostro spirito di squadra dinamico e la nostra cultura universitaria aperta\n• tre settimane all'anno per la formazione personale\n• Il nostro sostegno allo sviluppo personale\n• condizioni di lavoro moderne e molte offerte sportive e culturali",
+        "en": "As a university, FH Graubünden focuses on dynamic thinking and proactive action. Our more than 2400 students in education and training develop into responsible personalities. In our interdisciplinary and transdisciplinary research, we focus on the topics of applied future technologies, development in the Alpine region and entrepreneurial activity. As an employer, we promote equal opportunities and diversity. For our Institute for Management and Continuing Education (IMW), which offers part-time continuing education programs for middle and upper management, we are looking for an They support the planning, organization and smooth implementation of the teaching operations of our continuing education programs. One focus of your activity is the acquisition, advice and support of prospective students. They conduct initial interviews, provide competent advice on the further education offer, maintain contacts and leads in the CRM and accompany interested parties through targeted contact maintenance until admission by the study management. As a central contact person for lecturers and students, you coordinate a wide range of concerns around study operations. They create timetables, coordinate spatial planning, organize events and support the enrollment and feedback processes. In addition, you support the study management in the marketing of the further education offer, quality assurance, financial and budget planning as well as personnel management. You have the freedom to contribute your own ideas, to question existing processes and to actively shape and develop processes in student acquisition and study operations. | Your profile\n• Completed bachelor's degree in business administration or a related discipline\n• Experience in customer consulting, acquisition or prospect management, ideally in the educational or service environment\n• Organizational and communication-strong personality with a high service orientation and a secure appearance\n• Own initiative and pleasure in questioning and developing processes\n• Joy of working with students and lecturers\n• Very good user knowledge in MS Office, experience with CRM and e-learning systems (e.g. Moodle) as well as a secure use of social media\n• Good language skills in word and writing in German and English | We inspire They shall:\n• a modern workplace at Zurich Central Station\n• Our dynamic team spirit and our open university culture\n• three weeks a year for personal training\n• Our support in personal development\n• modern employment conditions and many sports and cultural offers",
+        "de": "Als Hochschule setzt die FH Graubünden auf dynamisches Denken und proaktives Handeln. Unsere über 2400 Studierenden in Aus- und Weiterbildung entwickeln wir zu verantwortungsvollen Persönlichkeiten. In unserer inter- und transdisziplinären Forschung fokussieren wir auf die Themen angewandte Zukunftstechnologien, Entwicklung im alpinen Raum und unternehmerisches Handeln. Als Arbeitgeberin fördern wir die Chancengleichheit und Vielfalt. Für unser Institut für Management und Weiterbildung (IMW) , welches berufsbegleitende Weiterbildungsprogramme für Führungskräfte des mittleren und oberen Kaders anbietet, suchen wir per sofort oder nach Vereinbarung eine/n | Sie unterstützen die Planung, Organisation und reibungslose Durchführung des Lehrbetriebs unserer Weiterbildungsstudiengänge . Ein Schwerpunkt Ihrer Tätigkeit liegt in der Gewinnung, Beratung und Begleitung von Studieninteressierten. Sie führen Erstgespräche, beraten kompetent zum Weiterbildungsangebot, pflegen Kontakte und Leads im CRM und begleiten Interessierte durch gezielte Kontaktpflege bis zur Zulassung durch die Studienleitung. Als zentrale Ansprechperson für Dozierende und Studierende koordinieren Sie vielfältige Anliegen rund um den Studienbetrieb. Sie erstellen Stundenpläne, koordinieren die Raumplanung, organisieren Veranstaltungen und unterstützen die Einschreibe- und Feedbackprozesse. Darüber hinaus unterstützen Sie die Studienleitung bei der Vermarktung des Weiterbildungsangebots, der Qualitätssicherung, der Finanz- und Budgetplanung sowie beim Personalmanagement. Sie haben den Freiraum, eigene Ideen einzubringen, bestehende Abläufe zu hinterfragen und Prozesse in der Studierendenakquise und im Studienbetrieb aktiv mitzugestalten und weiterzuentwickeln. | Ihr Profil\n• Abgeschlossenes Bachelorstudium in Betriebswirtschaft oder einer verwandten Fachrichtung\n• Erfahrung in der Kundenberatung, Akquise oder im Interessentenmanagement, idealerweise im Bildungs- oder Dienstleistungsumfeld\n• Organisations- und kommunikationsstarke Persönlichkeit mit hoher Dienstleistungsorientierung und sicherem Auftreten\n• Eigeninitiative und Freude daran, Prozesse zu hinterfragen und weiterzuentwickeln\n• Freude an der Zusammenarbeit mit Studierenden und Dozierenden\n• Sehr gute Anwenderkenntnisse in MS Office, Erfahrung mit CRM- und E-Learning-Systemen (z. B. Moodle) sowie ein sicherer Umgang mit Social Media\n• Gute Sprachkenntnisse in Wort und Schrift in Deutsch und Englisch | Wir begeistern Sie mit\n• einem modernen Arbeitsplatz beim Hauptbahnhof Zürich\n• unserem dynamischen Teamspirit und unserer offenen Hochschulkultur\n• jährlich drei Wochen Zeitguthaben für die persönliche Weiterbildung\n• unserer Unterstützung in der persönlichen Weiterentwicklung\n• modernen Anstellungsbedingungen und vielen Sport- und Kulturangeboten",
+        "fr": "En tant qu'université, FH Graubünden se concentre sur la pensée dynamique et l'action proactive. Nos plus de 2400 étudiants en éducation et formation deviennent des personnalités responsables. Dans notre recherche interdisciplinaire et transdisciplinaire, nous nous concentrons sur les thèmes des technologies appliquées à l'avenir, du développement dans la région alpine et de l'activité entrepreneuriale. En tant qu'employeur, nous favorisons l'égalité des chances et la diversité. Pour notre Institut de gestion et de formation continue (IMW), qui offre des programmes de formation continue à temps partiel pour les cadres moyens et supérieurs, nous cherchons à obtenir un programme de soutien pour la planification, l'organisation et la mise en oeuvre harmonieuse des activités d'enseignement de nos programmes de formation continue. Votre activité est axée sur l'acquisition, les conseils et le soutien des étudiants éventuels. Ils mènent des entretiens initiaux, fournissent des conseils compétents sur l'offre de formation continue, maintiennent des contacts et dirigent dans le CRM et accompagnent les parties intéressées par un entretien ciblé des contacts jusqu'à leur admission par la direction de l'étude. En tant que personne-ressource centrale pour les conférenciers et les étudiants, vous coordonnez un large éventail de préoccupations autour des opérations d'études. Ils créent des calendriers, coordonnent l'aménagement du territoire, organisent des événements et soutiennent les processus d'inscription et de rétroaction. En outre, vous soutenez la gestion des études dans la commercialisation de l'offre de formation continue, l'assurance qualité, la planification financière et budgétaire ainsi que la gestion du personnel. Vous avez la liberté de contribuer à vos propres idées, de remettre en question les processus existants et de façonner et développer activement les processus d'acquisition et d'étude des étudiants. - Oui. Votre profil\n• Baccalauréat en administration des affaires ou discipline connexe\n• Expérience en conseil à la clientèle, acquisition ou gestion de perspectives, idéalement dans l'environnement éducatif ou de service\n• Personnalité organisationnelle et de communication forte avec une orientation de service élevée et une apparence sûre\n• Initiative personnelle et plaisir à interroger et à développer des processus\n• Joy de travailler avec des étudiants et des conférenciers\n• Très bonne connaissance utilisateur dans MS Office, expérience avec CRM et systèmes d'apprentissage électronique (par exemple Moodle) ainsi qu'une utilisation sûre des médias sociaux\n• Bonnes compétences linguistiques en allemand et en anglais Ils:\n• un lieu de travail moderne à la gare centrale de Zurich\n• Notre esprit d'équipe dynamique et notre culture universitaire ouverte\n• trois semaines par an pour une formation personnelle\n• Notre soutien au développement personnel\n• des conditions d'emploi modernes et de nombreuses offres sportives et culturelles"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.fhgr.ch/Vacancies/831/Description/1",
+      "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T11:18:28.351Z",
+      "addressLocality": "Zürich",
+      "postalCode": "8001",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Formazione / Ricerca",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Formazione / Ricerca",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.fhgr.ch/Vacancies/831/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Institut für Management und Weiterbildung (IMW)",
+      "contractDuration": "permanent",
+      "previousSlugsByLocale": {
+        "de": [
+          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
+        ],
+        "it": [
+          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch-2",
+          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
+          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
+        ],
+        "en": [
+          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
+          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
+        ],
+        "fr": [
+          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
+          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
+        ]
+      },
+      "previousSlugs": [
+        "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch-2",
+        "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
+        "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
+      ],
+      "salaryMin": 65500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 65500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "ZH",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T11:18:28.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -268,7 +361,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/823/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:47:56.500Z",
+      "crawledAt": "2026-12-24T11:18:27.560Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -288,12 +381,10 @@
       "requirementsByLocale": {},
       "department": "Zentrum für Betriebswirtschaftslehre (ZBW)",
       "contractDuration": "permanent",
-      "previousSlugs": [
-        "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch",
-        "dozent-in-supply-chain-management-e-projektmanagement-fachhochschule-graubunden-chur",
-        "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch"
+        ],
         "it": [
           "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch",
           "dozent-in-supply-chain-management-e-projektmanagement-fachhochschule-graubunden-chur"
@@ -302,14 +393,16 @@
           "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur",
           "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch"
         ],
-        "de": [
-          "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch"
-        ],
         "fr": [
           "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur",
           "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch"
         ]
       },
+      "previousSlugs": [
+        "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch",
+        "dozent-in-supply-chain-management-e-projektmanagement-fachhochschule-graubunden-chur",
+        "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur"
+      ],
       "firstSeenAt": "2026-12-08T21:29:44.898Z",
       "salaryMin": 51500,
       "salaryMax": 83000,
@@ -338,7 +431,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T10:47:56.500Z",
+      "validThrough": "2027-03-09T11:18:27.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -372,7 +465,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/824/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:47:55.718Z",
+      "crawledAt": "2026-12-24T11:18:27.051Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -414,23 +507,23 @@
       },
       "department": "Administration",
       "contractDuration": "permanent",
-      "previousSlugs": [
-        "organisationsassistenten-in-weiterbildung-fhgr-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "organisationsassistenten-in-weiterbildung-fhgr-ch"
+        ],
         "it": [
           "organisationsassistenten-in-weiterbildung-fhgr-ch"
         ],
         "en": [
           "organisationsassistenten-in-weiterbildung-fhgr-ch"
         ],
-        "de": [
-          "organisationsassistenten-in-weiterbildung-fhgr-ch"
-        ],
         "fr": [
           "organisationsassistenten-in-weiterbildung-fhgr-ch"
         ]
       },
+      "previousSlugs": [
+        "organisationsassistenten-in-weiterbildung-fhgr-ch"
+      ],
       "firstSeenAt": "2026-12-15T10:06:03.159Z",
       "salaryMin": 58000,
       "salaryMax": 86500,
@@ -459,103 +552,8 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T10:47:55.718Z",
+      "validThrough": "2027-03-15T11:18:27.051Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "fhgr-d4a484d1bbcf",
-      "slug": "collaboratore-trice-scientifico-a-di-progetto-fachhochschule-graubunden-zurich",
-      "slugByLocale": {
-        "it": "collaboratore-trice-scientifico-a-di-progetto-fachhochschule-graubunden-zurich",
-        "en": "research-project-associate-fachhochschule-graubunden-zurich",
-        "de": "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
-        "fr": "collaborateur-trice-scientifique-de-projet-fachhochschule-graubunden-zurich"
-      },
-      "company": "Fachhochschule Graubünden",
-      "companyKey": "fhgr",
-      "companyDomain": "fhgr.ch",
-      "title": "Wissenschaftliche/-n Projektmitarbeiter/-in",
-      "titleByLocale": {
-        "it": "Collaboratore/trice scientifico/a di progetto",
-        "en": "Research Project Associate",
-        "de": "Wissenschaftliche/-n Projektmitarbeiter/-in",
-        "fr": "Collaborateur/-trice scientifique de projet"
-      },
-      "description": "Als Hochschule setzt die FH Graubünden auf dynamisches Denken und proaktives Handeln. Unsere über 2400 Studierenden in Aus- und Weiterbildung entwickeln wir zu verantwortungsvollen Persönlichkeiten. In unserer inter- und transdisziplinären Forschung fokussieren wir auf die Themen angewandte Zukunftstechnologien, Entwicklung im alpinen Raum und unternehmerisches Handeln. Als Arbeitgeberin fördern wir die Chancengleichheit und Vielfalt. Für unser Institut für Management und Weiterbildung (IMW) , welches berufsbegleitende Weiterbildungsprogramme für Führungskräfte des mittleren und oberen Kaders anbietet, suchen wir per sofort oder nach Vereinbarung eine/n | Sie unterstützen die Planung, Organisation und reibungslose Durchführung des Lehrbetriebs unserer Weiterbildungsstudiengänge . Ein Schwerpunkt Ihrer Tätigkeit liegt in der Gewinnung, Beratung und Begleitung von Studieninteressierten. Sie führen Erstgespräche, beraten kompetent zum Weiterbildungsangebot, pflegen Kontakte und Leads im CRM und begleiten Interessierte durch gezielte Kontaktpflege bis zur Zulassung durch die Studienleitung. Als zentrale Ansprechperson für Dozierende und Studierende koordinieren Sie vielfältige Anliegen rund um den Studienbetrieb. Sie erstellen Stundenpläne, koordinieren die Raumplanung, organisieren Veranstaltungen und unterstützen die Einschreibe- und Feedbackprozesse. Darüber hinaus unterstützen Sie die Studienleitung bei der Vermarktung des Weiterbildungsangebots, der Qualitätssicherung, der Finanz- und Budgetplanung sowie beim Personalmanagement. Sie haben den Freiraum, eigene Ideen einzubringen, bestehende Abläufe zu hinterfragen und Prozesse in der Studierendenakquise und im Studienbetrieb aktiv mitzugestalten und weiterzuentwickeln. | Ihr Profil\n• Abgeschlossenes Bachelorstudium in Betriebswirtschaft oder einer verwandten Fachrichtung\n• Erfahrung in der Kundenberatung, Akquise oder im Interessentenmanagement, idealerweise im Bildungs- oder Dienstleistungsumfeld\n• Organisations- und kommunikationsstarke Persönlichkeit mit hoher Dienstleistungsorientierung und sicherem Auftreten\n• Eigeninitiative und Freude daran, Prozesse zu hinterfragen und weiterzuentwickeln\n• Freude an der Zusammenarbeit mit Studierenden und Dozierenden\n• Sehr gute Anwenderkenntnisse in MS Office, Erfahrung mit CRM- und E-Learning-Systemen (z. B. Moodle) sowie ein sicherer Umgang mit Social Media\n• Gute Sprachkenntnisse in Wort und Schrift in Deutsch und Englisch | Wir begeistern Sie mit\n• einem modernen Arbeitsplatz beim Hauptbahnhof Zürich\n• unserem dynamischen Teamspirit und unserer offenen Hochschulkultur\n• jährlich drei Wochen Zeitguthaben für die persönliche Weiterbildung\n• unserer Unterstützung in der persönlichen Weiterentwicklung\n• modernen Anstellungsbedingungen und vielen Sport- und Kulturangeboten",
-      "descriptionByLocale": {
-        "it": "Come università, FH Graubünden si concentra sul pensiero dinamico e sull'azione proattiva. I nostri oltre 2400 studenti in istruzione e formazione si sviluppano in personalità responsabili. Nella nostra ricerca interdisciplinare e transdisciplinare, ci concentriamo sui temi delle tecnologie future applicate, dello sviluppo nella regione alpina e dell'attività imprenditoriale. Come datore di lavoro, promuoviamo pari opportunità e diversità. Per il nostro Institute for Management and Continuing Education (IMW), che offre programmi di formazione continua part-time per la gestione intermedia e superiore, stiamo cercando un Essi sostengono la pianificazione, l'organizzazione e l'implementazione regolare delle operazioni di insegnamento dei nostri programmi di formazione continua. Un focus della vostra attività è l'acquisizione, il consiglio e il supporto di futuri studenti. Conducono interviste iniziali, forniscono consigli competenti sull'ulteriore offerta di istruzione, mantengono contatti e conduce nel CRM e accompagnano le parti interessate attraverso la manutenzione di contatti mirati fino all'ammissione dalla gestione dello studio. Come persona di contatto centrale per docenti e studenti, si coordina una vasta gamma di preoccupazioni per le operazioni di studio. Creano orari, coordinano la pianificazione territoriale, organizzano eventi e supportano i processi di iscrizione e feedback. Inoltre, si sostiene la gestione dello studio nella commercializzazione dell'offerta di formazione ulteriore, garanzia di qualità, pianificazione finanziaria e di bilancio, nonché la gestione del personale. Hai la libertà di contribuire alle tue idee, di mettere in discussione i processi esistenti e di plasmare e sviluppare attivamente i processi nelle operazioni di acquisizione e studio degli studenti. # Il tuo profilo\n• Laurea completata in amministrazione aziendale o una disciplina relativa\n• Esperienza nella consulenza clienti, acquisizione o gestione delle prospettive, idealmente nell'ambiente educativo o di servizio\n• Personalità organizzativa e comunicativa con un alto orientamento di servizio e un aspetto sicuro\n• Proprio iniziativa e piacere nel mettere in discussione e nello sviluppare processi\n• Gioia di lavoro con studenti e docenti\n• Ottima conoscenza dell'utente in MS Office, esperienza con sistemi CRM e e-learning (ad esempio Moodle) e un uso sicuro dei social media\n• Buone competenze linguistiche in parola e scrittura in tedesco e inglese Essi:\n• un luogo di lavoro moderno presso la stazione centrale di Zurigo\n• Il nostro spirito di squadra dinamico e la nostra cultura universitaria aperta\n• tre settimane all'anno per la formazione personale\n• Il nostro sostegno allo sviluppo personale\n• condizioni di lavoro moderne e molte offerte sportive e culturali",
-        "en": "As a university, FH Graubünden focuses on dynamic thinking and proactive action. Our more than 2400 students in education and training develop into responsible personalities. In our interdisciplinary and transdisciplinary research, we focus on the topics of applied future technologies, development in the Alpine region and entrepreneurial activity. As an employer, we promote equal opportunities and diversity. For our Institute for Management and Continuing Education (IMW), which offers part-time continuing education programs for middle and upper management, we are looking for an They support the planning, organization and smooth implementation of the teaching operations of our continuing education programs. One focus of your activity is the acquisition, advice and support of prospective students. They conduct initial interviews, provide competent advice on the further education offer, maintain contacts and leads in the CRM and accompany interested parties through targeted contact maintenance until admission by the study management. As a central contact person for lecturers and students, you coordinate a wide range of concerns around study operations. They create timetables, coordinate spatial planning, organize events and support the enrollment and feedback processes. In addition, you support the study management in the marketing of the further education offer, quality assurance, financial and budget planning as well as personnel management. You have the freedom to contribute your own ideas, to question existing processes and to actively shape and develop processes in student acquisition and study operations. | Your profile\n• Completed bachelor's degree in business administration or a related discipline\n• Experience in customer consulting, acquisition or prospect management, ideally in the educational or service environment\n• Organizational and communication-strong personality with a high service orientation and a secure appearance\n• Own initiative and pleasure in questioning and developing processes\n• Joy of working with students and lecturers\n• Very good user knowledge in MS Office, experience with CRM and e-learning systems (e.g. Moodle) as well as a secure use of social media\n• Good language skills in word and writing in German and English | We inspire They shall:\n• a modern workplace at Zurich Central Station\n• Our dynamic team spirit and our open university culture\n• three weeks a year for personal training\n• Our support in personal development\n• modern employment conditions and many sports and cultural offers",
-        "de": "Als Hochschule setzt die FH Graubünden auf dynamisches Denken und proaktives Handeln. Unsere über 2400 Studierenden in Aus- und Weiterbildung entwickeln wir zu verantwortungsvollen Persönlichkeiten. In unserer inter- und transdisziplinären Forschung fokussieren wir auf die Themen angewandte Zukunftstechnologien, Entwicklung im alpinen Raum und unternehmerisches Handeln. Als Arbeitgeberin fördern wir die Chancengleichheit und Vielfalt. Für unser Institut für Management und Weiterbildung (IMW) , welches berufsbegleitende Weiterbildungsprogramme für Führungskräfte des mittleren und oberen Kaders anbietet, suchen wir per sofort oder nach Vereinbarung eine/n | Sie unterstützen die Planung, Organisation und reibungslose Durchführung des Lehrbetriebs unserer Weiterbildungsstudiengänge . Ein Schwerpunkt Ihrer Tätigkeit liegt in der Gewinnung, Beratung und Begleitung von Studieninteressierten. Sie führen Erstgespräche, beraten kompetent zum Weiterbildungsangebot, pflegen Kontakte und Leads im CRM und begleiten Interessierte durch gezielte Kontaktpflege bis zur Zulassung durch die Studienleitung. Als zentrale Ansprechperson für Dozierende und Studierende koordinieren Sie vielfältige Anliegen rund um den Studienbetrieb. Sie erstellen Stundenpläne, koordinieren die Raumplanung, organisieren Veranstaltungen und unterstützen die Einschreibe- und Feedbackprozesse. Darüber hinaus unterstützen Sie die Studienleitung bei der Vermarktung des Weiterbildungsangebots, der Qualitätssicherung, der Finanz- und Budgetplanung sowie beim Personalmanagement. Sie haben den Freiraum, eigene Ideen einzubringen, bestehende Abläufe zu hinterfragen und Prozesse in der Studierendenakquise und im Studienbetrieb aktiv mitzugestalten und weiterzuentwickeln. | Ihr Profil\n• Abgeschlossenes Bachelorstudium in Betriebswirtschaft oder einer verwandten Fachrichtung\n• Erfahrung in der Kundenberatung, Akquise oder im Interessentenmanagement, idealerweise im Bildungs- oder Dienstleistungsumfeld\n• Organisations- und kommunikationsstarke Persönlichkeit mit hoher Dienstleistungsorientierung und sicherem Auftreten\n• Eigeninitiative und Freude daran, Prozesse zu hinterfragen und weiterzuentwickeln\n• Freude an der Zusammenarbeit mit Studierenden und Dozierenden\n• Sehr gute Anwenderkenntnisse in MS Office, Erfahrung mit CRM- und E-Learning-Systemen (z. B. Moodle) sowie ein sicherer Umgang mit Social Media\n• Gute Sprachkenntnisse in Wort und Schrift in Deutsch und Englisch | Wir begeistern Sie mit\n• einem modernen Arbeitsplatz beim Hauptbahnhof Zürich\n• unserem dynamischen Teamspirit und unserer offenen Hochschulkultur\n• jährlich drei Wochen Zeitguthaben für die persönliche Weiterbildung\n• unserer Unterstützung in der persönlichen Weiterentwicklung\n• modernen Anstellungsbedingungen und vielen Sport- und Kulturangeboten",
-        "fr": "En tant qu'université, FH Graubünden se concentre sur la pensée dynamique et l'action proactive. Nos plus de 2400 étudiants en éducation et formation deviennent des personnalités responsables. Dans notre recherche interdisciplinaire et transdisciplinaire, nous nous concentrons sur les thèmes des technologies appliquées à l'avenir, du développement dans la région alpine et de l'activité entrepreneuriale. En tant qu'employeur, nous favorisons l'égalité des chances et la diversité. Pour notre Institut de gestion et de formation continue (IMW), qui offre des programmes de formation continue à temps partiel pour les cadres moyens et supérieurs, nous cherchons à obtenir un programme de soutien pour la planification, l'organisation et la mise en oeuvre harmonieuse des activités d'enseignement de nos programmes de formation continue. Votre activité est axée sur l'acquisition, les conseils et le soutien des étudiants éventuels. Ils mènent des entretiens initiaux, fournissent des conseils compétents sur l'offre de formation continue, maintiennent des contacts et dirigent dans le CRM et accompagnent les parties intéressées par un entretien ciblé des contacts jusqu'à leur admission par la direction de l'étude. En tant que personne-ressource centrale pour les conférenciers et les étudiants, vous coordonnez un large éventail de préoccupations autour des opérations d'études. Ils créent des calendriers, coordonnent l'aménagement du territoire, organisent des événements et soutiennent les processus d'inscription et de rétroaction. En outre, vous soutenez la gestion des études dans la commercialisation de l'offre de formation continue, l'assurance qualité, la planification financière et budgétaire ainsi que la gestion du personnel. Vous avez la liberté de contribuer à vos propres idées, de remettre en question les processus existants et de façonner et développer activement les processus d'acquisition et d'étude des étudiants. - Oui. Votre profil\n• Baccalauréat en administration des affaires ou discipline connexe\n• Expérience en conseil à la clientèle, acquisition ou gestion de perspectives, idéalement dans l'environnement éducatif ou de service\n• Personnalité organisationnelle et de communication forte avec une orientation de service élevée et une apparence sûre\n• Initiative personnelle et plaisir à interroger et à développer des processus\n• Joy de travailler avec des étudiants et des conférenciers\n• Très bonne connaissance utilisateur dans MS Office, expérience avec CRM et systèmes d'apprentissage électronique (par exemple Moodle) ainsi qu'une utilisation sûre des médias sociaux\n• Bonnes compétences linguistiques en allemand et en anglais Ils:\n• un lieu de travail moderne à la gare centrale de Zurich\n• Notre esprit d'équipe dynamique et notre culture universitaire ouverte\n• trois semaines par an pour une formation personnelle\n• Notre soutien au développement personnel\n• des conditions d'emploi modernes et de nombreuses offres sportives et culturelles"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.fhgr.ch/Vacancies/831/Description/1",
-      "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:34:50.794Z",
-      "addressLocality": "Zürich",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Formazione / Ricerca",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Formazione / Ricerca",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.fhgr.ch/Vacancies/831/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Institut für Management und Weiterbildung (IMW)",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch-2",
-        "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
-        "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch-2",
-          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
-          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
-        ],
-        "en": [
-          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
-          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
-        ],
-        "de": [
-          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
-        ],
-        "fr": [
-          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
-          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
-        ]
-      },
-      "salaryMin": 65500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 65500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "ZH",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T22:34:50.794Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T10:47:58.156Z"
     }
   ]
 }

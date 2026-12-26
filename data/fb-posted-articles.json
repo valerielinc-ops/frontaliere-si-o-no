@@ -2,6 +2,48 @@
   "schemaVersion": 1,
   "posted": [
     {
+      "id": "delitto-garlasco-chiara-omicidio-2026",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/delitto-garlasco-chiara-omicidio-2026/",
+      "ts": "2026-05-08T01:43:16.728Z",
+      "seed": true
+    },
+    {
+      "id": "hondius-frontalieri-ticino-2026",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/hondius-frontalieri-ticino-2026/",
+      "ts": "2026-05-08T01:51:38.279Z",
+      "seed": true
+    },
+    {
+      "id": "harrods-risarcimenti-vittime-al-fayed",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/harrods-risarcimenti-vittime-al-fayed/",
+      "ts": "2026-05-08T02:00:06.956Z",
+      "seed": true
+    },
+    {
+      "id": "trump-ue-accordo-commerciale-4-luglio",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/trump-ue-accordo-commerciale-4-luglio/",
+      "ts": "2026-05-08T02:08:48.258Z",
+      "seed": true
+    },
+    {
+      "id": "ginevra-manifestazione-frontalieri-2026",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/ginevra-manifestazione-frontalieri-2026/",
+      "ts": "2026-05-08T02:30:20.038Z",
+      "seed": true
+    },
+    {
+      "id": "josi-fischer-lettera-cuore",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/josi-fischer-lettera-cuore/",
+      "ts": "2026-05-08T02:47:45.316Z",
+      "seed": true
+    },
+    {
+      "id": "votazione-popolare-lamal-frontalieri",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/votazione-popolare-lamal-frontalieri/",
+      "ts": "2026-05-08T02:54:51.566Z",
+      "seed": true
+    },
+    {
       "id": "maxi-blitz-cocaina-atlantico-30-tonnellate",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/maxi-blitz-cocaina-atlantico-30-tonnellate/",
       "ts": "2026-05-08T03:01:02.382Z",
@@ -6970,125 +7012,6 @@
       "copyAngleIntent": "searchable",
       "copyHook": "Lavoro oltreconfine: leggi la fonte nel suo contesto.",
       "copyCta": "Leggi il contesto sul lavoro oltreconfine."
-    },
-    {
-      "id": "piombo-cannella-richiamo",
-      "url": "https://frontaliereticino.ch/articoli-svizzera/piombo-cannella-richiamo/",
-      "ts": "2026-12-26T01:21:34.305Z",
-      "fbPostId": "951226518080080_122134992477272498",
-      "copyMode": "codex",
-      "copySlot": "article",
-      "copyPromptVersion": "frontaliere-social-copy-v5",
-      "copyPackId": "0f53d68302a47461",
-      "copyTemplateId": "fb-art-contesto",
-      "copyAssignmentMode": "deterministic",
-      "copyAngleId": "contesto-chiaro",
-      "copyPillarId": "vita-oltreconfine",
-      "copyAngleIntent": "searchable",
-      "copyHook": "Lavoro oltreconfine: leggi la fonte nel suo contesto.",
-      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
-    },
-    {
-      "id": "carovita-stipendi-ticino-2027",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/carovita-stipendi-ticino-2027/",
-      "ts": "2026-12-26T07:26:20.433Z",
-      "fbPostId": "951226518080080_122135021745272498",
-      "copyMode": "codex",
-      "copySlot": "article",
-      "copyPromptVersion": "frontaliere-social-copy-v5",
-      "copyPackId": "0f53d68302a47461",
-      "copyTemplateId": "fb-art-domanda",
-      "copyAssignmentMode": "deterministic",
-      "copyAngleId": "domanda-comune",
-      "copyPillarId": "strumenti-utili",
-      "copyAngleIntent": "both",
-      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
-      "copyCta": "Approfondisci la guida alla mobilità."
-    },
-    {
-      "id": "vaud-senza-budget-2027",
-      "url": "https://frontaliereticino.ch/articoli-svizzera/vaud-senza-budget-2027/",
-      "ts": "2026-12-26T07:26:26.293Z",
-      "fbPostId": "951226518080080_122135021769272498",
-      "copyMode": "codex",
-      "copySlot": "article",
-      "copyPromptVersion": "frontaliere-social-copy-v5",
-      "copyPackId": "0f53d68302a47461",
-      "copyTemplateId": "fb-art-contesto",
-      "copyAssignmentMode": "deterministic",
-      "copyAngleId": "contesto-chiaro",
-      "copyPillarId": "vita-oltreconfine",
-      "copyAngleIntent": "searchable",
-      "copyHook": "Lavoro oltreconfine: leggi la fonte nel suo contesto.",
-      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
-    },
-    {
-      "id": "frontalieri-condizioni-lavoro",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/frontalieri-condizioni-lavoro/",
-      "ts": "2026-12-26T07:26:32.929Z",
-      "fbPostId": "951226518080080_122135021799272498",
-      "copyMode": "codex",
-      "copySlot": "article",
-      "copyPromptVersion": "frontaliere-social-copy-v5",
-      "copyPackId": "0f53d68302a47461",
-      "copyTemplateId": "fb-art-passo",
-      "copyAssignmentMode": "deterministic",
-      "copyAngleId": "passo-pratico",
-      "copyPillarId": "opportunita-concrete",
-      "copyAngleIntent": "both",
-      "copyHook": "Una guida sui redditi esteri si legge partendo dal riferimento che cita.",
-      "copyCta": "Consulta la fonte indicata nella guida."
-    },
-    {
-      "id": "valli-confine-lavoro-casa",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/valli-confine-lavoro-casa/",
-      "ts": "2026-12-26T07:26:38.713Z",
-      "fbPostId": "951226518080080_122135021829272498",
-      "copyMode": "codex",
-      "copySlot": "article",
-      "copyPromptVersion": "frontaliere-social-copy-v5",
-      "copyPackId": "0f53d68302a47461",
-      "copyTemplateId": "fb-art-domanda",
-      "copyAssignmentMode": "deterministic",
-      "copyAngleId": "domanda-comune",
-      "copyPillarId": "strumenti-utili",
-      "copyAngleIntent": "both",
-      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
-      "copyCta": "Approfondisci la guida alla mobilità."
-    },
-    {
-      "id": "parkride-posteggi-lugano",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/parkride-posteggi-lugano/",
-      "ts": "2026-12-26T15:01:24.708Z",
-      "fbPostId": "951226518080080_122135056935272498",
-      "copyMode": "codex",
-      "copySlot": "article",
-      "copyPromptVersion": "frontaliere-social-copy-v5",
-      "copyPackId": "0f53d68302a47461",
-      "copyTemplateId": "fb-art-domanda",
-      "copyAssignmentMode": "deterministic",
-      "copyAngleId": "domanda-comune",
-      "copyPillarId": "strumenti-utili",
-      "copyAngleIntent": "both",
-      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
-      "copyCta": "Approfondisci la guida alla mobilità."
-    },
-    {
-      "id": "notifica-lavoro-permesso-f",
-      "url": "https://frontaliereticino.ch/articoli-svizzera/notifica-lavoro-permesso-f/",
-      "ts": "2026-12-26T15:01:32.640Z",
-      "fbPostId": "951226518080080_122135056971272498",
-      "copyMode": "codex",
-      "copySlot": "article",
-      "copyPromptVersion": "frontaliere-social-copy-v5",
-      "copyPackId": "0f53d68302a47461",
-      "copyTemplateId": "fb-art-domanda",
-      "copyAssignmentMode": "deterministic",
-      "copyAngleId": "domanda-comune",
-      "copyPillarId": "strumenti-utili",
-      "copyAngleIntent": "both",
-      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
-      "copyCta": "Approfondisci la guida alla mobilità."
     }
   ]
 }

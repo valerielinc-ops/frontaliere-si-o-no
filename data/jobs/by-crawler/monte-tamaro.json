@@ -1,75 +1,8 @@
 {
   "crawlerKey": "monte-tamaro",
-  "assembledAt": "2026-12-26T10:32:38.217Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T10:38:37.051Z",
+  "runId": "179810281829968380",
   "jobs": [
-    {
-      "id": "monte-tamaro-994a13ee3c2ca783",
-      "slug": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera",
-      "slugByLocale": {
-        "it": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera",
-        "en": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera",
-        "de": "mitarbeiter-seilrutsche-rodelbahn-allrounder-monte-tamaro-rivera",
-        "fr": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
-      },
-      "company": "Monte Tamaro",
-      "companyKey": "monte-tamaro",
-      "companyDomain": "montetamaro.ch",
-      "title": "Adetto Tirolese/Slittovia, tuttofare",
-      "titleByLocale": {
-        "it": "Adetto Tirolese/Slittovia, tuttofare",
-        "en": "Tyrolean/toboggan run attendant, all-rounder",
-        "de": "Mitarbeiter Seilrutsche/Rodelbahn, Allrounder",
-        "fr": "Employé polyvalent pour la tyrolienne/la piste de luge, homme à tout faire"
-      },
-      "description": "Requisiti\n• Solarità ed esperienza nel contatto con la clientela\n\n• Italiano, tedesco e inglese\n\n• Capacità di lavorare in autonomia\n\n• Disponibilità nei weekend e giorni festivi\n\n• Maggiore età\nCosa offriamo\n• Ambiente di lavoro dinamico e famigliare, immerso nella natura\n\n• Periodo di impiego: settembre, ottobre e novembre\n\n• Varie agevolazioni\nGli interessati sono invitati a trasmettere la propria candidatura completa di curriculum vitae, fotografia, certificati di lavoro e referenze all'indirizzo:\nrisorseumane@montetamaro.ch",
-      "descriptionByLocale": {
-        "it": "Requisiti\n• Solarità ed esperienza nel contatto con la clientela\n\n• Italiano, tedesco e inglese\n\n• Capacità di lavorare in autonomia\n\n• Disponibilità nei weekend e giorni festivi\n\n• Maggiore età\nCosa offriamo\n• Ambiente di lavoro dinamico e famigliare, immerso nella natura\n\n• Periodo di impiego: settembre, ottobre e novembre\n\n• Varie agevolazioni\nGli interessati sono invitati a trasmettere la propria candidatura completa di curriculum vitae, fotografia, certificati di lavoro e referenze all'indirizzo:\nrisorseumane@montetamaro.ch",
-        "en": "Requirements\n• Solarity and experience in contact with customers\n\n• Italian, German and English\n\n• Ability to work independently\n\n• Availability on weekends and public holidays\n\n• Age\nWhat we offer\n• Dynamic and family working environment, immersed in nature\n\n• Period of employment: September, October and November\n\n• Various facilities\nInterested persons are invited to submit their full application of curriculum vitae, photography, work certificates and references to:\nresourcesumane@montetamaro.ch",
-        "de": "Anforderungen\n• Solarität und Erfahrung im Kontakt mit Kunden\n\n• Italienisch, Deutsch und Englisch\n\n• Fähigkeit, selbstständig zu arbeiten\n\n• Verfügbarkeit an Wochenenden und Feiertagen\n\n• Alter\nWas wir bieten\n• Dynamisches und familiäres Arbeitsumfeld, eingetaucht in die Natur\n\n• Beschäftigungszeit: September, Oktober und November\n\n• Verschiedene Einrichtungen\nInteressierte Personen werden aufgefordert, ihren vollständigen Antrag auf Lebenslauf, Fotografie, Arbeitszeugnisse und Referenzen einzureichen:\nresourcesumane@montetamaro.ch",
-        "fr": "Exigences\n• Solarité et expérience en contact avec les clients\n\n• Italien, allemand et anglais\n\n• Capacité de travailler indépendamment\n\n• Disponibilité le week-end et les jours fériés\n\n• Âge\nCe que nous offrons\n• Environnement de travail dynamique et familial, immergé dans la nature\n\n• Période d'emploi: septembre, octobre et novembre\n\n• Installations diverses\nLes personnes intéressées sont invitées à soumettre leur demande complète de curriculum vitae, de photographie, de certificats de travail et de références à:\nressourcesumane@montetamaro.ch"
-      },
-      "location": "Rivera",
-      "canton": "TI",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "country": "CH",
-      "url": "https://www.montetamaro.ch/it/jobs?jobid=a2c9b451c6298499#:~:text=Adetto%20Tirolese%2FSlittovia%2C%20tuttofare",
-      "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a2c9b451c6298499#:~:text=Adetto%20Tirolese%2FSlittovia%2C%20tuttofare",
-      "source": "monte-tamaro-dedicated-crawler",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-26T10:32:22.327Z",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T10:32:22.327Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T09:22:44.434Z",
-      "salaryMin": 49500,
-      "salaryMax": 74500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 74500,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "postalCode": "6802",
-      "addressLocality": "Rivera",
-      "streetAddress": "Rivera",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "monte-tamaro-5012ee0858cc2996",
       "slug": "tecnico-specializzato-impianti-a-fune-80-100-monte-tamaro-rivera",
@@ -105,11 +38,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a68d4d82ba37701b#:~:text=Tecnico%20Specializzato%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T10:32:22.326Z",
+      "crawledAt": "2026-12-24T10:38:28.322Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T10:32:22.326Z",
+      "validThrough": "2027-03-19T10:38:28.322Z",
       "firstSeenAt": "2026-12-19T09:22:44.433Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -168,11 +101,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=5e50c8aff07bb7b8#:~:text=Tecnico%20%E2%80%93%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T10:32:22.326Z",
+      "crawledAt": "2026-12-24T10:38:28.322Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T10:32:22.326Z",
+      "validThrough": "2027-03-19T10:38:28.322Z",
       "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -187,6 +120,75 @@
           "@type": "QuantitativeValue",
           "minValue": 56000,
           "maxValue": 82000,
+          "unitText": "YEAR"
+        }
+      },
+      "employmentType": "FULL_TIME",
+      "postalCode": "6802",
+      "addressLocality": "Rivera",
+      "streetAddress": "Rivera",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "monte-tamaro-994a13ee3c2ca783",
+      "slug": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera",
+      "slugByLocale": {
+        "it": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera",
+        "en": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera",
+        "de": "mitarbeiter-seilrutsche-rodelbahn-allrounder-monte-tamaro-rivera",
+        "fr": "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
+      },
+      "company": "Monte Tamaro",
+      "companyKey": "monte-tamaro",
+      "companyDomain": "montetamaro.ch",
+      "title": "Adetto Tirolese/Slittovia, tuttofare",
+      "titleByLocale": {
+        "it": "Adetto Tirolese/Slittovia, tuttofare",
+        "en": "Tyrolean/toboggan run attendant, all-rounder",
+        "de": "Mitarbeiter Seilrutsche/Rodelbahn, Allrounder",
+        "fr": "Employé polyvalent pour la tyrolienne/la piste de luge, homme à tout faire"
+      },
+      "description": "Requisiti\n• Solarità ed esperienza nel contatto con la clientela\n\n• Italiano, tedesco e inglese\n\n• Capacità di lavorare in autonomia\n\n• Disponibilità nei weekend e giorni festivi\n\n• Maggiore età\nCosa offriamo\n• Ambiente di lavoro dinamico e famigliare, immerso nella natura\n\n• Periodo di impiego: settembre, ottobre e novembre\n\n• Varie agevolazioni\nGli interessati sono invitati a trasmettere la propria candidatura completa di curriculum vitae, fotografia, certificati di lavoro e referenze all'indirizzo:\nrisorseumane@montetamaro.ch",
+      "descriptionByLocale": {
+        "it": "Requisiti\n• Solarità ed esperienza nel contatto con la clientela\n\n• Italiano, tedesco e inglese\n\n• Capacità di lavorare in autonomia\n\n• Disponibilità nei weekend e giorni festivi\n\n• Maggiore età\nCosa offriamo\n• Ambiente di lavoro dinamico e famigliare, immerso nella natura\n\n• Periodo di impiego: settembre, ottobre e novembre\n\n• Varie agevolazioni\nGli interessati sono invitati a trasmettere la propria candidatura completa di curriculum vitae, fotografia, certificati di lavoro e referenze all'indirizzo:\nrisorseumane@montetamaro.ch",
+        "en": "Requirements\n• Solarity and experience in contact with customers\n\n• Italian, German and English\n\n• Ability to work independently\n\n• Availability on weekends and public holidays\n\n• Age\nWhat we offer\n• Dynamic and family working environment, immersed in nature\n\n• Period of employment: September, October and November\n\n• Various facilities\nInterested persons are invited to submit their full application of curriculum vitae, photography, work certificates and references to:\nresourcesumane@montetamaro.ch",
+        "de": "Anforderungen\n• Solarität und Erfahrung im Kontakt mit Kunden\n\n• Italienisch, Deutsch und Englisch\n\n• Fähigkeit, selbstständig zu arbeiten\n\n• Verfügbarkeit an Wochenenden und Feiertagen\n\n• Alter\nWas wir bieten\n• Dynamisches und familiäres Arbeitsumfeld, eingetaucht in die Natur\n\n• Beschäftigungszeit: September, Oktober und November\n\n• Verschiedene Einrichtungen\nInteressierte Personen werden aufgefordert, ihren vollständigen Antrag auf Lebenslauf, Fotografie, Arbeitszeugnisse und Referenzen einzureichen:\nresourcesumane@montetamaro.ch",
+        "fr": "Exigences\n• Solarité et expérience en contact avec les clients\n\n• Italien, allemand et anglais\n\n• Capacité de travailler indépendamment\n\n• Disponibilité le week-end et les jours fériés\n\n• Âge\nCe que nous offrons\n• Environnement de travail dynamique et familial, immergé dans la nature\n\n• Période d'emploi: septembre, octobre et novembre\n\n• Installations diverses\nLes personnes intéressées sont invitées à soumettre leur demande complète de curriculum vitae, de photographie, de certificats de travail et de références à:\nressourcesumane@montetamaro.ch"
+      },
+      "location": "Rivera",
+      "canton": "TI",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "country": "CH",
+      "url": "https://www.montetamaro.ch/it/jobs?jobid=a2c9b451c6298499#:~:text=Adetto%20Tirolese%2FSlittovia%2C%20tuttofare",
+      "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a2c9b451c6298499#:~:text=Adetto%20Tirolese%2FSlittovia%2C%20tuttofare",
+      "source": "monte-tamaro-dedicated-crawler",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-24T10:38:28.322Z",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "validThrough": "2027-03-19T10:38:28.322Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "adetto-tirolese-slittovia-tuttofare-monte-tamaro-rivera"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T09:22:44.434Z",
+      "category": "hospitality",
+      "experienceLevel": "junior",
+      "salaryMin": 55000,
+      "salaryMax": 68500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },

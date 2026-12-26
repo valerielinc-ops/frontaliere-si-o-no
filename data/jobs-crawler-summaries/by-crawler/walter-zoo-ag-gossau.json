@@ -1,10 +1,10 @@
 {
   "key": "walter-zoo-ag-gossau",
   "label": "WALTER ZOO AG GOSSAU",
-  "generatedAt": "2026-12-26T10:49:46.410Z",
+  "generatedAt": "2026-12-24T22:40:15.721Z",
   "total": 3,
-  "discovered": 2,
-  "parsed": 1,
+  "discovered": 3,
+  "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "walter-zoo-ag-gossau",
@@ -12,7 +12,7 @@
       "https://www.walterzoo.ch/unser-zoo/"
     ],
     "phase": "detail",
-    "pages": 3,
+    "pages": 4,
     "httpStatuses": [
       {
         "status": 200,
@@ -25,6 +25,10 @@
       {
         "status": 200,
         "url": "https://link.ostendis.com/publication/praktikant-in-igelpflege/033lm0aswed5h7sdpy7jtkdwy6m513dlct5a2uyi3hkvbkiiiis4s00etzkqm3q6"
+      },
+      {
+        "status": 200,
+        "url": "https://link.ostendis.com/publication/praktikant-in-tierpflege/ifxcx5w7j27ktusu6yw8b7qjgwq4sj426s7hakpf1ecsofijiafrjlo6ylec7rth"
       }
     ],
     "listingTerminalStatus": 200,
@@ -36,11 +40,9 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 3,
-  "detailCandidates": 2,
+  "detailCandidates": 3,
   "detailGone": 0,
-  "detailRejected": 1,
-  "listedUnpublishedCount": 1,
-  "listedRetainedCount": 1,
+  "detailRejected": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
@@ -48,60 +50,15 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 16627,
-  "avgDurationMs": 16627,
+  "durationMs": 20346,
+  "avgDurationMs": 20346,
   "durationHistory": [
-    16627
+    20346
   ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
-    {
-      "id": "walter-zoo-ag-gossau-9db69a07eae6",
-      "slug": "responsabile-schimpansenrevier-walter-zoo-ag-gossau-sg",
-      "company": "WALTER ZOO AG GOSSAU",
-      "companyKey": "walter-zoo-ag-gossau",
-      "companyDomain": "link.ostendis.com",
-      "title": "Leiter:in Schimpansenrevier",
-      "location": "Gossau SG, SG",
-      "canton": "SG",
-      "url": "https://link.ostendis.com/publication/leiter-in-schimpansenrevier/zd53zb5ywa3vhcawb2ihslfwdgrdf5wm4br0y9y8ejxcnxml8o8502k2dcyxtyx7",
-      "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:49:32.176Z",
-      "addressLocality": "Gossau SG",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9200",
-      "streetAddress": "Neuchlen 200",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26",
-      "postedDate": "2026-11-26",
-      "postingDateSource": "reported",
-      "applyUrl": "https://link.ostendis.com/publication/leiter-in-schimpansenrevier/zd53zb5ywa3vhcawb2ihslfwdgrdf5wm4br0y9y8ejxcnxml8o8502k2dcyxtyx7",
-      "firstSeenAt": "2026-11-27T21:15:14.431Z",
-      "salaryMin": 77500,
-      "salaryMax": 115500,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T10:49:32.176Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
     {
       "id": "walter-zoo-ag-gossau-566ac5cfcdc0",
       "slug": "tirocinante-in-cura-degli-animali-walter-zoo-ag-gossau-gossau-sg-sg",
@@ -114,7 +71,7 @@
       "url": "https://link.ostendis.com/publication/praktikant-in-tierpflege/ifxcx5w7j27ktusu6yw8b7qjgwq4sj426s7hakpf1ecsofijiafrjlo6ylec7rth",
       "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:50:08.447Z",
+      "crawledAt": "2026-12-24T22:39:59.796Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -137,10 +94,8 @@
       "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:50:08.447Z",
+      "validThrough": "2027-01-23T22:39:59.796Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T10:49:32.183Z",
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -161,7 +116,7 @@
       "url": "https://link.ostendis.com/publication/praktikant-in-igelpflege/033lm0aswed5h7sdpy7jtkdwy6m513dlct5a2uyi3hkvbkiiiis4s00etzkqm3q6",
       "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:50:08.446Z",
+      "crawledAt": "2026-12-24T22:39:59.795Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -184,7 +139,52 @@
       "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:50:08.446Z",
+      "validThrough": "2027-02-25T22:39:59.795Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "walter-zoo-ag-gossau-9db69a07eae6",
+      "slug": "responsabile-schimpansenrevier-walter-zoo-ag-gossau-sg",
+      "company": "WALTER ZOO AG GOSSAU",
+      "companyKey": "walter-zoo-ag-gossau",
+      "companyDomain": "link.ostendis.com",
+      "title": "Leiter:in Schimpansenrevier",
+      "location": "Gossau SG, SG",
+      "canton": "SG",
+      "url": "https://link.ostendis.com/publication/leiter-in-schimpansenrevier/zd53zb5ywa3vhcawb2ihslfwdgrdf5wm4br0y9y8ejxcnxml8o8502k2dcyxtyx7",
+      "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T22:39:59.793Z",
+      "addressLocality": "Gossau SG",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9200",
+      "streetAddress": "Neuchlen 200",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-26",
+      "postedDate": "2026-11-26",
+      "postingDateSource": "reported",
+      "applyUrl": "https://link.ostendis.com/publication/leiter-in-schimpansenrevier/zd53zb5ywa3vhcawb2ihslfwdgrdf5wm4br0y9y8ejxcnxml8o8502k2dcyxtyx7",
+      "firstSeenAt": "2026-11-27T21:15:14.431Z",
+      "salaryMin": 77500,
+      "salaryMax": 115500,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-24T22:39:59.793Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -195,5 +195,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

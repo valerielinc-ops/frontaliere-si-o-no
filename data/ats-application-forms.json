@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T12:00:33.015Z",
+  "updatedAt": "2026-12-24T12:51:53.443Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -23823,7 +23823,7 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5044916101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5044916101",
-        "checkedAt": "2026-12-25T12:40:23.452Z",
+        "checkedAt": "2026-11-24T16:32:50.573Z",
         "stage": "Mobile Product Engineer",
         "fields": [
           {
@@ -23859,13 +23859,13 @@
           {
             "label": "Resume/CV",
             "type": "file",
-            "required": true,
+            "required": false,
             "kind": "question"
           },
           {
             "label": "Resume/CV",
             "type": "textarea",
-            "required": true,
+            "required": false,
             "kind": "question"
           },
           {
@@ -23881,46 +23881,9 @@
             "kind": "question"
           },
           {
-            "label": "Which platform(s) have you shipped production apps on?",
-            "type": "multiselect",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "iOS (Swift / SwiftUI)",
-              "Android (Kotlin / Jetpack Compose)",
-              "Rust",
-              "Other",
-              "None yet"
-            ]
-          },
-          {
-            "label": "If you selected Other, please specify.",
+            "label": "Do you have a work permit or eligibility to work in the office location you're applying for? If so, please specify your work permit or visa type.",
             "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Share a link to an app on the App Store or Google Play you've worked on, and briefly describe what you built.",
-            "type": "textarea",
             "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "This role is based in our Geneva office, and we can only consider applicants who are Swiss or EU/EFTA citizens or who already hold a valid Swiss work permit. Which of the following applies to you?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Swiss citizen or C permit",
-              "EU/EFTA citizen",
-              "Existing Swiss work permit (B, L or G)",
-              "None of these, I would need visa sponsorship"
-            ]
-          },
-          {
-            "label": "If you hold a visa or work permit, what type is it?",
-            "type": "text",
-            "required": false,
             "kind": "question"
           },
           {
@@ -23930,14 +23893,8 @@
             "kind": "question"
           },
           {
-            "label": "What are your compensation expectations? Please share your expected annual gross base salary in CHF and, if relevant, your expected total compensation including bonus and equity.",
+            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
             "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Tell us about your AI tooling set-up. Which tools do you use day to day (e.g. coding agents, IDE assistants, custom instructions or workflows), and how do you check the quality of what they produce? If you haven't used AI tools in your work",
-            "type": "textarea",
             "required": true,
             "kind": "question"
           },
@@ -23965,8 +23922,8 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4953832101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4953832101",
-        "checkedAt": "2026-12-25T12:40:23.628Z",
-        "stage": "DevOps Engineer - Platform",
+        "checkedAt": "2026-11-24T16:32:50.745Z",
+        "stage": "Senior DevOps Engineer - Platform",
         "fields": [
           {
             "label": "First Name",
@@ -24113,13 +24070,13 @@
     "recruitee:tether-92c979fccfc0:0c091f4ed89e": {
       "provider": "recruitee",
       "jobId": "tether-92c979fccfc0",
-      "jobSlug": "senior-devops-ingegnere-100-remote-worldwide-tether-operations-berne",
+      "jobSlug": "senior-devops-engineer-100-remote-worldwide-tether-ch",
       "jobUrl": "https://tether.recruitee.com/o/senior-devops-engineer-remote-worldwide/c/new",
       "snapshot": {
         "provider": "recruitee",
         "sourceUrl": "https://tether.recruitee.com/o/senior-devops-engineer-remote-worldwide/c/new",
         "jobUrl": "https://tether.recruitee.com/o/senior-devops-engineer-remote-worldwide/c/new",
-        "checkedAt": "2026-12-25T12:40:23.626Z",
+        "checkedAt": "2026-11-24T16:32:50.204Z",
         "stage": "",
         "fields": [
           {
@@ -24233,7 +24190,7 @@
         "provider": "recruitee",
         "sourceUrl": "https://tether.recruitee.com/o/head-of-ai-expansion-3/c/new",
         "jobUrl": "https://tether.recruitee.com/o/head-of-ai-expansion-3/c/new",
-        "checkedAt": "2026-12-25T12:40:23.755Z",
+        "checkedAt": "2026-11-24T16:32:50.515Z",
         "stage": "",
         "fields": [
           {
@@ -24329,7 +24286,7 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4897535101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4897535101",
-        "checkedAt": "2026-12-25T12:40:23.884Z",
+        "checkedAt": "2026-11-24T16:32:53.317Z",
         "stage": "Site Reliability Engineer - Observability",
         "fields": [
           {
@@ -24483,7 +24440,7 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4848439101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4848439101",
-        "checkedAt": "2026-12-25T12:40:23.807Z",
+        "checkedAt": "2026-11-24T16:32:53.308Z",
         "stage": "Site Reliability Engineer - Infrastructure Systems",
         "fields": [
           {
@@ -24637,8 +24594,8 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5044419101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5044419101",
-        "checkedAt": "2026-12-25T12:40:23.958Z",
-        "stage": "Product Engineer (Full-Stack)",
+        "checkedAt": "2026-11-24T16:32:53.406Z",
+        "stage": "Product Engineer",
         "fields": [
           {
             "label": "First Name",
@@ -24673,13 +24630,13 @@
           {
             "label": "Resume/CV",
             "type": "file",
-            "required": true,
+            "required": false,
             "kind": "question"
           },
           {
             "label": "Resume/CV",
             "type": "textarea",
-            "required": true,
+            "required": false,
             "kind": "question"
           },
           {
@@ -24695,7 +24652,7 @@
             "kind": "question"
           },
           {
-            "label": "Do you have a work permit or eligibility to work in Switzerland? If so, please specify your work permit or visa type.",
+            "label": "Do you have a work permit or eligibility to work in the office location you're applying for? If so, please specify your work permit or visa type.",
             "type": "text",
             "required": true,
             "kind": "question"
@@ -24719,18 +24676,6 @@
             "kind": "question"
           },
           {
-            "label": "Share a link to, or briefly describe, something you built that had real impact on users.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Proton exists to make privacy the default on the internet. Why does that matter to you, and where would you make the biggest difference in this role? Write it yourself — we read every answer, and the specific, personal ones stand out.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
             "label": "Anything else you want to share?",
             "type": "textarea",
             "required": false,
@@ -24748,8 +24693,8 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4826396101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4826396101",
-        "checkedAt": "2026-12-25T12:40:24.030Z",
-        "stage": "DevOps Engineer",
+        "checkedAt": "2026-11-24T16:32:53.407Z",
+        "stage": "Senior DevOps Engineer",
         "fields": [
           {
             "label": "First Name",
@@ -24902,7 +24847,7 @@
         "provider": "workable",
         "sourceUrl": "https://apply.workable.com/guess-europe-sagl/j/2C7D6BF760/apply/",
         "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/2C7D6BF760/apply/",
-        "checkedAt": "2026-12-26T12:00:27.878Z",
+        "checkedAt": "2026-11-25T16:11:30.693Z",
         "stage": "",
         "fields": [
           {
@@ -24973,7 +24918,7 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4823205101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4823205101",
-        "checkedAt": "2026-12-26T12:00:28.042Z",
+        "checkedAt": "2026-11-25T16:11:30.713Z",
         "stage": "Machine Learning Engineer",
         "fields": [
           {
@@ -25137,7 +25082,7 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047353101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047353101",
-        "checkedAt": "2026-12-26T12:00:28.046Z",
+        "checkedAt": "2026-11-25T16:11:30.953Z",
         "stage": "Product Engineer (Linux)",
         "fields": [
           {
@@ -25219,18 +25164,6 @@
             "kind": "question"
           },
           {
-            "label": "Share a link to, or briefly describe, something you built that had real impact on users.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Proton exists to make privacy the default on the internet. Why does that matter to you, and where would you make the biggest difference in this role? Write it yourself — we read every answer, and the specific, personal ones stand out.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
             "label": "Anything else you want to share?",
             "type": "textarea",
             "required": false,
@@ -25248,7 +25181,7 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047344101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047344101",
-        "checkedAt": "2026-12-26T12:00:30.944Z",
+        "checkedAt": "2026-11-25T16:11:30.988Z",
         "stage": "Product Engineer (Windows)",
         "fields": [
           {
@@ -25330,18 +25263,6 @@
             "kind": "question"
           },
           {
-            "label": "Share a link to, or briefly describe, something you built that had real impact on users.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Proton exists to make privacy the default on the internet. Why does that matter to you, and where would you make the biggest difference in this role? Write it yourself — we read every answer, and the specific, personal ones stand out.",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
             "label": "Anything else you want to share?",
             "type": "textarea",
             "required": false,
@@ -25359,7 +25280,7 @@
         "provider": "teamtailor",
         "sourceUrl": "https://axposystemsag.teamtailor.com/jobs/8763996-noc-engineer-im-operations-control-center-occ-w-m-d/applications/new",
         "jobUrl": "https://axposystemsag.teamtailor.com/jobs/8763996-noc-engineer-im-operations-control-center-occ-w-m-d",
-        "checkedAt": "2026-12-26T12:00:27.903Z",
+        "checkedAt": "2026-11-25T16:11:30.711Z",
         "stage": "Diese Website verwendet Cookies, um Ihnen das beste Erlebnis bieten zu können.",
         "fields": [
           {
@@ -25470,7 +25391,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/anybotics/971da75c-46e5-40a1-b5d9-d49f17996027/apply",
         "jobUrl": "https://jobs.lever.co/anybotics/971da75c-46e5-40a1-b5d9-d49f17996027",
-        "checkedAt": "2026-12-26T12:00:27.904Z",
+        "checkedAt": "2026-11-25T16:11:30.834Z",
         "stage": "Head of Revenue & Commercial Operations",
         "fields": [
           {
@@ -29886,6 +29807,86 @@
         ]
       }
     },
+    "recruitee:brack-alltron-recruitee-2847653:720bc24efd0c": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847653",
+      "jobSlug": "lead-frontend-engineer-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lead-frontend-engineer/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/lead-frontend-engineer/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/lead-frontend-engineer/c/new",
+        "checkedAt": "2026-12-07T17:38:42.243Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
     "recruitee:brack-alltron-recruitee-2847656:f9216267cdd8": {
       "provider": "recruitee",
       "jobId": "brack-alltron-recruitee-2847656",
@@ -33078,6 +33079,209 @@
               "Entwicklung eigener KI-Agenten oder MCP-Integrationen",
               "Einführung und Standardisierung von KI-Tools im Team",
               "Bisher kein Einsatz von KI-Coding-Tools"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2862679:123aeda69c02": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2862679",
+      "jobSlug": "business-excellence-manager-in-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/business-excellence-managerin/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/business-excellence-managerin/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/business-excellence-managerin/c/new",
+        "checkedAt": "2026-12-18T02:12:27.176Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie viel Berufserfahrung bringst du im Bereich Business Excellence, Prozessmanagement oder Projektmanagement mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine relevante Berufserfahrung",
+              "Weniger als 2 Jahre relevante Berufserfahrung",
+              "Mindestens 2 Jahre relevante Berufserfahrung"
+            ]
+          },
+          {
+            "label": "Welche Erfahrung hast du in der Analyse und Optimierung von End-to-End-Prozessen?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Erfahrung in der Prozessanalyse oder -Optimierung",
+              "Erste Erfahrung in der Analyse oder Dokumentation von Prozessen",
+              "Erfahrung in der eigenständigen Analyse, Optimierung und Standardisierung von End-to-End-Prozessen"
+            ]
+          },
+          {
+            "label": "Welche Erfahrung bringst du in der Leitung oder Umsetzung von bereichsübergreifenden Projekten mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Erfahrung in bereichsübergreifenden Projekten",
+              "Aktive Mitarbeit in bereichsübergreifenden Projekten",
+              "Eigenständige Leitung und Umsetzung von bereichsübergreifenden Projekten"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2870745:a98c67725fd4": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2870745",
+      "jobSlug": "scm-analyst-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/scm-analyst-2/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/scm-analyst-2/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/scm-analyst-2/c/new",
+        "checkedAt": "2026-12-18T02:12:28.779Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Was ist dein gewünschtes Arbeitspensum?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "80 %",
+              "90 %",
+              "100 %"
+            ]
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie schätzt du deine Englischkenntnisse in Wort und Schrift ein?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Sehr gute bis verhandlungssichere Kenntnisse (C1–C2)",
+              "Gute Kenntnisse (B1)",
+              "- Grundkenntnisse (A1–A2)"
             ]
           }
         ]
@@ -39628,230 +39832,6 @@
           }
         ]
       }
-    },
-    "recruitee:brack-alltron-recruitee-2889689:566f25c9230f": {
-      "provider": "recruitee",
-      "jobId": "brack-alltron-recruitee-2889689",
-      "jobSlug": "team-leader-servizio-clienti-brack-alltron-ag-magenwil",
-      "jobUrl": "https://brackalltronag.recruitee.com/o/teamleiterin-kundendienst/c/new",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://brackalltronag.recruitee.com/o/teamleiterin-kundendienst/c/new",
-        "jobUrl": "https://brackalltronag.recruitee.com/o/teamleiterin-kundendienst/c/new",
-        "checkedAt": "2026-12-25T12:40:23.451Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Arbeitszeugnisse & Diplome",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
-              "Ja, ich war früher bei Brack.Alltron angestellt",
-              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
-            ]
-          },
-          {
-            "label": "Ab wann könntest du frühestens bei uns starten?",
-            "type": "date",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
-            "type": "number",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
-            "type": "salary",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Welche Führungserfahrung bringst du mit?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Keine Erfahrung in der Führung von Mitarbeitenden",
-              "Erste Führungserfahrung (z. B. Stellvertretung oder Projektleitung)",
-              "Mehrjährige Führungserfahrung",
-              "1 bis 2 Jahre Führungserfahrung"
-            ]
-          },
-          {
-            "label": "Wie gut sind deine Französischkenntnisse, auch in herausfordernden Gesprächen?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "A2",
-              "Keine Kenntnisse",
-              "A1",
-              "C2",
-              "C1",
-              "B2",
-              "B1"
-            ]
-          },
-          {
-            "label": "Welche Erfahrung hast du im Umgang mit Reklamationen und Eskalationsgesprächen?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "1 bis 3 Jahre Erfahrung mit Reklamationen und Eskalationen",
-              "Mehrjährige Erfahrung mit Reklamationen und Eskalationen",
-              "Erste Erfahrung (z. B. aus Ausbildung oder Praktikum)",
-              "Keine Erfahrung"
-            ]
-          }
-        ]
-      }
-    },
-    "greenhouse:proton-2336c1ac7dbb:a8b7a7cbdfcb": {
-      "provider": "greenhouse",
-      "jobId": "proton-2336c1ac7dbb",
-      "jobSlug": "piombo-di-sicurezza-del-prodotto-proton-geneva",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5073594101",
-      "snapshot": {
-        "provider": "greenhouse",
-        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5073594101",
-        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5073594101",
-        "checkedAt": "2026-12-26T12:00:27.906Z",
-        "stage": "Product Security Lead",
-        "fields": [
-          {
-            "label": "First Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Which Proton office are you applying for?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Geneva",
-              "Paris",
-              "Barcelona",
-              "London"
-            ]
-          },
-          {
-            "label": "Do you have a work permit or eligibility to work in the office location you're applying for? If so, please specify your work permit or visa type.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Where are you currently located? Please state the country.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Anything else you want to share?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
     }
   },
   "attempts": {
@@ -39890,9 +39870,9 @@
     "workable:debiopharm-4235ae2758a9:a64e6d0de19f": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/0C581CCBA8/apply",
-      "attemptedAt": "2026-12-25T12:40:23.437Z",
-      "nextAttemptAt": "2027-01-01T12:40:23.625Z",
-      "attemptCount": 3,
+      "attemptedAt": "2026-12-17T18:20:52.680Z",
+      "nextAttemptAt": "2026-12-24T18:20:52.886Z",
+      "attemptCount": 2,
       "outcome": "gone",
       "status": 404
     },
@@ -39915,9 +39895,9 @@
     "workable:debiopharm-5597e6d10fe7:7c4f3991424a": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/59653399E4/apply",
-      "attemptedAt": "2026-12-25T12:40:23.453Z",
-      "nextAttemptAt": "2027-01-01T12:40:23.628Z",
-      "attemptCount": 3,
+      "attemptedAt": "2026-12-17T18:20:53.032Z",
+      "nextAttemptAt": "2026-12-24T18:20:53.168Z",
+      "attemptCount": 2,
       "outcome": "gone",
       "status": 404
     },
@@ -39992,9 +39972,9 @@
     "workable:debiopharm-da23c8b1f25f:341382b83ceb": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/2EBAF3007D/apply",
-      "attemptedAt": "2026-12-25T12:40:23.695Z",
-      "nextAttemptAt": "2027-01-01T12:40:23.807Z",
-      "attemptCount": 3,
+      "attemptedAt": "2026-12-17T18:20:56.237Z",
+      "nextAttemptAt": "2026-12-24T18:20:56.361Z",
+      "attemptCount": 2,
       "outcome": "gone",
       "status": 404
     },
@@ -40913,9 +40893,9 @@
     "recruitee:tether-07e0555ede26:8ccc61487c08": {
       "provider": "recruitee",
       "jobUrl": "https://tether.recruitee.com/o/head-of-ai-expansion-3/c/new",
-      "attemptedAt": "2026-12-25T12:40:23.755Z",
-      "nextAttemptAt": "2027-01-24T12:40:24.964Z",
-      "attemptCount": 3,
+      "attemptedAt": "2026-11-24T16:32:50.515Z",
+      "nextAttemptAt": "2026-12-24T16:32:53.406Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "recruitee:tether-0bf772e02880:f6ed8d211ee0": {
@@ -41561,105 +41541,105 @@
     "greenhouse:proton-a30d2dfd8406:d5876e480332": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5044916101",
-      "attemptedAt": "2026-12-25T12:40:23.452Z",
-      "nextAttemptAt": "2027-01-24T12:40:23.695Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-24T16:32:50.573Z",
+      "nextAttemptAt": "2026-12-24T16:32:50.656Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "greenhouse:proton-a588d1c5cf0d:ee86c2406546": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4953832101",
-      "attemptedAt": "2026-12-25T12:40:23.628Z",
-      "nextAttemptAt": "2027-01-24T12:40:23.755Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-24T16:32:50.745Z",
+      "nextAttemptAt": "2026-12-24T16:32:53.317Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "recruitee:tether-92c979fccfc0:0c091f4ed89e": {
       "provider": "recruitee",
       "jobUrl": "https://tether.recruitee.com/o/senior-devops-engineer-remote-worldwide/c/new",
-      "attemptedAt": "2026-12-25T12:40:23.626Z",
-      "nextAttemptAt": "2027-01-24T12:40:24.964Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-24T16:32:50.204Z",
+      "nextAttemptAt": "2026-12-24T16:32:53.406Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "greenhouse:proton-d7df4da8623e:0a17804ae2ae": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4897535101",
-      "attemptedAt": "2026-12-25T12:40:23.884Z",
-      "nextAttemptAt": "2027-01-24T12:40:23.958Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-24T16:32:53.317Z",
+      "nextAttemptAt": "2026-12-24T16:32:53.449Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "greenhouse:proton-cc8da9b61b1f:dbfd978f8fa1": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4848439101",
-      "attemptedAt": "2026-12-25T12:40:23.807Z",
-      "nextAttemptAt": "2027-01-24T12:40:23.884Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-24T16:32:53.308Z",
+      "nextAttemptAt": "2026-12-24T16:32:53.449Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "greenhouse:proton-eef89694dc5a:9c78e1f0c985": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5044419101",
-      "attemptedAt": "2026-12-25T12:40:23.958Z",
-      "nextAttemptAt": "2027-01-24T12:40:24.030Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-24T16:32:53.406Z",
+      "nextAttemptAt": "2026-12-24T16:32:53.539Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "greenhouse:proton-ef9a5e6f4cac:06c2aca1f77e": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4826396101",
-      "attemptedAt": "2026-12-25T12:40:24.030Z",
-      "nextAttemptAt": "2027-01-24T12:40:24.100Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-24T16:32:53.407Z",
+      "nextAttemptAt": "2026-12-24T16:32:53.561Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "workable:guess-europe-4ed8af668e0a:77c8abbe872d": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/2C7D6BF760/apply",
-      "attemptedAt": "2026-12-26T12:00:27.878Z",
-      "nextAttemptAt": "2027-01-25T12:00:28.042Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-25T16:11:30.693Z",
+      "nextAttemptAt": "2026-12-25T16:11:30.834Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "greenhouse:proton-895906bfa11f:097ecb861312": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4823205101",
-      "attemptedAt": "2026-12-26T12:00:28.042Z",
-      "nextAttemptAt": "2027-01-25T12:00:30.954Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-25T16:11:30.713Z",
+      "nextAttemptAt": "2026-12-25T16:11:30.953Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "greenhouse:proton-99576e543104:5d2adb45af1f": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047353101",
-      "attemptedAt": "2026-12-26T12:00:28.046Z",
-      "nextAttemptAt": "2027-01-25T12:00:30.954Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-25T16:11:30.953Z",
+      "nextAttemptAt": "2026-12-25T16:11:30.988Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "greenhouse:proton-e4bf8d27fb2c:310b6f457200": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5047344101",
-      "attemptedAt": "2026-12-26T12:00:30.944Z",
-      "nextAttemptAt": "2027-01-25T12:00:31.044Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-25T16:11:30.988Z",
+      "nextAttemptAt": "2026-12-25T16:11:32.806Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "teamtailor:axpo-group-64d1a3dc0f26:049c81fe0451": {
       "provider": "teamtailor",
       "jobUrl": "https://axposystemsag.teamtailor.com/jobs/8763996-noc-engineer-im-operations-control-center-occ-w-m-d",
-      "attemptedAt": "2026-12-26T12:00:27.903Z",
-      "nextAttemptAt": "2027-01-25T12:00:33.011Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-25T16:11:30.711Z",
+      "nextAttemptAt": "2026-12-25T16:11:32.932Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "lever:anybotics-3f2f1510f128:3f8bc28a5ac2": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/anybotics/971da75c-46e5-40a1-b5d9-d49f17996027",
-      "attemptedAt": "2026-12-26T12:00:27.904Z",
-      "nextAttemptAt": "2027-01-25T12:00:30.943Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-11-25T16:11:30.834Z",
+      "nextAttemptAt": "2026-12-25T16:11:46.551Z",
+      "attemptCount": 1,
       "outcome": "captured"
     },
     "lever:anybotics-3991b2593ad8:57fe37ed937b": {
@@ -42006,6 +41986,14 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
+    "recruitee:brack-alltron-recruitee-2847653:720bc24efd0c": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lead-frontend-engineer/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.243Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.256Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
     "recruitee:brack-alltron-recruitee-2847656:f9216267cdd8": {
       "provider": "recruitee",
       "jobUrl": "https://brackalltronag.recruitee.com/o/account-manager-b2b-sales-region-mitte/c/new",
@@ -42194,6 +42182,22 @@
       "provider": "recruitee",
       "jobUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-java-python/c/new",
       "attemptedAt": "2026-12-18T02:12:27.160Z",
+      "nextAttemptAt": "2027-01-17T02:12:28.808Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2862679:123aeda69c02": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/business-excellence-managerin/c/new",
+      "attemptedAt": "2026-12-18T02:12:27.176Z",
+      "nextAttemptAt": "2027-01-17T02:12:28.808Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2870745:a98c67725fd4": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/scm-analyst-2/c/new",
+      "attemptedAt": "2026-12-18T02:12:28.779Z",
       "nextAttemptAt": "2027-01-17T02:12:28.808Z",
       "attemptCount": 1,
       "outcome": "captured"
@@ -42643,22 +42647,6 @@
       "jobUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d",
       "attemptedAt": "2026-12-24T12:51:51.312Z",
       "nextAttemptAt": "2027-01-23T12:51:53.439Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "recruitee:brack-alltron-recruitee-2889689:566f25c9230f": {
-      "provider": "recruitee",
-      "jobUrl": "https://brackalltronag.recruitee.com/o/teamleiterin-kundendienst/c/new",
-      "attemptedAt": "2026-12-25T12:40:23.451Z",
-      "nextAttemptAt": "2027-01-24T12:40:24.272Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "greenhouse:proton-2336c1ac7dbb:a8b7a7cbdfcb": {
-      "provider": "greenhouse",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5073594101",
-      "attemptedAt": "2026-12-26T12:00:27.906Z",
-      "nextAttemptAt": "2027-01-25T12:00:28.046Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

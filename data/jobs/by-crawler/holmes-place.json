@@ -1,8 +1,88 @@
 {
   "crawlerKey": "holmes-place",
-  "assembledAt": "2026-12-25T22:52:03.396Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T11:09:28.714Z",
+  "runId": "179810281829968380",
   "jobs": [
+    {
+      "id": "holmes-place-2936eefd975e",
+      "slug": "personal-trainer-zqh0hqz-m-f-d-holmes-place-zurich",
+      "slugByLocale": {
+        "it": "personal-trainer-zqh0hqz-m-f-d-holmes-place-zurich",
+        "en": "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d",
+        "de": "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d",
+        "fr": "trainer-personnel-h-f-d-holmes-place-zurich"
+      },
+      "company": "Holmes Place",
+      "companyKey": "holmes-place",
+      "companyDomain": "holmesplace.ch",
+      "title": "Personal Trainer (m/f/d)",
+      "titleByLocale": {
+        "it": "Allenatore personale",
+        "en": "Personal Trainer",
+        "de": "Personal Trainer (m/f/d)",
+        "fr": "Coach sportif individuel"
+      },
+      "description": "Werde Teil unseres dynamischen Teams als Personal Trainer*in und unterstütze unsere Mitglieder dabei, ihre Fitnessziele zu erreichen.\n\nVon Personal Trainern bis zu Verkaufsteams, von der Zentrale bis zu SPA-Managern – Ihre Karriere entwickelt sich hier weiter. Als Teil unseres Teams profitieren Sie von exklusiven Vorteilen auf Produkte, Dienstleistungen und Merchandise von Holmes Place – von Merchandising-Artikeln über Services bis hin zu SPA-Behandlungen und Personal Training. Bitte beachten Sie, dass wir nur Bewerbungen berücksichtigen können, die über unser Online-Tool eingehen.",
+      "descriptionByLocale": {
+        "it": "Descrizione\n\nEntra a far parte del nostro dinamico team come personal trainer e aiuta i nostri soci a raggiungere i loro obiettivi di fitness.\n\nDai personal trainer ai team di vendita, dalla sede centrale ai manager SPA: qui la tua carriera continua a crescere. Come parte del nostro team, potrai usufruire di vantaggi esclusivi sui prodotti, sui servizi e sugli articoli di merchandising di Holmes Place: dagli articoli promozionali ai servizi, fino ai trattamenti SPA e alle sessioni di personal training. Si prega di notare che possiamo prendere in considerazione solo le candidature pervenute tramite il nostro strumento online.",
+        "en": "Description\n\nBecome part of our dynamic team as a personal trainer and support our members in achieving their fitness goals.\n\nFrom personal trainers to sales teams, from headquarters to SPA managers—your career continues to grow here. As part of our team, you benefit from exclusive perks on products, services, and merchandise from Holmes Place—from merchandise items to services to SPA treatments and personal training. Please note that we can only consider applications submitted through our online tool.",
+        "de": "Werde Teil unseres dynamischen Teams als Personal Trainer*in und unterstütze unsere Mitglieder dabei, ihre Fitnessziele zu erreichen.\n\nVon Personal Trainern bis zu Verkaufsteams, von der Zentrale bis zu SPA-Managern – Ihre Karriere entwickelt sich hier weiter. Als Teil unseres Teams profitieren Sie von exklusiven Vorteilen auf Produkte, Dienstleistungen und Merchandise von Holmes Place – von Merchandising-Artikeln über Services bis hin zu SPA-Behandlungen und Personal Training. Bitte beachten Sie, dass wir nur Bewerbungen berücksichtigen können, die über unser Online-Tool eingehen.",
+        "fr": "Description\n\nRejoignez notre équipe dynamique en tant que coach personnel et accompagnez nos membres dans l’atteinte de leurs objectifs de forme physique.\n\nDes coachs personnels aux équipes commerciales, du siège aux responsables SPA, votre carrière évolue ici. En tant que membre de notre équipe, vous bénéficiez d’avantages exclusifs sur les produits, les services et les produits dérivés de Holmes Place, des articles de merchandising aux services, en passant par les soins SPA et le coaching personnel. Veuillez noter que nous ne pouvons prendre en compte que les candidatures envoyées via notre outil en ligne."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.holmesplace.ch/jobs/jel-personal-trainer-m-f-d/",
+      "source": "Holmes Place Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T11:09:26.399Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "streetAddress": "Zürich",
+      "postalCode": "8001",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Personal Trainer",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "sector": "Fitness / Wellness",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.holmesplace.ch/jobs/jel-personal-trainer-m-f-d/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d"
+        ],
+        "fr": [
+          "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d"
+        ]
+      },
+      "firstSeenAt": "2026-10-03T21:22:53.197Z",
+      "experienceLevel": "junior",
+      "salaryMin": 80500,
+      "salaryMax": 129500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 80500,
+          "maxValue": 129500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T11:09:26.399Z",
+      "validThroughSource": "last-observed-window"
+    },
     {
       "id": "holmes-place-ff1f88de2338",
       "slug": "ricevitore-m-f-d-holmes-place-zurich",
@@ -34,7 +114,7 @@
       "url": "https://www.holmesplace.ch/jobs/jel-rezeptionist-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:54.758Z",
+      "crawledAt": "2026-12-24T11:09:26.397Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -83,87 +163,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:51:54.758Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "holmes-place-2936eefd975e",
-      "slug": "personal-trainer-zqh0hqz-m-f-d-holmes-place-zurich",
-      "slugByLocale": {
-        "it": "personal-trainer-zqh0hqz-m-f-d-holmes-place-zurich",
-        "en": "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d",
-        "de": "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d",
-        "fr": "trainer-personnel-h-f-d-holmes-place-zurich"
-      },
-      "company": "Holmes Place",
-      "companyKey": "holmes-place",
-      "companyDomain": "holmesplace.ch",
-      "title": "Personal Trainer (m/f/d)",
-      "titleByLocale": {
-        "it": "Allenatore personale",
-        "en": "Personal Trainer",
-        "de": "Personal Trainer (m/f/d)",
-        "fr": "Coach sportif individuel"
-      },
-      "description": "Werde Teil unseres dynamischen Teams als Personal Trainer*in und unterstütze unsere Mitglieder dabei, ihre Fitnessziele zu erreichen.\n\nVon Personal Trainern bis zu Verkaufsteams, von der Zentrale bis zu SPA-Managern – Ihre Karriere entwickelt sich hier weiter. Als Teil unseres Teams profitieren Sie von exklusiven Vorteilen auf Produkte, Dienstleistungen und Merchandise von Holmes Place – von Merchandising-Artikeln über Services bis hin zu SPA-Behandlungen und Personal Training. Bitte beachten Sie, dass wir nur Bewerbungen berücksichtigen können, die über unser Online-Tool eingehen.",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nEntra a far parte del nostro dinamico team come personal trainer e aiuta i nostri soci a raggiungere i loro obiettivi di fitness.\n\nDai personal trainer ai team di vendita, dalla sede centrale ai manager SPA: qui la tua carriera continua a crescere. Come parte del nostro team, potrai usufruire di vantaggi esclusivi sui prodotti, sui servizi e sugli articoli di merchandising di Holmes Place: dagli articoli promozionali ai servizi, fino ai trattamenti SPA e alle sessioni di personal training. Si prega di notare che possiamo prendere in considerazione solo le candidature pervenute tramite il nostro strumento online.",
-        "en": "Description\n\nBecome part of our dynamic team as a personal trainer and support our members in achieving their fitness goals.\n\nFrom personal trainers to sales teams, from headquarters to SPA managers—your career continues to grow here. As part of our team, you benefit from exclusive perks on products, services, and merchandise from Holmes Place—from merchandise items to services to SPA treatments and personal training. Please note that we can only consider applications submitted through our online tool.",
-        "de": "Werde Teil unseres dynamischen Teams als Personal Trainer*in und unterstütze unsere Mitglieder dabei, ihre Fitnessziele zu erreichen.\n\nVon Personal Trainern bis zu Verkaufsteams, von der Zentrale bis zu SPA-Managern – Ihre Karriere entwickelt sich hier weiter. Als Teil unseres Teams profitieren Sie von exklusiven Vorteilen auf Produkte, Dienstleistungen und Merchandise von Holmes Place – von Merchandising-Artikeln über Services bis hin zu SPA-Behandlungen und Personal Training. Bitte beachten Sie, dass wir nur Bewerbungen berücksichtigen können, die über unser Online-Tool eingehen.",
-        "fr": "Description\n\nRejoignez notre équipe dynamique en tant que coach personnel et accompagnez nos membres dans l’atteinte de leurs objectifs de forme physique.\n\nDes coachs personnels aux équipes commerciales, du siège aux responsables SPA, votre carrière évolue ici. En tant que membre de notre équipe, vous bénéficiez d’avantages exclusifs sur les produits, les services et les produits dérivés de Holmes Place, des articles de merchandising aux services, en passant par les soins SPA et le coaching personnel. Veuillez noter que nous ne pouvons prendre en compte que les candidatures envoyées via notre outil en ligne."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.holmesplace.ch/jobs/jel-personal-trainer-m-f-d/",
-      "source": "Holmes Place Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:54.758Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "streetAddress": "Zürich",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Personal Trainer",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "sector": "Fitness / Wellness",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.holmesplace.ch/jobs/jel-personal-trainer-m-f-d/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d"
-        ],
-        "fr": [
-          "personal-trainer-m-f-d-holmes-place-zurich-jel-personal-trainer-m-f-d"
-        ]
-      },
-      "firstSeenAt": "2026-10-03T21:22:53.197Z",
-      "experienceLevel": "junior",
-      "salaryMin": 80500,
-      "salaryMax": 129500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 80500,
-          "maxValue": 129500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:51:54.758Z",
+      "validThrough": "2027-01-23T11:09:26.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -197,7 +197,7 @@
       "url": "https://www.holmesplace.ch/jobs/jel-gruppenfitness-instruktor-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:54.756Z",
+      "crawledAt": "2026-12-24T11:09:26.392Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -244,7 +244,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:51:54.756Z",
+      "validThrough": "2027-01-23T11:09:26.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +278,7 @@
       "url": "https://www.holmesplace.ch/jobs/gen-fitness-manager-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:54.754Z",
+      "crawledAt": "2026-12-24T11:09:26.385Z",
       "addressLocality": "Oberrieden",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 97",
@@ -324,7 +324,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:51:54.754Z",
+      "validThrough": "2027-01-23T11:09:26.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -358,7 +358,7 @@
       "url": "https://www.holmesplace.ch/jobs/see-ernaehrungscoach-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:51:54.752Z",
+      "crawledAt": "2026-12-24T11:09:26.384Z",
       "addressLocality": "Oberrieden",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 97",
@@ -407,7 +407,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:51:54.752Z",
+      "validThrough": "2027-01-23T11:09:26.384Z",
       "validThroughSource": "last-observed-window"
     }
   ]

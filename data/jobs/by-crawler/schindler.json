@@ -1,7 +1,7 @@
 {
   "crawlerKey": "schindler",
-  "assembledAt": "2026-12-26T10:14:26.488Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T22:01:44.458Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "schindler-57402c5e66d0",
@@ -34,7 +34,7 @@
       "url": "https://job.schindler.com/ASZ_Service_TechnikerIn/job/Le-Mont-sur-Lausanne-Technicien-de-service-r%C3%A9gion-Valais-Riviera-%28hfd%29-80-100-Vaud/1463048833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:14:13.813Z",
+      "crawledAt": "2026-12-24T22:01:30.042Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:14:13.813Z",
+      "validThrough": "2027-03-03T22:01:30.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Le-Mont-sur-Lausanne-Apprentissage-de-Polym%C3%A9canicien-ne-CFC-Monteur-euse-d'ascenseurs-pour-2027-Vaud/1413387633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:14:14.217Z",
+      "crawledAt": "2026-12-24T22:01:29.635Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -143,8 +143,7 @@
         "apprentissage-d-employe-e-de-75-cfc-class-i-class-ii-class-iii-class",
         "title-a-le-mont-sur-lausanne-schindler-le-mont-sur-lausanne-2",
         "swc-trade-employee-learning-fur-2027-schindler-le-mont-sur-lausanne",
-        "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-le-mont-sur-lausanne",
-        "apprendistato-di-polimeccanico-a-cfc-installatore-trice-di-ascensori-per-il-2027-schindler-le-mont-sur-lausanne"
+        "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-le-mont-sur-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -157,9 +156,6 @@
           "title-a-le-mont-sur-lausanne-schindler-le-mont-sur-lausanne-2",
           "swc-trade-employee-learning-fur-2027-schindler-le-mont-sur-lausanne"
         ],
-        "en": [
-          "apprendistato-di-polimeccanico-a-cfc-installatore-trice-di-ascensori-per-il-2027-schindler-le-mont-sur-lausanne"
-        ],
         "de": [
           "apprentissage-de-polymecanicien-ne-cfc-monteur-euse-d-ascenseurs-pour-2027-schindler-le",
           "apprentissage-de-polymecanicien-ne-cfc-monteur-euse-d-ascenseurs-pour-2027-schindler-le-mont-sur-lausanne",
@@ -168,6 +164,9 @@
         ],
         "fr": [
           "apprentissage-de-polymecanicien-ne-cfc-monteur-euse-d-ascenseurs-pour-2027-schindler-le",
+          "apprendistato-di-polimeccanico-a-cfc-installatore-trice-di-ascensori-per-il-2027-schindler-le-mont-sur-lausanne"
+        ],
+        "en": [
           "apprendistato-di-polimeccanico-a-cfc-installatore-trice-di-ascensori-per-il-2027-schindler-le-mont-sur-lausanne"
         ]
       },
@@ -188,7 +187,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:14.217Z",
+      "validThrough": "2027-01-23T22:01:29.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +221,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Le-Mont-sur-Lausanne-Apprentissage-d'Employ%C3%A9-e-de-commerce-CFC-pour-2027-Vaud/1410237633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:14:13.404Z",
+      "crawledAt": "2026-12-24T22:01:29.240Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -252,8 +251,7 @@
         "swc-trade-employee-learning-fur-2027-schindler-le-mont-sur-lausanne",
         "administrative-apprentice-in-le-mont-sur-lausanne-schindler-le-mont-sur-lausanne",
         "kaufmannische-r-lernende-r-in-le-mont-sur-lausanne-schindler-le-mont-sur-lausanne",
-        "titel-im-le-mont-sur-lausanne-schindler-le-mont-sur-lausanne",
-        "titolo-a-le-mont-sur-loussanne-schindler-le-mont-sur-lausanne-a7fbf1"
+        "titel-im-le-mont-sur-lausanne-schindler-le-mont-sur-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -308,7 +306,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:13.404Z",
+      "validThrough": "2027-01-23T22:01:29.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -342,7 +340,7 @@
       "url": "https://job.schindler.com/SBB/job/St_-Gallen-Lehrstelle-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-f%C3%BCr-2027-St_/1375687533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:09.223Z",
+      "crawledAt": "2026-12-24T22:01:28.846Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -416,7 +414,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:09.223Z",
+      "validThrough": "2027-01-23T22:01:28.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +448,7 @@
       "url": "https://job.schindler.com/SBB/job/St_-Gallen-Lehrstelle-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-f%C3%BCr-2027-St_/1375689633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:08.802Z",
+      "crawledAt": "2026-12-24T22:01:28.445Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -507,7 +505,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:08.802Z",
+      "validThrough": "2027-01-23T22:01:28.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -541,7 +539,7 @@
       "url": "https://job.schindler.com/SBB/job/St_-Gallen-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-St_/1452231633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:12.578Z",
+      "crawledAt": "2026-12-24T22:01:28.024Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -604,16 +602,16 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:14:12.578Z",
+      "validThrough": "2027-01-26T22:01:28.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "schindler-691581868799",
       "slug": "supporto-alle-vendite-m-f-d-impiegati-80-100-schindler-st-gallen",
       "slugByLocale": {
+        "de": "sachbearbeiter-in-verkaufssupport-m-w-d-80-100-schindler-st-gallen",
         "it": "supporto-alle-vendite-m-f-d-impiegati-80-100-schindler-st-gallen",
         "en": "clerk-sales-support-m-f-d-80-100-schindler-st-gallen",
-        "de": "sachbearbeiter-in-verkaufssupport-m-w-d-80-100-schindler-st-gallen",
         "fr": "support-aux-ventes-des-employes-h-f-d-80-100-schindler-st-gallen"
       },
       "company": "Schindler",
@@ -621,16 +619,16 @@
       "companyDomain": "schindler.com",
       "title": "Sachbearbeiter*in Verkaufssupport (m/w/d) 80-100%",
       "titleByLocale": {
+        "de": "Sachbearbeiter*in Verkaufssupport (m/w/d) 80-100%",
         "it": "Supporto alle vendite (m/f/d) impiegati 80-100%",
         "en": "Clerk Sales Support (m/f/d) 80-100%",
-        "de": "Sachbearbeiter*in Verkaufssupport (m/w/d) 80-100%",
         "fr": "Support aux ventes des employés (h/f/d) 80-100 %"
       },
       "description": "Über zwei Milliarden Menschen vertrauen täglich auf Schindler. Unsere langjährige Erfahrung und Innovationskraft machen uns zur Nummer eins im Schweizer Aufzugs- und Fahrtreppengeschäft. Als Teil der Schindler Familie gestaltest du Orte für alle barrierefreier, inklusiver und nachhaltiger. Wir kombinieren Innovation, Sicherheit sowie Inklusion und Diversität innerhalb des Unternehmens. Werde Teil unserer 150-jährigen Erfolgsgeschichte und gestalte die Zukunft der Mobilität mit.\n\nGemeinsam ein Stockwerk nach oben als\n\nSachbearbeiter*in Verkaufssupport (m/w/d) 80-100%\n\nDein Tag – dein Plan! Gestalte deine 40-Stunden-Woche nach deinen Bedürfnissen. Wir legen grossen Wert auf deine Weiterentwicklung und bieten dir genau das, was du brauchst. Mehr über uns erfährst du in diesem Video\n\nDeine neuen Herausforderungen:\n\n• Sicherstellung einer effizienten Verkaufsunterstützung sowie aktive Mitarbeit bei der administrativen Offert- und Auftragsabwicklung für Modernisierungen und Neuanlagen.\n\n• Klärung technischer Details mit Lieferanten und/oder internen Stellen anhand bestehender Dokumente\n\n• Verantwortung für die qualitative und termingerechte Bearbeitung der Offerten sowie die Qualität der anschliessenden Auftragserfassung\n\n• Unterstützung bei allgemeinen administrativen Tätigkeiten\n\n• Flexibler Arbeitsort – du hast die Wahl zwischen unseren Niederlassungen in Winterthur, St. Gallen oder Chur\n\nDeine idealen Voraussetzungen:\n\n• Abgeschlossene kaufmännische oder technische Grundausbildung, idealerweise ergänzt durch eine betriebswirtschaftliche Weiterbildung\n\n• Mindestens zwei Jahre Berufserfahrung in einer Supportorganisation sowie ausgeprägtes kaufmännisches und technisches Verständnis\n\n• Erfahrung in der Koordination von Aufgaben, Prozessen oder Ressourcen von Vorteil\n\n• Ausgeprägte Kommunikations- und Sozialkompetenz, hohe Kundenorientierung sowie eine proaktive Dienstleistungsmentalität\n\n• Unternehmerisches Denken und Handeln, hohes Engagement sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Ausgeprägtes Organisations- und Koordinationstalent\n\nUnsere Benefits:\n\n• Exzellente Entwicklungsmöglichkeiten: Personalentwicklung wird bei uns gelebt. Unseren Mitarbeitenden stellen wir verschiedene nationale und internationale Talentprogramme zur Verfügung und unterstützen sie zeitlich sowie finanziell bei Aus- und Weiterbildungen.\n\n• Work-Life-Balance: 25 bis 30 Ferientage, flexible Arbeitszeiten, Teilzeitpensum und unbezahlter Urlaub.\n\n• Gesunde Arbeitsumgebung: Hohe Gesundheits- & Sicherheitsstandards und eigenes betriebliches Gesundheitsmanagement inklusive Sozialberatung und Gesundheitsförderung.\n\n• Entschädigung für deine Mittagsverpflegung.\n\n• Mitarbeitervergünstigungen: Grosszügige Beteiligung am ÖV- und Fitness-Abo, Flottenrabatte, vergünstigter Bezug von Reka-Geld, vergünstigte Versicherungsprämien sowie diverse Vergünstigungen.\n\nBist du bereit, neue Wege zu gehen? Werde Teil von #TeamSchindler!\n\nWeitere Informationen findest du unter: www.schindler.ch/karriere",
       "descriptionByLocale": {
+        "de": "Über zwei Milliarden Menschen vertrauen täglich auf Schindler. Unsere langjährige Erfahrung und Innovationskraft machen uns zur Nummer eins im Schweizer Aufzugs- und Fahrtreppengeschäft. Als Teil der Schindler Familie gestaltest du Orte für alle barrierefreier, inklusiver und nachhaltiger. Wir kombinieren Innovation, Sicherheit sowie Inklusion und Diversität innerhalb des Unternehmens. Werde Teil unserer 150-jährigen Erfolgsgeschichte und gestalte die Zukunft der Mobilität mit.\n\nGemeinsam ein Stockwerk nach oben als\n\nSachbearbeiter*in Verkaufssupport (m/w/d) 80-100%\n\nDein Tag – dein Plan! Gestalte deine 40-Stunden-Woche nach deinen Bedürfnissen. Wir legen grossen Wert auf deine Weiterentwicklung und bieten dir genau das, was du brauchst. Mehr über uns erfährst du in diesem Video\n\nDeine neuen Herausforderungen:\n\n• Sicherstellung einer effizienten Verkaufsunterstützung sowie aktive Mitarbeit bei der administrativen Offert- und Auftragsabwicklung für Modernisierungen und Neuanlagen.\n\n• Klärung technischer Details mit Lieferanten und/oder internen Stellen anhand bestehender Dokumente\n\n• Verantwortung für die qualitative und termingerechte Bearbeitung der Offerten sowie die Qualität der anschliessenden Auftragserfassung\n\n• Unterstützung bei allgemeinen administrativen Tätigkeiten\n\n• Flexibler Arbeitsort – du hast die Wahl zwischen unseren Niederlassungen in Winterthur, St. Gallen oder Chur\n\nDeine idealen Voraussetzungen:\n\n• Abgeschlossene kaufmännische oder technische Grundausbildung, idealerweise ergänzt durch eine betriebswirtschaftliche Weiterbildung\n\n• Mindestens zwei Jahre Berufserfahrung in einer Supportorganisation sowie ausgeprägtes kaufmännisches und technisches Verständnis\n\n• Erfahrung in der Koordination von Aufgaben, Prozessen oder Ressourcen von Vorteil\n\n• Ausgeprägte Kommunikations- und Sozialkompetenz, hohe Kundenorientierung sowie eine proaktive Dienstleistungsmentalität\n\n• Unternehmerisches Denken und Handeln, hohes Engagement sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Ausgeprägtes Organisations- und Koordinationstalent\n\nUnsere Benefits:\n\n• Exzellente Entwicklungsmöglichkeiten: Personalentwicklung wird bei uns gelebt. Unseren Mitarbeitenden stellen wir verschiedene nationale und internationale Talentprogramme zur Verfügung und unterstützen sie zeitlich sowie finanziell bei Aus- und Weiterbildungen.\n\n• Work-Life-Balance: 25 bis 30 Ferientage, flexible Arbeitszeiten, Teilzeitpensum und unbezahlter Urlaub.\n\n• Gesunde Arbeitsumgebung: Hohe Gesundheits- & Sicherheitsstandards und eigenes betriebliches Gesundheitsmanagement inklusive Sozialberatung und Gesundheitsförderung.\n\n• Entschädigung für deine Mittagsverpflegung.\n\n• Mitarbeitervergünstigungen: Grosszügige Beteiligung am ÖV- und Fitness-Abo, Flottenrabatte, vergünstigter Bezug von Reka-Geld, vergünstigte Versicherungsprämien sowie diverse Vergünstigungen.\n\nBist du bereit, neue Wege zu gehen? Werde Teil von #TeamSchindler!\n\nWeitere Informationen findest du unter: www.schindler.ch/karriere",
         "it": "Più di due miliardi di persone si affidano a Schindler ogni giorno. I nostri molti anni di esperienza e di forza innovativa ci rendono il numero uno nel settore dell'ascensore e delle scale mobili svizzere. Nell'ambito della famiglia Schindler, progetta posti per tutti più accessibili, inclusivi e sostenibili. Uniamo innovazione, sicurezza e inclusione e diversità all'interno dell'azienda. Diventa parte della nostra storia di successo di 150 anni e modella il futuro della mobilità.\n\nInsieme un piano come\n\nAgente in Sales Support (m/f/d) 80-100 %\n\nLa tua giornata – il tuo piano! Progetta la tua settimana di 40 ore secondo le tue esigenze. Alleghiamo grande importanza per il vostro ulteriore sviluppo e vi offriamo esattamente ciò di cui avete bisogno. Scopri di più su di noi in questo video\n\nLe nuove sfide:\n\n• Assicurare un supporto di vendita efficiente e la partecipazione attiva all'offerta amministrativa e all'elaborazione degli ordini per modernizzazioni e nuovi impianti.\n\n• Chiarificazione dei dettagli tecnici con fornitori e/o organismi interni basati sui documenti esistenti\n\n• Responsabilità per la lavorazione qualitativa e tempestiva delle offerte nonché la qualità della successiva immissione degli ordini\n\n• Sostegno alle attività amministrative generali\n\n• Luogo di lavoro flessibile – avete la scelta tra i nostri uffici a Winterthur, St. Gallen o Chur\n\nLe vostre condizioni ideali:\n\n• Formazione di base commerciale o tecnica completata, integrata idealmente dall'istruzione aziendale\n\n• Almeno due anni di esperienza professionale in un'organizzazione di supporto e una forte comprensione commerciale e tecnica\n\n• Esperienza nel coordinamento di compiti, processi o risorse di vantaggio\n\n• Forte comunicazione e competenze sociali, alto orientamento del cliente e una mentalità proattiva di servizio\n\n• Il pensiero e l'azione imprenditoriali, l'impegno elevato e un metodo di lavoro indipendente, strutturato e orientato alla soluzione\n\n• Forte talento organizzativo e di coordinamento\n\nI nostri vantaggi:\n\n• Ottime opportunità di sviluppo: lo sviluppo del personale è vissuto con noi. Forniamo ai nostri dipendenti vari programmi di talento nazionali e internazionali e li sosteniamo temporaneamente e finanziariamente con formazione e formazione ulteriore.\n\n• Equilibrio vita-lavoro: da 25 a 30 giorni di vacanza, orari di lavoro flessibili, lavoro part-time e congedo non pagato.\n\n• Ambiente di lavoro sano: elevati standard di salute e sicurezza e gestione della salute aziendale, compresa la consulenza sociale e la promozione della salute.\n\n• Compensazione per il pranzo.\n\n• Benefici del dipendente: partecipazione generosa al trasporto pubblico e abbonamento di fitness, sconti della flotta, acquisto ridotto del denaro Reka, riduzione dei premi assicurativi e vari benefici.\n\nSei pronto a fare nuove strade? Diventa parte di #TeamSchindler!\n\nUlteriori informazioni sono disponibili su: www.schindler.ch/karriere",
         "en": "Over two billion people rely on Schindler every day. Our many years of experience and innovative strength make us number one in the Swiss elevator and escalator business. As part of the Schindler family, you design places for everyone more accessible, inclusive and sustainable. We combine innovation, security and inclusion and diversity within the company. Become part of our 150-year success story and shape the future of mobility.\n\nTogether one floor up as\n\nAgent in Sales Support (m/f/d) 80-100 %\n\nYour day – your plan! Design your 40-hour week according to your needs. We attach great importance to your further development and offer you exactly what you need. Learn more about us in this video\n\nYour new challenges:\n\n• Ensure efficient sales support as well as active participation in administrative offer and order processing for modernizations and new plants.\n\n• Clarification of technical details with suppliers and/or internal bodies based on existing documents\n\n• Responsibility for the qualitative and timely processing of the offers as well as the quality of the subsequent entry of orders\n\n• Support for general administrative activities\n\n• Flexible place of work – you have the choice between our offices in Winterthur, St. Gallen or Chur\n\nYour ideal conditions:\n\n• Completed commercial or technical basic training, ideally supplemented by business education\n\n• At least two years of professional experience in a support organization and a strong commercial and technical understanding\n\n• Experience in the coordination of tasks, processes or resources of advantage\n\n• Strong communication and social skills, high customer orientation and a proactive service mentality\n\n• Entrepreneurial thinking and action, high commitment as well as an independent, structured and solution-oriented working method\n\n• Strong organisational and coordination talent\n\nOur benefits:\n\n• Excellent development opportunities: Staff development is lived with us. We provide our employees with various national and international talent programs and support them temporarily and financially with training and further education.\n\n• Work-life balance: 25 to 30 days of vacation, flexible working hours, part-time work and unpaid leave.\n\n• Healthy working environment: High health & safety standards and company health management including social counselling and health promotion.\n\n• Compensation for your lunch.\n\n• Employee benefits: generous participation in the public transport and fitness subscription, fleet discounts, reduced purchase of Reka money, reduced insurance premiums and various benefits.\n\nAre you ready to go new ways? Become part of #TeamSchindler!\n\nFurther information can be found at: www.schindler.ch/karriere",
-        "de": "Über zwei Milliarden Menschen vertrauen täglich auf Schindler. Unsere langjährige Erfahrung und Innovationskraft machen uns zur Nummer eins im Schweizer Aufzugs- und Fahrtreppengeschäft. Als Teil der Schindler Familie gestaltest du Orte für alle barrierefreier, inklusiver und nachhaltiger. Wir kombinieren Innovation, Sicherheit sowie Inklusion und Diversität innerhalb des Unternehmens. Werde Teil unserer 150-jährigen Erfolgsgeschichte und gestalte die Zukunft der Mobilität mit.\n\nGemeinsam ein Stockwerk nach oben als\n\nSachbearbeiter*in Verkaufssupport (m/w/d) 80-100%\n\nDein Tag – dein Plan! Gestalte deine 40-Stunden-Woche nach deinen Bedürfnissen. Wir legen grossen Wert auf deine Weiterentwicklung und bieten dir genau das, was du brauchst. Mehr über uns erfährst du in diesem Video\n\nDeine neuen Herausforderungen:\n\n• Sicherstellung einer effizienten Verkaufsunterstützung sowie aktive Mitarbeit bei der administrativen Offert- und Auftragsabwicklung für Modernisierungen und Neuanlagen.\n\n• Klärung technischer Details mit Lieferanten und/oder internen Stellen anhand bestehender Dokumente\n\n• Verantwortung für die qualitative und termingerechte Bearbeitung der Offerten sowie die Qualität der anschliessenden Auftragserfassung\n\n• Unterstützung bei allgemeinen administrativen Tätigkeiten\n\n• Flexibler Arbeitsort – du hast die Wahl zwischen unseren Niederlassungen in Winterthur, St. Gallen oder Chur\n\nDeine idealen Voraussetzungen:\n\n• Abgeschlossene kaufmännische oder technische Grundausbildung, idealerweise ergänzt durch eine betriebswirtschaftliche Weiterbildung\n\n• Mindestens zwei Jahre Berufserfahrung in einer Supportorganisation sowie ausgeprägtes kaufmännisches und technisches Verständnis\n\n• Erfahrung in der Koordination von Aufgaben, Prozessen oder Ressourcen von Vorteil\n\n• Ausgeprägte Kommunikations- und Sozialkompetenz, hohe Kundenorientierung sowie eine proaktive Dienstleistungsmentalität\n\n• Unternehmerisches Denken und Handeln, hohes Engagement sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Ausgeprägtes Organisations- und Koordinationstalent\n\nUnsere Benefits:\n\n• Exzellente Entwicklungsmöglichkeiten: Personalentwicklung wird bei uns gelebt. Unseren Mitarbeitenden stellen wir verschiedene nationale und internationale Talentprogramme zur Verfügung und unterstützen sie zeitlich sowie finanziell bei Aus- und Weiterbildungen.\n\n• Work-Life-Balance: 25 bis 30 Ferientage, flexible Arbeitszeiten, Teilzeitpensum und unbezahlter Urlaub.\n\n• Gesunde Arbeitsumgebung: Hohe Gesundheits- & Sicherheitsstandards und eigenes betriebliches Gesundheitsmanagement inklusive Sozialberatung und Gesundheitsförderung.\n\n• Entschädigung für deine Mittagsverpflegung.\n\n• Mitarbeitervergünstigungen: Grosszügige Beteiligung am ÖV- und Fitness-Abo, Flottenrabatte, vergünstigter Bezug von Reka-Geld, vergünstigte Versicherungsprämien sowie diverse Vergünstigungen.\n\nBist du bereit, neue Wege zu gehen? Werde Teil von #TeamSchindler!\n\nWeitere Informationen findest du unter: www.schindler.ch/karriere",
         "fr": "Plus de deux milliards de personnes dépendent de Schindler chaque jour. Nos nombreuses années d'expérience et de force innovante font de nous la première entreprise suisse d'ascenseur et d'escalator. Dans le cadre de la famille Schindler, vous concevez des lieux pour tous plus accessibles, inclusifs et durables. Nous combinons innovation, sécurité, inclusion et diversité au sein de l'entreprise. Faites partie de notre réussite de 150 ans et façonnez l'avenir de la mobilité.\n\nEnsemble un étage vers le haut comme\n\nAgent dans le support des ventes (h/f/d) 80-100 %\n\nVotre journée – votre plan! Concevez votre semaine de 40 heures selon vos besoins. Nous attachons une grande importance à votre développement ultérieur et vous offrons exactement ce dont vous avez besoin. En savoir plus sur nous dans cette vidéo\n\nVos nouveaux défis:\n\n• Assurer un soutien efficace aux ventes et une participation active à l'offre administrative et au traitement des commandes pour les modernisations et les nouvelles usines.\n\n• Clarification des détails techniques avec les fournisseurs et/ou les organismes internes sur la base des documents existants\n\n• Responsabilité du traitement qualitatif et en temps opportun des offres ainsi que de la qualité de l'entrée ultérieure des commandes\n\n• Appui aux activités administratives générales\n\n• Lieu de travail flexible – vous avez le choix entre nos bureaux à Winterthur, St. Gallen ou Chur\n\nVos conditions idéales:\n\n• Formation de base commerciale ou technique, complétée idéalement par une formation aux affaires\n\n• Au moins deux ans d'expérience professionnelle dans une organisation de soutien et une solide compréhension commerciale et technique\n\n• Expérience dans la coordination des tâches, des processus ou des ressources d'avantage\n\n• Une communication et des compétences sociales fortes, une orientation client élevée et une mentalité de service proactive\n\n• La pensée et l'action entrepreneuriales, un engagement élevé ainsi qu'une méthode de travail indépendante, structurée et orientée vers la solution\n\n• Fort talent en matière d'organisation et de coordination\n\nNos avantages:\n\n• Excellentes possibilités de perfectionnement: Le perfectionnement du personnel est vécu avec nous. Nous fournissons à nos employés divers programmes nationaux et internationaux de talents et les soutenons temporairement et financièrement dans la formation et la formation continue.\n\n• Équilibre travail-vie privée: 25 à 30 jours de vacances, horaires de travail flexibles, travail à temps partiel et congés non rémunérés.\n\n• Environnement de travail sain: normes élevées en matière de santé et de sécurité et gestion de la santé de l'entreprise, y compris conseils sociaux et promotion de la santé.\n\n• Indemnisation pour votre déjeuner.\n\n• Avantages sociaux: participation généreuse à l'abonnement transport public et fitness, rabais sur flotte, réduction de l'achat de l'argent Reka, réduction des primes d'assurance et divers avantages.\n\nÊtes-vous prêt à aller de nouvelles façons? Devenez membre de #TeamSchindler!\n\nPour de plus amples informations, consulter le site suivant: www.schindler.ch/karriere"
       },
       "location": "St. Gallen",
@@ -638,7 +636,7 @@
       "url": "https://job.schindler.com/Schindler/job/St_-Gallen-Sachbearbeiterin-Verkaufssupport-%28mwd%29-80-100-St_/1469277233/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:09.620Z",
+      "crawledAt": "2026-12-24T22:01:27.589Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -656,22 +654,9 @@
       "applyUrl": "https://job.schindler.com/talentcommunity/apply/1469277233/?locale=de_DE",
       "jobReqId": "1469277233",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "sachbearbeiter-in-verkaufssupport-m-w-d-80-100-schindler-st-gallen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-verkaufssupport-m-w-d-80-100-schindler-st-gallen"
-        ],
-        "en": [
-          "sachbearbeiter-in-verkaufssupport-m-w-d-80-100-schindler-st-gallen"
-        ],
-        "fr": [
-          "sachbearbeiter-in-verkaufssupport-m-w-d-80-100-schindler-st-gallen"
-        ]
+      "requirementsByLocale": {
+        "de": []
       },
-      "firstSeenAt": "2026-12-24T22:01:27.589Z",
       "salaryMin": 69000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -688,8 +673,20 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:14:09.620Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-24T22:01:27.589Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T22:01:27.589Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-verkaufssupport-m-w-d-80-100-schindler-st-gallen"
+        ],
+        "en": [
+          "sachbearbeiter-in-verkaufssupport-m-w-d-80-100-schindler-st-gallen"
+        ],
+        "fr": [
+          "sachbearbeiter-in-verkaufssupport-m-w-d-80-100-schindler-st-gallen"
+        ]
+      }
     },
     {
       "id": "schindler-55631a5e7b1d",
@@ -722,7 +719,7 @@
       "url": "https://job.schindler.com/SCH_Fitter/job/St_-Gallen-Mechaniker-Mechatroniker-als-Aufzugsmonteur-%28mwd%29-Quereinsteiger-willkommen-St_/1468245533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:12.985Z",
+      "crawledAt": "2026-12-24T22:01:27.197Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -779,7 +776,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:14:12.985Z",
+      "validThrough": "2027-03-21T22:01:27.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -813,7 +810,7 @@
       "url": "https://job.schindler.com/SBB/job/St_-Gallen-Schnupperlehre-als-Kaufmannfrau-EFZ-%28Lehrstart-2028%29-St_/1452237633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:10.884Z",
+      "crawledAt": "2026-12-24T22:01:26.792Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -865,7 +862,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:14:10.884Z",
+      "validThrough": "2027-01-26T22:01:26.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -899,7 +896,7 @@
       "url": "https://job.schindler.com/ASZ_Service_TechnikerIn/job/K%C3%BCssnacht-a_-R_-Servicetechnikerin-Region-Meggen-%28mwd%29-80-100-Schw/1452408433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:10.031Z",
+      "crawledAt": "2026-12-24T22:01:26.395Z",
       "addressLocality": "Küssnacht a",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -948,7 +945,7 @@
       },
       "streetAddress": "Küssnacht a",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:14:10.031Z",
+      "validThrough": "2027-01-27T22:01:26.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -982,7 +979,7 @@
       "url": "https://job.schindler.com/SBB/job/St_-Gallen-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-St_/1452232433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:11.305Z",
+      "crawledAt": "2026-12-24T22:01:25.973Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1041,7 +1038,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:14:11.305Z",
+      "validThrough": "2027-01-26T22:01:25.973Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1075,7 +1072,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/K%C3%BCssnacht-a_-R_-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Schw/1452387233/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:12.162Z",
+      "crawledAt": "2026-12-24T22:01:25.519Z",
       "addressLocality": "Küssnacht a",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1133,7 +1130,7 @@
       },
       "streetAddress": "Küssnacht a",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:14:12.162Z",
+      "validThrough": "2027-01-27T22:01:25.519Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1167,7 +1164,7 @@
       "url": "https://job.schindler.com/Schindler/job/St_-Gallen-Technikerin-Reparaturen-f%C3%BCr-Aufz%C3%BCge-Region-St_-Gallen-%28mwd%29-80-100-St_/1458566733/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:10.436Z",
+      "crawledAt": "2026-12-24T22:01:25.121Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1213,7 +1210,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:14:10.436Z",
+      "validThrough": "2027-02-16T22:01:25.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1247,7 +1244,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/K%C3%BCssnacht-a_-R_-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Schw/1452383333/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:11.707Z",
+      "crawledAt": "2026-12-24T22:01:24.709Z",
       "addressLocality": "Küssnacht a",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1309,7 +1306,7 @@
       },
       "streetAddress": "Küssnacht a",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:14:11.707Z",
+      "validThrough": "2027-01-27T22:01:24.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1343,7 +1340,7 @@
       "url": "https://job.schindler.com/ASZ/job/Steinach-Leadmonteurin-Boltshauser-Region-ZentralschweizAarau-%28mwd%29-80-100-St_/1456395933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:08.353Z",
+      "crawledAt": "2026-12-24T22:01:24.076Z",
       "addressLocality": "Steinach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1402,7 +1399,7 @@
       "postalCode": "9323",
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T10:14:08.353Z",
+      "validThrough": "2027-02-09T22:01:24.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1436,7 +1433,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Steinach-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-St_/1452221633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:07.081Z",
+      "crawledAt": "2026-12-24T22:01:23.665Z",
       "addressLocality": "Steinach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1505,7 +1502,7 @@
       "postalCode": "9323",
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:14:07.081Z",
+      "validThrough": "2027-01-26T22:01:23.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1539,7 +1536,7 @@
       "url": "https://job.schindler.com/ASZ/job/Steinach-Reparateurin-%28mwd%29-80-100-St_/1464774033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:05.773Z",
+      "crawledAt": "2026-12-24T22:01:23.272Z",
       "addressLocality": "Steinach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1589,7 +1586,7 @@
       "postalCode": "9323",
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:14:05.773Z",
+      "validThrough": "2027-03-09T22:01:23.272Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1623,7 +1620,7 @@
       "url": "https://job.schindler.com/ASZ/job/Steinach-Aufzugsmonteurin-Region-Z%C3%BCri-Oberland-Winterthur-%28mwd%29-80-100-St_/1416229733/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:07.941Z",
+      "crawledAt": "2026-12-24T22:01:22.851Z",
       "addressLocality": "Steinach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1673,7 +1670,7 @@
       "postalCode": "9323",
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:07.941Z",
+      "validThrough": "2027-01-23T22:01:22.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1707,7 +1704,7 @@
       "url": "https://job.schindler.com/Schindler/job/St_-Moritz-Service-Technikerin-Region-Engadin-%28mwd%29-80-100-Grau/1462330033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:05.361Z",
+      "crawledAt": "2026-12-24T22:01:22.453Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1754,7 +1751,7 @@
       "postalCode": "7500",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T10:14:05.361Z",
+      "validThrough": "2027-03-01T22:01:22.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1788,7 +1785,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Steinach-Schnupperlehre-als-Kaufmannfrau-EFZ-f%C3%BCr-2028-St_/1459274733/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:06.663Z",
+      "crawledAt": "2026-12-24T22:01:22.029Z",
       "addressLocality": "Steinach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1840,7 +1837,7 @@
       "postalCode": "9323",
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T10:14:06.663Z",
+      "validThrough": "2027-02-18T22:01:22.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1874,7 +1871,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Steinach-Lehrstelle-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-f%C3%BCr-2027-St_/1375703633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:06.222Z",
+      "crawledAt": "2026-12-24T22:01:21.609Z",
       "addressLocality": "Steinach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1926,7 +1923,7 @@
       "postalCode": "9323",
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:06.222Z",
+      "validThrough": "2027-01-23T22:01:21.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1960,7 +1957,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Steinach-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-St_/1452222433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:07.489Z",
+      "crawledAt": "2026-12-24T22:01:21.206Z",
       "addressLocality": "Steinach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2025,7 +2022,7 @@
       "postalCode": "9323",
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:14:07.489Z",
+      "validThrough": "2027-01-26T22:01:21.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2059,7 +2056,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Steinach-Lehrstelle-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-f%C3%BCr-2027-St_/1375705933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:04.958Z",
+      "crawledAt": "2026-12-24T22:01:20.805Z",
       "addressLocality": "Steinach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2109,7 +2106,7 @@
       "postalCode": "9323",
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:04.958Z",
+      "validThrough": "2027-01-23T22:01:20.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2143,7 +2140,7 @@
       "url": "https://job.schindler.com/ASZ/job/Sch%C3%B6nb%C3%BChl-Servicetechnikerin-Region-Olten-&-Egerkingen-%28mwd%29-80-100-Bern/1457647033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:54.337Z",
+      "crawledAt": "2026-12-24T22:01:20.401Z",
       "addressLocality": "Schönbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2193,7 +2190,7 @@
       "postalCode": "3001",
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T10:13:54.337Z",
+      "validThrough": "2027-02-14T22:01:20.401Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2227,7 +2224,7 @@
       "url": "https://job.schindler.com/SBB/job/Bern-Schnupperlehre-als-Produktionsmechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Bern/1452409533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:48.778Z",
+      "crawledAt": "2026-12-24T22:01:20.004Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2283,7 +2280,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:13:48.778Z",
+      "validThrough": "2027-01-27T22:01:20.004Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2317,7 +2314,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Konstrukteurin-EFZ-%28Lehrstart-2028%29-Luze/1447639333/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:00.889Z",
+      "crawledAt": "2026-12-24T22:01:19.607Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2382,7 +2379,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:00.889Z",
+      "validThrough": "2027-01-23T22:01:19.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2416,7 +2413,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Fachmannfrau-Kundendialog-EFZ-%28Lehrstart-2028%29-Luze/1447489033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:59.266Z",
+      "crawledAt": "2026-12-24T22:01:19.205Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2468,7 +2465,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:59.266Z",
+      "validThrough": "2027-01-23T22:01:19.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2502,7 +2499,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Elektroinstallateurin-EFZ-%28Lehrstart-2028%29-Luze/1447692133/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:49.182Z",
+      "crawledAt": "2026-12-24T22:01:18.810Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2554,7 +2551,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:49.182Z",
+      "validThrough": "2027-01-23T22:01:18.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2588,7 +2585,7 @@
       "url": "https://job.schindler.com/SBB/job/Z%C3%BCrich-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Z%C3%BCri/1452048233/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:37.643Z",
+      "crawledAt": "2026-12-24T22:01:18.395Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2659,7 +2656,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:37.643Z",
+      "validThrough": "2027-01-26T22:01:18.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2693,7 +2690,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Elektronikerin-EFZ-%28Lehrstart-2028%29-Luze/1447698333/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:50.514Z",
+      "crawledAt": "2026-12-24T22:01:17.950Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2745,7 +2742,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:50.514Z",
+      "validThrough": "2027-01-23T22:01:17.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2770,7 +2767,7 @@
       "description": "Wir sind AS Aufzüge\n\nAS Aufzüge ist schweizweiter Partner für die Montage, Modernisierung und den Unterhalt von Aufzügen. Die Vielfältigkeit und Individualisierung unserer Produkte zeichnet uns aus. Sei auch du so einzigartig wie wir!\n\nErlebe den AS-Spirit als\n\nAufzugsmonteur*in (m/w/d) 80-100%\n\nDurch deinen Start bei AS Aufzüge profitierst du von einem wertschätzenden und familiären Umfeld mit viel Teamspirit. Deinen Tag gestaltest du dank den flexiblen Arbeitszeiten nach deinen Bedürfnissen und wirst von modernem Werkzeug begleitet. Mehr zu uns erfährst du hier: Video\n\nWas dich erwartet\n\n• Komplette Montage von Liftanlagen in Neubauten von A bis Z in deiner Region\n\n• Proaktive, sicherheitsbewusste und effiziente Arbeitsweise auf der Baustelle\n\n• Selbständige Organisation deiner Arbeit und kundenorientiertes Verhalten mit verschiedenen Ansprechpersonen\n\n• Betreuung deiner Anlagen bis zur internen Abnahme\n\nWas du mitbringst\n\n• Handwerkliche Ausbildung und gutes technisches Geschick\n\n• Baustellenerfahrung von Vorteil\n\n• Gute körperliche Verfassung und schwindelfrei\n\n• Gültiger Führerschein – ohne geht’s nicht\n\n• Selbstständiges Arbeiten auf der Baustelle macht dir Spass\n\nDeine vielen Vorteile\n\n• Zweimonatige Ausbildung als Vorbereitung auf deine neue Funktion (Lift Camp) bei vollem Lohn\n\n• Exzellente Entwicklungsmöglichkeiten\n\n• Individuelle Arbeitszeiten\n\n• Eigenes Firmenfahrzeug\n\nBefördere dich jetzt selbst:\n\nBei Fragen steht dir Ilma Jakupovic, unter (+41) 414453158 oder ilma.jakupovic@schindler.com gerne zur Verfügung.\n\nBei AS legen wir Wert auf Inklusion und Vielfalt und praktizieren Gleichberechtigung, um gleiche Chancen für alle zu schaffen. Wir sind bestrebt, alle qualifizierten Bewerbenden ohne Rücksicht auf Alter, ethnische Herkunft, Hautfarbe, Religionszugehörigkeit, Gewerkschaftszugehörigkeit, Geschlecht, Geschlechtsidentität, sexuelle Orientierung, Familienstand, nationale Herkunft, Nationalität, genetische Veranlagung und Gesundheit oder Behinderung für eine Einstellung in Betracht zu ziehen.",
       "descriptionByLocale": {
         "it": "Siamo ascensori AS\n\nAS Elevators è un partner svizzero per l'assemblaggio, l'ammodernamento e la manutenzione di ascensori. La diversità e l'individualizzazione dei nostri prodotti ci distingue. Sii unico come noi!\n\nSperimentare lo Spirito AS\n\nApparecchio di sollevamento* in (m/f/d) 80-100 %\n\nAttraverso il vostro inizio presso AS Elevators si beneficia di un ambiente familiare e apprezzativo con un sacco di spirito di squadra. Grazie alle ore di lavoro flessibili, si progetta la giornata in base alle proprie esigenze e sono accompagnati da strumenti moderni. Scopri di più su di noi qui: Video\n\nCosa aspettarsi\n\n• Installazione completa di ascensori in nuovi edifici da A a Z nella vostra regione\n\n• Metodi di lavoro proattivi, sicuri ed efficienti sul cantiere\n\n• Organizzazione indipendente del vostro lavoro e comportamento orientato al cliente con diverse persone di contatto\n\n• Cura delle vostre strutture fino all'accettazione interna\n\nCosa porti\n\n• Artigianato e buone competenze tecniche\n\n• L'esperienza del sito di costruzione è utile\n\n• Buone condizioni fisiche e senza vertigini\n\n• Licenza valida del driver – non puoi fare a meno di esso\n\n• Lavorare indipendentemente sul cantiere ti fa divertire\n\nI numerosi vantaggi\n\n• Formazione di due mesi in preparazione per la vostra nuova funzione (campo di sollevamento) a salario pieno\n\n• Opportunità di sviluppo eccellenti\n\n• Ore lavorative individuali\n\n• Veicolo aziendale\n\nPromuovi te stesso ora:\n\nSe avete domande, si prega di contattare Ilma Jakupovic al (+41) 414453158 o ilma.jakupovic@schindler.com.\n\nA AS, apprezziamo l'inclusione e la diversità e la pratica uguaglianza per creare pari opportunità per tutti. Ci impegniamo a considerare tutti i candidati qualificati per il reclutamento, indipendentemente dall'età, dall'origine etnica, dal colore, dalla religione, dall'appartenenza al sindacato, dal sesso, dall'identità di genere, dall'orientamento sessuale, dallo stato civile, dall'origine nazionale, dalla nazionalità, dalla predisposizione genetica e dalla salute o dalla disabilità.",
-        "en": "We are AS Elevators\n\nAS Elevators is a Swiss-wide partner for the assembly, modernization and maintenance of elevators. The diversity and individualization of our products distinguishes us. Be as unique as we are!\n\nExperience the AS Spirit as\n\nElevator fitter*in (m/f/d) 80-100 %\n\nThrough your start at AS Elevators you benefit from an appreciative and family environment with a lot of team spirit. Thanks to the flexible working hours, you design your day according to your needs and are accompanied by modern tools. Find out more about us here: Video\n\nWhat to expect\n\n• Complete installation of lifts in new buildings from A to Z in your region\n\n• Proactive, safety-conscious and efficient working methods on the construction site\n\n• Independent organization of your work and customer-oriented behavior with different contacts\n\n• Support of your facilities until internal acceptance\n\nWhat you bring\n\n• Craftsmanship and good technical skills\n\n• Building site experience is beneficial\n\n• Good physical condition and vertigo-free\n\n• Valid driver’s license – you can’t do without it\n\n• Working independently on the construction site makes you fun\n\nYour many advantages\n\n• Two-month training in preparation for your new function (lift camp) at full wage\n\n• Excellent development opportunities\n\n• Individual working hours\n\n• Own company vehicle\n\nPromote yourself now:\n\nIf you have any questions, please contact Ilma Jakupovic at (+41) 414453158 or ilma.jakupovic@schindler.com.\n\nAt AS, we value inclusion and diversity and practice equality to create equal opportunities for all. We strive to consider all qualified applicants for recruitment, irrespective of age, ethnic origin, colour, religion, trade union membership, gender, gender identity, sexual orientation, marital status, national origin, nationality, genetic predisposition and health or disability.",
+        "en": "We are AS Elevators\n\nAS Elevators is a Swiss-wide partner for the assembly, modernization and maintenance of elevators. The diversity and individualization of our products distinguishes us. Be as unique as we are!\n\nExperience the AS Spirit as\n\nElevator fitter*in (m/f/d) 80-100 %\n\nThrough your start at AS Elevators you benefit from an appreciative and family environment with a lot of team spirit. Thanks to the flexible working hours, you design your day according to your needs and are accompanied by modern tools. Find out more about us here: Video\n\nWhat to expect\n\n• Complete installation of lifts in new buildings from A to Z in your region\n\n• Proactive, safety-conscious and efficient working methods on the construction site\n\n• Independent organization of your work and customer-oriented behavior with different contacts\n\n• Care of your facilities until internal acceptance\n\nWhat you bring\n\n• Craftsmanship and good technical skills\n\n• Building site experience is beneficial\n\n• Good physical condition and vertigo-free\n\n• Valid driver’s license – you can’t do without it\n\n• Working independently on the construction site makes you fun\n\nYour many advantages\n\n• Two-month training in preparation for your new function (lift camp) at full wage\n\n• Excellent development opportunities\n\n• Individual working hours\n\n• Own company vehicle\n\nPromote yourself now:\n\nIf you have any questions, please contact Ilma Jakupovic at (+41) 414453158 or ilma.jakupovic@schindler.com.\n\nAt AS, we value inclusion and diversity and practice equality to create equal opportunities for all. We strive to consider all qualified applicants for recruitment, irrespective of age, ethnic origin, colour, religion, trade union membership, gender, gender identity, sexual orientation, marital status, national origin, nationality, genetic predisposition and health or disability.",
         "de": "Wir sind AS Aufzüge\n\nAS Aufzüge ist schweizweiter Partner für die Montage, Modernisierung und den Unterhalt von Aufzügen. Die Vielfältigkeit und Individualisierung unserer Produkte zeichnet uns aus. Sei auch du so einzigartig wie wir!\n\nErlebe den AS-Spirit als\n\nAufzugsmonteur*in (m/w/d) 80-100%\n\nDurch deinen Start bei AS Aufzüge profitierst du von einem wertschätzenden und familiären Umfeld mit viel Teamspirit. Deinen Tag gestaltest du dank den flexiblen Arbeitszeiten nach deinen Bedürfnissen und wirst von modernem Werkzeug begleitet. Mehr zu uns erfährst du hier: Video\n\nWas dich erwartet\n\n• Komplette Montage von Liftanlagen in Neubauten von A bis Z in deiner Region\n\n• Proaktive, sicherheitsbewusste und effiziente Arbeitsweise auf der Baustelle\n\n• Selbständige Organisation deiner Arbeit und kundenorientiertes Verhalten mit verschiedenen Ansprechpersonen\n\n• Betreuung deiner Anlagen bis zur internen Abnahme\n\nWas du mitbringst\n\n• Handwerkliche Ausbildung und gutes technisches Geschick\n\n• Baustellenerfahrung von Vorteil\n\n• Gute körperliche Verfassung und schwindelfrei\n\n• Gültiger Führerschein – ohne geht’s nicht\n\n• Selbstständiges Arbeiten auf der Baustelle macht dir Spass\n\nDeine vielen Vorteile\n\n• Zweimonatige Ausbildung als Vorbereitung auf deine neue Funktion (Lift Camp) bei vollem Lohn\n\n• Exzellente Entwicklungsmöglichkeiten\n\n• Individuelle Arbeitszeiten\n\n• Eigenes Firmenfahrzeug\n\nBefördere dich jetzt selbst:\n\nBei Fragen steht dir Ilma Jakupovic, unter (+41) 414453158 oder ilma.jakupovic@schindler.com gerne zur Verfügung.\n\nBei AS legen wir Wert auf Inklusion und Vielfalt und praktizieren Gleichberechtigung, um gleiche Chancen für alle zu schaffen. Wir sind bestrebt, alle qualifizierten Bewerbenden ohne Rücksicht auf Alter, ethnische Herkunft, Hautfarbe, Religionszugehörigkeit, Gewerkschaftszugehörigkeit, Geschlecht, Geschlechtsidentität, sexuelle Orientierung, Familienstand, nationale Herkunft, Nationalität, genetische Veranlagung und Gesundheit oder Behinderung für eine Einstellung in Betracht zu ziehen.",
         "fr": "Nous sommes des ascenseurs AS\n\nAS Lifts est un partenaire suisse pour l'assemblage, la modernisation et l'entretien des ascenseurs. La diversité et l'individualisation de nos produits nous distinguent. Soyez aussi unique que nous!\n\nExpérience de l'Esprit AS comme\n\nMonteur d'ascenseur* en (h/f/d) 80-100 %\n\nGrâce à votre départ chez AS Ascenseurs, vous bénéficiez d'un environnement apprécié et familial avec beaucoup d'esprit d'équipe. Grâce aux horaires flexibles, vous concevez votre journée en fonction de vos besoins et êtes accompagné d'outils modernes. En savoir plus sur nous ici: Vidéo\n\nÀ quoi s'attendre\n\n• Installation complète des ascenseurs dans les nouveaux bâtiments de A à Z dans votre région\n\n• Méthodes de travail proactives, soucieuses de la sécurité et efficaces sur le chantier\n\n• Organisation indépendante de votre travail et comportement orienté client avec différentes personnes de contact\n\n• Soins de vos installations jusqu'à l'acceptation interne\n\nCe que vous apportez\n\n• Artisanat et bonnes compétences techniques\n\n• L'expérience du chantier est bénéfique\n\n• Bonne condition physique et sans vertige\n\n• Permis de conduire valide – vous ne pouvez pas faire sans\n\n• Travailler indépendamment sur le chantier vous rend amusant\n\nVos nombreux avantages\n\n• Formation de deux mois en préparation à votre nouvelle fonction (camp de transport) à plein salaire\n\n• Excellentes possibilités de développement\n\n• Heures de travail individuelles\n\n• Véhicule propre\n\nFaites-vous la promotion:\n\nSi vous avez des questions, veuillez contacter Ilma Jakupovic au (+41) 414453158 ou ilma.jakupovic@schindler.com.\n\nChez AS, nous apprécions l'inclusion, la diversité et la pratique de l'égalité pour créer l'égalité des chances pour tous. Nous nous efforçons d'examiner tous les candidats qualifiés pour le recrutement, indépendamment de l'âge, de l'origine ethnique, de la couleur, de la religion, de l'appartenance syndicale, du sexe, de l'identité de genre, de l'orientation sexuelle, de l'état matrimonial, de l'origine nationale, de la nationalité, de la prédisposition génétique et de la santé ou du handicap."
       },
@@ -2779,7 +2776,7 @@
       "url": "https://job.schindler.com/ASZ/job/Wettswil-Einstieg-als-Aufzugsmonteur-Region-ZHAG-%28mwd%29-80-100-Z%C3%BCri/1123499901/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:03.338Z",
+      "crawledAt": "2026-12-24T22:01:17.567Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2829,7 +2826,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:03.338Z",
+      "validThrough": "2027-01-23T22:01:17.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2863,7 +2860,7 @@
       "url": "https://job.schindler.com/SCH_Fitter/job/Visp-Aufzugsmonteurin-im-Oberwallis-%28mwd%29-80-100-Wall/1380428233/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:01.296Z",
+      "crawledAt": "2026-12-24T22:01:17.157Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -2934,7 +2931,7 @@
       "postalCode": "3930",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:01.296Z",
+      "validThrough": "2027-01-23T22:01:17.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2968,7 +2965,7 @@
       "url": "https://job.schindler.com/Schindler/job/Bussigny-Technicien-de-Service-r%C3%A9gion-Lausanne-%28hfd%29-80-100-Vaud/1442922633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:14:02.940Z",
+      "crawledAt": "2026-12-24T22:01:16.743Z",
       "addressLocality": "Bussigny",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3015,7 +3012,7 @@
       "postalCode": "1030",
       "streetAddress": "Bussigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:02.940Z",
+      "validThrough": "2027-01-23T22:01:16.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3049,7 +3046,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Neuch%C3%A2tel-Technicien-de-service-canton-Neuch%C3%A2tel-%28hfd%29-100-Neuc/1468576733/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:14:04.536Z",
+      "crawledAt": "2026-12-24T22:01:16.328Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -3093,7 +3090,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:14:04.536Z",
+      "validThrough": "2027-03-22T22:01:16.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3127,7 +3124,7 @@
       "url": "https://job.schindler.com/SBB/job/Locarno-Apprendistato-Elettronicoa-AFC-per-il-2027-Tici/1375715533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T10:13:33.161Z",
+      "crawledAt": "2026-12-24T22:01:15.912Z",
       "addressLocality": "Locarno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -3206,7 +3203,7 @@
       "postalCode": "6600",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:33.161Z",
+      "validThrough": "2027-01-23T22:01:15.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3240,7 +3237,7 @@
       "url": "https://job.schindler.com/SCH_Fitter/job/Chur-Montagechefin-Region-Graub%C3%BCnden-%28mwd%29-100-Grau/1468278833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:55.989Z",
+      "crawledAt": "2026-12-24T22:01:15.498Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3290,7 +3287,7 @@
       "postalCode": "7000",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:13:55.989Z",
+      "validThrough": "2027-03-21T22:01:15.498Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3324,7 +3321,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Oberentfelden-Reparaturtechnikerin-in-der-Region-Aarau-%28mwd%29-80-100-Aarg/1464947833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:56.387Z",
+      "crawledAt": "2026-12-24T22:01:15.110Z",
       "addressLocality": "Oberentfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3374,7 +3371,7 @@
       "postalCode": "5036",
       "streetAddress": "Oberentfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:13:56.387Z",
+      "validThrough": "2027-03-10T22:01:15.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3408,7 +3405,7 @@
       "url": "https://job.schindler.com/SCH_Fitter/job/Z%C3%BCrich-Monteurin-f%C3%BCr-Aufzugsanlagen-im-Grossraum-Z%C3%BCrich-mit-F%C3%BChrungspotenzial-%28mwd%29-80-100-Z%C3%BCri/1159664001/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:32.759Z",
+      "crawledAt": "2026-12-24T22:01:14.699Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3464,7 +3461,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:32.759Z",
+      "validThrough": "2027-01-23T22:01:14.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3498,7 +3495,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Z%C3%BCrich-Servicetechnikerin-mit-Potenzial-in-der-Region-Z%C3%BCrich-%28mwd%29-80-100-Z%C3%BCri/1239281901/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:56.778Z",
+      "crawledAt": "2026-12-24T22:01:14.289Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3553,7 +3550,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:56.778Z",
+      "validThrough": "2027-01-23T22:01:14.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3587,7 +3584,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Chur-Technikerin-Reparaturen-f%C3%BCr-Aufz%C3%BCge-Region-Graub%C3%BCnden-%28mwd%29-80-100-Grau/1460618033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:47.151Z",
+      "crawledAt": "2026-12-24T22:01:13.888Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3633,7 +3630,7 @@
       "postalCode": "7000",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:13:47.151Z",
+      "validThrough": "2027-02-23T22:01:13.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3667,7 +3664,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Verk%C3%A4uferin-Modernisierung-%28mwd%29-80-100-Luze/1463042233/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:34.791Z",
+      "crawledAt": "2026-12-24T22:01:13.460Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3717,7 +3714,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:13:34.791Z",
+      "validThrough": "2027-03-03T22:01:13.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3751,7 +3748,7 @@
       "url": "https://job.schindler.com/Schindler/job/Winterthur-LagermitarbeiterChauffeurAllrounder-%28mwd%29%2C-80-Z%C3%BCri/1434197533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:34.393Z",
+      "crawledAt": "2026-12-24T22:01:13.056Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3804,7 +3801,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:13:34.393Z",
+      "validThrough": "2027-03-16T22:01:13.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3838,7 +3835,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Z%C3%BCrich-Reparaturtechnikerin-in-der-Region-Z%C3%BCrich-%28mwd%29-80-100-Z%C3%BCri/1277224001/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:58.414Z",
+      "crawledAt": "2026-12-24T22:01:12.642Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3911,7 +3908,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:58.414Z",
+      "validThrough": "2027-01-23T22:01:12.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3945,7 +3942,7 @@
       "url": "https://job.schindler.com/SCH_Fitter/job/Oberentfelden-Aufzugsmonteur-in-der-Region-Aarau-%28mwd%29-80-100-Aarg/1368065233/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:33.968Z",
+      "crawledAt": "2026-12-24T22:01:12.185Z",
       "addressLocality": "Oberentfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3999,7 +3996,7 @@
       "postalCode": "5036",
       "streetAddress": "Oberentfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:33.968Z",
+      "validThrough": "2027-01-23T22:01:12.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4033,7 +4030,7 @@
       "url": "https://job.schindler.com/Schindler/job/Gen%C3%A8ve-Coordinateur-de-projet-Gen%C3%A8/1463925033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:13:58.007Z",
+      "crawledAt": "2026-12-24T22:01:11.774Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4083,7 +4080,7 @@
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:13:58.007Z",
+      "validThrough": "2027-03-07T22:01:11.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4117,7 +4114,7 @@
       "url": "https://job.schindler.com/ASZ/job/Wettswil-Projektleiterin-%28mwd%29-80-100-Z%C3%BCri/1463804833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:33.565Z",
+      "crawledAt": "2026-12-24T22:01:11.385Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4165,7 +4162,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:13:33.565Z",
+      "validThrough": "2027-03-07T22:01:11.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4199,7 +4196,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Z%C3%BCrich-Servicetechnikerin-im-Bereich-Fahrtreppen-%28mwd%29-80-100-Z%C3%BCri/1467307633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:58.840Z",
+      "crawledAt": "2026-12-24T22:01:10.934Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4249,7 +4246,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:13:58.840Z",
+      "validThrough": "2027-03-17T22:01:10.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4283,7 +4280,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Ebikon-Servicetechnikerin-in-der-Region-Zug-80-100-%28mwd%29-Luze/1435234433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:35.608Z",
+      "crawledAt": "2026-12-24T22:01:10.502Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4335,7 +4332,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:35.608Z",
+      "validThrough": "2027-01-23T22:01:10.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4369,7 +4366,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Technischer-Sachbearbeiter-Ersatzteile-%28mwd%29-80-100-Luze/1423401333/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:04.136Z",
+      "crawledAt": "2026-12-24T22:01:10.068Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4419,7 +4416,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:04.136Z",
+      "validThrough": "2027-01-23T22:01:10.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4453,7 +4450,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Polymechanikerin-EFZ-Way-Up-%28Lehrstart-2028%29-Luze/1447669633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:01.730Z",
+      "crawledAt": "2026-12-24T22:01:09.664Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4505,7 +4502,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:01.730Z",
+      "validThrough": "2027-01-23T22:01:09.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4539,7 +4536,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Kaufmannfrau-EFZ-%28Lehrstart-2028%29-Luze/1447602633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:00.493Z",
+      "crawledAt": "2026-12-24T22:01:09.256Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4591,7 +4588,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:00.493Z",
+      "validThrough": "2027-01-23T22:01:09.256Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4625,7 +4622,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Mediamatikerin-EFZ-%28Lehrstart-2028%29-Luze/1447604333/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:00.063Z",
+      "crawledAt": "2026-12-24T22:01:08.862Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4677,7 +4674,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:14:00.063Z",
+      "validThrough": "2027-01-23T22:01:08.862Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4711,7 +4708,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Informatikerin-EFZ-Fachrichtung-Applikationsentwicklung-%28Lehrstart-2028%29-Luze/1447520833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:59.661Z",
+      "crawledAt": "2026-12-24T22:01:08.449Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4763,7 +4760,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:59.661Z",
+      "validThrough": "2027-01-23T22:01:08.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4797,7 +4794,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Collaborateur-technique-pi%C3%A8ces-de-rechange-%28hfd%29-80-100-Luce/1460956533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:14:02.538Z",
+      "crawledAt": "2026-12-24T22:01:08.029Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4847,7 +4844,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:14:02.538Z",
+      "validThrough": "2027-02-24T22:01:08.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4881,7 +4878,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Leiter-Schindler-Repro-%28mwd%29-80-100-Luze/1458433633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:02.133Z",
+      "crawledAt": "2026-12-24T22:01:07.600Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4938,7 +4935,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:14:02.133Z",
+      "validThrough": "2027-02-16T22:01:07.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4972,7 +4969,7 @@
       "url": "https://job.schindler.com/SBB/job/Winterthur-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Z%C3%BCri/1452067633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:42.608Z",
+      "crawledAt": "2026-12-24T22:01:07.192Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5051,7 +5048,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:42.608Z",
+      "validThrough": "2027-01-26T22:01:07.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5085,7 +5082,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-Luze/1452127133/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:43.041Z",
+      "crawledAt": "2026-12-24T22:01:06.732Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -5147,7 +5144,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:43.041Z",
+      "validThrough": "2027-01-26T22:01:06.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5181,7 +5178,7 @@
       "url": "https://job.schindler.com/ASZ/job/Arlesheim-Servicetechnikerin-Region-Basel-%28mwd%29-80-100-Base/1459780733/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:46.324Z",
+      "crawledAt": "2026-12-24T22:01:06.291Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -5235,7 +5232,7 @@
       },
       "streetAddress": "Arlesheim",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T10:13:46.324Z",
+      "validThrough": "2027-02-21T22:01:06.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5269,7 +5266,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Bern-Servicetechnikerin-Region-Bern-%28mwd%29-80-100-Bern/1433222433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:45.930Z",
+      "crawledAt": "2026-12-24T22:01:05.870Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5319,7 +5316,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:45.930Z",
+      "validThrough": "2027-01-23T22:01:05.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5353,7 +5350,7 @@
       "url": "https://job.schindler.com/Schindler/job/Z%C3%BCrich-Servicetechnikerin-in-der-Stadt-Z%C3%BCrich-%28mwd%29%2C-80-100-Z%C3%BCri/1451676933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:41.806Z",
+      "crawledAt": "2026-12-24T22:01:05.455Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5405,7 +5402,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:41.806Z",
+      "validThrough": "2027-01-25T22:01:05.455Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5439,7 +5436,7 @@
       "url": "https://job.schindler.com/Schindler/job/Oberentfelden-Studium-&-Karriere%21-Starte-bei-uns-im-Backoffice%2C-60-80-Aarg/1466634833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:55.569Z",
+      "crawledAt": "2026-12-24T22:01:05.052Z",
       "addressLocality": "Oberentfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -5489,7 +5486,7 @@
       "postalCode": "5036",
       "streetAddress": "Oberentfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:13:55.569Z",
+      "validThrough": "2027-03-16T22:01:05.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5523,7 +5520,7 @@
       "url": "https://job.schindler.com/SCH_Fitter/job/Winterthur-Lastwagenmechaniker-Landmaschinenmechaniker-als-Aufzugsmonteur-in-Winterthur-Z%C3%BCri/1468287933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:14:03.732Z",
+      "crawledAt": "2026-12-24T22:01:04.650Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5580,7 +5577,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:14:03.732Z",
+      "validThrough": "2027-03-21T22:01:04.650Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5614,7 +5611,7 @@
       "url": "https://job.schindler.com/Schindler/job/Z%C3%BCrich-Projektleiterin-%28mwd%29%2C-80-100-Z%C3%BCri/1455853333/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:57.585Z",
+      "crawledAt": "2026-12-24T22:01:04.223Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5664,7 +5661,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T10:13:57.585Z",
+      "validThrough": "2027-02-08T22:01:04.223Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5698,7 +5695,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Senior-Payroll-Specialist-%28mwd%29-80-100-Schwerpunkt-internationale-Payroll-Luze/1464536933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:45.540Z",
+      "crawledAt": "2026-12-24T22:01:03.810Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -5748,7 +5745,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:13:45.540Z",
+      "validThrough": "2027-03-09T22:01:03.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5782,7 +5779,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Sch%C3%B6nb%C3%BChl-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-Bern/1452152733/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:43.903Z",
+      "crawledAt": "2026-12-24T22:01:03.362Z",
       "addressLocality": "Schönbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5840,7 +5837,7 @@
       "postalCode": "3001",
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:43.903Z",
+      "validThrough": "2027-01-26T22:01:03.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5865,7 +5862,7 @@
       "description": "Über zwei Milliarden Menschen vertrauen täglich auf Schindler. Unsere langjährige Erfahrung und Innovationskraft machen uns zur Nummer eins im Schweizer Aufzugs- und Fahrtreppengeschäft. Als Teil der Schindler Familie gestaltest du Orte für alle barrierefreier, inklusiver und nachhaltiger. Wir kombinieren Innovation, Sicherheit sowie Inklusion und Diversität innerhalb des Unternehmens. Werde Teil unserer 150-jährigen Erfolgsgeschichte und gestalte die Zukunft der Mobilität mit.\n\nGemeinsam ein Stockwerk nach oben als\n\nHydraulik-Techniker*in Aufzüge Region Mitte (m/w/d) 80-100%\n\nDein Tag – dein Plan! Gestalte deine 40-Stunden-Woche nach deinen Bedürfnissen. Wir legen grossen Wert auf deine Weiterentwicklung und bieten dir genau das, was du brauchst. Mehr über uns erfährst du in diesem Video\n\nDeine neuen Herausforderungen:\n\n• Mit deinem Know-how in Reparaturen und Umbauten tauschst du mechanische, hydraulische und elektrische Komponenten an hydraulischen Liftanlagen aus.\n\n• Ersetzung von Steuerungs- und Hydraulikkomponenten im Aufzugsschacht und Maschinenraum\n\n• Deine Fingerfertigkeit und dein technisches Verständnis kommen bei der Montage und Inbetriebnahme von Aufzugshydraulik voll zum Einsatz.\n\n• Wenn es hakt, packst du an: Du analysierst Probleme, findest Lösungen und bringst die Anlagen wieder in Schwung\n\n• Du hast den Blick für das Wesentliche und führst Zustandsanalysen sowie Bestandesaufnahmen an bestehenden Aufzugsanlagen durch\n\n• Du bist die erste Kontaktperson für unsere Kunden während deinen Arbeiten vor Ort\n\n• Gemeinsam optimieren wir weiter! Du unterstützt den stetigen Verbesserungsprozess des Wachsenden Hydraulik Service Centers und der internen Abläufe mit deinen Ideen und deinem Know-how\n\nDeine idealen Voraussetzungen:\n\n• Mit deiner selbstständigen und strukturierten Arbeitsweise. Du übernimmst Verantwortung und hast den Anspruch, saubere Arbeit abzuliefern.\n\n• Mit deiner Lösungsorientierung und deinem Fokus auf Dienstleistung. Du hast stets das Ziel vor Augen, die besten Lösungen für unsere Kunden zu finden.\n\n• Mit deinem Engagement und deinem Drive, Dinge voranzutreiben und kontinuierlich zu verbessern.\n\n• Eine abgeschlossene Berufslehre im Bereich Hydraulik, Landmaschinenmechanik, Mechanik, Landwirtschaftsmechanik oder Elektrotechnik.\n\n• Mehrjährige Berufserfahrung, idealerweise im Bereich Hydraulik oder Aufzugstechnik: du weisst, wie man auch bei Druck den Überblick behält.\n\n• Reisebereitschaft innerhalb der Schweiz: du liebst die Abwechslung und neue Herausforderungen vor Ort.\n\n• Du bist eine selbständige und zuverlässige Persönlichkeit mit hoher Eigeninitiative\n\n• Freude am Umgang mit Kunden\n\n• Gute Deutschkenntnisse\n\n• Fahrausweis PW (Kat. B)\n\nUnsere Benefits:\n\n• Zusammenarbeit auf Augenhöhe: Zusammenarbeit in einem motivierten Spezialistenteam von 9 Leuten in einem familiären Umfeld.\n\n• Solide Aus- und Weiterbildung: Zwei Monate Ausbildung als Vorbereitung auf deine neue Funktion (LiftCamp) sowie hydraulische Zusatzausbildungen\n\n• Entlöhnung und Spesen: Gute Entlöhnung mit vielen Extras. Verpflegungsspesen sowie Hotelkosten bei Einsetzen ausserhalb des Wohngebiets.\n\n• Work-Life-Balance: 40h Woche, 25 bis 30 Ferientage, flexible Arbeitszeiten, Teilzeitpensum und unbezahlter Urlaub\n\n• Gesunde Arbeitsumgebung: Hohe Gesundheits- & Sicherheitsstandards und eigenes betriebliches Gesundheitsmanagement inklusive Sozialberatung und Gesundheitsförderung\n\n• Moderner Campus mit eigenem Personalrestaurant & Cafeteria, kostenlosem Parkhaus, sehr gutem ÖV-Anschluss sowie einem Park zum Verweilen\n\n• Mitarbeitervergünstigungen: Beteiligung am ÖV-Abo, Flottenrabatte und vergünstigte Versicherungsprämien sowie «Corporate Benefits»\n\n• Kulturelle Vielfalt und Inklusion & Diversität innerhalb des Unternehmens\n\nBist du bereit, neue Wege zu gehen? Werde Teil von #TeamSchindler!\n\nWeitere Informationen findest du unter: www.schindler.ch/karriere",
       "descriptionByLocale": {
         "it": "Più di due miliardi di persone si affidano a Schindler ogni giorno. I nostri molti anni di esperienza e di forza innovativa ci rendono il numero uno nel settore dell'ascensore e delle scale mobili svizzere. Nell'ambito della famiglia Schindler, progetta posti per tutti più accessibili, inclusivi e sostenibili. Uniamo innovazione, sicurezza e inclusione e diversità all'interno dell'azienda. Diventa parte della nostra storia di successo di 150 anni e modella il futuro della mobilità.\n\nInsieme un piano come\n\nTecnico idraulico* nel centro della regione ascensori (m/f/d) 80-100 %\n\nLa tua giornata – il tuo piano! Progetta la tua settimana di 40 ore secondo le tue esigenze. Alleghiamo grande importanza per il vostro ulteriore sviluppo e vi offriamo esattamente ciò di cui avete bisogno. Scopri di più su di noi in questo video\n\nLe nuove sfide:\n\n• Con il tuo know-how in riparazioni e conversioni, puoi scambiare componenti meccanici, idraulici ed elettrici su impianti di sollevamento idraulici.\n\n• Sostituzione del controllo e dei componenti idraulici nell'albero dell'ascensore e nella sala motore\n\n• La vostra destrezza e comprensione tecnica sono pienamente utilizzati nel montaggio e messa in servizio dell'impianto idraulico dell'ascensore.\n\n• Quando colpisce, si affronta: si analizzano i problemi, trovare soluzioni e recuperare le piante in pista\n\n• Avete un occhio per gli elementi essenziali e fate analisi delle condizioni e inventari sui sistemi di ascensore esistenti\n\n• Sei la prima persona di contatto per i nostri clienti durante il tuo lavoro sul sito\n\n• Insieme continuiamo a ottimizzare! Sosteni il continuo processo di miglioramento del Centro di assistenza idraulica in crescita e i processi interni con le tue idee e know-how\n\nLe vostre condizioni ideali:\n\n• Con il vostro metodo di lavoro indipendente e strutturato. Si assume la responsabilità e ha la pretesa di fornire lavoro pulito.\n\n• Con l'orientamento della soluzione e la vostra attenzione al servizio. Hai sempre l'obiettivo di trovare le migliori soluzioni per i nostri clienti.\n\n• Con il vostro impegno e guidare per guidare le cose avanti e continuamente migliorare.\n\n• Apprendistato completato nel campo dell'idraulica, meccanica delle macchine agricole, meccanica, meccanica agricola o ingegneria elettrica.\n\n• Diversi anni di esperienza professionale, idealmente nel campo dell'idraulica o della tecnologia dell'ascensore: sai come tenere traccia della pressione.\n\n• Volontà di viaggiare in Svizzera: amate varietà e nuove sfide in loco.\n\n• Sei una personalità indipendente e affidabile con un alto livello di iniziativa\n\n• Gioia nel trattare con i clienti\n\n• Buona conoscenza del tedesco\n\n• Biglietto PW (Cat. B)\n\nI nostri vantaggi:\n\n• Collaborazione a livello degli occhi: collaborazione in un team specializzato motivato di 9 persone in un ambiente familiare.\n\n• Formazione solida: due mesi di formazione in preparazione per la vostra nuova funzione (LiftCamp) e formazione idraulica aggiuntiva\n\n• Remunerazione e spese: Buona remunerazione con molti extra. Spese di catering così come i costi dell'hotel durante l'installazione al di fuori della zona residenziale.\n\n• Bilancia della vita lavorativa: 40h settimana, 25-30 giorni di vacanza, orari di lavoro flessibili, lavoro part-time e congedo non pagato\n\n• Ambiente di lavoro sano: elevati standard di salute e sicurezza e gestione della salute professionale, compresa la consulenza sociale e la promozione della salute\n\n• campus moderno con il proprio personale ristorante e caffetteria, parcheggio gratuito, molto buona connessione di trasporto pubblico e un parco per rimanere\n\n• Benefici dei dipendenti: partecipazione alla sottoscrizione dei trasporti pubblici, sconti della flotta e premi assicurativi convenzionati e “Corporate Benefits”\n\n• Diversità culturale e inclusione e diversità all'interno dell'azienda\n\nSei pronto a fare nuove strade? Diventa parte di #TeamSchindler!\n\nUlteriori informazioni sono disponibili su: www.schindler.ch/karriere",
-        "en": "Over two billion people rely on Schindler every day. Our many years of experience and innovative strength make us number one in the Swiss elevator and escalator business. As part of the Schindler family, you design places for everyone more accessible, inclusive and sustainable. We combine innovation, security and inclusion and diversity within the company. Become part of our 150-year success story and shape the future of mobility.\n\nTogether one floor up as\n\nHydraulic technician*in elevators region center (m/f/d) 80-100 %\n\nYour day – your plan! Design your 40-hour week according to your needs. We attach great importance to your further development and offer you exactly what you need. Learn more about us in this video\n\nYour new challenges:\n\n• With your know-how in repairs and conversions, you can exchange mechanical, hydraulic and electrical components on hydraulic lift systems.\n\n• Replacement of control and hydraulic components in the elevator shaft and engine room\n\n• Your dexterity and technical understanding are fully used in the assembly and commissioning of elevator hydraulics.\n\n• When it hits, you tackle: You analyze problems, find solutions and get the plants back on track\n\n• You have an eye for the essentials and carry out condition analyses and inventories on existing elevator systems\n\n• You are the first contact person for our customers during your work on site\n\n• Together we continue to optimize! You support the continuous improvement process of the Growing Hydraulic Service Center and the internal processes with your ideas and know-how\n\nYour ideal conditions:\n\n• With your independent and structured working method. You take responsibility and have the claim to deliver clean work.\n\n• With your solution orientation and your focus on service. You always have the goal of finding the best solutions for our customers.\n\n• With your commitment and drive to drive things forward and continuously improve.\n\n• A completed apprenticeship in the field of hydraulics, agricultural machinery mechanics, mechanics, agricultural mechanics or electrical engineering.\n\n• Several years of professional experience, ideally in the field of hydraulics or elevator technology: you know how to keep track of pressure.\n\n• Willingness to travel within Switzerland: you love variety and new challenges on site.\n\n• You are an independent and reliable personality with a high level of initiative\n\n• Joy in dealing with customers\n\n• Good knowledge of German\n\n• Ticket PW (Cat. B)\n\nOur benefits:\n\n• Collaboration at eye level: Collaboration in a motivated specialist team of 9 people in a family environment.\n\n• Solid education and training: Two months of training in preparation for your new function (LiftCamp) as well as additional hydraulic training\n\n• Remuneration and expenses: Good remuneration with many extras. Catering expenses as well as hotel costs when settling outside the residential area.\n\n• Work-life balance: 40h week, 25 to 30 days of holiday, flexible working hours, part-time work and unpaid leave\n\n• Healthy working environment: High health & safety standards and company health management including social counselling and health promotion\n\n• Modern campus with its own staff restaurant & cafeteria, free car park, very good public transport connection and a park to stay\n\n• Employee benefits: participation in the public transport subscription, fleet discounts and discounted insurance premiums as well as “Corporate Benefits”\n\n• Cultural diversity and inclusion & diversity within the company\n\nAre you ready to go new ways? Become part of #TeamSchindler!\n\nFurther information can be found at: www.schindler.ch/karriere",
+        "en": "Over two billion people rely on Schindler every day. Our many years of experience and innovative strength make us number one in the Swiss elevator and escalator business. As part of the Schindler family, you design places for everyone more accessible, inclusive and sustainable. We combine innovation, security and inclusion and diversity within the company. Become part of our 150-year success story and shape the future of mobility.\n\nTogether one floor up as\n\nHydraulic technician*in elevators region center (m/f/d) 80-100 %\n\nYour day – your plan! Design your 40-hour week according to your needs. We attach great importance to your further development and offer you exactly what you need. Learn more about us in this video\n\nYour new challenges:\n\n• With your know-how in repairs and conversions, you can exchange mechanical, hydraulic and electrical components on hydraulic lift systems.\n\n• Replacement of control and hydraulic components in the elevator shaft and engine room\n\n• Your dexterity and technical understanding are fully used in the assembly and commissioning of elevator hydraulics.\n\n• When it hits, you tackle: You analyze problems, find solutions and get the plants back on track\n\n• You have an eye for the essentials and carry out condition analyses and inventories on existing elevator systems\n\n• You are the first contact person for our customers during your work on site\n\n• Together we continue to optimize! You support the continuous improvement process of the Growing Hydraulic Service Center and the internal processes with your ideas and know-how\n\nYour ideal conditions:\n\n• With your independent and structured working method. You take responsibility and have the claim to deliver clean work.\n\n• With your solution orientation and your focus on service. You always have the goal of finding the best solutions for our customers.\n\n• With your commitment and drive to drive things forward and continuously improve.\n\n• A completed apprenticeship in the field of hydraulics, agricultural machinery mechanics, mechanics, agricultural mechanics or electrical engineering.\n\n• Several years of professional experience, ideally in the field of hydraulics or elevator technology: you know how to keep track of pressure.\n\n• Willingness to travel within Switzerland: you love variety and new challenges on site.\n\n• You are an independent and reliable personality with a high level of initiative\n\n• Joy in dealing with customers\n\n• Good knowledge of German\n\n• Ticket PW (Cat. B)\n\nOur benefits:\n\n• Collaboration at eye level: Collaboration in a motivated specialist team of 9 people in a family environment.\n\n• Solid education and training: Two months of training in preparation for your new function (LiftCamp) as well as additional hydraulic training\n\n• Remuneration and expenses: Good remuneration with many extras. Catering expenses as well as hotel costs when settling outside the residential area.\n\n• Work-life balance: 40h week, 25 to 30 days of vacation, flexible working hours, part-time work and unpaid leave\n\n• Healthy working environment: High health & safety standards and own occupational health management including social counselling and health promotion\n\n• Modern campus with its own staff restaurant & cafeteria, free car park, very good public transport connection and a park to stay\n\n• Employee benefits: participation in the public transport subscription, fleet discounts and discounted insurance premiums as well as “Corporate Benefits”\n\n• Cultural diversity and inclusion & diversity within the company\n\nAre you ready to go new ways? Become part of #TeamSchindler!\n\nFurther information can be found at: www.schindler.ch/karriere",
         "de": "Über zwei Milliarden Menschen vertrauen täglich auf Schindler. Unsere langjährige Erfahrung und Innovationskraft machen uns zur Nummer eins im Schweizer Aufzugs- und Fahrtreppengeschäft. Als Teil der Schindler Familie gestaltest du Orte für alle barrierefreier, inklusiver und nachhaltiger. Wir kombinieren Innovation, Sicherheit sowie Inklusion und Diversität innerhalb des Unternehmens. Werde Teil unserer 150-jährigen Erfolgsgeschichte und gestalte die Zukunft der Mobilität mit.\n\nGemeinsam ein Stockwerk nach oben als\n\nHydraulik-Techniker*in Aufzüge Region Mitte (m/w/d) 80-100%\n\nDein Tag – dein Plan! Gestalte deine 40-Stunden-Woche nach deinen Bedürfnissen. Wir legen grossen Wert auf deine Weiterentwicklung und bieten dir genau das, was du brauchst. Mehr über uns erfährst du in diesem Video\n\nDeine neuen Herausforderungen:\n\n• Mit deinem Know-how in Reparaturen und Umbauten tauschst du mechanische, hydraulische und elektrische Komponenten an hydraulischen Liftanlagen aus.\n\n• Ersetzung von Steuerungs- und Hydraulikkomponenten im Aufzugsschacht und Maschinenraum\n\n• Deine Fingerfertigkeit und dein technisches Verständnis kommen bei der Montage und Inbetriebnahme von Aufzugshydraulik voll zum Einsatz.\n\n• Wenn es hakt, packst du an: Du analysierst Probleme, findest Lösungen und bringst die Anlagen wieder in Schwung\n\n• Du hast den Blick für das Wesentliche und führst Zustandsanalysen sowie Bestandesaufnahmen an bestehenden Aufzugsanlagen durch\n\n• Du bist die erste Kontaktperson für unsere Kunden während deinen Arbeiten vor Ort\n\n• Gemeinsam optimieren wir weiter! Du unterstützt den stetigen Verbesserungsprozess des Wachsenden Hydraulik Service Centers und der internen Abläufe mit deinen Ideen und deinem Know-how\n\nDeine idealen Voraussetzungen:\n\n• Mit deiner selbstständigen und strukturierten Arbeitsweise. Du übernimmst Verantwortung und hast den Anspruch, saubere Arbeit abzuliefern.\n\n• Mit deiner Lösungsorientierung und deinem Fokus auf Dienstleistung. Du hast stets das Ziel vor Augen, die besten Lösungen für unsere Kunden zu finden.\n\n• Mit deinem Engagement und deinem Drive, Dinge voranzutreiben und kontinuierlich zu verbessern.\n\n• Eine abgeschlossene Berufslehre im Bereich Hydraulik, Landmaschinenmechanik, Mechanik, Landwirtschaftsmechanik oder Elektrotechnik.\n\n• Mehrjährige Berufserfahrung, idealerweise im Bereich Hydraulik oder Aufzugstechnik: du weisst, wie man auch bei Druck den Überblick behält.\n\n• Reisebereitschaft innerhalb der Schweiz: du liebst die Abwechslung und neue Herausforderungen vor Ort.\n\n• Du bist eine selbständige und zuverlässige Persönlichkeit mit hoher Eigeninitiative\n\n• Freude am Umgang mit Kunden\n\n• Gute Deutschkenntnisse\n\n• Fahrausweis PW (Kat. B)\n\nUnsere Benefits:\n\n• Zusammenarbeit auf Augenhöhe: Zusammenarbeit in einem motivierten Spezialistenteam von 9 Leuten in einem familiären Umfeld.\n\n• Solide Aus- und Weiterbildung: Zwei Monate Ausbildung als Vorbereitung auf deine neue Funktion (LiftCamp) sowie hydraulische Zusatzausbildungen\n\n• Entlöhnung und Spesen: Gute Entlöhnung mit vielen Extras. Verpflegungsspesen sowie Hotelkosten bei Einsetzen ausserhalb des Wohngebiets.\n\n• Work-Life-Balance: 40h Woche, 25 bis 30 Ferientage, flexible Arbeitszeiten, Teilzeitpensum und unbezahlter Urlaub\n\n• Gesunde Arbeitsumgebung: Hohe Gesundheits- & Sicherheitsstandards und eigenes betriebliches Gesundheitsmanagement inklusive Sozialberatung und Gesundheitsförderung\n\n• Moderner Campus mit eigenem Personalrestaurant & Cafeteria, kostenlosem Parkhaus, sehr gutem ÖV-Anschluss sowie einem Park zum Verweilen\n\n• Mitarbeitervergünstigungen: Beteiligung am ÖV-Abo, Flottenrabatte und vergünstigte Versicherungsprämien sowie «Corporate Benefits»\n\n• Kulturelle Vielfalt und Inklusion & Diversität innerhalb des Unternehmens\n\nBist du bereit, neue Wege zu gehen? Werde Teil von #TeamSchindler!\n\nWeitere Informationen findest du unter: www.schindler.ch/karriere",
         "fr": "Plus de deux milliards de personnes dépendent de Schindler chaque jour. Nos nombreuses années d'expérience et de force innovante font de nous la première entreprise suisse d'ascenseur et d'escalator. Dans le cadre de la famille Schindler, vous concevez des lieux pour tous plus accessibles, inclusifs et durables. Nous combinons innovation, sécurité, inclusion et diversité au sein de l'entreprise. Faites partie de notre réussite de 150 ans et façonnez l'avenir de la mobilité.\n\nEnsemble un étage vers le haut comme\n\nTechnicien hydraulique*dans les ascenseurs centre régional (h/f/d) 80-100 %\n\nVotre journée – votre plan! Concevez votre semaine de 40 heures selon vos besoins. Nous attachons une grande importance à votre développement ultérieur et vous offrons exactement ce dont vous avez besoin. En savoir plus sur nous dans cette vidéo\n\nVos nouveaux défis:\n\n• Avec votre savoir-faire en réparations et conversions, vous pouvez échanger des composants mécaniques, hydrauliques et électriques sur des systèmes de levage hydrauliques.\n\n• Remplacement des composants de commande et hydrauliques dans l'arbre d'ascenseur et la salle des machines\n\n• Votre dextérité et votre compréhension technique sont pleinement utilisées dans l'assemblage et la mise en service de l'hydraulique d'ascenseur.\n\n• Quand il frappe, vous vous attaquez: Vous analysez des problèmes, trouvez des solutions et remettez les usines sur la bonne voie\n\n• Vous avez un œil sur les éléments essentiels et effectuez des analyses et des inventaires de condition sur les systèmes d'ascenseur existants\n\n• Vous êtes la première personne de contact pour nos clients pendant votre travail sur le site\n\n• Ensemble, nous continuons à optimiser! Vous soutenez le processus d'amélioration continue du Cultiving Hydraulic Service Center et les processus internes avec vos idées et votre savoir-faire\n\nVos conditions idéales:\n\n• Avec votre méthode de travail indépendante et structurée. Vous assumez la responsabilité et avez la prétention de livrer un travail propre.\n\n• Avec votre orientation solution et votre attention sur le service. Vous avez toujours pour objectif de trouver les meilleures solutions pour nos clients.\n\n• Avec votre engagement et votre conduite pour faire avancer les choses et s'améliorer continuellement.\n\n• Un apprentissage complet dans le domaine de l'hydraulique, de la mécanique des machines agricoles, de la mécanique, de la mécanique agricole ou du génie électrique.\n\n• Plusieurs années d'expérience professionnelle, idéalement dans le domaine de l'hydraulique ou de la technologie d'ascenseur: vous savez garder une trace de la pression.\n\n• Volonté de voyager en Suisse: vous aimez la variété et les nouveaux défis sur place.\n\n• Vous êtes une personnalité indépendante et fiable avec un haut niveau d'initiative\n\n• La joie de traiter avec les clients\n\n• Bonne connaissance de l'allemand\n\n• Billet PW (Cat. B)\n\nNos avantages:\n\n• Collaboration au niveau des yeux: Collaboration au sein d'une équipe spécialisée motivée de 9 personnes dans un milieu familial.\n\n• Formation solide: Deux mois de formation en préparation à votre nouvelle fonction (LiftCamp) ainsi qu'une formation hydraulique supplémentaire\n\n• Rémunération et dépenses: Bonne rémunération avec de nombreux suppléments. Frais de restauration ainsi que les frais d'hôtel lors de l'installation en dehors de la zone résidentielle.\n\n• Équilibre travail-vie privée: 40h semaine, 25 à 30 jours de vacances, horaires de travail flexibles, travail à temps partiel et congés non rémunérés\n\n• Environnement de travail sain: normes élevées en matière de santé et de sécurité et gestion de la santé au travail, y compris conseil social et promotion de la santé\n\n• Campus moderne avec son propre restaurant personnel & cafétéria, parking gratuit, très bonne connexion de transport en commun et un parc pour rester\n\n• Avantages sociaux: participation à l'abonnement aux transports en commun, rabais sur la flotte et primes d'assurance à prix réduit, ainsi que les avantages sociaux\n\n• Diversité culturelle et inclusion et diversité au sein de l'entreprise\n\nÊtes-vous prêt à aller de nouvelles façons? Devenez membre de #TeamSchindler!\n\nPour de plus amples informations, consulter le site suivant: www.schindler.ch/karriere"
       },
@@ -5874,7 +5871,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Bern-Hydraulik-Technikerin-Aufz%C3%BCge-Region-Mitte-%28mwdf%29-80-100-Bern/1446502633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:35.196Z",
+      "crawledAt": "2026-12-24T22:01:02.965Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5924,7 +5921,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:35.196Z",
+      "validThrough": "2027-01-23T22:01:02.965Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5958,7 +5955,7 @@
       "url": "https://job.schindler.com/SBB/job/Bussigny-Apprentissage-d'Employ%C3%A9-e-de-commerce-CFC-pour-2027-Vaud/1413388433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:13:47.945Z",
+      "crawledAt": "2026-12-24T22:01:02.554Z",
       "addressLocality": "Bussigny",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5985,8 +5982,7 @@
         "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-bussigny",
         "swc-trade-employee-learning-for-2027-schindler-bussigny",
         "swc-trade-employee-learning-fur-2027-schindler-bussigny",
-        "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny",
-        "cookie-consent-manager-schindler-bussigny"
+        "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6027,7 +6023,7 @@
       "postalCode": "1030",
       "streetAddress": "Bussigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:47.945Z",
+      "validThrough": "2027-01-23T22:01:02.554Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6061,7 +6057,7 @@
       "url": "https://job.schindler.com/ASZ/job/Wettswil-Servicetechnikerin-Region-SarnenSachseln-%28mwd%29-80-100-Z%C3%BCri/1440822533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:57.182Z",
+      "crawledAt": "2026-12-24T22:01:02.145Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6111,7 +6107,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:57.182Z",
+      "validThrough": "2027-01-23T22:01:02.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6145,7 +6141,7 @@
       "url": "https://job.schindler.com/SCH_Fitter/job/Z%C3%BCrich-Elektroinstallateurin-f%C3%BCr-die-Liftmontage-Region-Z%C3%BCrich-%28mwd%29-80-100-Z%C3%BCri/1189247101/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:36.013Z",
+      "crawledAt": "2026-12-24T22:01:01.734Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6203,7 +6199,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:36.013Z",
+      "validThrough": "2027-01-23T22:01:01.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6237,7 +6233,7 @@
       "url": "https://job.schindler.com/Schindler/job/Oberentfelden-Verkaufsspezialistin-Servicevertr%C3%A4ge-%28mwd%29%2C-80-100-Aarg/1464766033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:32.358Z",
+      "crawledAt": "2026-12-24T22:01:01.322Z",
       "addressLocality": "Oberentfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -6287,7 +6283,7 @@
       "postalCode": "5036",
       "streetAddress": "Oberentfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:13:32.358Z",
+      "validThrough": "2027-03-09T22:01:01.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6321,7 +6317,7 @@
       "url": "https://job.schindler.com/SBB/job/Bern-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-Bern/1452186333/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:39.292Z",
+      "crawledAt": "2026-12-24T22:01:00.895Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6387,7 +6383,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:39.292Z",
+      "validThrough": "2027-01-26T22:01:00.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6421,7 +6417,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Berufsbildnerin-Polymechanikerin-EFZ-CNC-Fr%C3%A4sen-Luze/1459566133/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:46.732Z",
+      "crawledAt": "2026-12-24T22:01:00.473Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -6471,7 +6467,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T10:13:46.732Z",
+      "validThrough": "2027-02-21T22:01:00.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6505,7 +6501,7 @@
       "url": "https://job.schindler.com/Schindler/job/Winterthur-Monteurin-f%C3%BCr-Aufzugsanlagen-Region-Z%C3%BCrcher-Oberland-%28mwd%29-80-100-Z%C3%BCri/1450696433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:50.049Z",
+      "crawledAt": "2026-12-24T22:01:00.062Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6560,7 +6556,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:50.049Z",
+      "validThrough": "2027-01-23T22:01:00.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6594,7 +6590,7 @@
       "url": "https://job.schindler.com/SBB/job/Bern-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-Bern/1452195633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:39.709Z",
+      "crawledAt": "2026-12-24T22:00:59.643Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6651,7 +6647,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:39.709Z",
+      "validThrough": "2027-01-26T22:00:59.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6685,7 +6681,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Lehrstelle-als-Entwicklerin-digitales-Business-EFZ-Way-up-f%C3%BCr-2027-Luze/1457135633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:55.176Z",
+      "crawledAt": "2026-12-24T22:00:59.248Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -6737,7 +6733,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:13:55.176Z",
+      "validThrough": "2027-02-11T22:00:59.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6771,7 +6767,7 @@
       "url": "https://job.schindler.com/SBB/job/Basel-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-Base/1452205433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:44.726Z",
+      "crawledAt": "2026-12-24T22:00:58.826Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -6835,7 +6831,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:44.726Z",
+      "validThrough": "2027-01-26T22:00:58.826Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6869,7 +6865,7 @@
       "url": "https://job.schindler.com/SCH_Service_TechnikerIn/job/Z%C3%BCrich-Servicetechnikerin-mit-Springerfunktion-in-der-Region-Z%C3%BCrich-%28mwd%29-80-100-Z%C3%BCri/1428769533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:54.732Z",
+      "crawledAt": "2026-12-24T22:00:58.424Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6919,7 +6915,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:54.732Z",
+      "validThrough": "2027-01-23T22:00:58.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6953,7 +6949,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperpraktikum-technische-Berufe-f%C3%BCr-Kantisch%C3%BClerinnen-Luze/1173037101/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:52.641Z",
+      "crawledAt": "2026-12-24T22:00:58.018Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -7012,7 +7008,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:52.641Z",
+      "validThrough": "2027-01-23T22:00:58.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7046,7 +7042,7 @@
       "url": "https://job.schindler.com/SBB/job/Z%C3%BCrich-Schnupperlehre-als-Kaufmannfrau-EFZ-%28Lehrstart-2028%29-Z%C3%BCri/1448432833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:41.402Z",
+      "crawledAt": "2026-12-24T22:00:57.579Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7098,7 +7094,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:41.402Z",
+      "validThrough": "2027-01-23T22:00:57.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7132,7 +7128,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Sch%C3%B6nb%C3%BChl-Schnupperlehre-als-Kaufmannfrau-EFZ-%28Lehrstart-2028%29-Bern/1448131533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:51.757Z",
+      "crawledAt": "2026-12-24T22:00:57.148Z",
       "addressLocality": "Schönbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -7184,7 +7180,7 @@
       "postalCode": "3001",
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:51.757Z",
+      "validThrough": "2027-01-23T22:00:57.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7218,7 +7214,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Logistikerin-EFZ-%28Lehrstart-2028%29-Luze/1447714933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:50.933Z",
+      "crawledAt": "2026-12-24T22:00:56.742Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -7270,7 +7266,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:50.933Z",
+      "validThrough": "2027-01-23T22:00:56.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7304,7 +7300,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Wettswil-Schnupperlehre-als-Kaufmannfrau-EFZ-%28Lehrstart-2028%29-Z%C3%BCri/1448333133/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:40.544Z",
+      "crawledAt": "2026-12-24T22:00:56.342Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7356,7 +7352,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:40.544Z",
+      "validThrough": "2027-01-23T22:00:56.342Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7390,7 +7386,7 @@
       "url": "https://job.schindler.com/ASZ/job/Wettswil-Aufzugsmonteurin-Modernisierungen-Region-Z%C3%BCrich-und-Aargau-%28mwd%29-80-100-Z%C3%BCri/1389603133/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:53.105Z",
+      "crawledAt": "2026-12-24T22:00:55.952Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7440,7 +7436,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:53.105Z",
+      "validThrough": "2027-01-23T22:00:55.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7474,7 +7470,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Fachperson-Betriebliche-Sozialberatung-%28Social-Counselor%29-%28mwd%29-40-60-Luze/1462960933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:48.354Z",
+      "crawledAt": "2026-12-24T22:00:55.521Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -7524,7 +7520,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:13:48.354Z",
+      "validThrough": "2027-03-03T22:00:55.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7558,7 +7554,7 @@
       "url": "https://job.schindler.com/SBB/job/Basel-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-Base/1452210233/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:40.118Z",
+      "crawledAt": "2026-12-24T22:00:55.113Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -7610,7 +7606,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:40.118Z",
+      "validThrough": "2027-01-26T22:00:55.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7644,7 +7640,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Polymechanikerin-EFZ-%28Lehrstart-2028%29-Luze/1447718833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:51.354Z",
+      "crawledAt": "2026-12-24T22:00:54.688Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -7696,7 +7692,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:51.354Z",
+      "validThrough": "2027-01-23T22:00:54.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7730,7 +7726,7 @@
       "url": "https://job.schindler.com/SBB/job/Winterthur-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Z%C3%BCri/1452078533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:43.470Z",
+      "crawledAt": "2026-12-24T22:00:54.293Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7793,7 +7789,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:43.470Z",
+      "validThrough": "2027-01-26T22:00:54.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7827,7 +7823,7 @@
       "url": "https://job.schindler.com/ASZ/job/Wettswil-Servicetechnikerin-in-Region-Dietikon-%28mwd%29-80-100-Z%C3%BCri/1424793833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:47.549Z",
+      "crawledAt": "2026-12-24T22:00:53.864Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7884,7 +7880,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:47.549Z",
+      "validThrough": "2027-01-23T22:00:53.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7918,7 +7914,7 @@
       "url": "https://job.schindler.com/SBB/job/Z%C3%BCrich-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Z%C3%BCri/1452060733/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:38.077Z",
+      "crawledAt": "2026-12-24T22:00:53.456Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7981,7 +7977,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:38.077Z",
+      "validThrough": "2027-01-26T22:00:53.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8015,7 +8011,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-%28Lehrstart-2028%29-Luze/1447709833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:49.578Z",
+      "crawledAt": "2026-12-24T22:00:53.052Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8067,7 +8063,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:49.578Z",
+      "validThrough": "2027-01-23T22:00:53.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8101,7 +8097,7 @@
       "url": "https://job.schindler.com/Schindler/job/Locarno-Tecnico-elettronico-turnista-%28mf-100%29-Tici/1451233933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T10:13:36.837Z",
+      "crawledAt": "2026-12-24T22:00:52.635Z",
       "addressLocality": "Locarno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -8137,7 +8133,7 @@
       "postalCode": "6600",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:36.837Z",
+      "validThrough": "2027-01-24T22:00:52.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8171,7 +8167,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-Luze/1452144033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:38.483Z",
+      "crawledAt": "2026-12-24T22:00:52.225Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8223,7 +8219,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:38.483Z",
+      "validThrough": "2027-01-26T22:00:52.225Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8257,7 +8253,7 @@
       "url": "https://job.schindler.com/ASZ/job/Wettswil-Servicetechnikerin-Stadt-Z%C3%BCrich-Kreis-4-%28mwd%29-80-100-Z%C3%BCri/1387781733/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:36.406Z",
+      "crawledAt": "2026-12-24T22:00:51.807Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8334,7 +8330,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:36.406Z",
+      "validThrough": "2027-01-23T22:00:51.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8368,7 +8364,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Sch%C3%B6nb%C3%BChl-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-Bern/1452158033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:38.891Z",
+      "crawledAt": "2026-12-24T22:00:51.405Z",
       "addressLocality": "Schönbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8420,7 +8416,7 @@
       "postalCode": "3001",
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:38.891Z",
+      "validThrough": "2027-01-26T22:00:51.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8454,7 +8450,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Sch%C3%B6nb%C3%BChl-Schnupperlehre-als-Produktionsmechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Bern/1452401533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:45.141Z",
+      "crawledAt": "2026-12-24T22:00:51.015Z",
       "addressLocality": "Schönbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8508,7 +8504,7 @@
       "postalCode": "3001",
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:13:45.141Z",
+      "validThrough": "2027-01-27T22:00:51.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8542,7 +8538,7 @@
       "url": "https://job.schindler.com/ASZ/job/Wettswil-Aufzugsmonteur-Modernisierungen-Region-Zentralschweiz-%28mwd%29-80-100-Z%C3%BCri/1392687533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:44.316Z",
+      "crawledAt": "2026-12-24T22:00:50.610Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8604,7 +8600,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:44.316Z",
+      "validThrough": "2027-01-23T22:00:50.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8638,7 +8634,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Wettswil-Schnupperlehre-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Z%C3%BCri/1452042433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:37.237Z",
+      "crawledAt": "2026-12-24T22:00:50.131Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8701,7 +8697,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:37.237Z",
+      "validThrough": "2027-01-26T22:00:50.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8735,7 +8731,7 @@
       "url": "https://job.schindler.com/SBB/job/Bern-Schnupperlehre-als-Kaufmannfrau-EFZ-%28Lehrstart-2028%29-Bern/1448318833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:40.971Z",
+      "crawledAt": "2026-12-24T22:00:49.706Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -8787,7 +8783,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:40.971Z",
+      "validThrough": "2027-01-23T22:00:49.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8821,7 +8817,7 @@
       "url": "https://job.schindler.com/SCH_Fitter/job/Z%C3%BCrich-Monteur-f%C3%BCr-Aufzugsanlagen-in-der-Region-Z%C3%BCrich-%28mwd%29%2C-80-100-Z%C3%BCri/1129812001/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:52.197Z",
+      "crawledAt": "2026-12-24T22:00:49.301Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8875,7 +8871,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:52.197Z",
+      "validThrough": "2027-01-23T22:00:49.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8909,7 +8905,7 @@
       "url": "https://job.schindler.com/SBB_AS/job/Wettswil-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Z%C3%BCri/1452032533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:42.196Z",
+      "crawledAt": "2026-12-24T22:00:48.876Z",
       "addressLocality": "Wettswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8984,7 +8980,7 @@
       "postalCode": "8907",
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:42.196Z",
+      "validThrough": "2027-01-26T22:00:48.876Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9018,7 +9014,7 @@
       "url": "https://job.schindler.com/SBB/job/Basel-Schnupperlehre-als-Kaufmannfrau-EFZ-%28Lehrstart-2028%29-Base/1452917033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:53.932Z",
+      "crawledAt": "2026-12-24T22:00:48.482Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -9070,7 +9066,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T10:13:53.932Z",
+      "validThrough": "2027-01-28T22:00:48.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9104,7 +9100,7 @@
       "url": "https://job.schindler.com/SBB/job/Oberentfelden-Schnupperlehre-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-%28Lehrstart-2028%29-Aarg/1452018433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:53.526Z",
+      "crawledAt": "2026-12-24T22:00:48.071Z",
       "addressLocality": "Oberentfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -9177,7 +9173,7 @@
       "postalCode": "5036",
       "streetAddress": "Oberentfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:13:53.526Z",
+      "validThrough": "2027-01-26T22:00:48.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9211,7 +9207,7 @@
       "url": "https://job.schindler.com/Schindler/job/Oberentfelden-Working-Student-Sales-Modernisierung-%28mwd%29-50-80-Aarg/1468663633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:31.964Z",
+      "crawledAt": "2026-12-24T22:00:47.654Z",
       "addressLocality": "Oberentfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -9258,7 +9254,7 @@
       "postalCode": "5036",
       "streetAddress": "Oberentfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:13:31.964Z",
+      "validThrough": "2027-03-22T22:00:47.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9267,7 +9263,7 @@
       "slugByLocale": {
         "fr": "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny",
         "it": "responsabile-del-consenso-ai-cookie-schindler-bussigny",
-        "en": "cookie-consent-manager-schindler-bussigny-qcnbsr",
+        "en": "cookie-consent-manager-schindler-bussigny",
         "de": "cookie-einwilligungsmanager-schindler-bussigny"
       },
       "company": "Schindler",
@@ -9292,7 +9288,7 @@
       "url": "https://job.schindler.com/SBB/job/Bussigny-Apprentissage-de-Constructeur-d'appareils-industriels-CFC-monteur-d'ascenseurs-Vaud/1410236633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:13:31.541Z",
+      "crawledAt": "2026-12-24T22:00:47.219Z",
       "addressLocality": "Bussigny",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -9312,30 +9308,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "fr": [
+          "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler",
+          "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler-bussigny",
+          "responsabile-del-consenso-ai-cookie-schindler-bussigny"
+        ],
         "it": [
           "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler",
           "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-bussigny",
           "swc-trade-employee-learning-for-2027-schindler-bussigny",
           "swc-trade-employee-learning-fur-2027-schindler-bussigny",
           "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny",
-          "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny",
-          "cookie-consent-manager-schindler-bussigny"
+          "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny"
         ],
         "en": [
           "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler",
           "responsabile-del-consenso-ai-cookie-schindler-bussigny",
-          "cookie-consent-manager-schindler-bussigny"
+          "cookie-consent-manager-schindler-bussigny",
+          "cookie-consent-manager-schindler-bussigny-qcnbsr"
         ],
         "de": [
           "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler",
-          "responsabile-del-consenso-ai-cookie-schindler-bussigny",
-          "cookie-consent-manager-schindler-bussigny"
-        ],
-        "fr": [
-          "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler",
-          "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler-bussigny",
-          "responsabile-del-consenso-ai-cookie-schindler-bussigny",
-          "cookie-consent-manager-schindler-bussigny"
+          "responsabile-del-consenso-ai-cookie-schindler-bussigny"
         ]
       },
       "previousSlugs": [
@@ -9346,8 +9340,7 @@
         "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny",
         "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny",
         "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler-bussigny",
-        "responsabile-del-consenso-ai-cookie-schindler-bussigny",
-        "cookie-consent-manager-schindler-bussigny"
+        "cookie-consent-manager-schindler-bussigny-qcnbsr"
       ],
       "firstSeenAt": "2026-08-24T21:32:05.582Z",
       "salaryMin": 6800,
@@ -9366,7 +9359,7 @@
       "postalCode": "1030",
       "streetAddress": "Bussigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:31.541Z",
+      "validThrough": "2027-01-23T22:00:47.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9400,7 +9393,7 @@
       "url": "https://job.schindler.com/SBB/job/Basel-Lehrstelle-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-f%C3%BCr-2027-Base/1410234633/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:31.125Z",
+      "crawledAt": "2026-12-24T22:00:46.801Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -9464,7 +9457,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:31.125Z",
+      "validThrough": "2027-01-23T22:00:46.801Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9498,7 +9491,7 @@
       "url": "https://job.schindler.com/SBB/job/Sion-Apprentissage-de-Polym%C3%A9canicien-ne-CFC-Monteur-euse-d'ascenseurs-pour-2027-Vala/1410236133/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:13:30.654Z",
+      "crawledAt": "2026-12-24T22:00:46.381Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -9527,8 +9520,7 @@
         "apprentissage-de-polymecanicien-ne-cfc-monteur-euse-d-ascenseurs-pour-2027-schindler-sion",
         "polymechanic-cfc-elevator-mounter-for-2027-schindler-sion",
         "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-sion",
-        "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion",
-        "cookie-consent-manager-schindler-sion"
+        "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -9571,7 +9563,7 @@
       "postalCode": "1950",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:30.654Z",
+      "validThrough": "2027-01-23T22:00:46.381Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9605,7 +9597,7 @@
       "url": "https://job.schindler.com/SBB/job/Basel-Lehrstelle-als-Polymechanikerin-EFZ-mit-Schwerpunkt-Liftmontage-f%C3%BCr-2027-Base/1410234933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:30.240Z",
+      "crawledAt": "2026-12-24T22:00:45.977Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -9666,7 +9658,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:30.240Z",
+      "validThrough": "2027-01-23T22:00:45.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9674,7 +9666,7 @@
       "slug": "responsabile-del-consenso-ai-cookie-schindler-sion",
       "slugByLocale": {
         "it": "responsabile-del-consenso-ai-cookie-schindler-sion",
-        "en": "cookie-consent-manager-schindler-sion-qcokaf",
+        "en": "cookie-consent-manager-schindler-sion",
         "de": "cookie-einwilligungsmanager-schindler-sion",
         "fr": "gestionnaire-de-consentements-pour-les-cookies-schindler-sion"
       },
@@ -9700,7 +9692,7 @@
       "url": "https://job.schindler.com/SBB/job/Sion-Apprentissage-d'Employ%C3%A9-e-de-commerce-CFC-pour-2027-Vala/1410238433/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:13:29.773Z",
+      "crawledAt": "2026-12-24T22:00:45.583Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -9720,6 +9712,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "fr": [
+          "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-sion",
+          "responsabile-del-consenso-ai-cookie-schindler-sion"
+        ],
         "it": [
           "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-sion",
           "polymechanical-cfc-elevator-mounter-learning-per-2027-schindler-sion",
@@ -9728,23 +9724,17 @@
           "polymechanic-cfc-elevator-mounter-for-2027-schindler-sion",
           "polymechanisches-cfc-elevator-mounter-learning-fur-2027-schindler-sion",
           "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-sion",
-          "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion",
-          "cookie-consent-manager-schindler-sion"
+          "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion"
         ],
         "en": [
           "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-sion",
           "responsabile-del-consenso-ai-cookie-schindler-sion",
-          "cookie-consent-manager-schindler-sion"
+          "cookie-consent-manager-schindler-sion",
+          "cookie-consent-manager-schindler-sion-qcokaf"
         ],
         "de": [
           "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-sion",
-          "responsabile-del-consenso-ai-cookie-schindler-sion",
-          "cookie-consent-manager-schindler-sion"
-        ],
-        "fr": [
-          "apprentissage-d-employe-e-de-commerce-cfc-pour-2027-schindler-sion",
-          "responsabile-del-consenso-ai-cookie-schindler-sion",
-          "cookie-consent-manager-schindler-sion"
+          "responsabile-del-consenso-ai-cookie-schindler-sion"
         ]
       },
       "previousSlugs": [
@@ -9756,8 +9746,7 @@
         "polymechanisches-cfc-elevator-mounter-learning-fur-2027-schindler-sion",
         "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-sion",
         "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion",
-        "responsabile-del-consenso-ai-cookie-schindler-sion",
-        "cookie-consent-manager-schindler-sion"
+        "cookie-consent-manager-schindler-sion-qcokaf"
       ],
       "firstSeenAt": "2026-08-24T21:32:06.358Z",
       "salaryMin": 10000,
@@ -9776,7 +9765,7 @@
       "postalCode": "1950",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:29.773Z",
+      "validThrough": "2027-01-23T22:00:45.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9810,7 +9799,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Lehrstelle-als-Anlagen-und-Apparatebauerin-EFZ-f%C3%BCr-2027-Luze/1403710033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:29.376Z",
+      "crawledAt": "2026-12-24T22:00:45.157Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -9876,7 +9865,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:29.376Z",
+      "validThrough": "2027-01-23T22:00:45.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9910,7 +9899,7 @@
       "url": "https://job.schindler.com/SBB/job/Ebikon-Lehrstelle-als-Anlagen-und-Apparatebauerin-EFZ-mit-Schwerpunkt-Liftmontage-f%C3%BCr-2027-Luze/1403711933/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:13:28.984Z",
+      "crawledAt": "2026-12-24T22:00:44.753Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -9974,7 +9963,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:13:28.984Z",
+      "validThrough": "2027-01-23T22:00:44.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10008,7 +9997,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Treasury-Specialist-%28mfd%29-100-Luce/1461436033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:13:26.466Z",
+      "crawledAt": "2026-12-24T22:00:44.323Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10058,7 +10047,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:13:26.466Z",
+      "validThrough": "2027-02-25T22:00:44.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10092,7 +10081,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Global-Content-Lead-%28mfd%29-100-Luce/1465573333/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:13:28.136Z",
+      "crawledAt": "2026-12-24T22:00:43.916Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10136,7 +10125,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:13:28.136Z",
+      "validThrough": "2027-03-11T22:00:43.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10170,7 +10159,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Brand-Lead-%28mfd%29-100-Luce/1465573033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:13:27.740Z",
+      "crawledAt": "2026-12-24T22:00:43.503Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10217,7 +10206,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:13:27.740Z",
+      "validThrough": "2027-03-11T22:00:43.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10251,7 +10240,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Internal-Communications-Specialist-%28mfd%29-100-Luce/1465571033/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:13:26.898Z",
+      "crawledAt": "2026-12-24T22:00:43.104Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10287,7 +10276,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:13:26.898Z",
+      "validThrough": "2027-03-11T22:00:43.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10321,7 +10310,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Global-IT-Services-Manager-%28mfd%29-80-100-Luce/1467812833/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:13:28.538Z",
+      "crawledAt": "2026-12-24T22:00:42.651Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10368,7 +10357,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:13:28.538Z",
+      "validThrough": "2027-03-18T22:00:42.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10402,7 +10391,7 @@
       "url": "https://job.schindler.com/Schindler/job/Ebikon-Global-Internal-Communications-Lead-%28mfd%29-100-Luce/1465571533/",
       "source": "Schindler Dedicated Parser (SuccessFactors j2w)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:13:27.310Z",
+      "crawledAt": "2026-12-24T22:00:42.240Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10452,7 +10441,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:13:27.310Z",
+      "validThrough": "2027-03-11T22:00:42.240Z",
       "validThroughSource": "last-observed-window"
     }
   ]

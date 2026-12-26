@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zurich-insurance-sede-ticino",
-  "assembledAt": "2026-12-26T10:20:45.297Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T23:01:04.627Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1381007557",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "specialista-in-sinistri-uvg-e-ktg-nelle-richieste-di-sinistro-dei-dipendenti-de-fr-it-m-f-d-zurich-insurance-1381007557",
         "en": "damage-specialist-uvg-and-ktg-in-employee-damage-de-fr-it-m-f-d-zurich-insurance-zurich-1381007557",
-        "de": "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich-1381007557",
+        "de": "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede",
         "fr": "specialiste-des-dommages-uvg-et-ktg-en-dommages-aux-employes-de-fr-it-h-f-d-zurich-insurance-zurich-1381007557"
       },
       "company": "Zurich Insurance",
@@ -35,7 +35,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-UVG-und-KTG-im-Mitarbeiterschaden-DEFRIT-%28mwd%29/1381007557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-12-24",
       "postedDate": "2026-12-24",
       "postingDateSource": "reported",
@@ -71,8 +71,7 @@
           "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich-1381007557"
         ],
         "de": [
-          "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich",
-          "schadenspezialist-uvg-und-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-sede"
+          "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich"
         ],
         "fr": [
           "schadenspezialist-uvg-e-ktg-im-mitarbeiterschaden-de-fr-it-m-w-d-zurich-insurance-zurich",
@@ -96,7 +95,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:20:28.245Z",
+      "validThrough": "2027-03-24T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -105,7 +104,7 @@
       "slugByLocale": {
         "it": "gestione-delle-fondazioni-collettive-m-f-d-zurich-insurance-zurich-1380963857",
         "en": "management-of-the-m-f-d-collective-foundations-zurich-insurance-zurich-1380963857",
-        "de": "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-zurich-1380963857",
+        "de": "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-sede-ticino-zurich",
         "fr": "gestion-des-fondations-collectives-h-f-d-zurich-insurance-zurich-1380963857"
       },
       "company": "Zurich Insurance",
@@ -131,7 +130,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Gesch%C3%A4ftsf%C3%BChrung-der-Sammelstiftungen-%28mwd%29/1380963857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-12-23",
       "postedDate": "2026-12-23",
       "postingDateSource": "reported",
@@ -165,7 +164,7 @@
           "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-zurich-1380963857"
         ],
         "de": [
-          "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-sede-ticino-zurich"
+          "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-zurich-1380963857"
         ],
         "fr": [
           "geschaftsfuhrung-der-sammelstiftungen-m-w-d-zurich-insurance-sede-ticino-zurich",
@@ -188,91 +187,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:20:28.245Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "zurich-insurance-sede-ticino-1380794757",
-      "slug": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
-      "slugByLocale": {
-        "it": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
-        "en": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
-        "de": "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "business-innovation-manager-h-f-d-zurich-insurance-zurich-1380794757"
-      },
-      "company": "Zurich Insurance",
-      "companyKey": "zurich-insurance-sede-ticino",
-      "companyDomain": "zurich.ch",
-      "title": "Business Innovation Manager (m/w/d)",
-      "titleByLocale": {
-        "it": "Business Innovation Manager (m/f/d)",
-        "en": "Business Innovation Manager (m/f/d)",
-        "de": "Business Innovation Manager (m/w/d)",
-        "fr": "Business Innovation Manager (h/f/d)"
-      },
-      "description": "139052 | 100 | Oerlikon, Zürich | Hybrid\n\nFasziniert dich die Möglichkeit, die digitale Transformation aktiv mitzugestalten und den Kundenservice der Zukunft zu entwickeln? Möchtest du mit innovativen Technologien, künstlicher Intelligenz und intelligenten Prozessautomatisierungen einen echten Mehrwert für unsere Kundinnen und Kunden schaffen?\n\nIn dieser Rolle bist du Teil des Geschäftsbereichs Brokers, Direct & Partnerships im Bereich Direct, Digital & Customer Care und gestaltest die Weiterentwicklung von Zurich Schweiz aktiv mit.\n\nAls Business Innovation Manager treibst du innovative Lösungen voran, optimierst bestehende Prozesse und verbindest die Anforderungen des Business mit den Möglichkeiten moderner Technologien. Gemeinsam mit interdisziplinären Teams entwickelst du unseren Direktvertrieb weiter und sorgst dafür, dass neue Ideen erfolgreich in die Praxis umgesetzt werden.\n\nDas erwartet dich\n\n• Du analysierst, optimierst und automatisierst Geschäftsprozesse in enger Zusammenarbeit mit operativen Teams und Führungskräften.\n\n• Du identifizierst Potenziale für den Einsatz von künstlicher Intelligenz und neuen Technologien und begleitest deren Umsetzung.\n\n• Du entwickelst innovative Lösungen für den Kundenservice der Zukunft und stärkst damit die Kundenorientierung unseres Direktvertriebs.\n\n• Du begleitest Transformations- und Innovationsprojekte und unterstützt deren erfolgreiche Einführung durch aktives Change Management.\n\n• Du bearbeitest operative und strategische Fragestellungen und bereitest fundierte Analysen und Entscheidungsgrundlagen für das Management auf.\n\nDas zeichnet dich aus\n\n• Fachhochschul- oder Universitätsabschluss in Wirtschaftswissenschaften oder einem verwandten Fachgebiet\n\n• Mehrjährige Erfahrung in der Umsetzung von Transformations- und Innovationsprojekten, idealerweise im Versicherungs- oder Finanzdienstleistungsumfeld\n\n• Ausgeprägte Affinität zu künstlicher Intelligenz, IT und digitalen Technologien sowie Erfahrung mit agilen Arbeitsmethoden\n\n• Analytisches Denkvermögen, Eigeninitiative, selbstständige Arbeitsweise und ausgeprägte Teamorientierung\n\n• Fliessende Deutsch- und Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80–100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: Per sofort\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben, dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Jasmina, Senior Talent Acquisition Consultant, steht dir unter +41 44 628 42 50 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
-      "descriptionByLocale": {
-        "it": "139052, 100, Oerlikon, Zurigo, Hybrid\n\nÈ affascinante vedere l'opportunità di modellare attivamente la trasformazione digitale e sviluppare il servizio clienti del futuro? Vuoi creare un reale valore aggiunto per i nostri clienti con tecnologie innovative, intelligenza artificiale e automazione intelligente dei processi?\n\nIn questo ruolo, fai parte dell'unità di business Brokers, Direct & Partnerships nel settore Direct, Digital & Customer Care e contribuisci attivamente allo sviluppo di Zurigo Svizzera.\n\nCome Business Innovation Manager, guidate soluzioni innovative, ottimizzate i processi esistenti e unite le esigenze del business con le possibilità delle moderne tecnologie. Insieme ai team interdisciplinare, continuate a sviluppare le nostre vendite dirette e assicurarvi che le nuove idee siano implementate con successo nella pratica.\n\nEcco cosa ti aspetta.\n\n• Analizza, ottimizza e automatizza i processi aziendali in stretta collaborazione con team operativi e dirigenti.\n\n• Identificate le potenzialità per l'uso dell'intelligenza artificiale e delle nuove tecnologie e ne accompagnate l'attuazione.\n\n• Sviluppate soluzioni innovative per il servizio clienti del futuro e quindi rafforzate l'orientamento dei clienti nelle nostre vendite dirette.\n\n• Si accompagnano i progetti di trasformazione e innovazione e si sostengono la loro introduzione con successo attraverso una gestione attiva dei cambiamenti.\n\n• Lavori su questioni operative e strategiche e prepari solide analisi e basi decisionali per la gestione.\n\nE' questo che ti fa sentire bene\n\n• Laurea in economia o in campi affini\n\n• Diversi anni di esperienza nell'attuazione di progetti di trasformazione e innovazione, idealmente nel settore assicurativo o dei servizi finanziari\n\n• Un alto livello di intelligenza artificiale, tecnologie informatiche e digitali, e l'esperienza con i metodi di lavoro dell'AA\n\n• Capacità di pensiero analitico, iniziativa, metodi di lavoro indipendenti e forte orientamento del team\n\n• Capacità di inglese e tedesco in termini di parole e scrittura\n\nBuono a sapersi\n\nParziale o a tempo pieno: 80.100\n\nLuogo di lavoro: Oerlikon, Zurigo\n\nInizio della posizione: Per immediatamente\n\nAttività di viaggio: Nessuno\n\nLavori ibridi: fino al 40%\n\nTutto sulla tua domanda\n\nPuoi applicare direttamente online con noi in un primo momento, per questo hai solo bisogno del tuo CV. Puoi trovare maggiori informazioni sul processo di applicazione qui.\n\nAbbiamo apprezzato un processo di applicazione efficiente e apprezzato. Il team di TantScif controlla personalmente la tua applicazione senza utilizzare l'intelligenza artificiale. Dal tuo primo incontro con il responsabile, riceverai sempre feedback individuali da noi. Siamo convinti che feedback significativi si basano su scambio personale.\n\nNon lavoriamo con agenzie di reclutamento per questa posizione. Le domande presentate non sollecitate non sono prese in considerazione né remunerate.\n\nJasmina, Consulente Senior di IntantSriving, è disponibile al numero +41 44 628 42 50.\n\nCurioso?\n\nLearn di più su Zurigo Svizzera come datore di lavoro.\n\nclicca qui\n\nZurigo Versicherungs-Gesellschaft AG, TantSriver Zurigo Svizzera",
-        "en": "139052 | 100 | Oerlikon, Zurich | Hybrid\n\nAre you fascinated by the opportunity to actively shape the digital transformation and develop the customer service of the future? Do you want to create real added value for our customers with innovative technologies, artificial intelligence and intelligent process automation?\n\nIn this role, you are part of the Brokers, Direct & Partnerships business unit in the field of Direct, Digital & Customer Care and actively shape the further development of Zurich Switzerland.\n\nAs a Business Innovation Manager, you drive innovative solutions, optimize existing processes and combine the requirements of business with the possibilities of modern technologies. Together with interdisciplinary teams, you will continue to develop our direct sales and ensure that new ideas are successfully put into practice.\n\nThis is what awaits you\n\n• You will analyze, optimize and automate business processes in close collaboration with operational teams and executives.\n\n• You identify potential for the use of artificial intelligence and new technologies and accompany their implementation.\n\n• You develop innovative solutions for the customer service of the future and thus strengthen the customer orientation of our direct sales.\n\n• You will accompany transformation and innovation projects and support their successful introduction through active change management.\n\n• You will work on operational and strategic issues and prepare well-founded analyses and decision-making bases for management.\n\nThis sets you apart\n\n• University of applied sciences or university degree in economics or a related field\n\n• Several years of experience in implementing transformation and innovation projects, ideally in the insurance or financial services environment\n\n• Strong affinity for artificial intelligence, IT and digital technologies as well as experience with agile working methods\n\n• Analytical thinking skills, initiative, independent working methods and strong team orientation\n\n• Flowing knowledge of German and English in words and writing\n\nGood to know\n\nPart-time or full-time: 80–100 %\n\nPlace of work: Oerlikon, Zurich\n\nJob: Immediately\n\nTravel activity: None\n\nHybrid work: up to 40%\n\nEverything about your application\n\nYou can apply directly to us online in a first step, you only need your CV. More information about the application process can be found here.\n\nWe attach importance to an efficient and appreciative application process. The Talent Acquisition Team will personally review your application without using artificial intelligence. From your first meeting with the responsible manager, you will always receive individual feedback from us. Because we are convinced: meaningful feedback is based on personal exchange.\n\nFor this position, we do not cooperate with recruitment agencies. Unsolicited applications shall not be considered or paid.\n\nDo you have any questions? Jasmina, Senior Talent Acquisition Consultant, is available on +41 44 628 42 50.\n\nHave you become curious?\n\nLearn more about Zurich Switzerland as an employer.\n\nClick here\n\nZurich Insurance Company AG | Talent Acquisition Zurich Switzerland",
-        "de": "139052 | 100 | Oerlikon, Zürich | Hybrid\n\nFasziniert dich die Möglichkeit, die digitale Transformation aktiv mitzugestalten und den Kundenservice der Zukunft zu entwickeln? Möchtest du mit innovativen Technologien, künstlicher Intelligenz und intelligenten Prozessautomatisierungen einen echten Mehrwert für unsere Kundinnen und Kunden schaffen?\n\nIn dieser Rolle bist du Teil des Geschäftsbereichs Brokers, Direct & Partnerships im Bereich Direct, Digital & Customer Care und gestaltest die Weiterentwicklung von Zurich Schweiz aktiv mit.\n\nAls Business Innovation Manager treibst du innovative Lösungen voran, optimierst bestehende Prozesse und verbindest die Anforderungen des Business mit den Möglichkeiten moderner Technologien. Gemeinsam mit interdisziplinären Teams entwickelst du unseren Direktvertrieb weiter und sorgst dafür, dass neue Ideen erfolgreich in die Praxis umgesetzt werden.\n\nDas erwartet dich\n\n• Du analysierst, optimierst und automatisierst Geschäftsprozesse in enger Zusammenarbeit mit operativen Teams und Führungskräften.\n\n• Du identifizierst Potenziale für den Einsatz von künstlicher Intelligenz und neuen Technologien und begleitest deren Umsetzung.\n\n• Du entwickelst innovative Lösungen für den Kundenservice der Zukunft und stärkst damit die Kundenorientierung unseres Direktvertriebs.\n\n• Du begleitest Transformations- und Innovationsprojekte und unterstützt deren erfolgreiche Einführung durch aktives Change Management.\n\n• Du bearbeitest operative und strategische Fragestellungen und bereitest fundierte Analysen und Entscheidungsgrundlagen für das Management auf.\n\nDas zeichnet dich aus\n\n• Fachhochschul- oder Universitätsabschluss in Wirtschaftswissenschaften oder einem verwandten Fachgebiet\n\n• Mehrjährige Erfahrung in der Umsetzung von Transformations- und Innovationsprojekten, idealerweise im Versicherungs- oder Finanzdienstleistungsumfeld\n\n• Ausgeprägte Affinität zu künstlicher Intelligenz, IT und digitalen Technologien sowie Erfahrung mit agilen Arbeitsmethoden\n\n• Analytisches Denkvermögen, Eigeninitiative, selbstständige Arbeitsweise und ausgeprägte Teamorientierung\n\n• Fliessende Deutsch- und Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80–100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: Per sofort\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben, dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Jasmina, Senior Talent Acquisition Consultant, steht dir unter +41 44 628 42 50 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
-        "fr": "Oerlikon, Zurich\n\nÊtes-vous fasciné par l'occasion de façonner activement la transformation numérique et de développer le service client du futur? Voulez-vous créer une réelle valeur ajoutée pour nos clients grâce à des technologies innovantes, à l'intelligence artificielle et à l'automatisation intelligente des processus ?\n\nDans ce rôle, vous faites partie de l'unité Courtiers, Direct & Partenariats dans le domaine du Direct, Digital & Customer Care et façonnez activement le développement de Zurich Suisse.\n\nEn tant que Business Innovation Manager, vous pilotez des solutions innovantes, optimisez les processus existants et combinez les exigences de l'entreprise avec les possibilités des technologies modernes. Avec des équipes interdisciplinaires, vous continuerez à développer nos ventes directes et vous assurerez que de nouvelles idées sont mises en pratique avec succès.\n\nC'est ce qui vous attend\n\n• Vous analyserez, optimiserez et automatiserez les processus opérationnels en étroite collaboration avec les équipes opérationnelles et les cadres.\n\n• Vous identifiez les possibilités d'utilisation de l'intelligence artificielle et des nouvelles technologies et accompagnez leur mise en œuvre.\n\n• Vous développez des solutions innovantes pour le service client du futur et renforcez ainsi l'orientation client de nos ventes directes.\n\n• Vous accompagnerez les projets de transformation et d'innovation et accompagnerez leur introduction réussie par une gestion active du changement.\n\n• Vous travaillerez sur des questions opérationnelles et stratégiques et préparerez des analyses et des bases décisionnelles bien fondées pour la gestion.\n\nCela vous distingue\n\n• Université des sciences appliquées ou diplôme universitaire en économie ou dans un domaine connexe\n\n• Plusieurs années d'expérience dans la mise en œuvre de projets de transformation et d'innovation, idéalement dans l'environnement des assurances ou des services financiers\n\n• Forte affinité pour l'intelligence artificielle, les technologies informatiques et numériques ainsi que l'expérience des méthodes de travail agiles\n\n• Capacités de réflexion analytique, initiative, méthodes de travail indépendantes et forte orientation de l'équipe\n\n• Connaissance de l'allemand et de l'anglais en mots et en écriture\n\nBon à savoir\n\nTemps partiel ou temps plein: 80–100 %\n\nLieu de travail: Oerlikon, Zurich\n\nEmploi: Immédiatement\n\nActivité de voyage : Néant\n\nTravail hybride: jusqu'à 40%\n\nTout sur votre application\n\nVous pouvez vous adresser directement à nous en ligne dans un premier temps, vous n'avez besoin que de votre CV. Vous trouverez plus d'informations sur le processus de demande ici.\n\nNous attachons de l'importance à un processus de demande efficace et reconnaissant. L'équipe d'acquisition de talents examinera personnellement votre demande sans utiliser l'intelligence artificielle. Dès votre première rencontre avec le gestionnaire responsable, vous recevrez toujours des commentaires individuels de notre part. Parce que nous sommes convaincus : la rétroaction significative est basée sur l'échange personnel.\n\nPour ce poste, nous ne coopérons pas avec les agences de recrutement. Les demandes non sollicitées ne sont ni examinées ni payées.\n\nVous avez des questions ? Jasmina, Senior Talent Acquisition Consultant, est disponible au +41 44 628 42 50.\n\nTu es devenu curieux ?\n\nEn savoir plus sur Zurich Suisse en tant qu'employeur.\n\nCliquez ici\n\nZurich Compagnie d'Assurances AG.."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.careers.zurich.com/job/Z%C3%BCrich-Business-Innovation-Manager-%28mwd%29/1380794757/",
-      "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Business-Innovation-Manager-%28mwd%29/1380794757/",
-      "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
-      "datePosted": "2026-12-22",
-      "postedDate": "2026-12-22",
-      "postingDateSource": "reported",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "finance",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Insurance",
-      "currency": "CHF",
-      "featured": false,
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ],
-        "en": [
-          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ],
-        "fr": [
-          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ]
-      },
-      "slugDisambiguator": "1380794757",
-      "firstSeenAt": "2026-12-22T23:25:16.748Z",
-      "salaryMin": 106000,
-      "salaryMax": 225000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 106000,
-          "maxValue": 225000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:20:28.245Z",
+      "validThrough": "2027-03-23T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -307,7 +222,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Contact-Center-Solution-Specialist-%28mwd%29/1380796457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
@@ -357,7 +272,91 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:20:28.245Z",
+      "validThrough": "2027-03-22T23:00:53.937Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "zurich-insurance-sede-ticino-1380794757",
+      "slug": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
+      "slugByLocale": {
+        "it": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
+        "en": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
+        "de": "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "fr": "business-innovation-manager-h-f-d-zurich-insurance-zurich-1380794757"
+      },
+      "company": "Zurich Insurance",
+      "companyKey": "zurich-insurance-sede-ticino",
+      "companyDomain": "zurich.ch",
+      "title": "Business Innovation Manager (m/w/d)",
+      "titleByLocale": {
+        "it": "Business Innovation Manager (m/f/d)",
+        "en": "Business Innovation Manager (m/f/d)",
+        "de": "Business Innovation Manager (m/w/d)",
+        "fr": "Business Innovation Manager (h/f/d)"
+      },
+      "description": "139052 | 100 | Oerlikon, Zürich | Hybrid\n\nFasziniert dich die Möglichkeit, die digitale Transformation aktiv mitzugestalten und den Kundenservice der Zukunft zu entwickeln? Möchtest du mit innovativen Technologien, künstlicher Intelligenz und intelligenten Prozessautomatisierungen einen echten Mehrwert für unsere Kundinnen und Kunden schaffen?\n\nIn dieser Rolle bist du Teil des Geschäftsbereichs Brokers, Direct & Partnerships im Bereich Direct, Digital & Customer Care und gestaltest die Weiterentwicklung von Zurich Schweiz aktiv mit.\n\nAls Business Innovation Manager treibst du innovative Lösungen voran, optimierst bestehende Prozesse und verbindest die Anforderungen des Business mit den Möglichkeiten moderner Technologien. Gemeinsam mit interdisziplinären Teams entwickelst du unseren Direktvertrieb weiter und sorgst dafür, dass neue Ideen erfolgreich in die Praxis umgesetzt werden.\n\nDas erwartet dich\n\n• Du analysierst, optimierst und automatisierst Geschäftsprozesse in enger Zusammenarbeit mit operativen Teams und Führungskräften.\n\n• Du identifizierst Potenziale für den Einsatz von künstlicher Intelligenz und neuen Technologien und begleitest deren Umsetzung.\n\n• Du entwickelst innovative Lösungen für den Kundenservice der Zukunft und stärkst damit die Kundenorientierung unseres Direktvertriebs.\n\n• Du begleitest Transformations- und Innovationsprojekte und unterstützt deren erfolgreiche Einführung durch aktives Change Management.\n\n• Du bearbeitest operative und strategische Fragestellungen und bereitest fundierte Analysen und Entscheidungsgrundlagen für das Management auf.\n\nDas zeichnet dich aus\n\n• Fachhochschul- oder Universitätsabschluss in Wirtschaftswissenschaften oder einem verwandten Fachgebiet\n\n• Mehrjährige Erfahrung in der Umsetzung von Transformations- und Innovationsprojekten, idealerweise im Versicherungs- oder Finanzdienstleistungsumfeld\n\n• Ausgeprägte Affinität zu künstlicher Intelligenz, IT und digitalen Technologien sowie Erfahrung mit agilen Arbeitsmethoden\n\n• Analytisches Denkvermögen, Eigeninitiative, selbstständige Arbeitsweise und ausgeprägte Teamorientierung\n\n• Fliessende Deutsch- und Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80–100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: Per sofort\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben, dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Jasmina, Senior Talent Acquisition Consultant, steht dir unter +41 44 628 42 50 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
+      "descriptionByLocale": {
+        "it": "139052, 100, Oerlikon, Zurigo, Hybrid\n\nÈ affascinante vedere l'opportunità di modellare attivamente la trasformazione digitale e sviluppare il servizio clienti del futuro? Vuoi creare un reale valore aggiunto per i nostri clienti con tecnologie innovative, intelligenza artificiale e automazione intelligente dei processi?\n\nIn questo ruolo, fai parte dell'unità di business Brokers, Direct & Partnerships nel settore Direct, Digital & Customer Care e contribuisci attivamente allo sviluppo di Zurigo Svizzera.\n\nCome Business Innovation Manager, guidate soluzioni innovative, ottimizzate i processi esistenti e unite le esigenze del business con le possibilità delle moderne tecnologie. Insieme ai team interdisciplinare, continuate a sviluppare le nostre vendite dirette e assicurarvi che le nuove idee siano implementate con successo nella pratica.\n\nEcco cosa ti aspetta.\n\n• Analizza, ottimizza e automatizza i processi aziendali in stretta collaborazione con team operativi e dirigenti.\n\n• Identificate le potenzialità per l'uso dell'intelligenza artificiale e delle nuove tecnologie e ne accompagnate l'attuazione.\n\n• Sviluppate soluzioni innovative per il servizio clienti del futuro e quindi rafforzate l'orientamento dei clienti nelle nostre vendite dirette.\n\n• Si accompagnano i progetti di trasformazione e innovazione e si sostengono la loro introduzione con successo attraverso una gestione attiva dei cambiamenti.\n\n• Lavori su questioni operative e strategiche e prepari solide analisi e basi decisionali per la gestione.\n\nE' questo che ti fa sentire bene\n\n• Laurea in economia o in campi affini\n\n• Diversi anni di esperienza nell'attuazione di progetti di trasformazione e innovazione, idealmente nel settore assicurativo o dei servizi finanziari\n\n• Un alto livello di intelligenza artificiale, tecnologie informatiche e digitali, e l'esperienza con i metodi di lavoro dell'AA\n\n• Capacità di pensiero analitico, iniziativa, metodi di lavoro indipendenti e forte orientamento del team\n\n• Capacità di inglese e tedesco in termini di parole e scrittura\n\nBuono a sapersi\n\nParziale o a tempo pieno: 80.100\n\nLuogo di lavoro: Oerlikon, Zurigo\n\nInizio della posizione: Per immediatamente\n\nAttività di viaggio: Nessuno\n\nLavori ibridi: fino al 40%\n\nTutto sulla tua domanda\n\nPuoi applicare direttamente online con noi in un primo momento, per questo hai solo bisogno del tuo CV. Puoi trovare maggiori informazioni sul processo di applicazione qui.\n\nAbbiamo apprezzato un processo di applicazione efficiente e apprezzato. Il team di TantScif controlla personalmente la tua applicazione senza utilizzare l'intelligenza artificiale. Dal tuo primo incontro con il responsabile, riceverai sempre feedback individuali da noi. Siamo convinti che feedback significativi si basano su scambio personale.\n\nNon lavoriamo con agenzie di reclutamento per questa posizione. Le domande presentate non sollecitate non sono prese in considerazione né remunerate.\n\nJasmina, Consulente Senior di IntantSriving, è disponibile al numero +41 44 628 42 50.\n\nCurioso?\n\nLearn di più su Zurigo Svizzera come datore di lavoro.\n\nclicca qui\n\nZurigo Versicherungs-Gesellschaft AG, TantSriver Zurigo Svizzera",
+        "en": "139052 | 100 | Oerlikon, Zurich | Hybrid\n\nAre you fascinated by the opportunity to actively shape the digital transformation and develop the customer service of the future? Do you want to create real added value for our customers with innovative technologies, artificial intelligence and intelligent process automation?\n\nIn this role, you are part of the Brokers, Direct & Partnerships business unit in the field of Direct, Digital & Customer Care and actively shape the further development of Zurich Switzerland.\n\nAs a Business Innovation Manager, you drive innovative solutions, optimize existing processes and combine the requirements of business with the possibilities of modern technologies. Together with interdisciplinary teams, you will continue to develop our direct sales and ensure that new ideas are successfully put into practice.\n\nThis is what awaits you\n\n• You will analyze, optimize and automate business processes in close collaboration with operational teams and executives.\n\n• You identify potential for the use of artificial intelligence and new technologies and accompany their implementation.\n\n• You develop innovative solutions for the customer service of the future and thus strengthen the customer orientation of our direct sales.\n\n• You will accompany transformation and innovation projects and support their successful introduction through active change management.\n\n• You will work on operational and strategic issues and prepare well-founded analyses and decision-making bases for management.\n\nThis sets you apart\n\n• University of applied sciences or university degree in economics or a related field\n\n• Several years of experience in implementing transformation and innovation projects, ideally in the insurance or financial services environment\n\n• Strong affinity for artificial intelligence, IT and digital technologies as well as experience with agile working methods\n\n• Analytical thinking skills, initiative, independent working methods and strong team orientation\n\n• Flowing knowledge of German and English in words and writing\n\nGood to know\n\nPart-time or full-time: 80–100 %\n\nPlace of work: Oerlikon, Zurich\n\nJob: Immediately\n\nTravel activity: None\n\nHybrid work: up to 40%\n\nEverything about your application\n\nYou can apply directly to us online in a first step, you only need your CV. More information about the application process can be found here.\n\nWe attach importance to an efficient and appreciative application process. The Talent Acquisition Team will personally review your application without using artificial intelligence. From your first meeting with the responsible manager, you will always receive individual feedback from us. Because we are convinced: meaningful feedback is based on personal exchange.\n\nFor this position, we do not cooperate with recruitment agencies. Unsolicited applications shall not be considered or paid.\n\nDo you have any questions? Jasmina, Senior Talent Acquisition Consultant, is available on +41 44 628 42 50.\n\nHave you become curious?\n\nLearn more about Zurich Switzerland as an employer.\n\nClick here\n\nZurich Insurance Company AG | Talent Acquisition Zurich Switzerland",
+        "de": "139052 | 100 | Oerlikon, Zürich | Hybrid\n\nFasziniert dich die Möglichkeit, die digitale Transformation aktiv mitzugestalten und den Kundenservice der Zukunft zu entwickeln? Möchtest du mit innovativen Technologien, künstlicher Intelligenz und intelligenten Prozessautomatisierungen einen echten Mehrwert für unsere Kundinnen und Kunden schaffen?\n\nIn dieser Rolle bist du Teil des Geschäftsbereichs Brokers, Direct & Partnerships im Bereich Direct, Digital & Customer Care und gestaltest die Weiterentwicklung von Zurich Schweiz aktiv mit.\n\nAls Business Innovation Manager treibst du innovative Lösungen voran, optimierst bestehende Prozesse und verbindest die Anforderungen des Business mit den Möglichkeiten moderner Technologien. Gemeinsam mit interdisziplinären Teams entwickelst du unseren Direktvertrieb weiter und sorgst dafür, dass neue Ideen erfolgreich in die Praxis umgesetzt werden.\n\nDas erwartet dich\n\n• Du analysierst, optimierst und automatisierst Geschäftsprozesse in enger Zusammenarbeit mit operativen Teams und Führungskräften.\n\n• Du identifizierst Potenziale für den Einsatz von künstlicher Intelligenz und neuen Technologien und begleitest deren Umsetzung.\n\n• Du entwickelst innovative Lösungen für den Kundenservice der Zukunft und stärkst damit die Kundenorientierung unseres Direktvertriebs.\n\n• Du begleitest Transformations- und Innovationsprojekte und unterstützt deren erfolgreiche Einführung durch aktives Change Management.\n\n• Du bearbeitest operative und strategische Fragestellungen und bereitest fundierte Analysen und Entscheidungsgrundlagen für das Management auf.\n\nDas zeichnet dich aus\n\n• Fachhochschul- oder Universitätsabschluss in Wirtschaftswissenschaften oder einem verwandten Fachgebiet\n\n• Mehrjährige Erfahrung in der Umsetzung von Transformations- und Innovationsprojekten, idealerweise im Versicherungs- oder Finanzdienstleistungsumfeld\n\n• Ausgeprägte Affinität zu künstlicher Intelligenz, IT und digitalen Technologien sowie Erfahrung mit agilen Arbeitsmethoden\n\n• Analytisches Denkvermögen, Eigeninitiative, selbstständige Arbeitsweise und ausgeprägte Teamorientierung\n\n• Fliessende Deutsch- und Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80–100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: Per sofort\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben, dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Jasmina, Senior Talent Acquisition Consultant, steht dir unter +41 44 628 42 50 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
+        "fr": "Oerlikon, Zurich\n\nÊtes-vous fasciné par l'occasion de façonner activement la transformation numérique et de développer le service client du futur? Voulez-vous créer une réelle valeur ajoutée pour nos clients grâce à des technologies innovantes, à l'intelligence artificielle et à l'automatisation intelligente des processus ?\n\nDans ce rôle, vous faites partie de l'unité Courtiers, Direct & Partenariats dans le domaine du Direct, Digital & Customer Care et façonnez activement le développement de Zurich Suisse.\n\nEn tant que Business Innovation Manager, vous pilotez des solutions innovantes, optimisez les processus existants et combinez les exigences de l'entreprise avec les possibilités des technologies modernes. Avec des équipes interdisciplinaires, vous continuerez à développer nos ventes directes et vous assurerez que de nouvelles idées sont mises en pratique avec succès.\n\nC'est ce qui vous attend\n\n• Vous analyserez, optimiserez et automatiserez les processus opérationnels en étroite collaboration avec les équipes opérationnelles et les cadres.\n\n• Vous identifiez les possibilités d'utilisation de l'intelligence artificielle et des nouvelles technologies et accompagnez leur mise en œuvre.\n\n• Vous développez des solutions innovantes pour le service client du futur et renforcez ainsi l'orientation client de nos ventes directes.\n\n• Vous accompagnerez les projets de transformation et d'innovation et accompagnerez leur introduction réussie par une gestion active du changement.\n\n• Vous travaillerez sur des questions opérationnelles et stratégiques et préparerez des analyses et des bases décisionnelles bien fondées pour la gestion.\n\nCela vous distingue\n\n• Université des sciences appliquées ou diplôme universitaire en économie ou dans un domaine connexe\n\n• Plusieurs années d'expérience dans la mise en œuvre de projets de transformation et d'innovation, idéalement dans l'environnement des assurances ou des services financiers\n\n• Forte affinité pour l'intelligence artificielle, les technologies informatiques et numériques ainsi que l'expérience des méthodes de travail agiles\n\n• Capacités de réflexion analytique, initiative, méthodes de travail indépendantes et forte orientation de l'équipe\n\n• Connaissance de l'allemand et de l'anglais en mots et en écriture\n\nBon à savoir\n\nTemps partiel ou temps plein: 80–100 %\n\nLieu de travail: Oerlikon, Zurich\n\nEmploi: Immédiatement\n\nActivité de voyage : Néant\n\nTravail hybride: jusqu'à 40%\n\nTout sur votre application\n\nVous pouvez vous adresser directement à nous en ligne dans un premier temps, vous n'avez besoin que de votre CV. Vous trouverez plus d'informations sur le processus de demande ici.\n\nNous attachons de l'importance à un processus de demande efficace et reconnaissant. L'équipe d'acquisition de talents examinera personnellement votre demande sans utiliser l'intelligence artificielle. Dès votre première rencontre avec le gestionnaire responsable, vous recevrez toujours des commentaires individuels de notre part. Parce que nous sommes convaincus : la rétroaction significative est basée sur l'échange personnel.\n\nPour ce poste, nous ne coopérons pas avec les agences de recrutement. Les demandes non sollicitées ne sont ni examinées ni payées.\n\nVous avez des questions ? Jasmina, Senior Talent Acquisition Consultant, est disponible au +41 44 628 42 50.\n\nTu es devenu curieux ?\n\nEn savoir plus sur Zurich Suisse en tant qu'employeur.\n\nCliquez ici\n\nZurich Compagnie d'Assurances AG.."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.careers.zurich.com/job/Z%C3%BCrich-Business-Innovation-Manager-%28mwd%29/1380794757/",
+      "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Business-Innovation-Manager-%28mwd%29/1380794757/",
+      "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "datePosted": "2026-12-22",
+      "postedDate": "2026-12-22",
+      "postingDateSource": "reported",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "category": "finance",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Insurance",
+      "currency": "CHF",
+      "featured": false,
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "en": [
+          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      },
+      "slugDisambiguator": "1380794757",
+      "firstSeenAt": "2026-12-22T23:25:16.748Z",
+      "salaryMin": 106000,
+      "salaryMax": 225000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 106000,
+          "maxValue": 225000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -392,7 +391,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Working-student-Data-Science-&-AI-%2860-80%29-12-months/1380709257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
@@ -442,92 +441,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:20:28.245Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "zurich-insurance-sede-ticino-1380575457",
-      "slug": "responsabile-della-gestione-del-progetto-dili-m-f-d-zurich-insurance-zurich-1380575457",
-      "slugByLocale": {
-        "it": "responsabile-della-gestione-del-progetto-dili-m-f-d-zurich-insurance-zurich-1380575457",
-        "en": "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "de": "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "responsable-de-la-gestion-de-projet-dili-h-f-d-zurich-insurance-zurich-1380575457"
-      },
-      "company": "Zurich Insurance",
-      "companyKey": "zurich-insurance-sede-ticino",
-      "companyDomain": "zurich.ch",
-      "title": "Project Management Officer DILI (m/w/d)",
-      "titleByLocale": {
-        "it": "Specialista nella gestione dei progetti DILI (m/f/d)",
-        "en": "Project Management Officer DILI",
-        "de": "Project Management Officer DILI (m/w/d)",
-        "fr": "Chargé(e) de gestion de projet DILI (h/f/d)"
-      },
-      "description": "138824 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nMöchtest du deine Project Management Expertise sowie deine Kommunikations-Fähigkeiten bei der Einführung unseres neuen Einzellebensystems im Sinne des Kundennutzen einbringen? Reizt es dich im Programm Digital Individual Life Insurer (DILI) die herausfordernde Aufgabe in der Unterstützung der Projektleitung bei der Planung, Koordination und Erstellung Projektdokumentationen wahrzunehmen?\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Information & Technology im Bereich Individual Life IT und leistest einen wichtigen Beitrag zu unserem gemeinsamen Erfolg.\n\nWir stellen sämtliche versicherungsspezifischen IT-Services für den Geschäftsbereich Leben Schweiz sicher und suchen dich zur Verstärkung unseres Teams als Project Management Officer für das Programm DILI.\n\nDas erwartet dich\n\n• Du überwachst Messkriterien (wie Meilensteine, Budgets, Nutzen und Ressourcen) und erstellst Statusberichte und du verwaltest, überprüfst und aktualisierst die Programmdokumentationen\n\n• Du unterstützt den Programmleiters bei der Budgetkontrolle und Ressourcenverwaltung für das Programm\n\n• Du identifizierst und kommunizierst die Risiken und Probleme an den Programmleiter, basierend auf Fakten, sowie Empfehlung geeigneter Massnahmen\n\n• Du stellst einheitliche Praktiken, Prozesse und Standards zur Gewährleistung der Qualität der Projektmanagement-Lieferobjekte sicher und bist zuständig für die Beratung und Unterstützung des Projektteams, um einen gemeinsamen Ansatz zu verfolgen und bewährte Verfahren zu teilen\n\n• Du organisierst und moderierst Workshops mit dem Projektteam, Stakeholdern und dem Steering Committee\n\nDas zeichnet dich aus\n\n• Abgeschlossenes Bachelor- oder Masterstudium mit wirtschaftlichem, IT- oder projektbezogenem Schwerpunkt, analytische und strategische Fähigkeiten sowie Erfahrung beim Einsatz von künstlicher Intelligenz\n\n• Fundierte Kenntnisse in Projektmanagement-Methoden in komplexen Projekten\n\n• Erfahrungen im Controlling, Kenntnisse in Standards und Qualitätssicherung\n\n• Freude an der Arbeit im Team, ausgeprägte Eigeninitiative und hohe Bereitschaft für die Übernahme von Verantwortung\n\n• Sehr gute Deutschkenntnisse und gute Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab 01.02.2027 oder nach Vereinbarung\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Marco, Senior Talent Acquisition Consultant steht dir unter +41 44 628 31 62 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\n138824 | 80 - 100% | Oerlikon, Zurigo | Ibrido\n\nVuoi mettere a frutto le tue competenze di project management e le tue capacità comunicative nell’introduzione del nostro nuovo sistema vita individuale, nell’interesse dei clienti? Ti stimola l’idea di assumere, nel programma Digital Individual Life Insurer (DILI), l’impegnativo compito di supportare la direzione del progetto nella pianificazione, nel coordinamento e nella redazione della documentazione di progetto?\n\nIn questo ruolo rafforzerai l’area Information & Technology di Zurich Svizzera, nell’ambito Individual Life IT, e darai un importante contributo al nostro successo comune.\n\nGarantiamo tutti i servizi IT specifici del settore assicurativo per l’area Vita Svizzera e cerchiamo te per rafforzare il nostro team come Project Management Officer per il programma DILI.\n\nCosa ti aspetta\n\n- Monitori gli indicatori di misurazione (come traguardi, budget, benefici e risorse), redigi rapporti sullo stato di avanzamento e gestisci, verifichi e aggiorni la documentazione del programma\n- Supporti il responsabile del programma nel controllo del budget e nella gestione delle risorse del programma\n- Individui e comunichi al responsabile del programma rischi e problemi sulla base dei fatti, raccomandando misure adeguate\n- Garantisci pratiche, processi e standard uniformi per assicurare la qualità dei risultati del project management e fornisci consulenza e supporto al team di progetto, affinché adotti un approccio comune e condivida le migliori pratiche\n- Organizzi e moderi workshop con il team di progetto, gli stakeholder e il Comitato direttivo\n\nCosa ti contraddistingue\n\n- Laurea triennale o magistrale con specializzazione in economia, IT o project management, capacità analitiche e strategiche ed esperienza nell’utilizzo dell’intelligenza artificiale\n- Conoscenza approfondita dei metodi di project management in progetti complessi\n- Esperienza nel controlling, conoscenza degli standard e della garanzia della qualità\n- Piacere nel lavorare in team, spiccata iniziativa personale e grande disponibilità ad assumersi responsabilità\n- Ottima conoscenza del tedesco e buona conoscenza dell’inglese, sia parlato che scritto\n\nDa sapere\n\n- Part-time o tempo pieno: 80 - 100%\n- Luogo di lavoro: Oerlikon, Zurigo\n- Inizio: dal 01/02/2027 o da concordare\n- Trasferte: nessuna\n- Lavoro ibrido: fino al 40%\n\nTutto sulla tua candidatura\n\nPuoi candidarti direttamente online da noi in un primo passaggio: ti serve solo il curriculum. Trovi qui ulteriori informazioni sul processo di candidatura .\n\nDiamo importanza a un processo di candidatura efficiente e rispettoso. Il team di acquisizione dei talenti esamina personalmente la tua candidatura, senza ricorrere all'intelligenza artificiale. A partire dal tuo primo colloquio conoscitivo con il responsabile competente, riceverai sempre da parte nostra un riscontro personalizzato. Perché siamo convinti che un feedback significativo si basi sullo scambio personale.\n\nPer questa posizione non collaboriamo con agenzie di selezione del personale. Le candidature inviate spontaneamente non saranno prese in considerazione né retribuite.\n\nHai ancora domande?\n\nMarco, consulente senior per l'acquisizione di talenti, è a tua disposizione al numero +41 44 628 31 62.\n\nTi abbiamo incuriosito?\n\nScopri di più su Zurich Svizzera come datore di lavoro.\n\nclicca qui\n\nZurich Versicherungs-Gesellschaft AG | Acquisizione dei talenti Zurich Svizzera",
-        "en": "138824, 80 - 100%, Oerlikon, Zurich, Hybrid\n\nDo you want to contribute your project management expertise and communication skills to the introduction of our new individual life system in the interest of customer benefit? Does the Digital Individual Life Insurer (DILI) program appeal to you to perform the challenging task of supporting project management in planning, coordinating and creating project documentation?\n\nIn this role, you strengthen the Information & Technology division in the Individual Life IT division at Zurich Switzerland and make an important contribution to our joint success.\n\nWe ensure all insurance-specific IT-Services for the Life Switzerland business unit and are looking for you to strengthen our team as Project Management Officer for the DILI program.\n\nThat's what awaits you\n\n• You monitor measurement criteria (such as milestones, allocation, benefits and resources) and you start status reports and you manage, review and update program documentation\n\n• You support the programme manager in budget control and resource management for the program\n\n• You identify and communicate the risks and problems to the programme manager, based on facts and recommendations of appropriate measures\n\n• You ensure consistent practices, processes and standards to ensure the quality of project management delivery objects and are responsible for advising and supporting the project team to pursue a common approach and share best practices\n\n• You organize and manage workshops with the project team, stakeholders and the steering committee\n\nThat's what makes you feel good\n\n• Graduated Bachelor's or Master's degree with a focus on economics, IT or project, analytical and strategic skills and experience in the use of artificial intelligence\n\n• Well-founded knowledge of project management methods in complex projects\n\n• Experience in controlling, knowledge of standards and quality assurance\n\n• Joy of working in the team, strong initiative and high willingness to take on responsibility\n\n• Very good German knowledge and good English knowledge in word and writing\n\nGood to know\n\nPart-time or full-time: 80 - 100%\n\nPlace of work: Oerlikon, Zurich\n\nStart of employment: from 01.02.2027 or by appointment\n\nTravel activity: None\n\nHybrid work: up to 40%\n\nEverything about your application\n\nYou can apply directly online with us in a first step – you only need your CV. You can find more information about the application process here.\n\nWe value an efficient and appreciative application process. The TalentScif team will personally check your application without using artificial intelligence. From your first meeting with the responsible manager, you will always receive individual feedback from us. We are convinced that meaningful feedback is based on personal exchange.\n\nWe do not work with recruitment agencies for this position. Applications submitted unsolicited are neither taken into account nor remunerated.\n\nDo you have any questions? Marco, Senior TalentSriving is available to you on +41 44 628 31 62.\n\nCurious?\n\nLearn more about Zurich Switzerland as an employer.\n\nclick here\n\nZurich Versicherungs-Gesellschaft AG, TalentSriver Zurich Switzerland",
-        "de": "138824 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nMöchtest du deine Project Management Expertise sowie deine Kommunikations-Fähigkeiten bei der Einführung unseres neuen Einzellebensystems im Sinne des Kundennutzen einbringen? Reizt es dich im Programm Digital Individual Life Insurer (DILI) die herausfordernde Aufgabe in der Unterstützung der Projektleitung bei der Planung, Koordination und Erstellung Projektdokumentationen wahrzunehmen?\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Information & Technology im Bereich Individual Life IT und leistest einen wichtigen Beitrag zu unserem gemeinsamen Erfolg.\n\nWir stellen sämtliche versicherungsspezifischen IT-Services für den Geschäftsbereich Leben Schweiz sicher und suchen dich zur Verstärkung unseres Teams als Project Management Officer für das Programm DILI.\n\nDas erwartet dich\n\n• Du überwachst Messkriterien (wie Meilensteine, Budgets, Nutzen und Ressourcen) und erstellst Statusberichte und du verwaltest, überprüfst und aktualisierst die Programmdokumentationen\n\n• Du unterstützt den Programmleiters bei der Budgetkontrolle und Ressourcenverwaltung für das Programm\n\n• Du identifizierst und kommunizierst die Risiken und Probleme an den Programmleiter, basierend auf Fakten, sowie Empfehlung geeigneter Massnahmen\n\n• Du stellst einheitliche Praktiken, Prozesse und Standards zur Gewährleistung der Qualität der Projektmanagement-Lieferobjekte sicher und bist zuständig für die Beratung und Unterstützung des Projektteams, um einen gemeinsamen Ansatz zu verfolgen und bewährte Verfahren zu teilen\n\n• Du organisierst und moderierst Workshops mit dem Projektteam, Stakeholdern und dem Steering Committee\n\nDas zeichnet dich aus\n\n• Abgeschlossenes Bachelor- oder Masterstudium mit wirtschaftlichem, IT- oder projektbezogenem Schwerpunkt, analytische und strategische Fähigkeiten sowie Erfahrung beim Einsatz von künstlicher Intelligenz\n\n• Fundierte Kenntnisse in Projektmanagement-Methoden in komplexen Projekten\n\n• Erfahrungen im Controlling, Kenntnisse in Standards und Qualitätssicherung\n\n• Freude an der Arbeit im Team, ausgeprägte Eigeninitiative und hohe Bereitschaft für die Übernahme von Verantwortung\n\n• Sehr gute Deutschkenntnisse und gute Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab 01.02.2027 oder nach Vereinbarung\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Marco, Senior Talent Acquisition Consultant steht dir unter +41 44 628 31 62 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
-        "fr": "Description\n\n138824 | 80 - 100% | Oerlikon, Zurich | Hybride\n\nSouhaitez-vous mettre à profit votre expertise en gestion de projet ainsi que vos compétences en communication pour l’introduction de notre nouveau système d’assurance vie individuelle, au bénéfice des clients ? Le défi consistant à soutenir la direction du projet dans la planification, la coordination et l’élaboration de la documentation de projet au sein du programme Digital Individual Life Insurer (DILI) vous attire-t-il ?\n\nDans ce rôle, vous renforcez chez Zurich Suisse la division Information & Technology, au sein du secteur informatique de l’assurance vie individuelle, et contribuez de manière importante à notre réussite commune.\n\nNous assurons l’ensemble des services informatiques spécifiques aux assurances pour la division Vie Suisse et recherchons une personne pour renforcer notre équipe en tant que responsable de la gestion de projet pour le programme DILI.\n\nCe qui vous attend\n\n- Vous surveillez les indicateurs (tels que les jalons, les budgets, les bénéfices et les ressources), rédigez des rapports d’avancement et gérez, vérifiez et mettez à jour la documentation du programme\n- Vous soutenez le responsable du programme dans le contrôle budgétaire et la gestion des ressources du programme\n- Vous identifiez et communiquez les risques et les problèmes au responsable du programme en vous fondant sur des faits, et recommandez des mesures appropriées\n- Vous garantissez des pratiques, des processus et des normes uniformes afin d’assurer la qualité des livrables de gestion de projet, et vous êtes chargé du conseil et du soutien à l’équipe de projet afin qu’elle suive une approche commune et partage les bonnes pratiques\n- Vous organisez et animez des ateliers avec l’équipe de projet, les parties prenantes et le comité de pilotage\n\nCe qui vous distingue\n\n- Diplôme de bachelor ou de master obtenu, avec une spécialisation en économie, en informatique ou en gestion de projet, capacités analytiques et stratégiques, ainsi qu’une expérience dans l’utilisation de l’intelligence artificielle\n- Connaissances approfondies des méthodes de gestion de projet dans des projets complexes\n- Expérience en contrôle de gestion, connaissances des normes et de l’assurance qualité\n- Goût pour le travail en équipe, fort esprit d’initiative et grande volonté d’assumer des responsabilités\n- Très bonnes connaissances de l’allemand et bonnes connaissances de l’anglais, à l’oral et à l’écrit\n\nBon à savoir\n\n- Temps partiel ou temps plein : 80 - 100%\n- Lieu de travail : Oerlikon, Zurich\n- Date d’entrée en fonction : à partir du 1er février 2027 ou à convenir\n- Déplacements professionnels : aucun\n- Travail hybride : jusqu’à 40 %\n\nTout sur votre candidature\n\nVous pouvez, dans un premier temps, postuler directement en ligne chez nous – pour cela, vous n’avez besoin que de votre CV. Vous trouverez ici plus d’informations sur le processus de candidature.\n\nNous attachons de l’importance à un processus de candidature efficace et respectueux. L’équipe Talent Acquisition examine personnellement votre candidature, sans recourir à l’intelligence artificielle. Dès votre premier entretien de prise de contact avec le responsable concerné, nous vous faisons toujours un retour personnalisé. Car nous en sommes convaincus : un retour pertinent repose sur un échange personnel.\n\nPour ce poste, nous ne travaillons pas avec des cabinets de recrutement. Les candidatures envoyées sans sollicitation ne seront ni prises en compte ni rémunérées.\n\nAvez-vous encore des questions ?\n\nMarco, consultant senior en acquisition de talents, se tient volontiers à votre disposition au +41 44 628 31 62.\n\nVous êtes curieux ?\n\nDécouvrez-en davantage sur Zurich Schweiz en tant qu’employeur.\n\ncliquez ici\n\nZurich Versicherungs-Gesellschaft AG | Acquisition de talents Zurich Suisse"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.careers.zurich.com/job/Z%C3%BCrich-Project-Management-Officer-DILI-%28mwd%29/1380575457/",
-      "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Project-Management-Officer-DILI-%28mwd%29/1380575457/",
-      "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "admin",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Insurance",
-      "currency": "CHF",
-      "featured": false,
-      "requirements": [],
-      "requirementsByLocale": {},
-      "needsRetranslation": true,
-      "previousSlugs": [
-        "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ],
-        "fr": [
-          "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
-        ]
-      },
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 3497,
-      "retranslationAttempts": 10,
-      "slugDisambiguator": "1380575457",
-      "firstSeenAt": "2026-12-19T01:33:39.605Z",
-      "salaryMin": 76000,
-      "salaryMax": 113500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 113500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:20:28.245Z",
+      "validThrough": "2027-03-21T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -562,7 +476,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-BVG-Mahnwesen-DEITFR-%28mwd%29/1380557257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
@@ -612,7 +526,92 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:20:28.245Z",
+      "validThrough": "2027-03-18T23:00:53.937Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "zurich-insurance-sede-ticino-1380575457",
+      "slug": "responsabile-della-gestione-del-progetto-dili-m-f-d-zurich-insurance-zurich-1380575457",
+      "slugByLocale": {
+        "it": "responsabile-della-gestione-del-progetto-dili-m-f-d-zurich-insurance-zurich-1380575457",
+        "en": "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "de": "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "fr": "responsable-de-la-gestion-de-projet-dili-h-f-d-zurich-insurance-zurich-1380575457"
+      },
+      "company": "Zurich Insurance",
+      "companyKey": "zurich-insurance-sede-ticino",
+      "companyDomain": "zurich.ch",
+      "title": "Project Management Officer DILI (m/w/d)",
+      "titleByLocale": {
+        "it": "Specialista nella gestione dei progetti DILI (m/f/d)",
+        "en": "Project Management Officer DILI",
+        "de": "Project Management Officer DILI (m/w/d)",
+        "fr": "Chargé(e) de gestion de projet DILI (h/f/d)"
+      },
+      "description": "138824 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nMöchtest du deine Project Management Expertise sowie deine Kommunikations-Fähigkeiten bei der Einführung unseres neuen Einzellebensystems im Sinne des Kundennutzen einbringen? Reizt es dich im Programm Digital Individual Life Insurer (DILI) die herausfordernde Aufgabe in der Unterstützung der Projektleitung bei der Planung, Koordination und Erstellung Projektdokumentationen wahrzunehmen?\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Information & Technology im Bereich Individual Life IT und leistest einen wichtigen Beitrag zu unserem gemeinsamen Erfolg.\n\nWir stellen sämtliche versicherungsspezifischen IT-Services für den Geschäftsbereich Leben Schweiz sicher und suchen dich zur Verstärkung unseres Teams als Project Management Officer für das Programm DILI.\n\nDas erwartet dich\n\n• Du überwachst Messkriterien (wie Meilensteine, Budgets, Nutzen und Ressourcen) und erstellst Statusberichte und du verwaltest, überprüfst und aktualisierst die Programmdokumentationen\n\n• Du unterstützt den Programmleiters bei der Budgetkontrolle und Ressourcenverwaltung für das Programm\n\n• Du identifizierst und kommunizierst die Risiken und Probleme an den Programmleiter, basierend auf Fakten, sowie Empfehlung geeigneter Massnahmen\n\n• Du stellst einheitliche Praktiken, Prozesse und Standards zur Gewährleistung der Qualität der Projektmanagement-Lieferobjekte sicher und bist zuständig für die Beratung und Unterstützung des Projektteams, um einen gemeinsamen Ansatz zu verfolgen und bewährte Verfahren zu teilen\n\n• Du organisierst und moderierst Workshops mit dem Projektteam, Stakeholdern und dem Steering Committee\n\nDas zeichnet dich aus\n\n• Abgeschlossenes Bachelor- oder Masterstudium mit wirtschaftlichem, IT- oder projektbezogenem Schwerpunkt, analytische und strategische Fähigkeiten sowie Erfahrung beim Einsatz von künstlicher Intelligenz\n\n• Fundierte Kenntnisse in Projektmanagement-Methoden in komplexen Projekten\n\n• Erfahrungen im Controlling, Kenntnisse in Standards und Qualitätssicherung\n\n• Freude an der Arbeit im Team, ausgeprägte Eigeninitiative und hohe Bereitschaft für die Übernahme von Verantwortung\n\n• Sehr gute Deutschkenntnisse und gute Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab 01.02.2027 oder nach Vereinbarung\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Marco, Senior Talent Acquisition Consultant steht dir unter +41 44 628 31 62 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
+      "descriptionByLocale": {
+        "it": "Descrizione\n\n138824 | 80 - 100% | Oerlikon, Zurigo | Ibrido\n\nVuoi mettere a frutto le tue competenze di project management e le tue capacità comunicative nell’introduzione del nostro nuovo sistema vita individuale, nell’interesse dei clienti? Ti stimola l’idea di assumere, nel programma Digital Individual Life Insurer (DILI), l’impegnativo compito di supportare la direzione del progetto nella pianificazione, nel coordinamento e nella redazione della documentazione di progetto?\n\nIn questo ruolo rafforzerai l’area Information & Technology di Zurich Svizzera, nell’ambito Individual Life IT, e darai un importante contributo al nostro successo comune.\n\nGarantiamo tutti i servizi IT specifici del settore assicurativo per l’area Vita Svizzera e cerchiamo te per rafforzare il nostro team come Project Management Officer per il programma DILI.\n\nCosa ti aspetta\n\n- Monitori gli indicatori di misurazione (come traguardi, budget, benefici e risorse), redigi rapporti sullo stato di avanzamento e gestisci, verifichi e aggiorni la documentazione del programma\n- Supporti il responsabile del programma nel controllo del budget e nella gestione delle risorse del programma\n- Individui e comunichi al responsabile del programma rischi e problemi sulla base dei fatti, raccomandando misure adeguate\n- Garantisci pratiche, processi e standard uniformi per assicurare la qualità dei risultati del project management e fornisci consulenza e supporto al team di progetto, affinché adotti un approccio comune e condivida le migliori pratiche\n- Organizzi e moderi workshop con il team di progetto, gli stakeholder e il Comitato direttivo\n\nCosa ti contraddistingue\n\n- Laurea triennale o magistrale con specializzazione in economia, IT o project management, capacità analitiche e strategiche ed esperienza nell’utilizzo dell’intelligenza artificiale\n- Conoscenza approfondita dei metodi di project management in progetti complessi\n- Esperienza nel controlling, conoscenza degli standard e della garanzia della qualità\n- Piacere nel lavorare in team, spiccata iniziativa personale e grande disponibilità ad assumersi responsabilità\n- Ottima conoscenza del tedesco e buona conoscenza dell’inglese, sia parlato che scritto\n\nDa sapere\n\n- Part-time o tempo pieno: 80 - 100%\n- Luogo di lavoro: Oerlikon, Zurigo\n- Inizio: dal 01/02/2027 o da concordare\n- Trasferte: nessuna\n- Lavoro ibrido: fino al 40%\n\nTutto sulla tua candidatura\n\nPuoi candidarti direttamente online da noi in un primo passaggio: ti serve solo il curriculum. Trovi qui ulteriori informazioni sul processo di candidatura .\n\nDiamo importanza a un processo di candidatura efficiente e rispettoso. Il team di acquisizione dei talenti esamina personalmente la tua candidatura, senza ricorrere all'intelligenza artificiale. A partire dal tuo primo colloquio conoscitivo con il responsabile competente, riceverai sempre da parte nostra un riscontro personalizzato. Perché siamo convinti che un feedback significativo si basi sullo scambio personale.\n\nPer questa posizione non collaboriamo con agenzie di selezione del personale. Le candidature inviate spontaneamente non saranno prese in considerazione né retribuite.\n\nHai ancora domande?\n\nMarco, consulente senior per l'acquisizione di talenti, è a tua disposizione al numero +41 44 628 31 62.\n\nTi abbiamo incuriosito?\n\nScopri di più su Zurich Svizzera come datore di lavoro.\n\nclicca qui\n\nZurich Versicherungs-Gesellschaft AG | Acquisizione dei talenti Zurich Svizzera",
+        "en": "138824, 80 - 100%, Oerlikon, Zurich, Hybrid\n\nDo you want to contribute your project management expertise and communication skills to the introduction of our new individual life system in the interest of customer benefit? Does the Digital Individual Life Insurer (DILI) program appeal to you to perform the challenging task of supporting project management in planning, coordinating and creating project documentation?\n\nIn this role, you strengthen the Information & Technology division in the Individual Life IT division at Zurich Switzerland and make an important contribution to our joint success.\n\nWe ensure all insurance-specific IT-Services for the Life Switzerland business unit and are looking for you to strengthen our team as Project Management Officer for the DILI program.\n\nThat's what awaits you\n\n• You monitor measurement criteria (such as milestones, allocation, benefits and resources) and you start status reports and you manage, review and update program documentation\n\n• You support the programme manager in budget control and resource management for the program\n\n• You identify and communicate the risks and problems to the programme manager, based on facts and recommendations of appropriate measures\n\n• You ensure consistent practices, processes and standards to ensure the quality of project management delivery objects and are responsible for advising and supporting the project team to pursue a common approach and share best practices\n\n• You organize and manage workshops with the project team, stakeholders and the steering committee\n\nThat's what makes you feel good\n\n• Graduated Bachelor's or Master's degree with a focus on economics, IT or project, analytical and strategic skills and experience in the use of artificial intelligence\n\n• Well-founded knowledge of project management methods in complex projects\n\n• Experience in controlling, knowledge of standards and quality assurance\n\n• Joy of working in the team, strong initiative and high willingness to take on responsibility\n\n• Very good German knowledge and good English knowledge in word and writing\n\nGood to know\n\nPart-time or full-time: 80 - 100%\n\nPlace of work: Oerlikon, Zurich\n\nStart of employment: from 01.02.2027 or by appointment\n\nTravel activity: None\n\nHybrid work: up to 40%\n\nEverything about your application\n\nYou can apply directly online with us in a first step – you only need your CV. You can find more information about the application process here.\n\nWe value an efficient and appreciative application process. The TalentScif team will personally check your application without using artificial intelligence. From your first meeting with the responsible manager, you will always receive individual feedback from us. We are convinced that meaningful feedback is based on personal exchange.\n\nWe do not work with recruitment agencies for this position. Applications submitted unsolicited are neither taken into account nor remunerated.\n\nDo you have any questions? Marco, Senior TalentSriving is available to you on +41 44 628 31 62.\n\nCurious?\n\nLearn more about Zurich Switzerland as an employer.\n\nclick here\n\nZurich Versicherungs-Gesellschaft AG, TalentSriver Zurich Switzerland",
+        "de": "138824 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nMöchtest du deine Project Management Expertise sowie deine Kommunikations-Fähigkeiten bei der Einführung unseres neuen Einzellebensystems im Sinne des Kundennutzen einbringen? Reizt es dich im Programm Digital Individual Life Insurer (DILI) die herausfordernde Aufgabe in der Unterstützung der Projektleitung bei der Planung, Koordination und Erstellung Projektdokumentationen wahrzunehmen?\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Information & Technology im Bereich Individual Life IT und leistest einen wichtigen Beitrag zu unserem gemeinsamen Erfolg.\n\nWir stellen sämtliche versicherungsspezifischen IT-Services für den Geschäftsbereich Leben Schweiz sicher und suchen dich zur Verstärkung unseres Teams als Project Management Officer für das Programm DILI.\n\nDas erwartet dich\n\n• Du überwachst Messkriterien (wie Meilensteine, Budgets, Nutzen und Ressourcen) und erstellst Statusberichte und du verwaltest, überprüfst und aktualisierst die Programmdokumentationen\n\n• Du unterstützt den Programmleiters bei der Budgetkontrolle und Ressourcenverwaltung für das Programm\n\n• Du identifizierst und kommunizierst die Risiken und Probleme an den Programmleiter, basierend auf Fakten, sowie Empfehlung geeigneter Massnahmen\n\n• Du stellst einheitliche Praktiken, Prozesse und Standards zur Gewährleistung der Qualität der Projektmanagement-Lieferobjekte sicher und bist zuständig für die Beratung und Unterstützung des Projektteams, um einen gemeinsamen Ansatz zu verfolgen und bewährte Verfahren zu teilen\n\n• Du organisierst und moderierst Workshops mit dem Projektteam, Stakeholdern und dem Steering Committee\n\nDas zeichnet dich aus\n\n• Abgeschlossenes Bachelor- oder Masterstudium mit wirtschaftlichem, IT- oder projektbezogenem Schwerpunkt, analytische und strategische Fähigkeiten sowie Erfahrung beim Einsatz von künstlicher Intelligenz\n\n• Fundierte Kenntnisse in Projektmanagement-Methoden in komplexen Projekten\n\n• Erfahrungen im Controlling, Kenntnisse in Standards und Qualitätssicherung\n\n• Freude an der Arbeit im Team, ausgeprägte Eigeninitiative und hohe Bereitschaft für die Übernahme von Verantwortung\n\n• Sehr gute Deutschkenntnisse und gute Englischkenntnisse in Wort und Schrift\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab 01.02.2027 oder nach Vereinbarung\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Marco, Senior Talent Acquisition Consultant steht dir unter +41 44 628 31 62 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
+        "fr": "Description\n\n138824 | 80 - 100% | Oerlikon, Zurich | Hybride\n\nSouhaitez-vous mettre à profit votre expertise en gestion de projet ainsi que vos compétences en communication pour l’introduction de notre nouveau système d’assurance vie individuelle, au bénéfice des clients ? Le défi consistant à soutenir la direction du projet dans la planification, la coordination et l’élaboration de la documentation de projet au sein du programme Digital Individual Life Insurer (DILI) vous attire-t-il ?\n\nDans ce rôle, vous renforcez chez Zurich Suisse la division Information & Technology, au sein du secteur informatique de l’assurance vie individuelle, et contribuez de manière importante à notre réussite commune.\n\nNous assurons l’ensemble des services informatiques spécifiques aux assurances pour la division Vie Suisse et recherchons une personne pour renforcer notre équipe en tant que responsable de la gestion de projet pour le programme DILI.\n\nCe qui vous attend\n\n- Vous surveillez les indicateurs (tels que les jalons, les budgets, les bénéfices et les ressources), rédigez des rapports d’avancement et gérez, vérifiez et mettez à jour la documentation du programme\n- Vous soutenez le responsable du programme dans le contrôle budgétaire et la gestion des ressources du programme\n- Vous identifiez et communiquez les risques et les problèmes au responsable du programme en vous fondant sur des faits, et recommandez des mesures appropriées\n- Vous garantissez des pratiques, des processus et des normes uniformes afin d’assurer la qualité des livrables de gestion de projet, et vous êtes chargé du conseil et du soutien à l’équipe de projet afin qu’elle suive une approche commune et partage les bonnes pratiques\n- Vous organisez et animez des ateliers avec l’équipe de projet, les parties prenantes et le comité de pilotage\n\nCe qui vous distingue\n\n- Diplôme de bachelor ou de master obtenu, avec une spécialisation en économie, en informatique ou en gestion de projet, capacités analytiques et stratégiques, ainsi qu’une expérience dans l’utilisation de l’intelligence artificielle\n- Connaissances approfondies des méthodes de gestion de projet dans des projets complexes\n- Expérience en contrôle de gestion, connaissances des normes et de l’assurance qualité\n- Goût pour le travail en équipe, fort esprit d’initiative et grande volonté d’assumer des responsabilités\n- Très bonnes connaissances de l’allemand et bonnes connaissances de l’anglais, à l’oral et à l’écrit\n\nBon à savoir\n\n- Temps partiel ou temps plein : 80 - 100%\n- Lieu de travail : Oerlikon, Zurich\n- Date d’entrée en fonction : à partir du 1er février 2027 ou à convenir\n- Déplacements professionnels : aucun\n- Travail hybride : jusqu’à 40 %\n\nTout sur votre candidature\n\nVous pouvez, dans un premier temps, postuler directement en ligne chez nous – pour cela, vous n’avez besoin que de votre CV. Vous trouverez ici plus d’informations sur le processus de candidature.\n\nNous attachons de l’importance à un processus de candidature efficace et respectueux. L’équipe Talent Acquisition examine personnellement votre candidature, sans recourir à l’intelligence artificielle. Dès votre premier entretien de prise de contact avec le responsable concerné, nous vous faisons toujours un retour personnalisé. Car nous en sommes convaincus : un retour pertinent repose sur un échange personnel.\n\nPour ce poste, nous ne travaillons pas avec des cabinets de recrutement. Les candidatures envoyées sans sollicitation ne seront ni prises en compte ni rémunérées.\n\nAvez-vous encore des questions ?\n\nMarco, consultant senior en acquisition de talents, se tient volontiers à votre disposition au +41 44 628 31 62.\n\nVous êtes curieux ?\n\nDécouvrez-en davantage sur Zurich Schweiz en tant qu’employeur.\n\ncliquez ici\n\nZurich Versicherungs-Gesellschaft AG | Acquisition de talents Zurich Suisse"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.careers.zurich.com/job/Z%C3%BCrich-Project-Management-Officer-DILI-%28mwd%29/1380575457/",
+      "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Project-Management-Officer-DILI-%28mwd%29/1380575457/",
+      "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "category": "admin",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Insurance",
+      "currency": "CHF",
+      "featured": false,
+      "requirements": [],
+      "requirementsByLocale": {},
+      "needsRetranslation": true,
+      "previousSlugs": [
+        "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      },
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 3497,
+      "retranslationAttempts": 10,
+      "slugDisambiguator": "1380575457",
+      "firstSeenAt": "2026-12-19T01:33:39.605Z",
+      "salaryMin": 76000,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 76000,
+          "maxValue": 113500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -647,7 +646,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Working-Student-Finance-Transformation-%2880-100%29-12-months/1374028457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-12-17",
       "postedDate": "2026-12-17",
       "postingDateSource": "reported",
@@ -691,7 +690,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:20:28.245Z",
+      "validThrough": "2027-03-17T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -726,7 +725,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-MF-Auslandschaden-%28mwd%29/1379628357/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-12-09",
       "postedDate": "2026-12-09",
       "postingDateSource": "reported",
@@ -770,7 +769,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:20:28.245Z",
+      "validThrough": "2027-03-09T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -805,7 +804,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-Sach-und-Haft-%28mwd%29/1379041557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-12-02",
       "postedDate": "2026-12-02",
       "postingDateSource": "reported",
@@ -849,7 +848,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T10:20:28.245Z",
+      "validThrough": "2027-03-02T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -884,7 +883,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Junior-Regressspezialist-DEIT-%28mwd%29/1378804057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-11-30",
       "postedDate": "2026-11-30",
       "postingDateSource": "reported",
@@ -928,7 +927,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T10:20:28.245Z",
+      "validThrough": "2027-02-28T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -963,7 +962,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Sachbearbeiter-Schaden-Assistance-FR-%28mwd%29/1378497257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-11-25",
       "postedDate": "2026-11-25",
       "postingDateSource": "reported",
@@ -982,10 +981,9 @@
       "featured": false,
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "previousSlugs": [
-        "sachbearbeiter-schaden-assistance-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "sachbearbeiter-schaden-assistance-m-w-d-zurich-insurance-zurich-1378497257"
+        "sachbearbeiter-schaden-assistance-m-w-d-zurich-insurance-sede-ticino-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1011,7 +1009,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:20:28.245Z",
+      "validThrough": "2027-02-23T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1046,7 +1044,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-BVG-Sachbearbeiter-Versichertenverwaltung-FR-%28mwd%29/1375453757/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-11-19",
       "postedDate": "2026-11-19",
       "postingDateSource": "reported",
@@ -1065,10 +1063,9 @@
       "featured": false,
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "previousSlugs": [
-        "bvg-sachbearbeiter-versichertenverwaltung-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "bvg-personale-amministrazione-assicurazione-m-f-d-zurich-insurance-zurich-1375453757"
+        "bvg-sachbearbeiter-versichertenverwaltung-m-w-d-zurich-insurance-sede-ticino-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1100,7 +1097,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T10:20:28.245Z",
+      "validThrough": "2027-02-17T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1135,7 +1132,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Treasurer-EME-and-Life-%28100%29/1377395657/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-11-12",
       "postedDate": "2026-11-12",
       "postingDateSource": "reported",
@@ -1185,7 +1182,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T10:20:28.245Z",
+      "validThrough": "2027-02-10T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1220,7 +1217,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-Kundenteam-KTG-%28mwd%29/1377269857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-11-11",
       "postedDate": "2026-11-11",
       "postingDateSource": "reported",
@@ -1278,7 +1275,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T10:20:28.245Z",
+      "validThrough": "2027-02-09T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1313,7 +1310,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-Kundenteam-UVG-%28mwd%29/1376454257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-11-02",
       "postedDate": "2026-11-02",
       "postingDateSource": "reported",
@@ -1363,7 +1360,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T10:20:28.245Z",
+      "validThrough": "2027-01-31T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1398,7 +1395,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Werkstudent-Schaden-SOS-&-Assistance-%28mwd%29%2C-befristet-f%C3%BCr-mind_-1-Jahr/1376447957/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-11-02",
       "postedDate": "2026-11-02",
       "postingDateSource": "reported",
@@ -1450,7 +1447,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T10:20:28.245Z",
+      "validThrough": "2027-01-31T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1485,7 +1482,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Kriens-Spezialist-Kundenteam-KTG-%28mwd%29/826021702/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-11-01",
       "postedDate": "2026-11-01",
       "postingDateSource": "reported",
@@ -1540,7 +1537,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:20:28.245Z",
+      "validThrough": "2027-01-30T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1575,7 +1572,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Versicherungsexperte-KMU-%28mwd%29-80-100/1375790557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-10-26",
       "postedDate": "2026-10-26",
       "postingDateSource": "reported",
@@ -1627,7 +1624,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:20:28.245Z",
+      "validThrough": "2027-01-24T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1662,7 +1659,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-VIP-Kundenbetreuer-im-Direct-Sales-DEFR-%28mwd%29/1374699257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-10-13",
       "postedDate": "2026-10-13",
       "postingDateSource": "reported",
@@ -1708,7 +1705,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:20:28.245Z",
+      "validThrough": "2027-01-23T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1743,7 +1740,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-SOS-First-Level-IT-FR-%28mwd%29/1374166557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-10-07",
       "postedDate": "2026-10-07",
       "postingDateSource": "reported",
@@ -1795,7 +1792,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:20:28.245Z",
+      "validThrough": "2027-01-23T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1830,7 +1827,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Organisations-und-Sprachtalent-im-Schaden-SOS-247-%28mwd%29/1373613557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-09-30",
       "postedDate": "2026-09-30",
       "postingDateSource": "reported",
@@ -1877,7 +1874,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:20:28.245Z",
+      "validThrough": "2027-01-23T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1912,7 +1909,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Senior-Property-&-Casualty-Risk-Manager-80-100/1373463257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-09-29",
       "postedDate": "2026-09-29",
       "postingDateSource": "reported",
@@ -1955,7 +1952,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:20:28.245Z",
+      "validThrough": "2027-01-23T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1990,7 +1987,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Crissier-Gestionnaire-de-sinistres-maladie-%28hfd%29-80-100/1362611857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-09-27",
       "postedDate": "2026-09-27",
       "postingDateSource": "reported",
@@ -2055,7 +2052,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:20:28.245Z",
+      "validThrough": "2027-01-23T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2090,7 +2087,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Lead-Data-Solutions-Engineer-Einzelleben-%28mwd%29/1362412057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-09-25",
       "postedDate": "2026-09-25",
       "postingDateSource": "reported",
@@ -2149,7 +2146,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:20:28.245Z",
+      "validThrough": "2027-01-23T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2184,7 +2181,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Crissier-Gestionnaire-de-sinistres-accidents-%28hfd%29/1372924257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:20:28.245Z",
+      "crawledAt": "2026-12-24T23:00:53.937Z",
       "datePosted": "2026-09-23",
       "postedDate": "2026-09-23",
       "postingDateSource": "reported",
@@ -2232,7 +2229,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:20:28.245Z",
+      "validThrough": "2027-01-23T23:00:53.937Z",
       "validThroughSource": "last-observed-window"
     }
   ]

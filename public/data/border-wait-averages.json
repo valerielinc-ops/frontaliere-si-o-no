@@ -36,15 +36,14 @@
     "eveningSamples": 3
   },
   "biegno-indemini": {
-    "morning": "0 min",
-    "morningSamples": 8,
-    "eveningSamples": 7
+    "morningSamples": 7,
+    "eveningSamples": 6
   },
   "bizzarone-novazzano": {
     "morning": "0 min",
-    "morningSamples": 13,
+    "morningSamples": 12,
     "evening": "0 min",
-    "eveningSamples": 12
+    "eveningSamples": 9
   },
   "blumberg-bargen-sh-alte-bargener-strasse": {
     "morningSamples": 3,
@@ -100,14 +99,13 @@
   },
   "camedo": {
     "morning": "0 min",
-    "morningSamples": 10,
-    "eveningSamples": 7
+    "morningSamples": 9,
+    "eveningSamples": 6
   },
   "campione-d-italia-bissone": {
     "morning": "0 min",
     "morningSamples": 8,
-    "evening": "0 min",
-    "eveningSamples": 8
+    "eveningSamples": 6
   },
   "campocologno-tirano": {
     "morningSamples": 3,
@@ -123,27 +121,26 @@
   },
   "chiasso-brogeda": {
     "morning": "0 min",
-    "morningSamples": 13,
+    "morningSamples": 12,
     "evening": "0-3 min",
-    "eveningSamples": 12
+    "eveningSamples": 9
   },
   "chiasso-centro": {
     "morning": "0 min",
-    "morningSamples": 13,
+    "morningSamples": 12,
     "evening": "0-5 min",
-    "eveningSamples": 12
+    "eveningSamples": 9
   },
   "chiasso-strada": {
     "morning": "0 min",
-    "morningSamples": 13,
+    "morningSamples": 12,
     "evening": "0-1 min",
-    "eveningSamples": 12
+    "eveningSamples": 9
   },
   "clivio-ligornetto": {
     "morning": "0 min",
-    "morningSamples": 10,
-    "evening": "0 min",
-    "eveningSamples": 8
+    "morningSamples": 9,
+    "eveningSamples": 6
   },
   "col-des-roches": {
     "morningSamples": 3,
@@ -154,16 +151,13 @@
     "eveningSamples": 3
   },
   "cremenaga-ponte-cremenaga": {
-    "morning": "0 min",
-    "morningSamples": 8,
-    "evening": "0 min",
-    "eveningSamples": 9
+    "morningSamples": 7,
+    "eveningSamples": 7
   },
   "crociale-dei-mulini": {
     "morning": "0 min",
     "morningSamples": 8,
-    "evening": "0 min",
-    "eveningSamples": 9
+    "eveningSamples": 7
   },
   "dettighofen-rafz": {
     "morningSamples": 3,
@@ -192,13 +186,11 @@
   "drezzo-pedrinate": {
     "morning": "0 min",
     "morningSamples": 8,
-    "evening": "0 min",
-    "eveningSamples": 9
+    "eveningSamples": 7
   },
   "dumenza-cassinone": {
-    "morning": "0 min",
-    "morningSamples": 8,
-    "eveningSamples": 7
+    "morningSamples": 7,
+    "eveningSamples": 6
   },
   "eggingen-hallau": {
     "morningSamples": 3,
@@ -218,9 +210,9 @@
   },
   "gaggiolo": {
     "morning": "0-1 min",
-    "morningSamples": 13,
+    "morningSamples": 12,
     "evening": "0-3 min",
-    "eveningSamples": 12
+    "eveningSamples": 9
   },
   "gailingen-am-hochrhein-dorflingen": {
     "morningSamples": 3,
@@ -361,8 +353,7 @@
   "lanzo-d-intelvi-arogno": {
     "morning": "0 min",
     "morningSamples": 8,
-    "evening": "0 min",
-    "eveningSamples": 8
+    "eveningSamples": 6
   },
   "laufenburg-laufenburg-ag": {
     "morningSamples": 3,
@@ -398,9 +389,9 @@
   },
   "luino-fornasette": {
     "morning": "0 min",
-    "morningSamples": 13,
+    "morningSamples": 12,
     "evening": "0 min",
-    "eveningSamples": 12
+    "eveningSamples": 9
   },
   "martina-nauders": {
     "morningSamples": 3,
@@ -408,8 +399,8 @@
   },
   "maslianico-pizzamiglio": {
     "morning": "0 min",
-    "morningSamples": 10,
-    "eveningSamples": 7
+    "morningSamples": 9,
+    "eveningSamples": 6
   },
   "merishausen-tengen": {
     "morningSamples": 3,
@@ -442,8 +433,7 @@
   "oria-gandria": {
     "morning": "0 min",
     "morningSamples": 9,
-    "evening": "0-3 min",
-    "eveningSamples": 8
+    "eveningSamples": 6
   },
   "perly": {
     "morningSamples": 3,
@@ -451,20 +441,18 @@
   },
   "piaggio-valmara": {
     "morning": "0 min",
-    "morningSamples": 10,
-    "eveningSamples": 7
+    "morningSamples": 9,
+    "eveningSamples": 6
   },
   "ponte-tresa": {
     "morning": "0-6 min",
-    "morningSamples": 13,
+    "morningSamples": 12,
     "evening": "0-4 min",
-    "eveningSamples": 12
+    "eveningSamples": 9
   },
   "porto-ceresio-brusino": {
-    "morning": "0 min",
-    "morningSamples": 8,
-    "evening": "0 min",
-    "eveningSamples": 9
+    "morningSamples": 7,
+    "eveningSamples": 7
   },
   "ramsen-moskau-rielasingen-worblingen": {
     "morningSamples": 3,
@@ -497,8 +485,7 @@
   "ronago-novazzano": {
     "morning": "0 min",
     "morningSamples": 8,
-    "evening": "0 min",
-    "eveningSamples": 9
+    "eveningSamples": 7
   },
   "ruthi-meiningen": {
     "morningSamples": 3,
@@ -513,10 +500,8 @@
     "eveningSamples": 3
   },
   "saltrio-arzo": {
-    "morning": "0 min",
-    "morningSamples": 8,
-    "evening": "0 min",
-    "eveningSamples": 9
+    "morningSamples": 7,
+    "eveningSamples": 7
   },
   "samnaun-spiss": {
     "morningSamples": 3,
@@ -525,8 +510,7 @@
   "san-pietro": {
     "morning": "0 min",
     "morningSamples": 9,
-    "evening": "0 min",
-    "eveningSamples": 8
+    "eveningSamples": 6
   },
   "sauverny": {
     "morningSamples": 3,
@@ -597,8 +581,8 @@
   },
   "zenna-dirinella": {
     "morning": "0 min",
-    "morningSamples": 13,
+    "morningSamples": 12,
     "evening": "0 min",
-    "eveningSamples": 12
+    "eveningSamples": 9
   }
 }
