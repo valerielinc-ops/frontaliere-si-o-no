@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T14:42:15.707Z",
+  "generatedAt": "2026-12-26T16:27:09.335Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -84047,6 +84047,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T13:17:42.292Z"
+    },
+    "guidle:AshxqPE::1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d": {
+      "id": "guidle:AshxqPE",
+      "sourceDescriptionHash": "1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d",
+      "description": "Al Castello di Chillon, a Veytaux, l’appuntamento propone un tema medievale legato al periodo natalizio. Le decorazioni del castello fanno parte dell’iniziativa, che si svolge in più fine settimana.",
+      "descriptionByLocale": {
+        "it": "Al Castello di Chillon, a Veytaux, l’appuntamento propone un tema medievale legato al periodo natalizio. Le decorazioni del castello fanno parte dell’iniziativa, che si svolge in più fine settimana.",
+        "en": "At Château de Chillon in Veytaux, this event brings a medieval theme to the Christmas season. The castle is decorated for the occasion, and the programme takes place over several weekends.",
+        "de": "Im Château de Chillon in Veytaux verbindet die Veranstaltung die Weihnachtszeit mit einem mittelalterlichen Thema. Das Schloss wird dafür dekoriert; das Programm erstreckt sich über mehrere Wochenenden.",
+        "fr": "Au Château de Chillon, à Veytaux, cette manifestation associe la période de Noël à un thème médiéval. Le château reçoit des décorations pour l’occasion, et le programme se déroule sur plusieurs week-ends."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T16:18:12.495Z"
     },
     "guidle:AShXW1J::10c8fb38b5e73fde20f7e8fdcbfd3832e582063209cda236e81b19194e62916c": {
       "id": "guidle:AShXW1J",
@@ -245264,9 +245278,9 @@
     "guidle:AcYne3F::b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52": {
       "id": "guidle:AcYne3F",
       "sourceDescriptionHash": "b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:31:58.635Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:22:53.105Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245832,8 +245846,8 @@
       "id": "guidle:AHX58Hn",
       "sourceDescriptionHash": "beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:17:33.037Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:20:01.475Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246579,8 +246593,8 @@
       "id": "guidle:AnSVUZB",
       "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:23:11.391Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:19:20.556Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247025,15 +247039,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AshxqPE::1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d": {
-      "id": "guidle:AshxqPE",
-      "sourceDescriptionHash": "1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:27:24.812Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ASkxXT3::a0c2bfd548c1109981f4c5da42536df7eab47673411bee5a06b89ecfa7b2494a": {
       "id": "guidle:ASkxXT3",
       "sourceDescriptionHash": "a0c2bfd548c1109981f4c5da42536df7eab47673411bee5a06b89ecfa7b2494a",
@@ -247290,8 +247295,8 @@
       "id": "guidle:AUfJwyg",
       "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:18:36.764Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:21:10.547Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248028,8 +248033,8 @@
       "id": "guidle:AYwiTtU",
       "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:20:28.917Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:17:41.391Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
