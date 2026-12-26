@@ -1549,6 +1549,38 @@ shard_push_token_for_repo() {
   printf '%s' "${GITHUB_PAT:-}"
 }
 
+# shard_git_read <shard_repo> <git arguments…>
+# Run a git command that reads <shard_repo> the way a push reaches it: as given,
+# then over HTTPS with the PAT, three rounds. A shard that can still be published
+# with a revoked deploy key, or with SSH down, can be read as well. The first
+# success over HTTPS is remembered (SHARD_READ_OVER_HTTPS): an unreachable port
+# costs minutes per command. Lazy fetches of a partial clone follow the same way.
+shard_git_read() {
+  local repo="$1" url='' token='' try arg
+  local -a https=()
+  shift
+  if ! shard_uses_editorial_server_auth "$repo"; then
+    token="$(shard_push_token_for_repo "$repo")"
+    if [ -n "$token" ]; then url="$(shard_https_push_url "$repo")" || url=''; fi
+  fi
+  for arg in "$@"; do
+    if [ -n "$url" ] && [ "$arg" = "$repo" ]; then arg="$url"; fi
+    https+=("$arg")
+  done
+  for try in 1 2 3; do
+    if [ -z "$url" ] || [ "${SHARD_READ_OVER_HTTPS:-}" != 1 ]; then
+      if git "$@"; then return 0; fi
+    fi
+    if [ -n "$url" ] && SHARD_PUSH_TOKEN="$token" GIT_TERMINAL_PROMPT=0 git \
+        -c "url.$url.insteadOf=$repo" -c credential.helper= -c "credential.helper=$_SHARD_CRED_HELPER" "${https[@]}"; then
+      SHARD_READ_OVER_HTTPS=1
+      return 0
+    fi
+    if [ "$try" -lt 3 ]; then sleep "$(awk -v d="${SHARD_PUSH_RETRY_DELAY:-5}" -v n="$try" 'BEGIN { print d * n }')"; fi
+  done
+  return 1
+}
+
 # shard_push_error_is_auth <logfile>
 # True when <logfile> holds a git-push failure that authentication/authorization
 # caused — i.e. one that is NOT transient and that retrying the SAME credential

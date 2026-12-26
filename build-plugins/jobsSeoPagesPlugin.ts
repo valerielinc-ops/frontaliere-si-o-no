@@ -14077,11 +14077,15 @@ ${staticAnalyticsHtml}
  // 2. Load expired job data for rich content (previousSlugs, title, company, etc.)
  const expiredJobsPath = np.resolve(rootDir, 'data/expired-jobs.json');
  let expiredJobsData: any[] = [];
+ // Archive files that are there and could not be read.
+ const skippedExpiredFiles: string[] = [];
  try {
  expiredJobsData = readJsonFile(expiredJobsPath);
  if (!Array.isArray(expiredJobsData)) expiredJobsData = [];
  expiredJobsData = filterRetiredJobPostings(expiredJobsData);
- } catch { /* no expired data */ }
+ } catch {
+  if (fs.existsSync(expiredJobsPath)) skippedExpiredFiles.push('expired-jobs.json');
+ }
  // Recency breaks ties between versions of the same assembled identity.
  // Exact current routes and conflicting identities are resolved across both tiers.
  expiredJobsData.sort((a, b) => {
@@ -14201,13 +14205,19 @@ ${staticAnalyticsHtml}
  for (const row of iterateJsonArrayFile(np.resolve(expiredSlicesDir, sliceFile))) {
   if (!isRetiredJobPosting(row)) yield row;
  }
- } catch { continue; }
+ } catch (error) {
+  skippedExpiredFiles.push(sliceFile);
+  console.warn(`[jobs-seo-pages] ${sliceFile}: ${error instanceof Error ? error.message : String(error)}`);
+ }
  }
  }
  const sliceAugmented = expiredArchiveOwners.add(includeOffensiveRedirectTargets(expiredSliceJobs()), SLICE_AUGMENT_CAP, _jobRecency, isTrackedSlug, observeArchive);
  if (sliceAugmented > 0) {
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Augmented expiredBySlug with ${sliceAugmented} in-memory per-crawler aliases and ${expiredSliceOverflow.size} disk-backed aliases for complete requested archive coverage`);
  }
+ }
+ if (skippedExpiredFiles.length > 0) {
+  console.log(`::warning::[jobs-seo-pages] archive files that could not be read, their pages are missing from this build: ${skippedExpiredFiles.join(', ')}`);
  }
  const ownSlugs = expiredArchiveOwners.adoptOwnSlugs();
  console.log(`[jobs-seo-pages] archive slugs kept by the posting that carries them: ${ownSlugs.adopted}, of which ${ownSlugs.moved} redirected to the section of the posting`);
@@ -17500,10 +17510,12 @@ ${staticAnalyticsHtml}
  await drainExpiredSweepSlot(expiredSlugIndex);
  }
  // The fast lane has no archive, a build on a sample or stopped early is not
- // published, and the pages the edge renders are missing from dist: none of
- // them may tell the publisher that a page it kept so far was dropped on purpose.
+ // published, the pages the edge renders are missing from dist, and so are those
+ // of an archive file that could not be read: none of them may tell the
+ // publisher that a page it kept so far was dropped on purpose.
  if (incrementalManifests && !options.fastLane && !options.fastLaneSitemapOnly
-  && jobsSeoSample === null && !process.env.BUILD_STOP_AFTER && expiredJobEdgeRequestedSections.length === 0) {
+  && jobsSeoSample === null && !process.env.BUILD_STOP_AFTER && expiredJobEdgeRequestedSections.length === 0
+  && skippedExpiredFiles.length === 0) {
   for (const manifest of incrementalManifests.values()) {
    const note = renderedArchive.note(manifest.locale);
    manifest.setPublicationNotes({ archive: note });

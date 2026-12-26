@@ -25,6 +25,9 @@ section_shard_push_cleanup_artifacts() {
     "$runner_temp/shard-push-verify-stage-$section-$loc" \
     "$runner_temp/shard-push-verify-plan-$section-$loc" \
     "$runner_temp/shard-delta-$section-$loc" \
+    "$runner_temp/shard-tip-$section-$loc" \
+    "$runner_temp/shard-tip-$section-$loc.txt" \
+    "$runner_temp/shard-retained-previous-$section-$loc.jsonl" \
     "$runner_temp/shard_${section}_${loc}_key" \
     "$runner_temp/shard-srcn-$section-$loc" \
     "$runner_temp/shard-ok-$section-$loc" \

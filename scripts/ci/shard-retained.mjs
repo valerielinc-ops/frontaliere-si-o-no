@@ -274,8 +274,10 @@ export function findLosses({ head, next, list, payload, entries, scope, fast = n
 
 /**
  * --manifest --dir --locale --scope      print "<list in use 0|1> <retained pages>"
+ *   … --rendered                         succeed only after a build of the whole archive
  *   … --previous --stage --tree          check a tree that replaces the published one
  *     … --base --payload [--fast]        … built as changes to that commit
+ * Exit code 3: the published manifest is missing, or of another version.
  */
 async function main() {
   const args = Object.fromEntries(process.argv.slice(2).map((arg) => {
@@ -284,6 +286,11 @@ async function main() {
     return [key, value];
   }));
   if (!args.manifest || !args.locale || !args.scope) throw new Error('servono --manifest, --locale e --scope');
+  if (args.rendered) {
+    const { loadManifest } = await import('./incremental-manifest-report.mjs');
+    if (!renderedArchive(await loadManifest(args.manifest), args.scope)) throw new Error('nessuna dichiarazione nel manifest della build');
+    return;
+  }
   const list = resolveRetainedList(args)?.list ?? null;
   if (!args.previous) {
     console.log(`${list ? 1 : 0} ${list?.R.size ?? 0}`);
@@ -291,8 +298,12 @@ async function main() {
   }
   const { loadManifest } = await import('./incremental-manifest-report.mjs');
   const rendered = !list && renderedArchive(await loadManifest(args.manifest), args.scope);
-  const previous = await loadManifest(args.previous);
-  if (!previous?.entries) throw new Error('manifest pubblicato non leggibile');
+  const previous = await loadManifest(args.previous).catch((error) => ({ error }));
+  if (!previous?.entries) {
+    console.error(`[shard-retained] ${args.scope}: manifest pubblicato non leggibile${previous?.error ? `: ${previous.error.message}` : ''}`);
+    process.exitCode = 3;
+    return;
+  }
   const prefix = `${args.scope}/`;
   const entries = [...previous.entries.values()].filter((entry) => entry.path.startsWith(prefix));
   const next = treeFiles(args.stage, args.tree, args.scope);
@@ -320,6 +331,12 @@ async function main() {
   };
   if (list) report(undeclared, 'archive pages newer than the list are gone');
   report(dropped, 'pages kept so far are gone, by a build that rendered the whole archive');
+  // Not a refusal: jobs that opened again move that many in one night on a small
+  // shard, and nothing else could ever publish it. But someone should look.
+  const limit = undeclaredLimit(entries.filter((entry) => entry.kind === ARCHIVE_KIND).length);
+  if (dropped.length > limit) {
+    console.log(`::warning::${args.scope}: ${dropped.length} archive pages kept so far were not rendered by a build of the whole archive (usually up to ${limit}) — published without them, addresses in the log`);
+  }
   if (losses.length === 0) return;
   for (const [file, reason] of losses.slice(0, 10)) console.error(`[shard-retained] ${file}: ${reason}`);
   process.exitCode = 1;

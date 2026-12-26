@@ -267,11 +267,34 @@ mark_jobs_fast_history_cap_recovery() {
   return 0
 }
 
-# A shard with retained pages cannot be rebuilt from the staged copy: stop and
-# leave the published tree as it is. Call as `retained_stop <reason>; exit 1`.
+# A shard with kept pages cannot be rebuilt from the staged copy: stop and leave
+# the published tree as it is. Call as `retained_stop <reason>; exit 1`.
 retained_stop() {
-  echo "::error::$section-$loc shard: $1 — refusing to publish: pages this build did not render exist only on the remote ($retained_n declared retained)" >&2
+  local why='pages kept by earlier publications may exist only there'
+  if [ "$retained_n" -gt 0 ]; then why="$retained_n pages this build left out exist only there"; fi
+  echo "::error::$section-$loc shard: $1 — refusing to replace the published tree: $why" >&2
   printf 'retained pages: %s' "$1" > "${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc" 2>/dev/null || true
+}
+
+# published_unreadable <what> [kept pages]
+# The gate could not read <what>. After a build that rendered every archive page
+# (its manifest says so, and the count is right) nothing online is missing from
+# the tree: publish, as before pages could be kept. After any other, stop.
+published_unreadable() {
+  local reason
+  if [ "$retained_n" -eq 0 ] \
+     && reason="$(node "$retained_tool" --manifest="$manifest_dir/$loc.jsonl" --locale="$loc" --scope="$sub" --rendered=1 2>&1)"; then
+    echo "::warning::$section-$loc shard: $1 cannot be read — publishing all the same, because this build rendered every archive page (kept so far: ${2:-unknown})"
+    return 0
+  fi
+  if [ "$retained_n" -gt 0 ]; then
+    retained_stop "$1 cannot be read"
+    return 1
+  fi
+  echo "::error::$section-$loc shard: $1 cannot be read, and this build does not say it rendered every archive page (${reason##*$'\n'}) — refusing to publish: some may exist only there" >&2
+  printf '%s cannot be read, and the build does not say it rendered every archive page' "$1" \
+    > "${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc" 2>/dev/null || true
+  return 1
 }
 
 # published_file <dir> <commit> <path>
@@ -279,92 +302,97 @@ retained_stop() {
 # Fails when the tree or the file cannot be read: that is not "none".
 published_file() {
   local entry
-  entry="$(git -C "$1" ls-tree "$2" -- "$3")" || return 1
+  entry="$(shard_git_read "$clone_repo" -C "$1" ls-tree "$2" -- "$3")" || return 1
   if [ -z "$entry" ]; then return 0; fi
-  git -C "$1" show "$2:$3"
-}
-
-# published_tip: commit online now, empty for an empty repository. A failed read
-# is retried, then it is an error: it says nothing about what is online.
-published_tip() {
-  local try out
-  for try in 1 2 3; do
-    if out="$(git ls-remote "$clone_repo" refs/heads/main)"; then
-      printf '%s' "${out%%[[:space:]]*}"
-      return 0
-    fi
-    if [ "$try" -lt 3 ]; then sleep "$((${SHARD_PUSH_RETRY_DELAY:-5} * try))"; fi
-  done
-  return 1
+  shard_git_read "$clone_repo" -C "$1" show "$2:$3"
 }
 
 # main_push_gate <dir> <tree>
 # The one check before anything reaches main, whichever way the tree was built.
-# It reads the commit online now, not the one this publication started from. If
-# pages were kept there, or this build keeps some, every one of them must be in
-# <tree>, and the push may only replace that same commit: `main_lease` holds it.
-# Otherwise `main_lease` stays empty and the push is the ordinary one.
+# It reads the commit online now (`main_tip`), not the one this publication
+# started from. If pages were kept there, or this build keeps some, every one of
+# them must be in <tree>, and the push may only replace that same commit:
+# `main_lease` holds it. Otherwise `main_lease` is empty and the push is the
+# ordinary one.
 main_push_gate() {
-  local dir="$1" tree="$2" tip="" reader="$1" carried previous fast
+  local dir="$1" tree="$2" tip='' reader="$1" base="${delta_base_sha:-$remote_base_sha}" assumed=0 carried previous fast rc=0
+  local tip_file="$RUNNER_TEMP/shard-tip-$section-$loc.txt"
   local -a check
-  main_lease=''
-  if ! tip="$(published_tip)"; then
-    retained_stop 'the published branch cannot be read, so neither can its kept pages'
-    return 1
-  fi
-  if [ -z "$tip" ]; then
-    if [ "$retained_n" -eq 0 ]; then return 0; fi
-    retained_stop 'the repository is empty'
-    return 1
+  if shard_git_read "$clone_repo" ls-remote "$clone_repo" refs/heads/main > "$tip_file"; then
+    read -r tip _ < "$tip_file" || true
+    rm -f "$tip_file"
+    if [ -z "$tip" ]; then
+      main_tip=''
+      main_lease=''
+      if [ "$retained_n" -eq 0 ]; then return 0; fi
+      retained_stop 'the repository is empty'
+      return 1
+    fi
+  else
+    rm -f "$tip_file"
+    if [ -z "$base" ] || ! GIT_NO_LAZY_FETCH=1 git -C "$dir" cat-file -e "$base^{commit}" 2>/dev/null; then
+      published_unreadable 'the published branch'
+      return
+    fi
+    # Check against the commit this publication read at the start: the push
+    # replaces that one or fails.
+    tip="$base"
+    assumed=1
   fi
   if ! GIT_NO_LAZY_FETCH=1 git -C "$dir" cat-file -e "$tip^{commit}" 2>/dev/null; then
     reader="$RUNNER_TEMP/shard-tip-$section-$loc"
     rm -rf "$reader"
-    if ! git clone -q --bare --depth 1 --filter=tree:0 --single-branch --branch main "$clone_repo" "$reader" \
-       || [ "$(git -C "$reader" rev-parse HEAD)" != "$tip" ]; then
-      retained_stop 'the published commit cannot be read'
-      return 1
+    if ! shard_git_read "$clone_repo" clone -q --bare --depth 1 --filter=tree:0 --single-branch --branch main "$clone_repo" "$reader" \
+       || ! tip="$(git -C "$reader" rev-parse HEAD)"; then
+      published_unreadable 'the published commit'
+      return
     fi
   fi
+  main_tip="$tip"
   if ! carried="$(published_file "$reader" "$tip" .shard-carried)"; then
-    retained_stop 'cannot read how many pages were kept by the last publication'
+    # The fast lane only adds to the commit it read: a lease on it is enough.
+    if [ "$fast_overlay" != 1 ]; then
+      published_unreadable 'the count of pages kept by the last publication'
+      return
+    fi
+    carried=unknown
+  fi
+  if [ "${carried:-0}" = 0 ] && [ "$retained_list" = 0 ]; then
+    main_lease=''
+    if [ "$assumed" = 1 ]; then main_lease="$tip"; fi
+    return 0
+  fi
+  main_lease="$tip"
+  if [ "$delta_applied" = 1 ] && [ "$tip" != "$delta_base_sha" ]; then
+    retained_stop 'another publication arrived in the meantime'
     return 1
   fi
-  if [ "${carried:-0}" = 0 ] && [ "$retained_list" = 0 ]; then return 0; fi
-  main_lease="$tip"
   # It only adds pages, and lists the ones it wrote for the next publication.
   if [ "$fast_overlay" = 1 ]; then return 0; fi
   previous="$RUNNER_TEMP/shard-retained-previous-$section-$loc.jsonl"
   check=(--manifest="$manifest_dir/$loc.jsonl" --dir="${SHARD_RETAINED_DIR:-}" --locale="$loc" --scope="$sub"
     --previous="$previous" --stage="$dir" --tree="$tree")
   if [ "$delta_applied" = 1 ]; then
-    if [ "$tip" != "$delta_base_sha" ]; then
-      retained_stop 'another publication arrived in the meantime'
-      return 1
-    fi
     check+=(--payload="$delta_output/payload-files.txt" --base="$tip")
     fast="$delta_output/fast-pages.txt"
     if [ -f "$fast" ]; then check+=(--fast="$fast"); fi
   fi
-  if ! published_file "$reader" "$tip" "$(shard_delta_manifest_sidecar "$loc")" > "$previous" || [ ! -s "$previous" ]; then
-    rm -f "$previous"
-    retained_stop 'published manifest missing or unreadable'
-    return 1
-  fi
-  if ! node "$retained_tool" "${check[@]}"; then
-    rm -f "$previous"
-    retained_stop 'published archive pages would be lost'
-    return 1
-  fi
+  published_file "$reader" "$tip" "$(shard_delta_manifest_sidecar "$loc")" > "$previous" || rm -f "$previous"
+  node "$retained_tool" "${check[@]}" || rc=$?
   rm -f "$previous"
   shard_phase retained-check
+  case "$rc" in
+    0) return 0 ;;
+    3) published_unreadable 'the published manifest' "$carried" ;;
+    *) retained_stop 'published archive pages would be lost'; return 1 ;;
+  esac
 }
 
 # publish_main <commit|resumable|pat|flatten> <label or message> [seed]
 # Every push of this script to main. Returns the push's own code; a refusal of
 # the gate ends the shard, so no retry can go around it.
 publish_main() {
-  local kind="$1" text="$2" object="${3:-HEAD}" label="$section-$loc shard" checked="$main_lease" tree rc=0
+  local kind="$1" text="$2" object="${3:-HEAD}" label="$section-$loc shard" checked="$main_lease" checked_tip="$main_tip" tree rc=0
   tree="$(git -C "$stage" rev-parse --verify "$object^{tree}")" || return 1
   if [ "$kind" != flatten ]; then
     # A tree too large for the remote is no failed push: nothing to retry.
@@ -403,7 +431,7 @@ publish_main() {
       ;;
     flatten)
       # A second try: not over a commit that arrived since the first one.
-      if [ "$checked" != "$main_lease" ]; then
+      if [ -n "$checked$main_lease" ] && [ "$checked_tip" != "$main_tip" ]; then
         retained_stop 'another publication arrived in the meantime'
         exit 1
       fi
@@ -549,6 +577,7 @@ push_section_shard() {
     remote_base_sha=''
     # Set by main_push_gate when the push must replace exactly that commit.
     main_lease=''
+    main_tip=''
     clone_repo="$SHARD_REPO"
     remote_layout_fanned=0
     delta_path_layout=canonical
