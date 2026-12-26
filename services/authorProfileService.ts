@@ -34,6 +34,7 @@ import {
   sanitizeAuthorProfilePatch,
 } from '@/services/authorProfileCache';
 import type { ArticleAuthorOverride, AuthorProfilePatch } from '@/services/authorProfileCache';
+import { publicArticleByline } from '../packages/articles/engine/shared/publicByline.mjs';
 
 export type { ArticleAuthorOverride, AuthorProfilePatch } from '@/services/authorProfileCache';
 export {
@@ -259,10 +260,10 @@ export function mergeArticleByline(
   override: ArticleAuthorOverride | null | undefined,
   article: { authorSlug?: string; authorName?: string },
 ): { authorSlug?: string; authorName?: string } {
-  return {
+  return publicArticleByline({
     authorSlug: override?.authorSlug ?? article.authorSlug,
     authorName: override?.authorName ?? article.authorName,
-  };
+  });
 }
 
 /** Resolves the byline to show for an AI-catalog article, override applied. */

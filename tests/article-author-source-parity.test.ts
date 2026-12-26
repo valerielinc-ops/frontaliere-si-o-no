@@ -37,6 +37,7 @@ import {
   extractSeoAuthorRefs,
   type SeoShardAuthorRef,
 } from '../build-plugins/shared/blogSeoShards';
+import { publicArticleByline } from '../packages/articles/engine/shared/publicByline.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -63,7 +64,9 @@ const authorRefsByKey = ((): Map<string, SeoShardAuthorRef> => {
  * through the shell bootstrap and cannot be called from a test without a build.
  * If that branch changes, this literal must change with it — which is the point.
  */
-function ssgAuthorUrl(authorSlug?: string): string {
+function ssgAuthorUrl(recordedSlug?: string): string {
+  // The same rule the engine applies to the record before resolving it.
+  const { authorSlug } = publicArticleByline({ authorSlug: recordedSlug });
   const resolved = authorSlug ? getAuthorBySlug(authorSlug) : undefined;
   return resolved ? authorPageUrl(resolved.slug) : ORG_AUTHOR_URL;
 }

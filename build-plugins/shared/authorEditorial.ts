@@ -6,6 +6,7 @@ import { AUTHOR_PAGE_COPY } from '../../services/authorPageCopy';
 import { buildAuthorSeo, buildAuthorsHubCanonical } from '../../services/seo/seo-authors';
 import { SLUG_TABLES } from '../../services/routeSlugs.data';
 import { ARTICLE_TRANSPARENCY, DISCLOSURE_ROUTE_CONTRACT } from '../../packages/articles/engine/shared/aiDisclosure';
+import { isInventedByline } from '../../packages/articles/engine/shared/publicByline.mjs';
 
 const escape = (text: string) => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
@@ -76,12 +77,13 @@ export function renderAuthorEditorial(sourcePath: string, locale: AuthorLocale):
 }
 
 /**
- * Static roster of every registered author (the /chi-siamo/ "firme" list):
- * name, role and expertise come from the registry, never from a hand-copied
- * list that misses new authors and keeps text the registry has corrected.
+ * Static roster of the signatures readers meet on articles (the /chi-siamo/
+ * "firme" list): name, role and expertise come from the registry, never from a
+ * hand-copied list that misses new authors and keeps text the registry has
+ * corrected. The invented bylines keep their profile pages and hub entry.
  */
 export function renderAuthorRosterItems(locale: AuthorLocale, itemClass: string, linkClass: string): string {
-  return AUTHORS.map(source => {
+  return AUTHORS.filter(source => !isInventedByline(source.name)).map(source => {
     const author = localizeAuthor(source, locale);
     const href = new URL(buildAuthorSeo(source, locale).canonical).pathname;
     // A topic the role already names ("Autore ospite — fiscalità

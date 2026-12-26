@@ -80,6 +80,7 @@ import {
   SECTION_PAGE_LOCALES as LOCALES,
   SECTION_PATHS,
 } from './sectionPagesPathsData';
+import { publicArticleByline } from '../packages/articles/engine/shared/publicByline.mjs';
 
 // ── Types ─────────────────────────────────────────────────────────
 
@@ -861,7 +862,7 @@ function pickLatestArticles(
     matched.push({
       id: a.id as BlogArticleId,
       date: a.date,
-      authorName: a.authorName?.trim() || fallbackAuthor,
+      authorName: publicArticleByline(a).authorName?.trim() || fallbackAuthor,
       localeSlug,
       displayTitle: humanizeSlug(slugRow.it ?? a.id),
     });
