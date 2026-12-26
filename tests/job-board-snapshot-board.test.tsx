@@ -150,6 +150,17 @@ describe('the board under the static listing', () => {
     await waitFor(() => expect(onBoardRequested).toHaveBeenCalled(), { timeout: 8000 });
   });
 
+  // The controls of the static listing take the reader to these two blocks: a
+  // tap before the first jobs are in must find them already there.
+  it('draws the search and results blocks while the jobs are still loading', async () => {
+    fetchJobsForCanton.mockImplementation(() => new Promise(() => {}));
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    const view = render(board(true));
+    await waitFor(() => expect(view.container.querySelector('#job-board-search input')).not.toBeNull(), { timeout: 8000 });
+    expect(view.container.querySelector('#job-board-results')).not.toBeNull();
+    expect(cards(view.container).length).toBe(0);
+  });
+
   it('shows the loader, not the first page, when released before the catalog', async () => {
     serveFirstPage = true;
     fetchJobsForCanton.mockImplementation(() => new Promise(() => {}));

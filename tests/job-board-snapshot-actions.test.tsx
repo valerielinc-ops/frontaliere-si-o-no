@@ -23,7 +23,7 @@ function mountSnapshot(gridBottom: number): HTMLElement {
     <section data-listing-grid>
       <article>
         <a class="jc-link" href="${LIST}addetto-esempio/">Addetto esempio</a>
-        <span data-job-save="job-fixture-1" data-slug="addetto-esempio"></span>
+        <span data-job-save="job-fixture-1" data-slug="addetto-esempio" data-company-key="esempio-logistica"></span>
       </article>
     </section>`;
   document.body.appendChild(main);
@@ -109,10 +109,42 @@ describe('JobBoardSnapshotActions', () => {
 
     expect(click(main.querySelector('a.jc-link')!)).toBe(false);
     expect(trackJobApplicationStep).toHaveBeenCalledWith(
-      { jobId: 'job-fixture-1', jobSlug: 'addetto-esempio' },
+      { jobId: 'job-fixture-1', jobSlug: 'addetto-esempio', employerKey: 'esempio-logistica' },
       'list_select',
       { transport_type: 'beacon' },
     );
+    expect(onOpen).not.toHaveBeenCalled();
+  });
+
+  it('records no step for a card without the employer key: the journey would keep «unknown» to the end', () => {
+    const main = mountSnapshot(3000);
+    main.querySelector('[data-job-save]')!.removeAttribute('data-company-key');
+    render(<JobBoardSnapshotActions onOpen={vi.fn()} clearance={0} />);
+
+    expect(click(main.querySelector('a.jc-link')!)).toBe(false);
+    expect(trackJobApplicationStep).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    '?assisted_application_order_id=ordine-esempio',
+    '?assisted_application_review=ar1.esempio',
+    '?spontanea=canale-esempio',
+    '?application_concierge=1',
+    '?application_concierge_service_id=servizio-esempio',
+    '?alert=1',
+  ])('asks for the app at once when the URL is %s, with nowhere to scroll', (search) => {
+    window.history.replaceState({}, '', `${LIST}${search}`);
+    mountSnapshot(3000);
+    const onOpen = vi.fn();
+    render(<JobBoardSnapshotActions onOpen={onOpen} clearance={0} />);
+    expect(onOpen.mock.calls).toEqual([[]]);
+  });
+
+  it('asks for nothing when the URL only says where the reader comes from', () => {
+    window.history.replaceState({}, '', `${LIST}?utm_source=newsletter&page=2`);
+    mountSnapshot(3000);
+    const onOpen = vi.fn();
+    render(<JobBoardSnapshotActions onOpen={onOpen} clearance={0} />);
     expect(onOpen).not.toHaveBeenCalled();
   });
 });

@@ -11,11 +11,13 @@ import { useFloatingButtonBlocked } from '@/components/shared/useFloatingButtonB
 import { Analytics } from '@/services/analyticsProxy';
 import { useTranslation } from '@/services/i18n';
 import { JOB_BOARD_STATIC_CONTENT_SELECTOR } from '@/services/initialPaintBootstrap';
+import { asksForMoreThanJobListing } from '@/services/staticFallbackHandoff';
 
 export type JobBoardSnapshotTarget = 'search' | 'results';
 
 interface JobBoardSnapshotActionsProps {
-  onOpen: (target: JobBoardSnapshotTarget) => void;
+  /** Without a target the reader is taken nowhere: the URL asked. */
+  onOpen: (target?: JobBoardSnapshotTarget) => void;
   /** Height the anchored ad takes at the bottom of the screen. */
   clearance: number;
 }
@@ -24,6 +26,10 @@ const JobBoardSnapshotActions: React.FC<JobBoardSnapshotActionsProps> = ({ onOpe
   const { t } = useTranslation();
   const blocked = useFloatingButtonBlocked(true);
   const [moreHost, setMoreHost] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (asksForMoreThanJobListing(window.location.search)) onOpen();
+  }, [onOpen]);
 
   useEffect(() => {
     const grid = document.querySelector(JOB_BOARD_STATIC_CONTENT_SELECTOR)?.querySelector('[data-listing-grid]');
@@ -47,8 +53,11 @@ const JobBoardSnapshotActions: React.FC<JobBoardSnapshotActionsProps> = ({ onOpe
       if (link.classList.contains('jc-link')) {
         // The first step of the application funnel: the app's cards record it, these must too.
         const card = link.closest('article')?.querySelector<HTMLElement>('[data-job-save]');
-        const { jobSave: jobId, slug: jobSlug } = card?.dataset ?? {};
-        if (jobSlug) Analytics.trackJobApplicationStep({ jobId, jobSlug }, 'list_select', { transport_type: 'beacon' });
+        const { jobSave: jobId, slug: jobSlug, companyKey: employerKey } = card?.dataset ?? {};
+        // A journey keeps the employer of its first step: a page served without the key records none here.
+        if (jobSlug && employerKey) {
+          Analytics.trackJobApplicationStep({ jobId, jobSlug, employerKey }, 'list_select', { transport_type: 'beacon' });
+        }
         return;
       }
       // «See all offers» of the cantons and of Switzerland points at the page itself.
