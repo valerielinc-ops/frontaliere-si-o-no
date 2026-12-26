@@ -1,7 +1,7 @@
 {
   "key": "cogestim-ch",
   "label": "COGESTIM SA",
-  "generatedAt": "2026-12-26T10:33:28.901Z",
+  "generatedAt": "2026-12-26T22:30:30.703Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -50,10 +50,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 17572,
-  "avgDurationMs": 17572,
+  "durationMs": 14193,
+  "avgDurationMs": 14193,
   "durationHistory": [
-    17572
+    14193
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -71,7 +71,7 @@
       "url": "https://cogestim.ch/carriere",
       "source": "COGESTIM SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:33:15.444Z",
+      "crawledAt": "2026-12-26T22:30:20.618Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
       "salaryMax": 91000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T10:33:15.444Z",
+      "validThrough": "2027-01-25T22:30:20.618Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -105,5 +105,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }
