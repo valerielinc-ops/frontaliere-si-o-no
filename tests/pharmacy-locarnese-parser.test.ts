@@ -56,6 +56,30 @@ const LIVE_SHAPE_HTML = `
 `;
 
 describe('Locarnese pharmacy duty parser', () => {
+  it('resolves the calendar alias only to the attested Ascona address', () => {
+    const parsed = parseLocarneseDutyRows(LIVE_SHAPE_HTML.replace('Amavita Centro', 'Amavita Ascona'));
+    const row = parsed.rows[0];
+    const match = resolveLocarnesePharmacyIdentity(row, LOCARNESE_CATALOGUE);
+
+    expect(match).toMatchObject({ name: 'Farmacia Amavita Centro Ascona', address: 'Via Borgo 28' });
+    expect(resolveLocarnesePharmacyIdentity(row, [{ ...match, address: 'Via Borgo 20' }])).toBeNull();
+    expect(resolveLocarnesePharmacyIdentity(row, [
+      { ...match, name: 'Farmacia Amavita Ascona', address: 'Via Borgo 20' },
+    ])).toBeNull();
+    expect(resolveLocarnesePharmacyIdentity(row, [
+      match,
+      { ...match, id: 'different-ascona-branch', name: 'Farmacia Amavita Ascona' },
+    ])).toBeNull();
+    const result = buildLocarnesePharmacyDuties(
+      LIVE_SHAPE_HTML.replace('Amavita Centro', 'Amavita Ascona'),
+      LOCARNESE_REGION,
+      NOW.toISOString(),
+      LOCARNESE_CATALOGUE,
+    );
+    expect(result.unresolved).toEqual([]);
+    expect(result.duties[0]?.pharmacyId).toBe(match?.id);
+  });
+
   it('parses the observed server-rendered table and maps names to the Ticino catalogue', () => {
     const parsed = parseLocarneseDutyRows(LIVE_SHAPE_HTML);
 
@@ -185,7 +209,7 @@ describe('Locarnese pharmacy duty parser', () => {
         <thead><tr><th>Data</th><th>Ora</th><th>Farmacia</th><th>Località</th></tr></thead>
         <tbody>
           <tr><td>28.12.2026</td><td>08:00</td><td>Delta</td><td>Locarno</td></tr>
-          <tr><td>01.01.2027</td><td>18:30</td><td>Amavita Ascona</td><td>Ascona</td></tr>
+          <tr><td>01.01.2027</td><td>18:30</td><td>Insegna non censita</td><td>Ascona</td></tr>
         </tbody>
       </table>`;
     const { rows } = parseLocarneseDutyRows(html);

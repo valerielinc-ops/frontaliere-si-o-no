@@ -21,6 +21,12 @@ const DUTY_HEADERS = ['data', 'ora', 'farmacia', 'localita'];
 const MISSING_BOUNDARY = Symbol('missingBoundary');
 const GENERIC_NAME_TOKENS = new Set(['farmacia', 'farmacie', 'sa', 'sagl', 'snc']);
 
+// The calendar abbreviates the only Amavita listed in Ascona by the cantonal
+// pharmacist. Bind the alias to the catalogue address as well as the name.
+const ATTESTED_DUTY_ALIASES = new Map([
+  ['ascona|amavita ascona', { name: 'amavita centro ascona', address: 'via borgo 28' }],
+]);
+
 function decodeEntities(value = '') {
   return String(value || '').replace(/&(#(?:x[\da-f]+|\d+)|amp|lt|gt|quot|apos|nbsp);/gi, (match, entity) => {
     const lower = entity.toLowerCase();
@@ -184,14 +190,21 @@ function sameCatalogueName(sourceName, catalogueName, catalogueCity) {
 
 function catalogueCandidates(row, catalogue) {
   if (!Array.isArray(catalogue)) return [];
+  const aliasKey = [
+    normalizedTokens(row.city).join(' '),
+    normalizedTokens(row.name, { dropGeneric: true }).join(' '),
+  ].join('|');
+  const alias = ATTESTED_DUTY_ALIASES.get(aliasKey);
   return catalogue.filter((pharmacy) => {
     if (!pharmacy || typeof pharmacy !== 'object') return false;
     if (typeof pharmacy.id !== 'string' || !pharmacy.id.trim()) return false;
     if (typeof pharmacy.name !== 'string' || typeof pharmacy.city !== 'string') return false;
     if (pharmacy.country !== 'CH') return false;
     if (typeof pharmacy.canton !== 'string' || normalizedTokens(pharmacy.canton).join(' ') !== 'ticino') return false;
-    return sameCatalogueCity(row.city, pharmacy.city)
-      && sameCatalogueName(row.name, pharmacy.name, pharmacy.city);
+    if (!sameCatalogueCity(row.city, pharmacy.city)) return false;
+    if (alias && normalizedTokens(pharmacy.address).join(' ') !== alias.address) return false;
+    if (sameCatalogueName(row.name, pharmacy.name, pharmacy.city)) return true;
+    return Boolean(alias && normalizedTokens(pharmacy.name, { dropGeneric: true }).join(' ') === alias.name);
   });
 }
 
