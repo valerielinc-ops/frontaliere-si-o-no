@@ -21,6 +21,7 @@ import {
   normalizeCategoryListingKey,
 } from '../build-plugins/jobsSeoPagesPlugin';
 import { HUB_SLUG_BY_LOCALE } from '../build-plugins/seoHubsData';
+import { JOB_RECENCY_LANDING_SLUGS } from '../build-plugins/jobRecencyLanding';
 import { TITLE_MAX_CHARS, MIN_PEELED_TITLE_CHARS } from '../build-plugins/shared/titleSuffix';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -69,6 +70,13 @@ describe('jobsSeoPagesPlugin search landing fallback', () => {
 });
 
 describe('jobsSeoPagesPlugin reserved hub slugs', () => {
+  it('keeps all eight recency hubs out of expired-job fallback ownership', () => {
+    const reserved = buildReservedHubSlugs();
+    for (const locales of Object.values(JOB_RECENCY_LANDING_SLUGS)) {
+      for (const slug of Object.values(locales)) expect(reserved.has(slug), slug).toBe(true);
+    }
+  });
+
   it('protects every localized canton hub slug from stale expired-job fallbacks', () => {
     const reserved = buildReservedHubSlugs();
 

@@ -13,6 +13,9 @@ import { SegmentControl as SharedSegmentControl } from '@/components/shared/Segm
 import CalculatorFormBoxAd from '@/components/shared/CalculatorFormBoxAd';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import ProfessionPresetChips from '@/components/calculator/ProfessionPresetChips';
+import AmountInput from '@/components/calculator/AmountInput';
+import { writeSavedInputs } from '@/components/calculator/savedInputs';
+import { asksOtherParentWork, effectiveOtherParentWork } from '@/services/calculatorHousehold';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
 // exchangeRateService is lazy-loaded to reduce main bundle size
 
@@ -21,7 +24,7 @@ interface Props {
  setInputs: React.Dispatch<React.SetStateAction<SimulationInputs>>;
  onCalculate: () => void;
  exchangeRate: ReturnType<typeof useCalculatorExchangeRate>;
- focusField?: 'age' | 'maritalStatus' | 'children' | null;
+ focusField?: 'age' | 'maritalStatus' | 'children' | 'expenses' | null;
  focusRequestId?: number;
  /** Optional result for desktop compact mode teaser preview */
  result?: import('../../types').SimulationResult | null;
@@ -298,6 +301,8 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
 
  const handleReset = () => {
  setInputs(DEFAULT_INPUTS);
+ // Cancella anche dove il salvataggio è spento (modulo precompilato dal profilo).
+ writeSavedInputs(DEFAULT_INPUTS);
  Analytics.trackUIInteraction('simulatore', 'input', 'bottone_reset', 'click', undefined, 'calculator.input.reset');
  };
  
@@ -308,10 +313,16 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  useEffect(() => {
  if (!focusField || focusRequestId === 0) return;
 
+ // The compact mobile form holds none of these fields: show the full one.
+ if (focusField !== 'age') setDesktopExpanded(true);
+ if (focusField === 'expenses') setOpenSections(prev => ({ ...prev, expenses: true }));
+
  const targetId = focusField === 'age'
  ? 'input-age'
  : focusField === 'maritalStatus'
  ? 'maritalStatus'
+ : focusField === 'expenses'
+ ? 'input-section-expenses'
  : 'input-children';
 
  const timer = window.setTimeout(() => {
@@ -323,12 +334,6 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
 
  return () => window.clearTimeout(timer);
  }, [focusField, focusRequestId]);
-
- const formatNumber = (val: number) => val === 0 ? '' : val.toLocaleString('it-IT');
- const parseNumber = (val: string) => {
- const clean = val.replace(/\./g, '').replace(/[^0-9]/g, '');
- return clean === '' ? 0 : parseInt(clean, 10);
- };
 
  // --- Expenses Logic ---
  const updateExpense = (target: 'CH' | 'IT', id: string, updates: Partial<ExpenseItem>) => {
@@ -444,15 +449,9 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
  <span className="text-muted font-bold text-lg">CHF</span>
  </div>
- <input
- type="text"
- inputMode="numeric"
- value={formatNumber(shownSalary)}
- onChange={(e) => {
- const val = parseNumber(e.target.value);
- const clamped = Math.max(SALARY_MIN, Math.min(SALARY_MAX, val));
- handleChange('annualIncomeCHF', clamped);
- }}
+ <AmountInput
+ value={shownSalary}
+ onValueChange={(val) => handleChange('annualIncomeCHF', Math.max(SALARY_MIN, Math.min(SALARY_MAX, val)))}
  aria-label={t('input.grossAnnualIncome') || 'Reddito annuo lordo CHF'}
  className={`w-full pl-14 pr-4 py-4 bg-surface-alt border-2 border-x-0 focus-visible:ring-4 focus-visible:ring-inset outline-none transition-[color,border-color,box-shadow] font-bold text-strong text-2xl tracking-tight ${salaryError ? 'border-danger focus-visible:border-danger focus-visible:ring-danger/10' : 'border-edge focus-visible:border-accent focus-visible:ring-accent/10'}`}
  placeholder="0"
@@ -603,15 +602,9 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
  <span className="text-muted font-bold text-lg">CHF</span>
  </div>
- <input
- type="text"
- inputMode="numeric"
- value={formatNumber(shownSalary)}
- onChange={(e) => {
- const val = parseNumber(e.target.value);
- const clamped = Math.max(SALARY_MIN, Math.min(SALARY_MAX, val));
- handleChange('annualIncomeCHF', clamped);
- }}
+ <AmountInput
+ value={shownSalary}
+ onValueChange={(val) => handleChange('annualIncomeCHF', Math.max(SALARY_MIN, Math.min(SALARY_MAX, val)))}
  aria-label="Reddito annuo lordo CHF"
  className={`w-full pl-14 pr-4 py-4 bg-surface-alt border-2 border-x-0 focus-visible:ring-4 focus-visible:ring-inset outline-none transition-[color,border-color,box-shadow] font-bold text-strong text-2xl tracking-tight ${salaryError ? 'border-danger focus-visible:border-danger focus-visible:ring-danger/10' : 'border-edge focus-visible:border-accent focus-visible:ring-accent/10'}`}
  placeholder="0"
@@ -747,13 +740,35 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  <h3 className="text-sm font-bold text-subtle uppercase tracking-widest flex items-center gap-2"><Castle size={14} className="text-accent"/> {t('input.familyHealth')}</h3>
  
  <div className="grid grid-cols-2 gap-4">
- <StepperInput inputId="input-familyMembers" label={t('input.familyMembers')} value={inputs.familyMembers} onChange={(v: number) => handleChange('familyMembers', v)} min={1} max={20} icon={Users} iconColor="text-info" />
+ <StepperInput inputId="input-familyMembers" label={t('input.familyMembers')} value={inputs.familyMembers} onChange={(v: number) => handleChange('familyMembers', v)} min={1} max={20} icon={Users} iconColor="text-info" tooltip={t('input.familyMembersTooltip')} />
  <StepperInput inputId="input-children" label={t('input.dependentChildren')} value={inputs.children} onChange={(v: number) => handleChange('children', v)} min={0} max={20} icon={Baby} iconColor="text-danger" tooltip={t('input.childrenTooltip')} />
  </div>
+
+ {asksOtherParentWork(inputs) && (
+ <div className="space-y-1.5">
+ <label htmlFor="input-otherParentWork" className="block text-sm font-bold text-subtle">{t('input.otherParentWork')}</label>
+ <div className="relative">
+ <select
+ id="input-otherParentWork"
+ value={effectiveOtherParentWork(inputs)}
+ onChange={(e) => handleChange('otherParentWork', e.target.value)}
+ className="w-full h-12 pl-3 pr-8 bg-surface-alt border border-edge rounded-xl text-sm font-bold appearance-none outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/10 transition-[color,border-color,box-shadow] cursor-pointer text-body"
+ >
+ <option value="NONE">{t('input.otherParent.none')}</option>
+ <option value="IT">{t('input.otherParent.it')}</option>
+ <option value="CH">{t('input.otherParent.ch')}</option>
+ </select>
+ <ChevronDown size={14} className="absolute right-3 top-4 text-muted pointer-events-none" />
+ </div>
+ {effectiveOtherParentWork(inputs) === 'IT' && (
+ <p className="text-xs text-subtle leading-relaxed">{t('calc.notes.familyAllowanceDifferential')}</p>
+ )}
+ </div>
+ )}
  </div>
 
  {/* SECTION 4: EXPENSES (COLLAPSIBLE) */}
- <div className="bg-surface rounded-2xl border border-edge overflow-hidden shadow-sm">
+ <div id="input-section-expenses" tabIndex={-1} className="bg-surface rounded-2xl border border-edge overflow-hidden shadow-sm">
  <SectionHeader title={t('input.fixedExpenses')} icon={Receipt} isOpen={openSections.expenses} onToggle={() => toggleSection('expenses')} iconColor="text-info" />
  
  {openSections.expenses && (

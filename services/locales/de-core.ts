@@ -3435,7 +3435,7 @@ Regeln:
  'notFound.backHome': 'Zurück zur Startseite',
  'notFound.jobExpired': 'Diese Stellenanzeige ist möglicherweise abgelaufen. Entdecken Sie aktive Stellen.',
  'notFound.articleMoved': 'Dieser Artikel wurde möglicherweise verschoben oder aktualisiert.',
- 'notFound.searchHint': 'Verwenden Sie die Suche oben rechts, um zu finden, was Sie brauchen',
+ 'notFound.searchButton': 'Website durchsuchen',
  'notFound.desc.exchange': 'Echtzeit CHF/EUR-Umrechner mit Verlauf und Anbietervergleich',
  'notFound.desc.health': 'Vergleichen Sie LAMal-Prämien verschiedener Schweizer Krankenkassen',
  'notFound.desc.jobs': 'Aktuelle Stellenangebote {cantonPrep} und der Schweiz',

@@ -37,6 +37,7 @@ import {
   extractSeoAuthorRefs,
   type SeoShardAuthorRef,
 } from '../build-plugins/shared/blogSeoShards';
+import { publicArticleByline } from '../packages/articles/engine/shared/publicByline.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -68,6 +69,13 @@ function ssgAuthorUrl(authorSlug?: string): string {
   return resolved ? authorPageUrl(resolved.slug) : ORG_AUTHOR_URL;
 }
 
+/**
+ * Records under an invented byline: the app signs them as the newsroom, the
+ * static page still resolves the recorded slug. The engine can apply the rule
+ * only once the corpus sync manifest declares `publicByline.mjs`.
+ */
+const STATIC_STILL_AS_RECORDED = new Set(['marco-ferrari', 'laura-bianchi']);
+
 /** What `seoService.ts` puts in `article:author` for the same article. */
 function spaAuthorUrl(article: { authorSlug?: string }, ref: SeoShardAuthorRef | undefined): string {
   return resolveArticleAuthorUrl(article, { '@type': ref?.type, url: ref?.url });
@@ -92,7 +100,10 @@ describe('article:author — dual source-of-truth parity', () => {
       compared++;
       const ssg = ssgAuthorUrl(article.authorSlug);
       const spa = spaAuthorUrl(article, ref);
-      if (ssg !== spa) {
+      const expected = STATIC_STILL_AS_RECORDED.has(article.authorSlug ?? '')
+        ? ssgAuthorUrl(publicArticleByline(article).authorSlug)
+        : ssg;
+      if (spa !== expected) {
         offenders.push(
           `  - ${article.id}: SSG "${ssg}" (authorSlug=${JSON.stringify(article.authorSlug)}) ` +
             `≠ SPA "${spa}" (content/seo structuredData.author)`,

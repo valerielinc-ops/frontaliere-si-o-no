@@ -18,6 +18,8 @@ import { resilientImport } from '@/services/resilientImport';
 import { runAfterNextPaint } from '@/services/afterNextPaint';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import type { SeoLandingId, ActiveTab } from '@/services/router';
+import { withDerivedHousehold, withOtherParentDefault } from '@/services/calculatorHousehold';
+import { readSavedInputs, savedDelta, writeSavedInputs } from '@/components/calculator/savedInputs';
 
 // Unlike every other lazily-loaded service module in this codebase
 // (exchangeRateService/authService/authorProfileService/behaviorTracker/
@@ -71,6 +73,8 @@ export const SEO_LANDING_PRESETS: Record<SeoLandingId, Partial<SimulationInputs>
 export interface SimulationState {
  inputs: SimulationInputs;
  setInputs: Dispatch<SetStateAction<SimulationInputs>>;
+ /** Come setInputs, per la precompilazione dal profilo: da lì, in questa visita, il browser non salva. */
+ applyProfileInputs: Dispatch<SetStateAction<SimulationInputs>>;
  result: SimulationResult | null;
  setResult: Dispatch<SetStateAction<SimulationResult | null>>;
  handleCalculate: (userInitiated?: boolean) => Promise<void>;
@@ -78,7 +82,20 @@ export interface SimulationState {
 }
 
 export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingId | null): SimulationState {
- const [inputs, setInputs] = useState<SimulationInputs>(DEFAULT_INPUTS);
+ // Restore what this browser remembers, unless the page or the link brings its
+ // own figures: an SEO landing preset or shared URL params always start from
+ // the defaults.
+ const [inputs, setInputs] = useState<SimulationInputs>(() => (
+  seoLanding || (typeof window === 'undefined') || hasSimulationParams()
+   ? DEFAULT_INPUTS
+   : { ...DEFAULT_INPUTS, ...readSavedInputs() }
+ ));
+ // Set only by a change to what gets remembered, so visiting a landing or a
+ // link (and the automatic exchange rate) never overwrites it.
+ const persistRequested = useRef(false);
+ // Il profilo è già la memoria di chi lo ha: se precompila il modulo, una
+ // modifica a mano non deve portare nel browser anche stipendio e nucleo.
+ const prefilledFromProfile = useRef(false);
  const [result, setResult] = useState<SimulationResult | null>(null);
 
  const urlHydrated = useRef(false);
@@ -115,7 +132,7 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  });
  }
  const { calculateSimulation } = await lazyCalculate();
- const res = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear() });
+ const res = calculateSimulation({ ...withOtherParentDefault(inputs), ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear() });
  setResult(res);
  initialCalcDone.current = true;
  if (userInitiated) {
@@ -164,7 +181,7 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  const decoded = decodeSimulationParams(window.location.search);
  if (decoded && Object.keys(decoded).length > 0) {
  urlHydrated.current = true;
- setInputs(prev => ({ ...prev, ...decoded }));
+ setInputs(prev => withDerivedHousehold(prev, { ...prev, ...decoded }, decoded.familyMembers !== undefined));
  cleanSimulationParams();
  Analytics.trackUIInteraction('calcolatore', 'url-state', 'hydrate', 'auto', Object.keys(decoded).join(','));
  }
@@ -180,7 +197,7 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  urlHydrated.current = true;
  const preset = SEO_LANDING_PRESETS[seoLanding];
  if (preset) {
- setInputs(prev => ({ ...prev, ...preset }));
+ setInputs(prev => withDerivedHousehold(prev, { ...prev, ...preset }, preset.familyMembers !== undefined));
  setResult(null);
  Analytics.trackUIInteraction('seo', 'landing', 'prefill', 'auto', seoLanding);
  }
@@ -277,12 +294,27 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  handleCalculate(userInitiated).catch((e) => reportCaughtError(e, 'simulation.autoRecalc'));
  }, [inputs]);
 
+ useEffect(() => {
+ if (!persistRequested.current || prefilledFromProfile.current) return;
+ persistRequested.current = false;
+ writeSavedInputs(inputs);
+ }, [inputs]);
+
  // Wrapped setInputs that marks the next auto-recalculate as user-initiated.
  // SEO preset + URL hydration use the raw setInputs and stay attribution-free.
  const setInputsUser: SimulationState['setInputs'] = useCallback((next) => {
  nextRecalcIsUser.current = true;
- setInputs(next);
+ setInputs(prev => {
+  const value = withDerivedHousehold(prev, typeof next === 'function' ? next(prev) : next);
+  if (JSON.stringify(savedDelta(value)) !== JSON.stringify(savedDelta(prev))) persistRequested.current = true;
+  return value;
+ });
  }, []);
 
- return { inputs, setInputs: setInputsUser, result, setResult, handleCalculate, urlHydrated };
+ const applyProfileInputs: SimulationState['setInputs'] = useCallback((next) => {
+  prefilledFromProfile.current = true;
+  setInputsUser(next);
+ }, [setInputsUser]);
+
+ return { inputs, setInputs: setInputsUser, applyProfileInputs, result, setResult, handleCalculate, urlHydrated };
 }

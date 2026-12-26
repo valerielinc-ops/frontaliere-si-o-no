@@ -128,7 +128,7 @@ export const JOB_RECENCY_LANDING_SLUGS: Record<JobRecencyVariant, Record<JobLand
   },
 };
 
-const ALL_RECENCY_SLUGS: ReadonlySet<string> = new Set<string>(
+export const JOB_RECENCY_RESERVED_SLUGS: ReadonlySet<string> = new Set<string>(
   (Object.values(JOB_RECENCY_LANDING_SLUGS) as Array<Record<JobLandingLocale, string>>).flatMap(
     (localeMap) => Object.values(localeMap),
   ),
@@ -140,7 +140,7 @@ const ALL_RECENCY_SLUGS: ReadonlySet<string> = new Set<string>(
  */
 export function isJobRecencyLandingSlug(value: string): boolean {
   if (!value) return false;
-  return ALL_RECENCY_SLUGS.has(String(value).trim().toLowerCase());
+  return JOB_RECENCY_RESERVED_SLUGS.has(String(value).trim().toLowerCase());
 }
 
 /**

@@ -21,6 +21,7 @@ import { getTicinoTaxRate, calculateLombardiaRegionale, calculateItalianFrontier
 import { lppEmployeeContributionCHF } from '@/services/pensionParameters';
 import { DEFAULT_TECH_PARAMS, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
 import { ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
+import { asksOtherParentWork, effectiveOtherParentWork, type OtherParentWork } from '@/services/calculatorHousehold';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 
 // ─── Constants ───────────────────────────────────────────────
@@ -93,6 +94,9 @@ const TaxCreditCalculator: React.FC = () => {
  const [maritalStatus, setMaritalStatus] = useState<'SINGLE' | 'MARRIED'>('SINGLE');
  const [children, setChildren] = useState(0);
  const [spouseWorks, setSpouseWorks] = useState(false);
+ const [otherParentWork, setOtherParentWork] = useState<OtherParentWork>();
+ const household = { maritalStatus, children, spouseWorks, familyMembers: 1, otherParentWork };
+ const otherParent = effectiveOtherParentWork(household);
  const [withinTwentyKm, setWithinTwentyKm] = useState(true);
  const [otherItalianIncome, setOtherItalianIncome] = useState(0);
  const [age, setAge] = useState(35);
@@ -122,8 +126,9 @@ const TaxCreditCalculator: React.FC = () => {
  // motore principale. Entro 20 km tariffa R/S/T/U (gia' all'80%, nessun fattore
  // ulteriore); oltre 20 km, fuori dall'Accordo, A/B/C/H nel 2026 e W/X/Y/Z dal
  // 2027. La base soggetta include gli
- // assegni familiari (2.580 CHF/figlio), che non sono invece reddito IRPEF.
- const sourceTaxableCHF = ticinoSourceTaxableIncomeCHF(grossSalaryCHF, children);
+ // assegni familiari (2.580 CHF/figlio), che non sono invece reddito IRPEF; non
+ // li include se l'altro genitore lavora in Italia (vedi calculationService).
+ const sourceTaxableCHF = otherParent === 'IT' ? grossSalaryCHF : ticinoSourceTaxableIncomeCHF(grossSalaryCHF, children);
  const { rate: effectiveSwissRate, tableCode } = getTicinoTaxRate(sourceTaxableCHF, maritalStatus, children, spouseWorks, withinTwentyKm, defaultTicinoCalculatorTaxYear(), !withinTwentyKm);
  const swissTaxCHF = sourceTaxableCHF * effectiveSwissRate;
  const paidSourceTaxCHF = swissTaxCHF;
@@ -198,7 +203,7 @@ const TaxCreditCalculator: React.FC = () => {
  totalTaxBurden: Math.round(totalTaxBurden),
  effectiveRate: effectiveRate.toFixed(1),
  };
- }, [grossSalaryCHF, exchangeRate, withinTwentyKm, otherItalianIncome, maritalStatus, children, spouseWorks, age]);
+ }, [grossSalaryCHF, exchangeRate, withinTwentyKm, otherItalianIncome, maritalStatus, children, spouseWorks, otherParent, age]);
 
  const fmt = (n: number) => n.toLocaleString('it-IT');
 
@@ -324,6 +329,25 @@ const TaxCreditCalculator: React.FC = () => {
  </div>
  <span className="text-sm font-medium text-body">{t('taxCredit.spouseWorks')}</span>
  </label>
+ </div>
+ )}
+
+ {asksOtherParentWork(household) && (
+ <div className="sm:col-span-2">
+ <label htmlFor="tc-other-parent" className="block text-xs font-bold text-subtle uppercase tracking-wide mb-1">
+ {t('input.otherParentWork')}
+ </label>
+ <select
+ id="tc-other-parent"
+ value={otherParent}
+ onChange={(e) => setOtherParentWork(e.target.value as OtherParentWork)}
+ className={EDIT_FIELD_CLASS}
+ >
+ <option value="NONE">{t('input.otherParent.none')}</option>
+ <option value="IT">{t('input.otherParent.it')}</option>
+ <option value="CH">{t('input.otherParent.ch')}</option>
+ </select>
+ {otherParent === 'IT' && <p className="mt-1 text-xs text-subtle">{t('calc.notes.familyAllowanceDifferential')}</p>}
  </div>
  )}
 

@@ -382,7 +382,7 @@ export default function CalcolatoreTabContent() {
  if (calcolatoreSubTab === 'payslip') {
  return (
  <>
- <div className="w-full"><PayslipSimulator key={authUser?.uid ?? 'anonymous'} userProfile={userProfile} />{adBottom}</div>
+ <div className="w-full"><PayslipSimulator key={authUser?.uid ?? 'anonymous'} userProfile={userProfile} frontierWorkerType={inputs.frontierWorkerType} distanceZone={inputs.distanceZone} />{adBottom}</div>
  </>
  );
  }
