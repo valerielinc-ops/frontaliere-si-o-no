@@ -26,6 +26,7 @@
 import { readFileSync, existsSync, appendFileSync, realpathSync } from 'node:fs';
 import { createSign } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { XMLValidator } from 'fast-xml-parser';
 import { utcDaysBefore } from './lib/analytics-settled-window.mjs';
 import { validateMandatoryJobPostingFields } from './lib/jobposting-mandatory-fields.mjs';
 import { extractRobots, isJobDetailPath } from './lib/seo-health-contract.mjs';
@@ -268,7 +269,10 @@ async function getLiveBuildMarker() {
  */
 export function parseLiveJobSitemapSignals(xml) {
   const signals = new Map();
-  for (const match of String(xml ?? '').matchAll(/<url>([\s\S]*?)<\/url>/gi)) {
+  const source = String(xml ?? '').trim();
+  if (!/^(?:<\?xml[^?]*\?>\s*)?<urlset(?:\s[^>]*)?>[\s\S]*<\/urlset>$/.test(source)
+    || XMLValidator.validate(source) !== true) return signals;
+  for (const match of source.matchAll(/<url>([\s\S]*?)<\/url>/gi)) {
     const entry = match[1];
     const loc = entry.match(/<loc>\s*([^<]+?)\s*<\/loc>/i)?.[1];
     const normalized = normalizedPublicUrl(loc);
