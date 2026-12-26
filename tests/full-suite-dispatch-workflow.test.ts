@@ -66,6 +66,16 @@ describe('full-suite-dispatch.yml: trigger, permessi, limiti', () => {
     expect(triggers).toEqual(['workflow_dispatch']);
   });
 
+  it('può misurare il codice di main usando una ref workflow aggiornata', () => {
+    const on = DOC.on ?? DOC[true as unknown as string];
+    expect(on.workflow_dispatch.inputs.source_ref).toMatchObject({
+      required: true, default: 'main', type: 'string',
+    });
+    const checkout = steps.find((step) => step.uses?.startsWith('actions/checkout@'));
+    expect(checkout?.with?.ref).toBe('${{ inputs.source_ref || github.ref }}');
+    expect(String(DOC.concurrency?.group)).toContain('inputs.source_ref');
+  });
+
   it('permessi limitati a `contents: read`, a livello workflow e senza override di job', () => {
     expect(DOC.permissions).toEqual({ contents: 'read' });
     expect(job.permissions).toBeUndefined();

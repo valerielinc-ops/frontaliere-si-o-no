@@ -27,9 +27,11 @@ name: full-suite dispatch
 # su main. Il pool di job dell'account (40 su GitHub Pro dal 2026-09-30, 20 sul
 # piano Free prima) è condiviso con auto-merge, review e pr-body-contract; una
 # suite intera a ogni push lo occuperebbe per una misura che serve solo a
-# richiesta. Si lancia a mano, dopo il merge:
+# richiesta. Si lancia a mano. `source_ref` decide quale codice misurare
+# (predefinito `main`); il ref del workflow può quindi restare una PR con un
+# timeout più ampio senza cambiare il codice Vitest misurato:
 #
-#   gh workflow run full-suite-dispatch.yml --ref main --repo valerielinc-ops/frontaliere-si-o-no
+#   gh workflow run full-suite-dispatch.yml --ref <workflow-ref> -f source_ref=main
 #
 # Nessuna issue automatica sul rosso: questa run è una MISURA, e il suo esito
 # atteso oggi è rosso (file rossi già noti). Le riparazioni si scorporano dal
@@ -37,6 +39,12 @@ name: full-suite dispatch
 
 on:
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Git ref whose Vitest suite should be measured
+        required: true
+        default: main
+        type: string
 
 # Sola lettura: niente issue, niente commenti, niente scrittura sul repo. Il
 # report esce come artifact e come riepilogo della run.
@@ -46,7 +54,7 @@ permissions:
 # Una sola run per ref. `cancel-in-progress: false`: una misura cancellata a
 # metà non risponde alla domanda, la distrugge.
 concurrency:
-  group: full-suite-dispatch-${{ github.ref }}
+  group: full-suite-dispatch-${{ inputs.source_ref || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -72,6 +80,7 @@ jobs:
       # non regge `git log -- <path>`.
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.source_ref || github.ref }}
           fetch-depth: 0
           filter: blob:none
 
