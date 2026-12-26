@@ -142,6 +142,27 @@ export function resolveFederalWorkplaceLocality(rawLocation = '', { isPlaced = n
 }
 
 /**
+ * Whether the source workplace explicitly marks an assignment as abroad.
+ * Country labels for Switzerland are deliberately excluded: "Schweiz, Bern"
+ * still names a Swiss workplace, while "Ausland / Kosovo" is affirmative
+ * foreign evidence. Callers must still prefer a Swiss locality when the same
+ * source value names a Swiss base.
+ */
+export function hasExplicitForeignFederalWorkplace(rawLocation = '') {
+  const decoded = decodeHtmlEntities(String(rawLocation || ''))
+    .replace(/<br\s*\/?>/gi, ' / ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&nbsp;/gi, ' ');
+  const display = normalizeFederalLocationDisplay(normalizeSpace(decoded))
+    .replace(FEDERAL_LEADING_QUALIFIER_RE, '');
+  return display.split(FEDERAL_LOCALITY_SEPARATOR_RE).some((part) => {
+    const candidate = normalizeSpace(part);
+    return FEDERAL_NON_LOCALITY_RE.test(candidate)
+      && !FEDERAL_SWISS_COUNTRY_LABEL_RE.test(candidate);
+  });
+}
+
+/**
  * The explicit canton marker the source writes next to a locality: "Zimmerwald
  * BE" (same segment) or "Grolley (FR)" (the parenthesis is split off as the
  * next segment, so it is read from the display text right after the name).

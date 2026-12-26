@@ -7,6 +7,7 @@ import {
   assertVtgAdapterParity,
   ensureAdapterSeedUrls,
   fetchVtgJobUrls,
+  preserveUnresolvedVtgWorkplaceSnapshot,
 } from '../scripts/update-vtg-jobs.mjs';
 import { VTG_VERWALTUNGSEINHEIT_FILTER } from '../scripts/lib/federal-job-ownership.mjs';
 import { __testables as sharedCrawlerTestables } from '../scripts/lib/shared-jobs-crawler.mjs';
@@ -98,6 +99,37 @@ describe('VTG authoritative regional discovery', () => {
       sourceZero: true,
       regionTotals: { TI: 0, Ostschweiz1: 0, Ostschweiz2: 0 },
     });
+  });
+
+  it('separates explicit foreign VTG locations from unknown workplaces without using the region as a fallback', async () => {
+    const foreign = job(IDS[0], 'Ausland / Kosovo');
+    const unknown = job(IDS[1], '');
+    unknown.attributes.region = ['Zürich (ZH)'];
+    const sourcePlaced = job(IDS[2], 'Bronschhofen');
+    sourcePlaced.attributes.region = ['Ostschweiz (AI, AR, GL, GR, SG, SH, TG)'];
+    const jobs = [foreign, unknown, sourcePlaced];
+    const directLink = sourcePlaced.links.directlink;
+    const unknownLink = unknown.links.directlink;
+    const foreignLink = foreign.links.directlink;
+    const fetchImpl = async () => new Response(JSON.stringify({ total: jobs.length, jobs }), { status: 200 });
+
+    const result = await fetchVtgJobUrls({ fetchImpl, timeoutMs: 1000, scope: 'ch-wide' });
+
+    expect(result.urls).toEqual([foreignLink, unknownLink, directLink]);
+    expect(result.seedMetaByUrl[directLink]).toMatchObject({
+      location: 'Bronschhofen (SG)',
+      workplaceLocation: 'Bronschhofen (SG)',
+      canton: 'SG',
+    });
+    expect(result.explicitForeignMarked).toBe(1);
+    expect(result.explicitForeignWorkplaceUrls).toEqual([foreignLink]);
+    expect(result.unresolvedWorkplaceUrls).toEqual([unknownLink]);
+    expect(result.seedMetaByUrl[unknownLink]).toMatchObject({ location: '' });
+    expect(result.seedMetaByUrl[unknownLink]).not.toHaveProperty('canton');
+    expect(result.seedMetaByUrl[unknownLink]).not.toHaveProperty('workplaceLocation');
+    expect(result.seedMetaByUrl[foreignLink]).toMatchObject({ location: '' });
+    expect(result.seedMetaByUrl[foreignLink]).not.toHaveProperty('canton');
+    expect(result.seedMetaByUrl[foreignLink]).not.toHaveProperty('workplaceLocation');
   });
 
   it('rejects when the discovery fetch ignores AbortSignal instead of exiting cleanly', async () => {
@@ -239,10 +271,105 @@ describe('VTG workplace location', () => {
 
   it('keeps an explicit canton marker for a locality it cannot place alone, and no workplace abroad', async () => {
     expect(await seedMetaFor('Grolley (FR), Lehrbeginn August 2027')).toMatchObject({ workplaceLocation: 'Grolley (FR)' });
-    // A former municipality without a marker would get a canton guessed from
-    // the job text: the engine keeps its previous behaviour instead.
-    expect((await seedMetaFor('Bronschhofen')).workplaceLocation).toBeUndefined();
-    expect((await seedMetaFor('Ausland / Kosovo')).workplaceLocation).toBeUndefined();
+    // A former municipality without an explicit marker or matching region
+    // stays unknown until the detail page supplies a workplace address.
+    const unresolved = await seedMetaFor('Bronschhofen');
+    expect(unresolved).toMatchObject({ location: '' });
+    expect(unresolved).not.toHaveProperty('canton');
+    expect(unresolved).not.toHaveProperty('workplaceLocation');
+    const foreign = await seedMetaFor('Ausland / Kosovo');
+    expect(foreign).toMatchObject({ location: '' });
+    expect(foreign).not.toHaveProperty('canton');
+    expect(foreign).not.toHaveProperty('workplaceLocation');
+  });
+
+  it('restores the previous snapshot for unknown source workplaces and drops explicit foreign rows', () => {
+    const unknownId = IDS[0];
+    const foreignId = IDS[1];
+    const newUnknownId = IDS[2];
+    const priorUnknown = {
+      id: unknownId,
+      companyKey: 'vtg',
+      company: 'Swiss Armed Forces (VTG)',
+      url: `https://jobs.admin.ch/offene-stellen/unknown/${unknownId}`,
+      location: 'Bern',
+      canton: 'BE',
+    };
+    const wrongCurrentUnknown = { ...priorUnknown, location: 'Zürich', canton: 'ZH' };
+    const foreignCurrent = {
+      ...priorUnknown,
+      id: foreignId,
+      url: `https://jobs.admin.ch/offene-stellen/foreign/${foreignId}`,
+    };
+    const newUnknown = {
+      ...priorUnknown,
+      id: newUnknownId,
+      url: `https://jobs.admin.ch/offene-stellen/new-unknown/${newUnknownId}`,
+    };
+    const unrelated = { companyKey: 'other', url: 'https://example.test/jobs/other' };
+
+    const result = preserveUnresolvedVtgWorkplaceSnapshot(
+      [wrongCurrentUnknown, foreignCurrent, newUnknown, unrelated],
+      [priorUnknown],
+      [priorUnknown.url, newUnknown.url],
+      [foreignCurrent.url],
+    );
+
+    expect(result).toMatchObject({ restored: 1, omitted: 1, foreignRemoved: 1 });
+    expect(result.jobs).toContainEqual(priorUnknown);
+    expect(result.jobs).toContainEqual(unrelated);
+    expect(result.jobs).not.toContainEqual(wrongCurrentUnknown);
+    expect(result.jobs).not.toContainEqual(foreignCurrent);
+    expect(result.jobs).not.toContainEqual(newUnknown);
+  });
+
+  it('keeps an unknown API workplace when the official detail address verifies a Swiss place', () => {
+    const id = IDS[0];
+    const url = `https://jobs.admin.ch/offene-stellen/detail-verified/${id}`;
+    const prior = {
+      id,
+      companyKey: 'vtg',
+      company: 'Swiss Armed Forces (VTG)',
+      url,
+      location: 'Bern',
+      canton: 'BE',
+    };
+    const detailVerified = { ...prior, location: 'Bremgarten (AG)', canton: 'AG' };
+
+    const result = preserveUnresolvedVtgWorkplaceSnapshot(
+      [detailVerified],
+      [prior],
+      [url],
+      [],
+      [url],
+    );
+
+    expect(result).toMatchObject({ restored: 0, omitted: 0, foreignRemoved: 0 });
+    expect(result.jobs).toEqual([detailVerified]);
+  });
+
+  it('keeps an explicit foreign API row when the official detail address proves a Swiss workplace', () => {
+    const id = IDS[0];
+    const url = `https://jobs.admin.ch/offene-stellen/foreign-detail-verified/${id}`;
+    const detailVerified = {
+      id,
+      companyKey: 'vtg',
+      company: 'Swiss Armed Forces (VTG)',
+      url,
+      location: 'Bremgarten (AG)',
+      canton: 'AG',
+    };
+
+    const result = preserveUnresolvedVtgWorkplaceSnapshot(
+      [detailVerified],
+      [],
+      [],
+      [url],
+      [url],
+    );
+
+    expect(result).toMatchObject({ restored: 0, omitted: 0, foreignRemoved: 0 });
+    expect(result.jobs).toEqual([detailVerified]);
   });
 
   it('skips a leading site label that is not a place: "Places d\'armes, 1436 Chamblon" is Chamblon', async () => {
