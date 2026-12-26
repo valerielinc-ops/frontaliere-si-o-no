@@ -204,7 +204,7 @@ const enVita: Record<string, string> = {
  'profile.widget.netSalary': 'Estimated net salary',
  'profile.widget.netCH': 'Net CH',
  'profile.widget.netIT': 'Net IT',
- 'profile.widget.fxRate': 'EUR/CHF exchange rate',
+ 'profile.widget.fxRate': 'CHF to EUR exchange rate',
  'profile.widget.live': 'Live',
  'profile.widget.month': 'month',
  'profile.widget.morning': 'Good morning',
