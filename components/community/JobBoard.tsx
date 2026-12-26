@@ -198,7 +198,7 @@ import EmployerHubCta from '@/components/community/EmployerHubCta';
 import { fetchEmployerHubCounts } from '@/hooks/useEmployerHub';
 import PopularSearchChips from '@/components/community/PopularSearchChips';
 import EmployerBrandHub from '@/components/jobs/EmployerBrandHub';
-import { getEmployerBrandBySlug } from '@/services/employerBrands';
+import { useEmployerBrand } from '@/hooks/useEmployerBrand';
 // NOT a static `import … from '@/data/job-popularity.json'`: Rollup inlines a
 // static JSON import into this chunk, which put 3.6 MB of a 4.1 MB JobBoard.js
 // on the modulepreloaded critical path of /cerca-lavoro-ticino/ (#5001).
@@ -399,7 +399,7 @@ import {
  type AssistedApplicationPaymentOption,
  type PayOnSubmissionBlock,
 } from '@/services/assistedApplicationPaymentOptions';
-import { readReviewToken } from '@/services/assistedApplicationReviewService';
+import { readReviewToken } from '@/services/assistedApplicationReviewToken';
 import { useNewsletterAutologinInFlight } from '@/hooks/useNewsletterAutologinInFlight';
 import { useJobAlertEligibility } from '@/hooks/useJobAlertEligibility';
 import {
@@ -6685,13 +6685,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
  useEffect(() => {
   if (filterAwaitsCatalog) noteJobBoardInteraction();
  }, [filterAwaitsCatalog, noteJobBoardInteraction]);
+ // Curated employer brand (EOC, …) by canonical slug, null for the other
+ // companies. Its copy loads on demand: until then the results stay resolving,
+ // so the static snapshot is not released under a hero still to come.
+ const { brand: employerBrand, pending: employerBrandPending } = useEmployerBrand(companySlugFilter);
  const resultsResolving = (
   (jobsLoading
    || resultDerivationPending
    || fallbackResultsResolving
    || filterAwaitsCatalog)
    && !clusterSeedApplies
- ) || returnVisitResultsPending;
+ ) || returnVisitResultsPending || employerBrandPending;
  const initialContentReadyRef = useRef(false);
  useLayoutEffect(() => {
  // The slim first page is enough to paint the SPA, but not enough to release
@@ -6791,13 +6795,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  && crossCantonFallbackJobs.length === 0
  && companyBroadeningFallbackJobs.length > 0;
  }, [companySlugFilter, strictFilteredJobs.length, orFallbackInCantonJobs.length, crossCantonFallbackJobs.length, companyBroadeningFallbackJobs.length]);
-
- // Resolve the curated employer brand (EOC, …) by canonical slug.
- // Falls back to null for companies without a curated hub page.
- const employerBrand = useMemo(
- () => (companySlugFilter ? getEmployerBrandBySlug(companySlugFilter) : null),
- [companySlugFilter],
- );
 
  // All jobs for this employer, ignoring the secondary filters (search,
  // category, contract…). The curated hub shows an unfiltered count so the
@@ -7205,7 +7202,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  );
  io.observe(el);
  return () => io.disconnect();
- }, [isMobile, hasMoreMobileJobs, loadMoreMobile]);
+ // employerBrandPending: its skeleton unmounts the sentinel.
+ }, [isMobile, hasMoreMobileJobs, loadMoreMobile, employerBrandPending]);
 
  // INP: computeSimilarJobs re-scores + sorts the full loaded pool (up to
  // ~12k on the Switzerland-wide aggregator) every time a job card is opened.
@@ -9735,6 +9733,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  if (selectedJob.currency === 'EUR') { setSalaryEstimates(null); return; }
  const minRaw = Number(selectedJob.salaryMin) || Number(selectedJob.baseSalary?.value?.minValue);
  const maxRaw = Number(selectedJob.salaryMax) || Number(selectedJob.baseSalary?.value?.maxValue);
+ // Without a salary there is nothing to estimate: do not fetch the tax tables.
+ if (!(minRaw > 0)) { setSalaryEstimates(null); return; }
  let cancelled = false;
  import('@/services/jobNetEstimate').then(({ estimateJobNetSalary }) => {
  if (cancelled) return;
@@ -10619,6 +10619,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }
  }
  // Close the outer jobsLoading guard after the nested loading branches.
+ }
+
+ // Same skeleton the company page shows while jobs load: the plain listing
+ // hero must not paint first and then be swapped for the curated one.
+ if (employerBrandPending) {
+ return (
+ <JobBoardRailShell isDesktopLg={isDesktopLg} adContext={houseAdContext}>
+ <SkeletonJobBoard />
+ </JobBoardRailShell>
+ );
  }
 
  const authPendingNoticeJsx = authNotice?.kind === 'pending' ? (
