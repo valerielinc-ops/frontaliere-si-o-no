@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gz-dielsdorf",
-  "assembledAt": "2026-12-26T09:11:08.957Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-25T21:40:57.523Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "gz-dielsdorf-9044adaf5830",
@@ -34,7 +34,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/41ecc416-55d0-4064-bbbd-5ebc2a9609fb",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.049Z",
+      "crawledAt": "2026-12-25T21:37:41.351Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:04:50.049Z",
+      "validThrough": "2027-01-24T21:37:41.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/656f7bbb-3978-4c4c-8d82-2325a5c548e4",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.049Z",
+      "crawledAt": "2026-12-25T21:37:41.351Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -171,7 +171,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:04:50.049Z",
+      "validThrough": "2027-02-03T21:37:41.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/a915bb96-e5ba-4a09-84ad-1e98a4dc9a3b",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.048Z",
+      "crawledAt": "2026-12-25T21:37:41.350Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -259,7 +259,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:04:50.048Z",
+      "validThrough": "2027-02-16T21:37:41.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -294,7 +294,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/2f538e24-9292-46d7-8493-8874e75b8dee",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.047Z",
+      "crawledAt": "2026-12-25T21:37:41.349Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -345,7 +345,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:04:50.047Z",
+      "validThrough": "2027-01-24T21:37:41.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,7 +379,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/414656ff-cb76-4529-bfcb-ab6b807ca077",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.046Z",
+      "crawledAt": "2026-12-25T21:37:41.348Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -428,93 +428,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:04:50.046Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gz-dielsdorf-f2d9776931e5",
-      "slug": "studi-di-infermiere-infermiera-specializzato-a-sss-indirizzo-assistenza-a-lungo-termine-gesundheitszentrum-dielsdorf",
-      "slugByLocale": {
-        "it": "studi-di-infermiere-infermiera-specializzato-a-sss-indirizzo-assistenza-a-lungo-termine-gesundheitszentrum-dielsdorf",
-        "en": "degree-in-nursing-hf-specialising-in-long-term-care-gesundheitszentrum-dielsdorf-dielsdorf",
-        "de": "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf",
-        "fr": "etudes-d-infirmier-infirmiere-specialise-e-es-filiere-soins-de-longue-duree-gesundheitszentrum-dielsdorf-dielsdorf"
-      },
-      "company": "Gesundheitszentrum Dielsdorf",
-      "companyKey": "gz-dielsdorf",
-      "companyDomain": "gz-dielsdorf.ch",
-      "title": "Studium Pflegefachfrau/-mann HF, Fachrichtung Langzeitpflege",
-      "titleByLocale": {
-        "it": "Studi di infermiere/infermiera specializzato/a SSS, indirizzo Assistenza a lungo termine",
-        "en": "Degree in Nursing (HF), specialising in long-term care",
-        "de": "Studium Pflegefachfrau/-mann HF, Fachrichtung Langzeitpflege",
-        "fr": "Études d’infirmier/infirmière spécialisé(e) ES, filière Soins de longue durée"
-      },
-      "description": "September 2027\n\n## 8157 Dielsdorf 100% Befristet\nJedes Jahr wagen bei uns viele Leute den Sprung ins Berufsleben als Köche und Köchinnen, Küchenangestellte EBA, Fachpersonen Gesundheit (FaGe), Assistent:innen Gesundheit und Soziales (AGS), Fachpersonen Hotellerie-Hauswirtschaft EFZ und EBA, sowie Kaufleute. Oder absolvieren ein Studium Pflegefachperson HF.\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Mit über 200 Betten wird das stationäre Angebot der allgemeinen Langzeitpflege am Standort Dielsdorf durch spezialisierte Behandlungspfade für rehabilitative Akut- und Übergangspflege, Palliative Care, psychiatrische Geriatrie und den Schwerpunkt Demenz ergänzt.\n\n## Deine Aufgaben\n• Pflege und Betreuung unserer Patienten, Patientinnen und Bewohnenden\n• Sicherstellung des Pflegeprozesses\n• Erstellung, Anpassung und Auswertung der Pflegedokumentation\n• Korrekte Erfassung der Leistungsdaten\n• Integriertes 6 monatiges Fremdpraktikum auf der Abteilung für Akut-und Übergangspflege\n• Zusammenarbeit mit Angehörigen, Ärztinnen und Ärzten, Spitälern und anderen Fachstellen\n• Ausbildungsdauer: 3 Jahre (verkürztes HF-Studium von 2 Jahren möglich bei Lehrabschluss als Fachperson Gesundheit EFZ) oder 3 bis 4 Jahre im berufsbegleitenden Bildungsgang\n• Eigenes Lern-Transfer-Training (LTT), inkl. regelmässigem Austausch mit den HF-Studierenden aus den Kooperationsbetrieben\n\n## Dein Profil\nAbgeschlossene Lehre als Fachperson Gesundheit EFZ, Matura oder äquivalent\nGute Deutschkenntnisse in Wort und Schrift (mindestens Niveau C1)\nEinfühlungsvermögen sowie eine hohe Sozialkompetenz im Umgang mit Patienten, Patientinnen und Bewohnenden sowie deren Angehörigen\nPraktisches Verständnis, ein ausgeprägtes Verantwortungsbewusstsein und eine selbstständige Arbeitsweise\nAktive und situationsgerechte Beziehungs- und Kommunikationsfähigkeit\nBelastbare, kontaktfreudige und humorvolle Persönlichkeit mit guter Beobachtungsgabe\nFreude an der Arbeit für und mit Menschen\nBereitschaft, das Fachwissen weiterzuentwickeln und einen wichtigen Beitrag zum Erfolg unseres Gesundheitszentrums zu leisten\nBesuchte Informationsveranstaltung zum Studium Pflege HF an einer höheren Fachschule ZAG oder Careum und/oder erfolgte Anmeldung\n\n## Unser Angebot\nBei uns wirst du mit Menschen zusammenarbeiten, die in unterschiedlichsten Berufen tätig sind, was den Alltag richtig spannend macht. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Du profitierst von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
-      "descriptionByLocale": {
-        "it": "Settembre 2027\n\n## 8157 Dielsdorf 100% Temporaneo\nOgni anno molte persone prendono il tuffo nella vita lavorativa come cuochi, dipendenti della cucina EBA, professionisti della salute (FaGe), assistenti: Salute e Affari Sociali (AGS), professionisti dell'industria alberghiera EFZ e EBA, così come commercianti. O completare un'infermiera di studio HF.\nIl Dielsdorf Health Center è un moderno centro di competenza geriatrica con circa 500 dipendenti da 35 nazioni. La nostra offerta va dalla consulenza per le persone anziane e i loro parenti alla cura e alla cura a lungo termine generale e specializzata a casa. Con più di 200 posti letto, la gamma di cure a lungo termine generale presso il sito Dielsdorf è completata da percorsi di trattamento specializzati per la cura acuta e transitoria riabilitativa, cure palliative, geriatria psichiatrica e l'attenzione alla demenza.\n\n## I tuoi compiti\n• Cura e cura dei nostri pazienti e residenti\n• Garantire il processo di cura\n• Preparazione, adattamento e valutazione della documentazione di cura\n• Raccolta corretta dei dati sulle prestazioni\n• Stage integrato di 6 mesi presso il Dipartimento di Acute e Transitional Care\n• Cooperazione con parenti, medici, ospedali e altri specialisti\n• Durata della formazione: 3 anni (studi HF brevi di 2 anni possibili a titolo di apprendistato come EFZ sanitario) o 3 a 4 anni di formazione a tempo parziale\n• Formazione di trasferimento di apprendimento personale (LTT), compreso scambio regolare con gli studenti HF delle società cooperative\n\n## Il tuo profilo\nApprendistato completo come specialista Salute EFZ, Matura o equivalente\nBuona conoscenza del tedesco nelle parole e nella scrittura (almeno livello C1)\nEmpatia e un alto livello di competenza sociale nel trattare con pazienti, residenti e i loro parenti\nComprensione pratica, un forte senso di responsabilità e un metodo di lavoro indipendente\nRelazioni attive e situazioni e competenze di comunicazione\nResiliente, socievole e spiritosa personalità con buone capacità di osservazione\nGioia al lavoro per e con le persone\nVolontà di sviluppare competenze e dare un contributo importante al successo del nostro centro sanitario\nSessione di informazione partecipata sullo studio Cura HF in una scuola tecnica superiore ZAG o Careum e/o registrazione\n\n## La nostra offerta\nCon noi lavorerai con persone che lavorano in una vasta gamma di professioni, che rende la vita quotidiana davvero emozionante. Siamo in una situazione rurale con buoni collegamenti di trasporto pubblico. Lei beneficia delle nostre condizioni di lavoro attraenti, anche con la mente. 5 settimane vacanze, buoni benefici sociali, sconti Reka controlli, prezzi economici nel nostro ristorante e parcheggi gratuiti.",
-        "en": "September 2027\n\n## 8157 Dielsdorf 100% Temporary\nEvery year many people take the plunge into working life as cooks, kitchen employees EBA, health professionals (FaGe), assistants: Health and Social Affairs (AGS), hotel industry professionals EFZ and EBA, as well as merchants. Or complete a study nurse HF.\nThe Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. Our offer ranges from counselling for older people and their relatives to general and specialized long-term care and care at home. With more than 200 beds, the inpatient range of general long-term care at the Dielsdorf site is complemented by specialized treatment pathways for rehabilitative acute and transitional care, palliative care, psychiatric geriatrics and the focus on dementia.\n\n## Your tasks\n• Care and care for our patients and residents\n• Ensuring the care process\n• Preparation, adaptation and evaluation of care documentation\n• Correct collection of performance data\n• Integrated 6-month internship at the Department of Acute and Transitional Care\n• Cooperation with relatives, doctors, hospitals and other specialists\n• Duration of training: 3 years (shortened HF studies of 2 years possible at apprenticeship qualification as a health EFZ) or 3 to 4 years in part-time training\n• Own learning transfer training (LTT), including regular exchange with the HF students from the cooperative companies\n\n## Your profile\nCompleted apprenticeship as a specialist Health EFZ, Matura or equivalent\nGood knowledge of German in words and writing (at least level C1)\nEmpathy and a high level of social competence in dealing with patients, residents and their relatives\nPractical understanding, a strong sense of responsibility and an independent working method\nActive and situational relationship and communication skills\nResilient, sociable and humorous personality with good observation skills\nJoy at work for and with people\nWillingness to develop expertise and make an important contribution to the success of our health center\nAttended information session on the study Care HF at a higher technical school ZAG or Careum and/or registration\n\n## Our offer\nWith us you will work with people who work in a wide variety of professions, which makes everyday life really exciting. We are in a rural situation with good public transport links. You benefit from our attractive employment conditions, including with mind. 5 weeks holidays, good social benefits, discounted Reka checks, cheap prices in our restaurant and free parking spaces.",
-        "de": "September 2027\n\n## 8157 Dielsdorf 100% Befristet\nJedes Jahr wagen bei uns viele Leute den Sprung ins Berufsleben als Köche und Köchinnen, Küchenangestellte EBA, Fachpersonen Gesundheit (FaGe), Assistent:innen Gesundheit und Soziales (AGS), Fachpersonen Hotellerie-Hauswirtschaft EFZ und EBA, sowie Kaufleute. Oder absolvieren ein Studium Pflegefachperson HF.\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Mit über 200 Betten wird das stationäre Angebot der allgemeinen Langzeitpflege am Standort Dielsdorf durch spezialisierte Behandlungspfade für rehabilitative Akut- und Übergangspflege, Palliative Care, psychiatrische Geriatrie und den Schwerpunkt Demenz ergänzt.\n\n## Deine Aufgaben\n• Pflege und Betreuung unserer Patienten, Patientinnen und Bewohnenden\n• Sicherstellung des Pflegeprozesses\n• Erstellung, Anpassung und Auswertung der Pflegedokumentation\n• Korrekte Erfassung der Leistungsdaten\n• Integriertes 6 monatiges Fremdpraktikum auf der Abteilung für Akut-und Übergangspflege\n• Zusammenarbeit mit Angehörigen, Ärztinnen und Ärzten, Spitälern und anderen Fachstellen\n• Ausbildungsdauer: 3 Jahre (verkürztes HF-Studium von 2 Jahren möglich bei Lehrabschluss als Fachperson Gesundheit EFZ) oder 3 bis 4 Jahre im berufsbegleitenden Bildungsgang\n• Eigenes Lern-Transfer-Training (LTT), inkl. regelmässigem Austausch mit den HF-Studierenden aus den Kooperationsbetrieben\n\n## Dein Profil\nAbgeschlossene Lehre als Fachperson Gesundheit EFZ, Matura oder äquivalent\nGute Deutschkenntnisse in Wort und Schrift (mindestens Niveau C1)\nEinfühlungsvermögen sowie eine hohe Sozialkompetenz im Umgang mit Patienten, Patientinnen und Bewohnenden sowie deren Angehörigen\nPraktisches Verständnis, ein ausgeprägtes Verantwortungsbewusstsein und eine selbstständige Arbeitsweise\nAktive und situationsgerechte Beziehungs- und Kommunikationsfähigkeit\nBelastbare, kontaktfreudige und humorvolle Persönlichkeit mit guter Beobachtungsgabe\nFreude an der Arbeit für und mit Menschen\nBereitschaft, das Fachwissen weiterzuentwickeln und einen wichtigen Beitrag zum Erfolg unseres Gesundheitszentrums zu leisten\nBesuchte Informationsveranstaltung zum Studium Pflege HF an einer höheren Fachschule ZAG oder Careum und/oder erfolgte Anmeldung\n\n## Unser Angebot\nBei uns wirst du mit Menschen zusammenarbeiten, die in unterschiedlichsten Berufen tätig sind, was den Alltag richtig spannend macht. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Du profitierst von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
-        "fr": "Septembre 2027\n\n## 8157 Dielsdorf 100% temporaire\nChaque année, de nombreuses personnes plongent dans la vie active en tant que cuisiniers, employés de cuisine EBA, professionnels de la santé (FaGe), assistants : Santé et affaires sociales (AGS), professionnels de l'hôtellerie EFZ et EBA, ainsi que marchands. Ou compléter une infirmière HF.\nLe Dielsdorf Health Center est un centre de compétences gériatriques moderne avec environ 500 employés de 35 pays. Notre offre va du counseling pour les personnes âgées et leurs proches aux soins généraux et spécialisés de longue durée et aux soins à domicile. Avec plus de 200 lits, la gamme de soins généraux de longue durée en établissement de Dielsdorf est complétée par des traitements spécialisés pour les soins actifs et de transition, les soins palliatifs, la gériatrie psychiatrique et l'accent mis sur la démence.\n\n## Vos tâches\n• Soins et soins pour nos patients et résidents\n• Assurer le processus de soins\n• Préparation, adaptation et évaluation de la documentation relative aux soins\n• Collecte correcte de données sur les performances\n• Stage intégré de 6 mois au Département des soins actifs et de transition\n• Coopération avec des proches, des médecins, des hôpitaux et d'autres spécialistes\n• Durée de la formation: 3 ans (études HF raccourcies de 2 ans possibles à l'apprentissage en tant que FEZ de santé) ou 3 à 4 ans en formation à temps partiel\n• Formation propre au transfert d'apprentissage (LTT), y compris les échanges réguliers avec les étudiants HF des sociétés coopératives\n\n## Votre profil\nAchevé l'apprentissage en tant que spécialiste de la santé EFZ, Matura ou équivalent\nBonne connaissance de l'allemand en mots et en écriture (au moins niveau C1)\nEmpathie et grande compétence sociale dans le traitement des patients, des résidents et de leurs proches\nCompréhension pratique, sens fort des responsabilités et méthode de travail indépendante\nCompétences en relation active et situationnelle et en communication\nPersonnalité résiliente, sociable et humoristique avec de bonnes compétences d'observation\nJoy au travail pour et avec les gens\nVolonté de développer l'expertise et d'apporter une contribution importante au succès de notre centre de santé\nRéunion d'information sur l'étude Care HF dans une école technique supérieure ZAG ou Careum et/ou inscription\n\n## Notre offre\nAvec nous, vous travaillerez avec des gens qui travaillent dans une grande variété de professions, ce qui rend la vie quotidienne vraiment excitante. Nous sommes dans une situation rurale avec de bonnes liaisons de transport public. Vous bénéficiez de nos conditions d'emploi attrayantes, y compris avec l'esprit. 5 semaines de vacances, de bons avantages sociaux, des chèques Reka réduits, des prix bon marché dans notre restaurant et des places de parking gratuites."
-      },
-      "needsRetranslation": false,
-      "location": "Dielsdorf",
-      "canton": "ZH",
-      "url": "https://ohws.prospective.ch/public/v1/jobs/bad6705a-0631-4bee-9720-6b7ed0c622b9",
-      "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.045Z",
-      "addressLocality": "Dielsdorf",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8157",
-      "streetAddress": "Dielsdorf",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/727/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf",
-        "studium-pflegefachfrau-mann-hf-specializzazione-langzeitpflege-gesundheitszentrum-dielsdorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf",
-          "studium-pflegefachfrau-mann-hf-specializzazione-langzeitpflege-gesundheitszentrum-dielsdorf"
-        ],
-        "en": [
-          "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf"
-        ],
-        "fr": [
-          "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf"
-        ]
-      },
-      "firstSeenAt": "2026-09-03T13:45:23.941Z",
-      "salaryMin": 90500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 90500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:04:50.045Z",
+      "validThrough": "2027-01-24T21:37:41.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -548,7 +462,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/331f9f4e-b693-40d8-9096-a7b2b9cd3b75",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.044Z",
+      "crawledAt": "2026-12-25T21:37:41.347Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -599,7 +513,179 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:04:50.044Z",
+      "validThrough": "2027-01-24T21:37:41.347Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gz-dielsdorf-f2d9776931e5",
+      "slug": "studi-di-infermiere-infermiera-specializzato-a-sss-indirizzo-assistenza-a-lungo-termine-gesundheitszentrum-dielsdorf",
+      "slugByLocale": {
+        "it": "studi-di-infermiere-infermiera-specializzato-a-sss-indirizzo-assistenza-a-lungo-termine-gesundheitszentrum-dielsdorf",
+        "en": "degree-in-nursing-hf-specialising-in-long-term-care-gesundheitszentrum-dielsdorf-dielsdorf",
+        "de": "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf",
+        "fr": "etudes-d-infirmier-infirmiere-specialise-e-es-filiere-soins-de-longue-duree-gesundheitszentrum-dielsdorf-dielsdorf"
+      },
+      "company": "Gesundheitszentrum Dielsdorf",
+      "companyKey": "gz-dielsdorf",
+      "companyDomain": "gz-dielsdorf.ch",
+      "title": "Studium Pflegefachfrau/-mann HF, Fachrichtung Langzeitpflege",
+      "titleByLocale": {
+        "it": "Studi di infermiere/infermiera specializzato/a SSS, indirizzo Assistenza a lungo termine",
+        "en": "Degree in Nursing (HF), specialising in long-term care",
+        "de": "Studium Pflegefachfrau/-mann HF, Fachrichtung Langzeitpflege",
+        "fr": "Études d’infirmier/infirmière spécialisé(e) ES, filière Soins de longue durée"
+      },
+      "description": "September 2027\n\n## 8157 Dielsdorf 100% Befristet\nJedes Jahr wagen bei uns viele Leute den Sprung ins Berufsleben als Köche und Köchinnen, Küchenangestellte EBA, Fachpersonen Gesundheit (FaGe), Assistent:innen Gesundheit und Soziales (AGS), Fachpersonen Hotellerie-Hauswirtschaft EFZ und EBA, sowie Kaufleute. Oder absolvieren ein Studium Pflegefachperson HF.\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Mit über 200 Betten wird das stationäre Angebot der allgemeinen Langzeitpflege am Standort Dielsdorf durch spezialisierte Behandlungspfade für rehabilitative Akut- und Übergangspflege, Palliative Care, psychiatrische Geriatrie und den Schwerpunkt Demenz ergänzt.\n\n## Deine Aufgaben\n• Pflege und Betreuung unserer Patienten, Patientinnen und Bewohnenden\n• Sicherstellung des Pflegeprozesses\n• Erstellung, Anpassung und Auswertung der Pflegedokumentation\n• Korrekte Erfassung der Leistungsdaten\n• Integriertes 6 monatiges Fremdpraktikum auf der Abteilung für Akut-und Übergangspflege\n• Zusammenarbeit mit Angehörigen, Ärztinnen und Ärzten, Spitälern und anderen Fachstellen\n• Ausbildungsdauer: 3 Jahre (verkürztes HF-Studium von 2 Jahren möglich bei Lehrabschluss als Fachperson Gesundheit EFZ) oder 3 bis 4 Jahre im berufsbegleitenden Bildungsgang\n• Eigenes Lern-Transfer-Training (LTT), inkl. regelmässigem Austausch mit den HF-Studierenden aus den Kooperationsbetrieben\n\n## Dein Profil\nAbgeschlossene Lehre als Fachperson Gesundheit EFZ, Matura oder äquivalent\nGute Deutschkenntnisse in Wort und Schrift (mindestens Niveau C1)\nEinfühlungsvermögen sowie eine hohe Sozialkompetenz im Umgang mit Patienten, Patientinnen und Bewohnenden sowie deren Angehörigen\nPraktisches Verständnis, ein ausgeprägtes Verantwortungsbewusstsein und eine selbstständige Arbeitsweise\nAktive und situationsgerechte Beziehungs- und Kommunikationsfähigkeit\nBelastbare, kontaktfreudige und humorvolle Persönlichkeit mit guter Beobachtungsgabe\nFreude an der Arbeit für und mit Menschen\nBereitschaft, das Fachwissen weiterzuentwickeln und einen wichtigen Beitrag zum Erfolg unseres Gesundheitszentrums zu leisten\nBesuchte Informationsveranstaltung zum Studium Pflege HF an einer höheren Fachschule ZAG oder Careum und/oder erfolgte Anmeldung\n\n## Unser Angebot\nBei uns wirst du mit Menschen zusammenarbeiten, die in unterschiedlichsten Berufen tätig sind, was den Alltag richtig spannend macht. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Du profitierst von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
+      "descriptionByLocale": {
+        "it": "Settembre 2027\n\n## 8157 Dielsdorf 100% Temporaneo\nOgni anno molte persone prendono il tuffo nella vita lavorativa come cuochi, dipendenti della cucina EBA, professionisti della salute (FaGe), assistenti: Salute e Affari Sociali (AGS), professionisti dell'industria alberghiera EFZ e EBA, così come commercianti. O completare un'infermiera di studio HF.\nIl Dielsdorf Health Center è un moderno centro di competenza geriatrica con circa 500 dipendenti da 35 nazioni. La nostra offerta va dalla consulenza per le persone anziane e i loro parenti alla cura e alla cura a lungo termine generale e specializzata a casa. Con più di 200 posti letto, la gamma di cure a lungo termine generale presso il sito Dielsdorf è completata da percorsi di trattamento specializzati per la cura acuta e transitoria riabilitativa, cure palliative, geriatria psichiatrica e l'attenzione alla demenza.\n\n## I tuoi compiti\n• Cura e cura dei nostri pazienti e residenti\n• Garantire il processo di cura\n• Preparazione, adattamento e valutazione della documentazione di cura\n• Raccolta corretta dei dati sulle prestazioni\n• Stage integrato di 6 mesi presso il Dipartimento di Acute e Transitional Care\n• Cooperazione con parenti, medici, ospedali e altri specialisti\n• Durata della formazione: 3 anni (studi HF brevi di 2 anni possibili a titolo di apprendistato come EFZ sanitario) o 3 a 4 anni di formazione a tempo parziale\n• Formazione di trasferimento di apprendimento personale (LTT), compreso scambio regolare con gli studenti HF delle società cooperative\n\n## Il tuo profilo\nApprendistato completo come specialista Salute EFZ, Matura o equivalente\nBuona conoscenza del tedesco nelle parole e nella scrittura (almeno livello C1)\nEmpatia e un alto livello di competenza sociale nel trattare con pazienti, residenti e i loro parenti\nComprensione pratica, un forte senso di responsabilità e un metodo di lavoro indipendente\nRelazioni attive e situazioni e competenze di comunicazione\nResiliente, socievole e spiritosa personalità con buone capacità di osservazione\nGioia al lavoro per e con le persone\nVolontà di sviluppare competenze e dare un contributo importante al successo del nostro centro sanitario\nSessione di informazione partecipata sullo studio Cura HF in una scuola tecnica superiore ZAG o Careum e/o registrazione\n\n## La nostra offerta\nCon noi lavorerai con persone che lavorano in una vasta gamma di professioni, che rende la vita quotidiana davvero emozionante. Siamo in una situazione rurale con buoni collegamenti di trasporto pubblico. Lei beneficia delle nostre condizioni di lavoro attraenti, anche con la mente. 5 settimane vacanze, buoni benefici sociali, sconti Reka controlli, prezzi economici nel nostro ristorante e parcheggi gratuiti.",
+        "en": "September 2027\n\n## 8157 Dielsdorf 100% Temporary\nEvery year many people take the plunge into working life as cooks, kitchen employees EBA, health professionals (FaGe), assistants: Health and Social Affairs (AGS), hotel industry professionals EFZ and EBA, as well as merchants. Or complete a study nurse HF.\nThe Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. Our offer ranges from counselling for older people and their relatives to general and specialized long-term care and care at home. With more than 200 beds, the inpatient range of general long-term care at the Dielsdorf site is complemented by specialized treatment pathways for rehabilitative acute and transitional care, palliative care, psychiatric geriatrics and the focus on dementia.\n\n## Your tasks\n• Care and care for our patients and residents\n• Ensuring the care process\n• Preparation, adaptation and evaluation of care documentation\n• Correct collection of performance data\n• Integrated 6-month internship at the Department of Acute and Transitional Care\n• Cooperation with relatives, doctors, hospitals and other specialists\n• Duration of training: 3 years (shortened HF studies of 2 years possible at apprenticeship qualification as a health EFZ) or 3 to 4 years in part-time training\n• Own learning transfer training (LTT), including regular exchange with the HF students from the cooperative companies\n\n## Your profile\nCompleted apprenticeship as a specialist Health EFZ, Matura or equivalent\nGood knowledge of German in words and writing (at least level C1)\nEmpathy and a high level of social competence in dealing with patients, residents and their relatives\nPractical understanding, a strong sense of responsibility and an independent working method\nActive and situational relationship and communication skills\nResilient, sociable and humorous personality with good observation skills\nJoy at work for and with people\nWillingness to develop expertise and make an important contribution to the success of our health center\nAttended information session on the study Care HF at a higher technical school ZAG or Careum and/or registration\n\n## Our offer\nWith us you will work with people who work in a wide variety of professions, which makes everyday life really exciting. We are in a rural situation with good public transport links. You benefit from our attractive employment conditions, including with mind. 5 weeks holidays, good social benefits, discounted Reka checks, cheap prices in our restaurant and free parking spaces.",
+        "de": "September 2027\n\n## 8157 Dielsdorf 100% Befristet\nJedes Jahr wagen bei uns viele Leute den Sprung ins Berufsleben als Köche und Köchinnen, Küchenangestellte EBA, Fachpersonen Gesundheit (FaGe), Assistent:innen Gesundheit und Soziales (AGS), Fachpersonen Hotellerie-Hauswirtschaft EFZ und EBA, sowie Kaufleute. Oder absolvieren ein Studium Pflegefachperson HF.\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Mit über 200 Betten wird das stationäre Angebot der allgemeinen Langzeitpflege am Standort Dielsdorf durch spezialisierte Behandlungspfade für rehabilitative Akut- und Übergangspflege, Palliative Care, psychiatrische Geriatrie und den Schwerpunkt Demenz ergänzt.\n\n## Deine Aufgaben\n• Pflege und Betreuung unserer Patienten, Patientinnen und Bewohnenden\n• Sicherstellung des Pflegeprozesses\n• Erstellung, Anpassung und Auswertung der Pflegedokumentation\n• Korrekte Erfassung der Leistungsdaten\n• Integriertes 6 monatiges Fremdpraktikum auf der Abteilung für Akut-und Übergangspflege\n• Zusammenarbeit mit Angehörigen, Ärztinnen und Ärzten, Spitälern und anderen Fachstellen\n• Ausbildungsdauer: 3 Jahre (verkürztes HF-Studium von 2 Jahren möglich bei Lehrabschluss als Fachperson Gesundheit EFZ) oder 3 bis 4 Jahre im berufsbegleitenden Bildungsgang\n• Eigenes Lern-Transfer-Training (LTT), inkl. regelmässigem Austausch mit den HF-Studierenden aus den Kooperationsbetrieben\n\n## Dein Profil\nAbgeschlossene Lehre als Fachperson Gesundheit EFZ, Matura oder äquivalent\nGute Deutschkenntnisse in Wort und Schrift (mindestens Niveau C1)\nEinfühlungsvermögen sowie eine hohe Sozialkompetenz im Umgang mit Patienten, Patientinnen und Bewohnenden sowie deren Angehörigen\nPraktisches Verständnis, ein ausgeprägtes Verantwortungsbewusstsein und eine selbstständige Arbeitsweise\nAktive und situationsgerechte Beziehungs- und Kommunikationsfähigkeit\nBelastbare, kontaktfreudige und humorvolle Persönlichkeit mit guter Beobachtungsgabe\nFreude an der Arbeit für und mit Menschen\nBereitschaft, das Fachwissen weiterzuentwickeln und einen wichtigen Beitrag zum Erfolg unseres Gesundheitszentrums zu leisten\nBesuchte Informationsveranstaltung zum Studium Pflege HF an einer höheren Fachschule ZAG oder Careum und/oder erfolgte Anmeldung\n\n## Unser Angebot\nBei uns wirst du mit Menschen zusammenarbeiten, die in unterschiedlichsten Berufen tätig sind, was den Alltag richtig spannend macht. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Du profitierst von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
+        "fr": "Septembre 2027\n\n## 8157 Dielsdorf 100% temporaire\nChaque année, de nombreuses personnes plongent dans la vie active en tant que cuisiniers, employés de cuisine EBA, professionnels de la santé (FaGe), assistants : Santé et affaires sociales (AGS), professionnels de l'hôtellerie EFZ et EBA, ainsi que marchands. Ou compléter une infirmière HF.\nLe Dielsdorf Health Center est un centre de compétences gériatriques moderne avec environ 500 employés de 35 pays. Notre offre va du counseling pour les personnes âgées et leurs proches aux soins généraux et spécialisés de longue durée et aux soins à domicile. Avec plus de 200 lits, la gamme de soins généraux de longue durée en établissement de Dielsdorf est complétée par des traitements spécialisés pour les soins actifs et de transition, les soins palliatifs, la gériatrie psychiatrique et l'accent mis sur la démence.\n\n## Vos tâches\n• Soins et soins pour nos patients et résidents\n• Assurer le processus de soins\n• Préparation, adaptation et évaluation de la documentation relative aux soins\n• Collecte correcte de données sur les performances\n• Stage intégré de 6 mois au Département des soins actifs et de transition\n• Coopération avec des proches, des médecins, des hôpitaux et d'autres spécialistes\n• Durée de la formation: 3 ans (études HF raccourcies de 2 ans possibles à l'apprentissage en tant que FEZ de santé) ou 3 à 4 ans en formation à temps partiel\n• Formation propre au transfert d'apprentissage (LTT), y compris les échanges réguliers avec les étudiants HF des sociétés coopératives\n\n## Votre profil\nAchevé l'apprentissage en tant que spécialiste de la santé EFZ, Matura ou équivalent\nBonne connaissance de l'allemand en mots et en écriture (au moins niveau C1)\nEmpathie et grande compétence sociale dans le traitement des patients, des résidents et de leurs proches\nCompréhension pratique, sens fort des responsabilités et méthode de travail indépendante\nCompétences en relation active et situationnelle et en communication\nPersonnalité résiliente, sociable et humoristique avec de bonnes compétences d'observation\nJoy au travail pour et avec les gens\nVolonté de développer l'expertise et d'apporter une contribution importante au succès de notre centre de santé\nRéunion d'information sur l'étude Care HF dans une école technique supérieure ZAG ou Careum et/ou inscription\n\n## Notre offre\nAvec nous, vous travaillerez avec des gens qui travaillent dans une grande variété de professions, ce qui rend la vie quotidienne vraiment excitante. Nous sommes dans une situation rurale avec de bonnes liaisons de transport public. Vous bénéficiez de nos conditions d'emploi attrayantes, y compris avec l'esprit. 5 semaines de vacances, de bons avantages sociaux, des chèques Reka réduits, des prix bon marché dans notre restaurant et des places de parking gratuites."
+      },
+      "needsRetranslation": false,
+      "location": "Dielsdorf",
+      "canton": "ZH",
+      "url": "https://ohws.prospective.ch/public/v1/jobs/bad6705a-0631-4bee-9720-6b7ed0c622b9",
+      "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T21:37:41.347Z",
+      "addressLocality": "Dielsdorf",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8157",
+      "streetAddress": "Dielsdorf",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/727/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf",
+        "studium-pflegefachfrau-mann-hf-specializzazione-langzeitpflege-gesundheitszentrum-dielsdorf"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf",
+          "studium-pflegefachfrau-mann-hf-specializzazione-langzeitpflege-gesundheitszentrum-dielsdorf"
+        ],
+        "en": [
+          "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf"
+        ],
+        "fr": [
+          "studium-pflegefachfrau-mann-hf-fachrichtung-langzeitpflege-gz-dielsdorf-dielsdorf"
+        ]
+      },
+      "firstSeenAt": "2026-09-03T13:45:23.941Z",
+      "salaryMin": 90500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 90500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T21:37:41.347Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gz-dielsdorf-fb1929492189",
+      "slug": "direzione-di-reparto-con-specializzazione-in-cure-palliative-riabilitazione-cure-acute-e-transitorie-gesundheitszentrum",
+      "slugByLocale": {
+        "it": "direzione-di-reparto-con-specializzazione-in-cure-palliative-riabilitazione-cure-acute-e-transitorie-gesundheitszentrum",
+        "en": "head-of-department-with-focus-on-palliative-rehabilitation-acute-and-transitional-care-gesundheitszentrum-dielsdorf",
+        "de": "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
+        "fr": "chef-de-departement-en-matiere-de-soins-palliatifs-de-readaptation-de-soins-actifs-et-de-soins-de-transition"
+      },
+      "company": "Gesundheitszentrum Dielsdorf",
+      "companyKey": "gz-dielsdorf",
+      "companyDomain": "gz-dielsdorf.ch",
+      "title": "Abteilungsleitung mit Schwerpunkt Palliativ, Rehabilitatlion, Akut- und Übergangspflege",
+      "titleByLocale": {
+        "it": "Direzione di reparto con specializzazione in cure palliative, riabilitazione, cure acute e transitorie",
+        "en": "Head of department with focus on palliative, rehabilitation, acute and transitional care",
+        "de": "Abteilungsleitung mit Schwerpunkt Palliativ, Rehabilitatlion, Akut- und Übergangspflege",
+        "fr": "Chef de département en matière de soins palliatifs, de réadaptation, de soins actifs et de soins de transition"
+      },
+      "description": "Stellenantritt per sofort oder nach Vereinbarung\n8157 Dielsdorf 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Mit über 200 Betten wird das stationäre Angebot der allgemeinen Langzeitpflege am Standort Dielsdorf durch spezialisierte Behandlungspfade für rehabilitative Akut- und Übergangspflege, Palliative Care, psychiatrische Geriatrie und den Schwerpunkt Demenz ergänzt.\nIm Rahmen einer Nachfolgeregelung suchen wir eine empathische und erfahrene Persönlichkeit als Abteilungsleiter:in.\n\n## Ihre Aufgaben\n• Sie übernehmen eine verantwortungsvolle Kaderposition, in der Sie die Führung mehrerer Teams strategisch gestalten und weiterentwickeln\n• Sie gestalten aktiv die Zukunft des Bereichs Rehabilitatlion, Akut- und Übergangspflege mit, indem Sie Ihr fundiertes Fachwissen in innovative Konzepte und praxisnahe Lösungen einbringen\n• Sie verantworten die Weiterentwicklung der Pflege- und Behandlungsprozesse und stellen eine hohe Qualität sowie eine bedarfsgerechte Versorgung sicher.\n• Sie fördern eine individuelle, ressourcenorientierte Pflege und Rehabilitation mit dem Ziel, die Selbstständigkeit und Lebensqualität der Bewohnenden zu erhalten und zu stärken.\n• Sie fördern eine Kultur der Zusammenarbeit, des Wissensaustauschs und der interprofessionellen Vernetzung mit Ärzteschaft, Therapien und weiteren Fachbereichen.\n• Sie vertreten die Bereiche nach innen und aussen, pflegen die Zusammenarbeit mit internen und externen Partnern und verfolgen aktuelle fachliche Entwicklungen.\n\n## Ihr Profil\n• Sie verfügen über eine abgeschlossene Ausbildung als Dipl. Pflegefachperson HF oder eine gleichwertige SRK-Anerkennung\n• Sie bringen eine abgeschlossene Führungsausbildung mit, idealerweise mit betriebswirtschaftlichem Hintergrund\n• Sie beherrschen die deutsche Sprache sicher in Wort und Schrift (mindestens Niveau B2)\n• Sie verfügen über mehrjährige Berufserfahrung als Pflegefachperson HF sowie Führungserfahrung\n• Sie zeichnen sich durch hohe Sozialkompetenz, Verantwortungsbewusstsein, Selbstständigkeit und Flexibilität aus\n• Sie arbeiten vernetzt, denken proaktiv, sind präzise, zuverlässig und gut organisiert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
+      "descriptionByLocale": {
+        "it": "Apertura del lavoro immediatamente o con accordo\n8157 Dielsdorf 100% permanente\n\n## Informazioni su di noi\nIl Dielsdorf Health Center è un moderno centro di competenza geriatrica con circa 500 dipendenti da 35 nazioni. La nostra offerta va dalla consulenza per le persone anziane e i loro parenti alla cura e alla cura a lungo termine generale e specializzata a casa. Con più di 200 posti letto, la gamma di cure a lungo termine generale presso il sito Dielsdorf è completata da percorsi di trattamento specializzati per la cura acuta e transitoria riabilitativa, la cura palliativa, la geriatria psichiatrica e l'attenzione alla demenza.\nCome parte di un accordo di successione, stiamo cercando una personalità empatica e esperta come capo reparto:in.\n\n## I loro compiti\n• Si assumerà una posizione di gestione responsabile in cui si forma strategicamente e sviluppare la leadership di più team\n• Formate attivamente il futuro della riabilitazione, della cura acuta e della cura di transizione, contribuendo alla vostra profonda competenza a concetti innovativi e soluzioni pratiche\n• Essi sono responsabili per l'ulteriore sviluppo dei processi di cura e trattamento e garantire alta qualità e cura basata sulle esigenze.\n• Promuovano la cura individuale, orientata alle risorse e la riabilitazione con l'obiettivo di mantenere e rafforzare l'indipendenza e la qualità della vita dei residenti.\n• Promuovano una cultura di cooperazione, scambio di conoscenze e networking interprofessionale con la professione medica, terapie e altre discipline.\n• Esse rappresentano le aree interne ed esterne, mantengono la cooperazione con i partner interni ed esterni e seguono gli sviluppi tecnici attuali.\n\n## Il tuo profilo\n• Hai completato l'allenamento come Dipl. Infermiera HF o riconoscimento equivalente SRC\n• Hai completato la formazione manageriale, idealmente con un background aziendale\n• Si padroneggia la lingua tedesca in modo sicuro nella parola e nella scrittura (almeno il livello B2)\n• Hai diversi anni di esperienza professionale come infermiera HF e esperienza di leadership\n• Sono caratterizzate da elevata competenza sociale, senso di responsabilità, indipendenza e flessibilità\n• Lavorano in rete, pensano proattivamente, sono precisi, affidabili e ben organizzati\n\n## La nostra offerta\nVi offriamo un lavoro responsabile e interessante in un ambiente vario, orientato al futuro e interprofessionale. Siamo in una situazione rurale con buoni collegamenti di trasporto pubblico. Lei beneficia delle nostre condizioni di lavoro attraenti, compreso con min. 5 settimane vacanze, buoni benefici sociali, sconti Reka controlli, opportunità di formazione individuale, prezzi a buon mercato nel nostro ristorante e parcheggi gratuiti.",
+        "en": "Job opening immediately or by agreement\n8157 Dielsdorf 100% Permanent\n\n## About us\nThe Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. Our offer ranges from counselling for older people and their relatives to general and specialized long-term care and care at home. With more than 200 beds, the inpatient range of general long-term care at the Dielsdorf site is complemented by specialized treatment pathways for rehabilitative acute and transitional care, palliative care, psychiatric geriatrics and the focus on dementia.\nAs part of a succession arrangement, we are looking for an empathetic and experienced personality as department head:in.\n\n## Their tasks\n• You will assume a responsible management position in which you strategically shape and develop the leadership of multiple teams\n• You actively shape the future of rehabilitation, acute care and transitional care by contributing your in-depth expertise to innovative concepts and practical solutions\n• They are responsible for the further development of the care and treatment processes and ensure high quality and needs-based care.\n• They promote individual, resource-oriented care and rehabilitation with the aim of maintaining and strengthening the independence and quality of life of the residents.\n• They promote a culture of cooperation, knowledge exchange and interprofessional networking with the medical profession, therapies and other disciplines.\n• They represent the areas internally and externally, maintain cooperation with internal and external partners and follow current technical developments.\n\n## Your profile\n• You have completed training as a Dipl. Nurse HF or equivalent SRC recognition\n• You have completed management training, ideally with a business background\n• You master the German language safely in word and writing (at least level B2)\n• You have several years of professional experience as a nurse HF as well as leadership experience\n• They are characterized by high social competence, sense of responsibility, independence and flexibility\n• They work networked, think proactively, are precise, reliable and well organized\n\n## Our offer\nWe offer you a responsible and interesting job in a varied, future-oriented and interprofessional environment. We are in a rural situation with good public transport links. You benefit from our attractive employment conditions, including with min. 5 weeks holidays, good social benefits, discounted Reka checks, individual training opportunities, cheap prices in our restaurant and free parking spaces.",
+        "de": "Stellenantritt per sofort oder nach Vereinbarung\n8157 Dielsdorf 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Mit über 200 Betten wird das stationäre Angebot der allgemeinen Langzeitpflege am Standort Dielsdorf durch spezialisierte Behandlungspfade für rehabilitative Akut- und Übergangspflege, Palliative Care, psychiatrische Geriatrie und den Schwerpunkt Demenz ergänzt.\nIm Rahmen einer Nachfolgeregelung suchen wir eine empathische und erfahrene Persönlichkeit als Abteilungsleiter:in.\n\n## Ihre Aufgaben\n• Sie übernehmen eine verantwortungsvolle Kaderposition, in der Sie die Führung mehrerer Teams strategisch gestalten und weiterentwickeln\n• Sie gestalten aktiv die Zukunft des Bereichs Rehabilitatlion, Akut- und Übergangspflege mit, indem Sie Ihr fundiertes Fachwissen in innovative Konzepte und praxisnahe Lösungen einbringen\n• Sie verantworten die Weiterentwicklung der Pflege- und Behandlungsprozesse und stellen eine hohe Qualität sowie eine bedarfsgerechte Versorgung sicher.\n• Sie fördern eine individuelle, ressourcenorientierte Pflege und Rehabilitation mit dem Ziel, die Selbstständigkeit und Lebensqualität der Bewohnenden zu erhalten und zu stärken.\n• Sie fördern eine Kultur der Zusammenarbeit, des Wissensaustauschs und der interprofessionellen Vernetzung mit Ärzteschaft, Therapien und weiteren Fachbereichen.\n• Sie vertreten die Bereiche nach innen und aussen, pflegen die Zusammenarbeit mit internen und externen Partnern und verfolgen aktuelle fachliche Entwicklungen.\n\n## Ihr Profil\n• Sie verfügen über eine abgeschlossene Ausbildung als Dipl. Pflegefachperson HF oder eine gleichwertige SRK-Anerkennung\n• Sie bringen eine abgeschlossene Führungsausbildung mit, idealerweise mit betriebswirtschaftlichem Hintergrund\n• Sie beherrschen die deutsche Sprache sicher in Wort und Schrift (mindestens Niveau B2)\n• Sie verfügen über mehrjährige Berufserfahrung als Pflegefachperson HF sowie Führungserfahrung\n• Sie zeichnen sich durch hohe Sozialkompetenz, Verantwortungsbewusstsein, Selbstständigkeit und Flexibilität aus\n• Sie arbeiten vernetzt, denken proaktiv, sind präzise, zuverlässig und gut organisiert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
+        "fr": "Ouverture d'un emploi immédiatement ou par accord\n8157 Dielsdorf 100% Permanent\n\n## À propos de nous\nLe Dielsdorf Health Center est un centre de compétences gériatriques moderne avec environ 500 employés de 35 pays. Notre offre va du counseling pour les personnes âgées et leurs proches aux soins de longue durée généraux et spécialisés à domicile. Avec plus de 200 lits, la gamme de soins généraux de longue durée en établissement de Dielsdorf est complétée par des traitements spécialisés pour les soins actifs et de transition, les soins palliatifs, la gériatrie psychiatrique et l'accent mis sur la démence.\nDans le cadre d'un arrangement de succession, nous recherchons une personnalité empathique et expérimentée comme chef de département:in.\n\n## Leurs tâches\n• Vous assumerez un poste de gestion responsable dans lequel vous façonnerez et développerez stratégiquement le leadership de plusieurs équipes\n• Vous façonnez activement l'avenir de la réadaptation, des soins actifs et des soins de transition en apportant votre expertise approfondie à des concepts innovants et des solutions pratiques\n• Ils sont responsables du développement des processus de soins et de traitement et assurent des soins de qualité et axés sur les besoins.\n• Ils favorisent les soins individuels, axés sur les ressources et la réadaptation dans le but de maintenir et de renforcer l'indépendance et la qualité de vie des résidents.\n• Ils favorisent une culture de coopération, d'échange de connaissances et de réseautage interprofessionnel avec la profession médicale, les thérapies et d'autres disciplines.\n• Ils représentent les domaines internes et externes, maintiennent la coopération avec les partenaires internes et externes et suivent l'évolution technique actuelle.\n\n## Votre profil\n• Vous avez terminé la formation en tant que Dipl. Infirmière HF ou reconnaissance SRC équivalente\n• Vous avez suivi une formation en gestion, idéalement avec un parcours professionnel\n• Vous maîtrisez la langue allemande en toute sécurité dans la parole et l'écriture (au moins niveau B2)\n• Vous avez plusieurs années d'expérience professionnelle en tant qu'infirmière HF ainsi que l'expérience de leadership\n• Ils se caractérisent par une grande compétence sociale, un sens des responsabilités, une indépendance et une flexibilité élevées.\n• Ils travaillent en réseau, pensent proactif, sont précis, fiables et bien organisés\n\n## Notre offre\nNous vous proposons un travail responsable et intéressant dans un environnement varié, orienté vers l'avenir et interprofessionnel. Nous sommes dans une situation rurale avec de bonnes liaisons de transport public. Vous bénéficiez de nos conditions d'emploi attrayantes, y compris avec min. 5 semaines de vacances, de bons avantages sociaux, des contrôles Reka réduits, des possibilités de formation individuelles, des prix bon marché dans notre restaurant et des places de stationnement gratuites."
+      },
+      "needsRetranslation": false,
+      "location": "Dielsdorf",
+      "canton": "ZH",
+      "url": "https://ohws.prospective.ch/public/v1/jobs/6d5b6130-47f1-4174-9043-24510dd640c5",
+      "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-25T21:37:41.346Z",
+      "addressLocality": "Dielsdorf",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8157",
+      "streetAddress": "Dielsdorf",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/730/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
+        "abteilungsleitung-con-schwerpunkt-palliativ-rehabilitatlion-akut-e-ubergangspflege-gesundheitszentrum-dielsdorf"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
+          "abteilungsleitung-con-schwerpunkt-palliativ-rehabilitatlion-akut-e-ubergangspflege-gesundheitszentrum-dielsdorf"
+        ],
+        "en": [
+          "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz"
+        ],
+        "fr": [
+          "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz"
+        ]
+      },
+      "firstSeenAt": "2026-12-08T21:32:57.742Z",
+      "salaryMin": 122500,
+      "salaryMax": 174000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 122500,
+          "maxValue": 174000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-08T21:37:41.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -634,7 +720,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/79140dfe-1d7c-4d5e-9e36-c7fb669d6cbe",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.043Z",
+      "crawledAt": "2026-12-25T21:37:41.346Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -683,7 +769,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:04:50.043Z",
+      "validThrough": "2027-03-08T21:37:41.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -717,7 +803,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/6cca56b5-434d-444e-9130-42009526878c",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.042Z",
+      "crawledAt": "2026-12-25T21:37:41.345Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -803,48 +889,47 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:04:50.042Z",
+      "validThrough": "2027-03-10T21:37:41.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "gz-dielsdorf-fb1929492189",
-      "slug": "direzione-di-reparto-con-specializzazione-in-cure-palliative-riabilitazione-cure-acute-e-transitorie-gesundheitszentrum",
+      "id": "gz-dielsdorf-aa72ac425451",
+      "slug": "infermiere-a-diplomato-a-hf-gesundheitszentrum-dielsdorf-regensdorf",
       "slugByLocale": {
-        "it": "direzione-di-reparto-con-specializzazione-in-cure-palliative-riabilitazione-cure-acute-e-transitorie-gesundheitszentrum",
-        "en": "head-of-department-with-focus-on-palliative-rehabilitation-acute-and-transitional-care-gesundheitszentrum-dielsdorf",
-        "de": "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
-        "fr": "chef-de-departement-en-matiere-de-soins-palliatifs-de-readaptation-de-soins-actifs-et-de-soins-de-transition"
+        "it": "infermiere-a-diplomato-a-hf-gesundheitszentrum-dielsdorf-regensdorf",
+        "en": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
+        "de": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
+        "fr": "infirmier-diplome-es-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "gz-dielsdorf",
       "companyDomain": "gz-dielsdorf.ch",
-      "title": "Abteilungsleitung mit Schwerpunkt Palliativ, Rehabilitatlion, Akut- und Übergangspflege",
+      "title": "Dipl. Pflegefachperson HF",
       "titleByLocale": {
-        "it": "Direzione di reparto con specializzazione in cure palliative, riabilitazione, cure acute e transitorie",
-        "en": "Head of department with focus on palliative, rehabilitation, acute and transitional care",
-        "de": "Abteilungsleitung mit Schwerpunkt Palliativ, Rehabilitatlion, Akut- und Übergangspflege",
-        "fr": "Chef de département en matière de soins palliatifs, de réadaptation, de soins actifs et de soins de transition"
+        "it": "Infermiere/a diplomato/a HF",
+        "en": "Qualified nurse HF",
+        "de": "Dipl. Pflegefachperson HF",
+        "fr": "Infirmier diplômé ES"
       },
-      "description": "Stellenantritt per sofort oder nach Vereinbarung\n8157 Dielsdorf 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Mit über 200 Betten wird das stationäre Angebot der allgemeinen Langzeitpflege am Standort Dielsdorf durch spezialisierte Behandlungspfade für rehabilitative Akut- und Übergangspflege, Palliative Care, psychiatrische Geriatrie und den Schwerpunkt Demenz ergänzt.\nIm Rahmen einer Nachfolgeregelung suchen wir eine empathische und erfahrene Persönlichkeit als Abteilungsleiter:in.\n\n## Ihre Aufgaben\n• Sie übernehmen eine verantwortungsvolle Kaderposition, in der Sie die Führung mehrerer Teams strategisch gestalten und weiterentwickeln\n• Sie gestalten aktiv die Zukunft des Bereichs Rehabilitatlion, Akut- und Übergangspflege mit, indem Sie Ihr fundiertes Fachwissen in innovative Konzepte und praxisnahe Lösungen einbringen\n• Sie verantworten die Weiterentwicklung der Pflege- und Behandlungsprozesse und stellen eine hohe Qualität sowie eine bedarfsgerechte Versorgung sicher.\n• Sie fördern eine individuelle, ressourcenorientierte Pflege und Rehabilitation mit dem Ziel, die Selbstständigkeit und Lebensqualität der Bewohnenden zu erhalten und zu stärken.\n• Sie fördern eine Kultur der Zusammenarbeit, des Wissensaustauschs und der interprofessionellen Vernetzung mit Ärzteschaft, Therapien und weiteren Fachbereichen.\n• Sie vertreten die Bereiche nach innen und aussen, pflegen die Zusammenarbeit mit internen und externen Partnern und verfolgen aktuelle fachliche Entwicklungen.\n\n## Ihr Profil\n• Sie verfügen über eine abgeschlossene Ausbildung als Dipl. Pflegefachperson HF oder eine gleichwertige SRK-Anerkennung\n• Sie bringen eine abgeschlossene Führungsausbildung mit, idealerweise mit betriebswirtschaftlichem Hintergrund\n• Sie beherrschen die deutsche Sprache sicher in Wort und Schrift (mindestens Niveau B2)\n• Sie verfügen über mehrjährige Berufserfahrung als Pflegefachperson HF sowie Führungserfahrung\n• Sie zeichnen sich durch hohe Sozialkompetenz, Verantwortungsbewusstsein, Selbstständigkeit und Flexibilität aus\n• Sie arbeiten vernetzt, denken proaktiv, sind präzise, zuverlässig und gut organisiert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
+      "description": "per sofort oder nach Vereinbarung\n8105 Regensdorf 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Ihre Aufgaben\n• Selbständige Ausführung der Grund- und Behandlungspflege von Bewohnenden im Bezugspersonen- System\n• Planung und Umsetzung des Pflegeprozesses gemeinsam mit dem Team\n• Zusammenarbeit im multiprofessionellen Team\n• Übernahme der Tagesverantwortung\n• Verantwortlichkeit für die Erfassung pflegerischer Massnahmen und Einstufungen RAI LTCF\n• Sicherstellung der Einhaltung innerbetrieblicher Weisungen (Pflegerichtlinien, Weisungen)\n• Begleitung der Mitarbeiter:innen im fachlichen und zwischenmenschlichen Bereich\n\n## Ihr Profil\n• Sie haben eine abgeschlossene Ausbildung als Pflegefachperson HF oder eine schweizerische Anerkennung SRK\n• Sie arbeiten gerne im Früh- Spät- und Nachtdienst\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Vernetztes Denken\n• Sie verfügen über ausgeprägte Sozialkompetenzen und schätzen die interdisziplinäre Zusammenarbeit\n• Hohes Verantwortungsbewusstsein, Selbständigkeit und Flexibilität zeichnet Sie aus\n• Umgang mit modernen Hilfsmitteln gehört für Sie zum Alltag (PC, Tablet, Smartphone)\n• Kenntnisse in RAI LTCF wünschenswert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
       "descriptionByLocale": {
-        "it": "Apertura del lavoro immediatamente o con accordo\n8157 Dielsdorf 100% permanente\n\n## Informazioni su di noi\nIl Dielsdorf Health Center è un moderno centro di competenza geriatrica con circa 500 dipendenti da 35 nazioni. La nostra offerta va dalla consulenza per le persone anziane e i loro parenti alla cura e alla cura a lungo termine generale e specializzata a casa. Con più di 200 posti letto, la gamma di cure a lungo termine generale presso il sito Dielsdorf è completata da percorsi di trattamento specializzati per la cura acuta e transitoria riabilitativa, la cura palliativa, la geriatria psichiatrica e l'attenzione alla demenza.\nCome parte di un accordo di successione, stiamo cercando una personalità empatica e esperta come capo reparto:in.\n\n## I loro compiti\n• Si assumerà una posizione di gestione responsabile in cui si forma strategicamente e sviluppare la leadership di più team\n• Formate attivamente il futuro della riabilitazione, della cura acuta e della cura di transizione, contribuendo alla vostra profonda competenza a concetti innovativi e soluzioni pratiche\n• Essi sono responsabili per l'ulteriore sviluppo dei processi di cura e trattamento e garantire alta qualità e cura basata sulle esigenze.\n• Promuovano la cura individuale, orientata alle risorse e la riabilitazione con l'obiettivo di mantenere e rafforzare l'indipendenza e la qualità della vita dei residenti.\n• Promuovano una cultura di cooperazione, scambio di conoscenze e networking interprofessionale con la professione medica, terapie e altre discipline.\n• Esse rappresentano le aree interne ed esterne, mantengono la cooperazione con i partner interni ed esterni e seguono gli sviluppi tecnici attuali.\n\n## Il tuo profilo\n• Hai completato l'allenamento come Dipl. Infermiera HF o riconoscimento equivalente SRC\n• Hai completato la formazione manageriale, idealmente con un background aziendale\n• Si padroneggia la lingua tedesca in modo sicuro nella parola e nella scrittura (almeno il livello B2)\n• Hai diversi anni di esperienza professionale come infermiera HF e esperienza di leadership\n• Sono caratterizzate da elevata competenza sociale, senso di responsabilità, indipendenza e flessibilità\n• Lavorano in rete, pensano proattivamente, sono precisi, affidabili e ben organizzati\n\n## La nostra offerta\nVi offriamo un lavoro responsabile e interessante in un ambiente vario, orientato al futuro e interprofessionale. Siamo in una situazione rurale con buoni collegamenti di trasporto pubblico. Lei beneficia delle nostre condizioni di lavoro attraenti, compreso con min. 5 settimane vacanze, buoni benefici sociali, sconti Reka controlli, opportunità di formazione individuale, prezzi a buon mercato nel nostro ristorante e parcheggi gratuiti.",
-        "en": "Job opening immediately or by agreement\n8157 Dielsdorf 100% Permanent\n\n## About us\nThe Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. Our offer ranges from counselling for older people and their relatives to general and specialized long-term care and care at home. With more than 200 beds, the inpatient range of general long-term care at the Dielsdorf site is complemented by specialized treatment pathways for rehabilitative acute and transitional care, palliative care, psychiatric geriatrics and the focus on dementia.\nAs part of a succession arrangement, we are looking for an empathetic and experienced personality as department head:in.\n\n## Their tasks\n• You will assume a responsible management position in which you strategically shape and develop the leadership of multiple teams\n• You actively shape the future of rehabilitation, acute care and transitional care by contributing your in-depth expertise to innovative concepts and practical solutions\n• They are responsible for the further development of the care and treatment processes and ensure high quality and needs-based care.\n• They promote individual, resource-oriented care and rehabilitation with the aim of maintaining and strengthening the independence and quality of life of the residents.\n• They promote a culture of cooperation, knowledge exchange and interprofessional networking with the medical profession, therapies and other disciplines.\n• They represent the areas internally and externally, maintain cooperation with internal and external partners and follow current technical developments.\n\n## Your profile\n• You have completed training as a Dipl. Nurse HF or equivalent SRC recognition\n• You have completed management training, ideally with a business background\n• You master the German language safely in word and writing (at least level B2)\n• You have several years of professional experience as a nurse HF as well as leadership experience\n• They are characterized by high social competence, sense of responsibility, independence and flexibility\n• They work networked, think proactively, are precise, reliable and well organized\n\n## Our offer\nWe offer you a responsible and interesting job in a varied, future-oriented and interprofessional environment. We are in a rural situation with good public transport links. You benefit from our attractive employment conditions, including with min. 5 weeks holidays, good social benefits, discounted Reka checks, individual training opportunities, cheap prices in our restaurant and free parking spaces.",
-        "de": "Stellenantritt per sofort oder nach Vereinbarung\n8157 Dielsdorf 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Mit über 200 Betten wird das stationäre Angebot der allgemeinen Langzeitpflege am Standort Dielsdorf durch spezialisierte Behandlungspfade für rehabilitative Akut- und Übergangspflege, Palliative Care, psychiatrische Geriatrie und den Schwerpunkt Demenz ergänzt.\nIm Rahmen einer Nachfolgeregelung suchen wir eine empathische und erfahrene Persönlichkeit als Abteilungsleiter:in.\n\n## Ihre Aufgaben\n• Sie übernehmen eine verantwortungsvolle Kaderposition, in der Sie die Führung mehrerer Teams strategisch gestalten und weiterentwickeln\n• Sie gestalten aktiv die Zukunft des Bereichs Rehabilitatlion, Akut- und Übergangspflege mit, indem Sie Ihr fundiertes Fachwissen in innovative Konzepte und praxisnahe Lösungen einbringen\n• Sie verantworten die Weiterentwicklung der Pflege- und Behandlungsprozesse und stellen eine hohe Qualität sowie eine bedarfsgerechte Versorgung sicher.\n• Sie fördern eine individuelle, ressourcenorientierte Pflege und Rehabilitation mit dem Ziel, die Selbstständigkeit und Lebensqualität der Bewohnenden zu erhalten und zu stärken.\n• Sie fördern eine Kultur der Zusammenarbeit, des Wissensaustauschs und der interprofessionellen Vernetzung mit Ärzteschaft, Therapien und weiteren Fachbereichen.\n• Sie vertreten die Bereiche nach innen und aussen, pflegen die Zusammenarbeit mit internen und externen Partnern und verfolgen aktuelle fachliche Entwicklungen.\n\n## Ihr Profil\n• Sie verfügen über eine abgeschlossene Ausbildung als Dipl. Pflegefachperson HF oder eine gleichwertige SRK-Anerkennung\n• Sie bringen eine abgeschlossene Führungsausbildung mit, idealerweise mit betriebswirtschaftlichem Hintergrund\n• Sie beherrschen die deutsche Sprache sicher in Wort und Schrift (mindestens Niveau B2)\n• Sie verfügen über mehrjährige Berufserfahrung als Pflegefachperson HF sowie Führungserfahrung\n• Sie zeichnen sich durch hohe Sozialkompetenz, Verantwortungsbewusstsein, Selbstständigkeit und Flexibilität aus\n• Sie arbeiten vernetzt, denken proaktiv, sind präzise, zuverlässig und gut organisiert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
-        "fr": "Ouverture d'un emploi immédiatement ou par accord\n8157 Dielsdorf 100% Permanent\n\n## À propos de nous\nLe Dielsdorf Health Center est un centre de compétences gériatriques moderne avec environ 500 employés de 35 pays. Notre offre va du counseling pour les personnes âgées et leurs proches aux soins de longue durée généraux et spécialisés à domicile. Avec plus de 200 lits, la gamme de soins généraux de longue durée en établissement de Dielsdorf est complétée par des traitements spécialisés pour les soins actifs et de transition, les soins palliatifs, la gériatrie psychiatrique et l'accent mis sur la démence.\nDans le cadre d'un arrangement de succession, nous recherchons une personnalité empathique et expérimentée comme chef de département:in.\n\n## Leurs tâches\n• Vous assumerez un poste de gestion responsable dans lequel vous façonnerez et développerez stratégiquement le leadership de plusieurs équipes\n• Vous façonnez activement l'avenir de la réadaptation, des soins actifs et des soins de transition en apportant votre expertise approfondie à des concepts innovants et des solutions pratiques\n• Ils sont responsables du développement des processus de soins et de traitement et assurent des soins de qualité et axés sur les besoins.\n• Ils favorisent les soins individuels, axés sur les ressources et la réadaptation dans le but de maintenir et de renforcer l'indépendance et la qualité de vie des résidents.\n• Ils favorisent une culture de coopération, d'échange de connaissances et de réseautage interprofessionnel avec la profession médicale, les thérapies et d'autres disciplines.\n• Ils représentent les domaines internes et externes, maintiennent la coopération avec les partenaires internes et externes et suivent l'évolution technique actuelle.\n\n## Votre profil\n• Vous avez terminé la formation en tant que Dipl. Infirmière HF ou reconnaissance SRC équivalente\n• Vous avez suivi une formation en gestion, idéalement avec un parcours professionnel\n• Vous maîtrisez la langue allemande en toute sécurité dans la parole et l'écriture (au moins niveau B2)\n• Vous avez plusieurs années d'expérience professionnelle en tant qu'infirmière HF ainsi que l'expérience de leadership\n• Ils se caractérisent par une grande compétence sociale, un sens des responsabilités, une indépendance et une flexibilité élevées.\n• Ils travaillent en réseau, pensent proactif, sont précis, fiables et bien organisés\n\n## Notre offre\nNous vous proposons un travail responsable et intéressant dans un environnement varié, orienté vers l'avenir et interprofessionnel. Nous sommes dans une situation rurale avec de bonnes liaisons de transport public. Vous bénéficiez de nos conditions d'emploi attrayantes, y compris avec min. 5 semaines de vacances, de bons avantages sociaux, des contrôles Reka réduits, des possibilités de formation individuelles, des prix bon marché dans notre restaurant et des places de stationnement gratuites."
+        "it": "immediatamente o con accordo\n8105 Regensdorf 80% - 100% permanente\n\n## Informazioni su di noi\nIl Dielsdorf Health Center è un moderno centro di competenza geriatrica con circa 500 dipendenti da 35 nazioni. La nostra offerta va dalla consulenza per le persone anziane e i loro parenti alla cura e alla cura a lungo termine generale e specializzata a casa. Nella posizione di Regensdorf, offriamo 54 residenti un ambiente familiare con cura professionale.\n\n## I loro compiti\n• Esecuzione indipendente della cura primaria e del trattamento dei residenti nel sistema delle persone di riferimento\n• Pianificazione e implementazione del processo di cura insieme al team\n• Cooperazione in un team multiprofessionale\n• Assumere responsabilità quotidiana\n• Responsabilità per la registrazione delle misure di allattamento e delle classificazioni RAI LTCF\n• Garantire il rispetto delle istruzioni interne (struzioni di mantenimento, istruzioni)\n• Accompagnamento dei dipendenti: donne nell'area professionale e interpersonale\n\n## Il tuo profilo\n• Hai completato la formazione come infermiera HF o un riconoscimento svizzero SRK\n• Ti piace lavorare in servizio di prima, tarda e notte\n• Buona conoscenza del tedesco nelle parole e nella scrittura (almeno livello B2)\n• Pensiero in rete\n• Hanno forti competenze sociali e apprezzano la cooperazione interdisciplinare\n• L'alto senso di responsabilità, indipendenza e flessibilità vi contraddistingue\n• La gestione di strumenti moderni fa parte della vostra vita quotidiana (PC, tablet, smartphone)\n• Conoscenza di RAI LTCF desiderabile\n\n## La nostra offerta\nVi offriamo un lavoro responsabile e interessante in un ambiente vario, orientato al futuro e interprofessionale. Siamo in una situazione rurale con buoni collegamenti con i trasporti pubblici. Lei beneficia delle nostre condizioni di lavoro attraenti, compreso con min. 5 settimane vacanze, buoni benefici sociali, sconti Reka controlli, opportunità di formazione individuale, prezzi a buon mercato nel nostro ristorante e parcheggi gratuiti.",
+        "en": "immediately or by agreement\n8105 Regensdorf 80% - 100% Permanent\n\n## About us\nThe Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. Our offer ranges from counselling for older people and their relatives to general and specialized long-term care and care at home. At the Regensdorf location, we offer 54 residents a family environment with professional care.\n\n## Their tasks\n• Independent implementation of primary care and treatment of residents in the reference person system\n• Planning and implementation of the care process together with the team\n• Cooperation in a multi-professional team\n• Assuming daily responsibility\n• Responsibility for recording nursing measures and classifications RAI LTCF\n• Ensuring compliance with in-house instructions (maintenance guidelines, instructions)\n• Accompaniment of employees: women in the professional and interpersonal area\n\n## Your profile\n• You have completed training as a nurse HF or a Swiss recognition SRK\n• You like working in early, late and night service\n• Good knowledge of German in words and writing (at least level B2)\n• Networked thinking\n• They have strong social skills and appreciate interdisciplinary cooperation\n• High sense of responsibility, independence and flexibility distinguishes you\n• Handling modern tools is part of your everyday life (PC, tablet, smartphone)\n• Knowledge of RAI LTCF desirable\n\n## Our offer\nWe offer you a responsible and interesting job in a varied, future-oriented and interprofessional environment. We are in a rural situation with good public transport links. You benefit from our attractive employment conditions, including with min. 5 weeks holidays, good social benefits, discounted Reka checks, individual training opportunities, cheap prices in our restaurant and free parking spaces.",
+        "de": "per sofort oder nach Vereinbarung\n8105 Regensdorf 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Ihre Aufgaben\n• Selbständige Ausführung der Grund- und Behandlungspflege von Bewohnenden im Bezugspersonen- System\n• Planung und Umsetzung des Pflegeprozesses gemeinsam mit dem Team\n• Zusammenarbeit im multiprofessionellen Team\n• Übernahme der Tagesverantwortung\n• Verantwortlichkeit für die Erfassung pflegerischer Massnahmen und Einstufungen RAI LTCF\n• Sicherstellung der Einhaltung innerbetrieblicher Weisungen (Pflegerichtlinien, Weisungen)\n• Begleitung der Mitarbeiter:innen im fachlichen und zwischenmenschlichen Bereich\n\n## Ihr Profil\n• Sie haben eine abgeschlossene Ausbildung als Pflegefachperson HF oder eine schweizerische Anerkennung SRK\n• Sie arbeiten gerne im Früh- Spät- und Nachtdienst\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Vernetztes Denken\n• Sie verfügen über ausgeprägte Sozialkompetenzen und schätzen die interdisziplinäre Zusammenarbeit\n• Hohes Verantwortungsbewusstsein, Selbständigkeit und Flexibilität zeichnet Sie aus\n• Umgang mit modernen Hilfsmitteln gehört für Sie zum Alltag (PC, Tablet, Smartphone)\n• Kenntnisse in RAI LTCF wünschenswert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
+        "fr": "immédiatement ou par accord\n8105 Regensdorf 80% - 100% Permanent\n\n## À propos de nous\nLe Dielsdorf Health Center est un centre de compétences gériatriques moderne avec environ 500 employés de 35 pays. Notre offre va du counseling pour les personnes âgées et leurs proches aux soins de longue durée généraux et spécialisés à domicile. Chez Regensdorf, nous offrons à 54 résidents un environnement familial avec des soins professionnels.\n\n## Leurs tâches\n• Mise en œuvre indépendante des soins primaires et du traitement des résidents dans le système des personnes de référence\n• Planification et mise en oeuvre du processus de soins avec l'équipe\n• Coopération dans une équipe multiprofessionnelle\n• Responsabilité quotidienne\n• Responsabilité de l'enregistrement des mesures et des classifications de soins infirmiers RAI LTCF\n• Veiller au respect des instructions internes (lignes directrices sur l'entretien, instructions)\n• Accompagnement des employés : les femmes dans le domaine professionnel et interpersonnel\n\n## Votre profil\n• Vous avez suivi une formation d'infirmière HF ou une reconnaissance suisse SRK\n• Tu aimes travailler tôt, tard et nuit\n• Bonne connaissance de l'allemand en mots et en écriture (au moins niveau B2)\n• Réflexion en réseau\n• Ils possèdent de solides compétences sociales et apprécient la coopération interdisciplinaire\n• Un haut sentiment de responsabilité, d'indépendance et de flexibilité vous distingue\n• Manipulation des outils modernes fait partie de votre vie quotidienne (PC, tablette, smartphone)\n• Connaissance de RAI LTCF souhaitable\n\n## Notre offre\nNous vous proposons un travail responsable et intéressant dans un environnement varié, orienté vers l'avenir et interprofessionnel. Nous sommes dans une situation rurale avec de bonnes liaisons de transport public. Vous bénéficiez de nos conditions d'emploi attrayantes, y compris avec min. 5 semaines de vacances, de bons avantages sociaux, des contrôles Reka réduits, des possibilités de formation individuelles, des prix bon marché dans notre restaurant et des places de stationnement gratuites."
       },
-      "needsRetranslation": false,
-      "location": "Dielsdorf",
+      "location": "Regensdorf",
       "canton": "ZH",
-      "url": "https://ohws.prospective.ch/public/v1/jobs/6d5b6130-47f1-4174-9043-24510dd640c5",
+      "url": "https://ohws.prospective.ch/public/v1/jobs/21006cd4-4ddf-44f8-b558-7d174d492faa",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.042Z",
-      "addressLocality": "Dielsdorf",
+      "crawledAt": "2026-12-25T21:37:41.340Z",
+      "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "8157",
-      "streetAddress": "Dielsdorf",
+      "postalCode": "8105",
+      "streetAddress": "Regensdorf",
       "category": "Sanità / Ospedali",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -855,41 +940,36 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/730/Application/CheckLogin/1?lang=ger",
+      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/733/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
-        "abteilungsleitung-con-schwerpunkt-palliativ-rehabilitatlion-akut-e-ubergangspflege-gesundheitszentrum-dielsdorf"
+        "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
-          "abteilungsleitung-con-schwerpunkt-palliativ-rehabilitatlion-akut-e-ubergangspflege-gesundheitszentrum-dielsdorf"
-        ],
-        "en": [
-          "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz"
+          "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
         ],
         "fr": [
-          "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz"
+          "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
         ]
       },
-      "firstSeenAt": "2026-12-08T21:32:57.742Z",
-      "salaryMin": 122500,
-      "salaryMax": 174000,
+      "firstSeenAt": "2026-08-12T10:40:41.319Z",
+      "salaryMin": 90500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 122500,
-          "maxValue": 174000,
+          "minValue": 90500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:04:50.042Z",
+      "validThrough": "2027-01-24T21:37:41.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -924,7 +1004,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/dae71d7c-9b72-4718-a9a6-e734e75b5e95",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.037Z",
+      "crawledAt": "2026-12-25T21:37:41.340Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1000,7 +1080,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:04:50.037Z",
+      "validThrough": "2027-01-24T21:37:41.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1035,7 +1115,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/6c9f9372-3f86-41bd-bbee-995e2dc5c092",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.036Z",
+      "crawledAt": "2026-12-25T21:37:41.339Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1091,87 +1171,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:04:50.036Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gz-dielsdorf-aa72ac425451",
-      "slug": "infermiere-a-diplomato-a-hf-gesundheitszentrum-dielsdorf-regensdorf",
-      "slugByLocale": {
-        "it": "infermiere-a-diplomato-a-hf-gesundheitszentrum-dielsdorf-regensdorf",
-        "en": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
-        "de": "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf",
-        "fr": "infirmier-diplome-es-gesundheitszentrum-dielsdorf-regensdorf"
-      },
-      "company": "Gesundheitszentrum Dielsdorf",
-      "companyKey": "gz-dielsdorf",
-      "companyDomain": "gz-dielsdorf.ch",
-      "title": "Dipl. Pflegefachperson HF",
-      "titleByLocale": {
-        "it": "Infermiere/a diplomato/a HF",
-        "en": "Qualified nurse HF",
-        "de": "Dipl. Pflegefachperson HF",
-        "fr": "Infirmier diplômé ES"
-      },
-      "description": "per sofort oder nach Vereinbarung\n8105 Regensdorf 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Ihre Aufgaben\n• Selbständige Ausführung der Grund- und Behandlungspflege von Bewohnenden im Bezugspersonen- System\n• Planung und Umsetzung des Pflegeprozesses gemeinsam mit dem Team\n• Zusammenarbeit im multiprofessionellen Team\n• Übernahme der Tagesverantwortung\n• Verantwortlichkeit für die Erfassung pflegerischer Massnahmen und Einstufungen RAI LTCF\n• Sicherstellung der Einhaltung innerbetrieblicher Weisungen (Pflegerichtlinien, Weisungen)\n• Begleitung der Mitarbeiter:innen im fachlichen und zwischenmenschlichen Bereich\n\n## Ihr Profil\n• Sie haben eine abgeschlossene Ausbildung als Pflegefachperson HF oder eine schweizerische Anerkennung SRK\n• Sie arbeiten gerne im Früh- Spät- und Nachtdienst\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Vernetztes Denken\n• Sie verfügen über ausgeprägte Sozialkompetenzen und schätzen die interdisziplinäre Zusammenarbeit\n• Hohes Verantwortungsbewusstsein, Selbständigkeit und Flexibilität zeichnet Sie aus\n• Umgang mit modernen Hilfsmitteln gehört für Sie zum Alltag (PC, Tablet, Smartphone)\n• Kenntnisse in RAI LTCF wünschenswert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
-      "descriptionByLocale": {
-        "it": "immediatamente o con accordo\n8105 Regensdorf 80% - 100% permanente\n\n## Informazioni su di noi\nIl Dielsdorf Health Center è un moderno centro di competenza geriatrica con circa 500 dipendenti da 35 nazioni. La nostra offerta va dalla consulenza per le persone anziane e i loro parenti alla cura e alla cura a lungo termine generale e specializzata a casa. Nella posizione di Regensdorf, offriamo 54 residenti un ambiente familiare con cura professionale.\n\n## I loro compiti\n• Esecuzione indipendente della cura primaria e del trattamento dei residenti nel sistema delle persone di riferimento\n• Pianificazione e implementazione del processo di cura insieme al team\n• Cooperazione in un team multiprofessionale\n• Assumere responsabilità quotidiana\n• Responsabilità per la registrazione delle misure di allattamento e delle classificazioni RAI LTCF\n• Garantire il rispetto delle istruzioni interne (struzioni di mantenimento, istruzioni)\n• Accompagnamento dei dipendenti: donne nell'area professionale e interpersonale\n\n## Il tuo profilo\n• Hai completato la formazione come infermiera HF o un riconoscimento svizzero SRK\n• Ti piace lavorare in servizio di prima, tarda e notte\n• Buona conoscenza del tedesco nelle parole e nella scrittura (almeno livello B2)\n• Pensiero in rete\n• Hanno forti competenze sociali e apprezzano la cooperazione interdisciplinare\n• L'alto senso di responsabilità, indipendenza e flessibilità vi contraddistingue\n• La gestione di strumenti moderni fa parte della vostra vita quotidiana (PC, tablet, smartphone)\n• Conoscenza di RAI LTCF desiderabile\n\n## La nostra offerta\nVi offriamo un lavoro responsabile e interessante in un ambiente vario, orientato al futuro e interprofessionale. Siamo in una situazione rurale con buoni collegamenti con i trasporti pubblici. Lei beneficia delle nostre condizioni di lavoro attraenti, compreso con min. 5 settimane vacanze, buoni benefici sociali, sconti Reka controlli, opportunità di formazione individuale, prezzi a buon mercato nel nostro ristorante e parcheggi gratuiti.",
-        "en": "immediately or by agreement\n8105 Regensdorf 80% - 100% Permanent\n\n## About us\nThe Dielsdorf Health Center is a modern geriatric competence center with around 500 employees from 35 nations. Our offer ranges from counselling for older people and their relatives to general and specialized long-term care and care at home. At the Regensdorf location, we offer 54 residents a family environment with professional care.\n\n## Their tasks\n• Independent implementation of primary care and treatment of residents in the reference person system\n• Planning and implementation of the care process together with the team\n• Cooperation in a multi-professional team\n• Assuming daily responsibility\n• Responsibility for recording nursing measures and classifications RAI LTCF\n• Ensuring compliance with in-house instructions (maintenance guidelines, instructions)\n• Accompaniment of employees: women in the professional and interpersonal area\n\n## Your profile\n• You have completed training as a nurse HF or a Swiss recognition SRK\n• You like working in early, late and night service\n• Good knowledge of German in words and writing (at least level B2)\n• Networked thinking\n• They have strong social skills and appreciate interdisciplinary cooperation\n• High sense of responsibility, independence and flexibility distinguishes you\n• Handling modern tools is part of your everyday life (PC, tablet, smartphone)\n• Knowledge of RAI LTCF desirable\n\n## Our offer\nWe offer you a responsible and interesting job in a varied, future-oriented and interprofessional environment. We are in a rural situation with good public transport links. You benefit from our attractive employment conditions, including with min. 5 weeks holidays, good social benefits, discounted Reka checks, individual training opportunities, cheap prices in our restaurant and free parking spaces.",
-        "de": "per sofort oder nach Vereinbarung\n8105 Regensdorf 80% - 100% Unbefristet\n\n## Über uns\nDas Gesundheitszentrum Dielsdorf ist ein modernes geriatrisches Kompetenzzentrum mit rund 500 Mitarbeitenden aus 35 Nationen. Unser Angebot reicht vom Beratungsangebot für ältere Menschen und ihre Angehörigen über die allgemeine und spezialisierte Langzeitpflege bis hin zur Pflege und Betreuung zu Hause. Am Standort Regensdorf bieten wir 54 Bewohnenden ein familiäres Umfeld mit professioneller Pflegebetreuung an.\n\n## Ihre Aufgaben\n• Selbständige Ausführung der Grund- und Behandlungspflege von Bewohnenden im Bezugspersonen- System\n• Planung und Umsetzung des Pflegeprozesses gemeinsam mit dem Team\n• Zusammenarbeit im multiprofessionellen Team\n• Übernahme der Tagesverantwortung\n• Verantwortlichkeit für die Erfassung pflegerischer Massnahmen und Einstufungen RAI LTCF\n• Sicherstellung der Einhaltung innerbetrieblicher Weisungen (Pflegerichtlinien, Weisungen)\n• Begleitung der Mitarbeiter:innen im fachlichen und zwischenmenschlichen Bereich\n\n## Ihr Profil\n• Sie haben eine abgeschlossene Ausbildung als Pflegefachperson HF oder eine schweizerische Anerkennung SRK\n• Sie arbeiten gerne im Früh- Spät- und Nachtdienst\n• Gute Deutschkenntnisse in Wort und Schrift (mindestens Level B2)\n• Vernetztes Denken\n• Sie verfügen über ausgeprägte Sozialkompetenzen und schätzen die interdisziplinäre Zusammenarbeit\n• Hohes Verantwortungsbewusstsein, Selbständigkeit und Flexibilität zeichnet Sie aus\n• Umgang mit modernen Hilfsmitteln gehört für Sie zum Alltag (PC, Tablet, Smartphone)\n• Kenntnisse in RAI LTCF wünschenswert\n\n## Unser Angebot\nWir bieten Ihnen eine verantwortungsvolle und interessante Tätigkeit in einem abwechslungsreichen, zukunftsorientierten und interprofessionellen Umfeld. Wir befinden uns in ländlicher Lage mit guten öffentlichen Verkehrsanbindungen. Sie profitieren von unseren attraktiven Anstellungsbedingungen u.a. mit mind. 5 Wochen Ferien, guten Sozialleistungen, vergünstigten Reka-Checks, individuellen Weiterbildungsmöglichkeiten, günstigen Preisen in unserem Restaurant und Gratisparkplätzen.",
-        "fr": "immédiatement ou par accord\n8105 Regensdorf 80% - 100% Permanent\n\n## À propos de nous\nLe Dielsdorf Health Center est un centre de compétences gériatriques moderne avec environ 500 employés de 35 pays. Notre offre va du counseling pour les personnes âgées et leurs proches aux soins de longue durée généraux et spécialisés à domicile. Chez Regensdorf, nous offrons à 54 résidents un environnement familial avec des soins professionnels.\n\n## Leurs tâches\n• Mise en œuvre indépendante des soins primaires et du traitement des résidents dans le système des personnes de référence\n• Planification et mise en oeuvre du processus de soins avec l'équipe\n• Coopération dans une équipe multiprofessionnelle\n• Responsabilité quotidienne\n• Responsabilité de l'enregistrement des mesures et des classifications de soins infirmiers RAI LTCF\n• Veiller au respect des instructions internes (lignes directrices sur l'entretien, instructions)\n• Accompagnement des employés : les femmes dans le domaine professionnel et interpersonnel\n\n## Votre profil\n• Vous avez suivi une formation d'infirmière HF ou une reconnaissance suisse SRK\n• Tu aimes travailler tôt, tard et nuit\n• Bonne connaissance de l'allemand en mots et en écriture (au moins niveau B2)\n• Réflexion en réseau\n• Ils possèdent de solides compétences sociales et apprécient la coopération interdisciplinaire\n• Un haut sentiment de responsabilité, d'indépendance et de flexibilité vous distingue\n• Manipulation des outils modernes fait partie de votre vie quotidienne (PC, tablette, smartphone)\n• Connaissance de RAI LTCF souhaitable\n\n## Notre offre\nNous vous proposons un travail responsable et intéressant dans un environnement varié, orienté vers l'avenir et interprofessionnel. Nous sommes dans une situation rurale avec de bonnes liaisons de transport public. Vous bénéficiez de nos conditions d'emploi attrayantes, y compris avec min. 5 semaines de vacances, de bons avantages sociaux, des contrôles Reka réduits, des possibilités de formation individuelles, des prix bon marché dans notre restaurant et des places de stationnement gratuites."
-      },
-      "location": "Regensdorf",
-      "canton": "ZH",
-      "url": "https://ohws.prospective.ch/public/v1/jobs/21006cd4-4ddf-44f8-b558-7d174d492faa",
-      "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.036Z",
-      "addressLocality": "Regensdorf",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8105",
-      "streetAddress": "Regensdorf",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2896.umantis.com/Vacancies/733/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
-        ],
-        "fr": [
-          "dipl-pflegefachperson-hf-gz-dielsdorf-regensdorf"
-        ]
-      },
-      "firstSeenAt": "2026-08-12T10:40:41.319Z",
-      "salaryMin": 90500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 90500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:04:50.036Z",
+      "validThrough": "2027-03-23T21:37:41.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1205,7 +1205,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/662c06b0-4d3c-4ed7-8888-b8d801007a47",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.035Z",
+      "crawledAt": "2026-12-25T21:37:41.338Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1263,7 +1263,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:04:50.035Z",
+      "validThrough": "2027-01-24T21:37:41.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1298,7 +1298,7 @@
       "url": "https://ohws.prospective.ch/public/v1/jobs/c704485f-6834-41e3-b06f-ef53cc65bec4",
       "source": "Gesundheitszentrum Dielsdorf Dedicated Parser (Prospective medium 1005824)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:04:50.031Z",
+      "crawledAt": "2026-12-25T21:37:41.334Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1349,7 +1349,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:04:50.031Z",
+      "validThrough": "2027-02-22T21:37:41.334Z",
       "validThroughSource": "last-observed-window"
     }
   ]

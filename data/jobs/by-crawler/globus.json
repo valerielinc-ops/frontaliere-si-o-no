@@ -1625,6 +1625,7 @@
           "verkaufsberater-in-accessoires-60-w-m-d-globus-ch"
         ]
       },
+      "needsRetranslation": true,
       "firstSeenAt": "2026-12-24T22:24:20.070Z",
       "salaryMin": 50400,
       "salaryMax": 78600,
@@ -1641,7 +1642,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T21:42:39.764Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 2
     },
     {
       "id": "globus-9c432b1499fd",
