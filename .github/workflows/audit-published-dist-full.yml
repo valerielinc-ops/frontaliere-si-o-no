@@ -67,10 +67,11 @@ jobs:
             [[ "$title" =~ ^Publish\ Pages\ build\ ([0-9]+)\ @\ ([a-f0-9]{40})$ ]] || continue
             source_id="${BASH_REMATCH[1]}"
             source_sha="${BASH_REMATCH[2]}"
-            if ! source_names="$(gh api --paginate "repos/$GH_REPO/actions/runs/$source_id/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | .name')"; then
+            if ! source_list="$(gh api --paginate "repos/$GH_REPO/actions/runs/$source_id/artifacts?per_page=100" --jq '.artifacts[] | [.expired, .name] | @tsv')"; then
               echo '::error::gh api failed while listing artifacts for the source run'
               exit 1
             fi
+            source_names="$(awk -F '\t' '$1 == "false" { print $2 }' <<< "$source_list")"
             if ! publisher_names="$(gh api --paginate "repos/$GH_REPO/actions/runs/$publisher_id/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | .name')"; then
               echo '::error::gh api failed while listing artifacts for the publisher run'
               exit 1
@@ -101,6 +102,12 @@ jobs:
             # section manifest, and six IT shard batches. Newer publishers
             # own those IT artifacts themselves. Detect the owner from the
             # complete artifact contract instead of assuming one layout.
+            # A build that left expired pages to their published copy is not the
+            # whole site this audit is about.
+            if grep -q $'\texpired-archive-plan' <<< "$source_list"; then
+              echo "Skipping source run $source_id: it left expired pages to their published copy"
+              continue
+            fi
             source_complete=true
             for name in "jobs-master-$source_id" \
               "sitemap-page-manifest-en-$source_id" \

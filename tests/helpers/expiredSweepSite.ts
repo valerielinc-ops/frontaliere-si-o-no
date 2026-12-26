@@ -40,6 +40,15 @@ export type Sweep = {
   env?: Record<string, string>;
   /** Manifest of the build before this one. */
   previousManifest?: string;
+  /**
+   * Leaves out what no archive page depends on and costs most of the time: the
+   * events near each city hub, minifying, the digests of the renderer sources
+   * and all but a few municipalities per canton (one empty hub each).
+   * 'minified' keeps the pages as they are published.
+   */
+  lean?: boolean | 'minified';
+  /** What the rest of the build does over the same site, after the jobs plugin. */
+  then?: (site: string) => Promise<void>;
 };
 
 function readTree(dir: string, base = dir, tree: Record<string, string> = {}): Record<string, string> {
@@ -63,7 +72,7 @@ function posting(name: string) {
   };
 }
 
-export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], impressed = [], broken = false, missing = false, edited = [], undescribed = [], assembled = [], registryCanton = {}, borrowed = {}, cap = '0', env = {}, previousManifest }: Sweep) {
+export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], impressed = [], broken = false, missing = false, edited = [], undescribed = [], assembled = [], registryCanton = {}, borrowed = {}, cap = '0', env = {}, previousManifest, lean = false, then }: Sweep) {
   const site = fs.mkdtempSync(path.join(root, 'site-'));
   const data = path.join(site, 'data');
   const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
@@ -105,6 +114,8 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
       fs.copyFileSync(previousManifest, path.join(site, '.cache', 'incremental-manifest-prev', `${locale}.jsonl`));
     }
     vi.resetModules();
+    // As the published build: an agent's shell has it set, and some plugins then do nothing.
+    vi.stubEnv('FAST_BUILD', undefined);
     vi.stubEnv('BUILD_LOCALE', locale);
     vi.stubEnv('EXPIRED_SLICE_AUGMENT_CAP', cap);
     if (ledger) vi.stubEnv('EXPIRED_ARCHIVE_LEDGER', '1');
@@ -116,6 +127,16 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
       fs.mkdirSync(path.join(site, 'public', 'assets'), { recursive: true });
       for (const name of ['assets/seo-static.css', 'assets/bridge.css', 'assets/logo.svg', 'favicon.ico', 'favicon.svg']) fs.writeFileSync(path.join(site, 'public', name), name);
     }
+    if (lean) {
+      if (lean === true) vi.stubEnv('JOBS_SEO_SKIP_MINIFY', '1');
+      vi.doMock('../../build-plugins/shared/jobEventsCrosslink', async (original) => ({ ...await original<object>(), nearbyEventsBlockForJobPage: () => '' }));
+      vi.doMock('../../build-plugins/shared/incrementalHtmlReuse.mjs', async (original) => ({ ...await original<object>(), computeJobsSeoEmitterFingerprints: () => ({ 'active-job': 'lean', 'expired-soft-landing': 'lean' }), computeJobsSeoRenderDataDigest: () => 'lean' }));
+      vi.doMock('../../build-plugins/shared/cantonCities', async (original) => {
+        const real = await original<typeof import('../../build-plugins/shared/cantonCities')>();
+        const kept = new Set(['bern', 'lugano', 'zurich']);
+        return { ...real, getCantonCities: (canton: string) => real.getCantonCities(canton).filter((city, index) => index < 2 || kept.has(real.normalizeCitySlug(city))) };
+      });
+    }
     // The jobs plugin waits for these two.
     const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
     const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
@@ -123,6 +144,7 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
     await (employerProfilePagesPlugin(site).closeBundle as () => Promise<void>)();
     (localeJobsSplitPlugin(site).closeBundle as () => void)();
     await (jobsSeoPagesPlugin(site).closeBundle as () => Promise<void>)();
+    await then?.(site);
     const file = path.join(site, '.cache', 'expired-ledger', `${locale}.jsonl`);
     const comparisonFile = expiredLedgerComparisonFile(file);
     const comparison = fs.existsSync(comparisonFile) ? JSON.parse(fs.readFileSync(comparisonFile, 'utf8')) as ExpiredLedgerComparison : null;
@@ -140,5 +162,6 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllEnvs();
+    if (lean) for (const name of ['jobEventsCrosslink', 'incrementalHtmlReuse.mjs', 'cantonCities']) vi.doUnmock(`../../build-plugins/shared/${name}`);
   }
 }
