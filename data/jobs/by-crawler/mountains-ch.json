@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mountains-ch",
-  "assembledAt": "2026-12-25T22:29:18.819Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-26T22:40:33.337Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "mountains-ch-84dab299dc9e",
@@ -34,7 +34,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/schnupperlehre-seilbahnmechatronikerin-efz",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:29:09.388Z",
+      "crawledAt": "2026-12-26T22:40:24.193Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -104,7 +104,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T22:29:09.388Z",
+      "validThrough": "2027-02-02T22:40:24.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -138,7 +138,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/leitung-rezeption-und-bankette",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:29:09.387Z",
+      "crawledAt": "2026-12-26T22:40:24.192Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -206,7 +206,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T22:29:09.387Z",
+      "validThrough": "2027-02-02T22:40:24.192Z",
       "validThroughSource": "last-observed-window"
     }
   ]

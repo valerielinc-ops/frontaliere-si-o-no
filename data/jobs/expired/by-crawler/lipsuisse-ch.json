@@ -28,25 +28,35 @@
     },
     "sector": "Altro",
     "expiredAt": "2026-12-26T16:41:16.955Z",
-    "previousSlugs": [
-      "planificateur-electricien-h-f-lip-suisse-geneve",
-      "pianificatore-elettrico-m-f-lip-suisse-geneve",
-      "electrical-planner-m-f-lip-suisse-geneve",
-      "elektroplaner-m-w-lip-suisse-geneve"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "pianificatore-elettrico-m-f-lip-suisse-geneve-6a82c076",
+        "electrical-planner-m-f-lip-suisse-geneve",
+        "elektroplaner-m-w-lip-suisse-geneve",
+        "planificateur-electricien-h-f-lip-suisse-geneve",
         "pianificatore-elettrico-m-f-lip-suisse-geneve"
       ],
       "en": [
+        "pianificatore-elettrico-m-f-lip-suisse-geneve-6a82c076",
+        "electrical-planner-m-f-lip-suisse-geneve-e7fa103d",
+        "elektroplaner-m-w-lip-suisse-geneve",
+        "planificateur-electricien-h-f-lip-suisse-geneve",
         "pianificatore-elettrico-m-f-lip-suisse-geneve",
         "electrical-planner-m-f-lip-suisse-geneve"
       ],
       "de": [
+        "pianificatore-elettrico-m-f-lip-suisse-geneve-6a82c076",
+        "elektroplaner-m-w-lip-suisse-geneve-aeaeb98e",
+        "electrical-planner-m-f-lip-suisse-geneve",
+        "planificateur-electricien-h-f-lip-suisse-geneve",
         "pianificatore-elettrico-m-f-lip-suisse-geneve",
         "elektroplaner-m-w-lip-suisse-geneve"
       ],
       "fr": [
+        "planificateur-electricien-h-f-lip-suisse-geneve-9456ae71",
+        "pianificatore-elettrico-m-f-lip-suisse-geneve-6a82c076",
+        "electrical-planner-m-f-lip-suisse-geneve",
+        "elektroplaner-m-w-lip-suisse-geneve",
         "planificateur-electricien-h-f-lip-suisse-geneve",
         "pianificatore-elettrico-m-f-lip-suisse-geneve"
       ]
@@ -66,6 +76,33 @@
         "path": "/cerca-lavoro-ticino/planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
         "canton": "TI"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "pianificatore-elettrico-m-f-lip-suisse-geneve-6a82c076": "GE"
+      },
+      "en": {
+        "pianificatore-elettrico-m-f-lip-suisse-geneve-6a82c076": "GE",
+        "electrical-planner-m-f-lip-suisse-geneve-e7fa103d": "GE"
+      },
+      "de": {
+        "pianificatore-elettrico-m-f-lip-suisse-geneve-6a82c076": "GE",
+        "elektroplaner-m-w-lip-suisse-geneve-aeaeb98e": "GE"
+      },
+      "fr": {
+        "planificateur-electricien-h-f-lip-suisse-geneve-9456ae71": "GE",
+        "pianificatore-elettrico-m-f-lip-suisse-geneve-6a82c076": "GE"
+      }
+    },
+    "previousSlugs": [
+      "planificateur-electricien-h-f-lip-suisse-geneve",
+      "pianificatore-elettrico-m-f-lip-suisse-geneve",
+      "electrical-planner-m-f-lip-suisse-geneve",
+      "elektroplaner-m-w-lip-suisse-geneve",
+      "pianificatore-elettrico-m-f-lip-suisse-geneve-6a82c076",
+      "electrical-planner-m-f-lip-suisse-geneve-e7fa103d",
+      "elektroplaner-m-w-lip-suisse-geneve-aeaeb98e",
+      "planificateur-electricien-h-f-lip-suisse-geneve-9456ae71"
     ]
   },
   {
@@ -2035,7 +2072,6 @@
       "it": [
         "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-ea346ba1",
         "planner-elettrico-m-f-lip-suisse-geneve-eeeff7fe",
-        "planificateur-electricien-h-f-lip-suisse-geneve",
         "electric-planner-m-f-lip-suisse-geneve",
         "elektrischer-planer-m-w-lip-suisse-geneve",
         "planner-elettrico-m-f-lip-suisse-geneve",
@@ -2046,7 +2082,6 @@
       "en": [
         "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-ea346ba1",
         "planner-elettrico-m-f-lip-suisse-geneve",
-        "planificateur-electricien-h-f-lip-suisse-geneve",
         "planner-elettrico-m-f-lip-suisse-geneve-fee62716e0",
         "elektrischer-planer-m-w-lip-suisse-geneve",
         "electric-planner-m-f-lip-suisse-geneve",
@@ -2055,7 +2090,6 @@
       "de": [
         "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-ea346ba1",
         "planner-elettrico-m-f-lip-suisse-geneve",
-        "planificateur-electricien-h-f-lip-suisse-geneve",
         "planner-elettrico-m-f-lip-suisse-geneve-fee62716e0",
         "electric-planner-m-f-lip-suisse-geneve",
         "elektrischer-planer-m-w-lip-suisse-geneve",
@@ -2084,33 +2118,39 @@
         "planner-elettrico-m-f-lip-suisse-geneve-fee62716e0-83643701": "GE",
         "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-ea346ba1": "GE",
         "planner-elettrico-m-f-lip-suisse-geneve-eeeff7fe": "GE",
-        "planificateur-electricien-h-f-lip-suisse-geneve": "GE",
         "electric-planner-m-f-lip-suisse-geneve": "GE",
         "elektrischer-planer-m-w-lip-suisse-geneve": "GE",
         "planner-elettrico-m-f-lip-suisse-geneve": "GE",
         "planner-elettrico-m-f-lip-suisse-geneve-fee62716e0": "GE",
         "planner-elettrico-m-f-lip-suisse-geneve-9947bb2862": "GE",
-        "pianificatore-elettrico-m-f-lip-suisse-geneve-c8abe5b7": "GE"
+        "pianificatore-elettrico-m-f-lip-suisse-geneve-c8abe5b7": "GE",
+        "planificateur-electricien-h-f-lip-suisse-geneve-90dcfe35": "GE",
+        "electrical-planner-m-f-lip-suisse-geneve-3f0ad343": "GE",
+        "elektroplaner-m-w-lip-suisse-geneve-13baca08": "GE"
       },
       "en": {
         "electric-planner-m-f-lip-suisse-geneve-22e38b8b": "GE",
         "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-ea346ba1": "GE",
         "planner-elettrico-m-f-lip-suisse-geneve": "GE",
-        "planificateur-electricien-h-f-lip-suisse-geneve": "GE",
         "planner-elettrico-m-f-lip-suisse-geneve-fee62716e0": "GE",
         "elektrischer-planer-m-w-lip-suisse-geneve": "GE",
         "electric-planner-m-f-lip-suisse-geneve": "GE",
-        "electrical-planner-m-f-lip-suisse-geneve-3f0ad343": "GE"
+        "electrical-planner-m-f-lip-suisse-geneve-3f0ad343": "GE",
+        "pianificatore-elettrico-m-f-lip-suisse-geneve": "GE",
+        "planificateur-electricien-h-f-lip-suisse-geneve-90dcfe35": "GE",
+        "elektroplaner-m-w-lip-suisse-geneve-13baca08": "GE"
       },
       "de": {
         "elektrischer-planer-m-w-lip-suisse-geneve-df4b63e7": "GE",
         "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-ea346ba1": "GE",
         "planner-elettrico-m-f-lip-suisse-geneve": "GE",
-        "planificateur-electricien-h-f-lip-suisse-geneve": "GE",
         "planner-elettrico-m-f-lip-suisse-geneve-fee62716e0": "GE",
         "electric-planner-m-f-lip-suisse-geneve": "GE",
         "elektrischer-planer-m-w-lip-suisse-geneve": "GE",
-        "elektroplaner-m-w-lip-suisse-geneve-13baca08": "GE"
+        "elektroplaner-m-w-lip-suisse-geneve-13baca08": "GE",
+        "pianificatore-elettrico-m-f-lip-suisse-geneve": "GE",
+        "planificateur-electricien-h-f-lip-suisse-geneve-90dcfe35": "GE",
+        "electrical-planner-m-f-lip-suisse-geneve-3f0ad343": "GE"
       },
       "fr": {
         "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-ea346ba1": "GE",
@@ -2119,7 +2159,10 @@
         "planner-elettrico-m-f-lip-suisse-geneve-fee62716e0": "GE",
         "electric-planner-m-f-lip-suisse-geneve": "GE",
         "elektrischer-planer-m-w-lip-suisse-geneve": "GE",
-        "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-xnsm1w": "GE"
+        "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch-xnsm1w": "GE",
+        "pianificatore-elettrico-m-f-lip-suisse-geneve": "GE",
+        "electrical-planner-m-f-lip-suisse-geneve-3f0ad343": "GE",
+        "elektroplaner-m-w-lip-suisse-geneve-13baca08": "GE"
       }
     },
     "previousSlugs": [
@@ -2170,6 +2213,12 @@
         "locale": "fr",
         "slug": "pianificatore-elettrico-m-f-lip-suisse-geneve-c8abe5b7",
         "path": "/fr/trouver-emploi-geneve/pianificatore-elettrico-m-f-lip-suisse-geneve-c8abe5b7",
+        "canton": "GE"
+      },
+      {
+        "locale": "it",
+        "slug": "pianificatore-elettrico-m-f-lip-suisse-geneve-c8abe5b7",
+        "path": "/cerca-lavoro-ginevra/pianificatore-elettrico-m-f-lip-suisse-geneve-c8abe5b7",
         "canton": "GE"
       }
     ]
