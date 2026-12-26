@@ -1,11 +1,11 @@
 /** The hydrated plate page reads one source state: the registry and the feed together. */
 
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PlateAuctionsPage } from '@/components/pages/PlateAuctionsPage';
-import { parsePlateAuctionApiSnapshot } from '@/services/plateAuctions/api';
+import { parsePlateAuctionApiSnapshot, PLATE_AUCTION_DETAIL_SEED_ID } from '@/services/plateAuctions/api';
 import { buildPlateAuctionPath } from '@/services/plateAuctions/paths';
 import { plateDetailHeading, plateDirectoryHeading, plateRankingsHeading } from '@/services/plateAuctions/cantonPage';
 
@@ -110,5 +110,62 @@ describe('plate auctions page and source states', () => {
     };
     const parsed = parsePlateAuctionApiSnapshot({ schema: 1, generatedAt: '2026-12-20T10:00:00.000Z', sources: { ti: entry }, auctions: [] });
     expect(parsed.sources.ti.status).toBe('degraded');
+  });
+});
+
+describe('handoff from the served page to the live one', () => {
+  const scrollTo = (y: number) => Object.defineProperty(window, 'scrollY', { configurable: true, value: y });
+  let served: HTMLElement;
+
+  beforeEach(() => {
+    served = document.createElement('main');
+    served.className = 'plate-auction-static';
+    document.body.appendChild(served);
+    window.history.pushState({}, '', buildPlateAuctionPath({ locale: 'it' }));
+  });
+  afterEach(() => {
+    cleanup();
+    served.remove();
+    scrollTo(0);
+    vi.restoreAllMocks();
+  });
+
+  // The feed has answered: give the page every chance to swap before looking.
+  const settle = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 20)));
+  const live = () => screen.queryByTestId('plate-auctions-page');
+
+  it('swaps at once when the reader is at the top', async () => {
+    scrollTo(150);
+    render(<PlateAuctionsPage />);
+    await waitFor(() => expect(live()).toBeTruthy());
+    expect(served.style.display).toBe('none');
+  });
+
+  it('keeps the served page under a reader who scrolled down, until they come back up', async () => {
+    scrollTo(1800);
+    render(<PlateAuctionsPage />);
+    await settle();
+    act(() => { window.dispatchEvent(new Event('scroll')); });
+    expect(live()).toBeNull();
+    expect(served.style.display).toBe('');
+    expect(screen.getByRole('status')).toBeTruthy();
+
+    scrollTo(0);
+    act(() => { window.dispatchEvent(new Event('scroll')); });
+    await waitFor(() => expect(live()).toBeTruthy());
+    expect(served.style.display).toBe('none');
+  });
+
+  it('gives up the wait when the reader leaves the page', async () => {
+    scrollTo(1800);
+    const view = render(<PlateAuctionsPage />);
+    await settle();
+    view.unmount();
+    const seed = vi.spyOn(document, 'getElementById');
+    scrollTo(0);
+    window.dispatchEvent(new Event('scroll'));
+    await settle();
+    // Handing the data over starts by reading the served seed: nobody does it any more.
+    expect(seed).not.toHaveBeenCalledWith(PLATE_AUCTION_DETAIL_SEED_ID);
   });
 });
