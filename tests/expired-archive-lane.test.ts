@@ -315,6 +315,20 @@ describe('deploy workflows', () => {
     for (const step of uses) expect(step.if).toMatch(/archive_mode == '|steps\.archive_lane\.outputs\.mode == 'reuse'|steps\.upload-archive-(?:plan|ledger)\.outcome == 'failure'/);
   });
 
+  it('reads the plan of its own choice, whichever attempt made it', () => {
+    const choice = deploy.find(({ id }) => id === 'archive_lane')!;
+    const chosen = (attempt: string) => run(choice.run!, { EXPIRED_ARCHIVE_LANE: 'on', GITHUB_REF: 'refs/heads/main', GITHUB_RUN_ATTEMPT: attempt, PATH: process.env.PATH! });
+    expect(chosen('1')).toContain('plan=expired-archive-plan-1\n');
+    expect(chosen('2')).toContain('plan=expired-archive-plan-2\n');
+    const named = (id: string) => String(deploy.find((step) => step.id === id)!.with!.name);
+    expect([named('upload-archive-plan'), named('upload-archive-plan-retry')]).toEqual(Array(2).fill('${{ steps.archive_lane.outputs.plan }}'));
+    // From the job that chose: with only some languages started again it is an earlier attempt's.
+    const read = deploy.find(({ name }) => name === 'Download the expired-job page plan')!;
+    expect(read.with!.name).toBe('${{ needs.prep.outputs.archive_plan }}');
+    const { prep } = (yaml.load(fs.readFileSync(path.resolve('.github/workflows/deploy.yml'), 'utf8')) as { jobs: Record<string, { outputs?: Record<string, string> }> }).jobs;
+    expect(prep.outputs!.archive_plan).toBe('${{ steps.archive_lane.outputs.plan }}');
+  });
+
   it('hands the list of kept pages to both publishers only when there is one', () => {
     const it_ = publish.find(({ name }) => name === 'Restore source-side shard inputs')!.run!;
     const other = publish.find(({ name }) => name === 'Extract non-IT source artifact')!.run!;
