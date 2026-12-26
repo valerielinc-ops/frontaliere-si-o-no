@@ -37,6 +37,7 @@
  * them.
  */
 
+import { readFileSync } from 'node:fs';
 import { BORDER_GUARD_SOURCE_ANCHOR } from './article-locale-lexicon.mjs';
 
 // Mirror the leading-letter case of `sample` onto `replacement` so a corrected
@@ -489,6 +490,7 @@ export function normalizeProtectedTokenSentinels(text = '') {
  */
 export function normalizeGermanGenderForms(text = '') {
   return String(text ?? '')
+    .replace(/\b(\p{L}+ant)[*:·](?:innen|in)\b/giu, '$1')
     .replace(/\bfrau\s*:\s*mann\b/giu, 'mann')
     .replace(/\b(\p{L}[\p{L}-]*)frau\s*:\s*mann\b/giu, '$1mann');
 }
@@ -559,18 +561,28 @@ export function localizeGenderTrigraphs(text = '', locale = '') {
     });
 }
 
+let municipalityNames;
+function swissMunicipalityNames() {
+  if (municipalityNames) return municipalityNames;
+  try {
+    municipalityNames = new Set(JSON.parse(readFileSync(
+      new URL('../../data/swiss-municipality-map.json', import.meta.url), 'utf8',
+    )).municipalities.map(({ name }) => name));
+  } catch (error) {
+    municipalityNames = new Set();
+    console.warn(`[translation-glossary] Swiss municipality protection unavailable (${error.code || error.name}): data/swiss-municipality-map.json`);
+  }
+  return municipalityNames;
+}
+
 /**
- * Replace every gender trigraph with an opaque sentinel BEFORE translation.
+ * Mask gender markers and, optionally, a recognized title location before translation.
  *
  * @param {string} text
- * @returns {{ text: string, tokens: Array<{placeholder: string, raw: string,
- *            hasThird: boolean, thirdMarker: string, upper: boolean,
- *            bracketed: boolean}> }}
- *   `tokens` is empty (and `text` is returned byte-identical) when there is
- *   nothing to protect — the overwhelmingly common case, so the cascade sends
- *   unmodified text unless a trigraph is actually present.
+ * @param {{protectTitleLocation?: boolean}} [options]
+ * @returns {{text: string, tokens: Array}} The provider input and tokens for restoration.
  */
-export function maskProtectedTokens(text = '') {
+export function maskProtectedTokens(text = '', { protectTitleLocation = false } = {}) {
   const input = String(text ?? '');
   if (!input) return { text: input, tokens: [] };
   const tokens = [];
@@ -581,12 +593,31 @@ export function maskProtectedTokens(text = '') {
   };
   // Bracketed first — the sentinel contains no "/", so the bare pass cannot
   // re-match what the bracketed pass already replaced.
-  const masked = input
+  let masked = input
     .replace(bracketedTrigraphRe(), (m) => capture(m, true))
     .replace(bareTrigraphRe(), (m, boundary = '') => {
       const raw = m.slice(boundary.length);
       return `${boundary}${capture(raw, false)}`;
     });
+  if (protectTitleLocation) {
+    // Work backwards from the end. Internal hyphens in municipality names
+    // are not separators, and parentheses must close at the end of the title.
+    const end = masked.trimEnd().length;
+    const parenthesized = /\(([^()]+)\)$/u.exec(masked.slice(0, end));
+    const separators = [...masked.matchAll(/ZQX\d+XQZ(?=\s)|[–—|,]|\s+(?:-|in|a)(?=\s)/gu)];
+    const last = separators.at(-1);
+    const start = parenthesized
+      ? parenthesized.index + 1
+      : last ? last.index + last[0].length : end;
+    const locationEnd = parenthesized ? end - 1 : end;
+    const name = masked.slice(start, locationEnd).trim();
+    if (start > 0 && name && swissMunicipalityNames().has(name)) {
+      const placeholder = `ZQX${tokens.length}XQZ`;
+      tokens.push({ placeholder, raw: name, municipality: true });
+      const nameStart = start + masked.slice(start, locationEnd).indexOf(name);
+      masked = masked.slice(0, nameStart) + placeholder + masked.slice(nameStart + name.length);
+    }
+  }
   return { text: masked, tokens };
 }
 
@@ -623,7 +654,7 @@ export function restoreProtectedTokens(text = '', tokens = [], targetLang = '', 
       const token = list[i];
       if (!token) return ''; // sentinel index the translator invented
       seen.add(i);
-      return genderTrigraphForLocale(targetLang, token);
+      return token.municipality ? token.raw : genderTrigraphForLocale(targetLang, token);
     });
     out = out.replace(protectedTokenScrubRe(), '');
     out = out.replace(mangledProtectedTokenScrubRe(), '');
@@ -637,8 +668,15 @@ export function restoreProtectedTokens(text = '', tokens = [], targetLang = '', 
 
   if (list.length) {
     const dropped = list.filter((_t, i) => !seen.has(i));
-    if (dropped.length && fieldType === 'title' && out && !hasGenderTrigraph(out)) {
-      out = `${out} ${genderTrigraphForLocale(targetLang, { ...dropped[0], bracketed: true })}`.trim();
+    const droppedMunicipality = dropped.find((token) => token.municipality);
+    const droppedGender = dropped.find((token) => !token.municipality);
+    if (droppedGender && fieldType === 'title' && out && !hasGenderTrigraph(out)) {
+      out = `${out} ${genderTrigraphForLocale(targetLang, { ...droppedGender, bracketed: true })}`.trim();
+    }
+    if (droppedMunicipality && hasMeaningfulText(out)) {
+      const place = droppedMunicipality.raw;
+      const placeBoundary = new RegExp(`(?:^|[^\\p{L}\\p{N}])${escapeRegExp(place)}(?![\\p{L}\\p{N}])`, 'u');
+      if (!placeBoundary.test(out)) out = `${out.trimEnd().replace(/\s*[–—|-]$/u, '')} — ${place}`;
     }
   }
   return out;
@@ -1456,10 +1494,25 @@ function hasMeaningfulText(value = '') {
   return /[\p{L}\p{N}]/u.test(String(value ?? ''));
 }
 
+const sectionLabels = [
+  [/^(?:Aufgaben|Mansioni|Responsibilities|Missions):?$/i, {
+    it: 'Mansioni', en: 'Responsibilities', de: 'Aufgaben', fr: 'Missions',
+  }],
+  [/^(?:Lohnband|Gehaltsband|Salary band|Fascia salariale|Fourchette salariale):?$/i, {
+    it: 'Fascia salariale', en: 'Salary range', de: 'Lohnband', fr: 'Fourchette salariale',
+  }],
+];
+
+export function translateJobSectionLabel(text, locale) {
+  const match = sectionLabels.find(([pattern]) => pattern.test(text));
+  const label = match?.[1][locale];
+  return label && (text.endsWith(':') ? `${label}:` : label);
+}
+
 /**
- * The single exit transform for BOTH translation entry points: restore
+ * The single exit transform for the translation entry points: restore
  * protected tokens, apply the protected-term glossary, strip placeholder
- * debris. Kept as one exported function so the two callers cannot drift.
+ * debris. Kept as one exported function so callers cannot drift.
  *
  * @param {Object} args
  * @param {string} args.sourceText       Original source-language text (the

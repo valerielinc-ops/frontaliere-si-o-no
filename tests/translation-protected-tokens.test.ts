@@ -578,11 +578,21 @@ describe('local-mt mop-up (Argos tier) — the third writer uses the same exit p
     expect(out).toBe('');
   });
 
+  it.each(['ZQX0XQZ', 'z q x 0 x q z', 'ZQXOXQZ', '', 'Lugano'])(
+    'preserves the municipality in Argos output with location slot %j', (slot) => {
+      const { sentToArgos, out } = roundTrip(
+        'Bauingenieur 80-100% — Lugano', () => `Ingegnere civile 80-100% — ${slot}`, 'it',
+      );
+      expect(sentToArgos).toBe('Bauingenieur 80-100% — ZQX0XQZ');
+      expect(out).toBe('Ingegnere civile 80-100% — Lugano');
+    },
+  );
+
   it('sends the source byte-identical when there is nothing to protect', () => {
-    const source = 'Bauingenieur 80-100% — Lugano';
-    const { sentToArgos, out } = roundTrip(source, () => 'Ingegnere civile 80-100% — Lugano', 'it');
+    const source = 'Bauingenieur 80-100%';
+    const { sentToArgos, out } = roundTrip(source, () => 'Ingegnere civile 80-100%', 'it');
     expect(sentToArgos).toBe(source);
-    expect(out).toBe('Ingegnere civile 80-100% — Lugano');
+    expect(out).toBe('Ingegnere civile 80-100%');
   });
 
   it('importing the module does not run the mop-up (no scan, no Python spawn)', () => {

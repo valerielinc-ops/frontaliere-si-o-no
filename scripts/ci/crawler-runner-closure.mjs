@@ -69,6 +69,7 @@ export const SHARED_DATA_PATHS = Object.freeze([
   'data/prev-slug-restore-denylist.json',
   'data/canton-url-slugs.json',
   'data/canton-municipalities.json',
+  'data/swiss-municipality-map.json',
   'data/swiss-canton-salary-index.json',
   'data/swiss-postal-codes.json',
   'data/swiss-locality-postal-codes.json',

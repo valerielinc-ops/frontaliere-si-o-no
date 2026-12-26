@@ -2,6 +2,8 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 // @ts-expect-error — plain .mjs helper, no type declarations
 import {
   applyGlossaryCorrections,
+  maskProtectedTokens,
+  translateJobSectionLabel,
   finalizeTranslatedText,
   getGlossaryVetoStats,
   normalizeGermanGenderForms,
@@ -1175,4 +1177,66 @@ describe('translation glossary — a placeholder used as link text', () => {
     const input = `${prose}[offerta {COMPANY}](https://e.ch/x) ${prose}[COMPANY](https://e.ch/y)`;
     expect(stripPlaceholderTokens(input)).toBe(`${prose}[offerta](https://e.ch/x) ${prose}[](https://e.ch/y)`);
   });
+});
+
+it('protects a Swiss municipality in the location slot of new titles', () => {
+  const { text, tokens } = maskProtectedTokens('Mechanische Wartung (m/w/d) Meilen', { protectTitleLocation: true });
+  expect(text).toBe('Mechanische Wartung ZQX0XQZ ZQX1XQZ');
+  expect(restoreProtectedTokens('Manutenzione meccanica ZQX0XQZ ZQX1XQZ', tokens, 'it'))
+    .toBe('Manutenzione meccanica (m/f/d) Meilen');
+  expect(restoreProtectedTokens('Manutenzione meccanica ZQX0XQZ', tokens, 'it'))
+    .toBe('Manutenzione meccanica (m/f/d) — Meilen');
+  expect(maskProtectedTokens('Mechanische Wartung und Meilen', { protectTitleLocation: true }).tokens).toEqual([]);
+});
+
+it('translates exact section labels and normalizes German inclusive intern titles', () => {
+  expect(translateJobSectionLabel('Aufgaben:', 'de')).toBe('Aufgaben:');
+  expect(translateJobSectionLabel('Responsibilities', 'de')).toBe('Aufgaben');
+  expect(translateJobSectionLabel('Lohnband', 'it')).toBe('Fascia salariale');
+  expect(translateJobSectionLabel('Weitere Aufgaben erledigen', 'it')).toBeUndefined();
+  expect(normalizeGermanGenderForms('Rechtspraktikant*innen – Austria')).toBe('Rechtspraktikant – Austria');
+});
+
+it.each(['ENOENT', 'EACCES'])('continues title translation when the gazetteer returns %s', async (code) => {
+  const readFileSync = vi.fn(() => {
+    throw Object.assign(new Error('gazetteer unavailable'), { code });
+  });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  vi.resetModules();
+  vi.doMock('node:fs', async (importOriginal) => ({
+    ...await importOriginal<typeof import('node:fs')>(),
+    readFileSync,
+  }));
+  try {
+    const { maskProtectedTokens, restoreProtectedTokens } = await import('../scripts/lib/translation-glossary.mjs');
+    const title = 'Mechanische Wartung (m/w/d) Meilen';
+    const masked = maskProtectedTokens(title, { protectTitleLocation: true });
+    expect(masked).toEqual(maskProtectedTokens(title));
+    expect(restoreProtectedTokens('Manutenzione meccanica ZQX0XQZ miglia', masked.tokens, 'it'))
+      .toBe('Manutenzione meccanica (m/f/d) miglia');
+    expect(maskProtectedTokens(title, { protectTitleLocation: true })).toEqual(masked);
+    expect(readFileSync).toHaveBeenCalledOnce();
+    expect(warn).toHaveBeenCalledOnce();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining(code));
+  } finally {
+    vi.doUnmock('node:fs');
+    vi.resetModules();
+    warn.mockRestore();
+  }
+});
+
+it.each([
+  ['Pflegefachkraft (m/w/d) - Basel', 'Pflegefachkraft ZQX0XQZ - ZQX1XQZ', 'Basel'],
+  ['Pflegefachkraft | Spital – Basel', 'Pflegefachkraft | Spital – ZQX0XQZ', 'Basel'],
+  ['Pflegefachkraft – Spital, Basel', 'Pflegefachkraft – Spital, ZQX0XQZ', 'Basel'],
+  ['Soins | poste à plein temps in La Chaux-de-Fonds', 'Soins | poste à plein temps in ZQX0XQZ', 'La Chaux-de-Fonds'],
+  ['Infermiere – turno a Saint-Prex', 'Infermiere – turno a ZQX0XQZ', 'Saint-Prex'],
+  ['Pflegefachkraft | Spital ( Basel )', 'Pflegefachkraft | Spital ( ZQX0XQZ )', 'Basel'],
+  ['Pflegefachkraft (m/w/d)', 'Pflegefachkraft ZQX0XQZ', undefined],
+  ['Pflegefachkraft – Dipl. Pflegefachperson', 'Pflegefachkraft – Dipl. Pflegefachperson', undefined],
+  ['Basel Pflegefachkraft', 'Basel Pflegefachkraft', undefined],
+] as const)('recognizes the terminal municipality in %s', (source, expected, place) => {
+  const result = maskProtectedTokens(source, { protectTitleLocation: true });
+  expect(result.text).toBe(expected);
+  expect(result.tokens.find(({ municipality }) => municipality)?.raw).toBe(place);
 });
