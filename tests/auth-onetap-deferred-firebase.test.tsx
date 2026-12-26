@@ -1,8 +1,10 @@
 /**
- * Firebase Auth loads for One Tap only where there may be a user to find, and on
- * phones it lets the first interaction be served before useAuth starts it. Run
- * through the real authService: every trace of a session or of a sign-in on its
- * way still waits for Auth and never prompts a signed-in reader.
+ * On phones Firebase Auth loads for One Tap only where there may be a user to
+ * find, and it lets the first interaction be served before useAuth starts it;
+ * where sign-in opens a popup nothing is put off. Run through the real
+ * authService: every trace of a session or of a sign-in on its way still waits
+ * for Auth and never prompts a signed-in reader, and a reader who picks an
+ * account sees that it arrived while Auth loads.
  *
  * Each `loadPage()` re-imports the modules, as a new page load would.
  */
@@ -87,6 +89,7 @@ async function loadPage(url: string = JOB_PATH) {
   window.history.replaceState({}, '', url);
   let config: GisConfig | null = null;
   const prompt = vi.fn();
+  const renderButton = vi.fn();
   (window as unknown as { google: unknown }).google = {
     accounts: {
       id: {
@@ -94,7 +97,7 @@ async function loadPage(url: string = JOB_PATH) {
         prompt,
         cancel: vi.fn(),
         disableAutoSelect: vi.fn(),
-        renderButton: vi.fn(),
+        renderButton,
       },
     },
   };
@@ -103,7 +106,7 @@ async function loadPage(url: string = JOB_PATH) {
   const auth = await import('@/services/authService');
   const signal = await import('@/services/newsletterAutologinSignal');
   const sdk = await import('firebase/auth');
-  return { auth, signal, sdk, prompt, config: () => config };
+  return { auth, signal, sdk, prompt, renderButton, config: () => config };
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
@@ -116,7 +119,7 @@ beforeEach(() => {
   firebaseAuth.redirectResult = null;
   firebaseAuth.ready = Promise.resolve();
   firebaseAuth.listeners = [];
-  vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue(DESKTOP_UA);
+  vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue(PHONE_UA);
   document.head.querySelectorAll('script[src*="accounts.google.com/gsi/client"]').forEach((s) => s.remove());
   const script = document.createElement('script');
   script.src = 'https://accounts.google.com/gsi/client';
@@ -134,7 +137,7 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-describe('One Tap with no trace of a user', () => {
+describe('One Tap with no trace of a user, on a phone', () => {
   it('prompts without loading Firebase Auth', async () => {
     const page = await loadPage();
     await page.auth.promptOneTap({ surface: 'job_gate_inline' });
@@ -154,6 +157,72 @@ describe('One Tap with no trace of a user', () => {
 
     await vi.waitFor(() => expect(result.current.user).toMatchObject({ uid: reader.uid }));
     expect(page.sdk.onAuthStateChanged).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('where sign-in opens a popup', () => {
+  it('still loads Auth before the prompt, ready for a later click', async () => {
+    vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue(DESKTOP_UA);
+    const page = await loadPage();
+    await page.auth.promptOneTap({ surface: 'job_gate_inline' });
+    expect(page.sdk.getAuth).toHaveBeenCalledTimes(1);
+    expect(page.prompt).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('a reader who picks a Google account while Auth is still loading', () => {
+  const pending = () => document.querySelector('[role="status"]');
+
+  function slowAuth() {
+    let ready!: () => void;
+    let fail!: (error: Error) => void;
+    firebaseAuth.ready = new Promise<void>((resolve, reject) => { ready = resolve; fail = reject; });
+    return { ready: () => ready(), fail: () => fail(new Error('offline')) };
+  }
+
+  it('sees it on screen until the sign-in is done', async () => {
+    const auth = slowAuth();
+    const page = await loadPage();
+    await page.auth.promptOneTap({ surface: 'job_gate_inline' });
+    expect(pending()).toBeNull();
+
+    const signingIn = page.config()!.callback({ credential: 'token', select_by: 'user' });
+    expect(pending()?.textContent).toBeTruthy();
+    await settle();
+    expect(pending()).not.toBeNull();
+
+    auth.ready();
+    await signingIn;
+    expect(pending()).toBeNull();
+    expect(page.sdk.signInWithCredential).toHaveBeenCalledTimes(1);
+  });
+
+  it('is not left waiting when Auth cannot load', async () => {
+    const auth = slowAuth();
+    const page = await loadPage();
+    await page.auth.promptOneTap({ surface: 'job_gate_inline' });
+
+    const signingIn = page.config()!.callback({ credential: 'token', select_by: 'btn' });
+    auth.fail();
+    await signingIn;
+    expect(pending()).toBeNull();
+    expect(page.sdk.signInWithCredential).not.toHaveBeenCalled();
+  });
+
+  it('has Auth loading from the click on the rendered button', async () => {
+    const page = await loadPage();
+    const onClick = vi.fn();
+    renderHook(() => page.auth.useAuth());
+    await page.auth.renderGoogleButton(document.body.appendChild(document.createElement('div')), {
+      click_listener: onClick,
+    });
+    await settle();
+    expect(page.sdk.getAuth).not.toHaveBeenCalled();
+
+    page.renderButton.mock.calls[0][1].click_listener();
+
+    await vi.waitFor(() => expect(page.sdk.getAuth).toHaveBeenCalledTimes(1));
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -243,6 +312,7 @@ describe('when useAuth starts Auth after the first interaction', () => {
     return page;
   }
 
+  // Installed after the page has loaded, so that it holds only useAuth's callback.
   function stubIdleCallback() {
     const queued: Array<() => void> = [];
     (window as unknown as { requestIdleCallback: unknown }).requestIdleCallback = (cb: () => void) => queued.push(cb);
@@ -256,8 +326,8 @@ describe('when useAuth starts Auth after the first interaction', () => {
   });
 
   it('waits a second and an idle slot on a phone', async () => {
-    const idle = stubIdleCallback();
     await firstTap(PHONE_UA);
+    const idle = stubIdleCallback();
     vi.advanceTimersByTime(999);
     expect(idle).toHaveLength(0);
     vi.advanceTimersByTime(1);
@@ -273,8 +343,8 @@ describe('when useAuth starts Auth after the first interaction', () => {
   });
 
   it('starts once when auth:eager arrives before the idle slot', async () => {
-    const idle = stubIdleCallback();
     await firstTap(PHONE_UA);
+    const idle = stubIdleCallback();
     vi.advanceTimersByTime(1000);
     window.dispatchEvent(new Event('auth:eager'));
     expect(starts()).toBe(1);

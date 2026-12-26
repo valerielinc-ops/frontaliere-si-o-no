@@ -12,6 +12,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { hasActiveSlot } from '@/services/popupQueue';
 import { reportCaughtError } from '@/services/errorReporter';
+import { t } from '@/services/i18n';
 import { isNewsletterAutologinInFlight, parseNewsletterAutologin } from './newsletterAutologinSignal';
 import { resilientImport } from '@/services/resilientImport';
 import { isJobBoardSectionPathname } from '../scripts/lib/jobBoardSections.mjs';
@@ -2065,10 +2066,24 @@ export async function initOneTap(): Promise<boolean> {
  return oneTapInitPromise;
 }
 
+/**
+ * The account is picked in Google's window, which closes before Auth has loaded
+ * and signed in: meanwhile say the choice arrived. Returns the removal.
+ */
+function showSignInPending(): () => void {
+ const note = document.createElement('div');
+ note.setAttribute('role', 'status');
+ note.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-[1000] bg-surface border border-edge rounded-xl shadow-xl px-6 py-4 text-sm text-body';
+ note.textContent = t('common.loading');
+ document.body.appendChild(note);
+ return () => note.remove();
+}
+
 /** Handle One Tap credential response and register the base terms relationship. */
 async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
  oneTapPromptActive = false;
  let signedIn = false;
+ const clearPending = showSignInPending();
  try {
  // The prompt may not have loaded Auth, and a tap on Google's dialog never
  // reaches the page: start useAuth's listener now, or the interface stays
@@ -2080,6 +2095,7 @@ async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
  const credential = _authModule.GoogleAuthProvider.credential(response.credential);
  const result = await _authModule.signInWithCredential(authInstance, credential);
  signedIn = true;
+ clearPending();
  mirrorAuthSessionMarker(result.user);
  clearOneTapCooldown();
  const { Analytics } = await import('@/services/analytics');
@@ -2128,6 +2144,8 @@ async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
  Analytics.trackUIInteraction('auth', 'google', 'login', 'onetap-error');
  // Not after the sign-in itself succeeded: what failed then is what came next.
  if (!signedIn) trackGoogleJobGateFailure(Analytics, peekAuthJobContext(), error, window.location.pathname);
+ } finally {
+ clearPending();
  }
 }
 
@@ -2147,9 +2165,10 @@ export async function promptOneTap(options: { surface?: string } = {}): Promise<
   trackOneTapMetric('blocked', `surface=${surface}|reason=autologin`);
   return;
  }
- // Here Auth is only needed to find a user who is already there. With no trace
- // of one the SDK and its iframe wait: the credential callback loads them.
- if (mayHaveAuthUser()) await ensureFirebaseAuth();
+ // Here Auth is only needed to find a user who is already there. On a phone with
+ // no trace of one the SDK and its iframe wait for the credential. Where sign-in
+ // opens a popup they load now, so a later click still finds them ready.
+ if (!signsInByRedirect() || mayHaveAuthUser()) await ensureFirebaseAuth();
  const authInstance = getAuthInstance();
  if (authInstance?.currentUser) {
   trackOneTapMetric('blocked', `surface=${surface}|reason=authenticated`);
@@ -2238,6 +2257,9 @@ export async function renderGoogleButton(
  const { attribution, click_listener: clickListener, ...gisOptions } = options || {};
  const key = JSON.stringify(gisOptions);
  const onClick = () => {
+  // The click happens in Google's frame, so no page event starts Auth: load it
+  // while the account is being picked.
+  eagerAuth();
   if (attribution) setAuthAttributionContext(attribution);
   clickListener?.();
  };
