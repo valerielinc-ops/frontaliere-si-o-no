@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T05:26:05.768Z",
+  "generatedAt": "2026-12-26T05:46:30.119Z",
   "totalEvents": 21790,
   "events": [
     {
@@ -737603,7 +737603,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "L’appuntamento considera la storia svizzera dal punto di vista delle donne. Per secoli le svizzere non poterono esercitare diritti civili e politici, pur restando una parte fondamentale della società.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento considera la storia svizzera dal punto di vista delle donne. Per secoli le svizzere non poterono esercitare diritti civili e politici, pur restando una parte fondamentale della società.",
+        "en": "Women’s experiences provide the perspective for this account of Switzerland’s past. Although excluded from civic and political rights for centuries, they remained important contributors to social life.",
+        "de": "Die Veranstaltung richtet den Blick auf Frauen in der Geschichte der Schweiz. Obwohl ihnen über Jahrhunderte politische und bürgerliche Rechte verwehrt blieben, waren Schweizerinnen weiterhin wichtige Kräfte im sozialen Gefüge.",
+        "fr": "L’événement aborde le passé suisse en prenant les femmes comme point de vue. Écartées des droits civils et politiques pendant des siècles, elles ont néanmoins occupé une place importante dans la société."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:30bb301b836645c2b71f0cb9224d0b8a",
@@ -1007754,7 +1007762,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "Mahé è un comico e l’evento è classificato tra gli altri eventi. L’appuntamento si tiene al Théâtre du Martolet.",
+      "descriptionByLocale": {
+        "it": "Mahé è un comico e l’evento è classificato tra gli altri eventi. L’appuntamento si tiene al Théâtre du Martolet.",
+        "en": "Mahé is a comedian, and the event is listed under other events. It takes place at Théâtre du Martolet.",
+        "de": "Mahé ist Comedian; der Eintrag ordnet die Veranstaltung den sonstigen Veranstaltungen zu. Sie findet im Théâtre du Martolet statt.",
+        "fr": "Mahé est humoriste, et l’événement figure parmi les autres événements. Il se déroule au Théâtre du Martolet."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:d98ee964ab21499e9ec1310236911833",
