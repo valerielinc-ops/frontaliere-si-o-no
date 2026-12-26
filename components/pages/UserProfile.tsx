@@ -1111,10 +1111,9 @@ const UserProfile: React.FC = () => {
  }
  }
  }
- // 2. Terminate Firestore to close listeners before auth sign-out
- const { terminate } = await import('firebase/firestore');
- await terminate(db).catch(() => {});
- // 3. Clear localStorage
+ // The app owns the shared Firestore client. Account deletion can fail or
+ // require reauthentication, so this flow must leave that client usable.
+ // 2. Clear localStorage
  localStorage.removeItem(userProfileStorageKey(user.uid));
  localStorage.removeItem(userWeatherCacheKey(user.uid));
  localStorage.removeItem(userLocationCacheKey(user.uid));
@@ -1122,7 +1121,7 @@ const UserProfile: React.FC = () => {
  localStorage.removeItem('morning_weather_cache');
  localStorage.removeItem('user_location_cache');
  localStorage.removeItem('frontaliere_achievements');
- // 4. Delete Firebase Auth account
+ // 3. Delete Firebase Auth account
  const deleted = await deleteCurrentUser();
  if (deleted) {
  localStorage.removeItem('newsletter_subscribed');
