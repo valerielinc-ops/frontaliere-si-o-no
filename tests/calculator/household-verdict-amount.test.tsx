@@ -31,6 +31,8 @@ const family: SimulationInputs = {
 };
 
 beforeEach(() => {
+  // Svuota anche la copia in memoria di storageAvailability, poi lo storage.
+  writeSavedInputs(DEFAULT_INPUTS);
   window.localStorage.clear();
   window.history.replaceState(null, '', '/');
 });
