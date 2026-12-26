@@ -329,9 +329,9 @@ async function inspectLivePage(pageUrl) {
 /**
  * Confirm archive provenance independently of sitemap omissions. The crawler
  * must have successfully read the exact canonical page on the live build and
- * observed its noindex tag. A positive active-detail signal wins.
+ * observed its noindex tag. Sitemap data plays no role in this proof.
  */
-export function hasConfirmedExpiredJobArchive(pageUrl, live, sitemapSignals, inspection, buildTimestamp) {
+export function hasConfirmedExpiredJobArchive(pageUrl, live, inspection, buildTimestamp) {
   const normalizedUrl = normalizedPublicUrl(pageUrl);
   if (!normalizedUrl
     || normalizedPublicUrl(inspection?.canonical) !== normalizedUrl
@@ -343,13 +343,10 @@ export function hasConfirmedExpiredJobArchive(pageUrl, live, sitemapSignals, ins
     return false;
   }
 
-  // A sitemap can contradict the positive proof. Missing rows are expected
-  // in partial inventories and cannot supply the proof on their own.
   return live?.noindex === true
     && live.liveCanonical === normalizedUrl
     && live.expiredStaticPath === new URL(normalizedUrl).pathname
-    && live.isArchiveTemplate === true
-    && !hasAuthoritativeSitemapDetailSignal(pageUrl, sitemapSignals);
+    && live.isArchiveTemplate === true;
 }
 
 export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
@@ -388,6 +385,7 @@ export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
       detailPageSignal,
       shouldInspect: true,
       issue: 'missing-jobposting',
+      inspectArchive: live?.isArchiveTemplate === true && !authoritativeSitemapDetailSignal,
       skipped: false,
     };
   }
@@ -622,7 +620,7 @@ async function main() {
       continue;
     }
     if (classification.issue === 'missing-jobposting') {
-      if (live.isArchiveTemplate === true) {
+      if (classification.inspectArchive) {
         pendingArchiveAlerts.add(pageUrl);
       } else {
         log('  ❌', `${shortPath} — live detail page has no JobPosting JSON-LD`);
@@ -674,7 +672,7 @@ async function main() {
     const shortPath = path.slice(0, 60);
 
     if (pendingArchiveAlerts.has(pageUrl)
-      && hasConfirmedExpiredJobArchive(pageUrl, live, sitemapSignals, result, liveBuild?.timestamp)) {
+      && hasConfirmedExpiredJobArchive(pageUrl, live, result, liveBuild?.timestamp)) {
       pendingArchiveAlerts.delete(pageUrl);
       log('  ↪️', `${shortPath} — current GSC crawl confirms the noindex archive`);
       await sleep(150);

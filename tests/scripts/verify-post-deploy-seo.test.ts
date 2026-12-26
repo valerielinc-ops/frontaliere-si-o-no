@@ -115,16 +115,15 @@ describe('post-deploy SEO verification', () => {
       indexingState: 'BLOCKED_BY_META_TAG',
       pageFetchState: 'SUCCESSFUL',
     };
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, undefined, buildTimestamp)).toBe(false);
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, { error: 'quota' }, buildTimestamp)).toBe(false);
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, { error: 'request-failed' }, buildTimestamp)).toBe(false);
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, inspection, buildTimestamp)).toBe(true);
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, inspection, buildTimestamp + 86_400_000)).toBe(false);
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, inspection, undefined)).toBe(false);
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, { ...inspection, canonical: 'https://frontaliereticino.ch/' }, buildTimestamp)).toBe(false);
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, { ...inspection, pageFetchState: 'SOFT_404' }, buildTimestamp)).toBe(false);
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, { ...inspection, indexingState: 'INDEXING_ALLOWED' }, buildTimestamp)).toBe(false);
-    expect(hasConfirmedExpiredJobArchive(pageUrl, live, new Map([[pageUrl, true]]), inspection, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, undefined, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { error: 'quota' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { error: 'request-failed' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inspection, buildTimestamp)).toBe(true);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inspection, buildTimestamp + 86_400_000)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inspection, undefined)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { ...inspection, canonical: 'https://frontaliereticino.ch/' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { ...inspection, pageFetchState: 'SOFT_404' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { ...inspection, indexingState: 'INDEXING_ALLOWED' }, buildTimestamp)).toBe(false);
     expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(noindex + marker), inventory).issue)
       .toBe('missing-jobposting');
     expect(classifyLiveJobCandidate(pageUrl, live, new Map()).issue).toBe('missing-jobposting');
@@ -132,8 +131,8 @@ describe('post-deploy SEO verification', () => {
     expect(classifyLiveJobCandidate(pageUrl, live, truncated).issue).toBe('missing-jobposting');
     const genericUrlset = parseLiveJobSitemapSignals('<urlset><url><loc>https://frontaliereticino.ch/other/</loc></url></urlset>');
     expect(classifyLiveJobCandidate(pageUrl, live, genericUrlset).issue).toBe('missing-jobposting');
-    expect(classifyLiveJobCandidate(pageUrl, live, new Map([[pageUrl, true]])).issue)
-      .toBe('missing-jobposting');
+    expect(classifyLiveJobCandidate(pageUrl, live, new Map([[pageUrl, true]])))
+      .toMatchObject({ issue: 'missing-jobposting', inspectArchive: false, skipped: false });
     expect(classifyLiveJobCandidate(pageUrl, { ...live, expiredStaticPath: '/wrong/' }, inventory).issue)
       .toBe('missing-jobposting');
     expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(`${noindex}<!--${body}-->`), inventory).issue)
