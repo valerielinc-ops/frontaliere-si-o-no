@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.ci.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": ".cache/tsc/tsconfig.ci-tests.tsbuildinfo"
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "public",
+    "packages/articles/content",
+    "data/blog-articles-data.ts",
+    "data/swiss-articles-data.ts",
+    "services/locales/blog-body",
+    "services/locales/blog-body-ch",
+    "services/locales/blog-meta-*.ts"
+  ]
+}

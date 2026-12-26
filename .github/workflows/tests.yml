@@ -1855,15 +1855,15 @@ jobs:
         # le diagnostiche dei file invariati tra run dello stesso ramo. Il
         # compilatore verifica hash/opzioni prima del riuso; la cache è quindi
         # una misura di performance, non una scorciatoia del gate.
+        # Il fallback resta vincolato al fingerprint dei due progetti.
         id: tsc-cache
         if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' }}
         uses: actions/cache/restore@v6
         with:
           path: .cache/tsc
-          key: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-${{ github.sha }}
+          key: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'tsconfig.ci-tests.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-${{ github.sha }}
           restore-keys: |
-            tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-
-            tsc-incremental-${{ runner.os }}-
+            tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'tsconfig.ci-tests.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-
 
       # --- Source guards share the code checkout ----------------------------
       # Qui stava un secondo `actions/checkout@v7` (`fetch-depth: 0`,
@@ -3652,7 +3652,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: .cache/tsc
-          key: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-${{ github.sha }}
+          key: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'tsconfig.ci-tests.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-${{ github.sha }}
 
       - name: Save Vitest related graph (solo su main)
         if: ${{ github.ref == 'refs/heads/main' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (always() && steps.vitest-cache.outputs.cache-hit != 'true') }}
@@ -3672,7 +3672,7 @@ jobs:
         continue-on-error: true
         uses: actions/github-script@v9
         env:
-          CURRENT_TSC_KEY: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-${{ github.sha }}
+          CURRENT_TSC_KEY: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'tsconfig.ci-tests.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-${{ github.sha }}
           CURRENT_VITEST_KEY: vitest-transform-${{ runner.os }}-${{ hashFiles('package-lock.json', 'vitest.config.ts', '.github/workflows/tests.yml') }}-${{ github.sha }}
         with:
           script: |

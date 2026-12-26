@@ -1,72 +1,27 @@
 #!/usr/bin/env node
 /**
  * check-typecheck-baseline.mjs — gate `tsc --noEmit` con baseline + ratchet
- * (zero-Claude, deterministico). Issue #5540.
+ * (deterministico, issue #5540).
  *
- * PERCHÉ ESISTE
- * -------------
- * Fino a questa PR nessuno script di `package.json` (285) invocava `tsc`, e
- * `tests.yml` non lo nominava: i tre check che gattano una PR (`contract`,
- * `detect`, `vitest (unit + integration)`) non guardano i tipi. Nemmeno il
- * build li guarda — Vite compila con esbuild, che le annotazioni di tipo le
- * RIMUOVE senza verificarle, quindi un errore di tipo attraversa build, deploy
- * e produzione senza produrre un solo segnale. È la classe di difetto di #5533
- * (un `undefined` dove ci si aspetta un modulo) e della storia del registro ES
- * citata in CLAUDE.md (ogni pagina articolo bloccata sullo skeleton, console
- * pulita).
- *
- * PERCHÉ UNA BASELINE E NON UN GATE A ZERO
- * ----------------------------------------
- * MISURATO su origin/main 3030ae4 con tsc 5.8.3 (`npx tsc --noEmit`, 33s):
- *
- *     331 errori, 116 file
- *     307 (93%)  in  tests/          → 96 file
- *      24 ( 7%)  fuori da tests/     → 20 file
- *
- * I 307 di `tests/` non sono quasi mai un difetto del prodotto: sono mock
- * parziali confrontati con la forma INFERITA da uno script `.mjs` non tipizzato
- * (`allowJs: true`). Prova: con `allowJs: false` gli errori scendono da 331 a
- * 160 — 171 errori, il 52% del totale, esistono solo perché TS inferisce i tipi
- * dei parametri leggendo il corpo dei JS. Portarli a zero significherebbe
- * tipizzare ~980 script, non riparare un bug.
- *
- * Dei 24 fuori da `tests/`, 20 sono conseguenze STRUTTURALI del confine fra i
- * due repo, e "ripararli" romperebbe il mirror:
- *   - `services/articleSections.ts`, `services/router{Blog,Swiss}Data.ts`,
- *     `build-plugins/shared/articleReaders.ts` importano `./engine/siteShell`
- *     & co. con path relativi che risolvono su `nanakokyobashi-rgb/…`, dove
- *     `engine/` è un fratello. Sul sito quel path non esiste per costruzione.
- *   - `data/{blog,swiss}-articles-data.ts` sono symlink a
- *     `packages/articles/content/`: TS risolve `./blogImageCdnMirror` relativo
- *     al path del LINK, non del target. Rollup/esbuild fanno il realpath, per
- *     cui a runtime funziona.
- *   - `services/seo/seo-blog*.ts` (8) importano `./seoMetadataType`, che non
- *     esiste: sono `import type`, quindi esbuild li strippa e non si vede.
- * Restano 4 errori di tipo veri, in 4 componenti diversi (vedi baseline).
- *
- * Quindi: il numero NON può andare a zero senza toccare il confine fra i repo.
- * Renderlo visibile e non-peggiorabile è il valore ottenibile oggi.
- *
- * DUE LIVELLI, PERCHÉ NON HANNO LO STESSO RAPPORTO SEGNALE/RUMORE
- * ---------------------------------------------------------------
- *   BLOCCANTE (tutto ciò che NON sta sotto `tests/`): baseline PER FILE.
- *     Un file nuovo con errori, o un file esistente che ne guadagna, → exit 1.
- *     È la superficie che finisce in produzione, e cambia di rado.
- *
- *   INFORMATIVO (`tests/`): solo il TOTALE, confrontato con la baseline.
- *     Se cresce esce un `::warning::`, mai exit 1. Su questo repo atterrano
- *     decine di test al giorno da più agenti in parallelo: un gate per-file su
- *     `tests/` andrebbe rosso di continuo per mock parziali innocui e
- *     avvelenerebbe il ciclo di auto-merge, che è esattamente il modo in cui un
- *     gate diventa rumore da aggirare.
+ * Il progetto tsconfig.ci.json misura il codice fuori da tests/ con la
+ * baseline per file e il ratchet sui cali. Il progetto tsconfig.ci-tests.json
+ * conserva il contesto completo dei test e riporta solo i diagnostici sotto
+ * tests/; ha una cache incrementale separata. In CI gira solo sui push a main.
+ * Se il progetto informativo fallisce, segnala «tests/ non misurati» con un
+ * warning. Il verdetto resta quello del progetto bloccante.
  *
  * USO
  *   node scripts/ci/check-typecheck-baseline.mjs                  # gate
- *   node scripts/ci/check-typecheck-baseline.mjs --list           # tutti gli errori correnti
+ *   node scripts/ci/check-typecheck-baseline.mjs --list           # diagnostici
+ *   node scripts/ci/check-typecheck-baseline.mjs --json           # diagnostici e conteggi
  *   node scripts/ci/check-typecheck-baseline.mjs --write-baseline # rigenera (richiede review)
  *
+ * In locale le opzioni di report e rigenerazione misurano entrambi i progetti.
+ * La rigenerazione richiede entrambi i risultati. Un totale informativo
+ * indisponibile è null in JSON; total conta solo i diagnostici misurati.
+ *
  * Exit: 0 = nessuna regressione bloccante; 1 = regressione; 2 = errore d'uso
- *       o `tsc` non eseguibile (MAI fail-open: se non si misura, si fallisce).
+ *       o misura bloccante inaffidabile.
  *
  * WORKTREE SPARSE: SI MISURA LO STESSO, DICHIARANDO COSA NON SI È MISURATO
  * -------------------------------------------------------------------------
@@ -128,6 +83,7 @@ const TSC_BIN = path.join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc');
 // excluded it from this baseline gate. Keep that established boundary explicit
 // so a full checkout does not turn the typecheck into a multi-GB OOM scan.
 const TSC_PROJECT = path.join(ROOT, 'tsconfig.ci.json');
+const TSC_TESTS_PROJECT = path.join(ROOT, 'tsconfig.ci-tests.json');
 const TSC_LISTED_FILE_RE = /(?:^|[/\\])[^/\\\r\n]+\.(?:d\.ts|[cm]?tsx?|[cm]?jsx?)$/u;
 
 /** Prefissi il cui conteggio è informativo, non bloccante. */
@@ -156,29 +112,27 @@ function isWorktreeIncomplete() {
   return missingFullCheckoutArtifacts(ROOT).length > 0;
 }
 
-function runTsc() {
-  if (!fs.existsSync(TSC_BIN)) {
-    console.error(`✗ typescript non installato (${path.relative(ROOT, TSC_BIN)} assente). Esegui \`npm ci\`.`);
-    process.exit(2);
-  }
-  const res = spawnSync(process.execPath, [TSC_BIN, '--noEmit', '--pretty', 'false', '--listFiles', '--project', TSC_PROJECT], {
+function runTsc(project = TSC_PROJECT) {
+  const res = spawnSync(process.execPath, [TSC_BIN, '--noEmit', '--pretty', 'false', '--listFiles', '--project', project], {
     cwd: ROOT,
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
   });
-  if (res.error) {
-    console.error(`✗ impossibile eseguire tsc: ${res.error.message}`);
-    process.exit(2);
-  }
-  // tsc: 0 = pulito, 1/2 = errori di tipo. Qualunque altro codice (o un kill per
-  // OOM, signal != null) NON è una misura: fallire, mai passare in silenzio.
+  if (res.error) throw new Error(`impossibile eseguire tsc: ${res.error.message}`);
+  const output = `${res.stdout || ''}\n${res.stderr || ''}`;
   if (res.signal || (res.status !== 0 && res.status !== 1 && res.status !== 2)) {
-    console.error(`✗ tsc terminato in modo anomalo (status=${res.status} signal=${res.signal}).`);
-    console.error((res.stdout || '').slice(-4000));
-    console.error((res.stderr || '').slice(-4000));
-    process.exit(2);
+    throw new Error(
+      `tsc terminato in modo anomalo (status=${res.status} signal=${res.signal}).\n` +
+      `${(res.stdout || '').slice(-4000)}\n${(res.stderr || '').slice(-4000)}`,
+    );
   }
-  return `${res.stdout || ''}\n${res.stderr || ''}`;
+  const fileCount = countTscFiles(output);
+  if (!fileCount) throw new Error('tsc ha misurato zero file.');
+  const { errors, skipped } = parseTsc(output);
+  if (skipped || (res.status !== 0 && errors.length === 0)) {
+    throw new Error(`diagnostici tsc inaffidabili (status=${res.status}, righe non riconosciute=${skipped}).`);
+  }
+  return { errors, fileCount };
 }
 
 function countTscFiles(output) {
@@ -291,14 +245,7 @@ const jsonOutput = args.includes('--json');
 const sparse = isWorktreeIncomplete();
 const missingArtifacts = sparse ? missingFullCheckoutArtifacts(ROOT) : [];
 
-// La modalità degradata è per il LOCALE. In CI resta l'abort di sempre: il job
-// `vitest (unit + integration)` gira su un checkout sparse anche lui, ma con i
-// target dei symlink materializzati file per file (`tests.yml`,
-// `/packages/articles/content/blog-articles-data.ts` & co.), quindi il probe è
-// falso e la misura è piena. Se un giorno quel profilo perdesse un carve-out,
-// senza questo guard il check che GOVERNA l'auto-merge scivolerebbe in silenzio
-// nella misura degradata — cioè un gate abbassato senza che nessuno l'abbia
-// deciso (non-negotiable #1). Meglio rosso e visibile.
+// In CI le sentinelle devono risolvere: la modalità degradata è solo locale.
 if (sparse && process.env.GITHUB_ACTIONS === 'true') {
   console.error('✗ worktree incompleto in CI: un artefatto sentinella non risolve.');
   console.error(`  Artefatti sentinella mancanti: ${missingArtifacts.join(', ')}`);
@@ -336,22 +283,42 @@ if (sparse) {
   }
 }
 
-const output = runTsc();
-const tscFileCount = countTscFiles(output);
-const parsed = parseTsc(output);
-const skipped = parsed.skipped;
-let errors = parsed.errors;
+let blockingMeasurement;
+try {
+  blockingMeasurement = runTsc();
+} catch (error) {
+  console.error(`✗ ${path.basename(TSC_PROJECT)}: ${error.message}`);
+  process.exit(2);
+}
+const { fileCount: tscFileCount } = blockingMeasurement;
+let errors = blockingMeasurement.errors.filter((error) => !isAdvisory(error.file));
+const inActions = process.env.GITHUB_ACTIONS === 'true';
+const mainPush = process.env.GITHUB_EVENT_NAME === 'push' && process.env.GITHUB_REF === 'refs/heads/main';
+const report = jsonOutput ? console.error : console.log;
+let advisoryMeasured = false;
+if (inActions ? mainPush : args.length > 0) {
+  try {
+    const advisory = runTsc(TSC_TESTS_PROJECT);
+    const globalError = advisory.errors.find((error) => error.file === '(global)');
+    if (globalError) throw new Error(`${globalError.code}: ${globalError.msg}`);
+    errors = errors.concat(advisory.errors.filter((error) => isAdvisory(error.file)));
+    advisoryMeasured = true;
+  } catch (error) {
+    report(`::warning title=Typecheck (tests/)::tests/ non misurati (${error.message.split('\n')[0]})`);
+  }
+} else {
+  report('ⓘ tests/ è misurato sui push a main.');
+}
 let environmentErrors = [];
 let downstreamErrors = [];
 
 if (sparse) {
   const tsconfigText = readSiteText('tsconfig.json');
   const paths = tsconfigPaths(tsconfigText ?? '{}');
-  const split = classifySparseErrors(parsed.errors, missingTracked, { paths });
+  const split = classifySparseErrors(errors, missingTracked, { paths });
   errors = split.measured;
   environmentErrors = split.environment;
   downstreamErrors = split.downstream;
-  const report = jsonOutput ? console.error : console.log;
   report(
     `⚠️ worktree sparse: misura DEGRADATA — ${missingTracked.size} file tracciati non materializzati, ` +
       `${environmentErrors.length} errori TS2307 verso di loro esclusi dalla misura, ` +
@@ -365,16 +332,14 @@ if (sparse) {
 }
 
 const current = tally(errors);
+const blockingTotal = current.total - current.advisoryTotal;
+if (!advisoryMeasured) current.advisoryTotal = null;
+const advisoryLabel = current.advisoryTotal ?? 'non misurati';
 
 if (sparse && !jsonOutput && !args.includes('--list')) {
   console.log(`   Errori misurati per file (${Object.keys(current.blocking).length} file bloccanti):`);
   for (const [file, count] of Object.entries(current.blocking)) console.log(`     ${file}: ${count}`);
-  console.log(`   Errori advisory sotto tests/: ${current.advisoryTotal}`);
-}
-
-if (skipped) {
-  console.error(`✗ ${skipped} righe con «error TS» non riconosciute dal parser: la misura non è affidabile.`);
-  process.exit(2);
+  console.log(`   Errori advisory sotto tests/: ${advisoryLabel}`);
 }
 
 if (args.includes('--json')) {
@@ -384,7 +349,7 @@ if (args.includes('--json')) {
 
 if (args.includes('--list')) {
   for (const e of errors) console.log(`${e.file}(${e.line}): ${e.code}: ${e.msg}`);
-  console.log(`\n${current.total} errori — bloccanti ${current.total - current.advisoryTotal}, tests/ ${current.advisoryTotal}`);
+  console.log(`\n${current.total} errori — bloccanti ${blockingTotal}, tests/ ${advisoryLabel}`);
   for (const [label, bucket] of [
     ["errori d'ambiente (moduli tracciati ma non materializzati)", environmentErrors],
     ['errori sulla stessa riga di un import non risolto dal profilo sparse', downstreamErrors],
@@ -397,6 +362,10 @@ if (args.includes('--list')) {
 }
 
 if (args.includes('--write-baseline')) {
+  if (!advisoryMeasured) {
+    console.error('✗ --write-baseline richiede una misura completa di tests/.');
+    process.exit(2);
+  }
   writeBaseline(current, errors);
   process.exit(0);
 }
@@ -415,12 +384,11 @@ for (const [file, allowed] of Object.entries(baseBlocking)) {
   if (count < allowed) improvements.push({ file, count, allowed });
 }
 
-const blockingTotal = current.total - current.advisoryTotal;
-console.log(`tsc ${tscVersion()} — ${current.total} errori (bloccanti ${blockingTotal}, tests/ ${current.advisoryTotal})`);
+console.log(`tsc ${tscVersion()} — ${current.total} errori (bloccanti ${blockingTotal}, tests/ ${advisoryLabel})`);
 console.log(`baseline    — ${baseline.total} errori (bloccanti ${baseline.blockingTotal}, tests/ ${baseline.advisoryTotal})`);
-console.log(`typecheck metrics — project=tsconfig.ci.json baseline_errors=${baseline.total} current_errors=${current.total} file_count=${tscFileCount}`);
+console.log(`typecheck metrics — project=tsconfig.ci.json baseline_errors=${baseline.blockingTotal} current_errors=${blockingTotal} file_count=${tscFileCount}`);
 
-if (current.advisoryTotal > (baseline.advisoryTotal ?? 0)) {
+if (advisoryMeasured && current.advisoryTotal > (baseline.advisoryTotal ?? 0)) {
   const delta = current.advisoryTotal - baseline.advisoryTotal;
   console.log(
     `::warning title=Typecheck (tests/)::+${delta} errori di tipo sotto tests/ ` +
