@@ -9,22 +9,21 @@
  * outpatient ambulatori in Bern, Biel, Burgdorf. Listed standalone in the
  * 2026-05 welches-spital inventory (BE, Psichiatria).
  *
- * The public careers page currently redirects to an Abacus Job Portal, while
- * older snapshots used WordPress permalinks under
- * /karriere/offene-stellen/{slug}/. Keep both source shapes trusted so a
- * platform migration does not turn a live listing into a no-jobs snapshot.
+ * The official jobs page is an Abacus SPA. Read its public publication
+ * inventory instead of trying to extract vacancies from the app shell.
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
-import { extractJobPostingLd } from './jsonld-jobposting.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
+import { resolveSpecRowSwissGeography, sourceBackedSwissJobAddressFields } from './prospector/location-evidence.mjs';
 import { createHash } from 'node:crypto';
 import { slugify } from './crawler-template.mjs';
 import {
   decodeEntities,
-  fetchHtml,
+  USER_AGENT,
   htmlToText,
   normalizeSpace,
   detectHealthcareCategory,
-  detectHealthcareEmploymentType,
   detectHealthcareExperienceLevel,
 } from './hospital-custom-html-helpers.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -41,14 +40,11 @@ const LEGACY_DETAIL_PATH_RE = /^\/karriere\/offene-stellen\/[^/#?]+\/?$/i;
 const ABACUS_DETAIL_PATH_RE = /^(?:\/[a-z]{2,3})?\/job-advertisement\/[^/?#]+(?:\/[^/?#]+)?\/?$/i;
 const ABACUS_RELATIVE_HREF_RE = /^(?:\.?\/)?(?:[a-z]{2,3}\/)?job-advertisement\//i;
 
-const POSTAL_CODE_BY_CITY = {
-  kirchlindach: '3038',
-  bern: '3000',
-  biel: '2502',
-  bienne: '2502',
-  'biel/bienne': '2502',
-  burgdorf: '3400',
-};
+const PUBLICATION_PORTAL_ID = '2731a016-29a4-4ccd-a2f0-ab3d93ca45f8';
+const OFFICIAL_BOARD = 'https://jobs.suedhang.ch/job-overview';
+const PUBLICATION_URL = `https://api.jobportal.abaservices.ch/api/publication/publications/job-portal/${PUBLICATION_PORTAL_ID}/static-button?link=${encodeURIComponent(OFFICIAL_BOARD)}`;
+const PUBLICATION_ID_RE = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+const DESCRIPTION_FIELDS = ['Introduction', 'Tasks', 'Requirements', 'Benefits'];
 
 /* ── Company Matchers ──────────────────────────────────────── */
 
@@ -121,180 +117,108 @@ function parseListing(html = '') {
   return out;
 }
 
-/* ── Detail extraction ─────────────────────────────────────── */
+async function fetchPublications() {
+  return fetchWithRetry(async () => {
+    const response = await fetch(PUBLICATION_URL, {
+      headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) {
+      const error = new Error(`Klinik Südhang publication API returned HTTP ${response.status}`);
+      error.status = response.status;
+      error.retryable = RETRYABLE_STATUS.has(response.status);
+      throw error;
+    }
+    return response.json();
+  }, { label: 'Klinik Südhang public publication inventory' });
+}
 
-function extractDetail(html = '') {
-  if (!html) return { title: '', description: '', location: '', pensum: '' };
-  const noScripts = String(html)
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '');
-
-  // Title from <h1> (or first h2 in main)
-  let title = '';
-  const h1 = noScripts.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-  if (h1) title = normalizeSpace(decodeEntities(h1[1].replace(/<[^>]+>/g, ' ')));
-
-  let body = noScripts;
-  // The description is published only from a delimited container: with no
-  // length cap, the whole-page fallback (kept for the Arbeitsort/pensum
-  // lookups below) must not become the vacancy text.
-  let bodyIsDelimited = false;
-  const startMatch = noScripts.match(/<div[^>]*class="content page-content"[^>]*>/i);
-  if (startMatch) {
-    const startIx = startMatch.index + startMatch[0].length;
-    const tail = noScripts.slice(startIx);
-    const cutMatch = tail.match(/<footer\b|<div[^>]*class="[^"]*(?:page-footer|site-footer|footer-wrap|cf-footer)/i);
-    body = cutMatch ? tail.slice(0, cutMatch.index) : tail;
-    bodyIsDelimited = Boolean(cutMatch);
-  } else {
-    const mainMatch = noScripts.match(/<main[^>]*>([\s\S]*?)<\/main>/i)
-      || noScripts.match(/<article[^>]*>([\s\S]*?)<\/article>/i)
-      || noScripts.match(/<div[^>]*class="[^"]*(?:entry-content|content-wrap|page-content)[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/i);
-    body = mainMatch ? mainMatch[1] : noScripts;
-    bodyIsDelimited = Boolean(mainMatch);
+function parsePublication(record) {
+  const id = String(record?.PublicationId || '');
+  const title = normalizeSpace(htmlToText(decodeEntities(String(record?.JobTitle || ''))));
+  if (record?.AbacusJobPortalId !== PUBLICATION_PORTAL_ID || !PUBLICATION_ID_RE.test(id)
+    || normalizeSpace(record.CompanyName) !== SUEDHANG_COMPANY_NAME || !title) {
+    throw new Error('Klinik Südhang publication has an invalid tenant, identity or title');
   }
 
-  const text = normalizeSpace(htmlToText(body));
-
-  // Heuristic location + pensum from text (e.g. "Arbeitsort Klinik Südhang, Kirchlindach")
-  let location = '';
-  const arbeitsortMatch = text.match(/Arbeitsort[: ]+([^.]{3,120}?)(?:\s+Beschäftigungsgrad|\s+Stellenantritt|\s+Pensum|\.|$)/i);
-  if (arbeitsortMatch) {
-    location = normalizeSpace(arbeitsortMatch[1]).replace(/Klinik Südhang,?\s*/i, '').trim();
+  const detail = new URL(String(record.PublicationUrlAbacusJobPortal || ''));
+  if (detail.origin !== new URL(ABACUS_PORTAL_URL).origin || detail.pathname !== `/job-advertisement/${id}`
+    || detail.username || detail.password) {
+    throw new Error(`Klinik Südhang publication has an unverified detail URL: ${id}`);
+  }
+  detail.search = '';
+  detail.hash = '';
+  const url = detail.href;
+  const sourceAddress = {
+    addressLocality: record.PlaceOfWorkCity,
+    postalCode: record.PlaceOfWorkZip,
+    addressRegion: record.PlaceOfWorkState,
+    addressCountry: record.PlaceOfWorkCountry,
+  };
+  const location = resolveSpecRowSwissGeography(sourceAddress);
+  const address = location && sourceBackedSwissJobAddressFields(sourceAddress, location);
+  const description = DESCRIPTION_FIELDS
+    .map((field) => htmlToText(decodeEntities(String(record[field] || ''))).trim())
+    .filter(Boolean).join('\n\n');
+  if (!address || !meetsSourceBodyFloor(description)) {
+    throw new Error(`Klinik Südhang publication has incomplete workplace or description evidence: ${id}`);
   }
 
-  let pensum = '';
-  const pensumMatch = text.match(/Beschäftigungsgrad[: ]+([\d\s\-–%]{3,30})/i);
-  if (pensumMatch) pensum = normalizeSpace(pensumMatch[1]);
+  const sourceLang = normalize(record.PublicationLanguage);
+  if (!['de', 'fr', 'it', 'en'].includes(sourceLang)) {
+    throw new Error(`Klinik Südhang publication has no supported source language: ${id}`);
+  }
+  const slug = slugify(`${title} ${SUEDHANG_KEY} ch`);
+  const urlHash = createHash('sha1').update(url).digest('hex').slice(0, 12);
+  const workload = Number(record.PositionLevelOfEmployment);
+  const hasWorkload = workload > 0 && workload <= 100;
+  const workloadFields = hasWorkload ? {
+    pensumMin: workload, pensumMax: workload, pensum: `${workload}%`,
+    contract: workload === 100 ? 'full-time' : 'part-time',
+    employmentType: workload === 100 ? 'FULL_TIME' : 'PART_TIME',
+  } : {};
 
   return {
+    id: `${SUEDHANG_KEY}-${urlHash}`,
+    slug,
+    slugByLocale: { [sourceLang]: slug },
+    company: SUEDHANG_COMPANY_NAME,
+    companyKey: SUEDHANG_KEY,
+    companyDomain: SUEDHANG_COMPANY_DOMAIN,
     title,
-    description: bodyIsDelimited ? text : '',
-    location,
-    pensum,
+    titleByLocale: { [sourceLang]: title },
+    description,
+    descriptionByLocale: { [sourceLang]: description },
+    needsRetranslation: true,
+    ...address,
+    url,
+    applyUrl: url,
+    source: 'Klinik Südhang Dedicated Parser (Abacus JobPortal)',
+    sourceLang,
+    crawledAt: new Date().toISOString(),
+    category: detectHealthcareCategory(title),
+    ...workloadFields,
+    experienceLevel: detectHealthcareExperienceLevel(title),
+    sector: 'Sanità / Ospedali',
+    currency: 'CHF',
+    featured: false,
+    ...sourcePostingDateFields(record.PublicationStartDateSortkey),
+    requirements: [],
+    requirementsByLocale: { [sourceLang]: [] },
   };
 }
 
-/* ── Pensum helper ───────────────────────────────────────── */
-
-function extractPensum(s = '') {
-  const rangeMatch = String(s).match(/(\d{2,3})\s*[-–]\s*(\d{2,3})\s*%/);
-  if (rangeMatch) {
-    return { min: parseInt(rangeMatch[1], 10), max: parseInt(rangeMatch[2], 10) };
-  }
-  const singleMatch = String(s).match(/(\d{2,3})\s*%/);
-  if (singleMatch) {
-    const val = parseInt(singleMatch[1], 10);
-    return { min: val, max: val };
-  }
-  return null;
-}
-
-function postalCodeFor(city = '') {
-  const key = normalize(city);
-  for (const k of Object.keys(POSTAL_CODE_BY_CITY)) {
-    if (key.includes(k)) return POSTAL_CODE_BY_CITY[k];
-  }
-  return '3038'; // default Kirchlindach
-}
-
-/* ── Main Fetch Function ──────────────────────────────────── */
-
-export async function fetchAllSuedhangJobs() {
-  console.log(`🏥 Fetching ${SUEDHANG_COMPANY_NAME} jobs`);
-  console.log(`   Listing:       ${LISTING_URL}\n`);
-
-  const listingHtml = await fetchHtml(LISTING_URL);
-  const tiles = parseListing(listingHtml);
-  console.log(`  📋 Listing tiles: ${tiles.length}`);
-
-  const jobs = [];
-  const seenUrls = new Set();
-
-  for (const tile of tiles) {
-    if (seenUrls.has(tile.url)) continue;
-    seenUrls.add(tile.url);
-
-    let detailHtml = '';
-    try {
-      detailHtml = await fetchHtml(tile.url);
-    } catch (err) {
-      console.warn(`  ⚠️ detail fetch failed (${tile.url}): ${err?.message || err}`);
-    }
-    if (jobs.length > 0) await new Promise((r) => setTimeout(r, 350));
-
-    const detail = extractDetail(detailHtml);
-    const title = normalizeSpace(detail.title || tile.titleHint);
-    if (!title || title.length < 3) continue;
-
-    // Location from detail page, fallback to title hint parsing, then default
-    let location = detail.location || '';
-    if (!location) {
-      const hintCityMatch = tile.titleHint.match(/,\s*([A-ZÄÖÜ][a-zäöü]+(?:\/[A-ZÄÖÜ][a-zäöü]+)?)\s*$/);
-      if (hintCityMatch) location = hintCityMatch[1];
-    }
-    if (!location) location = 'Kirchlindach';
-
-    const sourceLang = 'de';
-    const jobSlug = slugify(`${title} ${SUEDHANG_KEY} ch`);
-    const urlHash = createHash('sha1').update(tile.url).digest('hex').slice(0, 12);
-
-    const pensumSource = `${detail.pensum} ${title}`;
-    const pensum = extractPensum(pensumSource);
-    const employmentType = detectHealthcareEmploymentType(pensumSource);
-    const contract = pensum && pensum.max < 80 ? 'part-time' : 'full-time';
-
-    // Only source text (issue 5253): no "<title> — <company>, <place>." stub
-    // in place of a thin body. A body under the common 50-word floor gives no
-    // description (the shared pipeline's thin-source path).
-    const description = meetsSourceBodyFloor(detail.description) ? detail.description : '';
-
-    const job = {
-      id: `${SUEDHANG_KEY}-${urlHash}`,
-      slug: jobSlug,
-      slugByLocale: { [sourceLang]: jobSlug },
-      company: SUEDHANG_COMPANY_NAME,
-      companyKey: SUEDHANG_KEY,
-      companyDomain: SUEDHANG_COMPANY_DOMAIN,
-      title,
-      titleByLocale: { [sourceLang]: title },
-      description,
-      descriptionByLocale: { [sourceLang]: description },
-      needsRetranslation: true,
-      location,
-      canton: 'BE',
-      url: tile.url,
-      source: `${SUEDHANG_COMPANY_NAME} Dedicated Parser (custom HTML)`,
-      sourceLang,
-      crawledAt: new Date().toISOString(),
-
-      addressLocality: location,
-      postalCode: postalCodeFor(location),
-      addressCountry: 'CH',
-      country: 'CH',
-      category: detectHealthcareCategory(title),
-      contract,
-      employmentType,
-      experienceLevel: detectHealthcareExperienceLevel(title),
-      sector: 'Sanità / Ospedali',
-      currency: 'CHF',
-      featured: false,
-      ...sourcePostingDateFields(extractJobPostingLd(detailHtml)?.datePosted),
-      applyUrl: tile.url,
-      requirements: [],
-      requirementsByLocale: { [sourceLang]: [] },
-    };
-
-    if (pensum) {
-      job.pensumMin = pensum.min;
-      job.pensumMax = pensum.max;
-      job.pensum = pensum.min === pensum.max ? `${pensum.min}%` : `${pensum.min} - ${pensum.max}%`;
-    }
-
-    jobs.push(job);
+export async function fetchAllSuedhangJobs({ fetchInventory = fetchPublications } = {}) {
+  const payload = await fetchInventory();
+  if (!Array.isArray(payload)) throw new Error('Klinik Südhang publication API returned a non-array payload');
+  if (payload.length === 0) {
+    return markAuthoritativeEmptySnapshot([], 'Klinik Südhang official Abacus portal returned an empty publication array');
   }
 
-  console.log(`\n📋 Total ${SUEDHANG_COMPANY_NAME} jobs discovered: ${jobs.length}`);
+  const jobs = payload.map(parsePublication);
+  if (new Set(jobs.map((job) => job.id)).size !== jobs.length) {
+    throw new Error('Klinik Südhang publication API returned duplicate vacancy URLs');
+  }
   return jobs;
 }
 

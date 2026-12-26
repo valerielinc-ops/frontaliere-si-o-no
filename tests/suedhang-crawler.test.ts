@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
+  fetchAllSuedhangJobs,
   isTrustedDomain,
   parseListing,
 } from '../scripts/lib/suedhang-job-parser.mjs';
@@ -32,5 +34,54 @@ describe('Suedhang crawler', () => {
     expect(isTrustedDomain(currentJobUrl)).toBe(true);
     expect(isTrustedDomain('https://jobs.suedhang.ch/')).toBe(true);
     expect(isTrustedDomain('https://evil.jobportal.abaservices.ch/job-advertisement/x')).toBe(false);
+  });
+});
+
+describe('Südhang public publication inventory', () => {
+  const publication = {
+    AbacusJobPortalId: '2731a016-29a4-4ccd-a2f0-ab3d93ca45f8',
+    PublicationId: '3a65545b-9f99-823e-510b-0dd3414edcd8',
+    PublicationUrlAbacusJobPortal: currentJobUrl,
+    CompanyName: ' Klinik Südhang',
+    JobTitle: 'Pflegefachperson',
+    Introduction: '<p>Wir betreuen Menschen bei ihrer Therapie und arbeiten eng mit dem Pflege- und Behandlungsteam zusammen.</p>'.repeat(5),
+    PlaceOfWorkCity: 'Kirchlindach',
+    PlaceOfWorkZip: '3038',
+    PlaceOfWorkState: 'BE',
+    PlaceOfWorkCountry: 'CH',
+    PublicationLanguage: 'de',
+    PublicationStartDateSortkey: '2026-10-15',
+    PositionLevelOfEmployment: '80',
+  };
+
+  it('publishes the proven place, body, date and URL without loading the SPA', async () => {
+    const jobs = await fetchAllSuedhangJobs({ fetchInventory: async () => [publication] });
+    expect(jobs).toEqual([expect.objectContaining({
+      title: 'Pflegefachperson', url: currentJobUrl, canton: 'BE', location: 'Kirchlindach',
+      postedDate: '2026-10-15', postingDateSource: 'reported', pensum: '80%',
+    })]);
+    expect(jobs[0].description).toContain('Wir betreuen Menschen');
+  });
+
+  it.each([
+    { AbacusJobPortalId: 'other-tenant' },
+    { PublicationUrlAbacusJobPortal: 'https://evil.example/job-advertisement/3a65545b-9f99-823e-510b-0dd3414edcd8' },
+    { PlaceOfWorkCountry: 'DE' },
+    { Introduction: '' },
+  ])('rejects an incomplete or foreign row without publishing a partial snapshot (%o)', async (change) => {
+    const otherId = '01234567-89ab-4cde-8fab-0123456789ab';
+    const second = {
+      ...publication,
+      PublicationId: otherId,
+      PublicationUrlAbacusJobPortal: `https://suedhang.jobportal.abaservices.ch/job-advertisement/${otherId}`,
+      ...change,
+    };
+    await expect(fetchAllSuedhangJobs({ fetchInventory: async () => [publication, second] })).rejects.toThrow();
+  });
+
+  it('treats only a real empty array as an authoritative zero', async () => {
+    const jobs = await fetchAllSuedhangJobs({ fetchInventory: async () => [] });
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
+    await expect(fetchAllSuedhangJobs({ fetchInventory: async () => ({}) })).rejects.toThrow(/non-array/);
   });
 });
