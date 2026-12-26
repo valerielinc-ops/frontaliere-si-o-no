@@ -101266,7 +101266,7 @@
       "slugByLocale": {
         "it": "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
         "en": "employee-in-logistics-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125",
-        "de": "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125",
+        "de": "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
         "fr": "employe-in-logistique-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
       },
       "slugDisambiguator": "bfbd4125",
@@ -101316,14 +101316,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
+        "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
+        "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
       ],
       "previousSlugsByLocale": {
         "en": [
           "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
         ],
         "de": [
-          "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
+          "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
         ],
         "fr": [
           "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
@@ -105919,7 +105920,7 @@
       "streetAddress": "Malans",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-22T11:31:55.980Z"
+      "translationHoldReleasedAt": "2026-12-26T21:09:56.697Z"
     },
     {
       "id": "seco-jobroom-9df6e8ff-6c94-42d1-b7c0-3eb09e84a728",
@@ -189394,7 +189395,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-26T10:47:29.446Z",
-      "translationHoldSince": "2026-12-26T10:50:55.772Z"
+      "translationHoldReleasedAt": "2026-12-26T21:09:56.697Z"
     },
     {
       "id": "seco-jobroom-b698ff1e-deb0-46be-ba18-0cd020228015",
