@@ -28,7 +28,6 @@ import {
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { mapPool } from './prospector/polite-fetch.mjs';
 import { readAttr, scanStartTags } from './html-attr.mjs';
-import { fetchViaJinaWithRetry } from './jina-proxy.mjs';
 import {
   filterJobupCardsByEmployer,
   parseJobupLieu,
@@ -284,12 +283,13 @@ async function fetchSourcePage(url, {
   policy,
   runtime,
   accept,
+  allowJinaProxy,
 }) {
   if (typeof runtime.fetchPageImpl === 'function') {
     return pageFromResult(await runtime.fetchPageImpl(url), url);
   }
 
-  const page = await fetchRuntimePage(url, policy, runtime);
+  const page = await fetchRuntimePage(url, policy, runtime, { allowJinaProxy });
   if (accept(page.body, page.url || url)) return page;
 
   // A 200 JavaScript shell is not evidence of an empty board. Render the same
@@ -302,32 +302,6 @@ async function fetchSourcePage(url, {
     }
   }
   return page;
-}
-
-async function fetchTechnicJobupSearchPage(runtime = {}) {
-  if (typeof runtime.fetchJobupSearchImpl === 'function') {
-    return pageFromResult(
-      await runtime.fetchJobupSearchImpl(TECHNIC_EMPLOIS_JOBUP_SEARCH_URL),
-      TECHNIC_EMPLOIS_JOBUP_SEARCH_URL,
-    );
-  }
-
-  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 40_000;
-  const response = await fetchViaJinaWithRetry(TECHNIC_EMPLOIS_JOBUP_SEARCH_URL, {
-    timeoutMs,
-    format: 'html',
-  });
-  if (!response.ok) {
-    const reason = response.headers.get('x-jina-retry-reason') || `HTTP ${response.status}`;
-    const error = new Error(`Jobup listing fetch failed (${reason})`);
-    error.status = response.status;
-    error.retryable = response.status === 408 || response.status === 429 || response.status >= 500;
-    throw error;
-  }
-  return {
-    body: await response.text(),
-    url: TECHNIC_EMPLOIS_JOBUP_SEARCH_URL,
-  };
 }
 
 async function fetchTechnicPages({ spec, runtime, officialUrl }) {
@@ -361,7 +335,14 @@ async function fetchTechnicPages({ spec, runtime, officialUrl }) {
       console.warn(`⚠️ ${TECHNIC_EMPLOIS_COMPANY_NAME}: legacy Jobeo source unavailable: ${err?.message || err}`);
     }
 
-    const jobup = await fetchTechnicJobupSearchPage(runtime);
+    // Parse Jobup's origin HTML. The proxy can return a 200 wrapper without
+    // the employer cards and make a populated board look empty.
+    const jobup = await fetchSourcePage(TECHNIC_EMPLOIS_JOBUP_SEARCH_URL, {
+      policy,
+      runtime: pageRuntime,
+      accept: (html, url) => extractTechnicJobupListings(html, url).length > 0,
+      allowJinaProxy: false,
+    });
     const listings = extractTechnicJobupListings(jobup.body, jobup.url || TECHNIC_EMPLOIS_JOBUP_SEARCH_URL);
     if (listings.length) {
       console.log(`  📋 Jobup listings found: ${listings.length}`);
