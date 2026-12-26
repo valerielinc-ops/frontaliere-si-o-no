@@ -30,6 +30,7 @@ import { utcDaysBefore } from './lib/analytics-settled-window.mjs';
 import { validateMandatoryJobPostingFields } from './lib/jobposting-mandatory-fields.mjs';
 import { extractRobots, isJobDetailPath } from './lib/seo-health-contract.mjs';
 import { hasJobOrphanNoindexBridgeMarker } from '../build-plugins/shared/jobOrphanNoindexBridgeMarker.mjs';
+import { readAttr, scanMarkupStartTags } from './lib/html-attr.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
 const LISTING_PATH = '/cerca-lavoro-ticino/';
@@ -191,11 +192,16 @@ export function inspectLiveJobPostingHtml(html) {
     && !malformedJobPosting
     && ['CollectionPage', 'ItemList', 'SearchResultsPage'].some(type => schemaTypes.has(type));
   const robots = extractRobots(html);
+  const expiredMain = [...scanMarkupStartTags(html, 'main')]
+    .filter(({ raw }) => readAttr(raw, 'data-expired-static-body') === 'true');
   return {
     isJobPage: records.length > 0 || malformedJobPosting,
     isListingPage,
     noindex: robots.noindex,
     isJobOrphanNoindexBridge: hasJobOrphanNoindexBridgeMarker(html),
+    expiredStaticPath: expiredMain.length === 1
+      ? readAttr(expiredMain[0].raw, 'data-expired-static-path')
+      : null,
     records,
     errors,
   };
@@ -318,14 +324,13 @@ export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
   if (live?.isJobPage === true) {
     return { detailPageSignal, shouldInspect: true, issue: null, skipped: false };
   }
-  // A matched legacy-job bridge may be generated before the canonical detail
-  // file is available in this shard. It is intentionally noindex and carries
-  // only navigation/breadcrumb JSON-LD; do not mistake that bridge for an
-  // active detail whose JobPosting disappeared. An authoritative active
-  // sitemap signal still wins, so an accidental noindex on a real detail is
-  // reported by the branch below.
+  const normalizedUrl = live?.expiredStaticPath ? normalizedPublicUrl(pageUrl) : null;
+  const isSameExpiredRoute = normalizedUrl !== null
+    && new URL(normalizedUrl).pathname === live.expiredStaticPath;
+  // The emitter identifies both unpublished bridge pages and expired
+  // landings. An active sitemap entry still requires a valid JobPosting.
   if (
-    live?.isJobOrphanNoindexBridge === true
+    (live?.isJobOrphanNoindexBridge === true || isSameExpiredRoute)
     && live?.noindex === true
     && !authoritativeSitemapDetailSignal
   ) {

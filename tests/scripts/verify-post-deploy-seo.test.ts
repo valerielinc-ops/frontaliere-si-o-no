@@ -96,6 +96,24 @@ describe('post-deploy SEO verification', () => {
     expect(hasJobOrphanNoindexBridgeMarker('<meta name="frontaliereticino-bridge content=job-orphan-noindex>')).toBe(false);
   });
 
+  it('recognizes only the matching expired page and keeps an active sitemap contradiction visible', () => {
+    const path = '/cerca-lavoro-ticino/project-manager-delle-comunicazione-ail-lugano/';
+    const pageUrl = `https://frontaliereticino.ch${path}`;
+    const body = `<main data-expired-static-body=true data-expired-static-path="${path}"></main>`;
+    const noindex = '<meta name=robots content=noindex,follow>';
+    const live = inspectLiveJobPostingHtml(`${noindex}${body}`);
+
+    expect(classifyLiveJobCandidate(pageUrl, live, new Map()).skipped).toBe(true);
+    expect(classifyLiveJobCandidate(pageUrl, live, new Map([[pageUrl, true]])).issue)
+      .toBe('missing-jobposting');
+    expect(classifyLiveJobCandidate(pageUrl, { ...live, expiredStaticPath: '/wrong/' }).issue)
+      .toBe('missing-jobposting');
+    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(`${noindex}<!--${body}-->`)).issue)
+      .toBe('missing-jobposting');
+    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(body)).issue)
+      .toBe('missing-jobposting');
+  });
+
   it('does not exempt an unowned noindex detail-shaped response', () => {
     const pageUrl = 'https://frontaliereticino.ch/cerca-lavoro-ticino/unowned-bridge/';
     const live = inspectLiveJobPostingHtml(`<meta name="robots" content="noindex,follow">${jsonLd({
