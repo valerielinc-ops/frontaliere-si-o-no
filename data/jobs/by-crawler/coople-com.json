@@ -95,12 +95,12 @@
     },
     {
       "id": "coople-com-ca19e2bdb615",
-      "slug": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
+      "slug": "assistente-di-cura-srk-coople-ag-uetikon-am-see",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "it": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "en": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        "it": "assistente-di-cura-srk-coople-ag-uetikon-am-see",
+        "en": "nursing-assistant-srk-coople-ag-uetikon-am-see-31217b",
+        "fr": "auxiliaire-de-sante-crs-coople-ag-uetikon-am-see"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -162,16 +162,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:59:37.870Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T21:31:44.376Z"
+      "firstSeenAt": "2026-12-24T21:31:44.376Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-7394c447bc77",
-      "slug": "pflegehelfer-in-altendorf-coople-com-ch",
+      "slug": "assistente-di-cura-coople-ag-altendorf",
       "slugByLocale": {
         "de": "pflegehelfer-in-altendorf-coople-com-ch",
-        "it": "pflegehelfer-in-altendorf-coople-com-ch",
-        "en": "pflegehelfer-in-altendorf-coople-com-ch",
-        "fr": "pflegehelfer-in-altendorf-coople-com-ch"
+        "it": "assistente-di-cura-coople-ag-altendorf",
+        "en": "care-assistant-coople-ag-altendorf",
+        "fr": "aide-soignant-e-coople-ag-altendorf"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -233,16 +244,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:59:37.870Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:59:37.870Z"
+      "firstSeenAt": "2026-12-26T09:59:37.870Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-altendorf-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-altendorf-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-altendorf-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-f38d8e7a6cc3",
-      "slug": "32012106-caisse-secteur-fashion-sion-coople-com-ch",
+      "slug": "32012106-fondo-settore-moda-coople-ag-sion",
       "slugByLocale": {
         "fr": "32012106-caisse-secteur-fashion-sion-coople-com-ch",
-        "it": "32012106-caisse-secteur-fashion-sion-coople-com-ch",
-        "en": "32012106-caisse-secteur-fashion-sion-coople-com-ch",
-        "de": "32012106-caisse-secteur-fashion-sion-coople-com-ch"
+        "it": "32012106-fondo-settore-moda-coople-ag-sion",
+        "en": "32012106-fashion-sector-fund-coople-ag-sion",
+        "de": "32012106-modefonds-coople-ag-sion"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -304,16 +326,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:59:37.869Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:59:37.869Z"
+      "firstSeenAt": "2026-12-26T09:59:37.869Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "32012106-caisse-secteur-fashion-sion-coople-com-ch"
+        ],
+        "en": [
+          "32012106-caisse-secteur-fashion-sion-coople-com-ch"
+        ],
+        "de": [
+          "32012106-caisse-secteur-fashion-sion-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-1fd6281ee1b7",
-      "slug": "foodrunner-flims-coople-com-ch",
+      "slug": "ruolo-di-cibo-coople-ag-flims",
       "slugByLocale": {
         "de": "foodrunner-flims-coople-com-ch",
-        "it": "foodrunner-flims-coople-com-ch",
+        "it": "ruolo-di-cibo-coople-ag-flims",
         "en": "foodrunner-flims-coople-com-ch",
-        "fr": "foodrunner-flims-coople-com-ch"
+        "fr": "runner-alimentaire-coople-ag-flims"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -376,7 +409,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:59:37.869Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:59:37.869Z"
+      "firstSeenAt": "2026-12-26T09:59:37.869Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "foodrunner-flims-coople-com-ch"
+        ],
+        "fr": [
+          "foodrunner-flims-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-a2842ec2c443",
@@ -637,12 +678,12 @@
     },
     {
       "id": "coople-com-d3f3e2945894",
-      "slug": "serviceangestellte-coople-ag-wiesenberg",
+      "slug": "lavoratori-di-servizi-coople-ag-wiesenberg",
       "slugByLocale": {
         "de": "serviceangestellte-wiesenberg-coople-com-ch",
-        "it": "serviceangestellte-coople-ag-wiesenberg",
-        "en": "serviceangestellte-coople-ag-wiesenberg",
-        "fr": "serviceangestellte-coople-ag-wiesenberg"
+        "it": "lavoratori-di-servizi-coople-ag-wiesenberg",
+        "en": "service-workers-coople-ag-wiesenberg",
+        "fr": "travailleurs-des-services-coople-ag-wiesenberg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -690,16 +731,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "serviceangestellte-wiesenberg-coople-com-ch"
+          "serviceangestellte-wiesenberg-coople-com-ch",
+          "serviceangestellte-coople-ag-wiesenberg"
         ],
         "en": [
-          "serviceangestellte-wiesenberg-coople-com-ch"
+          "serviceangestellte-wiesenberg-coople-com-ch",
+          "serviceangestellte-coople-ag-wiesenberg"
         ],
         "fr": [
-          "serviceangestellte-wiesenberg-coople-com-ch"
+          "serviceangestellte-wiesenberg-coople-com-ch",
+          "serviceangestellte-coople-ag-wiesenberg"
+        ],
+        "de": [
+          "serviceangestellte-coople-ag-wiesenberg"
         ]
       },
       "previousSlugs": [
+        "serviceangestellte-coople-ag-wiesenberg",
         "serviceangestellte-wiesenberg-coople-com-ch"
       ],
       "salaryMin": 69500,
@@ -1488,12 +1536,12 @@
     },
     {
       "id": "coople-com-4335753d4c86",
-      "slug": "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see",
+      "slug": "assistente-di-cura-srk-o-ags-coople-ag-uetikon-am-see",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch",
-        "it": "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see",
-        "en": "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch"
+        "it": "assistente-di-cura-srk-o-ags-coople-ag-uetikon-am-see",
+        "en": "nursing-assistant-srk-or-ags-coople-ag-uetikon-am-see",
+        "fr": "aide-soignant-e-srk-ou-ags-coople-ag-uetikon-am-see"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1541,10 +1589,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch",
+          "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see",
           "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see",
+          "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch"
+        ],
+        "de": [
+          "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see"
         ]
       },
       "previousSlugs": [
+        "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see",
         "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch"
       ],
       "salaryMin": 90500,

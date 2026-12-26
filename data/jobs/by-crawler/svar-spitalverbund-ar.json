@@ -701,12 +701,12 @@
     },
     {
       "id": "svar-spitalverbund-ar-07411f3f4838",
-      "slug": "dipl-pflegefachperson-per-la-tagesklinik-e-voruntersuchung-m-w-d-ohne-schichtdienst-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "slug": "infermiere-a-diplomato-a-per-la-clinica-diurna-e-gli-esami-preliminari-m-f-d-senza-lavoro-a-turni-spitalverbund",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-fur-die-tagesklinik-und-voruntersuchung-m-w-d-ohne-schichtdienst",
-        "it": "dipl-pflegefachperson-per-la-tagesklinik-e-voruntersuchung-m-w-d-ohne-schichtdienst-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "en": "dipl-pflegefachperson-fur-die-tagesklinik-und-voruntersuchung-m-w-d-ohne-schichtdienst",
-        "fr": "dipl-pflegefachperson-fur-die-tagesklinik-und-voruntersuchung-m-w-d-ohne-schichtdienst"
+        "it": "infermiere-a-diplomato-a-per-la-clinica-diurna-e-gli-esami-preliminari-m-f-d-senza-lavoro-a-turni-spitalverbund",
+        "en": "dipl-nursing-specialist-for-the-day-clinic-and-preliminary-examination-m-f-d-without-shift-service-spitalverbund",
+        "fr": "dipl-specialiste-des-soins-infirmiers-pour-la-clinique-de-jour-et-l-examen-preliminaire-h-f-d-sans-service-de-quart"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -754,10 +754,23 @@
       "externalId": "4121915",
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-fur-die-tagesklinik-und-voruntersuchung-m-w-d-ohne-schichtdienst",
+          "dipl-pflegefachperson-per-la-tagesklinik-e-voruntersuchung-m-w-d-ohne-schichtdienst-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "en": [
+          "dipl-pflegefachperson-per-la-tagesklinik-e-voruntersuchung-m-w-d-ohne-schichtdienst-spitalverbund-appenzell-ausserrhoden-svar-herisau",
           "dipl-pflegefachperson-fur-die-tagesklinik-und-voruntersuchung-m-w-d-ohne-schichtdienst"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-per-la-tagesklinik-e-voruntersuchung-m-w-d-ohne-schichtdienst-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+          "dipl-pflegefachperson-fur-die-tagesklinik-und-voruntersuchung-m-w-d-ohne-schichtdienst"
+        ],
+        "de": [
+          "dipl-pflegefachperson-per-la-tagesklinik-e-voruntersuchung-m-w-d-ohne-schichtdienst-spitalverbund-appenzell-ausserrhoden-svar-herisau"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-per-la-tagesklinik-e-voruntersuchung-m-w-d-ohne-schichtdienst-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "dipl-pflegefachperson-fur-die-tagesklinik-und-voruntersuchung-m-w-d-ohne-schichtdienst"
       ],
       "salaryMin": 80000,
@@ -781,10 +794,10 @@
     },
     {
       "id": "svar-spitalverbund-ar-39558bd26e17",
-      "slug": "dipl-biomedizinische-r-analytiker-in-hf-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "analista-biomedico-a-diplomato-a-sss-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "dipl-biomedizinische-r-analytiker-in-hf-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "dipl-biomedizinische-r-analytiker-in-hf-m-w-d-svar-spitalverbund-ar-herisau",
+        "it": "analista-biomedico-a-diplomato-a-sss-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "dipl-biomedizinische-r-analytiker-in-hf-m-w-d-svar-spitalverbund-ar-herisau",
         "fr": "dipl-biomedizinische-r-analytiker-in-hf-m-w-d-svar-spitalverbund-ar-herisau"
       },
@@ -849,7 +862,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:29:16.399Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T10:29:16.399Z"
+      "firstSeenAt": "2026-12-26T10:29:16.399Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-biomedizinische-r-analytiker-in-hf-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-b0dca2dacd7d",
