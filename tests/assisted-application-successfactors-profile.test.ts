@@ -123,7 +123,7 @@ describe('SuccessFactors profile page (Damiani rg82P9MP): everything filled, not
     expect(action('education')).toMatchObject({ action: 'select', value: 'High School Diploma', source: 'policy_default' });
     // One required language row: the CV's own language, the mother tongue.
     expect(action('language')).toMatchObject({ action: 'select', value: 'Italian', source: 'policy_default' });
-    expect(action('level')).toMatchObject({ action: 'select', value: 'Native', source: 'policy_default' });
+    expect(action('level')).toMatchObject({ action: 'select', value: 'Native', source: 'profile' });
     // The portal's prefilled values stay, and the site's own language selector is never touched.
     for (const domId of ['city', 'state', 'zip', 'major', 'ui-language']) expect(action(domId)).toBeUndefined();
   });

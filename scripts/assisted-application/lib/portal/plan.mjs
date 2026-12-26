@@ -1708,7 +1708,10 @@ function resolveLanguageSectionEntries(fields = [], plannedActions = [], candida
     if (!meta || meta.role !== 'language') continue;
     const chosenCode = (holdsValue(field) && languageCodeOf(field.value))
       || (actionsByFieldId.has(field.id) ? languageCodeOf(actionsByFieldId.get(field.id)?.value) : '');
-    const entry = (chosenCode && explicitLanguageEntry(candidate?.profile, chosenCode)) || entries[meta.rowIndex] || null;
+    const entry = chosenCode
+      ? explicitLanguageEntry(candidate?.profile, chosenCode)
+        || (inferredNativeLanguageCodes(candidate).has(chosenCode) ? { language: chosenCode, level: 'Native' } : null)
+      : entries[meta.rowIndex] || null;
     if (entry && !byRowKey.has(meta.rowKey)) byRowKey.set(meta.rowKey, entry);
   }
   return byRowKey;
@@ -1718,7 +1721,10 @@ function languageRowAnswer(candidate, field, resolvedRowEntries = null) {
   const meta = languageSectionRowMeta(field);
   if (!meta) return null;
   const entries = languageEntriesWithCodes(candidate);
-  const entry = resolvedRowEntries?.get(meta.rowKey) || entries[meta.rowIndex] || null;
+  const cvLanguage = languageCodeOf(candidate?.profile?.cvLanguage);
+  const inferredNativeEntry = cvLanguage && inferredNativeLanguageCodes(candidate).has(cvLanguage)
+    ? { language: cvLanguage, level: 'Native' } : null;
+  const entry = resolvedRowEntries?.get(meta.rowKey) || inferredNativeEntry || entries[meta.rowIndex] || null;
   if (!entry) return null;
   const code = languageCodeOf(entry.language);
   const options = Array.isArray(field?.options) ? field.options : [];

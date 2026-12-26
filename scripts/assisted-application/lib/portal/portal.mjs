@@ -3433,13 +3433,14 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
       && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field?.inputType || '').toLowerCase())
       && !isUnownedSearchToolbarField(field));
   const detailRouteEntryAllowed = isFieldlessJobDetailRoute(context.postingUrl)
-    || context.selectedPostingIsApplicationUrl === true;
+    || (context.selectedPostingIsApplicationUrl === true && context.postingEntry === true);
   if (context.allowSingleExternalApplicationEntry === true
     && posting && current
     && current.origin === posting.origin
     && current.pathname === posting.pathname
     && current.search === posting.search
     && detailRouteEntryAllowed
+    && Array.isArray(snapshot.fields)
     && nonSearchFields.length === 0
     && !(Array.isArray(snapshot.dialogs) && snapshot.dialogs.length)
     && scriptEntries.length >= 1 && scriptEntries.length === allEntries.length

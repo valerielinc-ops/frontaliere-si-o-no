@@ -3,15 +3,21 @@ import { JSDOM } from 'jsdom';
 import { applyActions } from '../scripts/assisted-application/lib/portal/fill.mjs';
 
 const sensitive = 'never-export-this-native-identifier';
-const markup = `<input id="${sensitive}" name="private-control-name" value="private-value" type="checkbox" data-aa-id="f22" style="display:none">
+const markup = (hidden = false) => `<input id="${sensitive}" name="private-control-name" value="private-value" type="checkbox" data-aa-id="f22" ${hidden ? 'style="display:none"' : ''}>
   <label for="${sensitive}">Private label text <a href="#private-url">policy</a></label>`;
 const openDoms: JSDOM[] = [];
 afterEach(() => { for (const dom of openDoms) dom.window.close(); openDoms.length = 0; });
 
 type Mode = 'native' | 'uncommitted' | 'label' | 'linked-label' | 'label-timeout' | 'replace' | 'checker-fails' | 'frame-reorder';
-function fixture(mode: Mode = 'native', collision = false) {
-  const doms = Array.from({ length: collision ? 2 : 1 }, () => new JSDOM(markup, { runScripts: 'outside-only' }));
-  for (const dom of doms) (dom.window as any).CSS = { escape: (value: string) => value };
+function fixture(mode: Mode = 'native', collision = false, hidden = false) {
+  const doms = Array.from({ length: collision ? 2 : 1 }, () => new JSDOM(markup(hidden), { runScripts: 'outside-only' }));
+  for (const dom of doms) {
+    (dom.window as any).CSS = { escape: (value: string) => value };
+    if (!hidden) dom.window.HTMLElement.prototype.getBoundingClientRect = () => ({
+      width: 20, height: 20, top: 0, left: 0, right: 20, bottom: 20, x: 0, y: 0,
+      toJSON: () => ({}),
+    }) as DOMRect;
+  }
   openDoms.push(...doms);
   const calls: string[] = [];
   const disposed = vi.fn(async () => {});
@@ -73,6 +79,13 @@ describe('private failed-choice evidence', () => {
     expect(f.disposed).toHaveBeenCalledOnce();
   });
 
+  it('uses the visible label first when a native choice is hidden by the widget', async () => {
+    const f = fixture('native', false, true);
+    expect(await f.run()).toEqual([{ fieldId: 'f22', ok: true }]);
+    expect(f.calls).toEqual(['0:label']);
+    expect(f.controls[0].node().checked).toBe(true);
+  });
+
   it('keeps the existing fallback sequence and successful registration unchanged', async () => {
     const f = fixture('label');
     expect(await f.run()).toEqual([{ fieldId: 'f22', ok: true }]);
@@ -86,7 +99,7 @@ describe('private failed-choice evidence', () => {
     expect(result).toMatchObject({ ok: false, error: 'choice_not_registered', choiceEvidence: {
       method: 'label', labelClickTag: 'a',
       attempts: [{ method: 'native', outcome: 'threw' }, { method: 'forced', outcome: 'threw' }, { method: 'label', outcome: 'returned' }],
-      before: { checked: false, tag: 'input', inputType: 'checkbox', hidden: true },
+      before: { checked: false, tag: 'input', inputType: 'checkbox', hidden: false },
       after: { checked: false }, identity: { sameNode: true },
     } });
     expect(f.calls).toEqual(['0:native', '0:forced', '0:label']);
