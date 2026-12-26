@@ -28,6 +28,7 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { runWithConcurrency } from './live-link-check.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
@@ -40,6 +41,8 @@ export const WEISSE_ARENA_COMPANY_DOMAIN = 'weissearena.com';
 
 const SITE_TECH_ID = 'PD6FK026203F3VBQBLO8NV79D';
 const API_BASE = 'https://emea3.recruitmentplatform.com/fo/rest/jobs';
+const BOARD_URL = 'https://www.weissearena.com/jobs/';
+const BOARD_ZERO_LABEL = 'Anzahl der Stellen, die Ihren gewählten Suchkriterien entsprechen: 0';
 const DETAIL_BASE = 'https://www.weissearena.com/jobs/details.html';
 const PAGE_SIZE = 50;
 const DETAIL_PROBE_CONCURRENCY = 4;
@@ -592,6 +595,25 @@ export function buildDetailUrl(jobId, jobTitle = '') {
 
 /* ── Main Fetch Function ──────────────────────────────────── */
 
+async function confirmOfficialBoardZero() {
+  let browser;
+  try {
+    const { chromium } = await import('playwright');
+    browser = await chromium.launch({ headless: true, timeout: 15_000 });
+    const page = await browser.newPage({ locale: 'de-CH' });
+    const response = await page.goto(BOARD_URL, { waitUntil: 'domcontentloaded', timeout: 15_000 });
+    if (!response?.ok() || page.url() !== BOARD_URL) return false;
+    const widget = page.locator('#lumesseJobsListWidget');
+    await widget.getByText(BOARD_ZERO_LABEL, { exact: true }).waitFor({ timeout: 10_000 });
+    const text = normalizeSpace(await widget.innerText());
+    return text.startsWith(`Gewählte Suchkriterien: ${BOARD_ZERO_LABEL} Stellenbezeichnung`);
+  } catch {
+    return false;
+  } finally {
+    await browser?.close().catch(() => {});
+  }
+}
+
 /**
  * Fetch all Weisse Arena Gruppe jobs.
  * Returns the parsed source-locale jobs array. Listing observation metadata is
@@ -600,14 +622,23 @@ export function buildDetailUrl(jobId, jobTitle = '') {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllWeisseArenaJobs({ existingJobs = [] } = {}) {
+export async function fetchAllWeisseArenaJobs({ existingJobs = [], confirmBoardZero = confirmOfficialBoardZero } = {}) {
   console.log(`🔍 Fetching Weisse Arena Gruppe jobs`);
   console.log(`   Source: ${DETAIL_BASE}\n`);
 
   const { listings, sourceListingSnapshot } = await fetchJobListings({ existingJobs });
   if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned from TalentLink API.');
-    return attachWeisseArenaListingMetadata([], sourceListingSnapshot, [], []);
+    const jobs = attachWeisseArenaListingMetadata([], sourceListingSnapshot, [], []);
+    // The listing count alone is an observation. It must agree with the
+    // unfiltered public widget, and the established detail check above must
+    // already have corroborated every omitted baseline ID before and after.
+    if (sourceListingSnapshot.terminalJobsCount === 0
+      && sourceListingSnapshot.absenceVerifiedJobIds.length === sourceListingSnapshot.baselineJobIds.length
+      && await confirmBoardZero() === true) {
+      return markAuthoritativeEmptySnapshot(jobs, 'TalentLink API and the unfiltered Weisse Arena job board report zero vacancies');
+    }
+    console.warn('⚠️ TalentLink returned no jobs without confirmation from the official board.');
+    return jobs;
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);

@@ -1298,6 +1298,9 @@ export async function runStandardCrawlerPipeline(config) {
     return finishWithoutPublish({ kind: 'missing-detail-url' });
   }
 
+  const weisseArenaSourceZero = companyKey === 'weisse-arena'
+    && isAuthoritativeEmptySnapshot(parsedJobs)
+    && Boolean(weisseArenaOmissionProof);
   // Only a run with an explicit proof may retire every unmatched record
   // immediately: a source-specific validator wired by the runner
   // or an empty batch the parser stamped as a source-proven zero. Validation
@@ -1310,9 +1313,9 @@ export async function runStandardCrawlerPipeline(config) {
   } = evaluateAuthoritativeSnapshot(
     parsedJobs,
     {
-      // The listing stays partial even when the detail API corroborates every
-      // omitted prior ID. The separate omission proof can only retire those IDs.
-      validateAuthoritativeSnapshot: companyKey === 'weisse-arena'
+      // Offset pagination stays partial. A stamped zero additionally
+      // requires the unfiltered public board and the full omission proof.
+      validateAuthoritativeSnapshot: companyKey === 'weisse-arena' && !weisseArenaSourceZero
         ? (jobs) => {
           if (jobs !== parsedJobs || !weisseArenaOmissionProof) return false;
           if (validateAuthoritativeSnapshot && validateAuthoritativeSnapshot(jobs) !== true) return false;
