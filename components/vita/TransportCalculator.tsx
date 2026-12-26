@@ -354,7 +354,7 @@ const TransportCalculator: React.FC = () => {
  {carFuel?.swiss
  ? t('transport.priceSourceCH', { date: formatUpdatedDate(carFuel.swiss.priceDate, locale) })
  : t('transport.priceFallbackCH', { price: FALLBACK_FUEL_PRICE_CH.toFixed(2) })}{' '}
- {t('transport.exchangeUsed', { rate: CHF_TO_EUR.toFixed(4) })}
+ {t(carFuel ? 'transport.exchangeUsed' : 'transport.exchangeFallback', { rate: CHF_TO_EUR.toFixed(4) })}
  </p>
  </div>
 

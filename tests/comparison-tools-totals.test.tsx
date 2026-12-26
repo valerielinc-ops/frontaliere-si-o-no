@@ -87,7 +87,7 @@ describe('costi di trasporto', () => {
 describe('testi nuovi', () => {
   const KEYS = [
     'costOfLiving.housing', 'costOfLiving.housing1bed', 'costOfLiving.housing3bed', 'costOfLiving.inTotal', 'costOfLiving.notInTotal',
-    'transport.priceSourceIT', 'transport.priceSourceCH', 'transport.priceFallbackIT', 'transport.priceFallbackCH', 'transport.exchangeUsed',
+    'transport.priceSourceIT', 'transport.priceSourceCH', 'transport.priceFallbackIT', 'transport.priceFallbackCH', 'transport.exchangeUsed', 'transport.exchangeFallback',
   ];
   it.each([['it', itComparatori], ['en', enComparatori], ['de', deComparatori], ['fr', frComparatori]] as const)('%s li ha tutti', (_locale, messages) => {
     for (const key of KEYS) expect((messages as Record<string, string>)[key], key).toBeTruthy();
