@@ -187,9 +187,9 @@ describe('a reader who picks a Google account while Auth is still loading', () =
     expect(pending()).toBeNull();
 
     const signingIn = page.config()!.callback({ credential: 'token', select_by: 'user' });
-    expect(pending()?.textContent).toBeTruthy();
-    await settle();
-    expect(pending()).not.toBeNull();
+    // The live region comes first and its text after: that is what gets announced.
+    expect(pending()?.textContent).toBe('');
+    await vi.waitFor(() => expect(pending()?.textContent).toBeTruthy());
 
     auth.ready();
     await signingIn;
@@ -226,6 +226,21 @@ describe('a reader who picks a Google account while Auth is still loading', () =
   });
 });
 
+describe('a custom token that no tap and no link announced', () => {
+  it('publishes the signed-in reader with no page event', async () => {
+    // The return from a guest checkout: nothing here starts Auth on its own.
+    const page = await loadPage('/iscrizione/?session_id=cs_test_example');
+    const { result } = renderHook(() => page.auth.useAuth());
+    await settle();
+    expect(page.sdk.getAuth).not.toHaveBeenCalled();
+
+    await page.auth.signInWithCustomAuthToken('token');
+
+    await vi.waitFor(() => expect(result.current.user).toMatchObject({ uid: reader.uid }));
+    expect(page.sdk.onAuthStateChanged).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('One Tap waits for Auth and leaves a signed-in reader alone', () => {
   it.each([
     ['the session marker', JOB_PATH, () => window.localStorage.setItem('frontaliere:auth-session', 'true')],
@@ -240,6 +255,17 @@ describe('One Tap waits for Auth and leaves a signed-in reader alone', () => {
     const page = await loadPage(url);
     firebaseAuth.currentUser = reader;
     await page.auth.promptOneTap({ surface: 'job_gate_inline' });
+    expect(page.sdk.getAuth).toHaveBeenCalledTimes(1);
+    expect(page.prompt).not.toHaveBeenCalled();
+  });
+
+  it('when storage cannot be read', async () => {
+    const page = await loadPage();
+    firebaseAuth.currentUser = reader;
+    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    await expect(page.auth.promptOneTap({ surface: 'job_gate_inline' })).resolves.toBeUndefined();
     expect(page.sdk.getAuth).toHaveBeenCalledTimes(1);
     expect(page.prompt).not.toHaveBeenCalled();
   });

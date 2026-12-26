@@ -177,9 +177,11 @@ function getAuthInstance(): any {
  * Unknown counts as yes.
  */
 function mayHaveAuthUser(): boolean {
- if (getAuthInstance() || _firebaseAuthLoading || shouldStartAuthImmediately()) return true;
+ if (getAuthInstance() || _firebaseAuthLoading) return true;
+ // Reading a blocked storage throws, here and in shouldStartAuthImmediately().
  try {
-  return Boolean(window.sessionStorage.getItem('auth_redirect_provider'))
+  return shouldStartAuthImmediately()
+   || Boolean(window.sessionStorage.getItem('auth_redirect_provider'))
    || hasStoredFirebaseAuthUser(window.localStorage);
  } catch {
   return true;
@@ -646,6 +648,10 @@ export async function signInWithNewsletterEmailLink(email: string, href?: string
 
 export async function signInWithCustomAuthToken(token: string): Promise<any | null> {
  try {
+ // Not always the outcome of a tap or of a link that starts Auth (a checkout
+ // return, the LinkedIn callback): start useAuth's listener now, or the
+ // interface stays signed out until it starts by itself.
+ eagerAuth();
  await ensureFirebaseAuth();
  const authInstance = getAuthInstance();
  if (!authInstance || !_authModule) return null;
@@ -2074,8 +2080,9 @@ function showSignInPending(): () => void {
  const note = document.createElement('div');
  note.setAttribute('role', 'status');
  note.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-[1000] bg-surface border border-edge rounded-xl shadow-xl px-6 py-4 text-sm text-body';
- note.textContent = t('common.loading');
  document.body.appendChild(note);
+ // Screen readers may not announce a live region that arrives already filled.
+ setTimeout(() => { note.textContent = t('common.loading'); }, 100);
  return () => note.remove();
 }
 
