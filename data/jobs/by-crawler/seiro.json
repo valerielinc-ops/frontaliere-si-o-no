@@ -2915,7 +2915,6 @@
           "medecin-superieur-medecin-superieur-psychiatrie-et-psychosomatique-prattigau-seiro-gmbh-seewis-dorf"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-11-15T09:29:16.370Z",
       "salaryMin": 109000,
       "salaryMax": 155000,
@@ -2934,8 +2933,7 @@
       "streetAddress": "Seewis Dorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T10:35:46.035Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "seiro-6c19f671f97e",

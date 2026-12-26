@@ -1,6 +1,6 @@
 {
   "companyKey": "rero-ag",
-  "companyName": "rero-ag",
+  "companyName": "RERO AG",
   "companyHost": "rero-ag.ch",
   "platform": "",
   "mode": "template",
@@ -9,6 +9,8 @@
   ],
   "detailTemplate": "/karriere/*",
   "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "verifiedEmployerDomain": "rero-ag.ch",
   "detailFetchWorkers": 4,
   "sampleVacancyCount": 2,
   "sampleTitles": [

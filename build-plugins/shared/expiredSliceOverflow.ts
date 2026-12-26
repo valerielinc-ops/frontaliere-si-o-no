@@ -112,6 +112,13 @@ export class ExpiredSliceOverflow<T> {
   /** Digest of the record's JSON, taken when it was written: no disk read. */
   recordDigest(slug: string): string | undefined { return this.entries.get(slug)?.digest; }
 
+  /** Token for the object a get() would return from the existing parse cache. */
+  cachedReferenceFor(slug: string, referenceOf: (record: T) => number): number | undefined {
+    const entry = this.entries.get(slug);
+    const parsed = entry && this.parsed.get(entry);
+    return parsed === undefined ? undefined : referenceOf(parsed);
+  }
+
   /** A second consumer can refer to an existing disk record without loading it. */
   retain(slug: string, key: string): boolean {
     const entry = this.entries.get(slug);
@@ -304,6 +311,7 @@ type OwnSlug = { identity: number; named: boolean; ambiguous: boolean; moves: bo
 type PathScopedArchiveOwner<T> = {
   job: T;
   identity: number;
+  reference: number;
   locale: string;
   slug: string;
   path: string;
@@ -344,10 +352,15 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private pathScopedOrder = new Map<string, number>();
   private unresolvedPathClaims = new Map<string, Map<string, number>>();
   private identities = new WeakMap<T, number>();
+  private references = new WeakMap<T, number>();
+  private referenceSequence = { next: 0 };
   // archiveIdentity() -> a small number. Shared with `inferred`, whose claims
   // and owners move here in adoptInferred().
   private identityNumbers = new Map<number, number>();
   private identityKeys: number[] = [];
+  // Small, optional plans for downstream route consumers. Values are supplied
+  // only for selected owners and must not retain archive rows.
+  private selectedMetadata = new Map<string, unknown>();
   private redirectClaims = new Map<string, T | null>();
   // jobDetailOwnershipRouteClaimsFor() derives every locale × alias route of a
   // record; add() needs the claims of one slug several times per variant. Group
@@ -379,14 +392,17 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       retain: (slug, key) => overflow.retain(INFERRED_KEY + slug, INFERRED_KEY + key),
     }, includes);
     this.inferred.identityNumbers = this.identityNumbers;
+    this.inferred.references = this.references;
+    this.inferred.referenceSequence = this.referenceSequence;
   }
 
   add(
     jobs: Iterable<T>, memoryLimit: number, recency: (job: T) => number, include = this.includes,
     observe?: (job: T, slug: string, slugClaims: readonly RouteClaim[]) => void,
+    metadataForSelectedOwner?: (job: T, slug: string) => unknown,
   ): number {
     try {
-      return this.addRecords(jobs, memoryLimit, recency, include, observe);
+      return this.addRecords(jobs, memoryLimit, recency, include, observe, metadataForSelectedOwner);
     } finally {
       this.routeClaimMemo = [];
       if (this.inferred) this.inferred.routeClaimMemo = [];
@@ -416,9 +432,10 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       const claim = this.claims.get(slug);
       if (claim && free(slug, own) && !(own.moves && contested.has(slug)) && this.overflow.retain(OWN_SLUG_KEY + slug, slug)) {
         this.claims.set(slug, { ...claim, rank: 2, identity: own.identity, verified: true });
+        this.transferSelectedMetadata(OWN_SLUG_KEY + slug, slug);
         adopted++;
         if (own.moves) moved++;
-      }
+      } else this.selectedMetadata.delete(OWN_SLUG_KEY + slug);
       this.overflow.delete(OWN_SLUG_KEY + slug);
     }
     this.ownSlugs.clear();
@@ -430,6 +447,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     const prior = this.ownSlugs.get(slug);
     if (prior && prior.identity !== identity) {
       prior.ambiguous = true;
+      this.selectedMetadata.delete(OWN_SLUG_KEY + slug);
       return false;
     }
     if (prior?.named) return false;
@@ -459,10 +477,13 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     let adopted = 0;
     for (const [slug, claim] of inferred.claims) {
       const own = this.claims.get(slug);
-      if (!own?.explicit && !own?.verified && !this.pathScopedSlugs.has(slug)
+      const wasAdopted = !own?.explicit && !own?.verified && !this.pathScopedSlugs.has(slug)
         && !this.unpublishedInferred.has(slug)
-        && this.adoptInferredSlug(inferred, slug)) {
+        && this.adoptInferredSlug(inferred, slug);
+      if (wasAdopted) {
         this.claims.set(slug, claim);
+        if (this.pathScopedSlugs.has(slug)) this.selectedMetadata.delete(slug);
+        else this.transferSelectedMetadataFrom(inferred, slug, slug);
         adopted++;
       }
       this.overflow.delete(INFERRED_KEY + slug);
@@ -504,6 +525,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private addRecords(
     jobs: Iterable<T>, memoryLimit: number, recency: (job: T) => number, include: (slug: string) => boolean,
     observe?: (job: T, slug: string, slugClaims: readonly RouteClaim[]) => void,
+    metadataForSelectedOwner?: (job: T, slug: string) => unknown,
   ): number {
     let retained = 0;
     for (const job of jobs) {
@@ -525,7 +547,11 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         identity ??= this.identityOf(job);
         const verified = hasRecordedJobIdentity(job) && this.locationVerified(job, slug);
         if (!verified) this.rememberUnresolvedPathClaims(job, slug, rank);
-        if (this.inferred && !verified && rank === 2 && this.observeOwnSlug(job, slug, identity)) ownSpill.push(OWN_SLUG_KEY + slug);
+        if (this.inferred && !verified && rank === 2 && this.observeOwnSlug(job, slug, identity)) {
+          const ownKey = OWN_SLUG_KEY + slug;
+          ownSpill.push(ownKey);
+          this.updateSelectedMetadata(ownKey, job, metadataForSelectedOwner, slug);
+        }
 
         const ownVerifiedPathsByLocale = new Map<string, Set<string>>();
         for (const claim of this.verifiedRouteClaims(job, slug)) {
@@ -553,12 +579,14 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
           this.primary.delete(slug);
           this.overflow.delete(slug);
           this.claims.set(slug, { rank, identity, ambiguous: true, verified: false, explicit: named });
+          this.selectedMetadata.delete(slug);
           continue;
         }
 
         if (this.pathScopedSlugs.has(slug)) {
           this.addPathScopedOwner(job, slug, identity, rank, verified);
           this.claims.set(slug, { rank, identity, ambiguous: true, verified: false, explicit: named });
+          this.selectedMetadata.delete(slug);
           continue;
         }
 
@@ -574,6 +602,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
             this.primary.delete(slug);
             this.overflow.delete(slug);
             this.claims.set(slug, { rank: Math.max(prior.rank, rank), identity, ambiguous: true, verified: false, explicit: named });
+            this.selectedMetadata.delete(slug);
             continue;
           }
         }
@@ -590,13 +619,17 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         const inMemory = this.primary.delete(slug);
         const onDisk = this.overflow.has(slug);
         this.overflow.delete(slug);
-        if (!verified || ambiguous) continue;
+        if (!verified || ambiguous) {
+          this.selectedMetadata.delete(slug);
+          continue;
+        }
         if (inMemory || (!onDisk && retained < memoryLimit)) {
           this.primary.set(slug, job);
           if (!inMemory) retained++;
         } else {
           spill.push(slug);
         }
+        this.updateSelectedMetadata(slug, job, metadataForSelectedOwner);
       }
       this.overflow.add([...spill, ...ownSpill], job, recency(job));
       if (this.inferred && !explicit) {
@@ -605,7 +638,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         // (no memory limit) the payloads go to disk, whatever the cap leaves.
         const copy = this.inference?.infer(job);
         const contested = (slug: string): boolean => include(slug) && !this.claims.get(slug)?.explicit;
-        this.inferred.addRecords([copy ?? job], memoryLimit === Infinity ? Infinity : 0, recency, contested);
+        this.inferred.addRecords(
+          [copy ?? job], memoryLimit === Infinity ? Infinity : 0, recency, contested, undefined, metadataForSelectedOwner,
+        );
         if (copy) this.markUnpublishedInferred(this.inferred, copy, contested);
       }
     }
@@ -661,6 +696,71 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     if (this.pathScopedSlugs.has(slug)) return false;
     const claim = this.claims.get(slug);
     return Boolean(claim?.verified && claim.identity === this.identityOf(job));
+  }
+
+  /** Compact archive identity used by selected-owner sidecars. */
+  identityFor(job: T): number { return this.identityOf(job); }
+
+  /** Exact row version, without retaining the row after its current owner pass. */
+  referenceFor(job: T): number {
+    let reference = this.references.get(job);
+    if (reference === undefined) {
+      reference = this.referenceSequence.next++;
+      this.references.set(job, reference);
+    }
+    return reference;
+  }
+
+  matchesIdentity(identity: number, slug: string): boolean {
+    if (this.pathScopedSlugs.has(slug)) return false;
+    const claim = this.claims.get(slug);
+    return Boolean(claim?.verified && claim.identity === identity);
+  }
+
+  matchesOwnerClaim(identity: number, rank: number, slug: string): boolean {
+    if (this.pathScopedSlugs.has(slug)) return false;
+    const claim = this.claims.get(slug);
+    return Boolean(claim?.verified && claim.identity === identity && claim.rank === rank);
+  }
+
+  matchesRouteReference(reference: number, path: string): boolean {
+    const route = path.replace(/^\/+|\/+$/g, '');
+    const claim = this.pathScopedOwners.get(route);
+    return Boolean(claim && !claim.ambiguous && claim.reference === reference);
+  }
+
+  /** Metadata for the selected owner only; callers must keep values compact. */
+  selectedMetadataFor<V>(slug: string): V | undefined {
+    return this.selectedMetadata.get(slug) as V | undefined;
+  }
+
+  selectedMetadataKeys(): IterableIterator<string> { return this.selectedMetadata.keys(); }
+  get selectedMetadataCount(): number { return this.selectedMetadata.size; }
+  clearSelectedMetadata(): void { this.selectedMetadata.clear(); }
+
+  private updateSelectedMetadata(
+    key: string, job: T | undefined,
+    metadataForSelectedOwner?: (job: T, slug: string) => unknown,
+    ownerSlug = key,
+  ): void {
+    if (!job || !metadataForSelectedOwner) {
+      this.selectedMetadata.delete(key);
+      return;
+    }
+    const metadata = metadataForSelectedOwner(job, ownerSlug);
+    if (metadata === undefined) this.selectedMetadata.delete(key);
+    else this.selectedMetadata.set(key, metadata);
+  }
+
+  private transferSelectedMetadata(from: string, to: string): void {
+    this.transferSelectedMetadataFrom(this, from, to);
+  }
+
+  private transferSelectedMetadataFrom(source: ExpiredArchiveOwnerIndex<T>, from: string, to: string): void {
+    const metadata = source.selectedMetadata.get(from);
+    if (metadata === undefined) this.selectedMetadata.delete(to);
+    else this.selectedMetadata.set(to, metadata);
+    source.selectedMetadata.delete(from);
   }
 
   private verifiedRouteClaims(job: T, slug: string): readonly RouteClaim[] {
@@ -748,6 +848,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       this.setPathScopedOwner(routePath, {
         job,
         identity,
+        reference: this.referenceFor(job),
         locale: claim.locale,
         slug,
         path: routePath,
@@ -884,7 +985,10 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     this.unresolvedPathClaims.clear();
     this.redirectClaims.clear();
     this.ownSlugs.clear();
+    this.selectedMetadata.clear();
     this.identities = new WeakMap();
+    this.references = new WeakMap();
+    this.referenceSequence = { next: 0 };
     this.identityNumbers = new Map();
   }
 }

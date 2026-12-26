@@ -13735,12 +13735,12 @@
     },
     {
       "id": "anker-swiss-f2e8f9df630d",
-      "slug": "metallbauer-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
+      "slug": "lavoratori-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
       "slugByLocale": {
         "de": "metallbauer-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
-        "it": "metallbauer-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
-        "en": "metallbauer-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
-        "fr": "metallbauer-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df"
+        "it": "lavoratori-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
+        "en": "metalworkers-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
+        "fr": "metaux-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df"
       },
       "slugDisambiguator": "f2e8f9df",
       "company": "Anker Swiss Ticino AG",
@@ -13788,26 +13788,23 @@
         "de": []
       },
       "previousSlugs": [
-        "lavoratori-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
-        "metalworkers-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
-        "metaux-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
         "metallbauer-100-anker-swiss-ticino-ag-mamishaus-cf41df5b"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "lavoratori-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
-          "metallbauer-100-anker-swiss-ticino-ag-mamishaus-cf41df5b"
+          "metallbauer-100-anker-swiss-ticino-ag-mamishaus-cf41df5b",
+          "metallbauer-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df"
         ],
         "en": [
-          "metalworkers-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
-          "metallbauer-100-anker-swiss-ticino-ag-mamishaus-cf41df5b"
+          "metallbauer-100-anker-swiss-ticino-ag-mamishaus-cf41df5b",
+          "metallbauer-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df"
         ],
         "de": [
           "metallbauer-100-anker-swiss-ticino-ag-mamishaus-cf41df5b"
         ],
         "fr": [
-          "metaux-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df",
-          "metallbauer-100-anker-swiss-ticino-ag-mamishaus-cf41df5b"
+          "metallbauer-100-anker-swiss-ticino-ag-mamishaus-cf41df5b",
+          "metallbauer-100-anker-swiss-ticino-ag-mamishaus-f2e8f9df"
         ]
       },
       "salaryMin": 73500,
@@ -13830,12 +13827,12 @@
     },
     {
       "id": "anker-swiss-3b01680b926d",
-      "slug": "dachdecker-100-anker-swiss-ticino-ag-erstfeld-3b01680b",
+      "slug": "copertura-100-anker-swiss-ticino-ag-erstfeld-3b01680b",
       "slugByLocale": {
         "de": "dachdecker-100-anker-swiss-ticino-ag-erstfeld-3b01680b",
-        "it": "dachdecker-100-anker-swiss-ticino-ag-erstfeld-3b01680b",
-        "en": "dachdecker-100-anker-swiss-ticino-ag-erstfeld-3b01680b",
-        "fr": "dachdecker-100-anker-swiss-ticino-ag-erstfeld-3b01680b"
+        "it": "copertura-100-anker-swiss-ticino-ag-erstfeld-3b01680b",
+        "en": "roofing-100-anker-swiss-ticino-ag-erstfeld-3b01680b",
+        "fr": "toiture-100-anker-swiss-ticino-ag-erstfeld-3b01680b"
       },
       "slugDisambiguator": "3b01680b",
       "company": "Anker Swiss Ticino AG",
@@ -13896,7 +13893,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T10:37:12.414Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-12T09:35:45.956Z"
+      "firstSeenAt": "2026-11-12T09:35:45.956Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-100-anker-swiss-ticino-ag-erstfeld-3b01680b"
+        ],
+        "en": [
+          "dachdecker-100-anker-swiss-ticino-ag-erstfeld-3b01680b"
+        ],
+        "fr": [
+          "dachdecker-100-anker-swiss-ticino-ag-erstfeld-3b01680b"
+        ]
+      }
     },
     {
       "id": "anker-swiss-8355718761cb",
@@ -13984,12 +13992,12 @@
     },
     {
       "id": "anker-swiss-c8d112f051a4",
-      "slug": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0",
+      "slug": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0",
       "slugByLocale": {
         "de": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0",
-        "it": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0",
-        "en": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0",
-        "fr": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0"
+        "it": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0",
+        "en": "construction-workers-construction-main-industry-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0",
+        "fr": "travailleurs-de-la-construction-construction-industrie-principale-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0"
       },
       "slugDisambiguator": "c8d112f0",
       "company": "Anker Swiss Ticino AG",
@@ -14052,16 +14060,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:37:12.397Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T10:37:12.397Z"
+      "firstSeenAt": "2026-12-26T10:37:12.397Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0"
+        ],
+        "en": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0"
+        ],
+        "fr": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-oberentfelden-c8d112f0"
+        ]
+      }
     },
     {
       "id": "anker-swiss-6f81269f5d87",
-      "slug": "fassadenbauer-100-anker-swiss-ticino-ag-dagmersellen-6f81269f",
+      "slug": "facade-costruttori-100-anker-swiss-ticino-ag-dagmersellen-6f81269f",
       "slugByLocale": {
         "de": "fassadenbauer-100-anker-swiss-ticino-ag-dagmersellen-6f81269f",
-        "it": "fassadenbauer-100-anker-swiss-ticino-ag-dagmersellen-6f81269f",
-        "en": "fassadenbauer-100-anker-swiss-ticino-ag-dagmersellen-6f81269f",
-        "fr": "fassadenbauer-100-anker-swiss-ticino-ag-dagmersellen-6f81269f"
+        "it": "facade-costruttori-100-anker-swiss-ticino-ag-dagmersellen-6f81269f",
+        "en": "facade-builders-100-anker-swiss-ticino-ag-dagmersellen-6f81269f",
+        "fr": "constructeurs-de-facade-100-anker-swiss-ticino-ag-dagmersellen-6f81269f"
       },
       "slugDisambiguator": "6f81269f",
       "company": "Anker Swiss Ticino AG",
@@ -14124,16 +14143,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:37:12.396Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T10:37:12.396Z"
+      "firstSeenAt": "2026-12-26T10:37:12.396Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fassadenbauer-100-anker-swiss-ticino-ag-dagmersellen-6f81269f"
+        ],
+        "en": [
+          "fassadenbauer-100-anker-swiss-ticino-ag-dagmersellen-6f81269f"
+        ],
+        "fr": [
+          "fassadenbauer-100-anker-swiss-ticino-ag-dagmersellen-6f81269f"
+        ]
+      }
     },
     {
       "id": "anker-swiss-73f043608026",
-      "slug": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-baar-73f04360",
+      "slug": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-baar-73f04360",
       "slugByLocale": {
         "de": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-baar-73f04360",
-        "it": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-baar-73f04360",
-        "en": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-baar-73f04360",
-        "fr": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-baar-73f04360"
+        "it": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-baar-73f04360",
+        "en": "construction-workers-construction-main-industry-100-anker-swiss-ticino-ag-baar-73f04360",
+        "fr": "travailleurs-de-la-construction-construction-industrie-principale-100-anker-swiss-ticino-ag-baar-73f04360"
       },
       "slugDisambiguator": "73f04360",
       "company": "Anker Swiss Ticino AG",
@@ -14196,16 +14226,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:37:12.395Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T10:37:12.395Z"
+      "firstSeenAt": "2026-12-26T10:37:12.395Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-baar-73f04360"
+        ],
+        "en": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-baar-73f04360"
+        ],
+        "fr": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-baar-73f04360"
+        ]
+      }
     },
     {
       "id": "anker-swiss-db13a5b9fc54",
-      "slug": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-luzern-db13a5b9",
+      "slug": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-luzern-db13a5b9",
       "slugByLocale": {
         "de": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-luzern-db13a5b9",
-        "it": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-luzern-db13a5b9",
-        "en": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-luzern-db13a5b9",
-        "fr": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-luzern-db13a5b9"
+        "it": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-luzern-db13a5b9",
+        "en": "construction-workers-construction-main-industry-100-anker-swiss-ticino-ag-luzern-db13a5b9",
+        "fr": "travailleurs-de-la-construction-construction-industrie-principale-100-anker-swiss-ticino-ag-luzern-db13a5b9"
       },
       "slugDisambiguator": "db13a5b9",
       "company": "Anker Swiss Ticino AG",
@@ -14268,16 +14309,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:37:12.395Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T10:37:12.395Z"
+      "firstSeenAt": "2026-12-26T10:37:12.395Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-luzern-db13a5b9"
+        ],
+        "en": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-luzern-db13a5b9"
+        ],
+        "fr": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-luzern-db13a5b9"
+        ]
+      }
     },
     {
       "id": "anker-swiss-1c92445fd28d",
-      "slug": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-zermatt-1c92445f",
+      "slug": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-zermatt-1c92445f",
       "slugByLocale": {
         "de": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-zermatt-1c92445f",
-        "it": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-zermatt-1c92445f",
-        "en": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-zermatt-1c92445f",
-        "fr": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-zermatt-1c92445f"
+        "it": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-zermatt-1c92445f",
+        "en": "construction-workers-construction-main-industry-100-anker-swiss-ticino-ag-zermatt-1c92445f",
+        "fr": "travailleurs-de-la-construction-construction-industrie-principale-100-anker-swiss-ticino-ag-zermatt-1c92445f"
       },
       "slugDisambiguator": "1c92445f",
       "company": "Anker Swiss Ticino AG",
@@ -14340,16 +14392,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:37:12.395Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T10:37:12.395Z"
+      "firstSeenAt": "2026-12-26T10:37:12.395Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-zermatt-1c92445f"
+        ],
+        "en": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-zermatt-1c92445f"
+        ],
+        "fr": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-zermatt-1c92445f"
+        ]
+      }
     },
     {
       "id": "anker-swiss-ceb8fbc05c25",
-      "slug": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-inwil-ceb8fbc0",
+      "slug": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-inwil-ceb8fbc0",
       "slugByLocale": {
         "de": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-inwil-ceb8fbc0",
-        "it": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-inwil-ceb8fbc0",
-        "en": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-inwil-ceb8fbc0",
-        "fr": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-inwil-ceb8fbc0"
+        "it": "edilizia-costruzione-industria-principale-100-anker-swiss-ticino-ag-inwil-ceb8fbc0",
+        "en": "construction-workers-construction-main-industry-100-anker-swiss-ticino-ag-inwil-ceb8fbc0",
+        "fr": "travailleurs-de-la-construction-construction-industrie-principale-100-anker-swiss-ticino-ag-inwil-ceb8fbc0"
       },
       "slugDisambiguator": "ceb8fbc0",
       "company": "Anker Swiss Ticino AG",
@@ -14412,16 +14475,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:37:12.389Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T10:37:12.389Z"
+      "firstSeenAt": "2026-12-26T10:37:12.389Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-inwil-ceb8fbc0"
+        ],
+        "en": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-inwil-ceb8fbc0"
+        ],
+        "fr": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-inwil-ceb8fbc0"
+        ]
+      }
     },
     {
       "id": "anker-swiss-b143fc613544",
-      "slug": "betriebsarbeiter-100-anker-swiss-ticino-ag-sissach-b143fc61",
+      "slug": "lavoratori-100-anker-swiss-ticino-ag-sissach-b143fc61",
       "slugByLocale": {
         "de": "betriebsarbeiter-100-anker-swiss-ticino-ag-sissach-b143fc61",
-        "it": "betriebsarbeiter-100-anker-swiss-ticino-ag-sissach-b143fc61",
-        "en": "betriebsarbeiter-100-anker-swiss-ticino-ag-sissach-b143fc61",
-        "fr": "betriebsarbeiter-100-anker-swiss-ticino-ag-sissach-b143fc61"
+        "it": "lavoratori-100-anker-swiss-ticino-ag-sissach-b143fc61",
+        "en": "workers-100-anker-swiss-ticino-ag-sissach-b143fc61",
+        "fr": "travailleurs-100-anker-swiss-ticino-ag-sissach-b143fc61"
       },
       "slugDisambiguator": "b143fc61",
       "company": "Anker Swiss Ticino AG",
@@ -14484,16 +14558,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:37:12.388Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T10:37:12.388Z"
+      "firstSeenAt": "2026-12-26T10:37:12.388Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsarbeiter-100-anker-swiss-ticino-ag-sissach-b143fc61"
+        ],
+        "en": [
+          "betriebsarbeiter-100-anker-swiss-ticino-ag-sissach-b143fc61"
+        ],
+        "fr": [
+          "betriebsarbeiter-100-anker-swiss-ticino-ag-sissach-b143fc61"
+        ]
+      }
     },
     {
       "id": "anker-swiss-8b57abbefe3e",
-      "slug": "asbestsanierer-100-anker-swiss-ticino-ag-bern-8b57abbe",
+      "slug": "pulitori-di-amianto-100-anker-swiss-ticino-ag-bern-8b57abbe",
       "slugByLocale": {
         "de": "asbestsanierer-100-anker-swiss-ticino-ag-bern-8b57abbe",
-        "it": "asbestsanierer-100-anker-swiss-ticino-ag-bern-8b57abbe",
-        "en": "asbestsanierer-100-anker-swiss-ticino-ag-bern-8b57abbe",
-        "fr": "asbestsanierer-100-anker-swiss-ticino-ag-bern-8b57abbe"
+        "it": "pulitori-di-amianto-100-anker-swiss-ticino-ag-bern-8b57abbe",
+        "en": "asbestos-cleaners-100-anker-swiss-ticino-ag-bern-8b57abbe",
+        "fr": "nettoyeurs-d-amiante-100-anker-swiss-ticino-ag-bern-8b57abbe"
       },
       "slugDisambiguator": "8b57abbe",
       "company": "Anker Swiss Ticino AG",
@@ -14556,7 +14641,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:37:12.386Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T10:37:12.386Z"
+      "firstSeenAt": "2026-12-26T10:37:12.386Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "asbestsanierer-100-anker-swiss-ticino-ag-bern-8b57abbe"
+        ],
+        "en": [
+          "asbestsanierer-100-anker-swiss-ticino-ag-bern-8b57abbe"
+        ],
+        "fr": [
+          "asbestsanierer-100-anker-swiss-ticino-ag-bern-8b57abbe"
+        ]
+      }
     }
   ]
 }
