@@ -858,12 +858,12 @@
     },
     {
       "id": "proton-2336c1ac7dbb",
-      "slug": "product-security-lead-proton-ch",
+      "slug": "responsabile-della-sicurezza-dei-prodotti-proton-geneva",
       "slugByLocale": {
         "en": "product-security-lead-proton-ch",
-        "it": "product-security-lead-proton-ch",
-        "de": "product-security-lead-proton-ch",
-        "fr": "product-security-lead-proton-ch"
+        "it": "responsabile-della-sicurezza-dei-prodotti-proton-geneva",
+        "de": "leiter-produktsicherheit-proton-geneva",
+        "fr": "securite-des-produits-plomb-proton-geneva"
       },
       "company": "Proton",
       "companyKey": "proton",
@@ -924,7 +924,18 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:49:10.934Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-security-lead-proton-ch"
+        ],
+        "de": [
+          "product-security-lead-proton-ch"
+        ],
+        "fr": [
+          "product-security-lead-proton-ch"
+        ]
+      }
     },
     {
       "id": "proton-e4bf8d27fb2c",

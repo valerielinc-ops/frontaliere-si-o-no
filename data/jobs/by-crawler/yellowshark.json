@@ -68423,9 +68423,9 @@
       "id": "yellowshark-68bb45f98e8b",
       "slug": "falegname-m-f-yellowshark-ag-zurich-zh-9e86b9",
       "slugByLocale": {
+        "de": "schreiner-m-w-zurich-zh-yellowshark-ch",
         "it": "falegname-m-f-yellowshark-ag-zurich-zh-9e86b9",
         "en": "carpenter-m-f-yellowshark-ag-zurich-zh",
-        "de": "schreiner-m-w-zurich-zh-yellowshark-ch",
         "fr": "menuisier-h-f-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
@@ -68469,10 +68469,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa036216/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-m-w-zurich-zh-yellowshark-ch",
-        "carpenter-m-f-yellowshark-ag-zurich-zh-bgtjuz"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-m-w-zurich-zh-yellowshark-ch"
@@ -68485,7 +68481,10 @@
           "schreiner-m-w-zurich-zh-yellowshark-ch"
         ]
       },
-      "firstSeenAt": "2026-09-28T21:58:25.453Z",
+      "previousSlugs": [
+        "schreiner-m-w-zurich-zh-yellowshark-ch",
+        "carpenter-m-f-yellowshark-ag-zurich-zh-bgtjuz"
+      ],
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -68502,7 +68501,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T09:22:38.473Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:58:25.453Z"
     },
     {
       "id": "yellowshark-dd4d08a8e35f",

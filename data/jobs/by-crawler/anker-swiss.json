@@ -2997,9 +2997,9 @@
     },
     {
       "id": "anker-swiss-9dd88a6fdf75",
-      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
       "slugByLocale": {
-        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
         "en": "electronics-assembler-installation-electrician-electrical-installer-100-anker-swiss-ticino-ag-s-9dd88a6f",
         "de": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
         "fr": "monteur-en-electronique-electricien-de-montage-installateur-electricien-100-anker-swiss-ticino-ag-s-9dd88a6f"
@@ -3049,7 +3049,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
         ],
         "en": [
           "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
@@ -4456,12 +4456,12 @@
     },
     {
       "id": "anker-swiss-e66ebebb8bd7",
-      "slug": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
+      "slug": "asciugamani-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
       "slugByLocale": {
         "de": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
-        "it": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
-        "en": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
-        "fr": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb"
+        "it": "asciugamani-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
+        "en": "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
+        "fr": "sechoirs-a-plaques-100-anker-swiss-ticino-ag-burgdorf-e66ebebb"
       },
       "slugDisambiguator": "e66ebebb",
       "company": "Anker Swiss Ticino AG",
@@ -4512,7 +4512,6 @@
         "sechoirs-a-plat-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
         "asciugamani-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
         "asciugamani-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
-        "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
         "sechoirs-a-plat-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
         "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
         "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
@@ -4520,16 +4519,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "asciugamani-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
           "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
-          "asciugamani-100-anker-swiss-ticino-ag-burgdorf-db6f558e"
+          "asciugamani-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb"
         ],
         "en": [
           "asciugamani-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
           "asciugamani-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
-          "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
           "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
-          "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-db6f558e"
+          "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb"
         ],
         "de": [
           "asciugamani-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
@@ -4542,7 +4541,8 @@
           "asciugamani-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
           "sechoirs-a-plat-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
           "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
-          "sechoirs-a-plaques-100-anker-swiss-ticino-ag-burgdorf-db6f558e"
+          "sechoirs-a-plaques-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb"
         ]
       },
       "salaryMin": 73500,

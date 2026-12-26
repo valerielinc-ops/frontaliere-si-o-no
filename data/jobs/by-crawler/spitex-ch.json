@@ -15452,12 +15452,12 @@
     },
     {
       "id": "spitex-ch-1ac275c83b17",
-      "slug": "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-per-den-spatdienst-spitex-regioseuzach-seuzach",
+      "slug": "spitex-vicino-a-winterthur-infermiere-a-diplomato-a-hf-fh-dnii-responsabile-serale-per-il-turno-tardivo-spitex",
       "slugByLocale": {
         "de": "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-fur-den",
-        "it": "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-per-den-spatdienst-spitex-regioseuzach-seuzach",
-        "en": "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-fur-den",
-        "fr": "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-fur-den"
+        "it": "spitex-vicino-a-winterthur-infermiere-a-diplomato-a-hf-fh-dnii-responsabile-serale-per-il-turno-tardivo-spitex",
+        "en": "spitex-near-winterthur-dipl-care-specialist-hf-fh-dnii-evening-responsible-for-late-service-spitex-regioseuzach-seuzach",
+        "fr": "spitex-pres-de-winterthur-dipl-specialiste-des-soins-hf-fh-dnii-responsable-du-soir-pour-service-en-retard-spitex"
       },
       "company": "Spitex RegioSeuzach",
       "companyKey": "spitex-ch",
@@ -15505,10 +15505,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-fur-den",
+          "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-per-den-spatdienst-spitex-regioseuzach-seuzach"
+        ],
+        "en": [
+          "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-per-den-spatdienst-spitex-regioseuzach-seuzach",
           "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-fur-den"
+        ],
+        "fr": [
+          "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-per-den-spatdienst-spitex-regioseuzach-seuzach",
+          "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-fur-den"
+        ],
+        "de": [
+          "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-per-den-spatdienst-spitex-regioseuzach-seuzach"
         ]
       },
       "previousSlugs": [
+        "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-per-den-spatdienst-spitex-regioseuzach-seuzach",
         "spitex-nahe-winterthur-dipl-pflegefachperson-hf-fh-dnii-abendverantwortliche-fur-den"
       ],
       "salaryMin": 90500,

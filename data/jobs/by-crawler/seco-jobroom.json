@@ -10759,7 +10759,7 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-23T15:06:07.681Z"
+      "translationHoldReleasedAt": "2026-12-26T10:10:26.800Z"
     },
     {
       "id": "seco-jobroom-007fcc24-f808-4778-b824-9c4f2c3e3dd1",
@@ -12509,9 +12509,9 @@
     },
     {
       "id": "seco-jobroom-415c03bb-6f0d-41bd-8391-214906a76e2c",
-      "slug": "business-analista-in-bi-post-ch-ag-bellinzona-415c03bb",
+      "slug": "analista-aziendale-bi-post-ch-ag-bellinzona-415c03bb",
       "slugByLocale": {
-        "it": "business-analista-in-bi-post-ch-ag-bellinzona-415c03bb",
+        "it": "analista-aziendale-bi-post-ch-ag-bellinzona-415c03bb",
         "en": "business-analyst-in-bi-post-ch-ag-bellinzona-415c03bb",
         "de": "business-analyst-in-bi-post-ch-ag-bellinzona-415c03bb",
         "fr": "analyste-metier-en-bi-post-ch-ag-bellinzona-415c03bb"
@@ -12563,14 +12563,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "business-analista-in-bi-post-ch-ag-bellinzona-415c03bb",
         "business-analyst-in-bi-post-ch-ag-bellinzona-415c03bb"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "business-analyst-in-bi-post-ch-ag-bellinzona-415c03bb"
+          "business-analyst-in-bi-post-ch-ag-bellinzona-415c03bb",
+          "business-analista-in-bi-post-ch-ag-bellinzona-415c03bb"
         ],
         "fr": [
+          "business-analista-in-bi-post-ch-ag-bellinzona-415c03bb",
           "business-analyst-in-bi-post-ch-ag-bellinzona-415c03bb"
+        ],
+        "en": [
+          "business-analista-in-bi-post-ch-ag-bellinzona-415c03bb"
+        ],
+        "de": [
+          "business-analista-in-bi-post-ch-ag-bellinzona-415c03bb"
         ]
       },
       "firstSeenAt": "2026-12-23T15:02:41.736Z",
@@ -12590,7 +12599,7 @@
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-23T15:06:07.681Z"
+      "translationHoldReleasedAt": "2026-12-26T10:10:26.800Z"
     },
     {
       "id": "seco-jobroom-4290a27d-368e-425d-9243-da996dceafc7",
@@ -13617,7 +13626,7 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-23T15:06:07.681Z"
+      "translationHoldReleasedAt": "2026-12-26T10:10:26.800Z"
     },
     {
       "id": "seco-jobroom-6c7eb0b8-3bd0-414c-9594-56afa46b98a5",
@@ -14444,7 +14453,7 @@
       "slug": "posatore-di-serramenti-randstad-mezzovico-81a39913",
       "slugByLocale": {
         "it": "posatore-di-serramenti-randstad-mezzovico-81a39913",
-        "en": "posatore-di-serramenti-randstad-mezzovico-81a39913",
+        "en": "window-installer-randstad-mezzovico-81a39913",
         "de": "posatore-di-serramenti-randstad-mezzovico-81a39913",
         "fr": "posateur-de-serramenti-randstad-mezzovico-81a39913"
       },
@@ -14499,6 +14508,9 @@
       ],
       "previousSlugsByLocale": {
         "fr": [
+          "posatore-di-serramenti-randstad-mezzovico-81a39913"
+        ],
+        "en": [
           "posatore-di-serramenti-randstad-mezzovico-81a39913"
         ]
       },
@@ -101410,7 +101422,7 @@
       "slugByLocale": {
         "it": "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
         "en": "employee-in-logistics-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125",
-        "de": "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125",
+        "de": "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
         "fr": "employe-in-logistique-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
       },
       "slugDisambiguator": "bfbd4125",
@@ -101460,14 +101472,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
+        "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
+        "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
       ],
       "previousSlugsByLocale": {
         "en": [
           "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
         ],
         "de": [
-          "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
+          "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
         ],
         "fr": [
           "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
@@ -193131,9 +193144,9 @@
     },
     {
       "id": "seco-jobroom-d15da119-7b07-4305-a033-aabd39c504b0",
-      "slug": "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers-d15da119",
+      "slug": "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers",
       "slugByLocale": {
-        "it": "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers-d15da119",
+        "it": "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers",
         "en": "fire-protection-technician-100-agi-ag-fur-isolierungen-zizers-d15da119",
         "de": "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers-d15da119",
         "fr": "technicien-en-protection-incendie-100-agi-ag-fur-isolierungen-zizers-d15da119"
@@ -193185,22 +193198,27 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers-d15da119",
         "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers",
         "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers-d15da119"
       ],
       "previousSlugsByLocale": {
         "it": [
           "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers-d15da119",
-          "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers"
+          "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers",
+          "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers-d15da119"
         ],
         "en": [
+          "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers-d15da119",
           "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers",
           "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers-d15da119"
         ],
         "de": [
+          "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers-d15da119",
           "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers"
         ],
         "fr": [
+          "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers-d15da119",
           "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers",
           "brandschutzmonteur-in-100-agi-ag-fur-isolierungen-zizers-d15da119"
         ]

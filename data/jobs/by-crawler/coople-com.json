@@ -2853,7 +2853,7 @@
       "id": "coople-com-7bd98ab77f9f",
       "slug": "lavapiatti-coople-ag-basel",
       "slugByLocale": {
-        "de": "spuler-in-basel-coople-com-ch",
+        "de": "spuler-in-coople-ag-basel",
         "it": "lavapiatti-coople-ag-basel",
         "en": "dishwasher-coople-ag-basel",
         "fr": "plongeur-plongeuse-coople-ag-basel"
@@ -2928,10 +2928,16 @@
         ],
         "fr": [
           "spuler-in-basel-coople-com-ch"
+        ],
+        "de": [
+          "spuler-in-basel-coople-com-ch"
         ]
       },
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T09:59:37.879Z"
+      "crawlerMissAt": "2026-12-26T09:59:37.879Z",
+      "previousSlugs": [
+        "spuler-in-basel-coople-com-ch"
+      ]
     },
     {
       "id": "coople-com-0af1e8ca2518",

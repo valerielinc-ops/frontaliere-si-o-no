@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "ksml-936a777d3837",
-      "slug": "stellvertretung-zyklus-3-3-lektionen-franzosisch-11-01-bis-31-07-2027-oberstufe-52551",
+      "slug": "ciclo-aggiunto-3-3-lezioni-francese-11-01-fino-al-31-07-2027-oberstufe-gemeindeverband-kirchberg-be-kirchberg-52551",
       "slugByLocale": {
         "de": "stellvertretung-zyklus-3-3-lektionen-franzosisch-11-01-bis-31-07-2027-oberstufe-52551",
-        "it": "stellvertretung-zyklus-3-3-lektionen-franzosisch-11-01-bis-31-07-2027-oberstufe-52551",
-        "en": "stellvertretung-zyklus-3-3-lektionen-franzosisch-11-01-bis-31-07-2027-oberstufe-52551",
-        "fr": "stellvertretung-zyklus-3-3-lektionen-franzosisch-11-01-bis-31-07-2027-oberstufe-52551"
+        "it": "ciclo-aggiunto-3-3-lezioni-francese-11-01-fino-al-31-07-2027-oberstufe-gemeindeverband-kirchberg-be-kirchberg-52551",
+        "en": "deputy-cycle-3-3-lessons-french-11-01-until-31-07-2027-oberstufe-gemeindeverband-kirchberg-be-kirchberg-52551",
+        "fr": "cycle-3-3-lecons-francais-11-01-jusqu-au-31-07-2027-oberstufe-gemeindeverband-kirchberg-be-kirchberg-52551"
       },
       "slugDisambiguator": "52551",
       "company": "Oberstufe Gemeindeverband Kirchberg BE",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T22:53:08.451Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T22:53:08.451Z"
+      "firstSeenAt": "2026-12-25T22:53:08.451Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretung-zyklus-3-3-lektionen-franzosisch-11-01-bis-31-07-2027-oberstufe-52551"
+        ],
+        "en": [
+          "stellvertretung-zyklus-3-3-lektionen-franzosisch-11-01-bis-31-07-2027-oberstufe-52551"
+        ],
+        "fr": [
+          "stellvertretung-zyklus-3-3-lektionen-franzosisch-11-01-bis-31-07-2027-oberstufe-52551"
+        ]
+      }
     },
     {
       "id": "ksml-3e5f00dc302e",

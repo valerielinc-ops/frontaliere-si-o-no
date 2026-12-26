@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "clinique-de-montchoisi-09119f1075df",
-      "slug": "cm-assc-clinique-de-montchoisi",
+      "slug": "assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne",
       "slugByLocale": {
-        "it": "cm-assc-clinique-de-montchoisi",
-        "en": "cm-assc-clinique-de-montchoisi",
-        "de": "cm-assc-clinique-de-montchoisi",
+        "it": "assistente-in-cure-e-salute-comunitaria-clinique-de-montchoisi-lausanne",
+        "en": "community-healthcare-assistant-clinique-de-montchoisi-lausanne",
+        "de": "fachperson-gesundheit-clinique-de-montchoisi-lausanne",
         "fr": "cm-assc-clinique-de-montchoisi"
       },
       "company": "Clinique de Montchoisi",
@@ -85,6 +85,15 @@
       "previousSlugsByLocale": {
         "fr": [
           "cm-assc-clinique-de-montchoisi-lausanne"
+        ],
+        "it": [
+          "cm-assc-clinique-de-montchoisi"
+        ],
+        "en": [
+          "cm-assc-clinique-de-montchoisi"
+        ],
+        "de": [
+          "cm-assc-clinique-de-montchoisi"
         ]
       },
       "firstSeenAt": "2026-11-13T09:29:22.840Z",
