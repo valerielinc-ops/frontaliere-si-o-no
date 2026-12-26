@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T01:34:27.793Z",
+  "generatedAt": "2026-12-26T02:33:09.498Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -31324,6 +31324,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T12:17:26.357Z"
     },
+    "guidle:A2Y5p2P::f0c3f08111214ce2bd2d1feee4624ef9bcf26b3a7c832355417e55d5873a0589": {
+      "id": "guidle:A2Y5p2P",
+      "sourceDescriptionHash": "f0c3f08111214ce2bd2d1feee4624ef9bcf26b3a7c832355417e55d5873a0589",
+      "description": "L’appuntamento è una celebrazione natalizia aperta, registrata nella categoria degli altri eventi e ospitata presso il Röm.-kath. Kirchenzentrum Christkönig, a Kloten, nel Canton Zurigo. Le informazioni disponibili collegano il carattere natalizio dell’incontro a questo centro ecclesiastico e al comune di Kloten, senza specificare un programma, attività o ulteriori elementi dell’organizzazione complessiva.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è una celebrazione natalizia aperta, registrata nella categoria degli altri eventi e ospitata presso il Röm.-kath. Kirchenzentrum Christkönig, a Kloten, nel Canton Zurigo. Le informazioni disponibili collegano il carattere natalizio dell’incontro a questo centro ecclesiastico e al comune di Kloten, senza specificare un programma, attività o ulteriori elementi dell’organizzazione complessiva.",
+        "en": "This is an open Christmas celebration, listed in the other-events category and hosted at the Röm.-kath. Kirchenzentrum Christkönig in Kloten, in the canton of Zurich. The available event details identify its seasonal character and the church-centre venue in Kloten, but provide no programme, activity description, or further information about how the gathering is organized.",
+        "de": "Es handelt sich um eine offene Weihnachtsfeier, die als sonstiger Anlass geführt wird und im Röm.-kath. Kirchenzentrum Christkönig in Kloten im Kanton Zürich stattfindet. Die Angaben benennen damit den weihnachtlichen Charakter und den kirchlichen Veranstaltungsort in Kloten; ein Programm, einzelne Aktivitäten oder weitere organisatorische Einzelheiten werden in den vorliegenden Fakten nicht genannt.",
+        "fr": "Il s’agit d’une célébration de Noël ouverte, classée parmi les autres événements et accueillie au Röm.-kath. Kirchenzentrum Christkönig, à Kloten, dans le canton de Zurich. Les informations fournies précisent le caractère de Noël du rendez-vous et son lieu, un centre ecclésiastique à Kloten, sans détailler de programme, d’activités ni d’autres aspects de son organisation."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T02:18:30.494Z"
+    },
     "guidle:A2YANiX::0e812f08a39e6b8a705158e3da489068e7f5e13c708ac324b570744d2cd5d0f1": {
       "id": "guidle:A2YANiX",
       "sourceDescriptionHash": "0e812f08a39e6b8a705158e3da489068e7f5e13c708ac324b570744d2cd5d0f1",
@@ -35145,6 +35159,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T03:16:02.827Z"
+    },
+    "guidle:A66ixY3::0620002c2d02d39678e9a467183f744dcb20d6bb5194b91dd2891017f1fbe617": {
+      "id": "guidle:A66ixY3",
+      "sourceDescriptionHash": "0620002c2d02d39678e9a467183f744dcb20d6bb5194b91dd2891017f1fbe617",
+      "description": "Fortuna Ehrenfeld si esibisce in un formato solistico al pianoforte presso la Mühle Hunziken. La sede si trova a Rubigen, nel Canton Berna.",
+      "descriptionByLocale": {
+        "it": "Fortuna Ehrenfeld si esibisce in un formato solistico al pianoforte presso la Mühle Hunziken. La sede si trova a Rubigen, nel Canton Berna.",
+        "en": "Fortuna Ehrenfeld performs in a solo piano format at Mühle Hunziken. The venue is in Rubigen, in the canton of Bern.",
+        "de": "Fortuna Ehrenfeld tritt in einem Soloformat am Klavier in der Mühle Hunziken auf. Der Veranstaltungsort liegt in Rubigen im Kanton Bern.",
+        "fr": "Fortuna Ehrenfeld se produit en solo au piano à la Mühle Hunziken. La salle se trouve à Rubigen, dans le canton de Berne."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T02:21:06.747Z"
     },
     "guidle:A69aZLL::9f2c25dfba94e9273b8988a0509bac773cb39a7b688e82ddcfaf3b5eeb2de91a": {
       "id": "guidle:A69aZLL",
@@ -40717,6 +40745,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T03:21:43.492Z"
+    },
+    "guidle:AaCSvJL::b983a2fd9a51947163038b65294721dacdb21951d8e4c0f11c6316ccc35a531b": {
+      "id": "guidle:AaCSvJL",
+      "sourceDescriptionHash": "b983a2fd9a51947163038b65294721dacdb21951d8e4c0f11c6316ccc35a531b",
+      "description": "A Kreuzlingen, il laboratorio esplora diverse modalità di pittura su supporti differenti. Acrilico, pastelli, polvere di marmo, stencil e collage offrono possibilità per lavori astratti o figurativi; i materiali sono disponibili e il corso accoglie sia chi è alle prime prove sia chi ha già esperienza.",
+      "descriptionByLocale": {
+        "it": "A Kreuzlingen, il laboratorio esplora diverse modalità di pittura su supporti differenti. Acrilico, pastelli, polvere di marmo, stencil e collage offrono possibilità per lavori astratti o figurativi; i materiali sono disponibili e il corso accoglie sia chi è alle prime prove sia chi ha già esperienza.",
+        "en": "This workshop in Kreuzlingen explores painting with varied materials and surfaces. Acrylic, pastel, marble powder, stencils and collage can be used for abstract or representational work; supplies are provided, and the course is open to newcomers and experienced painters alike.",
+        "de": "Der Kurs in Kreuzlingen verbindet Malerei mit verschiedenen Werkstoffen und Bildträgern. Schablonen, Collage, Acryl, Marmormehl und Pastellkreide eignen sich für abstrakte wie gegenständliche Ansätze; Material wird bereitgestellt, und teilnehmen können sowohl Einsteiger:innen als auch Menschen mit Malerfahrung.",
+        "fr": "À Kreuzlingen, l’atelier explore différentes façons de peindre sur divers supports. L’acrylique, le pastel, la poudre de marbre, les pochoirs et le collage permettent des réalisations abstraites ou figuratives; le matériel est fourni, et le cours s’adresse aux personnes novices comme à celles qui ont déjà une pratique."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T02:18:32.725Z"
     },
     "guidle:AaCyc9n::57516d23de6c5b2ae39f56066854d7eeaf65b3a6478b94150241927c9c8d2e29": {
       "id": "guidle:AaCyc9n",
@@ -78783,6 +78825,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-19T22:15:13.234Z"
+    },
+    "guidle:AQTGwNG::4876e3918f76351984799921c73117e84ee845d01fcc5b7cfc2ce62d78662b86": {
+      "id": "guidle:AQTGwNG",
+      "sourceDescriptionHash": "4876e3918f76351984799921c73117e84ee845d01fcc5b7cfc2ce62d78662b86",
+      "description": "L’evento si svolge al Theater Duo Fischbach, a Fischbach, ed è associato a Madlaina Küng, Philipp Langenegger e Simon Lüthi. Il programma unisce GROCK, parola e intrattenimento.",
+      "descriptionByLocale": {
+        "it": "L’evento si svolge al Theater Duo Fischbach, a Fischbach, ed è associato a Madlaina Küng, Philipp Langenegger e Simon Lüthi. Il programma unisce GROCK, parola e intrattenimento.",
+        "en": "The event takes place at Theater Duo Fischbach in Fischbach and is associated with Madlaina Küng, Philipp Langenegger and Simon Lüthi. Its programme brings together GROCK, spoken word and entertainment.",
+        "de": "Die Veranstaltung findet im Theater Duo Fischbach in Fischbach statt und ist mit Madlaina Küng, Philipp Langenegger und Simon Lüthi verbunden. Das Programm vereint GROCK, Wort und Unterhaltung.",
+        "fr": "L’événement se tient au Theater Duo Fischbach, à Fischbach, et réunit Madlaina Küng, Philipp Langenegger et Simon Lüthi. Le programme associe GROCK, la parole et le divertissement."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T02:21:22.472Z"
     },
     "guidle:AqtJZwT::59244302c74e1eb5887e0c6aafea2f565bd2a154f019af0c279bcb4f3eaf666f": {
       "id": "guidle:AqtJZwT",
@@ -193906,6 +193962,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T04:42:46.809Z"
     },
+    "myswitzerland:c293a321c96445c6b335629d78ded07f::5ff234d8662c6bbdf341da0ce4b8276458c9f63ad352bdfae1d2a8c43b503ac9": {
+      "id": "myswitzerland:c293a321c96445c6b335629d78ded07f",
+      "sourceDescriptionHash": "5ff234d8662c6bbdf341da0ce4b8276458c9f63ad352bdfae1d2a8c43b503ac9",
+      "description": "La festa di Capodanno è accompagnata dalla musica del gruppo Tryout. L’appuntamento si svolge a Prodalp, a Flumserberg.",
+      "descriptionByLocale": {
+        "it": "La festa di Capodanno è accompagnata dalla musica del gruppo Tryout. L’appuntamento si svolge a Prodalp, a Flumserberg.",
+        "en": "The New Year’s Eve event features music from the band Tryout. It takes place at Prodalp in Flumserberg.",
+        "de": "Bei der Silvesterveranstaltung sorgt die Band Tryout für Musik. Der Anlass findet auf der Prodalp in Flumserberg statt.",
+        "fr": "La soirée de fin d’année est accompagnée par la musique du groupe Tryout. Elle se déroule à Prodalp, dans le secteur de Flumserberg."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T02:20:05.548Z"
+    },
     "myswitzerland:c299ccc60c8142dd8a10b080e296b41b::2e987ab13b09ac463298160032bd4a53397dccf1d257c30817c6299f3c70a576": {
       "id": "myswitzerland:c299ccc60c8142dd8a10b080e296b41b",
       "sourceDescriptionHash": "2e987ab13b09ac463298160032bd4a53397dccf1d257c30817c6299f3c70a576",
@@ -241702,6 +241772,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-26T00:21:04.619Z"
     },
+    "tio-agenda:65463::2a039d4c812ea199e127f6777ad085b9e5195a08d7be9eb8d7d4da2e806601c6": {
+      "id": "tio-agenda:65463",
+      "sourceDescriptionHash": "2a039d4c812ea199e127f6777ad085b9e5195a08d7be9eb8d7d4da2e806601c6",
+      "description": "Il Teatro Sociale di Bellinzona ospita una rappresentazione teatrale in forma di commedia. La storia affronta i legami familiari e le differenze tra generazioni.",
+      "descriptionByLocale": {
+        "it": "Il Teatro Sociale di Bellinzona ospita una rappresentazione teatrale in forma di commedia. La storia affronta i legami familiari e le differenze tra generazioni.",
+        "en": "A theatrical comedy is scheduled at Teatro Sociale in Bellinzona. Its story examines family relationships and generational differences.",
+        "de": "Im Teatro Sociale in Bellinzona steht eine Theaterkomödie auf dem Programm. Inhaltlich geht es um familiäre Beziehungen und Unterschiede zwischen den Generationen.",
+        "fr": "Le Teatro Sociale de Bellinzone accueille une comédie théâtrale. Le récit aborde les relations familiales et les différences entre générations."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T02:18:28.083Z"
+    },
     "tio-agenda:65479::ed464217356480040b9f742f9ac4ff871b8573c2df1f299118a0239120769260": {
       "id": "tio-agenda:65479",
       "sourceDescriptionHash": "ed464217356480040b9f742f9ac4ff871b8573c2df1f299118a0239120769260",
@@ -241841,6 +241925,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-26T00:19:43.704Z"
+    },
+    "tio-agenda:65523::4b28830c33e9d8b9945ae60a084d8421b827c9d9170adb03aee17d756cef90f3": {
+      "id": "tio-agenda:65523",
+      "sourceDescriptionHash": "4b28830c33e9d8b9945ae60a084d8421b827c9d9170adb03aee17d756cef90f3",
+      "description": "Orizzonti filosofici propone un incontro con la prof.ssa Pia Campeggiani. La conferenza affronta il tema dell’interiorità attraverso il ruolo delle emozioni, dei valori e dei rapporti di potere.",
+      "descriptionByLocale": {
+        "it": "Orizzonti filosofici propone un incontro con la prof.ssa Pia Campeggiani. La conferenza affronta il tema dell’interiorità attraverso il ruolo delle emozioni, dei valori e dei rapporti di potere.",
+        "en": "Orizzonti filosofici is hosting a lecture by Pia Campeggiani. The talk considers inner life through the roles of emotion, values and power relations.",
+        "de": "Orizzonti filosofici veranstaltet einen Vortrag mit Pia Campeggiani. Dabei geht es um das innere Erleben und die Bedeutung von Emotionen, Wertvorstellungen und Machtverhältnissen.",
+        "fr": "Orizzonti filosofici accueille une conférence de Pia Campeggiani. La réflexion porte sur l’intériorité, notamment sur le rôle des émotions, des valeurs et des rapports de pouvoir."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T02:26:19.906Z"
     },
     "tio-agenda:65524::5e283c704299661858c3142d8ccbc571addf8d3258e1df9c3d63df9b7c657b5b": {
       "id": "tio-agenda:65524",
@@ -243344,15 +243442,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AaCSvJL::b983a2fd9a51947163038b65294721dacdb21951d8e4c0f11c6316ccc35a531b": {
-      "id": "guidle:AaCSvJL",
-      "sourceDescriptionHash": "b983a2fd9a51947163038b65294721dacdb21951d8e4c0f11c6316ccc35a531b",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:30:10.137Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AaDKYJt::9247b7f035f60a59dc221d957a7361da6f70af46d71453e56caa6d7b00094777": {
       "id": "guidle:AaDKYJt",
       "sourceDescriptionHash": "9247b7f035f60a59dc221d957a7361da6f70af46d71453e56caa6d7b00094777",
@@ -243843,8 +243932,8 @@
       "id": "guidle:AeLUXMt",
       "sourceDescriptionHash": "490111dfe6bd2a3b16a62358c413b39191ada5ee33720a6f074db413fe5447b3",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:23:24.306Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T02:20:04.997Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243893,6 +243982,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AeVVV1T::e1f885bd82410dea4a80e9ce712151e098c491c1da62a92e6eb2221fc31bdff2": {
+      "id": "guidle:AeVVV1T",
+      "sourceDescriptionHash": "e1f885bd82410dea4a80e9ce712151e098c491c1da62a92e6eb2221fc31bdff2",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-26T02:20:51.927Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AF7SBK3::d03289d3b538f37c82ab3a1cd4f32cd89331273e847c65af622322d99da0383c": {
       "id": "guidle:AF7SBK3",
       "sourceDescriptionHash": "d03289d3b538f37c82ab3a1cd4f32cd89331273e847c65af622322d99da0383c",
@@ -243906,8 +244004,8 @@
       "id": "guidle:AfADyVi",
       "sourceDescriptionHash": "423f4830ab3fc6d426257d5d87dce6c03c7edf0699e4a9aa0d41cdd7471c88d3",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:26:02.545Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T02:23:32.746Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246390,8 +246488,8 @@
       "id": "guidle:AZNeWDU",
       "sourceDescriptionHash": "46195c949f040485fa54ff58e06b8442b877136675f9209579a52dddfed1e6a6",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:20:03.712Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T02:21:14.682Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249423,17 +249521,17 @@
       "id": "myswitzerland:ba7e5ca89ef94055bf3cecb007b7f208",
       "sourceDescriptionHash": "3346769d8203f66d57072ae0a283389187961290ccef2c38378e31336fed6226",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:24:40.146Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T02:23:48.817Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:bacbf2b2835b479a8bfecd0496ea49c1::ab5c6cc2bd36144b431b72a96aa445457154697f78003314f85691e14aa189bd": {
       "id": "myswitzerland:bacbf2b2835b479a8bfecd0496ea49c1",
       "sourceDescriptionHash": "ab5c6cc2bd36144b431b72a96aa445457154697f78003314f85691e14aa189bd",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:17:29.106Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T02:27:05.342Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249522,8 +249620,8 @@
       "id": "myswitzerland:bfc1bd71f86b440eb351007a8739ff42",
       "sourceDescriptionHash": "fae46ddbf880f95c0898150b3790d380a141be7eed3fe93cc8b980c0acebc45f",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:18:26.783Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T02:20:52.354Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249623,15 +249721,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T11:42:16.182Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:c293a321c96445c6b335629d78ded07f::5ff234d8662c6bbdf341da0ce4b8276458c9f63ad352bdfae1d2a8c43b503ac9": {
-      "id": "myswitzerland:c293a321c96445c6b335629d78ded07f",
-      "sourceDescriptionHash": "5ff234d8662c6bbdf341da0ce4b8276458c9f63ad352bdfae1d2a8c43b503ac9",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:19:04.721Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251858,21 +251947,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "tio-agenda:65463::2a039d4c812ea199e127f6777ad085b9e5195a08d7be9eb8d7d4da2e806601c6": {
-      "id": "tio-agenda:65463",
-      "sourceDescriptionHash": "2a039d4c812ea199e127f6777ad085b9e5195a08d7be9eb8d7d4da2e806601c6",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:29:19.272Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "tio-agenda:65480::806a4aecde014425250aaf94389f812b880ee8f968ced66625bbede19e47c97a": {
       "id": "tio-agenda:65480",
       "sourceDescriptionHash": "806a4aecde014425250aaf94389f812b880ee8f968ced66625bbede19e47c97a",
       "code": "sentence-count",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:26:13.387Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T02:25:26.617Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251880,8 +251960,8 @@
       "id": "tio-agenda:65518",
       "sourceDescriptionHash": "8d19bbda1c345e02303f6f068e1bda3487fa6a01c7234364caa93acac3e37808",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:22:36.284Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T02:19:21.704Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251889,17 +251969,8 @@
       "id": "tio-agenda:65520",
       "sourceDescriptionHash": "edc26e7859ef330e5fda91a2890e91f2af1c8099d0cfad679ec94c80d804ef2b",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:19:47.488Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65523::4b28830c33e9d8b9945ae60a084d8421b827c9d9170adb03aee17d756cef90f3": {
-      "id": "tio-agenda:65523",
-      "sourceDescriptionHash": "4b28830c33e9d8b9945ae60a084d8421b827c9d9170adb03aee17d756cef90f3",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:27:28.132Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T02:22:01.228Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
