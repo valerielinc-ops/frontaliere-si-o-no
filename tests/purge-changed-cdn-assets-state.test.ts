@@ -495,8 +495,10 @@ describe('deploy-it-pages-prep.sh — the purge is driven by state, not gated on
     expect(putAt).toBeGreaterThan(statefulAt);
     expect(body.slice(putAt, putAt + 4).join(' ')).toMatch(/Cache-Control: no-store/);
     const immutableSyncs = body.filter((l) => /_r2_sync .*immutable/.test(l));
-    expect(immutableSyncs).toHaveLength(1);
-    expect(immutableSyncs[0]).toMatch(/\$stage\/assets\/releases.*assets\/releases/);
-    expect(body.filter((l) => /_r2_sync .*\$stage\/assets[" ]/.test(l) && /immutable/.test(l))).toEqual([]);
+    expect(immutableSyncs).toHaveLength(3);
+    expect(immutableSyncs.some((l) => /\$_hashed_assets_stage.*assets .*immutable/.test(l))).toBe(true);
+    expect(immutableSyncs.some((l) => /\$stage\/assets\/releases.*assets\/releases/.test(l))).toBe(true);
+    expect(immutableSyncs.some((l) => /\$job_canon_release_dir.*job-canon\/releases\/\$DEPLOY_BUILD_ID.*immutable/.test(l))).toBe(true);
+    expect(body.filter((l) => /_r2_sync .*"\$stage\/assets".*immutable/.test(l))).toEqual([]);
   });
 });

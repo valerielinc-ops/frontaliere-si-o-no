@@ -2836,7 +2836,7 @@ jobs:
           for drain_dir in "$gates_dir" "${RUNNER_TEMP}/tests-source-guards"; do
             [ -s "$drain_dir/expected-labels" ] || continue
             wait_start=$(date +%s)
-            while IFS= read -r label; do
+            while IFS= read -r -u 9 label; do
               [ -n "$label" ] || continue
               while [ ! -s "$drain_dir/$label.status" ]; do
                 if [ $(( $(date +%s) - wait_start )) -ge 300 ]; then
@@ -2853,7 +2853,7 @@ jobs:
                   break 2
                 }
               fi
-            done < "$drain_dir/expected-labels"
+            done 9< "$drain_dir/expected-labels"
           done
           if [ "$gates_drained" = "true" ]; then
             : > "$pipeline_dir/typecheck.started"

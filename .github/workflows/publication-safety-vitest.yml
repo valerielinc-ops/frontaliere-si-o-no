@@ -1,0 +1,251 @@
+name: Publication safety Vitest
+
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/publication-safety-vitest.yml'
+      - 'tests/article-fabrication-guard.test.ts'
+      - 'tests/article-hero-image-integrity.test.ts'
+      - 'tests/article-news-title-invariant.test.ts'
+      - '.github/workflows/deploy.yml'
+      - '.github/workflows/deploy-publish.yml'
+      - 'data/jobs/**'
+      - 'tests/backfill-expired-route-preservation.test.ts'
+      - 'tests/border-wait-og-webcam.test.ts'
+      - 'tests/border-wait-pages.test.ts'
+      - 'tests/build-plugins/job-board-hub-output.test.ts'
+      - 'tests/build-plugins/job-canon-active-owner-render.test.ts'
+      - 'build-plugins/**'
+      - 'packages/articles/**'
+      - 'infra/cloudflare-worker/section-tree-layout*.js'
+      - 'build-plugins/jobsSeoPagesPlugin.ts'
+      - 'build-plugins/shared/expiredArchiveReuse.ts'
+      - 'build-plugins/sitemapAliasPlugin.ts'
+      - 'scripts/backfill-expired-from-history.mjs'
+      - 'scripts/ci/expired-archive-*.mjs'
+      - 'scripts/ci/reconcile-data-refresh-main.mjs'
+      - 'scripts/ci/section-tree-layout-preflight.mjs'
+      - 'scripts/ci/shard-*.mjs'
+      - 'scripts/lib/expired-archive-lane.mjs'
+      - 'scripts/lib/expired-jobs-archive.mjs'
+      - 'scripts/lib/git-commit-data.sh'
+      - 'scripts/lib/old-history-guard.mjs'
+      - 'scripts/lib/open-data-refresh-pr.sh'
+      - 'scripts/lib/published-slug-stability.mjs'
+      - 'scripts/lib/push-section-shard.sh'
+      - 'scripts/lib/section-tree-layout-registry.mjs'
+      - 'scripts/lib/section-tree-layout-stage.mjs'
+      - 'scripts/lib/shard-git-helpers.sh'
+      - 'scripts/lib/ticino-tree-fanout.sh'
+      - 'tests/deploy-cdn-ordering-gate.test.ts'
+      - 'tests/events-derived-dataset-reconcile.test.ts'
+      - 'tests/expired-archive-lane.test.ts'
+      - 'tests/evergreen-pool-consumption.test.ts'
+      - 'tests/fleet-ledger-maintenance.test.ts'
+      - 'tests/generated-content-parses.test.ts'
+      - 'tests/git-commit-data-append-only-sets.test.ts'
+      - 'tests/git-commit-data-grouped-isolation.test.ts'
+      - 'tests/job-stats-history-store.test.ts'
+      - 'tests/old-history-guard.test.ts'
+      - 'tests/open-data-refresh-checkout.test.ts'
+      - 'tests/pharmacy-directory-pages.test.ts'
+      - 'tests/profession-city-floor.test.ts'
+      - 'tests/public-admin-canton-pages.test.ts'
+      - 'tests/public-employer-hub.test.ts'
+      - 'tests/search-console-compat.test.ts'
+      - 'tests/section-tree-layout.test.ts'
+      - 'tests/seo-completeness.test.ts'
+      - 'tests/shard-delta-push.test.ts'
+      - 'tests/shard-git-helpers.test.ts'
+      - 'tests/shard-retained-pages.test.ts'
+      - 'tests/sitemap-jobs-dist-truth.test.ts'
+      - 'tests/translation-schedule-run-v2.test.ts'
+      - 'tests/translation-state-drainer-v2.test.ts'
+      - 'tests/translation-state-store-v2.test.ts'
+      - 'tests/publication-safety-vitest-workflow.test.ts'
+      - 'scripts/ci/vitest-slow-test-exclusions.mjs'
+      - 'vitest.config.ts'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy.yml'
+      - '.github/workflows/deploy-publish.yml'
+      - '.github/workflows/publication-safety-vitest.yml'
+      - 'build-plugins/**'
+      - 'packages/articles/**'
+      - 'data/jobs/**'
+      - 'infra/cloudflare-worker/section-tree-layout*.js'
+      - 'build-plugins/jobsSeoPagesPlugin.ts'
+      - 'build-plugins/shared/expiredArchiveReuse.ts'
+      - 'build-plugins/sitemapAliasPlugin.ts'
+      - 'scripts/backfill-expired-from-history.mjs'
+      - 'scripts/ci/expired-archive-*.mjs'
+      - 'scripts/ci/reconcile-data-refresh-main.mjs'
+      - 'scripts/ci/section-tree-layout-preflight.mjs'
+      - 'scripts/ci/shard-*.mjs'
+      - 'scripts/lib/expired-archive-lane.mjs'
+      - 'scripts/lib/expired-jobs-archive.mjs'
+      - 'scripts/lib/git-commit-data.sh'
+      - 'scripts/lib/old-history-guard.mjs'
+      - 'scripts/lib/open-data-refresh-pr.sh'
+      - 'scripts/lib/published-slug-stability.mjs'
+      - 'scripts/lib/push-section-shard.sh'
+      - 'scripts/lib/section-tree-layout-registry.mjs'
+      - 'scripts/lib/section-tree-layout-stage.mjs'
+      - 'scripts/lib/shard-git-helpers.sh'
+      - 'scripts/lib/ticino-tree-fanout.sh'
+      - 'tests/backfill-expired-route-preservation.test.ts'
+      - 'tests/article-fabrication-guard.test.ts'
+      - 'tests/article-hero-image-integrity.test.ts'
+      - 'tests/article-news-title-invariant.test.ts'
+      - 'tests/border-wait-og-webcam.test.ts'
+      - 'tests/border-wait-pages.test.ts'
+      - 'tests/build-plugins/job-board-hub-output.test.ts'
+      - 'tests/build-plugins/job-canon-active-owner-render.test.ts'
+      - 'tests/deploy-cdn-ordering-gate.test.ts'
+      - 'tests/events-derived-dataset-reconcile.test.ts'
+      - 'tests/evergreen-pool-consumption.test.ts'
+      - 'tests/expired-archive-lane.test.ts'
+      - 'tests/fleet-ledger-maintenance.test.ts'
+      - 'tests/generated-content-parses.test.ts'
+      - 'tests/git-commit-data-append-only-sets.test.ts'
+      - 'tests/git-commit-data-grouped-isolation.test.ts'
+      - 'tests/job-stats-history-store.test.ts'
+      - 'tests/old-history-guard.test.ts'
+      - 'tests/open-data-refresh-checkout.test.ts'
+      - 'tests/pharmacy-directory-pages.test.ts'
+      - 'tests/profession-city-floor.test.ts'
+      - 'tests/public-admin-canton-pages.test.ts'
+      - 'tests/public-employer-hub.test.ts'
+      - 'tests/search-console-compat.test.ts'
+      - 'tests/section-tree-layout.test.ts'
+      - 'tests/seo-completeness.test.ts'
+      - 'tests/shard-delta-push.test.ts'
+      - 'tests/shard-git-helpers.test.ts'
+      - 'tests/shard-retained-pages.test.ts'
+      - 'tests/sitemap-jobs-dist-truth.test.ts'
+      - 'tests/translation-schedule-run-v2.test.ts'
+      - 'tests/translation-state-drainer-v2.test.ts'
+      - 'tests/translation-state-store-v2.test.ts'
+      - 'vitest.config.ts'
+      - 'scripts/ci/vitest-slow-test-exclusions.mjs'
+      - 'tests/publication-safety-vitest-workflow.test.ts'
+  workflow_dispatch:
+
+concurrency:
+  group: publication-safety-vitest-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  publication-safety:
+    name: Publication and data retention tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Node.js and npm dependencies
+        id: install
+        continue-on-error: true
+        uses: ./.github/actions/ci-npm-setup
+
+      - name: Run publication safety Vitest files
+        id: publication-tests
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        env:
+          VITEST_PUBLICATION_SAFETY_MODE: '1'
+        run: |
+          set -euo pipefail
+          npx vitest run \
+            tests/article-fabrication-guard.test.ts \
+            tests/article-hero-image-integrity.test.ts \
+            tests/article-news-title-invariant.test.ts \
+            tests/backfill-expired-route-preservation.test.ts \
+            tests/border-wait-og-webcam.test.ts \
+            tests/border-wait-pages.test.ts \
+            tests/build-plugins/job-board-hub-output.test.ts \
+            tests/build-plugins/job-canon-active-owner-render.test.ts \
+            tests/deploy-cdn-ordering-gate.test.ts \
+            tests/events-derived-dataset-reconcile.test.ts \
+            tests/evergreen-pool-consumption.test.ts \
+            tests/expired-archive-lane.test.ts \
+            tests/fleet-ledger-maintenance.test.ts \
+            tests/generated-content-parses.test.ts \
+            tests/git-commit-data-append-only-sets.test.ts \
+            tests/git-commit-data-grouped-isolation.test.ts \
+            tests/job-stats-history-store.test.ts \
+            tests/old-history-guard.test.ts \
+            tests/open-data-refresh-checkout.test.ts \
+            tests/pharmacy-directory-pages.test.ts \
+            tests/profession-city-floor.test.ts \
+            tests/public-admin-canton-pages.test.ts \
+            tests/public-employer-hub.test.ts \
+            tests/search-console-compat.test.ts \
+            tests/section-tree-layout.test.ts \
+            tests/seo-completeness.test.ts \
+            tests/shard-delta-push.test.ts \
+            tests/shard-git-helpers.test.ts \
+            tests/shard-retained-pages.test.ts \
+            tests/sitemap-jobs-dist-truth.test.ts \
+            tests/translation-schedule-run-v2.test.ts \
+            tests/translation-state-drainer-v2.test.ts \
+            tests/translation-state-store-v2.test.ts \
+            --reporter=dot 2>&1 | tee "$RUNNER_TEMP/publication-safety-vitest.log"
+
+      - name: Open or update an issue when safety tests fail
+        if: always() && (steps.install.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          TEST_OUTCOME: ${{ steps.publication-tests.outcome }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          description="## Publication and data retention Vitest failure
+
+          **Dependency setup:** ${INSTALL_OUTCOME}
+          **Test suite:** ${TEST_OUTCOME}
+          **Trigger:** ${GITHUB_EVENT_NAME}
+          **Run:** ${RUN_URL}
+
+          The daily or source-triggered non-blocking safety suite failed. The run covers archive and shard retention, public page generation, route compatibility, data history, translation state, CDN ordering, and sitemap checks."
+          args=(
+            --title 'Publication safety Vitest: retention or publish regression'
+            --exact-title
+            --description "$description"
+            --priority 2
+            --label Bug
+            --workflow "$GITHUB_WORKFLOW"
+            --require-persisted
+          )
+          if [ -f "$RUNNER_TEMP/publication-safety-vitest.log" ]; then
+            args+=(--log-excerpt-file "$RUNNER_TEMP/publication-safety-vitest.log")
+          fi
+          node scripts/lib/github-issue-creator.mjs "${args[@]}"
+
+      - name: Resolve the safety issue after a green run
+        if: steps.install.outcome == 'success' && steps.publication-tests.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs --resolve \
+            --title 'Publication safety Vitest: retention or publish regression' \
+            --exact-title \
+            --workflow "$GITHUB_WORKFLOW" \
+            --run-url "$RUN_URL"

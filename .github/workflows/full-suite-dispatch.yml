@@ -55,9 +55,9 @@ jobs:
     runs-on: ubuntu-latest
     # Tetto del job: checkout + npm ci + assemble + suite. La misura #12130 ha
     # raggiunto il limite suite di 40m dopo 17m di preparazione, senza produrre
-    # il report. Un job da 90m lascia fino a 30m per setup, preparazione e
-    # riepilogo/upload oltre al tetto suite di 60m.
-    timeout-minutes: 90
+    # il report; la run completa del 2026-12-26 ha poi raggiunto il tetto suite
+    # di 60m. Il nuovo tetto lascia 30m oltre i 180m riservati a Vitest.
+    timeout-minutes: 210
     steps:
       # Checkout PIENO: niente `sparse-checkout`. È il requisito di correttezza
       # di questa misura — i test leggono `data/`, `public/`,
@@ -128,7 +128,7 @@ jobs:
         # l'emulator viene avviato e ripulito anche quando Vitest è rosso.
         # L'exit code viene catturato prima di stampare il log per non
         # trasformare un failure di Vitest in un successo di `tee`.
-        timeout-minutes: 60
+        timeout-minutes: 180
         run: |
           set -o pipefail
           set +e
@@ -146,10 +146,11 @@ jobs:
         # `always()`: il riepilogo serve proprio quando la suite è rossa. Se il
         # report manca (timeout, crash) lo step lo dice ed esce 1.
         if: always()
-        run: node scripts/ci/full-suite-red-files.mjs \
-          --report full-suite-report.json \
-          --out full-suite-red-files.txt \
-          --metrics-out full-suite-performance.json
+        run: |
+          node scripts/ci/full-suite-red-files.mjs \
+            --report full-suite-report.json \
+            --out full-suite-red-files.txt \
+            --metrics-out full-suite-performance.json
 
       - name: Upload full-suite report
         if: always()

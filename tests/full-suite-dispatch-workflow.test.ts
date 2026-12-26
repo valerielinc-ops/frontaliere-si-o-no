@@ -82,9 +82,9 @@ describe('full-suite-dispatch.yml: trigger, permessi, limiti', () => {
     expect(DOC.concurrency?.['cancel-in-progress']).toBe(false);
   });
 
-  it('riserva 60 minuti alla suite e 30 al setup/riepilogo del report #12130', () => {
-    expect(job['timeout-minutes']).toBe(90);
-    expect(testStep['timeout-minutes']).toBe(60);
+  it('riserva 180 minuti alla suite completa e 30 a setup/riepilogo', () => {
+    expect(job['timeout-minutes']).toBe(210);
+    expect(testStep['timeout-minutes']).toBe(180);
     expect(job['timeout-minutes'] - testStep['timeout-minutes']).toBeGreaterThanOrEqual(30);
   });
 });
@@ -188,6 +188,8 @@ describe('full-suite-dispatch.yml: la suite è intera e il rosso resta rosso', (
     expect(summaryIndex).toBeGreaterThan(testIndex);
     expect(uploadIndex).toBeGreaterThan(summaryIndex);
     expect(steps[summaryIndex].if).toBe('always()');
+    expect(String(steps[summaryIndex].run)).toMatch(/full-suite-red-files\.mjs \\\n\s+--report full-suite-report\.json/);
+    expect(String(steps[summaryIndex].run)).not.toContain('\\ --report');
     expect(steps[uploadIndex].if).toBe('always()');
     expect(String(steps[summaryIndex].run)).toContain('--metrics-out full-suite-performance.json');
     const uploaded = String(steps[uploadIndex].with?.path ?? '');

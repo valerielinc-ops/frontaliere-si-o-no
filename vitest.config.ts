@@ -235,8 +235,9 @@ const JSDOM_TS_FILES = [
   'tests/userProfile.test.ts',
 ];
 
-// Files measured above the owner's 30-second ceiling are out of every Vitest
-// project. The same list is consumed by the related-test selector.
+// Files in the owner's slow list are out of every blocking Vitest project.
+// The separate non-blocking safety workflow opts its publication, public-page,
+// and persisted-data specs back in on matching changes and daily on main.
 const COMMON_EXCLUDE = [
   'tests/post-build/**',
   'tests/e2e/**',
