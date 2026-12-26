@@ -64,6 +64,7 @@ describe('publication-safety-vitest.yml', () => {
 
   it('runs publication, content, persisted-data, and portal privacy safety tests', () => {
     const run = String(SAFETY_STEP.run ?? '');
+    const job = DOC.jobs['publication-safety'];
     expect(new Set(VITEST_PUBLICATION_SAFETY_TESTS).size).toBe(VITEST_PUBLICATION_SAFETY_TESTS.length);
     expect(VITEST_PUBLICATION_SAFETY_TESTS.length).toBeGreaterThanOrEqual(42);
     for (const file of VITEST_PUBLICATION_SAFETY_TESTS) {
@@ -79,6 +80,7 @@ describe('publication-safety-vitest.yml', () => {
       expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);
     }
     expect(SAFETY_STEP['continue-on-error']).toBe(true);
+    expect(SAFETY_STEP['timeout-minutes']).toBeLessThan(job['timeout-minutes']);
     expect(SAFETY_STEP.env.VITEST_PUBLICATION_SAFETY_MODE).toBe('1');
   });
 

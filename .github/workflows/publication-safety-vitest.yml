@@ -112,7 +112,7 @@ jobs:
   publication-safety:
     name: Publication, data retention, and privacy tests
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 210
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -123,12 +123,14 @@ jobs:
       - name: Setup Node.js and npm dependencies
         id: install
         continue-on-error: true
+        timeout-minutes: 20
         uses: ./.github/actions/ci-npm-setup
 
       - name: Run publication safety Vitest files
         id: publication-tests
         if: steps.install.outcome == 'success'
         continue-on-error: true
+        timeout-minutes: 180
         env:
           VITEST_PUBLICATION_SAFETY_MODE: '1'
         run: |
