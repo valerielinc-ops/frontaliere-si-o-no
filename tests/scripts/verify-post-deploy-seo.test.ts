@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   classifyLiveJobCandidate,
+  hasConfirmedExpiredJobArchive,
   crawlIsAfterBuild,
   extractRichResultsIssues,
   isLikelyJobDetailUrl,
@@ -105,7 +106,21 @@ describe('post-deploy SEO verification', () => {
     const live = inspectLiveJobPostingHtml(`${noindex}${body}`);
     const inventory = new Map([['https://frontaliereticino.ch/cerca-lavoro-ticino/other-vacancy/', true]]);
 
-    expect(classifyLiveJobCandidate(pageUrl, live, inventory).skipped).toBe(true);
+    expect(classifyLiveJobCandidate(pageUrl, live, inventory).issue).toBe('missing-jobposting');
+    const buildTimestamp = Date.parse('2026-12-26T13:28:57.130Z');
+    const inspection = {
+      canonical: pageUrl,
+      crawlTime: '2026-12-26T16:46:04Z',
+      indexingState: 'BLOCKED_BY_META_TAG',
+      pageFetchState: 'SUCCESSFUL',
+    };
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, inspection, buildTimestamp)).toBe(true);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, inspection, buildTimestamp + 86_400_000)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, inspection, undefined)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, { ...inspection, canonical: 'https://frontaliereticino.ch/' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, { ...inspection, pageFetchState: 'SOFT_404' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inventory, { ...inspection, indexingState: 'INDEXING_ALLOWED' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, new Map([[pageUrl, true]]), inspection, buildTimestamp)).toBe(false);
     expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(noindex + marker), inventory).issue)
       .toBe('missing-jobposting');
     expect(classifyLiveJobCandidate(pageUrl, live, new Map()).issue).toBe('missing-jobposting');
