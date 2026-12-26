@@ -15605,16 +15605,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-coronavirus-frontalieri-svizzera': {
     title: 'Coronavirus: lavoro in Svizzera solo con permesso \'G\'',
-    description: 'Il consigliere di Stato Christian Vitta ha chiarito che i lavoratori frontaliere potranno andare al lavoro in Svizzera nonostante la chiusura della Lombardia.',
+    description: 'Il 16 marzo 2020 il Consolato d’Italia a Basilea avvisava che i frontalieri provenienti dall’Italia potevano continuare a entrare in Svizzera.',
     keywords: 'frontalieri, ticino, svizzera, italia, coronavirus, lavoro, solo, permesso',
     ogTitle: 'Coronavirus: Frontalieri, il consigliere Vitta: "In Svizzera solo per lavoro e col permesso \'G\'".',
-    ogDescription: 'Il consigliere di Stato Christian Vitta ha chiarito che i lavoratori frontaliere potranno andare al lavoro in Svizzera nonostante la chiusura della Lombardia.',
+    ogDescription: 'Il 16 marzo 2020 il Consolato d’Italia a Basilea avvisava che i frontalieri provenienti dall’Italia potevano continuare a entrare in Svizzera.',
     canonicalPath: '/articoli-svizzera/coronavirus-frontalieri-svizzera/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Coronavirus: lavoro in Svizzera solo con permesso 'G'",
-      "description": "Il consigliere di Stato Christian Vitta ha chiarito che i lavoratori frontaliere potranno andare al lavoro in Svizzera nonostante la chiusura della Lombardia.",
+      "description": "Il 16 marzo 2020 il Consolato d’Italia a Basilea avvisava che i frontalieri provenienti dall’Italia potevano continuare a entrare in Svizzera.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -20962,16 +20962,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-cerca-lavoro-svizzera-dal-estero': {
     title: 'Guida completa per cercare lavoro in Svizzera dall\'estero',
-    description: 'Imposte, leggi, procedure: tutto ciò che devi sapere per cercare lavoro in Svizzera come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Permessi, dove cercare, annuncio al Comune e assicurazione malattia: le regole per cercare lavoro in Svizzera dall\'estero, con le fonti ufficiali.',
     keywords: 'frontalieri, ticino, svizzera, italia, completa, cercare, lavoro, dall',
     ogTitle: 'Guida completa per cercare lavoro in Svizzera dall\'estero',
-    ogDescription: 'Imposte, leggi, procedure: tutto ciò che devi sapere per cercare lavoro in Svizzera come frontaliere.',
+    ogDescription: 'Permessi, dove cercare, annuncio al Comune e assicurazione malattia: le regole per cercare lavoro in Svizzera dall\'estero, con le fonti ufficiali.',
     canonicalPath: '/articoli-svizzera/cerca-lavoro-svizzera-dal-estero/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Guida completa per cercare lavoro in Svizzera dall'estero",
-      "description": "Imposte, leggi, procedure: tutto ciò che devi sapere per cercare lavoro in Svizzera come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Permessi, dove cercare, annuncio al Comune e assicurazione malattia: le regole per cercare lavoro in Svizzera dall'estero, con le fonti ufficiali.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
