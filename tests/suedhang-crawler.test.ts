@@ -51,14 +51,15 @@ describe('Südhang public publication inventory', () => {
     PlaceOfWorkCountry: 'CH',
     PublicationLanguage: 'de',
     PublicationStartDateSortkey: '2026-10-15',
-    PositionLevelOfEmployment: '80',
+    PositionLevelOfEmployment: '100',
+    Designation02: '80 %',
   };
 
   it('publishes the proven place, body, date and URL without loading the SPA', async () => {
     const jobs = await fetchAllSuedhangJobs({ fetchInventory: async () => [publication] });
     expect(jobs).toEqual([expect.objectContaining({
       title: 'Pflegefachperson', url: currentJobUrl, canton: 'BE', location: 'Kirchlindach',
-      postedDate: '2026-10-15', postingDateSource: 'reported', pensum: '80%',
+      postedDate: '2026-10-15', postingDateSource: 'reported', pensum: '80%', employmentType: 'PART_TIME',
     })]);
     expect(jobs[0].description).toContain('Wir betreuen Menschen');
   });
@@ -81,10 +82,17 @@ describe('Südhang public publication inventory', () => {
 
   it.each([null, 'invalid'])('preserves unknown workload without assuming full-time (%s)', async (workload) => {
     const jobs = await fetchAllSuedhangJobs({
-      fetchInventory: async () => [{ ...publication, PositionLevelOfEmployment: workload }],
+      fetchInventory: async () => [{ ...publication, Designation02: workload }],
     });
     expect(jobs[0]).toMatchObject({ contract: 'other', employmentType: 'OTHER' });
     expect(jobs[0]).not.toHaveProperty('pensum');
+  });
+
+  it('preserves a negotiable workload range without declaring it full-time', async () => {
+    const jobs = await fetchAllSuedhangJobs({
+      fetchInventory: async () => [{ ...publication, Designation02: '60 - 100 % verhandelbar' }],
+    });
+    expect(jobs[0]).toMatchObject({ pensumMin: 60, pensumMax: 100, employmentType: 'OTHER' });
   });
 
   it('treats only a real empty array as an authoritative zero', async () => {

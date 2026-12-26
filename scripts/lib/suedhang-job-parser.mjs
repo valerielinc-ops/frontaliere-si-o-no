@@ -170,12 +170,18 @@ function parsePublication(record) {
   }
   const slug = slugify(`${title} ${SUEDHANG_KEY} ch`);
   const urlHash = createHash('sha1').update(url).digest('hex').slice(0, 12);
-  const workload = Number(record.PositionLevelOfEmployment);
-  const hasWorkload = workload > 0 && workload <= 100;
+  // Designation02 is the workload subtitle shown to applicants. The same
+  // inventory set PositionLevelOfEmployment to 100 for every vacancy,
+  // including the visible 40–50% and 50% roles.
+  const workload = normalizeSpace(record.Designation02)
+    .match(/^(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?\s*%(?:\s+verhandelbar)?$/i);
+  const pensumMin = Number(workload?.[1]);
+  const pensumMax = Number(workload?.[2] ?? workload?.[1]);
+  const hasWorkload = pensumMin > 0 && pensumMax >= pensumMin && pensumMax <= 100;
   const workloadFields = hasWorkload ? {
-    pensumMin: workload, pensumMax: workload, pensum: `${workload}%`,
-    contract: workload === 100 ? 'full-time' : 'part-time',
-    employmentType: workload === 100 ? 'FULL_TIME' : 'PART_TIME',
+    pensumMin, pensumMax, pensum: pensumMin === pensumMax ? `${pensumMin}%` : `${pensumMin}-${pensumMax}%`,
+    contract: pensumMin === 100 ? 'full-time' : pensumMax < 100 ? 'part-time' : 'other',
+    employmentType: pensumMin === 100 ? 'FULL_TIME' : pensumMax < 100 ? 'PART_TIME' : 'OTHER',
   } : { contract: 'other', employmentType: 'OTHER' };
 
   return {
