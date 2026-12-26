@@ -82,17 +82,17 @@ describe('Südhang public publication inventory', () => {
 
   it.each([null, 'invalid'])('preserves unknown workload without assuming full-time (%s)', async (workload) => {
     const jobs = await fetchAllSuedhangJobs({
-      fetchInventory: async () => [{ ...publication, Designation02: workload }],
+      fetchInventory: async () => [{ ...publication, PositionLevelOfEmployment: null, Designation02: workload }],
     });
     expect(jobs[0]).toMatchObject({ contract: 'other', employmentType: 'OTHER' });
     expect(jobs[0]).not.toHaveProperty('pensum');
   });
 
-  it('preserves a negotiable workload range without declaring it full-time', async () => {
+  it('preserves both bounds and uses the shared contract classification for a negotiable range', async () => {
     const jobs = await fetchAllSuedhangJobs({
       fetchInventory: async () => [{ ...publication, Designation02: '60 - 100 % verhandelbar' }],
     });
-    expect(jobs[0]).toMatchObject({ pensumMin: 60, pensumMax: 100, employmentType: 'OTHER' });
+    expect(jobs[0]).toMatchObject({ pensumMin: 60, pensumMax: 100, contract: 'full-time', employmentType: 'FULL_TIME' });
   });
 
   it('treats only a real empty array as an authoritative zero', async () => {

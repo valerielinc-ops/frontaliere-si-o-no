@@ -27,6 +27,7 @@ import {
   detectHealthcareExperienceLevel,
 } from './hospital-custom-html-helpers.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { resolveJobEmploymentTypes } from './job-employment-type.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -178,11 +179,16 @@ function parsePublication(record) {
   const pensumMin = Number(workload?.[1]);
   const pensumMax = Number(workload?.[2] ?? workload?.[1]);
   const hasWorkload = pensumMin > 0 && pensumMax >= pensumMin && pensumMax <= 100;
-  const workloadFields = hasWorkload ? {
-    pensumMin, pensumMax, pensum: pensumMin === pensumMax ? `${pensumMin}%` : `${pensumMin}-${pensumMax}%`,
-    contract: pensumMin === 100 ? 'full-time' : pensumMax < 100 ? 'part-time' : 'other',
-    employmentType: pensumMin === 100 ? 'FULL_TIME' : pensumMax < 100 ? 'PART_TIME' : 'OTHER',
-  } : { contract: 'other', employmentType: 'OTHER' };
+  let pensum = '';
+  if (hasWorkload) {
+    pensum = pensumMin === pensumMax ? `${pensumMin}%` : `${pensumMin}-${pensumMax}%`;
+  }
+  // The shared resolver interprets stated workloads consistently with the
+  // job page. OTHER records missing source evidence, while the final
+  // JobPosting emitter supplies its schema fallback when needed.
+  const [employmentType = 'OTHER'] = resolveJobEmploymentTypes({}, pensum);
+  const contract = employmentType === 'OTHER' ? 'other' : employmentType.toLowerCase().replace('_', '-');
+  const workloadFields = hasWorkload ? { pensumMin, pensumMax, pensum } : {};
 
   return {
     id: `${SUEDHANG_KEY}-${urlHash}`,
@@ -204,6 +210,8 @@ function parsePublication(record) {
     crawledAt: new Date().toISOString(),
     category: detectHealthcareCategory(title),
     ...workloadFields,
+    contract,
+    employmentType,
     experienceLevel: detectHealthcareExperienceLevel(title),
     sector: 'Sanità / Ospedali',
     currency: 'CHF',
