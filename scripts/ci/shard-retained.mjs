@@ -27,9 +27,16 @@ import { pathToFileURL } from 'node:url';
  * left pages out and whose list got lost, or is another one, is stopped by
  * that declaration instead of being read as a build that removed them.
  *
- * The published snapshot marks every entry kept this way (`carried`), and the
- * shard counts them in `.shard-carried`. Whoever publishes next, with or without
- * a list, must render those pages, keep them or declare them dropped.
+ * The published snapshot marks every entry kept this way (`carried`, the start
+ * of its blob id), and the shard counts them in `.shard-carried`. Whoever
+ * publishes next must render those pages, keep them or declare them dropped. A
+ * build that rendered the whole archive says so in its manifest
+ * (`archive.rendered`): what it did not write is what it decided to remove.
+ *
+ * The fast lane adds pages between two builds and may take the address of a kept
+ * one, say because the job is open again. It lists them in `.shard-fast-pages`.
+ * Such a page stays as the fast lane wrote it until a build renders that
+ * address; a kept page that changed without being listed stops the shard.
  *
  * A shard that must shrink past the guards, or change layout, while it keeps
  * pages is stopped too. The way out is a build that renders everything.
@@ -88,6 +95,27 @@ export function describeRetainedList(file) {
   };
 }
 
+/**
+ * Did the build that wrote this manifest render every archive page it wants
+ * online? It says so with the pages it counted per shard: other entries than
+ * that mean something got lost since, and nothing may be dropped on its word.
+ */
+export function renderedArchive({ footer, entries }, scope) {
+  if (footer?.archive?.rendered !== true) return false;
+  let pages = 0;
+  for (const entry of entries.values()) {
+    if (entry.kind === ARCHIVE_KIND && entry.path.startsWith(`${scope}/`)) pages++;
+  }
+  const declared = footer.archive.pages?.[scope] ?? 0;
+  if (declared !== pages) {
+    throw new Error(`la build dichiara ${declared} pagine d'archivio rifatte in ${scope}, il suo manifest ne ha ${pages}`);
+  }
+  return true;
+}
+
+/** Digits of a blob id in the snapshot: enough to notice another file. */
+export const CARRIED_OID_DIGITS = 16;
+
 /** Last record of a manifest, without parsing the rest. Null when unreadable. */
 function manifestFooter(file) {
   let fd;
@@ -134,6 +162,16 @@ export function entryFiles(relativeBase) {
     : [`${relativeBase}/index.html`, `${relativeBase}.html`, relativeBase];
 }
 
+/** Lines of `.shard-fast-pages`, relative to the shard scope. */
+export function readFastPages(file) {
+  return new Set(file && fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean) : []);
+}
+
+/** File → blob id of a published or staged tree, under `scope` and relative to it. */
+export function treeFiles(stage, tree, scope) {
+  return canonicalPaths(gitPaths(stage, ['ls-tree', '-r', '-z', tree, '--', `${scope}/`]), scope);
+}
+
 function gitPaths(stage, args) {
   const out = execFileSync('git', ['-C', stage, '-c', 'core.quotePath=false', ...args], { maxBuffer: 4 * 1024 ** 3 });
   const paths = new Map();
@@ -162,7 +200,7 @@ function otherForms(file) {
 
 /** Undeclared removals a shard accepts, over its published archive pages. */
 export function undeclaredLimit(archivePages) {
-  return Math.max(20, Math.floor(archivePages * 0.0025));
+  return Math.max(10, Math.floor(archivePages * 0.0025));
 }
 
 /** Undeclared removals of pages never kept before: ordinary only if few. */
@@ -174,10 +212,10 @@ function judgeUndeclared(undeclared, archivePages, list) {
 /**
  * Published archive entries that the next tree would lose, for publications
  * that replace the whole tree with `payload`. Without a list only the entries
- * kept by an earlier publication are protected: the build rendered everything
- * it wanted online.
+ * kept by an earlier publication are protected, and the build may drop them too
+ * when it `rendered` the whole archive.
  */
-export function findLostEntries({ entries, scope, payload, list }) {
+export function findLostEntries({ entries, scope, payload, list, rendered = false }) {
   const lost = [];
   const undeclared = [];
   let archivePages = 0;
@@ -189,23 +227,24 @@ export function findLostEntries({ entries, scope, payload, list }) {
     if (entry.carried || files.some((file) => list?.R.has(file))) lost.push([entry.path, 'conservata finora, non rifatta e non dichiarata']);
     else undeclared.push(entry.path);
   }
-  return { losses: list ? [...lost, ...judgeUndeclared(undeclared, archivePages, list)] : lost, undeclared };
+  if (list) return { losses: [...lost, ...judgeUndeclared(undeclared, archivePages, list)], undeclared };
+  return { losses: rendered ? [] : lost, undeclared, dropped: rendered ? lost.map(([page]) => page) : [] };
 }
 
 /**
  * Compare the published tree with the one about to replace it. Independent of
  * how the index was built: whatever step dropped a page, it shows here.
  */
-export function findLosses({ head, next, list, payload, entries, scope }) {
+export function findLosses({ head, next, list, payload, entries, scope, fast = new Set() }) {
   const losses = [];
   const undeclared = [];
-  const counts = { retained: 0, overridden: 0, declared: 0, undeclared: 0, ordinary: 0 };
+  const counts = { retained: 0, fast: 0, overridden: 0, declared: 0, undeclared: 0, ordinary: 0 };
   const archiveFiles = new Map();
   let archivePages = 0;
   for (const entry of entries) {
     if (entry.kind !== ARCHIVE_KIND) continue;
     archivePages++;
-    for (const file of entryFiles(entry.path.slice(scope.length + 1).replace(/\/+$/, ''))) archiveFiles.set(file, entry.carried === true);
+    for (const file of entryFiles(entry.path.slice(scope.length + 1).replace(/\/+$/, ''))) archiveFiles.set(file, entry.carried);
   }
   for (const file of list.R) {
     if (payload.has(file)) { counts.overridden++; continue; }
@@ -215,6 +254,8 @@ export function findLosses({ head, next, list, payload, entries, scope }) {
     else if (!next.has(file)) losses.push([file, 'conservata ma assente dal nuovo albero']);
     else if (next.get(file) !== head.get(file)) losses.push([file, 'conservata ma con byte diversi']);
     else if (!archiveFiles.has(file)) losses.push([file, 'conservata ma senza una voce d\'archivio nel pubblicato']);
+    else if (fast.has(file)) counts.fast++;
+    else if (archiveFiles.get(file) && !head.get(file).startsWith(archiveFiles.get(file))) losses.push([file, 'conservata ma cambiata online dopo l\'ultima pubblicazione']);
   }
   for (const file of list.W) {
     if (!next.has(file)) losses.push([file, 'dichiarata scritta ma assente dal nuovo albero']);
@@ -231,16 +272,10 @@ export function findLosses({ head, next, list, payload, entries, scope }) {
   return { losses, counts, undeclared };
 }
 
-function listFiles(root) {
-  return fs.readdirSync(root, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'));
-}
-
 /**
- * --manifest --dir --locale --scope            print "<list in use 0|1> <retained pages>"
- *   … --previous --payload --stage             check the index about to be pushed
- *   … --previous --root                        check a tree replaced by the files in root
+ * --manifest --dir --locale --scope      print "<list in use 0|1> <retained pages>"
+ *   … --previous --stage --tree          check a tree that replaces the published one
+ *     … --base --payload [--fast]        … built as changes to that commit
  */
 async function main() {
   const args = Object.fromEntries(process.argv.slice(2).map((arg) => {
@@ -255,33 +290,36 @@ async function main() {
     return;
   }
   const { loadManifest } = await import('./incremental-manifest-report.mjs');
+  const rendered = !list && renderedArchive(await loadManifest(args.manifest), args.scope);
   const previous = await loadManifest(args.previous);
   if (!previous?.entries) throw new Error('manifest pubblicato non leggibile');
   const prefix = `${args.scope}/`;
   const entries = [...previous.entries.values()].filter((entry) => entry.path.startsWith(prefix));
-  let losses;
-  let undeclared;
-  if (args.root) {
-    ({ losses, undeclared } = findLostEntries({ entries, scope: args.scope, payload: new Set(listFiles(args.root)), list }));
-    console.log(`[shard-retained] ${args.scope}: full overlay, losses=${losses.length}`);
-  } else {
-    if (!list) throw new Error('nessun elenco da confrontare');
-    const result = findLosses({
-      head: canonicalPaths(gitPaths(args.stage, ['ls-tree', '-r', '-z', 'HEAD', '--', prefix]), args.scope),
-      next: canonicalPaths(gitPaths(args.stage, ['ls-files', '--stage', '-z', '--', prefix]), args.scope),
+  const next = treeFiles(args.stage, args.tree, args.scope);
+  let result;
+  if (list && args.base) {
+    result = findLosses({
+      head: treeFiles(args.stage, args.base, args.scope),
+      next,
       list,
       payload: new Set(fs.readFileSync(args.payload, 'utf8').split('\0').filter(Boolean)),
       entries,
       scope: args.scope,
+      fast: readFastPages(args.fast),
     });
-    ({ losses, undeclared } = result);
-    const { counts } = result;
-    console.log(`[shard-retained] ${args.scope}: retained=${counts.retained} overridden=${counts.overridden} written=${list.W.size}`
+    const { counts, losses } = result;
+    console.log(`[shard-retained] ${args.scope}: retained=${counts.retained} (fast-lane=${counts.fast}) overridden=${counts.overridden} written=${list.W.size}`
       + ` removed-declared=${counts.declared} removed-undeclared=${counts.undeclared} removed-ordinary=${counts.ordinary} losses=${losses.length}`);
+  } else {
+    result = findLostEntries({ entries, scope: args.scope, payload: next, list, rendered });
+    console.log(`[shard-retained] ${args.scope}: ${list ? 'list without kept pages' : 'no list'}, archive rendered=${rendered ? 'yes' : 'not declared'}, losses=${result.losses.length}`);
   }
-  if (list && undeclared.length > 0) {
-    console.log(`[shard-retained] ${args.scope}: ${undeclared.length} archive pages newer than the list are gone, first ${Math.min(20, undeclared.length)}: ${undeclared.slice(0, 20).join(' ')}`);
-  }
+  const { losses, undeclared, dropped = [] } = result;
+  const report = (pages, text) => {
+    if (pages.length > 0) console.log(`[shard-retained] ${args.scope}: ${pages.length} ${text}, first ${Math.min(20, pages.length)}: ${pages.slice(0, 20).join(' ')}`);
+  };
+  if (list) report(undeclared, 'archive pages newer than the list are gone');
+  report(dropped, 'pages kept so far are gone, by a build that rendered the whole archive');
   if (losses.length === 0) return;
   for (const [file, reason] of losses.slice(0, 10)) console.error(`[shard-retained] ${file}: ${reason}`);
   process.exitCode = 1;

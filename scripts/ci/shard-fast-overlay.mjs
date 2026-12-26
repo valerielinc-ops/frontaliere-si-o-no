@@ -142,6 +142,12 @@ function parseArgs(argv) {
   return values;
 }
 
+/** A bookkeeping file of the published tree, or null when it has none. */
+function rootFile(stage, name) {
+  if (git(stage, ["ls-tree", "HEAD", "--", name]).trim() === "") return null;
+  return git(stage, ["show", `HEAD:${name}`]);
+}
+
 export function applyFastShardOverlay(options) {
   const stage = path.resolve(options.stage);
   const source = path.resolve(options.source);
@@ -235,6 +241,13 @@ export function applyFastShardOverlay(options) {
       [".shard-deploys", `${nextDeployCount}`],
       [".shard-source", sourceSha],
     ];
+    // A build may have kept some of these addresses: tell the next one which
+    // pages are no longer the ones it knows (scripts/ci/shard-retained.mjs).
+    if (rootFile(stage, ".shard-carried") !== null) {
+      const known = (rootFile(stage, ".shard-fast-pages") ?? "").split("\n").filter(Boolean);
+      const pages = new Set([...known, ...files.map((file) => file.relative).filter((file) => file.endsWith(".html"))]);
+      metadata.push([".shard-fast-pages", [...pages].sort().map((file) => `${file}\n`).join("")]);
+    }
     for (const [relative, value] of metadata) {
       const oid = git(stage, ["hash-object", "-w", "--stdin"], {
         input: Buffer.from(value),
