@@ -343,6 +343,8 @@
     "previousSlugs": [
       "kochin-koch-80-100-zfv-unternehmungen-bern-1756fcf8",
       "cucinare-cucinare-80-100-zfv-unternehmungen-bern-4256d6a1",
+      "cook-cook-80-100-zfv-unternehmungen-bern-3cbcbc2b",
+      "cuisiniere-80-100-zfv-unternehmungen-bern-5b96c230",
       "kochin-koch-80-100-zfv-unternehmungen-bern",
       "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
       "cook-cook-80-100-zfv-unternehmungen-bern",
@@ -356,6 +358,7 @@
         "cucinare-cucinare-80-100-zfv-unternehmungen-bern"
       ],
       "en": [
+        "cook-cook-80-100-zfv-unternehmungen-bern-3cbcbc2b",
         "cucinare-cucinare-80-100-zfv-unternehmungen-bern-4256d6a1",
         "kochin-koch-80-100-zfv-unternehmungen-bern-1756fcf8",
         "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
@@ -363,6 +366,7 @@
         "cook-cook-80-100-zfv-unternehmungen-bern"
       ],
       "fr": [
+        "cuisiniere-80-100-zfv-unternehmungen-bern-5b96c230",
         "cucinare-cucinare-80-100-zfv-unternehmungen-bern-4256d6a1",
         "kochin-koch-80-100-zfv-unternehmungen-bern-1756fcf8",
         "cucinare-cucinare-80-100-zfv-unternehmungen-bern",
@@ -370,6 +374,7 @@
         "cuisiniere-80-100-zfv-unternehmungen-bern"
       ],
       "de": [
+        "kochin-koch-80-100-zfv-unternehmungen-bern-1756fcf8",
         "cucinare-cucinare-80-100-zfv-unternehmungen-bern-4256d6a1",
         "cucinare-cucinare-80-100-zfv-unternehmungen-bern"
       ]
@@ -1266,7 +1271,8 @@
       ],
       "fr": [
         "service-mitarbeiter-in-fruhstuck-80-zfv-unternehmungen-zurich"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -1507,14 +1513,17 @@
       ],
       "en": [
         "head-of-sous-zfv-unternehmungen-zurich-e39335-c39ecc0b",
+        "sous-chef-in-zfv-unternehmungen-zurich-3c847743",
         "sous-chef-in-zfv-unternehmungen-zurich"
       ],
       "fr": [
         "capo-di-sous-zfv-unternehmungen-zurich-e39335",
-        "head-of-sous-zfv-unternehmungen-zurich-e39335"
+        "head-of-sous-zfv-unternehmungen-zurich-e39335",
+        "sous-chef-in-zfv-unternehmungen-zurich-3c847743"
       ],
       "de": [
-        "head-of-sous-zfv-unternehmungen-zurich-e39335"
+        "head-of-sous-zfv-unternehmungen-zurich-e39335",
+        "sous-chef-in-zfv-unternehmungen-zurich-3c847743"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2924,6 +2933,9 @@
       "fr": [
         "kochin-koch-efz-lehrstelle-2027-zfv-unternehmungen-basel-415b3ddc",
         "kochin-koch-efz-lehrstelle-2027-zfv-unternehmungen-basel"
+      ],
+      "de": [
+        "kochin-koch-efz-lehrstelle-2027-zfv-unternehmungen-basel-415b3ddc"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -3057,6 +3069,9 @@
       "fr": [
         "systemgastronomiefachfrau-mann-efz-lehrstelle-2027-zfv-unternehmungen-basel-3f7b5096",
         "systemgastronomiefachfrau-mann-efz-lehrstelle-2027-zfv-unternehmungen-basel"
+      ],
+      "de": [
+        "systemgastronomiefachfrau-mann-efz-lehrstelle-2027-zfv-unternehmungen-basel-3f7b5096"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -7301,10 +7316,12 @@
       ],
       "en": [
         "stellvertretender-leiter-zfv-unternehmungen-lausanne-ecublens",
+        "deputy-head-zfv-unternehmungen-lausanne-ecublens-34a05386",
         "deputy-head-zfv-unternehmungen-lausanne-ecublens"
       ],
       "de": [
         "deputy-head-zfv-unternehmungen-lausanne-ecublens",
+        "stellvertretender-leiter-zfv-unternehmungen-lausanne-ecublens-87b9fcdb",
         "stellvertretender-leiter-zfv-unternehmungen-lausanne-ecublens"
       ]
     },
@@ -7523,6 +7540,7 @@
         "sous-chef-in-zfv-unternehmungen-zurich-0a33bb1f",
         "head-of-sous-zfv-unternehmungen-zurich-433787ce",
         "sous-chef-zfv-unternehmungen-zurich-6f1c4b874a",
+        "head-of-sous-zfv-unternehmungen-zurich-e39335-3e757813",
         "head-of-sous-zfv-unternehmungen-zurich-e39335"
       ],
       "de": [

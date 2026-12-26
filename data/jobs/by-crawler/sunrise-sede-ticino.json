@@ -592,7 +592,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:19:17.987Z"
+      "firstSeenAt": "2026-12-03T21:19:17.987Z",
+      "needsRetranslation": true
     },
     {
       "title": "Senior Strategic Account Manager 80-100%",
@@ -677,7 +678,8 @@
       "previousSlugs": [
         "senior-strategic-account-manager-80-100-sunrise-bussigny",
         "responsabile-senior-della-gestione-strategica-dei-clienti-80-100-sunrise-communications-ag-bussigny"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "SCM Planning S&OE Manager CPE 80-100%",
@@ -762,7 +764,8 @@
       "previousSlugs": [
         "scm-planning-s-oe-manager-cpe-80-100-sunrise-zurich",
         "responsabile-pianificazione-scm-s-oe-cpe-80-100-sunrise-communications-ag-zurich"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Sales Agent Basel Greifengasse 50%",
@@ -1278,7 +1281,8 @@
       "previousSlugs": [
         "sales-agent-martigny-cristal-80-cdd-sunrise-martigny",
         "agente-di-vendita-martigny-crystal-80-cdd-sunrise-communications-ag-martigny"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Sales Agent Zürich Goethestrasse 60%",
