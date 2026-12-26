@@ -1,29 +1,47 @@
 #!/usr/bin/env node
 /**
- * INP probe on the live site, one interaction per scenario.
+ * INP probe on the live site, one interaction per scenario, plus what a reader
+ * who only scrolls a job listing pays.
  *
- *   node scripts/perf/inp-interaction-probe.mjs [--url https://frontaliereticino.ch] [--runs 3] [--out tmp/inp-probe]
+ *   node scripts/perf/inp-interaction-probe.mjs [--url https://frontaliereticino.ch] [--runs 3] [--out tmp/inp-probe] [--enforce]
  *
  * Pixel 5 emulation, CPU 4x (the setup of the 2026-10-24 measurements that
  * found 1.8 s on the job-board «Lugano» chip and 1.2 s on the calculator 75k
  * preset). Every run is a cold page: load, wait for the app to settle, accept
- * the consent dialog when shown (that click is a scenario too), then perform
- * the scenario's single tap and read:
+ * the consent dialog when shown (that tap is a scenario too; the GitHub runners
+ * are not offered it), then perform the scenario's single tap and read:
  *  - Event Timing entries with an interactionId (duration = INP candidate,
  *    split in input delay / processing / presentation delay);
  *  - Long Animation Frames overlapping the interaction: blocking time and the
  *    forced style+layout spent by scripts (the autoAdOverlay MutationObserver
  *    showed up there before the fix);
  *  - LoAF blocking time during the load window, as a TBT proxy.
+ * Interactions are touches, as on the phone being emulated: the page listens
+ * for `touchstart` too, which a mouse click never sends. The chip exists only
+ * once the app has taken the place of the static listing, so the tap that opens
+ * it is measured first, as `jobboard-first-tap`.
+ *
+ * The scroll scenarios flick down a listing 12 times, then stay still for 12 s:
+ * CLS from the first flick on, how far the link under the finger ended from
+ * where the finger left it (the app may take the place of the static listing at
+ * any flick, and CLS does not see content that is replaced), our own JSON and
+ * JS downloaded (from the first flick and in the whole visit, so that fetching
+ * the catalog earlier does not look like a saving) and the worst main-thread
+ * block. Bytes are counted as they arrive, hence a download that fails or is
+ * still running counts too; one started inside a Web Worker does not.
  * Third parties are NOT blocked: the field INP includes them.
  *
- * It writes JSON plus a Markdown table (to $GITHUB_STEP_SUMMARY when set).
- * Production is only read; the probe opens no issue and gates nothing.
+ * It writes JSON plus two Markdown tables (to $GITHUB_STEP_SUMMARY when set).
+ * Production is only read; the probe opens no issue. The scroll limits are
+ * printed, and fail the run only with --enforce.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium, devices } from 'playwright';
-import { isValidRun, parseRuns, scenariosWithoutMeasurement, summarizeInteraction } from './lib/inp-probe-summary.mjs';
+import {
+ isValidRun, maxSessionCls, median, medianReadingShift, parseRuns, readingShift, scenariosWithoutMeasurement,
+ scrollBreaches, summarizeInteraction, transferKb, worstBlock,
+} from './lib/inp-probe-summary.mjs';
 import { SECTION_LEGACY_TI } from '../../build-plugins/shared/cantonResolvers.mjs';
 
 const args = process.argv.slice(2);
@@ -31,13 +49,18 @@ const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name
 const origin = String(option('--url', 'https://frontaliereticino.ch')).replace(/\/$/, '');
 const runs = parseRuns(option('--runs', '3'));
 const outDir = option('--out', 'tmp/inp-probe');
+const enforce = args.includes('--enforce');
 const SETTLE_MS = 8000;
 const AFTER_TAP_MS = 4000;
+const AFTER_SCROLL_MS = 12000;
+const BOARD_READY_MS = 30000;
+const FIRST_TAP = 'jobboard-first-tap';
 
 const SCENARIOS = [
  {
  id: 'jobboard-chip-lugano',
  path: `/${SECTION_LEGACY_TI.it}/`,
+ open: openJobBoard,
  locate: (page) => page.getByRole('button', { name: 'Lugano', exact: true }).first(),
  },
  {
@@ -45,10 +68,12 @@ const SCENARIOS = [
  path: '/calcola-stipendio/',
  locate: (page) => page.getByRole('button', { name: /^(75k|Stipendio annuo 75 mila CHF)$/ }).first(),
  },
+ { id: 'scroll-jobs-ticino', kind: 'scroll', path: `/${SECTION_LEGACY_TI.it}/` },
+ { id: 'scroll-jobs-svizzera', kind: 'scroll', path: '/cerca-lavoro-svizzera/' },
 ];
 
 function observeInit() {
- window.__inpProbe = { events: [], loaf: [], loafSupported: false };
+ window.__inpProbe = { events: [], loaf: [], shifts: [], loafSupported: false };
  new PerformanceObserver((list) => {
  for (const e of list.getEntries()) {
  if (!e.interactionId) continue;
@@ -63,6 +88,9 @@ function observeInit() {
  });
  }
  }).observe({ type: 'event', durationThreshold: 16, buffered: true });
+ new PerformanceObserver((list) => {
+ for (const e of list.getEntries()) window.__inpProbe.shifts.push({ start: e.startTime, value: e.value, hadRecentInput: e.hadRecentInput });
+ }).observe({ type: 'layout-shift', buffered: true });
  try {
  new PerformanceObserver((list) => {
  for (const e of list.getEntries()) {
@@ -89,67 +117,148 @@ function observeInit() {
 async function acceptConsent(page) {
  const button = page.locator('.fc-cta-consent').first();
  try {
- await button.waitFor({ state: 'visible', timeout: 4000 });
+ await button.waitFor({ state: 'visible', timeout: 6000 });
  } catch {
  return null;
  }
  const since = await page.evaluate(() => performance.now());
- await button.click({ timeout: 5000 });
+ await button.tap({ timeout: 5000 });
  await page.waitForTimeout(2500);
  return summarizeInteraction(await page.evaluate(() => window.__inpProbe), since);
 }
 
+async function measureTap(page, target) {
+ const since = await page.evaluate(() => performance.now());
+ await target.tap({ timeout: 10000 });
+ await page.waitForTimeout(AFTER_TAP_MS);
+ const tap = summarizeInteraction(await page.evaluate(() => window.__inpProbe), since);
+ const ok = Number.isFinite(tap.inp);
+ return { ok, tap, ...(ok ? {} : { error: 'no Event Timing entry for the tap' }) };
+}
+
+/** The tap that makes the app take the place of the static listing: its own button where there is one, else the listing's H1. */
+async function openJobBoard(page, target) {
+ if (await target.isVisible()) return { ok: true, notApplicable: true };
+ const button = page.locator('[data-job-board-snapshot-open]:visible').first();
+ return measureTap(page, (await button.count()) ? button : page.locator('main.job-board-static-content h1').first());
+}
+
+/**
+ * Finds the link followed so far and picks the next one, in a single pass so
+ * that no change of the page can fall between the two. The app's own copy of
+ * the listing is laid out but hidden while the static one is on screen.
+ */
+function lookAtListing({ followed, fingerY }) {
+ const links = [...document.querySelectorAll('main a[href]')]
+ .filter((a) => a.checkVisibility({ visibilityProperty: true }))
+ .map((a) => ({ href: a.href, top: a.getBoundingClientRect().top }));
+ const nearest = (candidates, y) => candidates.sort((a, b) => Math.abs(a.top - y) - Math.abs(b.top - y))[0];
+ const pageHeight = document.documentElement.scrollHeight;
+ return {
+ followedTop: followed ? nearest(links.filter((l) => l.href === followed.href), followed.expected)?.top ?? null : null,
+ link: nearest(links, fingerY),
+ room: pageHeight - innerHeight - scrollY,
+ pageHeight,
+ };
+}
+
+async function measureScroll(page, cdp, transfers) {
+ const since = await page.evaluate(() => performance.now());
+ const at = Date.now();
+ const fingerY = 600;
+ const steps = [];
+ const start = await page.evaluate(lookAtListing, { fingerY });
+ let seen = start;
+ const follow = async (distance, move) => {
+ if (!seen.link) throw new Error('no link to follow in the listing');
+ const followed = { href: seen.link.href, expected: seen.link.top - Math.min(distance, seen.room) };
+ await move();
+ seen = await page.evaluate(lookAtListing, { followed, fingerY });
+ steps.push({ ...followed, top: seen.followedTop });
+ };
+ for (let i = 0; i < 12; i += 1) {
+ await follow(550, async () => {
+ await cdp.send('Input.synthesizeScrollGesture', { x: 180, y: fingerY, yDistance: -550, speed: 1500, gestureSourceType: 'touch' });
+ await page.waitForTimeout(300);
+ });
+ }
+ await follow(0, () => page.waitForTimeout(AFTER_SCROLL_MS));
+ const probe = await page.evaluate(() => window.__inpProbe);
+ return {
+ cls: maxSessionCls(probe.shifts, since),
+ readingShift: readingShift(steps),
+ dataKbAfter: transferKb(transfers, 'data', at),
+ dataKbTotal: transferKb(transfers, 'data'),
+ jsKbAfter: transferKb(transfers, 'js', at),
+ pageHeightBefore: start.pageHeight,
+ pageHeightAfter: seen.pageHeight,
+ worstBlock: worstBlock(probe, since),
+ steps,
+ };
+}
+
+async function recordTransfers(cdp) {
+ const transfers = [];
+ const urls = new Map();
+ cdp.on('Network.requestWillBeSent', (e) => urls.set(e.requestId, e.request.url));
+ cdp.on('Network.dataReceived', (e) => transfers.push({ at: Date.now(), bytes: e.encodedDataLength, url: urls.get(e.requestId) || '' }));
+ await cdp.send('Network.enable');
+ return transfers;
+}
+
+/** Every result of one cold page: a scenario that has to open the board first also yields that first tap. */
 async function runScenario(browser, scenario) {
  const context = await browser.newContext({ ...devices['Pixel 5'] });
  await context.addInitScript(observeInit);
  const page = await context.newPage();
  const cdp = await context.newCDPSession(page);
  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+ const base = { scenario: scenario.id, ...(scenario.kind ? { kind: scenario.kind } : {}) };
+ const results = [];
  try {
+ const transfers = scenario.kind === 'scroll' ? await recordTransfers(cdp) : null;
  await page.goto(`${origin}${scenario.path}`, { waitUntil: 'load', timeout: 120000 });
  await page.waitForTimeout(SETTLE_MS);
  const loadBlocking = await page.evaluate(() => Math.round(window.__inpProbe.loaf.reduce((s, f) => s + (f.blocking || 0), 0)));
  const consent = await acceptConsent(page);
+ if (scenario.kind === 'scroll') {
+ return [{ ...base, ok: true, loadBlocking, consent, scroll: await measureScroll(page, cdp, transfers) }];
+ }
  const target = scenario.locate(page);
+ if (scenario.open) {
+ results.push({ scenario: FIRST_TAP, ...(await scenario.open(page, target)) });
+ await target.waitFor({ state: 'visible', timeout: BOARD_READY_MS });
+ }
  await target.scrollIntoViewIfNeeded({ timeout: 20000 });
  await page.waitForTimeout(1500);
- const since = await page.evaluate(() => performance.now());
- await target.click({ timeout: 10000 });
- await page.waitForTimeout(AFTER_TAP_MS);
- const tap = summarizeInteraction(await page.evaluate(() => window.__inpProbe), since);
- const ok = Number.isFinite(tap.inp);
- return { scenario: scenario.id, ok, loadBlocking, consent, tap, ...(ok ? {} : { error: 'no Event Timing entry for the tap' }) };
+ results.push({ ...base, loadBlocking, consent, ...(await measureTap(page, target)) });
  } catch (error) {
- return { scenario: scenario.id, ok: false, error: String(error?.message || error).slice(0, 300) };
+ results.push({ ...base, ok: false, error: String(error?.message || error).slice(0, 300) });
  } finally {
  await context.close();
  }
+ return results;
 }
-
-const median = (values) => {
- const xs = values.filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
- if (!xs.length) return null;
- const mid = Math.floor(xs.length / 2);
- return xs.length % 2 ? xs[mid] : Math.round((xs[mid - 1] + xs[mid]) / 2);
-};
 
 const browser = await chromium.launch();
 const results = [];
 try {
  for (const scenario of SCENARIOS) {
- for (let i = 0; i < runs; i += 1) results.push({ run: i + 1, ...(await runScenario(browser, scenario)) });
+ for (let i = 0; i < runs; i += 1) results.push(...(await runScenario(browser, scenario)).map((r) => ({ run: i + 1, ...r })));
  }
 } finally {
  await browser.close();
 }
 
+const tapScenarios = SCENARIOS.filter((s) => s.kind !== 'scroll').flatMap((s) => (s.open ? [{ id: FIRST_TAP, path: s.path }, s] : [s]));
 const rows = [];
-for (const scenario of SCENARIOS) {
+for (const scenario of tapScenarios) {
  const ok = results.filter((r) => r.scenario === scenario.id && isValidRun(r));
  const pick = (fn) => median(ok.map(fn));
+ const notApplicable = !ok.length && results.some((r) => r.scenario === scenario.id && r.notApplicable);
  rows.push({
  interaction: scenario.id,
- runs: `${ok.length}/${runs}`,
+ runs: notApplicable ? 'not applicable' : `${ok.length}/${runs}`,
  inp: pick((r) => r.tap.inp),
  inputDelay: pick((r) => r.tap.inputDelay),
  processing: pick((r) => r.tap.processing),
@@ -174,6 +283,27 @@ for (const scenario of SCENARIOS) {
  }
 }
 
+const scrollRows = SCENARIOS.filter((s) => s.kind === 'scroll').map((scenario) => {
+ const ok = results.filter((r) => r.scenario === scenario.id && isValidRun(r));
+ const pick = (fn, digits) => median(ok.map((r) => fn(r.scroll)), digits);
+ const measured = {
+ cls: pick((m) => m.cls, 3),
+ readingShift: medianReadingShift(ok.map((r) => r.scroll.readingShift)),
+ dataKbAfter: pick((m) => m.dataKbAfter),
+ dataKbTotal: pick((m) => m.dataKbTotal),
+ jsKbAfter: pick((m) => m.jsKbAfter),
+ };
+ const worst = ok.map((r) => r.scroll.worstBlock).filter(Boolean).sort((a, b) => b.blocking - a.blocking)[0];
+ return {
+ scenario: scenario.id,
+ runs: `${ok.length}/${runs}`,
+ ...measured,
+ worstBlock: worst ? `${worst.blocking} ${worst.script}`.trim() : null,
+ consent: `${ok.filter((r) => r.consent).length}/${ok.length} accepted`,
+ breaches: ok.length ? scrollBreaches(measured) : [],
+ };
+});
+
 const fmt = (v) => (v === null || v === undefined ? '—' : String(v));
 const markdown = [
  `### INP probe — ${origin} (Pixel 5, CPU 4x, median of ${runs})`,
@@ -182,16 +312,24 @@ const markdown = [
  '|---|---|---|---|---|---|---|---|---|',
  ...rows.map((r) => `| ${r.interaction} | ${r.runs} | ${fmt(r.inp)} | ${fmt(r.inputDelay)} | ${fmt(r.processing)} | ${fmt(r.presentation)} | ${fmt(r.loafBlocking)} | ${fmt(r.forcedLayout)} | ${fmt(r.loadBlocking)} |`),
  '',
+ '| scroll | runs | CLS | reading position moved px | data KB after / whole visit | JS KB after | worst block ms (any run) | consent | outcome |',
+ '|---|---|---|---|---|---|---|---|---|',
+ ...scrollRows.map((r) => `| ${r.scenario} | ${r.runs} | ${fmt(r.cls)} | ${fmt(r.readingShift)} | ${fmt(r.dataKbAfter)} / ${fmt(r.dataKbTotal)} | ${fmt(r.jsKbAfter)} | ${fmt(r.worstBlock)} | ${r.consent} | ${r.breaches.join('; ') || (r.cls === null ? '—' : 'within limits')} |`),
+ '',
  ...results.filter((r) => !r.ok).map((r) => `- ${r.scenario} run ${r.run}: ${r.error}`),
 ].join('\n');
 
 await fs.mkdir(outDir, { recursive: true });
-await fs.writeFile(path.join(outDir, 'inp-probe.json'), JSON.stringify({ origin, runs, measuredAt: new Date().toISOString(), rows, results }, null, 2));
+await fs.writeFile(path.join(outDir, 'inp-probe.json'), JSON.stringify({ origin, runs, measuredAt: new Date().toISOString(), rows, scrollRows, results }, null, 2));
 await fs.writeFile(path.join(outDir, 'inp-probe.md'), `${markdown}\n`);
 if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n`);
 console.log(markdown);
-const missing = scenariosWithoutMeasurement(results, SCENARIOS.map((s) => s.id));
+const missing = scenariosWithoutMeasurement(results, [...tapScenarios, ...SCENARIOS.filter((s) => s.kind === 'scroll')].map((s) => s.id));
 if (missing.length) {
- console.error(`no valid INP measurement for: ${missing.join(', ')}`);
+ console.error(`no valid measurement for: ${missing.join(', ')}`);
+ process.exitCode = 1;
+}
+if (enforce && scrollRows.some((r) => r.breaches.length)) {
+ console.error('scroll limits exceeded, see the table above');
  process.exitCode = 1;
 }
