@@ -1,0 +1,98 @@
+{
+  "key": "flexsis-ch",
+  "label": "Flexsis SA",
+  "generatedAt": "2026-12-26T22:12:20.536Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "flexsis-ch",
+    "seedUrls": [
+      "https://www.flexsis.ch/emploi/3615362835-technicienne-ingenieure-civile-direction-de-travaux-gestion-des-couts-h-f-fr/"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://www.flexsis.ch/emploi/3615362835-technicienne-ingenieure-civile-direction-de-travaux-gestion-des-couts-h-f-fr/"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 4360,
+  "avgDurationMs": 4360,
+  "durationHistory": [
+    4360
+  ],
+  "newJobs": [
+    {
+      "id": "flexsis-ch-0fcc94439d4c",
+      "slug": "technicien-ne-ingenieur-e-civil-e-direction-de-travaux-gestion-des-couts-lausanne-flexsis",
+      "company": "Flexsis SA",
+      "companyKey": "flexsis-ch",
+      "companyDomain": "flexsis.ch",
+      "title": "TECHNICIEN(NE) / INGÉNIEUR(E) CIVIL(E) – DIRECTION DE TRAVAUX & GESTION DES COÛTS",
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.flexsis.ch/emploi/3615362835-technicienne-ingenieure-civile-direction-de-travaux-gestion-des-couts-h-f-fr",
+      "source": "Flexsis SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-26T22:12:17.206Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-22T08:42:39+02:00",
+      "postedDate": "2026-10-22T08:42:39+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.flexsis.ch/emploi/3615362835-technicienne-ingenieure-civile-direction-de-travaux-gestion-des-couts-h-f-fr",
+      "needsRetranslation": true,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-25T22:12:17.206Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-26T22:12:17.206Z",
+      "_qualityScore": 90,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+}
