@@ -211929,17 +211929,13 @@
           "authorSlug": "redazione"
         }
       ],
-      "proofLevel": 6,
-      "evidence": "inferred",
-      "recordFile": null,
+      "proofLevel": 1,
+      "evidence": "ledger-record",
+      "recordFile": "packages/articles/content/image-credits/blog/tema-migros-1.json",
       "inheritedFrom": null,
-      "action": "record-inferred",
-      "reason": "Copertina senza prova certa; conservata con record inferred senza credito.",
-      "priority": 1798,
-      "verifiedAt": "2026-12-26",
-      "provider": null,
-      "currentlyPublished": true,
-      "status": "no-credit"
+      "action": "keep",
+      "reason": "Record di licenza già presente nel ledger.",
+      "priority": 1798
     }
   },
   "repair": {
