@@ -390,14 +390,16 @@ describe('store fresco per i membri della famiglia http', () => {
     expect([...fresh]).toEqual(['sito-http']);
   });
 
-  it('i membri http del registro stanno nei gruppi 10, 11, 12 e 15 (slug del lanciatore, non nome della slice)', async () => {
+  it('i membri http del registro stanno nei gruppi 10, 11, 12, 15, 18 e 21 (slug del lanciatore, non nome della slice)', async () => {
     const { loadResidentialMembers } = await import('../scripts/residential/members.mjs');
     const http = (loadResidentialMembers() as Array<{ member: string; family: string }>).filter((member) => member.family === 'http').map((member) => member.member);
-    expect(http.sort()).toEqual(['axa-svizzera', 'blatters-hotel', 'ffs-officine-ferrovie-federali', 'grace-la-margna', 'stellenpartner', 'stellentreff', 'vereinaklosters']);
+    expect(http.sort()).toEqual(['axa-svizzera', 'blatters-hotel', 'ffs-officine-ferrovie-federali', 'grace-la-margna', 'ksml', 'stadtspital-zuerich', 'stellenpartner', 'stellentreff', 'vereinaklosters']);
     const slugs = (group: string) => loadGroupPlan(group).members.map((member: { slug: string }) => member.slug);
     expect(slugs('10')).toContain('stellentreff');
     expect(slugs('11')).toContain('stellenpartner');
     expect(slugs('12')).toContain('axa');
     expect(slugs('15')).toContain('sbb');
+    expect(slugs('18')).toContain('ksml');
+    expect(slugs('21')).toContain('stadtspital-zuerich');
   });
 });

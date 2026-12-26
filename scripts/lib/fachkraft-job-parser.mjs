@@ -22,6 +22,7 @@ import { slugify, stripHtml, SNAPSHOT_VALIDATED_PARTIAL } from './crawler-templa
 import { extractDetailFields } from './prospector/extract.mjs';
 import { politeFetch } from './prospector/polite-fetch.mjs';
 import { resolveProspectorFetch } from './prospector/public-fetch-policy.mjs';
+import { residentialStoreServes } from './residential-store-gate.mjs';
 import {
   resolveDetailOrListingSwissGeography,
   sourceBackedSwissGeographyFields,
@@ -642,6 +643,9 @@ async function probeFachkraftDetail(
   signal,
   label,
 ) {
+  // The residential page-store holds the GET of every detail page: that answer proves the page is there (or gone)
+  // without a request, while a HEAD would miss the store and go to the network.
+  const method = await residentialStoreServes({ url }) ? 'GET' : 'HEAD';
   try {
     await fetchFachkraftPage(
       url,
@@ -651,7 +655,7 @@ async function probeFachkraftDetail(
       label,
       undefined,
       undefined,
-      { method: 'HEAD', allowRescue: false },
+      { method, allowRescue: false },
     );
   } catch (error) {
     // A few origins reject HEAD even when the same detail URL is healthy. In

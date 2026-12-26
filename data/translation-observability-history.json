@@ -7354,90 +7354,90 @@
     },
     {
       "period": "2026-W52",
-      "runs": 23,
+      "runs": 24,
       "latest": {
         "schemaVersion": 2,
-        "runId": "51911790790",
-        "finishedAt": "2026-12-26T10:10:11.204Z",
-        "digest": "sha256:8224308ed8c34bd9349bdde537852d4de1a3bbe5bf142dd896516c1ee06f4331",
+        "runId": "51957184664",
+        "finishedAt": "2026-12-26T16:54:13.700Z",
+        "digest": "sha256:43a37ce6c14a174a9e18ff49ce33d011f58dcdd9979f85c9dc86b14710fdee65",
         "outcome": "success",
-        "finalCommit": "63fa80630d663bebb91051ef9d1c640102360c10",
+        "finalCommit": "0c220c33f64d2bbec0e0a93fde108eadbc33d559",
         "stateTransition": {
           "advanced": true,
-          "generation": 234,
-          "stateDigest": "sha256:54849e332faa0b64c9f8237e750b8c829357f6ee600079741713dc3a57f5eb48",
+          "generation": 235,
+          "stateDigest": "sha256:51d3c6559692219789128cf065473d91c7853356d92d781da7a41b37d25e1fed",
           "reason": "valid_true_final"
         },
         "before": {
-          "total": 35912,
-          "incomplete": 1257,
-          "slotsPresent": 34655,
-          "needsRetranslation": 1240,
-          "flaggedAmongSlotsPresent": 49,
-          "verifiedTranslated": 34606,
-          "suppressed": 99,
+          "total": 35666,
+          "incomplete": 1245,
+          "slotsPresent": 34421,
+          "needsRetranslation": 1271,
+          "flaggedAmongSlotsPresent": 93,
+          "verifiedTranslated": 34328,
+          "suppressed": 98,
           "missingByLocale": {
-            "it": 113,
-            "en": 146,
+            "it": 112,
+            "en": 147,
             "de": 15,
             "fr": 124
           },
           "predicateVersion": "f5d1ba8945c72d24",
-          "jobSetDigest": "sha256:6ee45708886949cccbb8f017088bb1ae552dd7608499581fbcced26553382de2"
+          "jobSetDigest": "sha256:f7805bf2ab1b4ac9133ae3ceba8c5e59e2958376118ef5d535cd9df74c695327"
         },
         "final": {
-          "total": 35912,
-          "incomplete": 1249,
-          "slotsPresent": 34663,
-          "needsRetranslation": 1185,
-          "flaggedAmongSlotsPresent": 4,
-          "verifiedTranslated": 34659,
-          "suppressed": 99,
+          "total": 35666,
+          "incomplete": 1240,
+          "slotsPresent": 34426,
+          "needsRetranslation": 1153,
+          "flaggedAmongSlotsPresent": 3,
+          "verifiedTranslated": 34423,
+          "suppressed": 97,
           "missingByLocale": {
-            "it": 111,
-            "en": 146,
+            "it": 110,
+            "en": 144,
             "de": 15,
-            "fr": 124
+            "fr": 121
           },
           "predicateVersion": "f5d1ba8945c72d24",
-          "jobSetDigest": "sha256:6ee45708886949cccbb8f017088bb1ae552dd7608499581fbcced26553382de2"
+          "jobSetDigest": "sha256:f7805bf2ab1b4ac9133ae3ceba8c5e59e2958376118ef5d535cd9df74c695327"
         },
         "delta": {
           "added": 0,
           "removed": 0,
-          "persisted": 35912,
+          "persisted": 35666,
           "transitions": {
             "complete": 0,
             "flagged": 0,
             "incomplete": 0,
-            "flagged_to_complete": 49,
-            "incomplete_to_complete": 4,
-            "incomplete_to_flagged": 4
+            "flagged_to_complete": 93,
+            "incomplete_to_complete": 2,
+            "incomplete_to_flagged": 3
           },
           "ingress": 0,
-          "drain": 53
+          "drain": 95
         },
         "cohorts": {
           "age": {
-            "0-1d": 25,
-            "2-7d": 197,
-            "8-30d": 361,
-            "31-90d": 273,
-            "91d+": 397,
+            "0-1d": 21,
+            "2-7d": 204,
+            "8-30d": 356,
+            "31-90d": 270,
+            "91d+": 392,
             "unknown": 0
           },
           "topCompanies": [
             {
               "companyFingerprint": "sha256:e4647abe9e6b0698ae8971986b735bad963e020f3a09e28e9569517bcf601af9",
-              "pending": 112
+              "pending": 113
             },
             {
               "companyFingerprint": "sha256:993a6644a9270261831706368af045d551a2e546aa59e64722dd7ee3e17821bb",
-              "pending": 98
+              "pending": 97
             },
             {
               "companyFingerprint": "sha256:1d3def9ab793445a25da510388c50da78c0460eee13857908bd6693f6871cc3d",
-              "pending": 85
+              "pending": 83
             },
             {
               "companyFingerprint": "sha256:80b3dce6bb6cd3b4e96634c82ac26b278be15da0cdd14c31276333c782c480d0",
@@ -7449,7 +7449,7 @@
             },
             {
               "companyFingerprint": "sha256:4c01d7cf0b4214bbc4571303bc86e7c8ceeaa66801f8537ece5ad46056cb7aff",
-              "pending": 34
+              "pending": 33
             },
             {
               "companyFingerprint": "sha256:06eccb60451756e7c765af26e9cd6719b26729cadf8cc9b634fcd3f60c75e8a2",
@@ -7460,16 +7460,16 @@
               "pending": 27
             },
             {
-              "companyFingerprint": "sha256:aada61ba3f52775b9a25eb832fa6622f332f95c1c447737298bf51e8779d6cd4",
-              "pending": 24
-            },
-            {
               "companyFingerprint": "sha256:e16e6defb06407b462eb936a3c4fd18854192c5d074a504fe02e8039ed351047",
               "pending": 24
             },
             {
+              "companyFingerprint": "sha256:aada61ba3f52775b9a25eb832fa6622f332f95c1c447737298bf51e8779d6cd4",
+              "pending": 23
+            },
+            {
               "companyFingerprint": "sha256:147189df0c697c7e10bcfbce728dfaba052b2d9b7fa4116519f5620679e422e3",
-              "pending": 21
+              "pending": 22
             },
             {
               "companyFingerprint": "sha256:1c64469b129d7fb6fa97782a80768dfb25abab3ba996989d0349ad9ce34df983",
@@ -7489,7 +7489,7 @@
             },
             {
               "companyFingerprint": "sha256:e5c267444bb99c0c6c21c4c6a2b4d42c2b047362a61664e8ae4afacda20a5ffc",
-              "pending": 16
+              "pending": 15
             },
             {
               "companyFingerprint": "sha256:36556dd248888564a987ad851bfb897574432d02a0c60c5ea909e0df0aae06ac",
@@ -7511,14 +7511,14 @@
         },
         "quality": {
           "reasons": {
-            "needs_retranslation": 1185,
-            "source_copy_description:it": 97,
-            "source_copy_description:en": 105,
-            "source_copy_description:fr": 113,
+            "needs_retranslation": 1153,
+            "source_copy_description:it": 96,
+            "source_copy_description:en": 103,
+            "source_copy_description:fr": 110,
             "title_missing:en": 30,
             "title_missing:de": 2,
             "title_missing:it": 4,
-            "locale_mismatch_suppressed": 99,
+            "locale_mismatch_suppressed": 97,
             "source_copy_description:de": 2,
             "description_missing:en": 11,
             "description_missing:de": 11,
@@ -7527,26 +7527,26 @@
             "title_missing:fr": 2
           },
           "byLocale": {
-            "all": 1284,
-            "it": 111,
-            "en": 146,
-            "fr": 124,
+            "all": 1250,
+            "it": 110,
+            "en": 144,
+            "fr": 121,
             "de": 15
           },
           "bySourceLang": {
+            "de": 1384,
             "it": 31,
-            "de": 1401,
-            "fr": 184,
+            "fr": 161,
             "en": 48,
             "rm": 16
           },
           "byLocaleSourceLang": {
+            "all:de": 1053,
             "all:it": 23,
-            "all:de": 1064,
-            "all:fr": 153,
-            "it:de": 100,
-            "en:de": 113,
-            "fr:de": 118,
+            "all:fr": 130,
+            "it:de": 99,
+            "en:de": 111,
+            "fr:de": 115,
             "all:en": 40,
             "it:en": 4,
             "en:it": 3,
@@ -7575,29 +7575,29 @@
           "trueFinal": {
             "measured": true,
             "titles": {
-              "populationSlots": 107700,
-              "suspectedUntranslatedCount": 1309,
-              "suspectedUntranslatedRate": 0.012154131847725163
+              "populationSlots": 106962,
+              "suspectedUntranslatedCount": 1295,
+              "suspectedUntranslatedRate": 0.012107103457302593
             },
             "descriptions": {
-              "populationSlots": 143607,
-              "servedPopulationSlots": 138908,
-              "servedShare": 0.9672787538211925,
+              "populationSlots": 142623,
+              "servedPopulationSlots": 138052,
+              "servedShare": 0.9679504708216767,
               "detectedWrongLanguageCount": 0,
               "detectedWrongLanguageRate": 0
             }
           }
         },
         "continuity": {
-          "activePersisted": 35859,
-          "newIdentities": 16,
-          "ambiguous": 3,
-          "perfectReuseCandidates": 26,
-          "retired": 49606,
+          "activePersisted": 35519,
+          "newIdentities": 69,
+          "ambiguous": 21,
+          "perfectReuseCandidates": 51,
+          "retired": 49942,
           "deleteReaddEvidence": {
             "observable": true,
             "complete": false,
-            "proven": 34,
+            "proven": 57,
             "reason": "prior_persisted_state_was_reset",
             "retentionDays": 90,
             "retiredCap": 50000,
@@ -7611,9 +7611,9 @@
           "phases": [
             {
               "name": "local-mt-bulk",
-              "startedAtMs": 1136200,
-              "endedAtMs": 1562624,
-              "elapsedMs": 426424,
+              "startedAtMs": 1080012,
+              "endedAtMs": 1619679,
+              "elapsedMs": 539667,
               "jobsCleared": null,
               "budgetMs": 4500000,
               "stopReason": null,
@@ -7622,10 +7622,10 @@
             },
             {
               "name": "cascade",
-              "startedAtMs": 2277714,
-              "endedAtMs": 10258953,
-              "elapsedMs": 7981239,
-              "jobsCleared": 10,
+              "startedAtMs": 2288927,
+              "endedAtMs": 9370395,
+              "elapsedMs": 7081468,
+              "jobsCleared": 3,
               "budgetMs": null,
               "stopReason": "cascade deadline",
               "failed": false,
@@ -7633,82 +7633,72 @@
             },
             {
               "name": "local-mt-mopup",
-              "startedAtMs": 10310518,
-              "endedAtMs": 10310523,
-              "elapsedMs": 5,
+              "startedAtMs": 9406880,
+              "endedAtMs": 9518264,
+              "elapsedMs": 111384,
               "jobsCleared": null,
-              "budgetMs": 0,
+              "budgetMs": 793120,
               "stopReason": null,
               "failed": false,
               "clockFallback": false
             }
           ],
           "cascade": {
-            "windowMs": 6722286,
+            "windowMs": 6711073,
             "starved": false,
-            "cascadeStartedAtMs": 2277714,
-            "consumedBeforeMs": 1562624,
+            "cascadeStartedAtMs": 2288927,
+            "consumedBeforeMs": 1619679,
             "deadlineMs": 9000000,
-            "jobsCleared": 10,
+            "jobsCleared": 3,
             "companiesQueued": 166,
             "stopReason": "cascade deadline",
             "failed": false,
             "clockFallback": false,
             "jobTiming": {
-              "count": 71,
-              "p50Ms": 114535,
-              "p90Ms": 402441,
-              "maxMs": 1472429
+              "count": 75,
+              "p50Ms": 100702,
+              "p90Ms": 394899,
+              "maxMs": 1564176
             },
-            "jobsPerWindowMinute": 0.089
+            "jobsPerWindowMinute": 0.027
           }
         },
         "rungAttribution": [
           {
             "rung": "codex",
-            "count": 26,
-            "durationMs": 673128
-          },
-          {
-            "rung": "googleCloud",
-            "count": 1,
-            "durationMs": 164
+            "count": 19,
+            "durationMs": 404139
           },
           {
             "rung": "localOpusMt",
-            "count": 132,
-            "durationMs": 12146475
+            "count": 100,
+            "durationMs": 10366730
           },
           {
-            "rung": "mozhiYandex",
+            "rung": "mozhiDdg",
             "count": 1,
-            "durationMs": 26597
-          },
-          {
-            "rung": "myMemory",
-            "count": 14,
-            "durationMs": 374497
+            "durationMs": 6560
           },
           {
             "rung": "unserved",
-            "count": 122,
-            "durationMs": 4317098
+            "count": 153,
+            "durationMs": 5596053
           }
         ],
         "companyConcentration": [
-          {
-            "companyFingerprint": "sha256:4ca199464c4457a16f72efa15095070213a4551c6b3f5fada75edd8a7df9f132",
-            "queued": 4,
-            "served": 6,
-            "cleared": 0,
-            "durationMs": 213792
-          },
           {
             "companyFingerprint": "sha256:590c8208b6ef0cc1b2668ec514b10a253953a015b9ec3c67b215fbdba0317ee7",
             "queued": 4,
             "served": 6,
             "cleared": 0,
-            "durationMs": 644317
+            "durationMs": 540503
+          },
+          {
+            "companyFingerprint": "sha256:906a0eb7a452d7d3ef47d9e46c0cec48d45e8d5bcfb8aff0bb147094a2c954f2",
+            "queued": 4,
+            "served": 3,
+            "cleared": 0,
+            "durationMs": 907232
           },
           {
             "companyFingerprint": "sha256:127f3331899ea11e22ad15283d0be87601f396c861f854ac853f05784777ada1",
@@ -7732,11 +7722,32 @@
             "durationMs": 0
           },
           {
-            "companyFingerprint": "sha256:469dfc0b18c73eb263c4a1476545e7b064a7f862ef53827c22026c97268b2ebf",
+            "companyFingerprint": "sha256:998450fec502b6007d647c1eadc8beb401f4ce27425d9a976df2da5f95dfa921",
+            "queued": 4,
+            "served": 0,
+            "cleared": 0,
+            "durationMs": 0
+          },
+          {
+            "companyFingerprint": "sha256:3952637d6d55f2f2ca941faec04f3e64c658219ff539a9ed1baaceb52ce46781",
+            "queued": 3,
+            "served": 4,
+            "cleared": 0,
+            "durationMs": 301186
+          },
+          {
+            "companyFingerprint": "sha256:c2d8814d10d57afedb6772a4ed5f3292f6d5baf24cdbb675960a37d38f6b482f",
             "queued": 3,
             "served": 3,
-            "cleared": 3,
-            "durationMs": 751341
+            "cleared": 0,
+            "durationMs": 126411
+          },
+          {
+            "companyFingerprint": "sha256:2cf4c6e1a93697e0f327e646fc8f2aeb444d48bf3c8dfba132c2b8176fa4fcce",
+            "queued": 3,
+            "served": 0,
+            "cleared": 0,
+            "durationMs": 0
           },
           {
             "companyFingerprint": "sha256:31ec3b2ed1fe72419caf4aac375d3612751d9c3cf3c327842ed684aa995e58d8",
@@ -7747,13 +7758,6 @@
           },
           {
             "companyFingerprint": "sha256:363dd731d8a161b9bcedaf0fa90373bc76414f139d3825fae7af1b7de02ba7b1",
-            "queued": 3,
-            "served": 0,
-            "cleared": 0,
-            "durationMs": 0
-          },
-          {
-            "companyFingerprint": "sha256:3952637d6d55f2f2ca941faec04f3e64c658219ff539a9ed1baaceb52ce46781",
             "queued": 3,
             "served": 0,
             "cleared": 0,
@@ -7795,13 +7799,6 @@
             "durationMs": 0
           },
           {
-            "companyFingerprint": "sha256:906a0eb7a452d7d3ef47d9e46c0cec48d45e8d5bcfb8aff0bb147094a2c954f2",
-            "queued": 3,
-            "served": 0,
-            "cleared": 0,
-            "durationMs": 0
-          },
-          {
             "companyFingerprint": "sha256:935f43036f95cf22d6e835cd129d5f07e74f40ade0c12c0579b9c6b4b398bf3f",
             "queued": 3,
             "served": 0,
@@ -7810,13 +7807,6 @@
           },
           {
             "companyFingerprint": "sha256:c20f53f37c90805fc363166ebfa6ae74eed40741041e215c08f63c6d7e4b007a",
-            "queued": 3,
-            "served": 0,
-            "cleared": 0,
-            "durationMs": 0
-          },
-          {
-            "companyFingerprint": "sha256:c2d8814d10d57afedb6772a4ed5f3292f6d5baf24cdbb675960a37d38f6b482f",
             "queued": 3,
             "served": 0,
             "cleared": 0,
@@ -9478,90 +9468,90 @@
     },
     {
       "period": "2026-12",
-      "runs": 100,
+      "runs": 101,
       "latest": {
         "schemaVersion": 2,
-        "runId": "51911790790",
-        "finishedAt": "2026-12-26T10:10:11.204Z",
-        "digest": "sha256:8224308ed8c34bd9349bdde537852d4de1a3bbe5bf142dd896516c1ee06f4331",
+        "runId": "51957184664",
+        "finishedAt": "2026-12-26T16:54:13.700Z",
+        "digest": "sha256:43a37ce6c14a174a9e18ff49ce33d011f58dcdd9979f85c9dc86b14710fdee65",
         "outcome": "success",
-        "finalCommit": "63fa80630d663bebb91051ef9d1c640102360c10",
+        "finalCommit": "0c220c33f64d2bbec0e0a93fde108eadbc33d559",
         "stateTransition": {
           "advanced": true,
-          "generation": 234,
-          "stateDigest": "sha256:54849e332faa0b64c9f8237e750b8c829357f6ee600079741713dc3a57f5eb48",
+          "generation": 235,
+          "stateDigest": "sha256:51d3c6559692219789128cf065473d91c7853356d92d781da7a41b37d25e1fed",
           "reason": "valid_true_final"
         },
         "before": {
-          "total": 35912,
-          "incomplete": 1257,
-          "slotsPresent": 34655,
-          "needsRetranslation": 1240,
-          "flaggedAmongSlotsPresent": 49,
-          "verifiedTranslated": 34606,
-          "suppressed": 99,
+          "total": 35666,
+          "incomplete": 1245,
+          "slotsPresent": 34421,
+          "needsRetranslation": 1271,
+          "flaggedAmongSlotsPresent": 93,
+          "verifiedTranslated": 34328,
+          "suppressed": 98,
           "missingByLocale": {
-            "it": 113,
-            "en": 146,
+            "it": 112,
+            "en": 147,
             "de": 15,
             "fr": 124
           },
           "predicateVersion": "f5d1ba8945c72d24",
-          "jobSetDigest": "sha256:6ee45708886949cccbb8f017088bb1ae552dd7608499581fbcced26553382de2"
+          "jobSetDigest": "sha256:f7805bf2ab1b4ac9133ae3ceba8c5e59e2958376118ef5d535cd9df74c695327"
         },
         "final": {
-          "total": 35912,
-          "incomplete": 1249,
-          "slotsPresent": 34663,
-          "needsRetranslation": 1185,
-          "flaggedAmongSlotsPresent": 4,
-          "verifiedTranslated": 34659,
-          "suppressed": 99,
+          "total": 35666,
+          "incomplete": 1240,
+          "slotsPresent": 34426,
+          "needsRetranslation": 1153,
+          "flaggedAmongSlotsPresent": 3,
+          "verifiedTranslated": 34423,
+          "suppressed": 97,
           "missingByLocale": {
-            "it": 111,
-            "en": 146,
+            "it": 110,
+            "en": 144,
             "de": 15,
-            "fr": 124
+            "fr": 121
           },
           "predicateVersion": "f5d1ba8945c72d24",
-          "jobSetDigest": "sha256:6ee45708886949cccbb8f017088bb1ae552dd7608499581fbcced26553382de2"
+          "jobSetDigest": "sha256:f7805bf2ab1b4ac9133ae3ceba8c5e59e2958376118ef5d535cd9df74c695327"
         },
         "delta": {
           "added": 0,
           "removed": 0,
-          "persisted": 35912,
+          "persisted": 35666,
           "transitions": {
             "complete": 0,
             "flagged": 0,
             "incomplete": 0,
-            "flagged_to_complete": 49,
-            "incomplete_to_complete": 4,
-            "incomplete_to_flagged": 4
+            "flagged_to_complete": 93,
+            "incomplete_to_complete": 2,
+            "incomplete_to_flagged": 3
           },
           "ingress": 0,
-          "drain": 53
+          "drain": 95
         },
         "cohorts": {
           "age": {
-            "0-1d": 25,
-            "2-7d": 197,
-            "8-30d": 361,
-            "31-90d": 273,
-            "91d+": 397,
+            "0-1d": 21,
+            "2-7d": 204,
+            "8-30d": 356,
+            "31-90d": 270,
+            "91d+": 392,
             "unknown": 0
           },
           "topCompanies": [
             {
               "companyFingerprint": "sha256:e4647abe9e6b0698ae8971986b735bad963e020f3a09e28e9569517bcf601af9",
-              "pending": 112
+              "pending": 113
             },
             {
               "companyFingerprint": "sha256:993a6644a9270261831706368af045d551a2e546aa59e64722dd7ee3e17821bb",
-              "pending": 98
+              "pending": 97
             },
             {
               "companyFingerprint": "sha256:1d3def9ab793445a25da510388c50da78c0460eee13857908bd6693f6871cc3d",
-              "pending": 85
+              "pending": 83
             },
             {
               "companyFingerprint": "sha256:80b3dce6bb6cd3b4e96634c82ac26b278be15da0cdd14c31276333c782c480d0",
@@ -9573,7 +9563,7 @@
             },
             {
               "companyFingerprint": "sha256:4c01d7cf0b4214bbc4571303bc86e7c8ceeaa66801f8537ece5ad46056cb7aff",
-              "pending": 34
+              "pending": 33
             },
             {
               "companyFingerprint": "sha256:06eccb60451756e7c765af26e9cd6719b26729cadf8cc9b634fcd3f60c75e8a2",
@@ -9584,16 +9574,16 @@
               "pending": 27
             },
             {
-              "companyFingerprint": "sha256:aada61ba3f52775b9a25eb832fa6622f332f95c1c447737298bf51e8779d6cd4",
-              "pending": 24
-            },
-            {
               "companyFingerprint": "sha256:e16e6defb06407b462eb936a3c4fd18854192c5d074a504fe02e8039ed351047",
               "pending": 24
             },
             {
+              "companyFingerprint": "sha256:aada61ba3f52775b9a25eb832fa6622f332f95c1c447737298bf51e8779d6cd4",
+              "pending": 23
+            },
+            {
               "companyFingerprint": "sha256:147189df0c697c7e10bcfbce728dfaba052b2d9b7fa4116519f5620679e422e3",
-              "pending": 21
+              "pending": 22
             },
             {
               "companyFingerprint": "sha256:1c64469b129d7fb6fa97782a80768dfb25abab3ba996989d0349ad9ce34df983",
@@ -9613,7 +9603,7 @@
             },
             {
               "companyFingerprint": "sha256:e5c267444bb99c0c6c21c4c6a2b4d42c2b047362a61664e8ae4afacda20a5ffc",
-              "pending": 16
+              "pending": 15
             },
             {
               "companyFingerprint": "sha256:36556dd248888564a987ad851bfb897574432d02a0c60c5ea909e0df0aae06ac",
@@ -9635,14 +9625,14 @@
         },
         "quality": {
           "reasons": {
-            "needs_retranslation": 1185,
-            "source_copy_description:it": 97,
-            "source_copy_description:en": 105,
-            "source_copy_description:fr": 113,
+            "needs_retranslation": 1153,
+            "source_copy_description:it": 96,
+            "source_copy_description:en": 103,
+            "source_copy_description:fr": 110,
             "title_missing:en": 30,
             "title_missing:de": 2,
             "title_missing:it": 4,
-            "locale_mismatch_suppressed": 99,
+            "locale_mismatch_suppressed": 97,
             "source_copy_description:de": 2,
             "description_missing:en": 11,
             "description_missing:de": 11,
@@ -9651,26 +9641,26 @@
             "title_missing:fr": 2
           },
           "byLocale": {
-            "all": 1284,
-            "it": 111,
-            "en": 146,
-            "fr": 124,
+            "all": 1250,
+            "it": 110,
+            "en": 144,
+            "fr": 121,
             "de": 15
           },
           "bySourceLang": {
+            "de": 1384,
             "it": 31,
-            "de": 1401,
-            "fr": 184,
+            "fr": 161,
             "en": 48,
             "rm": 16
           },
           "byLocaleSourceLang": {
+            "all:de": 1053,
             "all:it": 23,
-            "all:de": 1064,
-            "all:fr": 153,
-            "it:de": 100,
-            "en:de": 113,
-            "fr:de": 118,
+            "all:fr": 130,
+            "it:de": 99,
+            "en:de": 111,
+            "fr:de": 115,
             "all:en": 40,
             "it:en": 4,
             "en:it": 3,
@@ -9699,29 +9689,29 @@
           "trueFinal": {
             "measured": true,
             "titles": {
-              "populationSlots": 107700,
-              "suspectedUntranslatedCount": 1309,
-              "suspectedUntranslatedRate": 0.012154131847725163
+              "populationSlots": 106962,
+              "suspectedUntranslatedCount": 1295,
+              "suspectedUntranslatedRate": 0.012107103457302593
             },
             "descriptions": {
-              "populationSlots": 143607,
-              "servedPopulationSlots": 138908,
-              "servedShare": 0.9672787538211925,
+              "populationSlots": 142623,
+              "servedPopulationSlots": 138052,
+              "servedShare": 0.9679504708216767,
               "detectedWrongLanguageCount": 0,
               "detectedWrongLanguageRate": 0
             }
           }
         },
         "continuity": {
-          "activePersisted": 35859,
-          "newIdentities": 16,
-          "ambiguous": 3,
-          "perfectReuseCandidates": 26,
-          "retired": 49606,
+          "activePersisted": 35519,
+          "newIdentities": 69,
+          "ambiguous": 21,
+          "perfectReuseCandidates": 51,
+          "retired": 49942,
           "deleteReaddEvidence": {
             "observable": true,
             "complete": false,
-            "proven": 34,
+            "proven": 57,
             "reason": "prior_persisted_state_was_reset",
             "retentionDays": 90,
             "retiredCap": 50000,
@@ -9735,9 +9725,9 @@
           "phases": [
             {
               "name": "local-mt-bulk",
-              "startedAtMs": 1136200,
-              "endedAtMs": 1562624,
-              "elapsedMs": 426424,
+              "startedAtMs": 1080012,
+              "endedAtMs": 1619679,
+              "elapsedMs": 539667,
               "jobsCleared": null,
               "budgetMs": 4500000,
               "stopReason": null,
@@ -9746,10 +9736,10 @@
             },
             {
               "name": "cascade",
-              "startedAtMs": 2277714,
-              "endedAtMs": 10258953,
-              "elapsedMs": 7981239,
-              "jobsCleared": 10,
+              "startedAtMs": 2288927,
+              "endedAtMs": 9370395,
+              "elapsedMs": 7081468,
+              "jobsCleared": 3,
               "budgetMs": null,
               "stopReason": "cascade deadline",
               "failed": false,
@@ -9757,82 +9747,72 @@
             },
             {
               "name": "local-mt-mopup",
-              "startedAtMs": 10310518,
-              "endedAtMs": 10310523,
-              "elapsedMs": 5,
+              "startedAtMs": 9406880,
+              "endedAtMs": 9518264,
+              "elapsedMs": 111384,
               "jobsCleared": null,
-              "budgetMs": 0,
+              "budgetMs": 793120,
               "stopReason": null,
               "failed": false,
               "clockFallback": false
             }
           ],
           "cascade": {
-            "windowMs": 6722286,
+            "windowMs": 6711073,
             "starved": false,
-            "cascadeStartedAtMs": 2277714,
-            "consumedBeforeMs": 1562624,
+            "cascadeStartedAtMs": 2288927,
+            "consumedBeforeMs": 1619679,
             "deadlineMs": 9000000,
-            "jobsCleared": 10,
+            "jobsCleared": 3,
             "companiesQueued": 166,
             "stopReason": "cascade deadline",
             "failed": false,
             "clockFallback": false,
             "jobTiming": {
-              "count": 71,
-              "p50Ms": 114535,
-              "p90Ms": 402441,
-              "maxMs": 1472429
+              "count": 75,
+              "p50Ms": 100702,
+              "p90Ms": 394899,
+              "maxMs": 1564176
             },
-            "jobsPerWindowMinute": 0.089
+            "jobsPerWindowMinute": 0.027
           }
         },
         "rungAttribution": [
           {
             "rung": "codex",
-            "count": 26,
-            "durationMs": 673128
-          },
-          {
-            "rung": "googleCloud",
-            "count": 1,
-            "durationMs": 164
+            "count": 19,
+            "durationMs": 404139
           },
           {
             "rung": "localOpusMt",
-            "count": 132,
-            "durationMs": 12146475
+            "count": 100,
+            "durationMs": 10366730
           },
           {
-            "rung": "mozhiYandex",
+            "rung": "mozhiDdg",
             "count": 1,
-            "durationMs": 26597
-          },
-          {
-            "rung": "myMemory",
-            "count": 14,
-            "durationMs": 374497
+            "durationMs": 6560
           },
           {
             "rung": "unserved",
-            "count": 122,
-            "durationMs": 4317098
+            "count": 153,
+            "durationMs": 5596053
           }
         ],
         "companyConcentration": [
-          {
-            "companyFingerprint": "sha256:4ca199464c4457a16f72efa15095070213a4551c6b3f5fada75edd8a7df9f132",
-            "queued": 4,
-            "served": 6,
-            "cleared": 0,
-            "durationMs": 213792
-          },
           {
             "companyFingerprint": "sha256:590c8208b6ef0cc1b2668ec514b10a253953a015b9ec3c67b215fbdba0317ee7",
             "queued": 4,
             "served": 6,
             "cleared": 0,
-            "durationMs": 644317
+            "durationMs": 540503
+          },
+          {
+            "companyFingerprint": "sha256:906a0eb7a452d7d3ef47d9e46c0cec48d45e8d5bcfb8aff0bb147094a2c954f2",
+            "queued": 4,
+            "served": 3,
+            "cleared": 0,
+            "durationMs": 907232
           },
           {
             "companyFingerprint": "sha256:127f3331899ea11e22ad15283d0be87601f396c861f854ac853f05784777ada1",
@@ -9856,11 +9836,32 @@
             "durationMs": 0
           },
           {
-            "companyFingerprint": "sha256:469dfc0b18c73eb263c4a1476545e7b064a7f862ef53827c22026c97268b2ebf",
+            "companyFingerprint": "sha256:998450fec502b6007d647c1eadc8beb401f4ce27425d9a976df2da5f95dfa921",
+            "queued": 4,
+            "served": 0,
+            "cleared": 0,
+            "durationMs": 0
+          },
+          {
+            "companyFingerprint": "sha256:3952637d6d55f2f2ca941faec04f3e64c658219ff539a9ed1baaceb52ce46781",
+            "queued": 3,
+            "served": 4,
+            "cleared": 0,
+            "durationMs": 301186
+          },
+          {
+            "companyFingerprint": "sha256:c2d8814d10d57afedb6772a4ed5f3292f6d5baf24cdbb675960a37d38f6b482f",
             "queued": 3,
             "served": 3,
-            "cleared": 3,
-            "durationMs": 751341
+            "cleared": 0,
+            "durationMs": 126411
+          },
+          {
+            "companyFingerprint": "sha256:2cf4c6e1a93697e0f327e646fc8f2aeb444d48bf3c8dfba132c2b8176fa4fcce",
+            "queued": 3,
+            "served": 0,
+            "cleared": 0,
+            "durationMs": 0
           },
           {
             "companyFingerprint": "sha256:31ec3b2ed1fe72419caf4aac375d3612751d9c3cf3c327842ed684aa995e58d8",
@@ -9871,13 +9872,6 @@
           },
           {
             "companyFingerprint": "sha256:363dd731d8a161b9bcedaf0fa90373bc76414f139d3825fae7af1b7de02ba7b1",
-            "queued": 3,
-            "served": 0,
-            "cleared": 0,
-            "durationMs": 0
-          },
-          {
-            "companyFingerprint": "sha256:3952637d6d55f2f2ca941faec04f3e64c658219ff539a9ed1baaceb52ce46781",
             "queued": 3,
             "served": 0,
             "cleared": 0,
@@ -9919,13 +9913,6 @@
             "durationMs": 0
           },
           {
-            "companyFingerprint": "sha256:906a0eb7a452d7d3ef47d9e46c0cec48d45e8d5bcfb8aff0bb147094a2c954f2",
-            "queued": 3,
-            "served": 0,
-            "cleared": 0,
-            "durationMs": 0
-          },
-          {
             "companyFingerprint": "sha256:935f43036f95cf22d6e835cd129d5f07e74f40ade0c12c0579b9c6b4b398bf3f",
             "queued": 3,
             "served": 0,
@@ -9934,13 +9921,6 @@
           },
           {
             "companyFingerprint": "sha256:c20f53f37c90805fc363166ebfa6ae74eed40741041e215c08f63c6d7e4b007a",
-            "queued": 3,
-            "served": 0,
-            "cleared": 0,
-            "durationMs": 0
-          },
-          {
-            "companyFingerprint": "sha256:c2d8814d10d57afedb6772a4ed5f3292f6d5baf24cdbb675960a37d38f6b482f",
             "queued": 3,
             "served": 0,
             "cleared": 0,
@@ -13471,7 +13451,6 @@
     }
   ],
   "seenReports": [
-    "33879331610:sha256:e59f0a25548b35fe89d91e2760d4752891de7917c84eb1692b874eedceeb6750",
     "33896857354:sha256:e5d655b6aadf2f8515c3d6192efa3794b9bfbf8e90ef2375f084b0ad1873afb6",
     "33928369713:sha256:9eac1dfbe458ffd73e521818c62560aa9edce4fab0db421a3e9ac01c2833470b",
     "33946200758:sha256:0c60a57a06ff7ca90b5421654da314c73b965135d13aec6e826b5e97aa0d4549",
@@ -13970,7 +13949,8 @@
     "51799306769:sha256:b16fea686019a1a329bd1b740946aa5e4f25213450bda60d4896ce1bd9960882",
     "51833780888:sha256:74255bd856cf3f30b566972beac0d8030d158b81505009e8bee2be9db453b397",
     "51847452236:sha256:49b5da30ae9662d81bfbfa76954382f9af55b71e91eb917de17d4abd11764387",
-    "51911790790:sha256:8224308ed8c34bd9349bdde537852d4de1a3bbe5bf142dd896516c1ee06f4331"
+    "51911790790:sha256:8224308ed8c34bd9349bdde537852d4de1a3bbe5bf142dd896516c1ee06f4331",
+    "51957184664:sha256:43a37ce6c14a174a9e18ff49ce33d011f58dcdd9979f85c9dc86b14710fdee65"
   ],
   "baselineStatus": {
     "requiredGenerations": 14,
@@ -17041,14 +17021,22 @@
       "comparable": true,
       "reason": null,
       "windowMs": 6722286
+    },
+    {
+      "runId": "51957184664",
+      "finishedAt": "2026-12-26T16:54:13.700Z",
+      "digest": "sha256:43a37ce6c14a174a9e18ff49ce33d011f58dcdd9979f85c9dc86b14710fdee65",
+      "comparable": true,
+      "reason": null,
+      "windowMs": 6711073
     }
   ],
   "costComparisonStatus": {
     "requiredWindows": 5,
     "maxBudgetRatio": 1.2,
-    "observedReports": 383,
-    "comparableReports": 274,
-    "consecutiveComparableWindows": 3,
+    "observedReports": 384,
+    "comparableReports": 275,
+    "consecutiveComparableWindows": 4,
     "windowMsRange": {
       "minMs": 6574266,
       "maxMs": 6722286,
@@ -17056,7 +17044,7 @@
     },
     "ready": false,
     "reason": "insufficient_consecutive_comparable_windows",
-    "lastRunId": "51911790790",
-    "lastFinishedAt": "2026-12-26T10:10:11.204Z"
+    "lastRunId": "51957184664",
+    "lastFinishedAt": "2026-12-26T16:54:13.700Z"
   }
 }
