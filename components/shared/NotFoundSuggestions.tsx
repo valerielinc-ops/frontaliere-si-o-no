@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { SearchX, ArrowRight, Home, Briefcase, FileText, BookOpen, Calculator, Search } from 'lucide-react';
 import { useTranslation, getCantonI18nParams } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
+import { openSiteSearch } from './siteSearchBus';
 
 // Lazy-loaded data is passed via props to avoid coupling
 interface Suggestion {
@@ -200,43 +201,14 @@ const NotFoundSuggestions: React.FC<NotFoundSuggestionsProps> = ({ path, onNavig
  {contextMessage}
  </p>
  )}
- <div
- data-testid="not-found-url"
- className="mt-4 mx-auto max-w-xl text-left bg-surface-alt border border-edge rounded-lg px-3 py-2 space-y-1.5"
+ <button
+ type="button"
+ onClick={openSiteSearch}
+ className="mt-5 w-full max-w-md inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-xl bg-accent text-on-accent text-sm font-semibold hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
  >
- <div>
- <p className="text-[10px] uppercase tracking-wider text-muted font-semibold mb-1">
- Path richiesto (originale)
- </p>
- <code className="block text-xs text-body font-mono break-all select-all">
- {path || '/'}
- </code>
- </div>
- <div>
- <p className="text-[10px] uppercase tracking-wider text-muted font-semibold mb-1">
- URL ora in barra
- </p>
- <code className="block text-xs text-body font-mono break-all select-all">
- {debugSnapshot.current}
- </code>
- </div>
- <div>
- <p className="text-[10px] uppercase tracking-wider text-muted font-semibold mb-1">
- Provenienza (referrer)
- </p>
- <code className="block text-xs text-body font-mono break-all select-all">
- {debugSnapshot.referrer}
- </code>
- </div>
- <div>
- <p className="text-[10px] uppercase tracking-wider text-muted font-semibold mb-1">
- Bridge sessionStorage
- </p>
- <code className="block text-xs text-body font-mono break-all select-all">
- {debugSnapshot.sessionRedirect}
- </code>
- </div>
- </div>
+ <Search size={16} aria-hidden="true" />
+ {t('notFound.searchButton')}
+ </button>
  </div>
 
  {/* Suggestions */}
@@ -287,10 +259,10 @@ const NotFoundSuggestions: React.FC<NotFoundSuggestionsProps> = ({ path, onNavig
  <button
  key={item.tab}
  onClick={() => onNavigate(item.tab, item.subTab)}
- className="flex items-center gap-2 px-3 py-2.5 text-sm text-body bg-surface-alt border border-edge rounded-lg hover:bg-surface-raised transition-colors"
+ className="flex items-center gap-2 min-h-[44px] px-3 py-2.5 text-left text-sm text-body bg-surface-alt border border-edge rounded-lg hover:bg-surface-raised transition-colors"
  >
- <item.icon size={16} className="text-muted" />
- <span className="truncate">{item.label}</span>
+ <item.icon size={16} className="shrink-0 text-muted" />
+ <span className="min-w-0 break-words">{item.label}</span>
  </button>
  ))}
  </div>
@@ -305,14 +277,6 @@ const NotFoundSuggestions: React.FC<NotFoundSuggestionsProps> = ({ path, onNavig
  <Home size={16} />
  {t('notFound.backHome')}
  </button>
- </div>
-
- {/* Search hint */}
- <div className="mt-6 text-center">
- <p className="text-sm text-muted flex items-center justify-center gap-1">
- <Search size={12} />
- {t('notFound.searchHint')}
- </p>
  </div>
  </div>
  );

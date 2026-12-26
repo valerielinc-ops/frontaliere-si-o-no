@@ -11,13 +11,19 @@ import { FISCAL_PARAMS_UPDATED_AT } from '@/services/contentDates';
 import { FUNDING_SECTION_ID } from '@/services/revenueDisclosure';
 import { formatUpdatedDate } from '@/build-plugins/shared/humanDate';
 import { CHI_SIAMO_COPY } from './chiSiamoCopy';
+import { PUBLIC_CONTACT_EMAIL } from '@/services/publicContact';
+import { SITE_OWNER, SITE_OWNER_COPY } from '@/services/siteOwner';
+import { isInventedByline } from '@/packages/articles/engine/shared/publicByline.mjs';
 
 /** Localised editorial masthead, policy, sources and contact details. */
 export const ChiSiamo: React.FC = () => {
  const nav = useNavigation();
  const [locale] = useLocale();
  const copy = CHI_SIAMO_COPY[locale];
- const authors = AUTHORS.map(author => localizeAuthor(author, locale));
+ // Only the signatures readers meet on articles; the other profile pages stay
+ // published and listed by the authors hub linked below.
+ const authors = AUTHORS.filter(author => !isInventedByline(author.name)).map(author => localizeAuthor(author, locale));
+ const owner = SITE_OWNER_COPY[locale];
  const linkClass = 'text-accent hover:underline font-medium';
  const localLink = (tab: ActiveTab, label: string) => (
  <a href={buildPath({ activeTab: tab }, locale)} className={linkClass}
@@ -47,6 +53,14 @@ export const ChiSiamo: React.FC = () => {
  <p className="text-subtle leading-relaxed">{copy.intro}</p>
  </div>
  <div className="space-y-6">
+ <Section id="responsabile" icon={UserCircle} title={owner.title}>
+ <p>{owner.line}</p>
+ <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+ <a href={SITE_OWNER.linkedin} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 ${linkClass}`}>{owner.linkedin}<ExternalLink size={12} aria-hidden="true" /></a>
+ <span>{owner.contact}: <a href={`mailto:${PUBLIC_CONTACT_EMAIL}`} className={`break-all ${linkClass}`}>{PUBLIC_CONTACT_EMAIL}</a></span>
+ </p>
+ <p className="mt-3">{owner.bylines}</p>
+ </Section>
  <Section icon={Globe} title={copy.mission.title}>{sectionBody(copy.mission)}</Section>
  <Section icon={Newspaper} title={copy.editorial.title}>{sectionBody(copy.editorial)}</Section>
  <Section icon={BarChart3} title={copy.expertise.title}>{sectionBody(copy.expertise)}</Section>
@@ -96,8 +110,8 @@ export const ChiSiamo: React.FC = () => {
  </Section>
  <Section id="contatti" icon={Mail} title={copy.contacts}>
  <ul className="space-y-2">
- <BulletItem><strong>{copy.correctionContact}</strong>:{' '}<a href="mailto:redazione@frontaliereticino.ch" className={linkClass}>redazione@frontaliereticino.ch</a>{' '}{copy.orPage}{' '}{localLink('correzioni', copy.correctionsLink)}.</BulletItem>
- <BulletItem><strong>{copy.editorialContact}</strong>:{' '}<a href="mailto:redazione@frontaliereticino.ch" className={linkClass}>redazione@frontaliereticino.ch</a>.</BulletItem>
+ <BulletItem><strong>{copy.correctionContact}</strong>:{' '}<a href={`mailto:${PUBLIC_CONTACT_EMAIL}`} className={`break-all ${linkClass}`}>{PUBLIC_CONTACT_EMAIL}</a>{' '}{copy.orPage}{' '}{localLink('correzioni', copy.correctionsLink)}.</BulletItem>
+ <BulletItem><strong>{copy.editorialContact}</strong>:{' '}<a href={`mailto:${PUBLIC_CONTACT_EMAIL}`} className={`break-all ${linkClass}`}>{PUBLIC_CONTACT_EMAIL}</a>.</BulletItem>
  <BulletItem>{copy.urgent}{' '}{localLink('metodologia', copy.methodologyLink)}.</BulletItem>
  </ul>
  <p className="mt-4 text-xs text-muted">{copy.footer}</p>

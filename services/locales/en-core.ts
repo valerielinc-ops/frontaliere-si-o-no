@@ -3429,7 +3429,7 @@ Rules:
  'notFound.backHome': 'Back to home',
  'notFound.jobExpired': 'This job listing may have expired. Check out active positions.',
  'notFound.articleMoved': 'This article may have been moved or updated.',
- 'notFound.searchHint': 'Use the search in the top right to find what you need',
+ 'notFound.searchButton': 'Search the site',
  'notFound.desc.exchange': 'Real-time CHF/EUR converter with history and provider comparison',
  'notFound.desc.health': 'Compare LAMal health insurance premiums across Swiss providers',
  'notFound.desc.jobs': 'Updated job listings in {canton} and Switzerland',

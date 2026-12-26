@@ -6566,6 +6566,15 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
   {
   "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${BASE_URL}/chi-siamo/#responsabile`,
+  "name": "Valerie Linc",
+  "jobTitle": "CEO",
+  "sameAs": ["https://www.linkedin.com/in/valerie-linc-543715174/"],
+  "worksFor": { "@id": `${BASE_URL}/#organization` }
+  },
+  {
+  "@context": "https://schema.org",
   "@type": "Organization",
   "@id": "https://frontaliereticino.ch/#organization",
   "additionalType": "https://schema.org/NewsMediaOrganization",
