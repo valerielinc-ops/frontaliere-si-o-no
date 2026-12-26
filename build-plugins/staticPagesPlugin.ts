@@ -20,6 +20,7 @@ import type { Plugin } from 'vite';
 import { withPhaseInstrument } from './shared/phaseInstrument';
 import { localeHomeUrl } from './shared/breadcrumbHome';
 import { renderAuthorEditorial, renderAuthorRosterItems, resolveAuthorStaticSeo } from './shared/authorEditorial';
+import { renderSiteOwnerHtml } from '../services/siteOwner';
 import { renderRevenueModelHtml, renderRevenueNoteHtml } from '../services/revenueDisclosure';
 import { localizeStaticPageStructuredData } from './shared/localeStaticStructuredData';
 import { editorialModifiedDate, synchronizeSitemapLastmods } from './shared/editorialDates';
@@ -5687,6 +5688,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  editorialBlocks.push(
  `<h2 class="s-o3IET6">Chi siamo — La redazione di Frontaliere Ticino</h2>`,
  `Frontaliere Ticino è una piattaforma informativa indipendente per i lavoratori frontalieri italiani che lavorano nel Canton Ticino, Svizzera: strumenti di calcolo, informazioni fiscali, offerte di lavoro e notizie sul confine italo-svizzero, con l'obiettivo di offrire informazioni chiare e imparziali su fiscalità, previdenza, permessi di lavoro e vita quotidiana.`,
+ ...renderSiteOwnerHtml('it', { heading: 's-o3IET6', link: 's-OsohZU' }),
  // The one AI statement (packages/articles/engine/shared/aiDisclosure.ts) —
  // this paragraph used to describe an expert newsroom, which
  // contradicted the React page and the published methodology.

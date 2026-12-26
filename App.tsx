@@ -786,7 +786,7 @@ const App: React.FC = () => {
  // defaults to false on RC failure so links stay SHOWN.
  const killSwitches = useKillSwitches();
 
- const { inputs, setInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(activeTab, seoLanding);
+ const { inputs, setInputs, applyProfileInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(activeTab, seoLanding);
  const deferredResult = useDeferredValue(result);
  // The deferred value is useful after an existing result changes, but it must
  // not hide the first result forever when the transition is starved by other
@@ -863,7 +863,7 @@ const App: React.FC = () => {
   const prefilled = profileToSimInputs(profile);
   if (Object.keys(prefilled).length > 0) {
    profileAppliedInputsRef.current = { uid: authUser?.uid ?? null, values: prefilled };
-   setInputs(prev => ({ ...prev, ...prefilled }));
+   applyProfileInputs(prev => ({ ...prev, ...prefilled }));
   }
  }
  } catch (e) { reportCaughtError(e, 'app.loadUserProfile'); }
@@ -2969,6 +2969,16 @@ const App: React.FC = () => {
  <span className="text-sm font-medium">What&apos;s New</span>
  </button>
 
+ {/* About: otherwise only at the bottom of very long pages */}
+ <a
+ href={buildPath({ activeTab: 'chi-siamo' })}
+ onClick={(e) => { e.preventDefault(); handleTabChange('chi-siamo'); }}
+ className="flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-body hover:bg-surface-raised transition-colors w-full text-left no-underline"
+ >
+ <Users size={18} aria-hidden="true" />
+ <span className="text-sm font-medium">{t('footer.aboutUs')}</span>
+ </a>
+
  {/* Profile / Login */}
  {authUser ? (
  <button
@@ -3224,8 +3234,9 @@ const App: React.FC = () => {
  path={notFoundPath}
  onNavigate={(tab, subTab) => {
  setNotFoundPath(undefined);
- handleTabChange(tab as ActiveTab);
- void subTab; // subTab handled by handleTabChange via existing subtab state
+ // The same navigation the site search uses: it opens the sub-tab
+ // the link names, not only its section.
+ handleSearchNavigate(tab, subTab);
  }}
  />
  </div>

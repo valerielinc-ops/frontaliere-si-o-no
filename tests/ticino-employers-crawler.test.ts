@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest';
+import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   EMPLOYERS,
   buildEmployerJob,
@@ -29,6 +30,24 @@ const fixtures = [
   ['sensibile', '<section><div><h2>Il Centro sta cercando:</h2></div><div class="margin-bottom"><div class="career12_title-wrapper"><h3>Un/Una Ruolo riabilitativo</h3></div></div><div class="w-richtext"><p>' + body + '</p></div></section>', 1, ''],
   ['nefrocure', '<h4><span>Intro. <strong><span>&gt; Ruolo medico specializzato (con numero) &lt;</span></strong> ' + body + '</span></h4>', 1, ''],
 ] as const;
+
+it('requires the official Croce Rossa vacancy region before declaring an empty board', async () => {
+  const board = (content: string) => `<main id="main-content">
+    <div class="dnd-section"><h1>Lavora con noi</h1></div>
+    <div class="dnd-section dnd_area-row-1-padding"><div class="row-fluid">${content}</div></div>
+    <div class="dnd-section"><div class="pwr-sec-cta">
+      <h4>Candidatura spontanea</h4><p>Le posizioni vacanti, pubblicate in alto in questa pagina.</p>
+    </div></div>
+  </main>`;
+  const read = (html: string) => fetchEmployerJobs('croce-rossa-sottoceneri', {
+    fetchSource: async () => new Response(html),
+  });
+
+  expect(isAuthoritativeEmptySnapshot(await read(board('')))).toBe(true);
+  expect(isAuthoritativeEmptySnapshot(await read(board('<p>Annuncio con un nuovo formato</p>')))).toBe(false);
+  expect(isAuthoritativeEmptySnapshot(await read(board('').replace('pubblicate in alto', 'da verificare')))).toBe(false);
+  expect(isAuthoritativeEmptySnapshot(await read('<h1>Lavora con noi</h1>'))).toBe(false);
+});
 
 it.each(fixtures)('%s mantiene URL, corpi, locale e identità', async (key, listing, count, detail) => {
   const source = EMPLOYERS[key];

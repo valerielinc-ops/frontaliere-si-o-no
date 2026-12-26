@@ -48,6 +48,7 @@ import {
 import { createImageCreditReader, mediaRssCreditXml, renderImageCreditHtml } from './shared/imageCredits.mjs';
 import { articleSectionEntry } from './shared/articleSectionCore.mjs';
 import { cantonRssChannel } from './shared/cantonSectionCopy.mjs';
+import { isInventedByline } from './shared/publicByline.mjs';
 import {
   ARTICLE_INDEX_EXCLUSIONS_FILES,
   articleIndexExclusionKey,
@@ -303,9 +304,12 @@ function parseSeoBlogs(fs, path, rootDir, seoDir, seoFiles) {
         : '';
       // A profile Organization is a newsroom signature, not a person: the feed
       // reader has no profile page to open, so the attribution has to say so.
-      const authorName = authorType === 'Organization' && namedAuthor && !namedAuthor.startsWith('Redazione')
-        ? `${namedAuthor} (Redazione Frontaliere Ticino)`
-        : namedAuthor;
+      // An invented byline is the newsroom: the channel title already names it.
+      const authorName = isInventedByline(namedAuthor)
+        ? ''
+        : authorType === 'Organization' && namedAuthor && !namedAuthor.startsWith('Redazione')
+          ? `${namedAuthor} (Redazione Frontaliere Ticino)`
+          : namedAuthor;
 
       // An item needs a REAL date: `<pubDate>` and the newest-first sort are
       // built from it, and `new Date('garbage').toUTCString()` is the literal

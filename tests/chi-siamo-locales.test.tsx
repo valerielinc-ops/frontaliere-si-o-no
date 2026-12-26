@@ -40,11 +40,17 @@ describe('ChiSiamo locale rendering', () => {
     for (const tab of ['metodologia', 'correzioni', 'privacy'] as const) {
       expect(document.querySelector(`a[href="${buildPath({ activeTab: tab }, locale)}"]`)).not.toBeNull();
     }
+    // The invented bylines are not presented as signatures (owner decision
+    // 2026-12-26); their profile pages stay, listed by the authors hub.
     for (const author of AUTHORS) {
       const href = buildPath({ activeTab: 'autore', author: author.slug }, locale);
-      expect(document.querySelector(`a[href="${href}"]`)).not.toBeNull();
-      expect(document.body.textContent).toContain(localizeAuthor(author, locale).role);
+      const invented = ['marco-ferrari', 'laura-bianchi'].includes(author.slug);
+      expect(document.querySelector(`a[href="${href}"]`) === null).toBe(invented);
+      if (!invented) expect(document.body.textContent).toContain(localizeAuthor(author, locale).role);
     }
+    expect(document.body.textContent).not.toMatch(/Marco Ferrari|Laura Bianchi/);
+    expect(document.querySelector('#responsabile')?.textContent).toContain('Valerie Linc, CEO');
+    expect(document.querySelector('#responsabile a[href="https://www.linkedin.com/in/valerie-linc-543715174/"]')).not.toBeNull();
     if (locale !== 'it') {
       expect(document.body.textContent).not.toContain('Torna alla Home');
       expect(document.body.textContent).not.toContain('Ogni articolo è basato');

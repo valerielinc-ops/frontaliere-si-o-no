@@ -24,6 +24,8 @@ export interface SimulationInputs {
  childrenAges?: number[];
  /** Reddito annuo del coniuge (EUR), solo parametro del motore: serve alla detrazione coniuge (limite 2.840,51 EUR). Assente con spouseWorks=false => 0. */
  spouseAnnualIncomeEUR?: number;
+ /** Dove lavora l'altro genitore. 'IT': assegno familiare svizzero solo per la differenza (Reg. CE 883/2004 art. 68). */
+ otherParentWork?: 'NONE' | 'IT' | 'CH';
  // Custom Expenses
  expensesCH: ExpenseItem[];
  expensesIT: ExpenseItem[];
@@ -54,6 +56,8 @@ export interface TaxBreakdownItem {
  percentage: number;
  description?: string;
  subItems?: { label: string; amountEUR: number }[];
+ /** Importo da verificare: la riga non mostra una cifra. */
+ pending?: boolean;
 }
 
 export interface TaxResult {
@@ -97,4 +101,6 @@ export interface SimulationResult {
  monthsBasis: number;
  /** Anno della tariffa ticinese usata: è l'anno da scrivere accanto alle cifre. */
  ticinoWithholdingTaxYear: TicinoWithholdingTaxYear;
+ /** Imposta alla fonte annua (CHF) del frontaliere con le tariffe ticinesi di ciascun anno. */
+ sourceTaxByYearCHF?: { 2026: number; 2027: number };
 }
