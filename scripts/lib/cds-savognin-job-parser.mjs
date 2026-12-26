@@ -1,46 +1,13 @@
 #!/usr/bin/env node
 /**
- * Center da Sanadad Savognin (CDS) job parser — custom HTML.
- *
- * Center da Sanadad Savognin SA is a small Romansh/German-speaking
- * hospital (Akut-, Reha- und Pflegeabteilung) in Savognin (Surses, GR),
- * postal 7460. No ATS — the careers page is a hand-edited static page
- * served from the corporate website.
- *
- * Public career site:
- *   https://cds-savognin.ch/DE/stellen.html
- *
- * The 2026 CMS redesign moved open vacancies into a "news" teaser widget
- * (`<section id="teaserText">`). The listing is rendered by a paginated
- * AJAX endpoint that the page calls on load and via the "Weitere News"
- * button:
- *
- *   POST https://cds-savognin.ch/sites/el_news-ajax.php
- *        start=0&limit=N&language=DE&url=stellen&page=6&read=1
- *
- * returning one `<div class="news-item">` per vacancy:
- *
- *   <h4>{title}</h4>
- *   <div><p>{pensum + start-date summary}</p></div>
- *   <a class="mehrLesen" href="/DE/aktuelles/{NNN}.html">Weiterlesen</a>
- *
- * The numeric ID (NNN) is the CMS news ID — stable across crawls — and we
- * use it as the canonical jobId. Each vacancy's detail page
- * (`/DE/aktuelles/{NNN}.html`) still carries the original editor markup:
- *
- *   <h3 id="subtitle_DE:{NNN}:text:idtext">{title}</h3>
- *   <div id="text1_DE:{NNN}:text:idtext">{pensum + start-date snippet}</div>
- *   <div id="text2_DE:{NNN}:text:idtext">{contact + apply CTA}</div>
- *   [optional] <a class="filelink pdfLink" href="/uploads/files/…pdf">…</a>
- *
- * so we fetch each detail page and reuse `parseCdsSavogninListing` to get
- * the richer body + PDF. The site also runs Weglot for EN/IT translations;
- * we always read the DE source (canonical).
- *
- * Spontaneous-applications blocks are filtered out (no real vacancy).
+ * Center da Sanadad Savognin vacancy reader. The live hospital careers page
+ * links to its Dualoo board. The legacy CMS readers below still interpret
+ * archived listings on cds-savognin.ch.
  */
 import { createHash } from 'node:crypto';
 import { extractJobPostingLd } from './jsonld-jobposting.mjs';
+import { parseDualooDetail } from './dualoo-detail.mjs';
+import { extractLinks } from './prospector/careers-trail.mjs';
 import { sourcePostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify } from './crawler-template.mjs';
@@ -52,7 +19,6 @@ import {
   detectHealthcareCategory,
   detectHealthcareExperienceLevel,
   detectHealthcareEmploymentType,
-  USER_AGENT,
 } from './hospital-custom-html-helpers.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { readAttr } from './html-attr.mjs';
@@ -72,15 +38,10 @@ export const CDS_SAVOGNIN_FABRICATED_DESCRIPTION_RE = /ist das regionale Gesundh
 export const CDS_SAVOGNIN_COMPANY_DOMAIN = 'cds-savognin.ch';
 
 const SITE_ORIGIN = 'https://cds-savognin.ch';
-const PUBLIC_CAREER_URL = `${SITE_ORIGIN}/DE/stellen.html`;
-// Paginated AJAX endpoint that renders the vacancy "news" widget (2026 CMS
-// redesign). `page=6` / `url=stellen` are the CMS handles for the Stellen page,
-// read directly off the page's `.show_more` button data-attributes.
-const NEWS_AJAX_URL = `${SITE_ORIGIN}/sites/el_news-ajax.php`;
-const NEWS_AJAX_LIMIT = 50; // generous cap — far above the handful of vacancies
+const PORTAL_URL = 'https://jobs.dualoo.com/portal/e14e4fum?lang=DE';
+const PORTAL_DETAIL_PATH = /^\/portal\/e14e4fum\/([\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})\/detail$/i;
 const DEFAULT_CITY = 'Savognin';
 const DEFAULT_CANTON = 'GR';
-const DEFAULT_POSTAL = '7460';
 
 const SPONTANEOUS_RE = /spontanbewerbung|initiativ\s*bewerbung|spontaneous/i;
 
@@ -103,7 +64,9 @@ export function isCdsSavogninJob(job) {
 
 export function isTrustedDomain(rawUrl = '') {
   try {
-    const host = new URL(rawUrl).hostname.toLowerCase();
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase();
+    if (parsed.origin === 'https://jobs.dualoo.com') return PORTAL_DETAIL_PATH.test(parsed.pathname);
     if (host === 'cds-savognin.ch' || host.endsWith('.cds-savognin.ch')) return true;
     if (host === 'spital-savognin.ch' || host.endsWith('.spital-savognin.ch')) return true;
     return false;
@@ -237,113 +200,45 @@ export function parseCdsSavogninNewsItems(html = '') {
   return out;
 }
 
-/* ── Description fallback ──────────────────────────────────── */
-
-/* ── Listing fetch (AJAX news widget) ──────────────────────── */
-
-/**
- * Fetch the vacancy "news" widget markup via the paginated AJAX endpoint
- * (POST). Falls back to the inline first batch rendered on the static
- * stellen.html page if the endpoint is unavailable.
- */
-async function fetchCdsSavogninNewsHtml(timeoutMs) {
-  const body = new URLSearchParams({
-    start: '0',
-    limit: String(NEWS_AJAX_LIMIT),
-    language: 'DE',
-    url: 'stellen',
-    page: '6',
-    read: '1',
-  }).toString();
-
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(NEWS_AJAX_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          Accept: 'text/html,application/xhtml+xml,*/*',
-          'User-Agent': USER_AGENT,
-          'X-Requested-With': 'XMLHttpRequest',
-          Referer: PUBLIC_CAREER_URL,
-        },
-        body,
-        signal: controller.signal,
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status} from ${NEWS_AJAX_URL}`);
-      const text = await res.text();
-      if (text && text.includes('news-item')) return text;
-    } finally {
-      clearTimeout(timer);
-    }
-  } catch (err) {
-    console.warn(`  ⚠️ News AJAX endpoint failed (${err?.message || err}); falling back to inline listing.`);
+export async function fetchAllCdsSavogninJobs({ fetchPage = fetchHtml } = {}) {
+  console.log(`🏥 Fetching ${CDS_SAVOGNIN_COMPANY_NAME} jobs from ${PORTAL_URL}`);
+  const listingHtml = await fetchPage(PORTAL_URL);
+  const listingsById = new Map();
+  for (const link of extractLinks(listingHtml, PORTAL_URL)) {
+    const url = new URL(link.url);
+    const match = PORTAL_DETAIL_PATH.exec(url.pathname);
+    if (url.origin !== 'https://jobs.dualoo.com' || !match) continue;
+    const id = match[1].toLowerCase();
+    url.search = '';
+    url.hash = '';
+    listingsById.set(id, url.href);
   }
 
-  // Fallback: the static stellen.html page embeds the first batch inline.
-  return fetchHtml(PUBLIC_CAREER_URL, { timeoutMs });
-}
-
-/* ── Main fetch ────────────────────────────────────────────── */
-
-export async function fetchAllCdsSavogninJobs() {
-  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
-
-  console.log(`🏥 Fetching ${CDS_SAVOGNIN_COMPANY_NAME} jobs`);
-  console.log(`   Source: ${PUBLIC_CAREER_URL} (custom HTML, DE source)\n`);
-
-  let listingHtml;
-  try {
-    listingHtml = await fetchCdsSavogninNewsHtml(timeoutMs);
-  } catch (err) {
-    throw new Error(`Failed to fetch CDS Savognin career page: ${err?.message || err}`);
-  }
-
-  const newsItems = parseCdsSavogninNewsItems(listingHtml);
-  console.log(`  📋 Found ${newsItems.length} vacancies\n`);
-  if (newsItems.length === 0) {
-    console.warn('⚠️ No job listings parsed from CDS Savognin page.');
-    return [];
-  }
-
-  // Enrich each vacancy from its detail page (still carries the original
-  // editor markup that parseCdsSavogninListing understands). Fall back to the
-  // listing summary if a detail page is unreachable or yields no block.
   const listings = [];
-  for (const item of newsItems) {
-    let listing = null;
-    let publication = sourcePostingDateFields('');
-    try {
-      const detailHtml = await fetchHtml(item.detailUrl, { timeoutMs });
-      const blocks = parseCdsSavogninListing(detailHtml);
-      publication = sourcePostingDateFields(extractJobPostingLd(detailHtml)?.datePosted);
-      // Prefer the block whose CMS id matches; else take the first real block.
-      listing = blocks.find((b) => b.id === item.id) || blocks[0] || null;
-    } catch (err) {
-      console.warn(`  ⚠️ Detail fetch failed for ${item.id} (${err?.message || err}); using listing summary.`);
+  for (const [id, url] of listingsById) {
+    const html = await fetchPage(`${url}?lang=DE`);
+    const posting = extractJobPostingLd(html);
+    const title = normalizeSpace(posting?.title || '');
+    const address = posting?.jobLocation?.address;
+    if (!title || !/^Center da Sanadad Savognin(?: SA)?$/i.test(normalizeSpace(posting?.hiringOrganization?.name || ''))
+      || address?.addressCountry !== 'CH' || address?.addressLocality !== DEFAULT_CITY || !address.postalCode) {
+      throw new Error(`CDS Savognin vacancy detail lacks verified identity or location: ${id}`);
     }
-
-    if (listing) {
-      // Keep the canonical news id (stable jobId) from the listing link.
-      listings.push({ ...listing, id: item.id, ...publication });
-    } else {
-      listings.push({ id: item.id, title: item.title, body: item.summary || '', pdfUrl: '', ...publication });
+    if (SPONTANEOUS_RE.test(title)) continue;
+    const body = parseDualooDetail(html);
+    if (!meetsSourceBodyFloor(body)) {
+      throw new Error(`CDS Savognin vacancy detail lacks a complete source description: ${id}`);
     }
+    listings.push({ id, url, title, body, address, ...sourcePostingDateFields(posting.datePosted) });
   }
 
   const jobs = [];
 
   for (const listing of listings) {
     const title = listing.title;
-    const url = `${SITE_ORIGIN}/DE/aktuelles/${listing.id}.html`;
+    const { url, address } = listing;
 
-    // Only the posting's own text (issue 5253): no title/centre paragraph in
-    // place of a thin body nor appended to one under 80 words; a body under
-    // the common 50-word floor gives no description (the shared pipeline's
-    // thin-source path).
-    const description = meetsSourceBodyFloor(listing.body) ? listing.body : '';
+    const description = listing.body;
 
     const haystack = `${title} ${description}`;
     const sourceLang = detectLang(description || title, 'de');
@@ -369,7 +264,7 @@ export async function fetchAllCdsSavogninJobs() {
       location: DEFAULT_CITY,
       canton: inferSwissTargetCanton(DEFAULT_CITY) || DEFAULT_CANTON,
       url,
-      source: 'CDS Savognin Dedicated Parser (custom HTML)',
+      source: 'CDS Savognin Dedicated Parser (Dualoo)',
       sourceLang,
       crawledAt: new Date().toISOString(),
 
@@ -377,7 +272,8 @@ export async function fetchAllCdsSavogninJobs() {
       addressRegion: DEFAULT_CANTON,
       addressCountry: 'CH',
       country: 'CH',
-      postalCode: DEFAULT_POSTAL,
+      postalCode: address.postalCode,
+      streetAddress: address.streetAddress,
       category: detectHealthcareCategory(haystack),
       contract: employmentType === 'PART_TIME' ? 'part-time' : 'full-time',
       employmentType,
@@ -386,7 +282,7 @@ export async function fetchAllCdsSavogninJobs() {
       currency: 'CHF',
       featured: false,
       ...mergeSourcePostingDates({}, listing),
-      applyUrl: listing.pdfUrl || url,
+      applyUrl: url,
       requirements: [],
       requirementsByLocale: { [sourceLang]: [] },
     });
