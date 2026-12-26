@@ -414,6 +414,25 @@
       .s-USY9TF { margin: 0 0 22px; }
     </style>
 
+    <!-- First paint only, until index.css swaps in (home CLS). Unstyled, the
+         discovery links form one unbreakable line (~500px): mobile Chrome widens
+         the layout viewport and the fixed shell reflows when the sheet lands.
+         The rest anticipates preflight and the utilities of the static <main>.
+         The layer is declared before index.css, so it ranks below Tailwind's
+         layers and every unlayered rule: keep this block ahead of the
+         stylesheet. Separate <style> because the minifier of the block above
+         (clean-css) drops the closing brace of @layer. -->
+    <style>
+      @layer ft-first-paint {
+        *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { line-height: 1.5; }
+        h1, h2 { font-size: inherit; font-weight: inherit; }
+        #main-content > [data-events-history-archive-link] { margin-block: 32px; padding: 20px; border: 1px solid transparent; }
+        .homepage-discovery nav > *, .homepage-locale-main-nav > * { display: inline-block; }
+        .hp-new-job-title, .hp-new-job-meta { overflow-wrap: anywhere; }
+      }
+    </style>
+
     <!-- Google AdSense: deferred until after page is interactive to avoid
          blocking critical resources and deprecated-API warnings (Fledge) -->
 
