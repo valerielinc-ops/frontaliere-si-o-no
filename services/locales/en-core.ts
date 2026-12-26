@@ -795,6 +795,7 @@ const enCore: Record<string, string> = {
  'jobBoard.today': 'Today',
  'jobBoard.yesterday': 'Yesterday',
  'jobBoard.daysAgo': '{days} days ago',
+ 'jobBoard.search.corrected': 'No results for “{query}”: showing “{corrected}”.',
  'jobBoard.onlineLongTime': 'Online for a while',
  'jobBoard.requirements': 'Requirements',
  'jobBoard.descriptionHeading': 'Job description',

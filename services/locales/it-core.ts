@@ -834,6 +834,7 @@ const translations: Record<string, string> = {
  'jobBoard.today': 'Oggi',
  'jobBoard.yesterday': 'Ieri',
  'jobBoard.daysAgo': '{days} giorni fa',
+ 'jobBoard.search.corrected': 'Nessun risultato per «{query}»: mostriamo «{corrected}».',
  'jobBoard.onlineLongTime': 'Online da tempo',
  'jobBoard.requirements': 'Requisiti',
  'jobBoard.descriptionHeading': 'Descrizione posizione',

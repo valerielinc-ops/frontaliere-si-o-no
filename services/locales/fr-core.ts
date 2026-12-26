@@ -798,6 +798,7 @@ const frCore: Record<string, string> = {
  'jobBoard.today': 'Aujourd\'hui',
  'jobBoard.yesterday': 'Hier',
  'jobBoard.daysAgo': 'Il y a {days} jours',
+ 'jobBoard.search.corrected': 'Aucun résultat pour « {query} » : voici ceux pour « {corrected} ».',
  'jobBoard.onlineLongTime': 'En ligne depuis longtemps',
  'jobBoard.requirements': 'Exigences',
  'jobBoard.descriptionHeading': 'Description du poste',

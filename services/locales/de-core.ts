@@ -798,6 +798,7 @@ const deCore: Record<string, string> = {
  'jobBoard.today': 'Heute',
  'jobBoard.yesterday': 'Gestern',
  'jobBoard.daysAgo': 'Vor {days} Tagen',
+ 'jobBoard.search.corrected': 'Keine Treffer für «{query}»: angezeigt wird «{corrected}».',
  'jobBoard.onlineLongTime': 'Schon länger online',
  'jobBoard.requirements': 'Anforderungen',
  'jobBoard.descriptionHeading': 'Stellenbeschreibung',

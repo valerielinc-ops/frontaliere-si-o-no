@@ -104,6 +104,7 @@ import {
 } from '@/services/jobsService';
 import { normalizeSearchText, buildStemmedHaystack, stemSearchToken } from '@/services/textUtils';
 import { professionSynonymText } from '@/services/professionSynonyms';
+import { findJobSearchCorrection } from '@/services/jobSearchTypo';
 import {
  addJobSearchLocationTokens,
  addJobBoardAutocompleteSuggestions,
@@ -5727,12 +5728,22 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Fast query match using pre-built index — avoids re-normalising haystacks.
  // The matcher runs once per job, so cache the normalized/stemmed query tokens
  // by query string instead of rebuilding the same array for every job.
- const indexedQueryTokenCache = useMemo(() => new Map<string, string[]>(), [searchIndex]);
+ // One-typo tolerance, only when the query as typed matches nothing in the index.
+ const searchCorrection = useMemo(() => {
+   if (searchIndex.jobs !== sortedJobs || searchIndex.locale !== locale) return null;
+   return findJobSearchCorrection(deferredSearchQuery, searchIndex.map, function* () {
+     for (const job of searchIndex.jobs ?? []) {
+       const title = sanitizeJobTitle(localizedJobDisplayTitle(job, locale));
+       yield `${title} ${professionSynonymText(title)}`;
+     }
+   });
+ }, [deferredSearchQuery, searchIndex, sortedJobs, locale]);
+ const indexedQueryTokenCache = useMemo(() => new Map<string, string[]>(), [searchIndex, searchCorrection]);
  const indexedQueryMatch = useCallback(
  (job: JobListing, query: string): boolean => {
  let queryTokens = indexedQueryTokenCache.get(query);
  if (!queryTokens) {
-  queryTokens = normalizeSearchText(query).split(' ').filter(Boolean).map(stemSearchToken);
+  queryTokens = normalizeSearchText(query).split(' ').filter(Boolean).map((word) => stemSearchToken(searchCorrection?.get(word) ?? word));
   indexedQueryTokenCache.set(query, queryTokens);
  }
  if (queryTokens.length === 0) return true;
@@ -5744,7 +5755,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // stem is treated as a prefix, not a closed token.
  return queryTokens.every((token) => haystack.includes(` ${token}`));
  },
- [indexedQueryTokenCache, searchIndex],
+ [indexedQueryTokenCache, searchIndex, searchCorrection],
  );
 
  /**
@@ -13816,6 +13827,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </p>
  {!isMobile && renderPagination()}
  </div>
+
+ {searchCorrection && !resultsResolving && (
+  <p data-testid="job-board-search-corrected" className="text-xs sm:text-sm text-body">
+   {t('jobBoard.search.corrected', {
+    query: deferredSearchQuery.trim(),
+    corrected: normalizeSearchText(deferredSearchQuery).split(' ').map((word) => searchCorrection.get(word) ?? word).join(' '),
+   })}
+  </p>
+ )}
 
  {salaryRangeFilter.min !== null && (
  <div className="flex items-center gap-2 text-xs text-muted -mt-1 mb-1">
