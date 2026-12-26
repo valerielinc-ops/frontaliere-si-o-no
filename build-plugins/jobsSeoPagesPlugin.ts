@@ -478,6 +478,7 @@ import {
  type SectorHubKey,
 } from './jobSectorLanding';
 import { findSimilarSectorJobs, recoverLocalSectorJobs, renderSimilarSectorJobs } from './shared/cantonSectorFallback';
+import { JOB_RECENCY_RESERVED_SLUGS } from './jobRecencyLanding';
 import { HUB_SLUG_BY_LOCALE, SEO_HUB_RESERVED_SLUGS, hubSlugFor } from './seoHubsData';
 import { buildCantonHubArchiveNavigation, buildCantonHubEditorial, buildCantonRealDataBlock } from './shared/cantonHubEditorial';
 import { renderCantonJobListingGrid } from './shared/cantonJobListingGrid';
@@ -1228,8 +1229,8 @@ export function hasSearchLandingEligibleLocale<T>(
 
 /**
  * Build the slug guard shared by expired-job cleanup and page emission.
- * Includes localized canton job hubs as well as sector, city and paginated
- * archive roots so stale job-history entries cannot overwrite live hubs.
+ * Includes localized recency, canton, sector, city, and paginated archive
+ * hubs so stale job-history entries cannot overwrite live hubs.
  */
 export function buildReservedHubSlugs(): Set<string> {
  const reserved = new Set<string>();
@@ -1243,6 +1244,7 @@ export function buildReservedHubSlugs(): Set<string> {
   for (const slug of Object.values(HUB_SLUG_BY_LOCALE[locale])) reserved.add(slug);
  }
  for (const slug of SEO_HUB_RESERVED_SLUGS) reserved.add(slug);
+ for (const slug of JOB_RECENCY_RESERVED_SLUGS) reserved.add(slug);
  for (const slug of Object.values(PUBLIC_ADMIN_SEGMENT)) reserved.add(slug);
  return reserved;
 }
