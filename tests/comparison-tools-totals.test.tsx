@@ -47,19 +47,21 @@ describe('SegmentControl', () => {
 
 describe('costo della vita', () => {
   const total = (testId: string) => Number(screen.getByTestId(testId).textContent!.match(/€ (\d+)/)![1]);
-  // Lugano senza affitto: 180 + 55 + 650 + 30 + 100 + 380; Como: 160 + 30 + 380 + 18 + 39 + 0.
-  const LUGANO_BASE = 1395;
+  // Senza affitto e senza cassa malati. Il premio si legge dalla sua riga, così
+  // questo test dice solo quale affitto entra nel totale.
+  // Lugano: 180 + 55 + 650 + 30 + 100; Como: 160 + 30 + 380 + 18 + 39 (cassa malati 0).
+  const LUGANO_BASE = 1015;
   const COMO_BASE = 627;
 
   it('nel totale entra un solo affitto, quello scelto', () => {
     render(<Suspense fallback={null}><CostOfLiving /></Suspense>);
-    expect(total('col-total-ch')).toBe(LUGANO_BASE + 1450);
+    expect(total('col-total-ch')).toBe(LUGANO_BASE + total('col-row-health') + 1450);
     expect(total('col-total-it')).toBe(COMO_BASE + 750);
     expect(screen.getByTestId('col-row-rent1bed').textContent).toContain('costOfLiving.inTotal');
     expect(screen.getByTestId('col-row-rent3bed').textContent).toContain('costOfLiving.notInTotal');
 
     fireEvent.click(screen.getByRole('button', { name: 'costOfLiving.housing3bed' }));
-    expect(total('col-total-ch')).toBe(LUGANO_BASE + 2400);
+    expect(total('col-total-ch')).toBe(LUGANO_BASE + total('col-row-health') + 2400);
     expect(total('col-total-it')).toBe(COMO_BASE + 1200);
     expect(screen.getByTestId('col-row-rent1bed').textContent).toContain('costOfLiving.notInTotal');
     expect(screen.getByTestId('col-row-rent3bed').textContent).toContain('costOfLiving.inTotal');
