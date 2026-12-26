@@ -24,7 +24,6 @@ import { staticHubAnswer, staticHubHead } from '@/services/staticHubAnswer';
 import { applyCanonicalHref, clearSpaNoindex } from '@/services/seo/staticHeadAuthority';
 import {
   INITIAL_LARGEST_CONTENTFUL_PAINT_TIMEOUT_MS,
-  JOB_BOARD_STATIC_CONTENT_SELECTOR,
   shouldWaitForJobBoardLcp,
   waitForInitialPaintOpportunity,
 } from '@/services/initialPaintBootstrap';
@@ -880,6 +879,10 @@ interface JobBoardFilterParams {
 interface JobBoardProps {
  /** Called after authoritative listing content commits over an external static snapshot. */
  onInitialContentReady?: () => void;
+ /** The URL, or a list to put back, asks for what the static snapshot cannot show. */
+ onBoardRequested?: () => void;
+ /** The static snapshot of this page has given way to the board. */
+ snapshotReleased?: boolean;
  onPostJob?: () => void;
  initialJobSlug?: string;
  /** Query changes must also invalidate the memoized job-detail view. */
@@ -2875,6 +2878,8 @@ function isUnifiedCheckoutStartTrigger(value: unknown): boolean {
 
 const JobBoard: React.FC<JobBoardProps> = ({
  onInitialContentReady,
+ onBoardRequested,
+ snapshotReleased = false,
  onPostJob,
  initialJobSlug,
  locationSearch,
@@ -3136,7 +3141,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
   catalogInteractionReleaseCancelRef.current = null;
  }, []);
  useEffect(() => {
-  const interactionSurface = `#main-content, ${JOB_BOARD_STATIC_CONTENT_SELECTOR}`;
+  if (snapshotReleased) noteJobBoardInteraction();
+ }, [snapshotReleased, noteJobBoardInteraction]);
+ useEffect(() => {
+  // Not the static snapshot: who scrolls or taps it is reading it, and putting
+  // the board (another, shorter list) in its place lost where they were.
+  const interactionSurface = '#main-content';
   const interactionControl = 'input, select, textarea, nav button, [role="group"] button, [data-job-board-filter-control]';
   const onIntent = (event: Event): void => {
    if (!event.isTrusted) return;
@@ -6696,7 +6706,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
    || fallbackResultsResolving
    || filterAwaitsCatalog)
    && !clusterSeedApplies
- ) || returnVisitResultsPending || employerBrandPending;
+ ) || returnVisitResultsPending || employerBrandPending
+ // Asked for before the catalog landed: the first page would give the count,
+ // the map and the menus of 50 jobs.
+ || (snapshotReleased && fullLoadPending);
  const initialContentReadyRef = useRef(false);
  useLayoutEffect(() => {
  // The slim first page is enough to paint the SPA, but not enough to release
@@ -7099,7 +7112,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // above, so the page set here is not reset to 1.
  useEffect(() => {
   const saved = pendingListReturnRef.current;
-  if (!saved || !authResolved || isJobDetailView || jobsLoading || employerBrandPending) return;
+  if (!saved || !authResolved || isJobDetailView || jobsLoading || employerBrandPending
+   || (snapshotReleased && fullLoadPending)) return;
   if (selectedCategory !== saved.category || selectedContract !== saved.contract || selectedCompany !== saved.company
    || selectedDateRange !== saved.dateRange || selectedLocation !== saved.location || selectedSector !== saved.sector
    || showNewOnly !== saved.newOnly || showSinceLastVisitOnly !== saved.sinceLastVisitOnly || showSavedOnly !== saved.savedOnly
@@ -7122,7 +7136,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
   setMobileJobLimit(saved.mobileJobLimit);
   syncQueryParamsToUrl({ page: saved.page > 1 ? String(saved.page) : null });
   restoreScrollPosition(saved.scrollY);
- }, [authResolved, isJobDetailView, jobsLoading, employerBrandPending, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
+ }, [authResolved, isJobDetailView, jobsLoading, employerBrandPending, snapshotReleased, fullLoadPending, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
+
+ // The served listing is unfiltered and by date: a filtered or sorted URL, or a
+ // list to put back where the reader left it, can only be answered by the board.
+ useEffect(() => {
+  if (activeFilterCount > 0 || salaryRangeFilter.min !== null || sortMode !== 'relevance' || pendingListReturnRef.current) {
+   onBoardRequested?.();
+  }
+ }, [activeFilterCount, salaryRangeFilter.min, sortMode, onBoardRequested]);
 
  // Sync search query to URL (?q=) and track in GA4
  useEffect(() => {
@@ -13382,7 +13404,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  )}
 
  {/* ─── Search & Filters ─── */}
- <div className="space-y-3">
+ <div id="job-board-search" tabIndex={-1} className="space-y-3 scroll-mt-20 focus:outline-none">
  {/* Hero search bar */}
  <div className="relative group">
  <div className="absolute inset-0 bg-gradient-to-r from-info-strong/20 via-success-strong/20 to-info-strong/20 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-300" />
@@ -13903,7 +13925,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  )}
 
- <div className="space-y-3 min-h-[600px]">
+ <div id="job-board-results" tabIndex={-1} className="space-y-3 min-h-[600px] scroll-mt-20 focus:outline-none">
  {/* While the authoritative results are still resolving (provisional
  first-page count or in-flight fallback pools), hide the count banners
  and provisional cards — the skeleton below stands in their place. */}
@@ -14123,6 +14145,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </Suspense>
  )}
 
+ {/* `visible`: the board is mounted hidden while the static snapshot is on
+ screen, and a fixed prompt would take the popup slot without being seen. */}
+ <div className="contents visible">
  {enableJobAlerts && (
  <Suspense fallback={null}>
  <JobAlertStickyBanner
@@ -14137,10 +14162,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  />
  </Suspense>
  )}
+ {savedJobsNudgeJsx}
+ </div>
 
  {jobDetailPromptJsx}
  {jobViewersActivityPromptJsx}
- {savedJobsNudgeJsx}
 
  {authGateModalJsx}
 

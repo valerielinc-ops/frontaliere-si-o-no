@@ -1800,6 +1800,7 @@ const deCore: Record<string, string> = {
  'jobBoard.pricing.premium': 'Premium/Monat',
  'jobBoard.footerLink': 'Jobs {canton}',
  'jobBoard.loadMore': 'Mehr Stellen laden',
+ 'jobBoard.snapshot.open': 'Suchen und filtern',
  'jobBoard.moreJobs': 'weitere Stellen',
  'jobBoard.showingNJobs': 'Zeige {count} von {total} Stellen',
 

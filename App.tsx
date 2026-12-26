@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, Suspense, useDeferredValue } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, Suspense, startTransition, useDeferredValue } from 'react';
 import { createPortal } from 'react-dom';
 import { lazyRetry } from '@/services/lazyRetry';
 // Analytics proxy: lazy, fire-and-forget, deferred to user interaction (FRO-367)
@@ -258,7 +258,9 @@ import {
   shouldKeepStaticFallbackOutsideRoot,
   STATIC_SNAPSHOT_OWNER_ATTR,
   claimStaticSnapshot,
+  mayReleaseJobBoardSnapshotUnasked,
 } from '@/services/staticFallbackHandoff';
+import JobBoardSnapshotActions, { type JobBoardSnapshotTarget } from '@/components/community/JobBoardSnapshotActions';
 import { shouldWaitForJobBoardLcp } from '@/services/initialPaintBootstrap';
 import { NavigationContext } from '@/services/NavigationContext';
 import type { NavigationContextType } from '@/services/NavigationContext';
@@ -495,7 +497,9 @@ const App: React.FC = () => {
        true,
        { keepJobBoardOutsideRoot: keepJobBoardSnapshotOutsideRoot },
      )) return;
-   afterRootCrossfade(() => setJobBoardSnapshotReadyPath(contextualPath));
+   afterRootCrossfade(() => {
+     if (mayReleaseJobBoardSnapshotUnasked(window.scrollY)) setJobBoardSnapshotReadyPath(contextualPath);
+   });
  }, [contextualPath, keepJobBoardSnapshotOutsideRoot]);
  const cantonTopicRouteKey = blogSection.startsWith('canton-') && cantonTopic
    ? `${blogSection}:${cantonTopic}:${locale}`
@@ -532,6 +536,26 @@ const App: React.FC = () => {
  // that line jumped below the article at the swap). Cold frontaliere articles
  // stay in staticOverlay mode and skip this duplicate main entirely.
  const staticSnapshotOwnsBody = articleStaticFallback || cantonTopicStaticFallback || jobBoardStaticFallback;
+ // The release the reader asked for, from wherever they are on the page: with a
+ // control above the listing (`target` is where to take them) or with the URL.
+ const snapshotTargetRef = useRef<JobBoardSnapshotTarget | null>(null);
+ const openJobBoardFromSnapshot = useCallback((target?: JobBoardSnapshotTarget) => {
+   if (!jobBoardStaticFallback) return;
+   snapshotTargetRef.current = target ?? null;
+   afterRootCrossfade(() => startTransition(() => setJobBoardSnapshotReadyPath(contextualPath)));
+ }, [contextualPath, jobBoardStaticFallback]);
+ // Who is reading the static listing gets what the app adds to its cards once
+ // they act on the page: not before, to leave the first paint alone.
+ const [jobBoardSnapshotEngaged, setJobBoardSnapshotEngaged] = useState(false);
+ useEffect(() => {
+   if (!jobBoardStaticFallback || jobBoardSnapshotEngaged) return;
+   const events = ['pointerdown', 'wheel', 'keydown'] as const;
+   const engage = () => setJobBoardSnapshotEngaged(true);
+   for (const type of events) document.addEventListener(type, engage, { capture: true, passive: true });
+   return () => {
+     for (const type of events) document.removeEventListener(type, engage, { capture: true });
+   };
+ }, [jobBoardStaticFallback, jobBoardSnapshotEngaged]);
  const contextualConversion = useMemo(
   () => getContextualConversionContext(contextualPath, locale),
   [contextualPath, locale],
@@ -725,6 +749,21 @@ const App: React.FC = () => {
      for (const cancel of cancelPendingSnapshotReleases) cancel();
    };
  }, [activeTab, jobBoardSnapshotShouldDelayRemoval, staticSnapshotOwnsBody, staticOverlay]);
+
+ // After the handoff above: the board is in the flow, take the reader to it. The
+ // focus goes to the block, not to the search field, so no keyboard covers it.
+ useLayoutEffect(() => {
+   const target = snapshotTargetRef.current;
+   if (!target || jobBoardStaticFallback) return;
+   snapshotTargetRef.current = null;
+   const block = document.getElementById(`job-board-${target}`);
+   if (!block) {
+     window.scrollTo({ top: 0, behavior: 'instant' });
+     return;
+   }
+   block.scrollIntoView({ block: 'start', behavior: 'instant' });
+   block.focus({ preventScroll: true });
+ }, [jobBoardStaticFallback]);
 
  // Expired soft-landings use the same outside-#root contract as the other
  // static SEO pages, but keep a dedicated marker because their body is an
@@ -3473,6 +3512,8 @@ const App: React.FC = () => {
  initialFilterCanton={typeof window !== 'undefined' ? (parsePath(window.location.pathname).route.jobBoardCanton ?? null) : null}
  onFilterParamsConsumed={() => setJobBoardFilterParams(null)}
  onInitialContentReady={markJobBoardSnapshotReady}
+ onBoardRequested={openJobBoardFromSnapshot}
+ snapshotReleased={jobBoardSnapshotReadyPath === contextualPath}
  isLoggedIn={!!authUser}
  authUser={authUser}
  authLoading={authLoading}
@@ -4584,8 +4625,10 @@ const App: React.FC = () => {
  {/* The bare job-board snapshot is the temporary mobile LCP surface. Its
      cards are replaced by JobBoard's authoritative cards, which already own
      their save buttons; loading the static-card island here would scan and
-     portal every snapshot card before that handoff and compete with LCP. */}
- {!jobBoardStaticFallback && <SafeLazy boundary="job-save-mount"><JobSaveMount /></SafeLazy>}
+     portal every snapshot card before that handoff and compete with LCP.
+     A reader who stays on the snapshot gets it from their first action. */}
+ {(!jobBoardStaticFallback || jobBoardSnapshotEngaged) && <SafeLazy boundary="job-save-mount"><JobSaveMount /></SafeLazy>}
+ {jobBoardStaticFallback && <JobBoardSnapshotActions onOpen={openJobBoardFromSnapshot} clearance={autoAdOverlayClearance} />}
  {showWhatsNew && (
  <SafeLazy boundary="whats-new-modal">
  <WhatsNewModal
@@ -4597,7 +4640,7 @@ const App: React.FC = () => {
  <SafeLazy boundary="job-search-floating-button">
  <JobSearchFloatingButton />
  </SafeLazy>
- {!jobBoardStaticFallback && !isLikelyBot() && !isLikelySearchCrawler() && (
+ {(!jobBoardStaticFallback || jobBoardSnapshotEngaged) && !isLikelyBot() && !isLikelySearchCrawler() && (
   <SafeLazy boundary="native-application-offer">
    <AdBlockGate />
   </SafeLazy>

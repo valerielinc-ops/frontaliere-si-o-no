@@ -233,6 +233,15 @@ export function removeOwnedStaticSnapshot(snapshot: Element): void {
   ownedStaticSnapshotContainer(snapshot).remove();
 }
 
+/**
+ * Whether the app may put its job board in the place of the static listing
+ * without being asked. Only at the top of the page: the two lists differ, so
+ * further down the reader would lose what they were reading.
+ */
+export function mayReleaseJobBoardSnapshotUnasked(scrollY: number): boolean {
+  return scrollY <= 100;
+}
+
 /** How long {@link afterRootCrossfade} waits for `#root` before releasing anyway. */
 export const ROOT_CROSSFADE_WAIT_MS = 10_000;
 

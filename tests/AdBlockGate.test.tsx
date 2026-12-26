@@ -63,7 +63,8 @@ describe('AdBlockGate native application offer', () => {
   it('keeps the offer chunk off the bare mobile job-board snapshot handoff', () => {
     const appSource = readFileSync(resolve(__dirname, '..', 'App.tsx'), 'utf8');
     expect(appSource).toContain(
-      '{!jobBoardStaticFallback && !isLikelyBot() && !isLikelySearchCrawler() && (',
+      // On the snapshot only once the reader has acted on the page.
+      '{(!jobBoardStaticFallback || jobBoardSnapshotEngaged) && !isLikelyBot() && !isLikelySearchCrawler() && (',
     );
   });
 
