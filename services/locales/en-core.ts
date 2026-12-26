@@ -536,7 +536,7 @@ const enCore: Record<string, string> = {
  'stats.tabFuelPrices': 'Fuel prices',
  'stats.tabHealthPremiums': 'Health Premiums',
  'healthPremiums.subtitle': 'Compare health insurance premiums by Swiss municipality: discover cantonal variations and find the most affordable commune for your age group.',
- 'stats.jobsObservatory.subtitle': 'Daily trends on observed salary ranges, hiring companies and the roles most present in the {canton} job board.',
+ 'stats.jobsObservatory.subtitle': 'Active listings in Ticino, salaries reported in listings and estimates from the job board.',
  'fuelPrices.subtitle': 'Compare sampled petrol prices in Italian towns and nearby Swiss stations. The manual comparison includes the route costs you enter.',
  'fuelPrices.dieselSubtitle': 'Compare sampled diesel prices in Italian towns and nearby Swiss stations. The manual comparison includes the route costs you enter.',
  'fuelPrices.benzina': 'Petrol',

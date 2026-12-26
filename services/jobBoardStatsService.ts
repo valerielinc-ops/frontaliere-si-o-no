@@ -29,6 +29,7 @@ export interface JobBoardSalaryLeader extends JobBoardLeader {
 }
 
 export interface JobBoardStatsData {
+ byCanton?: { TI?: CantonJobBoardStats };
  generatedAt: string;
  links: {
  allJobs: string;
@@ -86,6 +87,17 @@ export interface JobBoardStatsData {
  topSalaryTitles: JobBoardSalaryLeader[];
  };
  };
+}
+
+export interface CantonJobBoardStats {
+ generatedAt: string;
+ totals: Pick<JobBoardStatsData['totals'], 'activeJobs' | 'activeLocations'>;
+ leaders: Pick<JobBoardStatsData['leaders'], 'topCompaniesActive' | 'topLocationsActive'> & {
+  topTitlesActive: JobBoardLeader[];
+ };
+ salary: JobBoardStatsData['salary'];
+ declaredCount: number;
+ estimatedCount: number;
 }
 
 export async function fetchJobBoardStats(forceRefresh = false): Promise<JobBoardStatsData | null> {
