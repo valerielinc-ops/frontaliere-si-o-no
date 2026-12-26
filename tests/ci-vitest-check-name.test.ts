@@ -169,7 +169,8 @@ describe('tests.yml dataset assembly predicate (#B4)', () => {
 
   it('mantiene il typecheck bounded anche con il checkout completo', () => {
     expect(TYPECHECK_GATE).toContain('const TSC_PROJECT = path.join(ROOT, \'tsconfig.ci.json\')');
-    expect(TYPECHECK_GATE).toContain("'--project', TSC_PROJECT");
+    expect(TYPECHECK_GATE).toContain("'--project', project");
+    expect(TYPECHECK_CONFIG.exclude).toContain('tests');
     expect(TYPECHECK_CONFIG.exclude).toContain('packages/articles/content');
     expect(TYPECHECK_CONFIG.exclude).toContain('data/blog-articles-data.ts');
     expect(TYPECHECK_CONFIG.exclude).toContain('data/swiss-articles-data.ts');
