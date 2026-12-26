@@ -73,9 +73,9 @@ it('applies the shared 429 budget to each Coop retailer detail redirect hop', as
     return new Response(null, { status: 429, headers: { 'Retry-After': '8' } });
   });
   const scheduler = vi.spyOn(platform, 'prospectivePlatformFetch')
-    .mockImplementation((_fetch, options) => prospectivePlatformFetch(request, { ...options, ...time }));
+    .mockImplementation((fetchImpl, options) => prospectivePlatformFetch(fetchImpl, { ...options, ...time }));
   const listing = { url: claimedUrl, description: 'Original listing' };
-  await expect(enrichCoopSourceBackedJobs([listing], { allowedHosts: ['jobs.coopjobs.ch'] }))
+  await expect(enrichCoopSourceBackedJobs([listing], { fetchImpl: request, allowedHosts: ['jobs.coopjobs.ch'] }))
     .rejects.toMatchObject({ status: 429, retryExhausted: true });
   expect(scheduler).toHaveBeenCalledOnce();
   expect(requests.map(({ url }) => url)).toEqual([claimedUrl, redirectedUrl, redirectedUrl, redirectedUrl]);

@@ -1340,8 +1340,7 @@ export async function enrichCoopSourceBackedJobs(jobs, {
     timeoutMs,
     shouldReadBody: (response) => response.ok,
   });
-  const usesPlatformScheduler = (url) => fetchImpl === undiciFetch
-    && new URL(url).hostname === 'jobs.coopjobs.ch';
+  const usesPlatformScheduler = (url) => new URL(url).hostname === 'jobs.coopjobs.ch';
   const requestDetail = (url, options) => usesPlatformScheduler(url)
     ? platformFetch(url, options)
     : fetchImpl(url, { ...options, signal: options.signal ?? AbortSignal.timeout(timeoutMs) });
