@@ -17149,7 +17149,6 @@
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen-cc8e8e24a4",
           "venditore-venditore-m-f-d-volg-wolfenschiessen-84c06f",
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen",
-          "venditore-venditore-m-f-d-volg-wolfenschiessen-b01c9abc24",
           "venditore-venditore-m-f-d-volg-wolfenschiessen"
         ],
         "en": [
@@ -17280,7 +17279,6 @@
         "it": [
           "venditore-venditore-m-f-d-volg-wolfenschiessen-84c06f",
           "verkauferin-verkaufer-m-w-d-volg-wolfenschiessen",
-          "venditore-venditore-m-f-d-volg-wolfenschiessen-618d960358",
           "venditore-venditore-m-f-d-volg-wolfenschiessen"
         ],
         "de": [
@@ -47902,8 +47900,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:01:22.635Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-12-23T21:01:22.635Z"
     },
     {
       "title": "Vendeuse, Vendeur (f/h/d)",
@@ -47994,8 +47991,7 @@
         "venditore-venditore-volg-chardonne",
         "vendeuse-vendeur-f-h-d-volg-chardonne"
       ],
-      "sourceIdentity": "url:https://jobs.fenaco.com/postes-vacants/vendeuse-vendeur/e1d57fce-e028-46d0-9a02-45f2218a4c29",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://jobs.fenaco.com/postes-vacants/vendeuse-vendeur/e1d57fce-e028-46d0-9a02-45f2218a4c29"
     }
   ]
 }
