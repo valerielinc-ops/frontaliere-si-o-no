@@ -320,7 +320,6 @@ const RalComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ use
  className="w-full px-4 py-2.5 rounded-lg border border-edge bg-surface-alt text-strong font-bold"
  min={0}
  max={1500}
- step={10}
  aria-label="Costo assicurazione sanitaria mensile in CHF"
  />
  <p className="text-xs text-muted mt-1">{t('ral.healthInsuranceNote')}</p>
