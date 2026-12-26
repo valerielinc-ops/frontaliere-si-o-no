@@ -1378,6 +1378,18 @@ describe('Fachkraft detail reuse and rotation', () => {
     expect(jobs.filter((job) => '_detailFailedAt' in job)).toEqual([]);
   });
 
+  it('keeps a published record whose re-read page has no usable detail', async () => {
+    const list = ads(1);
+    const first = await crawl(list, []);
+    const second = await crawl(list, first.jobs, {
+      nowMs: NOW + 8 * DAY,
+      respond: () => new Response('<html><body>Wartung</body></html>', { status: 200 }),
+    });
+    expect(second.audit).toMatchObject({ refreshRequested: 1, refreshed: 0, refreshFallbacks: 1, qualityDropped: 0, published: 1 });
+    expect(second.jobs[0].description).toBe(first.jobs[0].description);
+    expect(second.jobs[0]._sourceRevision).toEqual(first.jobs[0]._sourceRevision);
+  });
+
   it('never publishes a cached application link that is not a route of the source', async () => {
     const list = ads(1);
     const first = await crawl(list, []);

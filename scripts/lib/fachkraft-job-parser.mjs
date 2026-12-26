@@ -902,7 +902,11 @@ export async function fetchFachkraftSnapshot(options = {}) {
             enriched[item.index] = { ...keepPublishedText(fresh, item.cached), revisionStamp: stampOf(item.revision) };
             refreshed++;
           } else {
-            qualityDropped++;
+            // Only a 404/410 says the vacancy is gone: a page that yields no
+            // usable detail keeps the record, stamp included, at the back of the queue.
+            enriched[item.index] = { ...item.cached, detailFailedAt: new Date(nowMs).toISOString() };
+            reused++;
+            refreshFallbacks++;
           }
         } catch (error) {
           if (runController.signal.aborted) throw runController.signal.reason || error;
