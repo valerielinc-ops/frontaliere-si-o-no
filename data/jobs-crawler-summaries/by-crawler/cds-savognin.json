@@ -1,7 +1,7 @@
 {
   "key": "cds-savognin",
   "label": "Center da Sanadad Savognin",
-  "generatedAt": "2026-12-26T17:56:49.533Z",
+  "generatedAt": "2026-12-26T18:07:18.890Z",
   "total": 13,
   "discovered": null,
   "parsed": 9,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 9,
-  "updatedCount": 4,
+  "newCount": 0,
+  "updatedCount": 9,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 17855,
-  "avgDurationMs": 17855,
+  "unchangedCount": 4,
+  "durationMs": 17315,
+  "avgDurationMs": 17315,
   "durationHistory": [
-    17855
+    17315
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "cds-savognin-77bb9cc3-630d-423d-a1c3-65779343ae3e-9f3b18235bdb",
       "slug": "assistenzarzt-assistenzarztin-per-la-specializzazione-allgemeine-innere-medizin-80-100-center-da-sanadad-savognin",
@@ -36,7 +37,7 @@
       "url": "https://jobs.dualoo.com/portal/e14e4fum/77bb9cc3-630d-423d-a1c3-65779343ae3e/detail",
       "source": "CDS Savognin Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T17:56:32.010Z",
+      "crawledAt": "2026-12-26T18:07:02.133Z",
       "addressLocality": "Savognin",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -54,6 +55,7 @@
       "postedDate": "2026-09-11T15:37:14Z",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/e14e4fum/77bb9cc3-630d-423d-a1c3-65779343ae3e/detail",
+      "firstSeenAt": "2026-12-26T17:56:32.010Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -69,9 +71,8 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T17:56:32.010Z",
+      "validThrough": "2027-01-25T18:07:02.133Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T17:56:32.010Z",
       "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -93,7 +94,7 @@
       "url": "https://jobs.dualoo.com/portal/e14e4fum/767a1fed-eab5-40fb-b637-1d4ebae7b615/detail",
       "source": "CDS Savognin Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T17:56:32.009Z",
+      "crawledAt": "2026-12-26T18:07:02.132Z",
       "addressLocality": "Savognin",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -111,6 +112,7 @@
       "postedDate": "2026-12-02T07:30:50Z",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/e14e4fum/767a1fed-eab5-40fb-b637-1d4ebae7b615/detail",
+      "firstSeenAt": "2026-12-26T17:56:32.009Z",
       "salaryMin": 64800,
       "salaryMax": 91600,
       "salarySource": "estimated",
@@ -126,9 +128,8 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T17:56:32.009Z",
+      "validThrough": "2027-03-02T18:07:02.132Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T17:56:32.009Z",
       "_qualityScore": 86,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -150,7 +151,7 @@
       "url": "https://jobs.dualoo.com/portal/e14e4fum/bb63ad5f-c89a-4988-97c6-e548d34da619/detail",
       "source": "CDS Savognin Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T17:56:32.009Z",
+      "crawledAt": "2026-12-26T18:07:02.132Z",
       "addressLocality": "Savognin",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -168,6 +169,7 @@
       "postedDate": "2026-11-13T14:25:26Z",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/e14e4fum/bb63ad5f-c89a-4988-97c6-e548d34da619/detail",
+      "firstSeenAt": "2026-12-26T17:56:32.009Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -183,9 +185,8 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T17:56:32.009Z",
+      "validThrough": "2027-02-11T18:07:02.132Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T17:56:32.009Z",
       "_qualityScore": 86,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -207,7 +208,7 @@
       "url": "https://jobs.dualoo.com/portal/e14e4fum/84c27314-93ba-449d-a1b2-9698d9c3abc2/detail",
       "source": "CDS Savognin Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T17:56:32.008Z",
+      "crawledAt": "2026-12-26T18:07:02.131Z",
       "addressLocality": "Savognin",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -225,6 +226,7 @@
       "postedDate": "2026-11-16T15:45:16Z",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/e14e4fum/84c27314-93ba-449d-a1b2-9698d9c3abc2/detail",
+      "firstSeenAt": "2026-12-26T17:56:32.008Z",
       "salaryMin": 8900,
       "salaryMax": 15100,
       "salarySource": "estimated",
@@ -240,9 +242,8 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T17:56:32.008Z",
+      "validThrough": "2027-02-14T18:07:02.131Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T17:56:32.008Z",
       "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -264,7 +265,7 @@
       "url": "https://jobs.dualoo.com/portal/e14e4fum/1968db91-6370-4c47-955f-edfc4ab009fa/detail",
       "source": "CDS Savognin Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T17:56:32.007Z",
+      "crawledAt": "2026-12-26T18:07:02.131Z",
       "addressLocality": "Savognin",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -282,6 +283,7 @@
       "postedDate": "2026-11-16T15:43:30Z",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/e14e4fum/1968db91-6370-4c47-955f-edfc4ab009fa/detail",
+      "firstSeenAt": "2026-12-26T17:56:32.007Z",
       "salaryMin": 8900,
       "salaryMax": 11900,
       "salarySource": "estimated",
@@ -297,9 +299,8 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T17:56:32.007Z",
+      "validThrough": "2027-02-14T18:07:02.131Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T17:56:32.007Z",
       "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -321,7 +322,7 @@
       "url": "https://jobs.dualoo.com/portal/e14e4fum/585f6112-9cf9-4601-b7fb-0823929c022d/detail",
       "source": "CDS Savognin Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T17:56:32.006Z",
+      "crawledAt": "2026-12-26T18:07:02.130Z",
       "addressLocality": "Savognin",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -339,6 +340,7 @@
       "postedDate": "2026-10-21T06:47:20Z",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/e14e4fum/585f6112-9cf9-4601-b7fb-0823929c022d/detail",
+      "firstSeenAt": "2026-12-26T17:56:32.006Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -354,9 +356,8 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T17:56:32.006Z",
+      "validThrough": "2027-01-25T18:07:02.130Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T17:56:32.006Z",
       "_qualityScore": 86,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -378,7 +379,7 @@
       "url": "https://jobs.dualoo.com/portal/e14e4fum/5de37776-fbd0-4078-96d0-7ea7ca314645/detail",
       "source": "CDS Savognin Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T17:56:32.006Z",
+      "crawledAt": "2026-12-26T18:07:02.129Z",
       "addressLocality": "Savognin",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -396,6 +397,7 @@
       "postedDate": "2026-09-11T15:03:23Z",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/e14e4fum/5de37776-fbd0-4078-96d0-7ea7ca314645/detail",
+      "firstSeenAt": "2026-12-26T17:56:32.006Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -411,9 +413,8 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T17:56:32.006Z",
+      "validThrough": "2027-01-25T18:07:02.129Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T17:56:32.006Z",
       "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -435,7 +436,7 @@
       "url": "https://jobs.dualoo.com/portal/e14e4fum/92244e4f-068f-47db-9f80-e5a233cf1824/detail",
       "source": "CDS Savognin Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T17:56:32.005Z",
+      "crawledAt": "2026-12-26T18:07:02.128Z",
       "addressLocality": "Savognin",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -453,6 +454,7 @@
       "postedDate": "2026-12-01T07:25:55Z",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/e14e4fum/92244e4f-068f-47db-9f80-e5a233cf1824/detail",
+      "firstSeenAt": "2026-12-26T17:56:32.005Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -468,9 +470,8 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T17:56:32.005Z",
+      "validThrough": "2027-03-01T18:07:02.128Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T17:56:32.005Z",
       "_qualityScore": 86,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -481,7 +482,7 @@
     },
     {
       "id": "cds-savognin-c20f7657-6c8c-4e55-8ae7-f4e21b7dc489-c7e0ec59902c",
-      "slug": "co-chefarzt-chefarztin-mit-option-chefarzt-chefarztin-allgemeine-innere-medizin-80-100-cds",
+      "slug": "co-chefarzt-chefarztin-con-option-chefarzt-chefarztin-allgemeine-innere-medizin-80-100-center-da-sanadad-savognin",
       "company": "Center da Sanadad Savognin",
       "companyKey": "cds-savognin",
       "companyDomain": "cds-savognin.ch",
@@ -492,7 +493,7 @@
       "url": "https://jobs.dualoo.com/portal/e14e4fum/c20f7657-6c8c-4e55-8ae7-f4e21b7dc489/detail",
       "source": "CDS Savognin Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T17:56:32.002Z",
+      "crawledAt": "2026-12-26T18:07:02.126Z",
       "addressLocality": "Savognin",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -510,6 +511,7 @@
       "postedDate": "2026-09-11T15:54:35Z",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.dualoo.com/portal/e14e4fum/c20f7657-6c8c-4e55-8ae7-f4e21b7dc489/detail",
+      "firstSeenAt": "2026-12-26T17:56:32.002Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -525,9 +527,8 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T17:56:32.002Z",
+      "validThrough": "2027-01-25T18:07:02.126Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T17:56:32.002Z",
       "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -537,7 +538,8 @@
       }
     }
   ],
-  "updatedJobs": [
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "cds-savognin-405-9cf102943bc6",
       "slug": "med-assistente-pratica-assistente-pratico-center-da-sanadad-savognin-savognin",
@@ -772,7 +774,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "870dfde0770757d2bb088e802713250dc9df9ca4"
+  "codeCommit": "fa8eb1731974c59e42d56411c17fe706389d5d2b"
 }
