@@ -16,6 +16,7 @@ import { canonicalizeJobUrl, detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
+import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
 import { politeFetch } from './prospector/polite-fetch.mjs';
 import { isConnectionLevelFetchError, isRetryBudgetExhausted } from './transient-fetch.mjs';
 import {
@@ -146,7 +147,7 @@ function assertFetchSucceeded(result, url, failureStage) {
   return body;
 }
 
-async function fetchXmlDocument(url, expectedRoot, fetchImpl, failureStage) {
+async function fetchXml(url, fetchImpl, failureStage) {
   const result = await fetchImpl(url, {
     accept: 'application/xml,text/xml,application/xhtml+xml;q=0.9',
     captureHeaders: ['content-length', 'content-encoding'],
@@ -161,12 +162,36 @@ async function fetchXmlDocument(url, expectedRoot, fetchImpl, failureStage) {
   } catch {
     throw fixitListingFailure(`source inventory XML could not be parsed: ${url}`, failureStage, 'xml_parse_error');
   }
+  return document;
+}
+
+function requireXmlRoot(document, expectedRoot, url, failureStage) {
   const rootNames = Object.keys(document || {});
   if (rootNames.length !== 1 || rootNames[0] !== expectedRoot
     || !Object.hasOwn(document, expectedRoot)) {
     throw fixitListingFailure(`source inventory has an unexpected XML root: ${url}`, failureStage, 'unexpected_xml_root');
   }
   return document[expectedRoot];
+}
+
+async function fetchXmlDocument(url, expectedRoot, fetchImpl, failureStage) {
+  return requireXmlRoot(await fetchXml(url, fetchImpl, failureStage), expectedRoot, url, failureStage);
+}
+
+async function confirmsGermanCareersEmpty(sourceOrigin, fetchImpl) {
+  const url = new URL('/karriere', sourceOrigin).href;
+  const result = await fetchImpl(url, {
+    accept: 'text/html',
+    captureHeaders: ['content-length', 'content-encoding'],
+    retries: 2,
+  });
+  const body = assertFetchSucceeded(result, url, 'german_careers_fetch');
+  if (result.url && result.url !== url) return false;
+  // The employer renders the explicit empty message as the only child of
+  // its vacancy widget. Text in the surrounding page proves nothing.
+  const widgets = scanMarkupStartTags(body, 'div').filter(({ raw }) => readAttr(raw, 'id') === 'fixitjobs');
+  if (widgets.length !== 1) return false;
+  return /^\s*<span>\s*Im Moment gibt es keine Stellenausschreibungen\.\s*<\/span>\s*<\/div>/i.test(body.slice(widgets[0].end));
 }
 
 function asXmlEntries(value) {
@@ -343,7 +368,17 @@ export async function discoverFixitChSitemapSnapshot({
   const localeCounts = {};
   for (const locale of SITEMAP_LOCALES) {
     const indexUrl = sitemapRoots.get(locale);
-    const index = await fetchXmlDocument(indexUrl, 'sitemapindex', fetchImpl, 'locale_index');
+    const document = await fetchXml(indexUrl, fetchImpl, 'locale_index');
+    if (locale === 'de' && Object.hasOwn(document, 'urlset')) {
+      const pages = requireXmlRoot(document, 'urlset', indexUrl, 'locale_index');
+      const urls = sourcePageLocs(pages, locale, sourceOrigin, indexUrl);
+      if (urls.every((url) => new URL(url).pathname.startsWith('/produkt/'))
+        && await confirmsGermanCareersEmpty(sourceOrigin, fetchImpl)) {
+        localeCounts[locale] = 0;
+        continue;
+      }
+    }
+    const index = requireXmlRoot(document, 'sitemapindex', indexUrl, 'locale_index');
     const partitions = parseSitemapIndex(index, indexUrl, sourceOrigin);
     const pagesUrl = partitions.get('pages');
     const pages = await fetchXmlDocument(pagesUrl, 'urlset', fetchImpl, 'pages_partition');
@@ -351,7 +386,7 @@ export async function discoverFixitChSitemapSnapshot({
 
     const jobsUrl = partitions.get('fixitjobs');
     if (!jobsUrl) {
-      if (locale === 'de' || locale === 'fr') {
+      if (locale === 'fr' || (locale === 'de' && !await confirmsGermanCareersEmpty(sourceOrigin, fetchImpl))) {
         throw fixitListingFailure(`required ${locale} Fixit jobs partition is missing: ${indexUrl}`, 'locale_index', 'missing_partition');
       }
       localeCounts[locale] = 0;

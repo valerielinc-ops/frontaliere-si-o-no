@@ -21,6 +21,7 @@ import { slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace, normaliz
 import { appendSlugDisambiguator } from './dedicated-crawler-common.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { residentialStoreServes, withResidentialStore } from './residential-store-gate.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -149,11 +150,12 @@ function buildDescription({ firmenportrait, aufgaben, anforderungen, wirBieten }
 async function fetchStellenJson(url, waitForRequest) {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   return fetchWithRetry(async () => {
-    await waitForRequest();
+    // A stored answer (residential page-store) never reaches the portal: it needs no pacing slot.
+    if (!(await residentialStoreServes({ url }))) await waitForRequest();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(url, {
+      const res = await withResidentialStore(globalThis.fetch)(url, {
         redirect: 'error',
         headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
         signal: controller.signal,

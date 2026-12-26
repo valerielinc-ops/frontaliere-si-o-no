@@ -47122,7 +47122,6 @@
           "polymechaniker-in-cnc-fertigung-fur-festanstellung-sursee-luzern-sta-ch"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-02T15:34:17.730Z",
       "salaryMin": 72000,
       "salaryMax": 107500,
@@ -47909,7 +47908,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-fur-4-achs-drehmaschinen-sta-personal-ag-weinfelden",
         "polimeccanico-a-produzione-cnc-per-torni-a-4-assi-sta-personal-ag-weinfelden-thurgau",
@@ -70691,8 +70689,8 @@
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
         "it": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
-        "en": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
-        "fr": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
+        "en": "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld-thurgau",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld-thurgau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -70736,7 +70734,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "maler-in-fur-innen-und-aussenarbeiten-sta-personal-ag-frauenfeld",
         "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
@@ -70747,14 +70744,16 @@
           "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch"
         ],
         "en": [
-          "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
         ],
         "de": [
           "maler-in-fur-innen-und-aussenarbeiten-sta-personal-ag-frauenfeld",
           "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
         ],
         "fr": [
-          "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
         ]
       },
       "salaryMin": 58000,

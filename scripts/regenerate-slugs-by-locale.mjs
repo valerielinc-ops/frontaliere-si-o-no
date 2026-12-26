@@ -652,20 +652,16 @@ async function main() {
       for (const locale of LOCALES) {
         const title = (tbl[locale] || '').trim();
         const currentSlug = (sbl[locale] || '').trim();
-        const brandRefresh = slugNeedsBrandRefresh({
+        const needsBrandRefresh = (slug) => slugNeedsBrandRefresh({
           isBrandRelabelledKey: brandRelabelledKey,
-          currentSlug,
+          currentSlug: slug,
           title,
           company,
           location,
           disambiguator,
         });
+        const brandRefresh = needsBrandRefresh(currentSlug);
         const sourceBrandRefresh = locale === sourceLang && brandRefresh;
-
-        // A declared brand refresh is a separate repair path. FU-007 only
-        // persists the served title-derived URL when no refresh is taking
-        // precedence.
-        if (alignUnservedOnly && sourceBrandRefresh) continue;
 
         // ── Registry pin ────────────────────────────────────────────────────
         // If this job is registered with a real slug for this locale, the
@@ -678,11 +674,13 @@ async function main() {
         // here and back at the next harden, until both URLs had been served.
         // Same context as every other pin call site (sourceSlugPinContext), so
         // no pass refuses a pin that another one restores.
-        const pinnedSlug = brandRefresh
-          ? null
-          : registryPinnedLocaleSlug(
-            getRegisteredSlug(job, slugRegistry), locale, sourceLang, sourceSlugPinContext(job, sourceLang),
-          );
+        const registeredSlug = registryPinnedLocaleSlug(
+          getRegisteredSlug(job, slugRegistry), locale, sourceLang, sourceSlugPinContext(job, sourceLang),
+        );
+        const pinnedSlug = registeredSlug && !needsBrandRefresh(registeredSlug) ? registeredSlug : null;
+
+        // A narrow alignment run leaves brand repairs to full regeneration.
+        if (alignUnservedOnly && sourceBrandRefresh && !pinnedSlug) continue;
 
         // The regeneration intentionally leaves an unregistered source locale
         // to its crawler. FU-007 is narrower: when the deploy has already

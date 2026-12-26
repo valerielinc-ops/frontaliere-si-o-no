@@ -129,6 +129,13 @@ describe('regenerate-slugs-helpers — slugNeedsBrandRefresh (#7722)', () => {
     expect(slugNeedsBrandRefresh({ ...relabelled, isBrandRelabelledKey: false })).toBe(false);
   });
 
+  it('keeps a registered slug with the corrected brand when the title or location wording differs', () => {
+    expect(slugNeedsBrandRefresh({
+      ...relabelled,
+      currentSlug: 'reifenpraktiker-ipersonal-ag-balsthal',
+    })).toBe(false);
+  });
+
   it('è idempotente dopo il conio canonico', () => {
     const canonical = buildSlug(relabelled.title, relabelled.company, relabelled.location);
     expect(slugNeedsBrandRefresh({ ...relabelled, currentSlug: canonical })).toBe(false);

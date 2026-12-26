@@ -120,7 +120,6 @@ describe('Swiss canton pharmacy calendar parser', () => {
       html: SOLOTHURN_SOURCE_HTML,
       sourceUrl: SOLOTHURN_SOURCE_URL,
       fetchedAt: FETCHED_AT,
-      calendarYear: 2026,
     });
 
     expect(parsed.coverageName).toBe('Soletta · Dorneck-Thierstein, Olten e Soletta');
@@ -142,13 +141,28 @@ describe('Swiss canton pharmacy calendar parser', () => {
     }));
   });
 
+  it('imports both source years across the Swiss calendar rollover', () => {
+    const html = SOLOTHURN_SOURCE_HTML.replace('25. Dezember 2026', '1. Januar 2027');
+    for (const fetchedAt of ['2026-12-31T22:59:00.000Z', '2026-12-31T23:01:00.000Z']) {
+      const parsed = parseSolothurnDutyPage({ html, sourceUrl: SOLOTHURN_SOURCE_URL, fetchedAt });
+      expect(parsed.rows).toHaveLength(6);
+      expect(parsed.rows.some((row) => row.startsAt.startsWith('2026-12-25'))).toBe(true);
+      expect(parsed.rows.some((row) => row.startsAt.startsWith('2027-01-01'))).toBe(true);
+    }
+  });
+
+  it('rejects a date outside the adjoining calendar years', () => {
+    const html = SOLOTHURN_SOURCE_HTML.replace('25. Dezember 2026', '25. Dezember 2028');
+    expect(() => parseSolothurnDutyPage({ html, sourceUrl: SOLOTHURN_SOURCE_URL, fetchedAt: FETCHED_AT }))
+      .toThrow('outside the adjacent calendar years');
+  });
+
   it('fails closed when a Solothurn source introduces an unknown pharmacy identity', () => {
     const html = SOLOTHURN_SOURCE_HTML.replace('Hammer-Apotheke', 'Unknown Apotheke');
     expect(() => parseSolothurnDutyPage({
       html,
       sourceUrl: SOLOTHURN_SOURCE_URL,
       fetchedAt: FETCHED_AT,
-      calendarYear: 2026,
     })).toThrow('Solothurn pharmacy identity is not allowlisted: Unknown Apotheke');
   });
 
@@ -157,7 +171,6 @@ describe('Swiss canton pharmacy calendar parser', () => {
       html: SOLOTHURN_SOURCE_HTML,
       sourceUrl: SOLOTHURN_SOURCE_URL,
       fetchedAt: '2026-10-26T12:00:00.000Z',
-      calendarYear: 2026,
     })).toThrow('Solothurn calendar has no duty in fetch week 2026-10-26');
   });
 
@@ -167,7 +180,6 @@ describe('Swiss canton pharmacy calendar parser', () => {
       html,
       sourceUrl: SOLOTHURN_SOURCE_URL,
       fetchedAt: '2026-11-15T13:52:32.000Z',
-      calendarYear: 2026,
     });
 
     const currentWeekRows = parsed.rows.filter((row) => row.startsAt.startsWith('2026-11-15'));
