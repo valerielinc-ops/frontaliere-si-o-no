@@ -54,7 +54,9 @@ describe('archive lane in the jobs SEO build', () => {
     expect(counts).toMatchObject({ kept: aged.length, keptWithOtherText: 0 });
     expect(rowsOf(short, 'W').length).toBeGreaterThan(0);
     expect(rowsOf(short, 'D')).toEqual([]);
-    expect(footerOf(short.manifest)).toMatchObject({ retained: describeRetainedList(short.list), archive: { rendered: false, run: '100' } });
+    expect(footerOf(short.manifest)).toMatchObject({ retained: describeRetainedList(short.list) });
+    // Pages were kept in every section: it vouches for none.
+    expect(footerOf(short.manifest).archive).toEqual({ rendered: false, run: '100', sections: {} });
   }, 600_000);
 
   it('with new data, renders what closed, reopened or changed', async () => {
@@ -95,7 +97,10 @@ describe('archive lane in the jobs SEO build', () => {
     await whole(shortBuild(reference, {}, { previousManifest: undefined }), /every page is rendered/);
     const outside = await sweep(root, { env: { INCREMENTAL_MANIFEST: '1' } });
     await whole(shortBuild(reference, {}, { previousManifest: outside.manifest }), /did not use the archive lane/);
-    await whole(shortBuild(reference, { scopes: ['de/another-section'] }), /section=[1-9]/);
+    // A section the plan leaves out is rendered whole, and the build says so.
+    const { pages } = footerOf(reference.manifest).archive;
+    const left = await whole(shortBuild(reference, { scopes: ['de/another-section'] }), /section=[1-9]/);
+    expect(footerOf(left.manifest).archive).toEqual({ rendered: false, run: '100', sections: pages });
     // An unreadable archive file: its pages would look like dropped ones.
     const torn = await whole(shortBuild(reference, {}, { broken: true }), /part of the archive could not be read/);
     expect(fs.existsSync(torn.list)).toBe(false);
@@ -113,6 +118,14 @@ describe('archive lane in the jobs SEO build', () => {
     expect(rowsOf(one, 'W')).toContain(page);
   }, 900_000);
 });
+
+it('does not vouch for a section when more postings disappeared than a night explains', async () => {
+  const reference = await complete({ names: ['alfa', 'bravo', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'] });
+  const short = await shortBuild(reference, { scopes: [] }, { names: ['alfa', 'bravo'] });
+  expect(short.archive).toMatch(/left undeclared, their shards will not publish/);
+  expect(rowsOf(short, 'R')).toEqual([]);
+  expect(footerOf(short.manifest).archive).toEqual({ rendered: false, run: '100', sections: {} });
+}, 600_000);
 
 describe('pages the rest of the build depends on', () => {
   const clean = (problems: Record<string, string[]>) => expect(problems).toEqual(Object.fromEntries(Object.keys(problems).map((name) => [name, []])));

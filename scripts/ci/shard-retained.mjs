@@ -95,14 +95,16 @@ export function loadRetainedList(file, { locale, scope }) {
  * Did the build that wrote this manifest render every archive page it wants
  * online? It says so with the pages it counted per shard: other entries than
  * that mean something got lost since, and nothing may be dropped on its word.
+ * A build that kept pages elsewhere names the shards it rendered whole.
  */
 export function renderedArchive({ footer, entries }, scope) {
-  if (footer?.archive?.rendered !== true) return false;
+  const { rendered, pages: whole, sections } = footer?.archive ?? {};
+  if (rendered !== true && !(footer?.retained && Object.hasOwn(sections ?? {}, scope))) return false;
   let pages = 0;
   for (const entry of entries.values()) {
     if (entry.kind === ARCHIVE_KIND && entry.path.startsWith(`${scope}/`)) pages++;
   }
-  const declared = footer.archive.pages?.[scope] ?? 0;
+  const declared = (rendered === true ? whole?.[scope] : sections[scope]) ?? 0;
   if (declared !== pages) {
     throw new Error(`la build dichiara ${declared} pagine d'archivio rifatte in ${scope}, il suo manifest ne ha ${pages}`);
   }
@@ -205,7 +207,7 @@ function judgeUndeclared(undeclared, archivePages, list) {
  * Published archive entries that the next tree would lose, for publications
  * that replace the whole tree with `payload`. Without a list only the entries
  * kept by an earlier publication are protected, and the build may drop them too
- * when it `rendered` the whole archive.
+ * when it `rendered` the whole archive, or all of this shard.
  */
 export function findLostEntries({ entries, scope, payload, list, rendered = false }) {
   const lost = [];
@@ -219,16 +221,19 @@ export function findLostEntries({ entries, scope, payload, list, rendered = fals
     if (entry.carried || files.some((file) => list?.R.has(file))) lost.push([entry.path, 'conservata finora, non rifatta e non dichiarata']);
     else undeclared.push(entry.path);
   }
-  if (list) return { losses: [...lost, ...judgeUndeclared(undeclared, archivePages, list)], undeclared };
-  return { losses: rendered ? [] : lost, undeclared, dropped: rendered ? lost.map(([page]) => page) : [] };
+  if (rendered) return { losses: [], undeclared, dropped: lost.map(([page]) => page) };
+  return { losses: list ? [...lost, ...judgeUndeclared(undeclared, archivePages, list)] : lost, undeclared };
 }
 
 /**
  * Compare the published tree with the one about to replace it. Independent of
  * how the index was built: whatever step dropped a page, it shows here.
+ * `rendered`: the build says it wrote every archive page of this shard, so the
+ * ones it lacks are gone on purpose, as after a complete build.
  */
-export function findLosses({ head, next, list, payload, entries, scope, fast = new Set(), removedSince = () => false }) {
+export function findLosses({ head, next, list, payload, entries, scope, fast = new Set(), removedSince = () => false, rendered = false }) {
   const losses = [];
+  const dropped = [];
   const undeclared = [];
   const gone = [];
   const counts = { retained: 0, fast: 0, gone: 0, overridden: 0, declared: 0, undeclared: 0, ordinary: 0 };
@@ -256,6 +261,7 @@ export function findLosses({ head, next, list, payload, entries, scope, fast = n
   for (const file of head.keys()) {
     if (next.has(file) || list.R.has(file) || list.W.has(file)) continue;
     if (list.D.has(file)) counts.declared++;
+    else if (archiveFiles.get(file) && rendered) dropped.push(file);
     else if (archiveFiles.get(file)) losses.push([file, 'conservata finora, non rifatta e non dichiarata']);
     else if (archiveFiles.has(file)) undeclared.push(file);
     else counts.ordinary++;
@@ -263,8 +269,8 @@ export function findLosses({ head, next, list, payload, entries, scope, fast = n
   counts.undeclared = undeclared.length;
   counts.gone = gone.length;
   if (gone.length > undeclaredLimit(archivePages)) losses.push(...gone);
-  losses.push(...judgeUndeclared(undeclared, archivePages, list));
-  return { losses, counts, undeclared, gone: gone.map(([file]) => file) };
+  if (!rendered) losses.push(...judgeUndeclared(undeclared, archivePages, list));
+  return { losses, counts, undeclared, dropped, gone: gone.map(([file]) => file) };
 }
 
 /**
@@ -306,7 +312,15 @@ async function main() {
     console.log(`${list ? 1 : 0} ${list?.R.size ?? 0} ${reliesOn ?? (signs ? own.run : '-')}`);
     return;
   }
-  const rendered = !list && renderedArchive(await loadManifest(args.manifest), args.scope);
+  let rendered = false;
+  try {
+    rendered = renderedArchive(await loadManifest(args.manifest), args.scope);
+    if (rendered && list?.R.size > 0) throw new Error(`la build dichiara di aver rifatto tutto ${args.scope} e insieme ${list.R.size} pagine conservate`);
+  } catch (error) {
+    // With a list the ordinary checks still hold: only the word of the build is lost.
+    if (!list || list.R.size > 0) throw error;
+    console.error(`::warning::[shard-retained] ${args.scope}: ${error.message}`);
+  }
   const previous = await loadManifest(args.previous).catch((error) => ({ error }));
   if (!previous?.entries) {
     console.error(`[shard-retained] ${args.scope}: manifest pubblicato non leggibile${previous?.error ? `: ${previous.error.message}` : ''}`);
@@ -330,10 +344,11 @@ async function main() {
       scope: args.scope,
       fast: readFastPages(args.fast),
       removedSince: (file) => signature[0] !== reliesOn || changed.has(file),
+      rendered,
     });
     const { counts, losses } = result;
     console.log(`[shard-retained] ${args.scope}: retained=${counts.retained} (fast-lane=${counts.fast}) overridden=${counts.overridden} written=${list.W.size}`
-      + ` removed-declared=${counts.declared} removed-undeclared=${counts.undeclared} removed-ordinary=${counts.ordinary} losses=${losses.length} already-gone=${counts.gone}`);
+      + ` removed-declared=${counts.declared} removed-undeclared=${counts.undeclared} removed-ordinary=${counts.ordinary} losses=${losses.length} already-gone=${counts.gone}${rendered ? ' shard rendered whole' : ''}`);
   } else {
     result = findLostEntries({ entries, scope: args.scope, payload: next, list, rendered });
     console.log(`[shard-retained] ${args.scope}: ${list ? 'list without kept pages' : 'no list'}, archive rendered=${rendered ? 'yes' : 'not declared'}, losses=${result.losses.length}`);
@@ -345,7 +360,7 @@ async function main() {
   if (list) report(undeclared, 'archive pages newer than the list are gone');
   if (gone.length > 0) console.log(`::warning::${args.scope}: ${gone.length} pages to keep are not online`);
   report(gone, 'pages to keep had already left the shard; noted in it, the next build renders them');
-  report(dropped, 'pages kept so far are gone, by a build that rendered the whole archive');
+  report(dropped, 'pages kept so far are gone, by a build that rendered every archive page here');
   // Not a refusal: jobs that opened again move that many in one night on a small
   // shard, and nothing else could ever publish it. But someone should look.
   const limit = undeclaredLimit(entries.filter((entry) => entry.kind === ARCHIVE_KIND).length);

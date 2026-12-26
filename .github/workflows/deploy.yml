@@ -612,7 +612,7 @@ jobs:
           fi
           mkdir -p "$RUNNER_TEMP/expired-archive-plan"
           node scripts/ci/expired-archive-plan.mjs --out="$RUNNER_TEMP/expired-archive-plan/plan.json"
-      # Without it the legs could not agree: a failed upload fails the build.
+      # Without it every language renders every page, as with the lane off.
       - name: Upload the expired-job page plan
         id: upload-archive-plan
         if: steps.archive_lane.outputs.mode == 'reuse'
@@ -626,6 +626,7 @@ jobs:
       - name: Retry upload the expired-job page plan
         id: upload-archive-plan-retry
         if: ( steps.archive_lane.outputs.mode == 'reuse' ) && steps.upload-archive-plan.outcome == 'failure'
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: expired-archive-plan

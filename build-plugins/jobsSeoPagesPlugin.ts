@@ -17625,9 +17625,10 @@ ${staticAnalyticsHtml}
  // published, the pages the edge renders are missing from dist, and so are those
  // of an archive file that could not be read: none of them may tell the
  // publisher that a page it kept so far was dropped on purpose.
- if (incrementalManifests && !expiredReuse && !options.fastLane && !options.fastLaneSitemapOnly
+ const archiveIsWhole = !options.fastLane && !options.fastLaneSitemapOnly
   && jobsSeoSample === null && !process.env.BUILD_STOP_AFTER && expiredJobEdgeRequestedSections.length === 0
-  && skippedExpiredFiles.length === 0) {
+  && skippedExpiredFiles.length === 0;
+ if (incrementalManifests && !expiredReuse && archiveIsWhole) {
   for (const manifest of incrementalManifests.values()) {
    const note = renderedArchive.note(manifest.locale);
    manifest.setPublicationNotes({ archive: { ...note, ...(expiredArchiveOwnRun ? { run: expiredArchiveOwnRun } : {}) } });
@@ -19377,7 +19378,10 @@ if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPat
    });
    for (const manifest of incrementalManifests.values()) {
     const locale = manifest.locale;
-    if (expiredReuse) manifest.setPublicationNotes({ retained: expiredArchiveLists!.get(locale), archive: { rendered: false, run: expiredReuse.run } });
+    if (expiredReuse) {
+     const sections = archiveIsWhole ? expiredReuse.renderedSections(locale, renderedArchive.note(locale).pages) : {};
+     manifest.setPublicationNotes({ retained: expiredArchiveLists!.get(locale), archive: { rendered: false, run: expiredReuse.run, sections } });
+    }
     jobsSeoReuse?.prune(locale, manifest);
     const manifestPath = manifest.write(rootDir);
     const manifestData = manifest.toJSON();

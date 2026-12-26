@@ -65,6 +65,8 @@ type Push = {
   declared?: false | { sha256: string; retained: number };
   /** Archive pages the build says it rendered: `true` = the right number. */
   rendered?: boolean | number;
+  /** With a list: archive pages the build says it wrote here, all there are. */
+  whole?: number;
   /** The complete build this one is or, with a list, relies on. */
   run?: string;
   /** Shell snippet run in place of matching git calls; `real` is the real git. */
@@ -77,7 +79,7 @@ type Push = {
 };
 
 /** One build and its push. Without `retained` & co. the option is off. */
-function push(pages: Pages, { retained, written, dropped, list, declared, rendered, run: archiveRun, gitShim, sshError, mode = 'delta', render = 'v1', env = {} }: Push = {}) {
+function push(pages: Pages, { retained, written, dropped, list, declared, rendered, whole, run: archiveRun, gitShim, sshError, mode = 'delta', render = 'v1', env = {} }: Push = {}) {
   const run = fs.mkdtempSync(path.join(root, 'run-'));
   const dist = path.join(run, 'dist');
   const file = (name: string) => `${scope}/${name ? `${name}/` : ''}index.html`;
@@ -120,6 +122,7 @@ function push(pages: Pages, { retained, written, dropped, list, declared, render
       archive: {
         ...(rendered === false ? { rendered } : { rendered: true, pages: { [scope]: rendered === true ? byKind['expired-soft-landing'] : rendered } }),
         ...(archiveRun ? { run: archiveRun } : {}),
+        ...(whole === undefined ? {} : { sections: { [scope]: whole } }),
       },
     }),
     jobsSeoEmitterFingerprint: { 'active-job': `active-${render}`, 'expired-soft-landing': `expired-${render}` },
@@ -359,6 +362,32 @@ describe('section shard with retained archive pages', () => {
     // The same through the full overlay, reached here at the history cap.
     expectStopped2(push({ ...LIVE, ...many }, { list: elsewhere, env: { SHARD_HISTORY_CAP: '1' } }), before, /tolta senza essere dichiarata/);
   }, 120_000);
+
+  it('publishes a shard the plan left out as after a complete build, on the word of the build only', () => {
+    // Signed by build 100 and passed over by build 200: the list of 200 has
+    // no line for the pages that closed for good in between.
+    const many = Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`many${i}`, archived(`closed ${i}`)]));
+    expect(push({ ...FIRST, ...many }, { run: '100' }).status).toBe(0);
+    expect(push({ ...LIVE, ...many, old1: FIRST.old1 }, { retained: ['old2', 'old3'], written: ['old1', ...Object.keys(many)] }).status).toBe(0);
+    const before = head();
+    const env = { SHARD_SHRINK_GUARD_PCT: '95' };
+    const now = { ...LIVE, job: active('open job, edited twice'), old1: FIRST.old1 };
+    const short = { written: ['old1'], run: '200', env };
+    // Not said, or said with another number: old2 and old3 were kept so far.
+    expectStopped2(push(now, short), before, /conservata finora, non rifatta e non dichiarata/);
+    expectStopped2(push(now, { ...short, whole: 2 }), before, /dichiara 2 pagine d'archivio rifatte in .*, il suo manifest ne ha 1/);
+    expectStopped2(push(now, { ...short, retained: ['old2'], whole: 1 }), before, /insieme 1 pagine conservate/);
+
+    const result = push(now, { ...short, whole: 1 });
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toMatch(/removed-undeclared=21 .* losses=0 already-gone=0 shard rendered whole/);
+    expect(result.output).toContain('21 archive pages newer than the list are gone, first 20: many0/index.html');
+    expect(result.output).toContain('2 pages kept so far are gone, by a build that rendered every archive page here, first 2: old2/index.html');
+    expect(published()).toEqual({ '': 'section root', job: 'open job, edited twice', other: 'other job', old1: 'closed 1', nude: 'old address without a record' });
+    // Nothing the list of build 200 knows is promised here.
+    expect(() => service('.shard-archive-run')).toThrow();
+    expect(() => service('.shard-carried')).toThrow();
+  }, 180_000);
 
   it('stops when the build kept pages and its list got lost on the way', () => {
     const before = seed();
@@ -617,7 +646,7 @@ describe('section shard with retained archive pages', () => {
     expectStopped2(push(pages, { mode, env, rendered: 3 }), before, /dichiara 3 pagine d'archivio rifatte in .*, il suo manifest ne ha 2/);
     const result = push(pages, { mode, env, rendered: true });
     expect(result.status, result.output).toBe(0);
-    expect(result.output).toMatch(/1 pages kept so far are gone, by a build that rendered the whole archive, first 1: .*old2/);
+    expect(result.output).toMatch(/1 pages kept so far are gone, by a build that rendered every archive page here, first 1: .*old2/);
     expect(Object.keys(published()).sort()).toEqual(['', 'job', 'nude', 'old1', 'old3', 'other']);
     expect(() => service('.shard-carried')).toThrow();
   }, 120_000);

@@ -132,6 +132,8 @@ export class ExpiredArchiveReuse {
   keptPages = 0;
   private readonly previous: ExpiredLedgerIndex;
   private readonly keptRows: Uint8Array;
+  /** Languages whose archive lost more postings than a night explains. */
+  private readonly doubtful = new Set<string>();
   private readonly scopes: ReadonlySet<string>;
   private readonly rewritten: ReadonlySet<string>;
   private readonly rendered = Object.fromEntries(KEEP_REASONS.map((reason) => [reason, 0])) as Record<KeepReason, number>;
@@ -263,6 +265,7 @@ export class ExpiredArchiveReuse {
       const limit = undeclaredLimit(counts.R + counts.W + counts.D);
       if (vanished.length <= limit) for (const file of vanished) add(list, 'D', file);
       else {
+        this.doubtful.add(locale);
         (this.options.warn ?? console.warn)(`::error::[expired-archive] ${locale}: ${vanished.length} published pages belong to postings this build does not know (at most ${limit}); left undeclared, their shards will not publish: ${vanished.slice(0, 20).join(' ')}`);
       }
       for (const file of replaced) if (!now.isInDist(file)) add(list, 'D', file);
@@ -273,6 +276,16 @@ export class ExpiredArchiveReuse {
       this.log(`${locale}: list kept=${counts.R} written=${counts.W} dropped=${counts.D} (vanished=${vanished.length} reopened=${replaced.size})${vanished.length > 0 ? ` first vanished: ${vanished.slice(0, 20).join(' ')}` : ''}`);
     }
     return described;
+  }
+
+  /**
+   * Of the archive pages written per section, those of the sections the plan
+   * left out: no page is kept there (keepReason), so this build has them all
+   * and the publisher may treat them as after a complete one. After writeLists.
+   */
+  renderedSections(locale: string, pages: Readonly<Record<string, number>>): Record<string, number> {
+    if (this.doubtful.has(locale)) return {};
+    return Object.fromEntries(Object.entries(pages).filter(([scope]) => !this.scopes.has(scope)));
   }
 
   report(): void {
