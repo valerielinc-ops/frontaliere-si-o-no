@@ -10,6 +10,7 @@
 
 import { SimulationInputs, ExpenseItem } from '@/types';
 import { DEFAULT_INPUTS, DEFAULT_TECH_PARAMS } from '@/constants';
+import { householdSize } from './calculatorHousehold';
 
 // ── Param Map: SimulationInputs field → short Italian URL param name ───────
 
@@ -32,6 +33,7 @@ const PARAM_MAP: Record<string, ParamEntry> = {
  monthsBasis: { param: 'mesi', type: 'number' },
 
  spouseWorks: { param: 'coniuge-lavora', type: 'boolean' },
+ otherParentWork: { param: 'altro-genitore', type: 'string' },
  netWealthCHF: { param: 'patrimonio', type: 'number' },
  // Experimental features
  enableOldFrontierHealthTax: { param: 'tassa-ssn', type: 'boolean' },
@@ -69,8 +71,9 @@ export function encodeSimulationParams(inputs: SimulationInputs): string {
  const value = (inputs as unknown as Record<string, unknown>)[field];
  const defaultValue = (DEFAULT_INPUTS as unknown as Record<string, unknown>)[field];
 
- // Skip if value matches default
- if (value === defaultValue) continue;
+ // Skip if value matches default. The household is derived from spouse and
+ // children when the link omits it, so a manual 1 with children must be kept.
+ if (value === defaultValue && (field !== 'familyMembers' || householdSize(inputs) === defaultValue)) continue;
  // Skip undefined/null
  if (value === undefined || value === null) continue;
 
@@ -142,6 +145,7 @@ export function decodeSimulationParams(search: string): Partial<SimulationInputs
  if (field === 'frontierWorkerType' && !['NEW', 'OLD'].includes(rawValue)) continue;
  if (field === 'distanceZone' && !['WITHIN_20KM', 'OVER_20KM'].includes(rawValue)) continue;
  if (field === 'maritalStatus' && !['SINGLE', 'MARRIED', 'DIVORCED', 'WIDOWED'].includes(rawValue)) continue;
+ if (field === 'otherParentWork' && !['NONE', 'IT', 'CH'].includes(rawValue)) continue;
 
  result[field] = rawValue;
  }

@@ -776,5 +776,21 @@ export function buildJobsStatsArtifacts(options = {}) {
   });
   migrateHistoryTitleLocale(history, currentJobs);
   const summary = buildJobsStatsSummary(currentJobs, history, { now });
-  return { diff, history, summary };
+  const ticino = currentJobs.filter((job) => String(job?.canton || '').toUpperCase() === 'TI');
+  const { generatedAt, totals, leaders, salary } = buildJobsStatsSummary(ticino, {}, { now });
+  const byCanton = {
+    TI: {
+      generatedAt,
+      totals: { activeJobs: totals.activeJobs, activeLocations: totals.activeLocations },
+      leaders: {
+        topCompaniesActive: leaders.topCompaniesActive,
+        topLocationsActive: leaders.topLocationsActive,
+        topTitlesActive: buildCurrentLeaders(ticino, getTitleSummary).slice(0, 8),
+      },
+      salary,
+      declaredCount: ticino.filter((job) => job.salarySource === 'reported' && getSalaryNumbers(job)).length,
+      estimatedCount: ticino.filter((job) => job.salarySource === 'estimated' && getSalaryNumbers(job)).length,
+    },
+  };
+  return { diff, history, summary: { ...summary, byCanton } };
 }

@@ -204,7 +204,7 @@ const deVita: Record<string, string> = {
  'profile.widget.netSalary': 'Geschätztes Nettogehalt',
  'profile.widget.netCH': 'Netto CH',
  'profile.widget.netIT': 'Netto IT',
- 'profile.widget.fxRate': 'EUR/CHF Wechselkurs',
+ 'profile.widget.fxRate': 'Wechselkurs CHF → EUR',
  'profile.widget.live': 'Live',
  'profile.widget.month': 'Monat',
  'profile.widget.morning': 'Guten Morgen',

@@ -694,3 +694,18 @@ describe('job-board-stats', () => {
     );
   });
 });
+
+it('publishes Ticino active leaders and separates explicit salary sources', () => {
+  const ticino = job({ id: 'ti', salarySource: 'reported', currency: 'CHF', salaryMin: 60000, salaryMax: 70000 });
+  const estimate = job({ id: 'estimate', salarySource: 'estimated', salaryMin: 70000 });
+  const unknown = job({ id: 'unknown', salaryMin: 75000 });
+  const zurich = job({ id: 'zh', canton: 'ZH', location: 'Zürich', salarySource: 'estimated', salaryMin: 90000 });
+  const { summary } = buildJobsStatsArtifacts({ currentJobs: [ticino, estimate, unknown, zurich] });
+  expect(summary.totals.activeJobs).toBe(4);
+  expect(summary.byCanton.TI).toMatchObject({
+    totals: { activeJobs: 3, activeLocations: 1 },
+    declaredCount: 1,
+    estimatedCount: 1,
+    leaders: { topLocationsActive: [{ name: 'Bellinzona', count: 3 }] },
+  });
+});

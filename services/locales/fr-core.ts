@@ -562,7 +562,7 @@ const frCore: Record<string, string> = {
  'stats.tabFuelPrices': 'Carburants',
  'stats.tabHealthPremiums': 'Primes Maladie',
  'healthPremiums.subtitle': 'Comparez les primes d assurance maladie par commune suisse: decouvrez les variations cantonales et trouvez la commune la plus abordable pour votre tranche d age.',
- 'stats.jobsObservatory.subtitle': 'Tendances quotidiennes sur les salaires observes, les entreprises qui recrutent et les postes les plus presents dans le job board {cantonPrep}.',
+ 'stats.jobsObservatory.subtitle': 'Offres actives au Tessin, salaires déclarés dans les annonces et estimations du portail.',
  'fuelPrices.subtitle': 'Comparez les prix observés de l’essence dans les communes italiennes et les stations suisses proches. Le comparateur manuel inclut les frais de trajet saisis.',
  'fuelPrices.dieselSubtitle': 'Comparez les prix observés du diesel dans les communes italiennes et les stations suisses proches. Le comparateur manuel inclut les frais de trajet saisis.',
  'fuelPrices.benzina': 'Essence',

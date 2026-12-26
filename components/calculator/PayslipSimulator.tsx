@@ -14,6 +14,8 @@ import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { BONUS_CHILDREN_MAX, BONUS_CHILDREN_MIN, parseProfileChildren } from './bonusProfilePrefill';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
+import AmountInput from './AmountInput';
+import type { SimulationInputs } from '@/types';
 
 // Swiss social deduction rates from shared constants
 const AVS_RATE = DEFAULT_TECH_PARAMS.avsRate;
@@ -45,14 +47,25 @@ function getLppRate(age: number): number {
  return lppEmployeeRateForAge(age, LPP_AGE_RATES);
 }
 
+type Regime = Pick<SimulationInputs, 'frontierWorkerType' | 'distanceZone'>;
+const DEFAULT_REGIME: Regime = { frontierWorkerType: 'NEW', distanceZone: 'WITHIN_20KM' };
+
 // Imposta alla fonte: tariffa ufficiale AFC del Ticino (non piu' una tabella
-// semplificata). Profilo del simulatore = quello di default del motore, nuovo
-// frontaliere entro 20 km: tariffa R (single, U con figli) o S (coniugato con
-// un solo reddito), che incorporano gia' il tetto dell'80% dell'Accordo. La busta
+// semplificata). Il tipo di frontaliere sceglie la tariffa come nel motore:
+// nuovo entro 20 km R (single, U con figli) o S (coniugato con un solo
+// reddito), che incorporano gia' il tetto dell'80% dell'Accordo; vecchio e oltre
+// 20 km A/B/C/H (oltre 20 km W/X/Y/Z dal 2027). La busta
 // paga qui non mostra gli assegni familiari, ma la riga si cerca sulla base imponibile
 // dell'AFC e del motore: lordo + assegni (ticinoSourceTaxableIncomeCHF).
-export function getWithholdingRate(annualGross: number, maritalStatus: 'single' | 'married', children: number, year: TicinoWithholdingTaxYear = defaultTicinoCalculatorTaxYear()): number {
- const code = ticinoTariffCode({ maritalStatus: maritalStatus === 'married' ? 'MARRIED' : 'SINGLE', children, spouseWorks: false, newFrontierWithin20km: true }, year);
+export function getWithholdingRate(annualGross: number, maritalStatus: 'single' | 'married', children: number, year: TicinoWithholdingTaxYear = defaultTicinoCalculatorTaxYear(), regime: Regime = DEFAULT_REGIME): number {
+ const outsideAgreement = regime.distanceZone === 'OVER_20KM';
+ const code = ticinoTariffCode({
+  maritalStatus: maritalStatus === 'married' ? 'MARRIED' : 'SINGLE',
+  children,
+  spouseWorks: false,
+  newFrontierWithin20km: regime.frontierWorkerType === 'NEW' && !outsideAgreement,
+  abroadOutsideAgreement: outsideAgreement,
+ }, year);
  return ticinoTariffRate(code, ticinoSourceTaxableIncomeCHF(annualGross, children), year);
 }
 
@@ -79,7 +92,7 @@ interface PayslipResult {
  netMonthly: number;
 }
 
-function calculatePayslip(grossAnnual: number, age: number, maritalStatus: 'single' | 'married', children: number, year: TicinoWithholdingTaxYear): PayslipResult {
+function calculatePayslip(grossAnnual: number, age: number, maritalStatus: 'single' | 'married', children: number, year: TicinoWithholdingTaxYear, regime: Regime): PayslipResult {
  const grossMonthly = grossAnnual / 12;
 
  // Social deductions (monthly)
@@ -93,7 +106,7 @@ function calculatePayslip(grossAnnual: number, age: number, maritalStatus: 'sing
  const lpp = lppEmployeeContributionCHF(grossAnnual, age, LPP_AGE_RATES) / 12;
 
  // Withholding tax
- const taxRate = getWithholdingRate(grossAnnual, maritalStatus, children, year);
+ const taxRate = getWithholdingRate(grossAnnual, maritalStatus, children, year, regime);
  const taxSource = grossMonthly * taxRate;
 
  const totalDeductions = avs + ad + ainf + ijm + lpp + taxSource;
@@ -173,9 +186,12 @@ const SALARY_MAX = 500_000;
 
 interface PayslipProps {
  userProfile?: UserProfileData | null;
+ /** Tipo di frontaliere e distanza gia' scelti nel calcolatore. */
+ frontierWorkerType?: SimulationInputs['frontierWorkerType'];
+ distanceZone?: SimulationInputs['distanceZone'];
 }
 
-const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
+const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile, frontierWorkerType = DEFAULT_REGIME.frontierWorkerType, distanceZone = DEFAULT_REGIME.distanceZone }) => {
  const { t, locale } = useTranslation();
  const [grossAnnual, setGrossAnnual] = useState(DEFAULT_INPUTS.annualIncomeCHF);
  const [age, setAge] = useState(DEFAULT_INPUTS.age);
@@ -183,10 +199,9 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  const [children, setChildren] = useState(DEFAULT_INPUTS.children);
  const [showInfo, setShowInfo] = useState(false);
  const [salaryError, setSalaryError] = useState<string | null>(null);
-
- // Number formatting helpers (matching InputCard)
- const formatNumber = (n: number) => n.toLocaleString('it-IT');
- const parseNumber = (s: string) => parseInt(s.replace(/\D/g, ''), 10) || 0;
+ const [regime, setRegime] = useState<Regime>({ frontierWorkerType, distanceZone });
+ // The calculator fills its inputs after mount (shared link, saved data).
+ useEffect(() => setRegime({ frontierWorkerType, distanceZone }), [frontierWorkerType, distanceZone]);
 
  const handleSalaryChange = (val: number) => {
  if (val < SALARY_MIN) { setSalaryError(t('input.salaryErrorNegative')); return; }
@@ -214,9 +229,9 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  }, [userProfile]);
 
  const tariffYear = defaultTicinoCalculatorTaxYear();
- const result = useMemo(() => calculatePayslip(grossAnnual, age, maritalStatus, children, tariffYear), [grossAnnual, age, maritalStatus, children, tariffYear]);
+ const result = useMemo(() => calculatePayslip(grossAnnual, age, maritalStatus, children, tariffYear, regime), [grossAnnual, age, maritalStatus, children, tariffYear, regime]);
  const lppRate = getLppRate(age);
- const taxRate = getWithholdingRate(grossAnnual, maritalStatus, children, tariffYear);
+ const taxRate = getWithholdingRate(grossAnnual, maritalStatus, children, tariffYear, regime);
  const textParams = payslipTextParams(tariffYear, locale);
 
  const deductions = [
@@ -271,7 +286,7 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  doc.setFontSize(16);
  doc.text(t('payslip.title'), 14, 20);
  doc.setFontSize(10);
- doc.text(`${t('payslip.grossSalary')}: CHF ${fmt(grossAnnual)}`, 14, 30);
+ doc.text(`${t('payslip.grossSalary')}: CHF ${fmt(grossAnnual)} | ${t(regime.frontierWorkerType === 'NEW' ? 'input.newFrontier' : 'input.oldFrontier')}, ${t(regime.distanceZone === 'OVER_20KM' ? 'input.over20km' : 'input.within20km')}`, 14, 30);
  doc.text(`${t('payslip.age')}: ${age} | ${t('payslip.maritalStatus')}: ${maritalStatus === 'single' ? t('payslip.single') : t('payslip.married')} | ${t('payslip.children')}: ${children}`, 14, 36);
 
  autoTable(doc, {
@@ -317,14 +332,9 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
  <span className="text-muted font-bold text-lg">CHF</span>
  </div>
- <input
- type="text"
- inputMode="numeric"
- value={formatNumber(grossAnnual)}
- onChange={(e) => {
- const val = parseNumber(e.target.value);
- handleSalaryChange(Math.max(SALARY_MIN, Math.min(SALARY_MAX, val)));
- }}
+ <AmountInput
+ value={grossAnnual}
+ onValueChange={(val) => handleSalaryChange(Math.max(SALARY_MIN, Math.min(SALARY_MAX, val)))}
  className={`w-full pl-14 pr-4 py-4 bg-surface-alt border-2 rounded-2xl focus-visible:ring-4 outline-none transition-[color,background-color,border-color,box-shadow] font-bold text-strong text-2xl tracking-tight ${salaryError ? 'border-danger focus-visible:border-danger focus-visible:ring-danger/10' : 'border-edge focus-visible:border-accent focus-visible:ring-accent/10'}`}
  placeholder="0"
  aria-label="Stipendio lordo annuale in CHF"
@@ -359,6 +369,29 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile }) => {
  </div>
  </div>
  </div>
+ </div>
+
+ {/* Frontier type: it picks the withholding tariff */}
+ <div className="bg-surface rounded-2xl border border-edge shadow-sm p-5 space-y-3">
+ <h3 className="text-xs font-bold text-muted uppercase tracking-widest">{t('input.frontierType')}</h3>
+ {([
+  ['frontierWorkerType', [['NEW', 'input.newFrontier'], ['OLD', 'input.oldFrontier']]],
+  ['distanceZone', [['WITHIN_20KM', 'input.within20km'], ['OVER_20KM', 'input.over20km']]],
+ ] as const).map(([field, options]) => (
+  <div key={field} className="grid grid-cols-2 gap-2">
+   {options.map(([value, labelKey]) => (
+    <button
+     key={value}
+     type="button"
+     aria-pressed={regime[field] === value}
+     onClick={() => setRegime(prev => ({ ...prev, [field]: value }))}
+     className={`min-h-[44px] rounded-xl border px-2 py-2 text-xs font-bold leading-snug transition-colors ${regime[field] === value ? 'border-accent bg-accent-subtle text-accent' : 'border-edge bg-surface-alt text-subtle hover:bg-surface-raised'}`}
+    >
+     {t(labelKey)}
+    </button>
+   ))}
+  </div>
+ ))}
  </div>
 
  {/* Section 2: Family */}

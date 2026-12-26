@@ -13,7 +13,7 @@ import {
 /**
  * Benzina del confronto treno / auto letta da `data/fuel-prices.json`, per la pagina
  * emessa e per la SPA. Il dataset pesa oltre 7 MB: il browser riceve solo queste
- * cinque cifre, che la build scrive al posto di `services/transportCarFuel.ts`. Così la
+ * poche cifre, che la build scrive al posto di `services/transportCarFuel.ts`. Così la
  * SPA mostra il prezzo della pagina servita e non un secondo prezzo.
  */
 export const TRANSPORT_CAR_FUEL_MODULE = 'services/transportCarFuel.ts';

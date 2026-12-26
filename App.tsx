@@ -786,7 +786,7 @@ const App: React.FC = () => {
  // defaults to false on RC failure so links stay SHOWN.
  const killSwitches = useKillSwitches();
 
- const { inputs, setInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(activeTab, seoLanding);
+ const { inputs, setInputs, applyProfileInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(activeTab, seoLanding);
  const deferredResult = useDeferredValue(result);
  // The deferred value is useful after an existing result changes, but it must
  // not hide the first result forever when the transition is starved by other
@@ -863,7 +863,7 @@ const App: React.FC = () => {
   const prefilled = profileToSimInputs(profile);
   if (Object.keys(prefilled).length > 0) {
    profileAppliedInputsRef.current = { uid: authUser?.uid ?? null, values: prefilled };
-   setInputs(prev => ({ ...prev, ...prefilled }));
+   applyProfileInputs(prev => ({ ...prev, ...prefilled }));
   }
  }
  } catch (e) { reportCaughtError(e, 'app.loadUserProfile'); }

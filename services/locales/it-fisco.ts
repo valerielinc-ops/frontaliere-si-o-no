@@ -626,7 +626,7 @@ const translations: Record<string, string> = {
  'taxCredit.info': 'Il credito d\'imposta scala dall\'IRPEF italiana l\'imposta alla fonte già pagata in Svizzera e riduce la doppia imposizione sullo stipendio (art. 165 TUIR). Riguarda chi dichiara quello stipendio in Italia, come i nuovi frontalieri: un vecchio frontaliere è tassato solo in Svizzera.',
  'taxCredit.grossSalary': 'Reddito lordo annuo',
  'taxCredit.swissTax': 'Imposta alla fonte pagata',
- 'taxCredit.exchangeRate': 'Tasso di cambio EUR/CHF',
+ 'taxCredit.exchangeRate': 'Tasso di cambio CHF → EUR',
  'taxCredit.otherIncome': 'Altri redditi italiani',
  'taxCredit.newFrontaliere': 'Nuovo frontaliere',
  'taxCredit.newFrontaliereHelp': 'Franchigia di 10.000 euro. È nuovo chi non lavorava già da frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023 abitando in un comune che il Cantone di lavoro riconosceva allora come di confine.',

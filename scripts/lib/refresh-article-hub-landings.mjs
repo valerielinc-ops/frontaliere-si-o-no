@@ -45,6 +45,7 @@ import {
 } from '../../build-plugins/shared/publishedMeasurements.mjs';
 import { httpFetchAndReadWithRetry } from './transient-fetch.mjs';
 import { readMetaContent as readSharedMetaContent } from './html-attr.mjs';
+import { stripEdgeAdditions } from './strip-edge-additions.mjs';
 
 export const ARTICLE_HUB_LANDING_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
 export const ARTICLE_HUB_LANDING_TIMEOUT_MS = 20_000;
@@ -88,23 +89,6 @@ function decodeBasicEntities(value) {
 
 function readMetaContent(html, key) {
   return decodeBasicEntities(readSharedMetaContent(html, key));
-}
-
-const CLOUDFLARE_JS_DETECTION_RX =
-  /<script\b[^>]*>(?:(?!<\/script>)[\s\S])*?__CF\$cv\$params(?:(?!<\/script>)[\s\S])*?<\/script>/g;
-
-/**
- * Remove the JS-detection snippet Cloudflare injects into every HTML response.
- *
- * The shell this helper starts from is fetched through the public zone, so it
- * carries that snippet, and writing it back turned one response-time injection
- * into stored page content. Each refresh added a copy with a new ray id:
- * `/articoli-frontaliere/` reached 327 KB with 293 copies, 304 KB of its inline
- * script (GEO audit 2026-10-31). Cloudflare adds its own copy when it serves the
- * page, so removing all of them here also heals the hubs already affected.
- */
-export function stripCloudflareJsDetection(html) {
-  return String(html ?? '').replace(CLOUDFLARE_JS_DETECTION_RX, '');
 }
 
 function refreshFrontaliereEditorialClaims(html, measurement, locale) {
@@ -295,7 +279,7 @@ export async function refreshArticleHubLandings(opts) {
     const url = `${normalizedSiteBase}${urlPath}`;
     let liveHtml;
     try {
-      liveHtml = stripCloudflareJsDetection(await httpFetchAndReadWithRetry(url, { headers: FETCH_HEADERS }, {
+      liveHtml = stripEdgeAdditions(await httpFetchAndReadWithRetry(url, { headers: FETCH_HEADERS }, {
         timeout: timeoutMs,
         retries: ARTICLE_HUB_LANDING_FETCH_RETRIES,
         retryBaseMs: ARTICLE_HUB_LANDING_RETRY_BASE_MS,

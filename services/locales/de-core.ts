@@ -562,7 +562,7 @@ const deCore: Record<string, string> = {
  'stats.tabFuelPrices': 'Spritpreise',
  'stats.tabHealthPremiums': 'Krankenkassenprämien',
  'healthPremiums.subtitle': 'Vergleichen Sie Krankenkassenprämien nach Schweizer Gemeinde: Entdecken Sie kantonale Unterschiede und finden Sie die günstigste Gemeinde für Ihre Altersgruppe.',
- 'stats.jobsObservatory.subtitle': 'Tägliche Trends zu beobachteten Lohnspannen, einstellenden Unternehmen und den am häufigsten vorkommenden Rollen im Job-Board {cantonPrep}.',
+ 'stats.jobsObservatory.subtitle': 'Aktive Stellen im Tessin, in Inseraten angegebene Löhne und Schätzungen des Jobportals.',
  'fuelPrices.subtitle': 'Vergleichen Sie Stichprobenpreise für Benzin in italienischen Gemeinden und nahegelegenen Schweizer Tankstellen. Der manuelle Vergleich berücksichtigt eingegebene Fahrtkosten.',
  'fuelPrices.dieselSubtitle': 'Vergleichen Sie Stichprobenpreise für Diesel in italienischen Gemeinden und nahegelegenen Schweizer Tankstellen. Der manuelle Vergleich berücksichtigt eingegebene Fahrtkosten.',
  'fuelPrices.benzina': 'Benzin',

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { parse as parseHtml, serialize as serializeHtml } from 'parse5';
 import { buildJobSlug, normalizeSpace, stripHtml } from './crawler-template.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { buildLeverApiUrl, normalizeLeverJob } from './ats-clients/lever-client.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { sourceLangOfBody } from './source-locale-slots.mjs';
@@ -117,6 +118,24 @@ function crsListings(doc) {
     title: titleOf(node.querySelector('.pwr-accordion__title')),
     body: stripHtml(node.querySelector('.pwr-accordion__desc')?.innerHTML || ''),
   }));
+}
+
+function crsEmptyEvidence(doc) {
+  const main = doc.querySelector('main#main-content');
+  const heading = main?.querySelector('h1');
+  const vacancies = heading?.closest('.dnd-section')?.nextElementSibling;
+  const row = vacancies?.firstElementChild;
+  const application = vacancies?.nextElementSibling?.querySelector('.pwr-sec-cta');
+  if (titleOf(heading) !== 'Lavora con noi'
+    || !vacancies?.matches('.dnd-section.dnd_area-row-1-padding')
+    || vacancies.children.length !== 1
+    || !row?.matches('.row-fluid')
+    || row.children.length !== 0
+    || titleOf(row)
+    || titleOf(application?.querySelector('h4')) !== 'Candidatura spontanea'
+    || !/posizioni vacanti, pubblicate in alto in questa pagina/i.test(titleOf(application))
+    || main.querySelector('.pwr-accordion')) return null;
+  return 'The vacancy section above the spontaneous application on the official career page is present and empty';
 }
 
 function villaCastagnolaListings(doc) {
@@ -301,6 +320,7 @@ export const EMPLOYERS = {
     url: 'https://www.crocerossaticino.ch/lavoro',
     location: 'Lugano',
     listings: crsListings,
+    emptyEvidence: crsEmptyEvidence,
   },
   'villa-castagnola': {
     name: 'Grand Hotel Villa Castagnola',
@@ -555,7 +575,12 @@ export async function fetchEmployerJobs(key, { fetchSource = createEmployerFetch
     throw new Error('Energy Vault: il feed supera il limite di paginazione');
   }
   const listing = await fetchSource(config.url);
-  const rows = parseEmployerListings(key, await listing.text());
+  const html = await listing.text();
+  const rows = parseEmployerListings(key, html);
+  if (rows.length === 0 && config.emptyEvidence) {
+    const evidence = withDocument(html, config.emptyEvidence);
+    if (evidence) return markAuthoritativeEmptySnapshot([], evidence);
+  }
   const jobs = [];
   for (const row of rows) {
     let details = {};
