@@ -7038,12 +7038,6 @@
       "applyUrl": "https://asanti.ch/job/mitarbeiter-in-inland-disposition-customer-service-m-w-d/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
-        "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach",
-        "domestic-dispatch-customer-service-employee-m-f-d-asanti-ag-8180-bulach",
-        "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-8180-bulach"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
@@ -7063,7 +7057,12 @@
           "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-12-23T15:02:51.236Z",
+      "previousSlugs": [
+        "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
+        "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach",
+        "domestic-dispatch-customer-service-employee-m-f-d-asanti-ag-8180-bulach",
+        "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-8180-bulach"
+      ],
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -7081,7 +7080,8 @@
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:28:45.690Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T15:02:51.236Z"
     },
     {
       "id": "asanti-ch-e0d0ccd60ca9",

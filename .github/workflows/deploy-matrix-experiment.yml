@@ -463,7 +463,7 @@ jobs:
       # dispatch su 30 misurate hanno una gamba sola, quindi per l'uso reale
       # non cambia niente; un confronto fra varianti diventa sequenziale, che
       # e' il prezzo esplicito di non rubare slot a `tests`.
-      max-parallel: 1
+      max-parallel: 8
       matrix:
         include: ${{ fromJSON(needs.matrix-setup.outputs.matrix) }}
     env:
@@ -674,6 +674,16 @@ jobs:
       # EXPIRED_ARCHIVE_LEDGER_FROM=<run id|self>:<variant>: the ledger this leg
       # compares with its own decisions. A missing artifact fails the leg: the
       # comparison is the measurement.
+      - name: Bench - machine and code of the variant
+        run: |
+          set -euo pipefail
+          lscpu | grep -E 'Model name|^CPU\(s\)|MHz|L3' || true
+          if [ -n "${SIM_CODE_REF:-}" ]; then
+            git fetch -q --depth 1 origin "$SIM_CODE_REF"
+            git diff --stat HEAD FETCH_HEAD -- build-plugins | tail -20
+            git checkout -q FETCH_HEAD -- build-plugins
+            echo "[bench] build-plugins of $SIM_CODE_REF"
+          fi
       - name: Resolve the previous expired ledger
         if: env.EXPIRED_ARCHIVE_LEDGER_FROM != ''
         id: expired-ledger-source
@@ -721,6 +731,14 @@ jobs:
             echo "EXPIRED_ARCHIVE_PLAN=$RUNNER_TEMP/expired-archive-plan.json"
             echo "EXPIRED_ARCHIVE_LEDGER_PREVIOUS=$RUNNER_TEMP/archive-source/$LEDGER_LOCALE.jsonl"
           } >> "$GITHUB_ENV"
+      - name: Bench - wait for the complete build
+        if: env.EXPIRED_ARCHIVE_REUSE_FROM != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bash scripts/bench-sim/wait-artifact.sh '${{ steps.archive-source.outputs.run }}' 'archive-build-${{ matrix.locale }}-${{ steps.archive-source.outputs.variant }}' "$RUNNER_TEMP/wait-probe" 200
+          rm -rf "$RUNNER_TEMP/wait-probe"
       - name: Download the ledger of the complete build
         if: env.EXPIRED_ARCHIVE_REUSE_FROM != ''
         uses: actions/download-artifact@v8
@@ -1134,6 +1152,39 @@ jobs:
             echo "| breach | ${MEMORY_BREACH:-} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Bench - checks before the prune
+        if: env.SIM_CHECKS == '1'
+        env:
+          APPENZELLO_SHARD_LIVE: ${{ vars.APPENZELLO_SHARD_LIVE }}
+          ARGOVIA_SHARD_LIVE: ${{ vars.ARGOVIA_SHARD_LIVE }}
+          ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLIFRONTALIERE_SHARD_LIVE: ${{ vars.ARTICOLIFRONTALIERE_SHARD_LIVE }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_SHARD_LIVE: ${{ vars.ARTICOLISVIZZERA_SHARD_LIVE }}
+          BASILEA_SHARD_LIVE: ${{ vars.BASILEA_SHARD_LIVE }}
+          BERNA_SHARD_LIVE: ${{ vars.BERNA_SHARD_LIVE }}
+          FRIBURGO_SHARD_LIVE: ${{ vars.FRIBURGO_SHARD_LIVE }}
+          GINEVRA_SHARD_LIVE: ${{ vars.GINEVRA_SHARD_LIVE }}
+          GIURA_SHARD_LIVE: ${{ vars.GIURA_SHARD_LIVE }}
+          GLARONA_SHARD_LIVE: ${{ vars.GLARONA_SHARD_LIVE }}
+          GRIGIONI_SHARD_LIVE: ${{ vars.GRIGIONI_SHARD_LIVE }}
+          LUCERNA_SHARD_LIVE: ${{ vars.LUCERNA_SHARD_LIVE }}
+          NEUCHATEL_SHARD_LIVE: ${{ vars.NEUCHATEL_SHARD_LIVE }}
+          NIDVALDO_SHARD_LIVE: ${{ vars.NIDVALDO_SHARD_LIVE }}
+          OBVALDO_SHARD_LIVE: ${{ vars.OBVALDO_SHARD_LIVE }}
+          SANGALLO_SHARD_LIVE: ${{ vars.SANGALLO_SHARD_LIVE }}
+          SCIAFFUSA_SHARD_LIVE: ${{ vars.SCIAFFUSA_SHARD_LIVE }}
+          SOLETTA_SHARD_LIVE: ${{ vars.SOLETTA_SHARD_LIVE }}
+          SVITTO_SHARD_LIVE: ${{ vars.SVITTO_SHARD_LIVE }}
+          SVIZZERA_SHARD_LIVE: ${{ vars.SVIZZERA_SHARD_LIVE }}
+          TICINO_SHARD_LIVE: ${{ vars.TICINO_SHARD_LIVE }}
+          TURGOVIA_SHARD_LIVE: ${{ vars.TURGOVIA_SHARD_LIVE }}
+          URI_SHARD_LIVE: ${{ vars.URI_SHARD_LIVE }}
+          VALLESE_SHARD_LIVE: ${{ vars.VALLESE_SHARD_LIVE }}
+          VAUD_SHARD_LIVE: ${{ vars.VAUD_SHARD_LIVE }}
+          ZUGO_SHARD_LIVE: ${{ vars.ZUGO_SHARD_LIVE }}
+          ZURIGO_SHARD_LIVE: ${{ vars.ZURIGO_SHARD_LIVE }}
+        run: bash scripts/bench-sim/checks.sh sitemap
       - name: Prune to locale shard (filesystem-level, mirrors production push_shard)
         if: matrix.all_locales != true && steps.build_step.outputs.stop_after == ''
         # The in-build BUILD_LOCALE filter only gates WriteCollector writes;
@@ -1146,6 +1197,26 @@ jobs:
         if: matrix.all_locales != true && steps.build_step.outputs.stop_after == ''
         run: node scripts/ci/validate-locale-shard-build.mjs dist
 
+      - name: Bench - checks and hreflang index
+        if: env.SIM_CHECKS == '1'
+        run: bash scripts/bench-sim/checks.sh index
+      - name: Bench - upload the hreflang index
+        if: env.SIM_CHECKS == '1'
+        uses: actions/upload-artifact@v7
+        with:
+          name: hreflang-${{ matrix.variant }}-${{ matrix.locale }}
+          path: .cache/hreflang-index-manifest
+          include-hidden-files: true
+          retention-days: 5
+      - name: Bench - hreflang rewrite with the other languages
+        if: env.SIM_CHECKS == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for other in it en de fr; do
+            [ "$other" = '${{ matrix.locale }}' ] || bash scripts/bench-sim/wait-artifact.sh self "hreflang-${{ matrix.variant }}-$other" "$RUNNER_TEMP/hreflang-$other" 170 || true
+          done
+          bash scripts/bench-sim/checks.sh rewrite
       - name: Hash-manifest the dist (equivalence check)
         # Only the monolith / variant compare jobs consume this manifest; on
         # plain variant benches it cost ~5.5 min of sha256 over 1.5M files.
@@ -1256,6 +1327,50 @@ jobs:
           name: variant-manifest-${{ matrix.locale }}-${{ matrix.variant }}
           path: /tmp/manifest-${{ matrix.locale }}.txt
           retention-days: 7
+      - name: Bench - upload the checks
+        if: always() && env.SIM_CHECKS == '1'
+        uses: actions/upload-artifact@v7
+        with:
+          name: checks-${{ matrix.locale }}-${{ matrix.variant }}
+          path: ${{ runner.temp }}/checks
+          retention-days: 7
+      - name: Bench - simulated publication
+        if: env.SIM_PUBLISH_ONTO != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          df -h . | tail -1
+          loc='${{ matrix.locale }}'; state=''
+          if [ "$SIM_PUBLISH_ONTO" != live ]; then
+            state="$RUNNER_TEMP/sim-state"
+            bash scripts/bench-sim/wait-artifact.sh "${SIM_PUBLISH_ONTO%%:*}" "sim-state-$loc-${SIM_PUBLISH_ONTO#*:}" "$state" 150 || exit 1
+          fi
+          lists=''; [ ! -d .cache/expired-archive-lists ] || lists="$PWD/.cache/expired-archive-lists"
+          export SIM_PAGE_MANIFEST="$RUNNER_TEMP/checks/sitemap-manifest.json" SIM_EVIDENCE="$RUNNER_TEMP/checks/evidence.json"
+          bash scripts/bench-sim/sim-publish.sh "$loc" dist .cache/incremental-manifest "$lists" "$state" "$RUNNER_TEMP/sim-out"
+          rc=$?
+          mkdir -p "$RUNNER_TEMP/sim-trees"
+          mv "$RUNNER_TEMP"/sim-out/*.tree "$RUNNER_TEMP"/sim-out/*.log "$RUNNER_TEMP"/sim-out/*.receipt "$RUNNER_TEMP/sim-trees/" || true
+          cp "$RUNNER_TEMP"/sim-out/*.json "$RUNNER_TEMP/sim-trees/"
+          [ -z "$lists" ] || cp "$lists/$loc.txt" "$RUNNER_TEMP/sim-trees/retained.txt"
+          du -sh "$RUNNER_TEMP/sim-out"; df -h . | tail -1
+          exit $rc
+      - name: Bench - upload the published trees
+        if: always() && env.SIM_PUBLISH_ONTO != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: sim-trees-${{ matrix.locale }}-${{ matrix.variant }}
+          path: ${{ runner.temp }}/sim-trees
+          retention-days: 7
+      - name: Bench - upload the state of the shards
+        if: env.SIM_PUBLISH_ONTO != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: sim-state-${{ matrix.locale }}-${{ matrix.variant }}
+          path: ${{ runner.temp }}/sim-out
+          compression-level: 0
+          retention-days: 4
       # A manifest says WHICH files differ; these copies say HOW. Paths are
       # kept inside dist/ (no absolute, no `..`) and capped at 200.
       - name: Collect sample files (compare_variants)
@@ -1723,3 +1838,37 @@ jobs:
             rm -rf "$dir"
           done < <(jq -r '.[] | . as $row | (.env_json | fromjson | .EXPIRED_ARCHIVE_REUSE_FROM // empty) as $from | [$row.locale, $row.variant, $from] | @tsv' <<< "$MATRIX")
           exit "$status"
+
+  sim-compare:
+    needs: [matrix-setup, build-locale]
+    if: ${{ !cancelled() && contains(inputs.variants, 'SIM_PUBLISH_ONTO=') && contains(inputs.variants, 'base=') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Compare the published trees with those of base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MATRIX: ${{ needs.matrix-setup.outputs.matrix }}
+          NODE_OPTIONS: --max-old-space-size=12288
+        run: |
+          status=0
+          for loc in $(jq -r '[.[].locale] | unique[]' <<< "$MATRIX"); do
+            gh run download "$GITHUB_RUN_ID" --name "sim-trees-$loc-base" --dir base || { status=1; continue; }
+            for variant in $(jq -r --arg l "$loc" '.[] | select(.locale == $l and .variant != "base") | .variant' <<< "$MATRIX"); do
+              gh run download "$GITHUB_RUN_ID" --name "sim-trees-$loc-$variant" --dir other || { status=1; continue; }
+              echo "== $loc base / $variant"
+              node scripts/bench-sim/sim-compare.mjs base other $([ -f other/retained.txt ] && echo other/retained.txt) || status=1
+              rm -rf other
+            done
+            rm -rf base
+          done
+          exit $status

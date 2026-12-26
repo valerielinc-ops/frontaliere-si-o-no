@@ -1333387,7 +1333387,8 @@
     "slugByLocale": {
       "de": "assistant-kitchen-amp-service-mitarbeiterrestaurant-inside-transgourmet-moosseedorf",
       "it": "assistente-cucina-servizio-staff-ristorante-transgourmet-moosseedorf",
-      "fr": "assistant-cuisine-service-restaurant-interieur-transgourmet-moosseedorf"
+      "fr": "assistant-cuisine-service-restaurant-interieur-transgourmet-moosseedorf",
+      "en": "assistant-kitchen-service-staff-restaurant-inside-transgourmet-moosseedorf"
     },
     "createdAt": "2026-12-25",
     "canton": "BE"
@@ -1333544,5 +1333545,13 @@
     },
     "createdAt": "2026-12-25",
     "canton": "TG"
+  },
+  "id|stadt-zuerich.ch|1380449357": {
+    "canonicalSlug": "diatkochin-diatkoch-stadtspital-zuerich-52628",
+    "slugByLocale": {
+      "de": "diatkochin-diatkoch-stadtspital-zuerich-52628"
+    },
+    "createdAt": "2026-12-25",
+    "canton": "ZH"
   }
 }

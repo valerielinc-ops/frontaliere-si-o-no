@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "okjob-6768c98f62b4",
-      "slug": "isoleur-coupe-feu-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f",
+      "slug": "isolante-antincendio-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f",
       "slugByLocale": {
         "fr": "isoleur-coupe-feu-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f",
-        "it": "isoleur-coupe-feu-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f",
-        "en": "isoleur-coupe-feu-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f",
-        "de": "isoleur-coupe-feu-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f"
+        "it": "isolante-antincendio-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f",
+        "en": "fire-insulator-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f",
+        "de": "feuerisolator-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f"
       },
       "slugDisambiguator": "6768c98f",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -73,16 +73,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:36:14.914Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:36:14.914Z"
+      "firstSeenAt": "2026-12-25T21:36:14.914Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "isoleur-coupe-feu-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f"
+        ],
+        "en": [
+          "isoleur-coupe-feu-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f"
+        ],
+        "de": [
+          "isoleur-coupe-feu-ok-job-sa-succursale-di-mendrisio-1630-bulle-6768c98f"
+        ]
+      }
     },
     {
       "id": "okjob-8de72d92cfe1",
-      "slug": "zolldeklarant-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92",
+      "slug": "dichiarante-doganale-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92",
       "slugByLocale": {
         "de": "zolldeklarant-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92",
-        "it": "zolldeklarant-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92",
-        "en": "zolldeklarant-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92",
-        "fr": "zolldeklarant-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92"
+        "it": "dichiarante-doganale-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92",
+        "en": "customs-declarant-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92",
+        "fr": "declarant-e-en-douane-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92"
       },
       "slugDisambiguator": "8de72d92",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -128,7 +139,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 62500,
       "salaryMax": 93500,
       "salarySource": "estimated",
@@ -146,7 +156,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:36:14.914Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:36:14.914Z"
+      "firstSeenAt": "2026-12-25T21:36:14.914Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zolldeklarant-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92"
+        ],
+        "en": [
+          "zolldeklarant-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92"
+        ],
+        "fr": [
+          "zolldeklarant-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-8de72d92"
+        ]
+      }
     },
     {
       "id": "okjob-1358496bdf8f",
@@ -234,12 +255,12 @@
     },
     {
       "id": "okjob-8213da041058",
-      "slug": "responsable-commercial-et-etudes-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04",
+      "slug": "capo-del-commercio-e-degli-studi-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04",
       "slugByLocale": {
         "fr": "responsable-commercial-et-etudes-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04",
-        "it": "responsable-commercial-et-etudes-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04",
-        "en": "responsable-commercial-et-etudes-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04",
-        "de": "responsable-commercial-et-etudes-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04"
+        "it": "capo-del-commercio-e-degli-studi-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04",
+        "en": "head-of-trade-and-studies-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04",
+        "de": "leiter-handel-und-studien-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04"
       },
       "slugDisambiguator": "8213da04",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -302,16 +323,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:36:14.913Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:36:14.913Z"
+      "firstSeenAt": "2026-12-25T21:36:14.913Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-commercial-et-etudes-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04"
+        ],
+        "en": [
+          "responsable-commercial-et-etudes-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04"
+        ],
+        "de": [
+          "responsable-commercial-et-etudes-ok-job-sa-succursale-di-mendrisio-1201-geneve-8213da04"
+        ]
+      }
     },
     {
       "id": "okjob-c24764af8285",
-      "slug": "macon-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af",
+      "slug": "mason-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af",
       "slugByLocale": {
         "fr": "macon-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af",
-        "it": "macon-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af",
+        "it": "mason-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af",
         "en": "macon-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af",
-        "de": "macon-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af"
+        "de": "maurer-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af"
       },
       "slugDisambiguator": "c24764af",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -374,7 +406,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:36:14.912Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T21:36:14.912Z"
+      "firstSeenAt": "2026-12-25T21:36:14.912Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af"
+        ],
+        "de": [
+          "macon-ok-job-sa-succursale-di-mendrisio-1700-fribourg-c24764af"
+        ]
+      }
     },
     {
       "id": "okjob-f9586cf41fd3",
