@@ -46,6 +46,10 @@ export const PUBLIC_CONFIG_KEYS = [
   'CLARITY_PROJECT_ID',
   'ENABLE_CALCULATOR_CONSULTING_CTA',
   'ENABLE_CALCULATOR_PAYWALL',
+  // `on` limits our own invites to one per visit. Off by default.
+  'PROMPT_ONE_PER_VISIT',
+  // `on` puts the newsletter window back in front of the mobile full analysis. Off by default.
+  'CALC_ANALYSIS_GATE',
   'ENABLE_JOB_ALERTS',
   'ENABLE_JOB_PERSONALIZATION',
   // Firebase Web API key: public client configuration, never a server secret.

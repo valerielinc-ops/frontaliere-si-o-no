@@ -57,4 +57,8 @@ describe('shared save/follow signup funnel', () => {
       expect(source).toContain("'jobAlert.companyFollow.authPrompt.checkEmailBody'");
     }
   });
+
+  it('closes the save/follow window with Escape, like its close button', () => {
+    expect(read('components/community/SignupPromptModal.tsx')).toContain('useEscapeToClose(onDismiss);');
+  });
 });
