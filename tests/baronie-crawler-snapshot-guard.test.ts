@@ -68,6 +68,41 @@ describe('Baronie crawler snapshot guard', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    { entries: '<div class="js-masonry-grid-sizer"></div><p>No vacancies available</p>', proven: true },
+    { entries: '<div class="js-masonry-grid-sizer"></div>', proven: false },
+    { entries: '<!-- <div class="js-masonry-grid-sizer"></div><p>No vacancies available</p> -->', proven: false },
+  ])('requires the explicit empty state in the official entries container ($proven)', async ({ entries, proven }) => {
+    const url = 'https://www.baronie.com/en/careers';
+    const parser = await vi.importActual<typeof import('../scripts/lib/baronie-job-parser.mjs')>(
+      '../scripts/lib/baronie-job-parser.mjs',
+    );
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      url,
+      text: async () => `<link rel="canonical" href="${url}"><div id="entries">${entries}</div>`,
+    }));
+    mocks.fetchBaronieJobUrls.mockImplementationOnce(parser.fetchBaronieJobUrls);
+
+    await main();
+
+    if (proven) {
+      expect(mocks.writeJobsCrawlerSlice).toHaveBeenCalledWith('baronie', [], { skipShrinkGuard: true });
+      expect(mocks.writeSummaryCrawlerSlice).toHaveBeenCalledWith(expect.objectContaining({
+        total: 0,
+        authoritativeEmptySnapshot: true,
+        removedCount: 1,
+        abortKind: null,
+      }));
+      expect(mocks.assembleJobsDataset).toHaveBeenCalled();
+    } else {
+      expect(mocks.writeJobsCrawlerSlice).not.toHaveBeenCalled();
+      expect(mocks.writeSummaryCrawlerSlice).not.toHaveBeenCalled();
+      expect(mocks.registerCrawlerSummaryGuard.mock.calls[0][2].abortKind).toBe('no-jobs-parsed');
+    }
   });
 
   it('preserves the stored slice and reports source-extraction-failed for a partial Swiss snapshot', async () => {

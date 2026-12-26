@@ -23,6 +23,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 import { sourcePostingDateFields, mergeSourcePostingDates } from './lib/source-posting-date.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
 import { fileURLToPath } from 'node:url';
 import {
   printPublishedJobUrls,
@@ -345,7 +346,7 @@ function cleanStoredJobsOnSoftExit() {
   });
 }
 
-function writeBaronieFilteredEmptySummary(counts) {
+function writeBaronieEmptySummary(counts, { authoritativeEmptySnapshot = false, removedJobs = [] } = {}) {
   const durationMs = getCrawlerElapsedMs();
   writeSummaryCrawlerSlice({
     key: COMPANY_KEY,
@@ -356,17 +357,18 @@ function writeBaronieFilteredEmptySummary(counts) {
     parsed: counts.parsed,
     written: 0,
     lastFetchOutcome: counts.lastFetchOutcome,
+    authoritativeEmptySnapshot,
     abortKind: null,
     newCount: 0,
     updatedCount: 0,
-    removedCount: 0,
+    removedCount: removedJobs.length,
     unchangedCount: 0,
     durationMs,
     avgDurationMs: durationMs,
     durationHistory: [durationMs],
     newJobs: [],
     updatedJobs: [],
-    removedJobs: [],
+    removedJobs: removedJobs.slice(0, 30),
     unchangedJobs: [],
   });
 }
@@ -395,6 +397,15 @@ export async function main() {
   const jobUrls = await fetchBaronieJobUrls(TIMEOUT_MS);
   counts.discovered = jobUrls.length;
   console.log(`📋 Found ${jobUrls.length} job URLs`);
+  if (isAuthoritativeEmptySnapshot(jobUrls)) {
+    counts.parsed = 0;
+    const previousJobs = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isTargetJob);
+    const { removedJobs } = computeCrawlDiff(snapshotJobSlugs(previousJobs), snapshotJobSlugs([]));
+    writeJobsCrawlerSlice(COMPANY_KEY, [], { skipShrinkGuard: true });
+    writeBaronieEmptySummary(counts, { authoritativeEmptySnapshot: true, removedJobs });
+    await assembleJobsDataset();
+    return;
+  }
   if (jobUrls.length === 0) {
     counts.abortKind = classifyBaronieEmptyResult();
     console.log('⚠️ No job URLs found — skipping.');
@@ -438,7 +449,7 @@ export async function main() {
     // preserving the prior slice; the exit guard would correctly classify
     // an unreported early return as an incomplete run.
     counts.lastFetchOutcome = 'filtered_empty';
-    writeBaronieFilteredEmptySummary(counts);
+    writeBaronieEmptySummary(counts);
     console.log('⚠️ No Swiss jobs found — skipping.');
     await cleanStoredJobsOnSoftExit();
     return;
