@@ -229,9 +229,9 @@ export function parseCareersRss(xml = '') {
   const channel = parsed.rss.channel;
   const placeholder = channel?.item;
   if (
-    channel?.link === 'https://careers.orior.ch/go/Le-Patron/4574301/'
+    String(channel?.link ?? '').trim() === 'https://careers.orior.ch/go/Le-Patron/4574301/'
     && isNoVacancyPlaceholderItem(placeholder)
-    && placeholder.link === 'https://careers.orior.ch'
+    && String(placeholder.link ?? '').trim() === 'https://careers.orior.ch'
   ) {
     return markAuthoritativeEmptySnapshot([], 'Le Patron RSS returned its explicit zero-vacancy item');
   }

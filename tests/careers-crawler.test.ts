@@ -227,9 +227,9 @@ describe('lepatron crawler parser', () => {
     });
 
     it('preserves explicit Le Patron zero-vacancy evidence through the fetcher', async () => {
-      const channelLink = '<link>https://careers.orior.ch/go/Le-Patron/4574301/</link>';
+      const channelLink = '<link> https://careers.orior.ch/go/Le-Patron/4574301/ </link>';
       const placeholder = '<item><title>Derzeit sind keine Stellen verfügbar</title>'
-        + '<link>https://careers.orior.ch</link><guid isPermaLink="false">0</guid></item>';
+        + '<link> https://careers.orior.ch </link><guid isPermaLink="false">0</guid></item>';
       const xml = rssFeed(channelLink, placeholder);
       vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(xml, {
         headers: { 'content-type': 'application/rss+xml' },
