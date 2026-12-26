@@ -189,16 +189,23 @@ describe('stadtspital-zuerich: vacancy texts from the JSON index of the city', (
   });
 });
 
-describe('fachkraft: liveness of a cached posting', () => {
+describe('fachkraft: re-reading a cached posting', () => {
   const LISTING = 'https://www.fachkraft.ch/stellen/';
   const DETAIL = 'https://www.fachkraft.ch/stellen/polymechaniker-in-luzern-123/';
   const listing = `<div data-count="1"><ul><li class="ff-job-entry" data-canton="LU"><a href="${DETAIL}">Polymechaniker/in</a>
     <p class="ff-job-entry__description">Teaser</p><div class="ff-job-entry__region">Region: Luzern</div></li></ul></div>`;
 
-  it('reads the recorded page instead of sending a HEAD the store cannot answer', async () => {
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'JobPosting', title: 'Polymechaniker/in', datePosted: '2026-12-01',
+    description: Array.from({ length: 55 }, (_, index) => `neu${index}`).join(' '),
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Luzern', addressRegion: 'LU', addressCountry: 'CH' } },
+  });
+  const detail = `<html><head><script type="application/ld+json">${jsonLd}</script></head></html>`;
+
+  it('reads the recorded page without a request to the site', async () => {
     writePageStoreFiles({
       stageDir: dir, member: 'stellentreff', family: 'http', fetchedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), complete: true,
-      entries: [['https://www.fachkraft.ch/robots.txt', ''], [LISTING, listing], [DETAIL, '<html></html>']]
+      entries: [['https://www.fachkraft.ch/robots.txt', ''], [LISTING, listing], [DETAIL, detail]]
         .map(([url, text]) => buildPageStoreEntry({ url, status: 200, contentType: 'text/html', text })),
     } as never);
     // any member of the http family: the gate only needs one that is registered
@@ -212,9 +219,10 @@ describe('fachkraft: liveness of a cached posting', () => {
         url: DETAIL, title: 'Polymechaniker/in', sourceLang: 'de', postingDateSource: 'reported', postedDate: '2026-12-01',
         description: Array.from({ length: 55 }, (_, index) => `wort${index}`).join(' '), location: 'Luzern', addressLocality: 'Luzern', addressRegion: 'LU', canton: 'LU', addressCountry: 'CH',
       }],
-    } as never) as unknown as { length: number; fachkraftSnapshot: { reused: number } };
+    } as never) as unknown as Array<{ description: string }> & { fachkraftSnapshot: { refreshed: number } };
     expect(snapshot).toHaveLength(1);
-    expect(snapshot.fachkraftSnapshot.reused).toBe(1);
+    expect(snapshot.fachkraftSnapshot.refreshed).toBe(1);
+    expect(snapshot[0].description).toContain('neu1');
     expect(requests).toEqual([]);
   });
 });
