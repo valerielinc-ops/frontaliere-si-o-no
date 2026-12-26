@@ -15,6 +15,7 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { resolveReportedPostingDate } from './job-posting-date.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { gateLookup, MAX_CONCURRENT_LOOKUPS } from './dns-lookup-gate.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -22,7 +23,6 @@ import { slugify, stripHtml, SNAPSHOT_VALIDATED_PARTIAL } from './crawler-templa
 import { extractDetailFields } from './prospector/extract.mjs';
 import { politeFetch } from './prospector/polite-fetch.mjs';
 import { resolveProspectorFetch } from './prospector/public-fetch-policy.mjs';
-import { residentialStoreServes } from './residential-store-gate.mjs';
 import {
   resolveDetailOrListingSwissGeography,
   sourceBackedSwissGeographyFields,
@@ -40,6 +40,17 @@ import {
 } from './jina-proxy.mjs';
 import { fachkraftApplicationFromPosting, sameFachkraftPostingRoute, verifiedFachkraftApplicationUrl } from './fachkraft-application-route.mjs';
 import { WAF_IP_BLOCK_STATUS } from './transient-fetch.mjs';
+import {
+  DETAIL_REVISION_FIELD,
+  buildRevisionStamp,
+  detailCodeRevision,
+  formatReusePlan,
+  formatReuseResult,
+  planDetailFetches,
+  resolveRefreshDays,
+  stableStringify,
+  summarizeStampAge,
+} from './detail-reuse.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -64,6 +75,32 @@ export const FACHKRAFT_FETCH_BUDGET = Object.freeze({
   runTimeoutMs: 90 * 60_000,
   detailWorkers: 4,
 });
+
+// Every published detail page is read again at least this often (detail-reuse.mjs
+// staggers the deadlines between half the window and the window).
+// `JOBS_FACHKRAFT_DETAIL_REFRESH_DAYS=0` reads every page on every run.
+export const FACHKRAFT_DETAIL_REFRESH_DAYS = 7;
+// Re-reads of already published details per run, as a multiple of the even daily
+// share (candidates / window). 2 because the deadlines of pages read on the same
+// day all fall in the second half of the window. The cap makes a first run
+// without stamps, a parser change or a listing redesign spread over a few runs
+// instead of asking the origin for ~3.000 pages at once, which its WAF blocks.
+const FACHKRAFT_REFRESH_SHARE = 2;
+// Consecutive refusals (403, 429, challenge page) after which a run stops re-reading: the origin
+// has blocked this address, and the records it has not reached keep their data.
+const FACHKRAFT_REFRESH_REFUSAL_LIMIT = 10;
+// When a re-read failed. The stamp keeps saying when the page was last read;
+// this only sends the record to the back of the queue, so pages that keep
+// failing cannot hold the others back. A successful read drops it.
+const FACHKRAFT_FAILED_AT_FIELD = '_detailFailedAt';
+const FACHKRAFT_LIB_DIR = path.dirname(fileURLToPath(import.meta.url));
+// The code that turns a detail page into the stored fields.
+const FACHKRAFT_CODE_REVISION_FILES = [
+  'fachkraft-job-parser.mjs',
+  'fachkraft-application-route.mjs',
+  'prospector/extract.mjs',
+  'prospector/location-evidence.mjs',
+].map((file) => path.join(FACHKRAFT_LIB_DIR, file));
 
 const FACHKRAFT_EXISTING_SLICE = path.join(DATA_ROOT, 'jobs', 'by-crawler', `${FACHKRAFT_KEY}.json`);
 
@@ -315,6 +352,53 @@ function currentSourceText(job, field) {
   return normalizeSpace(localized || job?.[field] || '');
 }
 
+/**
+ * Revision of one listing card. The source publishes no modification time, so
+ * the revision is the hash of everything the card says (title, teaser, place):
+ * a card that reads differently is read again at once, and an edit below the
+ * teaser is caught by the rotation.
+ */
+function listingCardRevision(row) {
+  return {
+    modifiedAt: '',
+    contentHash: createHash('sha1').update(stableStringify(row)).digest('hex').slice(0, 16),
+  };
+}
+
+// Which due re-reads go first when a run cannot take them all: records whose
+// last re-read did not fail, among them changed cards, then expired deadlines
+// (oldest read first), then records with no valid stamp; failed ones last,
+// longest-waiting first.
+const REFRESH_PRIORITY = { rotation: 1, code: 2, unstamped: 3 };
+
+/**
+ * Split the cached rows into the ones read again now and the ones published
+ * from the previous slice without a request.
+ */
+function planCachedRefresh(candidates, { codeRevision, nowMs, refreshDays }) {
+  const plan = planDetailFetches({
+    urls: candidates.map((item) => item.row.url),
+    revisionByUrl: Object.fromEntries(candidates.map((item) => [item.row.url, item.revision])),
+    previousJobs: candidates.map((item) => item.existing),
+    codeRevision,
+    storedBody: stripHtml,
+    nowMs,
+    refreshDays,
+  });
+  const readAt = (item) => Date.parse(item.existing?.[DETAIL_REVISION_FIELD]?.fetchedAt || '') || 0;
+  const failedAt = (item) => Date.parse(item.existing?.[FACHKRAFT_FAILED_AT_FIELD] || '') || 0;
+  const priority = (item) => REFRESH_PRIORITY[plan.fetchReasons.get(item.row.url)] || 0;
+  const due = candidates
+    .filter((item) => plan.fetchReasons.has(item.row.url))
+    .sort((a, b) => failedAt(a) - failedAt(b) || priority(a) - priority(b) || readAt(a) - readAt(b) || a.index - b.index);
+  const limit = refreshDays > 0
+    ? Math.ceil((candidates.length / refreshDays) * FACHKRAFT_REFRESH_SHARE)
+    : due.length;
+  const refresh = due.slice(0, limit);
+  const refreshed = new Set(refresh);
+  return { plan, refresh, keep: candidates.filter((item) => !refreshed.has(item)), deferred: due.length - refresh.length };
+}
+
 function reusableExistingListing(row, existing) {
   if (!existing || normalize(currentSourceText(existing, 'title')) !== normalize(row.title)) return null;
   // An otherwise reusable cached body with unknown/legacy provenance must be
@@ -358,15 +442,28 @@ function reusableExistingListing(row, existing) {
     ...preGeography,
     ...geography,
     description,
-    // A cached application URL is only a candidate: its key must be checked
-    // against the reference on the current detail page before it is emitted.
-    applyUrl: '',
+    // The application URL was bound to the posting's reference when its page was
+    // last read; the route and key are checked again here, and the rotation
+    // re-reads the page itself.
+    applyUrl: verifiedFachkraftApplicationUrl(existing.applyUrl, row.url),
+    revisionStamp: existing[DETAIL_REVISION_FIELD],
+    detailFailedAt: existing[FACHKRAFT_FAILED_AT_FIELD],
     // Cached legacy/crawl dates are not evidence of employer publication.
     postedDate: resolveReportedPostingDate(existing),
     employmentType: existing.employmentType || existing.contract || '',
     ...(existing.postalCode ? { postalCode: existing.postalCode } : {}),
     ...(existing.streetAddress ? { streetAddress: existing.streetAddress } : {}),
   };
+}
+
+// The pipeline lays the published text out with bullets and line breaks the page
+// does not have. A re-read that says the same keeps the published text, or every
+// rotation would rewrite the record (and rebuild its pages) for whitespace.
+function keepPublishedText(fresh, cached) {
+  const letters = (text) => String(text || '').replace(/[\s•]+/gu, '');
+  return letters(fresh.description) === letters(cached.description)
+    ? { ...fresh, description: cached.description }
+    : fresh;
 }
 
 function freshDetailListing(row, page) {
@@ -395,11 +492,10 @@ export async function fetchFachkraftPage(
   label,
   fetchJinaImpl = fetchHtmlViaJinaWithRetry,
   fetchBrowserImpl,
-  { method = 'GET', allowRescue = true } = {},
+  { allowRescue = true } = {},
 ) {
   const startedAt = Date.now();
   const result = await politeFetch(url, {
-    method,
     urlPolicy,
     dispatcher: urlPolicy.dispatcher,
     fetchImpl: (target, init) => transport.fetchImpl(target, {
@@ -636,44 +732,6 @@ function isGoneDetailError(error) {
   return status === 404 || status === 410;
 }
 
-async function probeFachkraftDetail(
-  url,
-  transport,
-  urlPolicy,
-  signal,
-  label,
-) {
-  // The residential page-store holds the GET of every detail page: that answer proves the page is there (or gone)
-  // without a request, while a HEAD would miss the store and go to the network.
-  const method = await residentialStoreServes({ url }) ? 'GET' : 'HEAD';
-  try {
-    await fetchFachkraftPage(
-      url,
-      transport,
-      urlPolicy,
-      signal,
-      label,
-      undefined,
-      undefined,
-      { method, allowRescue: false },
-    );
-  } catch (error) {
-    // A few origins reject HEAD even when the same detail URL is healthy. In
-    // that case, use the normal GET once so a stale 404/410 is still retired.
-    if (![405, 501].includes(Number(error?.status))) throw error;
-    await fetchFachkraftPage(
-      url,
-      transport,
-      urlPolicy,
-      signal,
-      label,
-      undefined,
-      undefined,
-      { method: 'GET', allowRescue: false },
-    );
-  }
-}
-
 /**
  * One complete source snapshot. Transport and parse failures remain
  * all-or-nothing: they abort sibling workers and reject before the standard
@@ -723,101 +781,47 @@ export async function fetchFachkraftSnapshot(options = {}) {
     const existingByUrl = new Map(readExistingFachkraftJobs(options).map((job) => [job?.url, job]));
     const enriched = new Array(rows.length);
     const cacheCandidates = [];
+    const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
+    const refreshDays = resolveRefreshDays({
+      env: options.env || process.env,
+      envName: 'JOBS_FACHKRAFT_DETAIL_REFRESH_DAYS',
+      defaultDays: FACHKRAFT_DETAIL_REFRESH_DAYS,
+    });
+    const codeRevision = detailCodeRevision(FACHKRAFT_CODE_REVISION_FILES);
+    const stampOf = (revision) => buildRevisionStamp(revision, {
+      codeRevision,
+      fetchedAt: new Date(nowMs).toISOString(),
+    });
     const pending = [];
     let reused = 0;
     for (const [index, row] of rows.entries()) {
       const existing = existingByUrl.get(row.url);
       const cached = reusableExistingListing(row, existing);
-      if (cached) {
-        cacheCandidates.push({
-          index,
-          row,
-          cached,
-          revalidateApplicationUrl: Boolean(verifiedFachkraftApplicationUrl(existing?.applyUrl, row.url)),
-        });
-      } else {
-        pending.push({ index, row });
-      }
+      const revision = listingCardRevision(row);
+      if (cached) cacheCandidates.push({ index, row, cached, existing, revision });
+      else pending.push({ index, row, revision });
     }
     console.log(`[fachkraft] listing=${rows.length} cache-candidates=${cacheCandidates.length} detail-required=${pending.length}`);
+    // The listing alone decides which vacancies exist: a card that left it is
+    // never published from the cache. Here only the detail reads are thinned out.
+    const { plan, refresh, keep, deferred } = planCachedRefresh(cacheCandidates, { codeRevision, nowMs, refreshDays });
+    console.log(`${formatReusePlan('fachkraft', plan, { refreshDays, codeRevision })}; reading ${refresh.length} now, ${deferred} left to the next runs`);
+    for (const item of keep) enriched[item.index] = item.cached;
+    reused = keep.length;
 
     let next = 0;
     let completed = 0;
     let qualityDropped = 0;
     let staleDropped = 0;
-    let cacheProbeNext = 0;
-    let cacheProbeCompleted = 0;
-    let cacheProbeFallbacks = 0;
+    let refreshNext = 0;
+    let refreshCompleted = 0;
+    let refreshed = 0;
+    let refreshFallbacks = 0;
+    let refreshSkipped = 0;
+    let refusals = 0;
     let firstError = null;
     const detailController = new AbortController();
     const detailSignal = combineSignals(runController.signal, detailController.signal);
-
-    const cacheProbeWorker = async () => {
-      while (cacheProbeNext < cacheCandidates.length) {
-        throwIfAborted(runController.signal, 'fachkraft cached detail probe aborted');
-        const item = cacheCandidates[cacheProbeNext++];
-        try {
-          const label = `cached detail ${item.index + 1}/${rows.length}`;
-          if (item.revalidateApplicationUrl) {
-            const page = await fetchFachkraftPage(
-              item.row.url,
-              transport,
-              urlPolicy,
-              runController.signal,
-              label,
-              fetchJinaImpl,
-              fetchBrowserImpl,
-            );
-            enriched[item.index] = {
-              ...item.cached,
-              applyUrl: sameFachkraftPostingRoute(page.url || item.row.url, item.row.url)
-                ? fachkraftApplicationFromPosting(page.body, item.row.url) : '',
-            };
-          } else {
-            await probeFachkraftDetail(
-              item.row.url,
-              transport,
-              urlPolicy,
-              runController.signal,
-              label,
-            );
-            enriched[item.index] = item.cached;
-          }
-          reused++;
-        } catch (error) {
-          if (runController.signal.aborted) throw runController.signal.reason || error;
-          if (isGoneDetailError(error)) {
-            staleDropped++;
-            console.warn(
-              `⚠️ fachkraft cached detail ${item.index + 1}/${rows.length} disappeared from the source `
-              + `(HTTP ${error.status}); dropping the stale listing and continuing`,
-            );
-          } else {
-            // A transient probe failure is not evidence that a previously
-            // published detail disappeared; retain the bounded cache entry.
-            enriched[item.index] = item.cached;
-            reused++;
-            cacheProbeFallbacks++;
-          }
-        } finally {
-          cacheProbeCompleted++;
-        }
-      }
-    };
-    const cacheProbeWorkerCount = Math.max(1, Math.min(
-      boundedInteger(options.detailWorkers, FACHKRAFT_FETCH_BUDGET.detailWorkers, { min: 1, max: 8 }),
-      cacheCandidates.length || 1,
-    ));
-    await Promise.allSettled(Array.from({ length: cacheProbeWorkerCount }, cacheProbeWorker));
-    if (runController.signal.aborted) throw runController.signal.reason;
-    if (cacheProbeCompleted !== cacheCandidates.length) {
-      throw new Error(`fachkraft cached detail accounting incomplete: ${cacheProbeCompleted}/${cacheCandidates.length}`);
-    }
-    if (cacheProbeFallbacks > 0) {
-      console.warn(
-        `⚠️ fachkraft retained ${cacheProbeFallbacks} cached detail(s) after a non-terminal liveness probe failure`,
-      );
-    }
 
     const worker = async () => {
       while (!firstError && next < pending.length) {
@@ -833,7 +837,7 @@ export async function fetchFachkraftSnapshot(options = {}) {
             fetchBrowserImpl,
           );
           const fresh = freshDetailListing(item.row, page);
-          if (fresh) enriched[item.index] = fresh;
+          if (fresh) enriched[item.index] = { ...fresh, revisionStamp: stampOf(item.revision) };
           else qualityDropped++;
           completed++;
           if (completed % 100 === 0 || completed === pending.length) {
@@ -868,6 +872,80 @@ export async function fetchFachkraftSnapshot(options = {}) {
       throw new Error(`fachkraft detail accounting incomplete: ${completed}/${pending.length}`);
     }
 
+    // Re-reads come last and take no rescue route: every record here already has
+    // valid data, so a blocked address must cost neither a Jina call nor a browser.
+    const refreshWorker = async () => {
+      while (refreshNext < refresh.length) {
+        throwIfAborted(runController.signal, 'fachkraft cached detail refresh aborted');
+        const item = refresh[refreshNext++];
+        if (refusals >= FACHKRAFT_REFRESH_REFUSAL_LIMIT) {
+          enriched[item.index] = item.cached;
+          reused++;
+          refreshSkipped++;
+          refreshCompleted++;
+          continue;
+        }
+        try {
+          const page = await fetchFachkraftPage(
+            item.row.url,
+            transport,
+            urlPolicy,
+            runController.signal,
+            `cached detail ${item.index + 1}/${rows.length}`,
+            undefined,
+            undefined,
+            { allowRescue: false },
+          );
+          refusals = 0;
+          const fresh = freshDetailListing(item.row, page);
+          if (fresh) {
+            enriched[item.index] = { ...keepPublishedText(fresh, item.cached), revisionStamp: stampOf(item.revision) };
+            refreshed++;
+          } else {
+            // Only a 404/410 says the vacancy is gone: a page that yields no
+            // usable detail keeps the record, stamp included, at the back of the queue.
+            enriched[item.index] = { ...item.cached, detailFailedAt: new Date(nowMs).toISOString() };
+            reused++;
+            refreshFallbacks++;
+          }
+        } catch (error) {
+          if (runController.signal.aborted) throw runController.signal.reason || error;
+          if (isGoneDetailError(error)) {
+            staleDropped++;
+            console.warn(
+              `⚠️ fachkraft cached detail ${item.index + 1}/${rows.length} disappeared from the source `
+              + `(HTTP ${error.status}); dropping the stale listing and continuing`,
+            );
+          } else {
+            if (error?.antiBotExhausted || Number(error?.status) === 429) refusals++;
+            // A transient read failure is not evidence that a previously
+            // published detail disappeared: retain the bounded cache entry with
+            // its old stamp, so the next run tries again.
+            enriched[item.index] = { ...item.cached, detailFailedAt: new Date(nowMs).toISOString() };
+            reused++;
+            refreshFallbacks++;
+          }
+        } finally {
+          refreshCompleted++;
+        }
+      }
+    };
+    const refreshWorkerCount = Math.max(1, Math.min(
+      boundedInteger(options.detailWorkers, FACHKRAFT_FETCH_BUDGET.detailWorkers, { min: 1, max: 8 }),
+      refresh.length || 1,
+    ));
+    await Promise.allSettled(Array.from({ length: refreshWorkerCount }, refreshWorker));
+    if (runController.signal.aborted) throw runController.signal.reason;
+    if (refreshCompleted !== refresh.length) {
+      throw new Error(`fachkraft cached detail accounting incomplete: ${refreshCompleted}/${refresh.length}`);
+    }
+    if (refreshFallbacks + refreshSkipped > 0) {
+      console.warn(
+        `⚠️ fachkraft retained ${refreshFallbacks} cached detail(s) after a failed re-read`
+        + `${refreshSkipped > 0 ? ` and ${refreshSkipped} not asked after ${FACHKRAFT_REFRESH_REFUSAL_LIMIT} refusals in a row` : ''}`,
+      );
+    }
+
     const listings = enriched.filter(Boolean);
     const audit = Object.freeze({
       complete: !listing.listingCountDrift,
@@ -883,6 +961,11 @@ export async function fetchFachkraftSnapshot(options = {}) {
       discovered: rows.length,
       published: listings.length,
       reused,
+      refreshRequested: refresh.length,
+      refreshed,
+      refreshFallbacks,
+      refreshSkipped,
+      refreshDeferred: deferred,
       detailRequested: pending.length,
       detailCompleted: completed,
       qualityDropped,
@@ -893,6 +976,11 @@ export async function fetchFachkraftSnapshot(options = {}) {
     if (audit.accounted !== audit.discovered) {
       throw new Error(`fachkraft snapshot accounting mismatch: ${audit.accounted}/${audit.discovered}`);
     }
+    const age = summarizeStampAge(
+      listings.map((item) => ({ [DETAIL_REVISION_FIELD]: item.revisionStamp })),
+      { nowMs, refreshDays },
+    );
+    console.log(formatReuseResult('fachkraft', { reused, read: refreshed + completed }, age, refreshDays));
     Object.defineProperty(listings, 'fachkraftSnapshot', { value: audit, enumerable: false });
     return listings;
   } finally {
@@ -1117,6 +1205,8 @@ export async function fetchAllFachkraftJobs(options = {}) {
       applyUrl: listing.applyUrl || publicUrl,
       requirements: [],
       requirementsByLocale: { [sourceLang]: [] },
+      ...(listing.revisionStamp ? { [DETAIL_REVISION_FIELD]: listing.revisionStamp } : {}),
+      ...(listing.detailFailedAt ? { [FACHKRAFT_FAILED_AT_FIELD]: listing.detailFailedAt } : {}),
     };
 
     jobs.push(job);
