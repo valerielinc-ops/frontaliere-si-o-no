@@ -16,7 +16,7 @@ import { mergeSourcePostingDates, sourcePostingDateFields } from './source-posti
 import { fetchHtml } from './hospital-custom-html-helpers.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
-import { extractJobPostingsLd, jobPostingAddress, jobPostingDescriptionText, selectJobPostingLd } from './jsonld-jobposting.mjs';
+import { extractJobPostingsLd, jobPostingAddress, jobPostingDescriptionText } from './jsonld-jobposting.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import {
   sourceBackedSwissGeographyFields,
@@ -134,10 +134,12 @@ async function fetchJobListings(fetchPage) {
   const listings = [];
   for (const url of urls) {
     const html = await fetchPage(url);
-    const posting = selectJobPostingLd(extractJobPostingsLd(html), { url });
+    // Groupe R shares the detail path across jobs and puts identity in ?id=.
+    const matchingPostings = extractJobPostingsLd(html).filter((posting) => posting.url === url);
+    const posting = matchingPostings.length === 1 ? matchingPostings[0] : null;
     const employer = normalizeSpace(posting?.hiringOrganization?.name);
-    if (!employer || posting.url !== url) {
-      throw new Error('Groupe R vacancy detail has no confirmed employer or URL');
+    if (!employer) {
+      throw new Error(`Groupe R vacancy detail has no unique confirmed employer and URL: ${url}`);
     }
     if (!/^Favre S\.?A\.?$/i.test(employer)) continue;
     const place = Array.isArray(posting.jobLocation) ? posting.jobLocation[0] : posting.jobLocation;
