@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T20:03:17.501Z",
+  "generatedAt": "2026-12-26T20:27:26.383Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -61858,6 +61858,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T08:14:58.366Z"
     },
+    "guidle:AHX58Hn::beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81": {
+      "id": "guidle:AHX58Hn",
+      "sourceDescriptionHash": "beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81",
+      "description": "L’appuntamento è dedicato al K-pop dal vivo. La sede è la Salle Métropole.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è dedicato al K-pop dal vivo. La sede è la Salle Métropole.",
+        "en": "The event centers on live K-pop. Its venue is Salle Métropole.",
+        "de": "Die Veranstaltung widmet sich K-Pop live. Veranstaltungsort ist die Salle Métropole.",
+        "fr": "Le rendez-vous est consacré au K-pop en direct. Il a lieu à la Salle Métropole."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T20:19:43.017Z"
+    },
     "guidle:AhX5URt::462c0a446fd84285c2763e7435a9a3094dd96679ea6f12abebaec25dbe51bf3a": {
       "id": "guidle:AhX5URt",
       "sourceDescriptionHash": "462c0a446fd84285c2763e7435a9a3094dd96679ea6f12abebaec25dbe51bf3a",
@@ -74709,6 +74723,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-21T15:25:21.926Z"
+    },
+    "guidle:AnSVUZB::eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52": {
+      "id": "guidle:AnSVUZB",
+      "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52",
+      "description": "Alla Gemeindebibliothek und Ludothek Ostermundigen, una persona esperta presenta giochi da tavolo recenti e già conosciuti. In seguito è possibile provarli, oppure portare un gioco personale.",
+      "descriptionByLocale": {
+        "it": "Alla Gemeindebibliothek und Ludothek Ostermundigen, una persona esperta presenta giochi da tavolo recenti e già conosciuti. In seguito è possibile provarli, oppure portare un gioco personale.",
+        "en": "At Gemeindebibliothek und Ludothek Ostermundigen, a games specialist introduces both newer and familiar board games. Visitors can try them afterward or bring a game of their own.",
+        "de": "In der Gemeindebibliothek und Ludothek Ostermundigen stellt eine fachkundige Person neuere und vertraute Brettspiele vor. Anschliessend können die Spiele ausprobiert werden; auch das Mitbringen eines eigenen Spiels ist möglich.",
+        "fr": "À la Gemeindebibliothek und Ludothek Ostermundigen, une personne spécialisée présente des jeux de société récents ainsi que des titres connus. Les participants peuvent ensuite les essayer ou apporter un jeu personnel."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T20:18:53.664Z"
     },
     "guidle:ANSwap3::99cd5011dd502a5b059d0b0a1ab876d2ba4f2b82b330445020ceb31880227ddc": {
       "id": "guidle:ANSwap3",
@@ -246007,15 +246035,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AHX58Hn::beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81": {
-      "id": "guidle:AHX58Hn",
-      "sourceDescriptionHash": "beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T19:25:50.121Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AhXqSbD::17071903b363c2354a4445a2065fa32e9963e1e6657ab4d9a93eb9ec40c36bbd": {
       "id": "guidle:AhXqSbD",
       "sourceDescriptionHash": "17071903b363c2354a4445a2065fa32e9963e1e6657ab4d9a93eb9ec40c36bbd",
@@ -246736,15 +246755,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AnSVUZB::eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52": {
-      "id": "guidle:AnSVUZB",
-      "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T19:25:12.818Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ANtjbpb::296b9f4da9bef323b90b924c6a00e7cb1a28bdfaf1dbf2fabe90e1cf7fd96921": {
       "id": "guidle:ANtjbpb",
       "sourceDescriptionHash": "296b9f4da9bef323b90b924c6a00e7cb1a28bdfaf1dbf2fabe90e1cf7fd96921",
@@ -247432,9 +247442,9 @@
     "guidle:AUfJwyg::9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf": {
       "id": "guidle:AUfJwyg",
       "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf",
-      "code": "new-name",
+      "code": "new-number",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T19:27:23.476Z",
+      "lastAttemptAt": "2026-12-26T20:21:12.107Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
