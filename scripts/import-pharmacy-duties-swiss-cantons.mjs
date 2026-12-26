@@ -197,14 +197,11 @@ async function parseZurichSource({ source, fetchedAt }) {
 }
 
 async function parseSolothurnSource({ source, fetchedAt }) {
-  const calendarYear = new Date(fetchedAt).getUTCFullYear();
-  if (!Number.isInteger(calendarYear)) throw new Error(`Invalid Solothurn calendar year: ${fetchedAt}`);
   const html = await fetchResponse(source.officialSourceUrl);
   return parseSolothurnDutyPage({
     html,
     sourceUrl: source.officialSourceUrl,
     fetchedAt,
-    calendarYear,
   });
 }
 
@@ -349,14 +346,13 @@ function buildZurichSnapshot({ source, fetchedAt, parsed }) {
 }
 
 function buildSolothurnSnapshot({ source, fetchedAt, parsed }) {
-  const calendarYear = new Date(fetchedAt).getUTCFullYear();
   const rows = parsed.rows;
   const timestamps = rows.flatMap((row) => [Date.parse(row.startsAt), Date.parse(row.endsAt)]).filter(Number.isFinite);
   const validFrom = calendarDate(new Date(Math.min(...timestamps)).toISOString());
   const validTo = calendarDate(new Date(Math.max(...timestamps)).toISOString());
   const observedDates = new Set(rows.map((row) => isoDate(row.startsAt)).filter(Boolean));
   const regions = new Set(rows.map((row) => row.coverageName));
-  if (!validFrom || !validTo || !Number.isInteger(calendarYear) || regions.size !== 3 || observedDates.size === 0) {
+  if (!validFrom || !validTo || regions.size !== 3 || observedDates.size === 0) {
     throw new Error('Solothurn parsed rows do not expose all three regional calendar bounds');
   }
   const payload = {
