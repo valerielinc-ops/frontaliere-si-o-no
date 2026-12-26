@@ -39,6 +39,23 @@ afterEach(() => {
 });
 
 describe('prepareCompatPaths', () => {
+  it('repairs duplicate bytes even when the manifest already has the unique total', async () => {
+    const route = '/duplicated-in-place/';
+    writeCompatPaths({ paths: [route] }, rootDir);
+    const shard = compatShardFile(compatShardIndex(route), rootDir);
+    fs.writeFileSync(shard, JSON.stringify({ paths: [route, route] }));
+    const prepared = await prepareCompatPaths([], { rootDir });
+    try {
+      expect(prepared.changed).toBe(false);
+      expect(prepared.needsRepair).toBe(true);
+      expect(prepared.previousTotalPaths).toBe(prepared.totalPaths);
+      prepared.commit();
+      expect(JSON.parse(fs.readFileSync(shard, 'utf-8')).paths).toEqual([route]);
+    } finally {
+      prepared.cleanup();
+    }
+  });
+
   it('stages an additive merge and a prune before committing either change', async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'compat-staged-'));
     try {

@@ -553,11 +553,14 @@ describe('compat consumers choose the reader that matches their write contract',
     'scripts/build-search-cluster-301-map.mjs',
   ];
 
-  it.each(REPAIRING_PRODUCERS)('%s uses the strict reader with validated manifest repair', (relativePath) => {
+  it.each(REPAIRING_PRODUCERS)('%s stages validated shards before committing repairs', (relativePath) => {
     const source = sourceWithoutComments(relativePath);
-    expect(source).toMatch(
-      /readCompatPathsStrictWithManifestRepair\s*\(\s*ROOT\s*\)/,
-    );
+    expect(source).toMatch(/await prepareCompatPaths\s*\(/);
+    expect(source).toContain('prepared.commit(');
+    const store = sourceWithoutComments('scripts/lib/compat-paths-store.mjs');
+    expect(store).toContain('store = await forEachCompatPathsStrict(');
+    expect(store).toContain('allowStaleManifest: !dryRun');
+    expect(store).toContain('repairExactCrossShardDuplicates: !dryRun');
   });
 
   it('the miner validates and merges the store without materializing all compat paths', () => {
@@ -571,15 +574,14 @@ describe('compat consumers choose the reader that matches their write contract',
 
   it('prune-404-compat-paths repairs validated metadata before rewriting the set', () => {
     const source = sourceWithoutComments('scripts/prune-404-compat-paths.ts');
-    expect(source).toContain('readCompatPathsStrictWithManifestRepair(ROOT).data');
-    expect(source).toMatch(/writeCompatPaths\s*\(/);
+    expect(source).toContain('await prepareCompatPaths([]');
+    expect(source).toContain('prepared.commit(prepared.previousMetadata.lastUpdated)');
   });
 
   it('the conflict resolver keeps the independently counted post-merge strict reader', () => {
     const source = sourceWithoutComments('scripts/lib/resolve-404-compat-conflict.mjs');
-    expect(source).toMatch(
-      /readCompatPathsStrictAfterMerge\s*\(\s*process\.cwd\(\)\s*,\s*finalTotal\s*\)/,
-    );
+    expect(source).toContain('const finalStore = await forEachCompatPathsStrict(process.cwd())');
+    expect(source).toContain('finalStore.totalPaths !== finalTotal');
     expect(source).not.toContain('readCompatPathsStrictWithManifestRepair');
     expect(source).not.toContain('repairCompatManifest');
   });

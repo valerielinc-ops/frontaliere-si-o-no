@@ -227,7 +227,7 @@ async function main() {
       console.log('🧪 --dry-run: no write.');
       return;
     }
-    if (!compatAdded && !prepared.changed) {
+    if (!compatAdded && !prepared.needsRepair) {
       console.log('✅ No new paths — compat unchanged.');
       return;
     }

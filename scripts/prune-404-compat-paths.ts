@@ -89,7 +89,7 @@ async function main(): Promise<void> {
   try {
     const { previousTotalPaths, totalPaths } = prepared;
     const removed = previousTotalPaths - totalPaths;
-    if (removed === 0 && !prepared.changed) {
+    if (removed === 0 && !prepared.needsRepair) {
       console.log(`[prune-404-compat] ${totalPaths} paths, all resolve — no change.`);
       return;
     }

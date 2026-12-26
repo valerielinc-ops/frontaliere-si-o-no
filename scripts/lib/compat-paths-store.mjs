@@ -508,6 +508,7 @@ export async function prepareCompatPaths(
     dryRun = false,
     lastUpdated = new Date().toISOString().split('T')[0],
     keepPath,
+    normalizeExistingPath = (value) => value,
   } = {},
 ) {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'compat-paths-miner-'));
@@ -549,8 +550,9 @@ export async function prepareCompatPaths(
     // the staged union tied to the exact shard contents that passed strict
     // ownership/manifest validation, without a second raceable store read.
     store = await forEachCompatPathsStrict(rootDir, async (value) => {
-      const stream = existingStreams[compatShardIndex(value)];
-      if (!stream.write(`${JSON.stringify(value)}\n`)) await once(stream, 'drain');
+      const normalized = normalizeExistingPath(value);
+      const stream = existingStreams[compatShardIndex(normalized)];
+      if (!stream.write(`${JSON.stringify(normalized)}\n`)) await once(stream, 'drain');
     }, {
       allowStaleManifest: !dryRun,
       repairExactCrossShardDuplicates: !dryRun,
@@ -616,17 +618,21 @@ export async function prepareCompatPaths(
     filteredPaths,
     temporaryBytes,
     changed: store.changed,
+    needsRepair: store.changed || store.duplicatesRemoved > 0,
     previousMetadata: store.meta,
-    commit(committedLastUpdated = lastUpdated, source = store.meta.source) {
+    readPreparedShard(index) {
+      return JSON.parse(fs.readFileSync(path.join(stageDir, shardFileName(index)), 'utf-8')).paths;
+    },
+    commit(committedLastUpdated = lastUpdated, source = store.meta.source, destination = rootDir) {
       if (dryRun || committed) return;
-      const dir = path.resolve(rootDir, COMPAT_SHARD_DIR);
+      const dir = path.resolve(destination, COMPAT_SHARD_DIR);
       fs.mkdirSync(dir, { recursive: true });
       for (let shardIndex = 0; shardIndex < COMPAT_SHARD_COUNT; shardIndex++) {
         const content = fs.readFileSync(path.join(stageDir, shardFileName(shardIndex)), 'utf-8');
-        writeShardFileIfChanged(compatShardFile(shardIndex, rootDir), content);
+        writeShardFileIfChanged(compatShardFile(shardIndex, destination), content);
       }
       writeFileAtomic(
-        compatManifestFile(rootDir),
+        compatManifestFile(destination),
         JSON.stringify({
           ...store.meta,
           source,
@@ -636,7 +642,7 @@ export async function prepareCompatPaths(
         }, null, 2) + '\n',
       );
       try {
-        const legacy = path.resolve(rootDir, COMPAT_LEGACY_FILE);
+        const legacy = path.resolve(destination, COMPAT_LEGACY_FILE);
         if (fs.existsSync(legacy)) fs.rmSync(legacy);
       } catch {
         /* best-effort, matching writeCompatPaths */
