@@ -9,6 +9,19 @@ import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 import ComparisonBlocks from '@/components/shared/ComparisonBlocks';
 import { renderTransportComparisonBlocks } from '@/build-plugins/comparisons/transportComparison';
 import carFuel from '@/services/transportCarFuel';
+import { formatUpdatedDate } from '@/build-plugins/shared/humanDate';
+import { DEFAULT_EXCHANGE_RATE } from '@/constants';
+
+/** Valori di ripiego quando la build non ha il prezzo del giorno: la pagina lo dice. */
+const FALLBACK_FUEL_PRICE_IT = 1.75; // EUR/litro
+const FALLBACK_FUEL_PRICE_CH = 1.85; // CHF/litro
+/** 1 CHF in euro: cambio dello stesso dataset del prezzo, altrimenti il valore di riserva del sito. */
+const CHF_TO_EUR = carFuel ? 1 / carFuel.chfPerEur : DEFAULT_EXCHANGE_RATE;
+const toPrice = (value: number): number => Math.round(value * 1000) / 1000;
+
+const EBIKE_PURCHASE_EUR = 2500;
+const EBIKE_AMORTISATION_MONTHS = 60;
+const EBIKE_RUNNING_EUR_PER_MONTH = 50; // manutenzione + ricarica batteria
 
 interface TransportOption {
  type: 'car-benzina' | 'car-diesel' | 'car-electric' | 'train' | 'ebike';
@@ -29,8 +42,8 @@ const TransportCalculator: React.FC = () => {
  const { t, locale } = useTranslation();
  const [kmOneWay, setKmOneWay] = useState<number>(30);
  const [workDaysPerMonth, setWorkDaysPerMonth] = useState<number>(20);
- const [fuelPriceCH, setFuelPriceCH] = useState<number>(1.85); // CHF/litro benzina
- const [fuelPriceIT, setFuelPriceIT] = useState<number>(1.75); // EUR/litro benzina
+ const [fuelPriceCH, setFuelPriceCH] = useState<number>(toPrice(carFuel?.swiss?.pricePerLitreCHF ?? FALLBACK_FUEL_PRICE_CH)); // CHF/litro benzina
+ const [fuelPriceIT, setFuelPriceIT] = useState<number>(toPrice(carFuel?.pricePerLitreEUR ?? FALLBACK_FUEL_PRICE_IT)); // EUR/litro benzina
  const [consumptionPer100km, setConsumptionPer100km] = useState<number>(6.5);
  const [tollsCost, setTollsCost] = useState<number>(0);
  const [parkingCost, setParkingCost] = useState<number>(0);
@@ -59,18 +72,19 @@ const TransportCalculator: React.FC = () => {
  if (fuelType === 'electric') {
  const kWhPerMonth = (kmPerMonth / 100) * electricConsumptionPer100km;
  const pricePerKWh = buyFuelIn === 'CH' ? electricityPriceCH : electricityPriceIT;
- fuelCostPerMonth = kWhPerMonth * pricePerKWh;
+ fuelCostPerMonth = kWhPerMonth * pricePerKWh * (buyFuelIn === 'CH' ? CHF_TO_EUR : 1);
  } else {
  const litersPerMonth = (kmPerMonth / 100) * consumptionPer100km;
- const pricePerLiter = buyFuelIn === 'CH' ? fuelPriceCH : (fuelType === 'diesel' ? fuelPriceIT * 0.95 : fuelPriceIT);
+ const pricePerLiter = buyFuelIn === 'CH' ? fuelPriceCH * CHF_TO_EUR : (fuelType === 'diesel' ? fuelPriceIT * 0.95 : fuelPriceIT);
  fuelCostPerMonth = litersPerMonth * pricePerLiter;
  }
 
  const maintenancePerMonth = (carMaintenance / 12);
- const insurancePerMonth = buyFuelIn === 'CH' ? (carInsuranceCH / 12) : (carInsuranceIT / 12);
+ const insurancePerMonth = buyFuelIn === 'CH' ? (carInsuranceCH / 12) * CHF_TO_EUR : (carInsuranceIT / 12);
  const taxPerMonth = (carTax / 12);
  const depreciationPerMonth = (carDepreciation / 12);
  const wearCostPerMonth = (kmPerMonth * 0.05); // 5 cent/km usura gomme, freni, etc
+ const parkingPerMonth = parkingCost * CHF_TO_EUR; // il campo è in CHF, il totale in euro
 
  return {
  fuelCost: fuelCostPerMonth,
@@ -80,14 +94,14 @@ const TransportCalculator: React.FC = () => {
  depreciation: depreciationPerMonth,
  wear: wearCostPerMonth,
  tolls: tollsCost,
- parking: parkingCost,
- total: fuelCostPerMonth + maintenancePerMonth + insurancePerMonth + taxPerMonth + depreciationPerMonth + wearCostPerMonth + tollsCost + parkingCost
+ parking: parkingPerMonth,
+ total: fuelCostPerMonth + maintenancePerMonth + insurancePerMonth + taxPerMonth + depreciationPerMonth + wearCostPerMonth + tollsCost + parkingPerMonth
  };
  };
 
  const trainCostPerMonth = kmPerMonth * 0.15; // ~15 cent/km tariffa media treno
- const ebikeCostPerMonth = 50; // Manutenzione + ricarica batteria
- const ebikePurchaseCost = 2500; // Costo eBike ammortizzato su 5 anni = 500/anno = 42/mese
+ // La bici si compra una volta: al mese pesa la quota dei 60 mesi, non l'intero prezzo.
+ const ebikeCostPerMonth = EBIKE_RUNNING_EUR_PER_MONTH + EBIKE_PURCHASE_EUR / EBIKE_AMORTISATION_MONTHS;
 
  const results = useMemo(() => {
  const costsBenzinaIT = calculateCarCosts('benzina', 'IT');
@@ -160,8 +174,8 @@ const TransportCalculator: React.FC = () => {
  {
  name: 'eBike + Treno (giorni pioggia)',
  type: 'ebike',
- costPerMonth: ebikeCostPerMonth + ebikePurchaseCost,
- costPerYear: (ebikeCostPerMonth + ebikePurchaseCost) * 12,
+ costPerMonth: ebikeCostPerMonth,
+ costPerYear: ebikeCostPerMonth * 12,
  details: null,
  color: 'bg-danger-strong',
  icon: <Bike size={24} />,
@@ -293,7 +307,7 @@ const TransportCalculator: React.FC = () => {
  id="tc-fuel-it"
  type="number"
  inputMode="decimal"
- step="0.01"
+ step="0.001"
  value={fuelPriceIT}
  onChange={(e) => setFuelPriceIT(Number(e.target.value))}
  className="w-full px-4 py-2 rounded-lg border border-edge bg-surface-alt text-strong"
@@ -308,7 +322,7 @@ const TransportCalculator: React.FC = () => {
  id="tc-fuel-ch"
  type="number"
  inputMode="decimal"
- step="0.01"
+ step="0.001"
  value={fuelPriceCH}
  onChange={(e) => setFuelPriceCH(Number(e.target.value))}
  className="w-full px-4 py-2 rounded-lg border border-edge bg-surface-alt text-strong"
@@ -332,6 +346,16 @@ const TransportCalculator: React.FC = () => {
  </div>
  </div>
  </div>
+
+ <p className="text-sm text-muted mt-4" data-testid="tc-price-source">
+ {carFuel
+ ? t('transport.priceSourceIT', { date: formatUpdatedDate(carFuel.priceDate, locale) })
+ : t('transport.priceFallbackIT', { price: FALLBACK_FUEL_PRICE_IT.toFixed(2) })}{' '}
+ {carFuel?.swiss
+ ? t('transport.priceSourceCH', { date: formatUpdatedDate(carFuel.swiss.priceDate, locale) })
+ : t('transport.priceFallbackCH', { price: FALLBACK_FUEL_PRICE_CH.toFixed(2) })}{' '}
+ {t('transport.exchangeUsed', { rate: CHF_TO_EUR.toFixed(4) })}
+ </p>
  </div>
 
  {/* Summary Cards */}
@@ -442,7 +466,7 @@ const TransportCalculator: React.FC = () => {
  {result.details.parking > 0 && (
  <div className="flex justify-between text-sm">
  <span className="text-subtle">{t('transport.parking')}</span>
- <span className="font-bold text-strong">CHF {result.details.parking.toFixed(2)}</span>
+ <span className="font-bold text-strong">€ {result.details.parking.toFixed(2)}</span>
  </div>
  )}
  </div>
