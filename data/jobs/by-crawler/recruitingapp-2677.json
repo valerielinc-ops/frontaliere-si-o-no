@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-2677",
-  "assembledAt": "2026-12-26T10:19:49.842Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-26T22:15:46.298Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "recruitingapp-2677-b1e84cb2af91",
@@ -34,12 +34,12 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:40.247Z",
+      "crawledAt": "2026-12-26T22:15:34.922Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "finance",
+      "category": "Altro",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -72,23 +72,23 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:21:34.826Z",
-      "salaryMin": 80500,
-      "salaryMax": 171500,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 80500,
-          "maxValue": 171500,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:19:40.247Z",
+      "validThrough": "2027-02-23T22:15:34.922Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:39.945Z",
+      "crawledAt": "2026-12-26T22:15:34.620Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -203,7 +203,7 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:19:39.945Z",
+      "validThrough": "2027-02-25T22:15:34.620Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -237,7 +237,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2034/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:39.643Z",
+      "crawledAt": "2026-12-26T22:15:34.317Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -291,7 +291,7 @@
       "postalCode": "7320",
       "streetAddress": "Sargans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:19:39.643Z",
+      "validThrough": "2027-03-19T22:15:34.317Z",
       "validThroughSource": "last-observed-window"
     }
   ]
